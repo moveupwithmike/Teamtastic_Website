@@ -1,0 +1,33 @@
+// @vitest-environment node
+import{it,expect,vi}from'vitest';import fs from'node:fs';
+const state=vi.hoisted(()=>({db:null}));
+vi.mock('@/lib/server/supabase-admin',()=>({getSupabaseAdmin:()=>state.db}));
+vi.mock('@/lib/server/office-auth',()=>({requireOfficeUser:async()=>({email:'accendollc@gmail.com'})}));
+vi.mock('next/cache',()=>({revalidatePath:()=>{}}));vi.mock('next/navigation',()=>({redirect:(url)=>{throw Error('REDIRECT:'+url)}}));
+it('approved nonpayable QA proposal using actual Website action, real database and email provider',async()=>{
+ const id='26c74ad1-c852-4f84-afd6-134c98c56bf4',pid='1e5f7809-a643-4375-8d05-7219822ed6cc';
+ const proof={started_at:new Date().toISOString(),proposal_id:id,scope:'Real Website action/helper, database RPCs and Resend; narrow SQL adapter uses existing management connection. Owner action context injected; browser proposal click not tested.'};
+ const q=v=>v===null?'null':typeof v==='boolean'?String(v):typeof v==='number'?String(v):typeof v==='object'?"'"+JSON.stringify(v).replaceAll("'","''")+"'::jsonb":"'"+String(v).replaceAll("'","''")+"'";
+ const query=async(sql)=>{const r=await fetch('https://api.supabase.com/v1/projects/cutcpkegxwhnafrvfbcd/database/query',{method:'POST',headers:{Authorization:'Bearer '+process.env.SUPABASE_ACCESS_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({query:sql}),signal:AbortSignal.timeout(30000)});const d=await r.json();if(!r.ok)throw Error(d.message||'Database request failed');return d};
+ const safeConfig='select outbound_mode,prospecting_enabled,nurture_enabled,sequence_followups_enabled,phase4_email_enabled,social_master_enabled,advertising_master_enabled,proposal_email_enabled from public.system_config where id=true';
+ const before=(await query(safeConfig))[0];expect(before).toEqual({outbound_mode:'off',prospecting_enabled:false,nurture_enabled:false,sequence_followups_enabled:false,phase4_email_enabled:false,social_master_enabled:false,advertising_master_enabled:false,proposal_email_enabled:false});proof.config_before=before;
+ state.db={rpc:async(name,args)=>{try{expect(['reserve_email_send','record_email_send_result','finalize_proposal_send']).toContain(name);const rows=await query(`select public.${name}(${Object.entries(args).map(([k,v])=>`${k}=>${q(v)}`).join(',')}) as result`);return{data:rows[0].result,error:null}}catch(e){return{data:null,error:{message:e.message}}}},from:table=>{
+  expect(['proposals','agent_log','tasks']).toContain(table);let kind='select',value,columns='*',where=[],single=false;
+  const b={select(c='*'){columns=c;return b},update(v){kind='update';value=v;return b},insert(v){kind='insert';value=v;return b},upsert(v){kind='insert';value=v;return b},eq(k,v){where.push(`${k}=${q(v)}`);return b},in(k,v){where.push(`${k} in (${v.map(q).join(',')})`);return b},single(){single=true;return b},maybeSingle(){single=true;return b},then(resolve,reject){return(async()=>{try{
+   let sql;if(kind==='insert'){expect(value.prospect_id).toBe(pid);sql=`insert into public.${table}(${Object.keys(value).join(',')}) values(${Object.values(value).map(q).join(',')}) returning *`;}else{expect(table).toBe('proposals');expect(where).toContain(`id=${q(id)}`);sql=kind==='update'?`update public.proposals set ${Object.entries(value).map(([k,v])=>`${k}=${q(v)}`).join(',')} where ${where.join(' and ')} returning ${columns}`:`select ${columns} from public.proposals where ${where.join(' and ')}`;}const rows=await query(sql);return{data:single?rows[0]||null:rows,error:null};
+  }catch(e){return{data:null,error:{message:e.message}}}})().then(resolve,reject)}};return b;
+ }};
+ let enabled=false,providerCalls=0;const original=globalThis.fetch;
+ try{
+  const draft=(await query(`select recipient_email,status,deposit_url from public.proposals where id=${q(id)}`))[0];expect(draft).toEqual({recipient_email:'accendollc+eddy-intake-1121@gmail.com',status:'draft',deposit_url:'https://example.invalid/no-payment'});
+  await query('update public.system_config set proposal_email_enabled=true where id=true and proposal_email_enabled=false');enabled=true;
+  globalThis.fetch=async(input,opts)=>{const url=String(input?.url||input);if(/stripe\.com/.test(url))throw Error('Stripe forbidden');if(url==='https://api.resend.com/emails'){const body=JSON.parse(opts.body);expect(body.to).toBe('accendollc+eddy-intake-1121@gmail.com');expect(body.subject).toBe('[EDDY QA] Proposal delivery check — no payment requested');expect(++providerCalls).toBe(1);}return original(input,opts)};
+  const {approveAndSendProposal}=await import('@/lib/server/office/proposals');
+  const form=new Map([['id',id],['subject','[EDDY QA] Proposal delivery check — no payment requested'],['body_text','Internal system test only. This is not a commercial proposal or invoice. No payment or booking is requested. This checks approval, email delivery and saved proposal history. Outbound prospecting remains off.']]);
+  let result;try{await approveAndSendProposal(form)}catch(e){result=e.message}proof.result=result;expect(result).toBe('REDIRECT:/office?success=proposal_sent');
+  proof.proposal=(await query(`select id,status,provider_message_id,sent_at from public.proposals where id=${q(id)}`))[0];expect(proof.proposal.status).toBe('sent');
+  try{await approveAndSendProposal(form)}catch(e){expect(e.message).toBe('REDIRECT:/office?error=proposal_not_available')};expect(providerCalls).toBe(1);proof.provider_calls=providerCalls;proof.repeat_send_blocked=true;
+ }catch(e){proof.error=e.message;throw e}finally{
+  globalThis.fetch=original;if(enabled)await query('update public.system_config set proposal_email_enabled=false where id=true');proof.config_after=(await query(safeConfig))[0];proof.finished_at=new Date().toISOString();fs.writeFileSync('/private/tmp/eddy-owned-proposal-proof.json',JSON.stringify(proof,null,2));expect(proof.config_after).toEqual(before);
+ }
+},120000);

@@ -1,10 +1,20 @@
 import { defineConfig } from "vitest/config";
+import { transformWithOxc } from "vite";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
+  plugins: [{
+    name: "component-jsx",
+    enforce: "pre",
+    transform(code, id) {
+      if (/\/src\/(?:components\/.*|app\/.*\/page)\.js$/.test(id)) {
+        return transformWithOxc(code, id, { lang: "jsx", jsx: { runtime: "automatic" } });
+      }
+    },
+  }],
   resolve: {
     alias: {
       "@": path.resolve(rootDir, "src"),

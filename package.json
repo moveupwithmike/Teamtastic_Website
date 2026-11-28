@@ -11,7 +11,7 @@
     "typecheck:strict": "tsc --project tsconfig.strict.json --noEmit",
     "typecheck:edge": "deno check --no-lock --node-modules-dir=none supabase/functions/*/index.ts",
     "test": "vitest run",
-    "test:edge": "deno test --allow-env supabase/tests/*-test.ts",
+    "test:edge": "deno test --allow-env --allow-read=supabase/functions supabase/tests/*-test.ts",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "audit": "npm audit --audit-level=high",
@@ -23,9 +23,8 @@
     "@supabase/supabase-js": "^2.106.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.39.0",
-    "jimp": "^1.6.1",
     "lucide-react": "^1.16.0",
-    "next": "16.3.1",
+    "next": "16.4.6",
     "posthog-js": "^1.396.6",
     "posthog-node": "^5.39.4",
     "react": "19.2.4",
@@ -42,12 +41,12 @@
     "@types/node": "^26.1.1",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
-    "@vitest/coverage-v8": "^4.1.10",
+    "@vitest/coverage-v8": "4.1.12",
     "eslint": "^9",
-    "eslint-config-next": "16.3.1",
+    "eslint-config-next": "16.4.6",
     "jsdom": "^29.1.1",
     "tailwindcss": "^4",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.10"
+    "vitest": "4.1.12"
   }
 }

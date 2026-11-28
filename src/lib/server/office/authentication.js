@@ -44,7 +44,7 @@ export async function requestMagicLink(formData) {
   signInUrl.searchParams.set("next", "/office");
   const safeUrl = signInUrl.toString().replaceAll("&", "&amp;");
   const { reserved, sent, providerMessageId, reason } = await sendViaResend(admin, {
-    messageType: "internal_notification",
+    messageType: "office_sign_in",
     recipient: requestedEmail,
     from,
     subject: "Your Teamtastic Office sign-in link",

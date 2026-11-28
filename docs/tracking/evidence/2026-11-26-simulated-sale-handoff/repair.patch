@@ -1,0 +1,67 @@
+--- before-commercial-functions.sql
++++ supabase/migrations/20261127032812_repair_sale_client_handoff_recovery.sql
+@@ -1,3 +1,16 @@
++-- Refuse to overwrite a concurrently changed commercial function.
++do $guard$
++begin
++  if md5(pg_get_functiondef('public.process_paid_conversion_after_eligibility(uuid)'::regprocedure)) <> '2cc1273f5fcefe2ca2b990ec265e10a3'
++    or md5(pg_get_functiondef('private.finalize_event_request_conversion(uuid,uuid,timestamptz)'::regprocedure)) <> '37fc74ea6b0094449642c31d05111000' then
++    raise exception 'Commercial handoff function changed since review; refresh the repair before applying';
++  end if;
++end
++$guard$;
++
++-- Commercial/client handoff recovery only. No game, Host, Stripe provider or outbound changes.
++-- CREATE OR REPLACE preserves existing ownership, signatures and EXECUTE grants.
++
+ CREATE OR REPLACE FUNCTION public.process_paid_conversion_after_eligibility(p_stripe_event_id uuid)
+  RETURNS jsonb
+  LANGUAGE plpgsql
+@@ -151,6 +164,19 @@
+     v_timezone, 60
+   );
+ 
++  -- Preserve the customer's preferences for the client portal without treating
++  -- them as an agreed time or creating a delivery event. Existing staff values win.
++  if nullif(v_handoff->>'event_request_id', '') is not null then
++    update public.event_requests
++    set preferred_date = coalesce(preferred_date, v_lead.preferred_event_date),
++        preferred_time = coalesce(nullif(btrim(preferred_time), ''),
++          nullif(btrim(v_lead.preferred_time), '')),
++        updated_at = now()
++    where id = (v_handoff->>'event_request_id')::uuid
++      and client_id = v_client_id
++      and converted_event_id is null;
++  end if;
++
+   insert into public.client_conversions(
+     stripe_event_id, lead_id, prospect_id, company_id, client_id, event_id,
+     status, amount, currency, deal_id, decision
+@@ -201,7 +227,26 @@
+ 
+   select * into v_request from public.event_requests where id = p_request_id for update;
+   if v_request.id is null then raise exception 'Event request not found'; end if;
+-  if v_request.converted_event_id is not null then raise exception 'Event request already converted'; end if;
++  if v_request.converted_event_id is not null then
++    if v_request.converted_event_id is distinct from p_event_id then
++      raise exception 'Event request already converted';
++    end if;
++    select * into v_event from public.events where id = p_event_id for update;
++    if v_event.id is null then raise exception 'Event not found'; end if;
++    if v_event.client_id is distinct from v_request.client_id then
++      raise exception 'Event and request must belong to the same client';
++    end if;
++    if v_request.deal_id is not null and not exists (
++      select 1 from public.deals d where d.id = v_request.deal_id
++        and d.client_id = v_request.client_id and d.event_id = v_event.id
++    ) then
++      raise exception 'Linked deal does not match the converted event';
++    end if;
++    -- A retry of the same committed link is read-only, even with its old version.
++    return query select v_request.id, v_event.id, v_request.deal_id,
++      case when v_request.deal_id is null then 'unlinked' else 'linked' end;
++    return;
++  end if;
+   if p_expected_version is not null and v_request.updated_at is distinct from p_expected_version then
+     raise exception 'Event request changed; refresh and try again' using errcode = '40001';
+   end if;

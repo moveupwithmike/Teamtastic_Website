@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-23",
+  "controls": {
+    "hash": "7fb3eb717da791214a08310bbf2c0229",
+    "reddit": false,
+    "ads_master": false,
+    "meta_writes": false,
+    "prospecting": false,
+    "google_writes": false
+  },
+  "account_check": {
+    "stripe": "not_called",
+    "results": [
+      {
+        "check": "hosted_configuration",
+        "provider": "google_ads",
+        "requests_made": 0,
+        "invalid_settings": [],
+        "missing_settings": [],
+        "manager_id_configured": false,
+        "credentials_configured": true
+      },
+      {
+        "http": 200,
+        "check": "oauth_refresh",
+        "passed": true,
+        "provider": "google_ads",
+        "ads_scope_present": true
+      },
+      {
+        "http": 200,
+        "check": "selected_account_read",
+        "passed": true,
+        "provider": "google_ads",
+        "ad_mutations": 0,
+        "account_currency": "USD"
+      }
+    ],
+    "read_only": true,
+    "checked_at": "2026-11-23T14:33:17.303Z",
+    "external_messages": 0,
+    "enrichment_executed": false,
+    "prospect_records_saved": 0,
+    "provider_pacing_state_updated": false
+  },
+  "google_snapshot": {
+    "has_error": false,
+    "fetched_at": "2026-11-23T14:34:00.916+00:00",
+    "campaign_rows": 0,
+    "lookback_days": 7,
+    "snapshot_date": "2026-11-23"
+  },
+  "reporting_import": {
+    "synced": true,
+    "results": {
+      "meta_ads": "synced",
+      "google_ads": "synced",
+      "google_analytics": "synced",
+      "google_search_console": "synced"
+    },
+    "snapshot_date": "2026-11-23"
+  },
+  "authorization": "Owner completed Google consent. Prior webmasters.readonly and analytics.readonly scopes preserved; adwords added. Exact selected account was validated before replacing reporting-worker refresh grant.",
+  "temporary_helper": {
+    "tests": 8,
+    "types": "passed",
+    "deployed_source_matches": true,
+    "removed_after_completion": true,
+    "delete_http": 200
+  },
+  "limitations": [
+    "Last seven days returned zero campaign rows; no positive spend dataset, historical spending or ROI claimed",
+    "Vercel existing refresh grant unchanged; no Website redeployment",
+    "Website Office legacy token-based connection label/write adapter still needs repair before activation claims",
+    "No campaign/budget mapping or ad write/safety test performed; whole advertising module stays Off",
+    "No Reddit, prospecting, Stripe, Game or Host action; full system_config hash unchanged"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "verified_client_release": "12a0eeb5592ccaaa77f1c20112679e3b42b7f3ef",
+  "live_main": "e5d3008f604d3cd6fa92418e9b0c8c4dae2eef68",
+  "changed_client_paths_since_verified_release": [],
+  "pending_client_fix_paths": [
+    "src/components/client/ClientProfileSettings.jsx",
+    "src/components/client/ClientProfileSettings.test.jsx",
+    "src/repositories/clientPortal.js",
+    "src/repositories/clientProfilePersistence.test.js"
+  ],
+  "scope": "Client paths only; no Host/game operation or certification."
+}

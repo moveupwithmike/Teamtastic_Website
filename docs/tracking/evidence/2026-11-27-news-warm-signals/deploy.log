@@ -1,0 +1,9 @@
+Target: project cutcpkegxwhnafrvfbcd
+Confirmed by --yes: Deploy 1 Function on project cutcpkegxwhnafrvfbcd
+Uploading asset (collect-phase3-signals): supabase/functions/collect-phase3-signals/deno.json
+Uploading asset (collect-phase3-signals): supabase/functions/collect-phase3-signals/index.ts
+Uploading asset (collect-phase3-signals): supabase/functions/collect-phase3-signals/handler.ts
+Uploading asset (collect-phase3-signals): supabase/functions/_shared/event-signals.ts
+Uploading asset (collect-phase3-signals): supabase/functions/_shared/news-provider.ts
+Uploading asset (collect-phase3-signals): supabase/functions/_shared/runtime.ts
+{"project_ref":"cutcpkegxwhnafrvfbcd","functions":["collect-phase3-signals"],"dashboard_url":"https://supabase.com/dashboard/project/cutcpkegxwhnafrvfbcd/functions","message":"Deployed Functions.","target":{"kind":"linked","project_ref":"cutcpkegxwhnafrvfbcd","environment":"unverified"}}

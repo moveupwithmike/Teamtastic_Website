@@ -1,0 +1,27 @@
+[
+  {
+    "proof": {
+      "mailbox": {
+        "status": "healthy",
+        "updated_at": "2026-11-22T21:55:03.603982+00:00"
+      },
+      "controls": {
+        "ads": false,
+        "email": false,
+        "social": false,
+        "nurture": false,
+        "sequences": false,
+        "prospecting": false,
+        "voice_brief": false,
+        "outbound_mode": "off"
+      },
+      "qa_video": {
+        "status": "draft",
+        "approved_at": null,
+        "published_at": null
+      },
+      "checked_at": "2026-11-22T21:57:16.508831+00:00",
+      "private_media": true
+    }
+  }
+]

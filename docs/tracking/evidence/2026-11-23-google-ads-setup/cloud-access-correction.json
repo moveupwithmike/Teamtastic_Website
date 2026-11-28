@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-23",
+  "correction": "Legacy developer-token requirement was stale; removed from Website Edge reporting/diagnostic prerequisites and headers. Google Cloud project approval and Ads OAuth consent are the current access checks.",
+  "source": "https://developers.google.com/google-ads/api/docs/api-policy/developer-token",
+  "tests": {
+    "passed": 38,
+    "types": "passed",
+    "tokenless_reporting_and_selected_account_checks": "passed with provider fixtures"
+  },
+  "release": {
+    "sync-marketing-performance": {
+      "version": 23,
+      "sha256": "ed4b65e64e32ff96ec590bc07510a108815ce06dd5fe905723211ca670f1ea01",
+      "source_matches": true
+    },
+    "check-website-provider-access": {
+      "version": 9,
+      "sha256": "36d2a74eeca6a63a1dfde1423cc35cb3d08d367feb3035c429bad7ee36764d13",
+      "source_matches": true
+    }
+  },
+  "provider": {
+    "stripe": "not_called",
+    "results": [
+      {
+        "check": "hosted_configuration",
+        "provider": "google_ads",
+        "requests_made": 0,
+        "invalid_settings": [],
+        "missing_settings": [],
+        "manager_id_configured": false,
+        "credentials_configured": true
+      },
+      {
+        "http": 200,
+        "check": "oauth_refresh",
+        "passed": true,
+        "provider": "google_ads",
+        "ads_scope_present": false
+      },
+      {
+        "check": "ads_authorization_scope",
+        "passed": false,
+        "reason": "adwords_scope_missing_no_permission_change",
+        "provider": "google_ads"
+      }
+    ],
+    "read_only": true,
+    "checked_at": "2026-11-23T13:16:08.125Z",
+    "external_messages": 0,
+    "enrichment_executed": false,
+    "prospect_records_saved": 0,
+    "provider_pacing_state_updated": false
+  },
+  "control_hash": "7fb3eb717da791214a08310bbf2c0229",
+  "limits": [
+    "No Cloud API enablement, application, credential creation or OAuth consent performed",
+    "Read-only Chrome inspection found existing Teamtastic Eddie Reporting Desktop OAuth client in API Project; no credentials opened or copied",
+    "Website Next.js ad-write adapter still uses its legacy token setup; ad writes remain Off and require a separate repair/test before future use",
+    "No successful selected-account/spend API read yet; no Game/Host or Stripe call"
+  ]
+}

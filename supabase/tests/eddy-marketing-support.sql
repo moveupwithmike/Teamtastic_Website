@@ -1,0 +1,33 @@
+begin;
+set local role service_role;
+do $$
+declare r uuid:=gen_random_uuid(); a uuid:=gen_random_uuid(); acct uuid:=gen_random_uuid(); item uuid:=gen_random_uuid(); src uuid:=gen_random_uuid(); render uuid:=gen_random_uuid(); token text:=gen_random_uuid()::text; result jsonb;
+begin
+ if exists(select 1 from public.system_config where prospecting_enabled or outbound_mode<>'off' or nurture_enabled or sequence_followups_enabled or phase4_email_enabled or social_master_enabled or social_generator_enabled or linkedin_write_enabled or instagram_write_enabled or facebook_write_enabled or x_write_enabled or desk_autopilot_enabled or advertising_master_enabled or google_ads_write_enabled or meta_ads_write_enabled or family_competitor_research_enabled) then raise exception 'An external-action gate was enabled';end if;
+ insert into public.marketing_recommendations(id,recommendation_type,title,target_customer,platform,expected_result,reason,fingerprint) values(r,'seo','Rollback QA','QA audience','SEO','QA result','QA evidence','qa:'||token);
+ insert into public.marketing_asset_drafts(id,draft_type,recommendation_id,title,body_text,created_by) values(a,'landing_page_content',r,'QA draft','QA content','qa-owner');
+ insert into public.family_competitor_sources(id,source_key,name,public_url,enabled) values(src,'qa-'||token,'QA source','https://example.invalid',false);
+ insert into public.family_competitor_snapshots(source_id,content_hash,content_excerpt,http_status) values(src,token,'QA',200);
+ insert into public.family_competitor_research_runs(status,sources_checked) values('completed',1);
+ insert into public.social_accounts(id,platform,account_name,credentials) values(acct,'linkedin','QA disconnected','{}');
+ if exists(select 1 from public.social_accounts where id=acct and (write_enabled or status<>'disconnected')) then raise exception 'Account unexpectedly write-ready';end if;
+ insert into public.social_voice_entries(kind,label,body,examples,source,enabled) values('rule','QA rule','QA copy','[]','qa',false);
+ insert into public.social_generation_runs(generation_date,status) values(date '2099-01-01','completed');
+ insert into public.distribution_items(id,title,channel,audience,target_page,utm_source,utm_medium,utm_campaign,utm_content,tracked_url,status,fingerprint,format,platform_account_id) values(item,'QA post','linkedin','QA audience','/virtual-team-building','linkedin','social','qa-'||token,'qa-'||token,'https://example.invalid','proposed','qa:'||token,'video',acct);
+ insert into public.distribution_item_events(distribution_item_id,action,actor) values(item,'created','qa-owner');
+ insert into public.distribution_publishing_log(distribution_item_id,status) values(item,'started');
+ begin insert into public.distribution_publishing_log(distribution_item_id,status) values(item,'started');raise exception 'Concurrent publication claim allowed';exception when unique_violation then null;end;
+ insert into public.social_video_renders(id,item_id,script) values(render,item,'QA script');
+ begin insert into public.social_video_renders(item_id,script) values(item,'Duplicate');raise exception 'Concurrent render allowed';exception when unique_violation then null;end;
+ insert into public.autopilot_runs(trigger,generation_date,status) values('office',date '2099-01-01','completed');
+ insert into public.advertising_campaign_controls(platform,name,external_campaign_id,daily_budget_cents,hard_daily_cap_cents) values('google_ads','QA paused','qa-'||token,100,100);
+ if exists(select 1 from public.advertising_campaign_controls where external_campaign_id='qa-'||token and (write_enabled or status<>'paused')) then raise exception 'Advertising unexpectedly write-ready';end if;
+ result:=public.refresh_social_measurement(date '2099-01-01');
+ if (result->>'snapshots')::integer<1 then raise exception 'Measurement refresh failed';end if;
+ if not exists(select 1 from public.social_measurement_snapshots where item_id=item and snapshot_date=date '2099-01-01' and visitors=0 and engaged=0 and leads=0) then raise exception 'Zero activity was not represented honestly';end if;
+ perform public.refresh_social_measurement(date '2099-01-01');
+ if (select count(*) from public.social_measurement_snapshots where item_id=item and snapshot_date=date '2099-01-01')<>1 then raise exception 'Measurement replay duplicated snapshots';end if;
+ if has_table_privilege('anon','public.social_accounts','select') or has_table_privilege('authenticated','public.marketing_recommendations','insert') or has_function_privilege('authenticated','public.refresh_social_measurement(date)','execute') then raise exception 'Private marketing data exposed';end if;
+end $$;
+rollback;
+select 'PASS: draft/research/account/media/ad/measurement contracts, concurrency, replay, privacy; all action gates off, no provider calls, fixtures rolled back' evidence;

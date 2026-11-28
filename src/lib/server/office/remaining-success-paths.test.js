@@ -75,7 +75,7 @@ describe("remaining Office action success paths", () => {
         record_warm_relationship_signal: () => ({ data: { recorded: true, id: "signal_1" }, error: null }),
       },
       tables: {
-        system_config: ({ calls }) => { writes.push(calls.find((call) => call.method === "update")?.args[0]); return { data: null, error: null }; },
+        system_config: ({ calls }) => { writes.push(calls.find((call) => call.method === "update")?.args[0]); return { data: {id:true}, error: null }; },
         warm_relationship_signals: ({ calls }) => { writes.push(calls.find((call) => call.method === "update")?.args[0]); return { data: { prospect_id: "prospect_1" }, error: null }; },
         tasks: ({ calls }) => { writes.push(calls.find((call) => call.method === "update")?.args[0]); return { data: null, error: null }; },
       },
@@ -103,19 +103,17 @@ describe("remaining Office action success paths", () => {
   });
 
   it("approves an outreach draft with reviewed content", async () => {
-    let update;
-    getSupabaseAdmin.mockReturnValue(createSupabaseAdminMock({ tables: {
+    const db = createSupabaseAdminMock({ tables: {
       outreach_drafts: ({ calls }) => {
-        const write = calls.find((call) => call.method === "update");
-        if (write) update = write.args[0];
         return calls.some((call) => call.method === "select")
           ? { data: { id: "draft_1", prospect_id: "prospect_1", status: "review" }, error: null }
           : { data: null, error: null };
       },
-    } }));
+    }, rpc: { review_campaign_outreach: () => ({ data: { reviewed: true }, error: null }) } });
+    getSupabaseAdmin.mockReturnValue(db);
     const { reviewOutreachDraft } = await import("./outreach");
     await reviewOutreachDraft(form({ id: "draft_1", decision: "approve", subject: "Hello", body_text: "Useful message", notes: "Reviewed" }));
-    expect(update).toMatchObject({ status: "approved", subject: "Hello", body_text: "Useful message", approved_by: "owner@example.com" });
+    expect(db.rpc).toHaveBeenCalledWith("review_campaign_outreach", expect.objectContaining({ p_id: "draft_1", p_decision: "approve", p_subject: "Hello", p_body: "Useful message", p_actor: "owner@example.com" }));
     expect(audit).toHaveBeenCalledWith("review_outreach_draft", expect.anything(), expect.objectContaining({ decision: "approve" }), "prospect_1", "completed", undefined);
   });
 
@@ -132,13 +130,12 @@ describe("remaining Office action success paths", () => {
           : { data: null, error: null };
       },
       organic_response_drafts: ({ calls }) => { writes.push({ table: "draft", value: calls.find((call) => call.method === "upsert")?.args[0] }); return { data: null, error: null }; },
-    } }));
+    }, rpc: { save_organic_review_draft: (args) => { writes.push({ table: "draft_atomic", value: args }); return {data:{saved:true},error:null}; } } }));
     const { createOrganicOpportunity } = await import("./organic");
     await expectRedirect(createOrganicOpportunity(form({ source_url: "https://example.com/post", title: "Event for 100 people", excerpt: "We need a large group holiday event", community: "peopleops" })), "/office/organic?success=created");
     expect(writes).toEqual(expect.arrayContaining([
       expect.objectContaining({ table: "opportunity", method: "upsert", value: expect.objectContaining({ intent_score: 90, status: "review" }) }),
-      expect.objectContaining({ table: "draft", value: expect.objectContaining({ opportunity_id: "opp_1", status: "review" }) }),
-      expect.objectContaining({ table: "opportunity", method: "update", value: expect.objectContaining({ status: "drafted" }) }),
+      expect.objectContaining({ table: "draft_atomic", value: expect.objectContaining({ p_opportunity_id: "opp_1" }) }),
     ]));
   });
 
@@ -147,7 +144,7 @@ describe("remaining Office action success paths", () => {
     getSupabaseAdmin.mockReturnValue(createSupabaseAdminMock({ tables: new Proxy({}, { get: (_, table) => ({ calls }) => {
       const write = calls.find((call) => call.method === "update");
       if (write) writes.push({ table, value: write.args[0] });
-      return { data: null, error: null };
+      return { data: table === "organic_sources" ? {id:"source_1"} : null, error: null };
     } }) }));
     const organic = await import("./organic");
     await organic.reviewOrganicOpportunity(form({ opportunity_id: "opp_1", draft_id: "draft_1", decision: "approve", body_text: "Approved helpful answer" }));

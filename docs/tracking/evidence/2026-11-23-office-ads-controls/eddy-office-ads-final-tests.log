@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /private/tmp/eddy-office-ads-release
+
+
+ Test Files  91 passed (91)
+      Tests  673 passed (673)
+   Start at  09:45:19
+   Duration  8.56s (transform 3.70s, setup 12.71s, import 6.82s, tests 7.68s, environment 19.46s)
+

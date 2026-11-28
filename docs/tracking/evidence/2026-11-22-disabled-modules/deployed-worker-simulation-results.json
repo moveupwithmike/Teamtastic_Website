@@ -1,0 +1,211 @@
+[
+  {
+    "name": "M07 enabled deployed discovery can save a mocked candidate",
+    "passed": true,
+    "result": {
+      "http": 200,
+      "data": {
+        "returned": 1,
+        "created": 1,
+        "duplicates": 0,
+        "enrichment_performed": false,
+        "credits_consumed": 0,
+        "send_enabled": false
+      }
+    },
+    "observed_per_page": "10",
+    "configured_per_run": 1,
+    "issue": "Campaign discovery ignores configured per-run result limit"
+  },
+  {
+    "name": "M08 enabled enrichment stores a mocked verified work contact",
+    "passed": true,
+    "result": {
+      "http": 200,
+      "data": {
+        "processed": 1,
+        "completed": 1,
+        "no_match": 0,
+        "suppressed": 0,
+        "maximum_possible_credits": 1,
+        "send_enabled": false
+      }
+    }
+  },
+  {
+    "name": "M08 terminal-history write failure still reports completed",
+    "passed": true,
+    "issue": "Completion is reported even if enrichment receipt cannot be saved",
+    "result": {
+      "http": 200,
+      "data": {
+        "processed": 1,
+        "completed": 1,
+        "no_match": 0,
+        "suppressed": 0,
+        "maximum_possible_credits": 1,
+        "send_enabled": false
+      }
+    }
+  },
+  {
+    "name": "M09 enabled company research records a mocked relevant article",
+    "passed": true,
+    "result": {
+      "http": 200,
+      "data": {
+        "configured_company_limit": 5,
+        "companies_attempted": 1,
+        "companies_completed": 1,
+        "stop_reason": "company_limit_completed",
+        "discovered": 1,
+        "created": 1,
+        "duplicates": 0,
+        "irrelevant": 0,
+        "failed_companies": 0,
+        "rate_limited": false,
+        "send_enabled": false
+      }
+    }
+  },
+  {
+    "name": "M10 deployed scoring can produce a review-only draft",
+    "passed": true,
+    "result": {
+      "http": 200,
+      "data": {
+        "scored": 1,
+        "drafted": 1,
+        "suppressed": 0,
+        "missing_signal": 0,
+        "send_enabled": false,
+        "outbound_mode": "review"
+      }
+    }
+  },
+  {
+    "name": "M11 failed response-draft save is incorrectly marked drafted",
+    "passed": true,
+    "issue": "Marks the opportunity drafted after the draft insert fails",
+    "result": {
+      "http": 200,
+      "data": {
+        "scanned": 1,
+        "created": 1,
+        "duplicates": 0,
+        "filtered": 0,
+        "automatic_publishing": false
+      }
+    }
+  },
+  {
+    "name": "M25 approved production draft passes the simulated send path",
+    "passed": true,
+    "result": {
+      "http": 200,
+      "data": {
+        "processed": 1,
+        "sent": 1
+      }
+    },
+    "simulated_sends": 1
+  },
+  {
+    "name": "M25 email history failure is ignored after provider acceptance",
+    "passed": true,
+    "issue": "Reports sent despite failing to save email history; no reconciliation state",
+    "result": {
+      "http": 200,
+      "data": {
+        "processed": 1,
+        "sent": 1
+      }
+    }
+  },
+  {
+    "name": "M28 final follow-up is marked completed before it is approved or sent",
+    "passed": true,
+    "issue": "Sequence step/timing advances on draft creation, before approval or delivery",
+    "result": {
+      "http": 200,
+      "data": {
+        "processed": 1,
+        "drafted": 1,
+        "skipped": 0
+      }
+    }
+  },
+  {
+    "name": "M12 warm-signal settings report success even if reactivation queue fails",
+    "passed": true,
+    "issue": "Owner sees settings saved although reactivation work could not be queued",
+    "redirect": "/office/warm-signals?success=settings_saved"
+  },
+  {
+    "name": "M19 deployed advertising monitor pauses a mocked over-cap campaign",
+    "passed": true,
+    "result": {
+      "http": 200,
+      "data": {
+        "checked": true,
+        "outcomes": {
+          "ads1": "paused_daily_cap"
+        }
+      }
+    },
+    "provider_requests_simulated": 4
+  },
+  {
+    "name": "M09 missing required GDELT source blocks the deployed collector",
+    "passed": true,
+    "issue": "Live configuration has no gdelt source row; collector cannot start",
+    "result": {
+      "http": 500,
+      "data": {
+        "error": "signal_source_query_failed"
+      }
+    }
+  },
+  {
+    "name": "M11 missing required Reddit source blocks the deployed collector",
+    "passed": true,
+    "issue": "Live configuration has no reddit-approved-api source row; collector cannot start",
+    "result": {
+      "http": 500,
+      "data": {
+        "error": "source_query_failed"
+      }
+    }
+  },
+  {
+    "name": "M28 step-query failure incorrectly completes a pending follow-up",
+    "passed": true,
+    "issue": "A failed step lookup is treated as the end of the sequence",
+    "result": {
+      "http": 200,
+      "data": {
+        "processed": 1,
+        "drafted": 0,
+        "skipped": 0
+      }
+    }
+  },
+  {
+    "name": "M28 nurture reports sent even when both delivery history writes fail",
+    "passed": true,
+    "issue": "Nurture claims sent after notification receipt and message inserts fail",
+    "result": {
+      "http": 200,
+      "data": {
+        "processed": 1,
+        "sent": 1
+      }
+    }
+  },
+  {
+    "name": "M11 source settings claim saved when the required source row is absent",
+    "passed": true,
+    "issue": "Zero-row source update reports saved even though required source is absent",
+    "redirect": "/office/organic?success=source_config_saved"
+  }
+]

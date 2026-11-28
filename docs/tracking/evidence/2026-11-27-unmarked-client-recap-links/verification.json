@@ -1,0 +1,269 @@
+{
+  "date": "2026-11-27",
+  "module": "M41",
+  "published": true,
+  "status": "Working in tested unmarked browser-guest client scope",
+  "client_commit": "c602cb84ab62bd61888fb6ecf9245325b8cea1f2",
+  "base_main": "950db0e4583262024ab2a0c4861f17278af8dac2",
+  "candidate_checkout": "/private/tmp/eddy-recap-loading-fix",
+  "source_and_test_files": [
+    "src/components/client/ClientRecapEntry.jsx",
+    "src/components/client/ClientRecapEntry.test.jsx"
+  ],
+  "repairs": [
+    "Browser-only signed-out guest profiles with unmarked links receive Client sign-in and View attendee recap choices before shared recap loading.",
+    "Client sign-in retains the intended event using existing protected Login/ClientPortal flow.",
+    "Attendee continuation preserves path/query values, drops fragments and adds an audience hint so reload keeps the chosen route.",
+    "Existing real attendee sessions (including anonymous identities), explicit audience markers, signed-in accounts and feedback links retain their selection."
+  ],
+  "tests": {
+    "original_source_failures": 4,
+    "focused_router_tests": 25,
+    "client_tests": 273,
+    "client_files": 49,
+    "lint": "zero warnings/errors",
+    "boundary": "pass, zero violations",
+    "docs": "235 files linted; 925 active Markdown references pass",
+    "build": "Exact published commit production-config build passed; live backend/source/fingerprint/retained features matched.",
+    "browser": {
+      "passed": true,
+      "scope": "Local actual App/router/client entry/guard/recovery UI with fake auth/pages/repository; attendee selection uses route marker and does not run gameplay",
+      "checks": [
+        "real browser-only guest profile gets entry choice before shared module or recap data loads",
+        "readable normal/hover choices and keyboard focus",
+        "phone choice fits viewport",
+        "keyboard Client sign-in keeps intended event and never loads shared recap",
+        "explicit attendee continuation preserves parameters and survives reload, without executing gameplay",
+        "client selection uses existing scoped download recovery and honest missing metrics"
+      ],
+      "colors": [
+        {
+          "name": "Client sign-in",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(147, 51, 234)",
+          "ratio": 5.381521681093853
+        },
+        {
+          "name": "Client sign-in hover",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(126, 34, 206)",
+          "ratio": 6.983283814899468
+        },
+        {
+          "name": "Attendee",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(30, 41, 59)",
+          "ratio": 14.628718079350337
+        },
+        {
+          "name": "Attendee hover",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(51, 65, 85)",
+          "ratio": 10.35474573184942
+        }
+      ],
+      "externalRequests": []
+    }
+  },
+  "scope_verification": {
+    "one_production_component_one_test": true,
+    "app_shared_recap_registry_guard_button_bytes_unchanged": true,
+    "gameplay_host_database_unchanged": true,
+    "candidate_clean": true,
+    "published_live_verified": true,
+    "clean_after_documentation": true,
+    "only_docs_after_tested_runtime": true,
+    "final_live_manifest_matches": true
+  },
+  "controls": {
+    "live_config_hash": "23b51ca78390989a6b4688d82044e10d",
+    "outbound": "off",
+    "reddit": "off/unapproved",
+    "google_ads_write": false,
+    "meta_ads_write": false,
+    "ad_monitor": false,
+    "stripe": "simulated; no calls"
+  },
+  "cleanup": {
+    "qa_events": 0,
+    "qa_account": {
+      "role": "client",
+      "client_id": "e774783d-1f4b-4205-a41a-2879faa63cfe",
+      "portal_role": "organizer"
+    },
+    "qa_players": 0,
+    "config_hash": "23b51ca78390989a6b4688d82044e10d",
+    "qa_feedback": 0,
+    "qa_sessions": 0,
+    "off_controls": {
+      "outbound_mode": "off",
+      "nurture_enabled": false,
+      "prospecting_enabled": false,
+      "meta_ads_write_enabled": false,
+      "google_ads_write_enabled": false,
+      "advertising_master_enabled": false,
+      "advertising_safety_monitor_enabled": false,
+      "organic_reddit_commercial_approval_confirmed": false
+    },
+    "qa_attendees": 0,
+    "qa_email_queue": 0,
+    "qa_communications": 0,
+    "qa_host_assignments": 0,
+    "all_passed": true,
+    "temporary_login_link_removed": true
+  },
+  "limits": [
+    "Choice applies to browser-only signed-out guests with no audience marker/server attendee session. Existing anonymous attendee identities retain their prior route; an explicit client link or Client Portal sign-in switches that audience.",
+    "No actual email delivered: real OTP request intercepted/aborted; a no-email provider link used its exact callback. Successful provider/recap responses were real.",
+    "Live attendee continuation href inspected only; actual continuation/session preservation uses local/unit markers, with no gameplay or Host UI run.",
+    "No actual game results, real payment or autonomous outbound execution tested. Existing contact/RLS checks remain required."
+  ],
+  "live_manifest": {
+    "source_sha": "c602cb84ab62bd61888fb6ecf9245325b8cea1f2",
+    "runtime_fingerprint": "9cd6785f879ed4dfedef13927535a825e808659438d89656199459c35e9e61e2",
+    "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+    "features": {
+      "private_chat": true,
+      "hype": true,
+      "player_identity": true,
+      "host_music": true,
+      "broadcast_holding": true
+    }
+  },
+  "live_anonymous": {
+    "checks": [
+      "fresh signed-out browser-only guest reaches choice without downloading shared recap or requesting private recap data",
+      "attendee continuation preserves the original event path/id; inspected only, no gameplay loaded",
+      "choice text contrast and visible keyboard focus pass",
+      "phone entry screen fits viewport",
+      "keyboard Client sign-in retains exact event-specific next",
+      "both unmarked ID forms and expired-link Client sign-in guidance preserve intended event",
+      "real sign-in form requests exact client recap callback; OTP request aborted before transmission"
+    ],
+    "otpRequestsIntercepted": 1,
+    "unexpectedWrites": [],
+    "sharedRecapRequests": 0,
+    "recapRequestsBeforeSignIn": 0,
+    "colors": [
+      {
+        "name": "Client sign-in",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(147, 51, 234)",
+        "ratio": 5.381521681093853
+      },
+      {
+        "name": "Client sign-in hover",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(126, 34, 206)",
+        "ratio": 6.983283814899468
+      },
+      {
+        "name": "Attendee",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(30, 41, 59)",
+        "ratio": 14.628718079350337
+      },
+      {
+        "name": "Attendee hover",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(51, 65, 85)",
+        "ratio": 10.35474573184942
+      }
+    ],
+    "successfulResponsesMocked": false,
+    "capturedRedirectTo": "https://teamtastic.games/ClientPortal?view=recap&eventId=f0001127-7740-4000-8000-000000000001&audience=client",
+    "passed": true
+  },
+  "live_client": {
+    "scope": "Published client portal, existing ordinary client and one labelled completed-event input; no game was played",
+    "successfulResponsesMocked": false,
+    "checks": [
+      "real no-email provider callback returns directly to exact protected client recap from actual sign-in redirect target",
+      "four signed-in older URL forms/precedence select the same real authorized event",
+      "case-insensitive older client route selects protected recap",
+      "old client link redirects before module fetch; rejected download shows recovery controls; explicit Reload recovers on real RPC",
+      "fully loaded real client recap fits phone viewport",
+      "missing event ID shows unavailable guidance without fake results",
+      "Back to client portal returns to own QA event",
+      "QA client UI logout completes"
+    ],
+    "colors": [],
+    "blockedMutations": [],
+    "blockedDiagnostics": [
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/record_live_event_metric",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/record_live_event_metric",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/record_live_event_metric",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/record_live_event_metric",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/record_live_event_metric",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/record_live_event_metric",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/record_live_event_metric",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/record_live_event_metric",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records"
+    ],
+    "blockedThirdParty": [],
+    "readRpcSuccess": 7,
+    "callbackDestination": "/ClientPortal?view=recap&eventId=f0001127-7740-4000-8000-000000000001&audience=client",
+    "passed": true
+  },
+  "deployment_id": "dpl_3eK8xyZ7qccJwrWVQP4pqt98C4yi",
+  "documentation_commit": "1aa549aa99619c7365170ef909213077a3b7c497"
+}

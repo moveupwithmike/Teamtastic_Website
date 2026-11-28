@@ -1,0 +1,114 @@
+{
+  "module": "M43 Repeat bookings and loyalty",
+  "status": "Working",
+  "date": "2026-11-26",
+  "commit": "28ec9aeb6a87cf30cf21799870a71a201e6090f7",
+  "published": true,
+  "repairs": [
+    "saved package load errors now show Retry instead of a false empty list",
+    "saved package uses portal attendee_count and maps game formats to supported request types while preserving the preference in notes",
+    "booking wizard reopens at step one; rejects invalid participant count/contact email; locks submission and Back/close while saving; retains review after failed save",
+    "successful request remains successful even if list refresh fails",
+    "calendar uses local calendar dates, supports fractional durations and minutes, resets stale time on date change, and clarifies staff must confirm availability",
+    "draft copies lock their form during save and explicitly identify browser timezone and draft/payment/availability limits",
+    "loyalty ignores dated drafts as upcoming confirmed events and does not use creation dates as completed-event dates",
+    "recommendation errors offer Retry"
+  ],
+  "tests": {
+    "old_code_failures": 6,
+    "old_code_passes": 14,
+    "client_tests_passed": 215,
+    "client_test_files": 46,
+    "boundary": "passed",
+    "lint_errors": 0,
+    "lint_warnings": 4,
+    "build": "passed"
+  },
+  "connected": {
+    "all_test_data_rolled_back": true,
+    "duplicate_draft_and_new_codes": true,
+    "no_players_host_attendees_feedback_copied": true,
+    "organizer_save_read_remove": true,
+    "outsider_access_denied": true,
+    "past_date_rejected": true,
+    "repeat_request": true,
+    "viewer_write_denied": true
+  },
+  "cleanup": {
+    "events": 0,
+    "packages": 0,
+    "requests": 0,
+    "sessions": 0,
+    "queued_email": 0,
+    "rebooking_eligibilities": 0,
+    "removed_events": 2,
+    "removed_packages": 1,
+    "removed_requests": 1,
+    "removed_snapshots": 0,
+    "contact_user_id": "d4bfd73d-7a6a-47d6-a450-0733844e5965",
+    "contact_role": "organizer",
+    "config_hash": "23b51ca78390989a6b4688d82044e10d",
+    "config_hash_unchanged": true,
+    "outbound_mode": "off",
+    "prospecting": false,
+    "phase4_email": false,
+    "nurture": false,
+    "followups": false,
+    "reddit": false,
+    "ads": false,
+    "sender_schedule_active": false,
+    "empty_qa_account_retained": true,
+    "emails_sent": 0,
+    "stripe_calls": 0
+  },
+  "stripe_calls": 0,
+  "emails_sent": 0,
+  "gameplay_host_source_changed": false,
+  "loyalty_scope": "Completed-event recognition and repeat-event prompts; no monetary discount, points wallet or credit redemption exists in this module.",
+  "limitations": [
+    "Loyalty here is completed-event recognition, not a monetary reward/discount or credit redemption program.",
+    "Requests and draft copies need staff confirmation; no live Stripe, inventory reservation, host assignment or gameplay delivery is certified.",
+    "Malformed/error-response and in-flight repeated-click branches retain regression-test proof; live save failure/retry was exercised with QA-only access removal/restoration.",
+    "Previously recorded connected organizer/viewer/outsider checks used a rollback transaction."
+  ],
+  "tested_manifest": {
+    "source_sha": "28ec9aeb6a87cf30cf21799870a71a201e6090f7",
+    "runtime_fingerprint": "9da339fc647bf4278b8cafb17d95c7e4c7c37f0620bc0ed18ed40d8bd5d75f45",
+    "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+    "features": {
+      "private_chat": true,
+      "hype": true,
+      "player_identity": true,
+      "host_music": true,
+      "broadcast_holding": true
+    }
+  },
+  "owner_approved": true,
+  "production_manifest": {
+    "source_sha": "28ec9aeb6a87cf30cf21799870a71a201e6090f7",
+    "runtime_fingerprint": "9da339fc647bf4278b8cafb17d95c7e4c7c37f0620bc0ed18ed40d8bd5d75f45",
+    "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+    "features": {
+      "private_chat": true,
+      "hype": true,
+      "player_identity": true,
+      "host_music": true,
+      "broadcast_holding": true
+    }
+  },
+  "live_checks": [
+    "Existing ordinary client signed in without sending email",
+    "Saved completed QA event as a package; displayed 24 participants",
+    "Book again prefilled title and 24 participants; mapped trivia to Team Building and preserved format preference in notes",
+    "Changing December 16 to December 17 cleared old time and blocked Next until a new time was selected",
+    "Review and database both show 2026-12-17 09:00, 24 participants and two hours; request is not converted/paid/reserved",
+    "Temporary QA-only contact unlink caused honest save refusal and retained the complete review; restored original contact association/role and resubmitted once successfully",
+    "Reopening Book again returned to Step 1",
+    "One completed event unlocked milestone 1, 33% progress toward milestone 3 and two events remaining",
+    "Draft copy created once: 2030-12-16 14:00 America/New_York saved as 19:00 UTC, status draft, 24 expected attendees, no host/players/attendees/jobs/feedback/communications",
+    "A dated draft did not count as a confirmed upcoming event in loyalty; repeat-event prompt remained",
+    "Five published recommendations loaded; Plan this format opened the selected-format request at Step 1; cancelled without saving",
+    "Disposable two events, one package and one unconverted request removed; portal showed empty events/package lists",
+    "Signed out, protected portal redirected to login, final session count zero"
+  ]
+}

@@ -1,0 +1,116 @@
+
+> temp_next_app@0.1.0 test
+> vitest run --run src/lib/server/office/advertising-preflight.test.js
+
+(node:20267) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website
+
+ ❯ src/lib/server/office/advertising-preflight.test.js (14 tests | 13 failed) 29ms
+   × blocks unsafe Google owner before mutations 20ms
+   × blocks unsafe Google currency before mutations 1ms
+   × blocks unsafe Google timezone before mutations 1ms
+   × blocks unsafe Google budget before mutations 1ms
+   × blocks unsafe Google shared before mutations 1ms
+   × blocks unsafe Google refs before mutations 0ms
+   × blocks unsafe Google cap before mutations 0ms
+   × does not accept unconfirmed Google receipt 0ms
+   × does not accept unconfirmed Google partial 0ms
+   × blocks invalid activation budget 0 without requests 1ms
+   × blocks invalid activation budget -1 without requests 0ms
+   × blocks invalid activation budget NaN without requests 0ms
+   × blocks invalid activation budget 1000.5 without requests 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/server/office/advertising-preflight.test.js > blocks unsafe Google owner before mutations
+ FAIL  src/lib/server/office/advertising-preflight.test.js > blocks unsafe Google currency before mutations
+ FAIL  src/lib/server/office/advertising-preflight.test.js > blocks unsafe Google timezone before mutations
+ FAIL  src/lib/server/office/advertising-preflight.test.js > blocks unsafe Google budget before mutations
+ FAIL  src/lib/server/office/advertising-preflight.test.js > blocks unsafe Google shared before mutations
+ FAIL  src/lib/server/office/advertising-preflight.test.js > blocks unsafe Google refs before mutations
+ FAIL  src/lib/server/office/advertising-preflight.test.js > blocks unsafe Google cap before mutations
+AssertionError: promise resolved "{ platform: 'google_ads', …(2) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "campaign_id": "222",
++   "platform": "google_ads",
++   "status": "active",
+  }
+
+ ❯ src/lib/server/office/advertising-preflight.test.js:18:102
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  src/lib/server/office/advertising-preflight.test.js > does not accept unconfirmed Google receipt
+ FAIL  src/lib/server/office/advertising-preflight.test.js > does not accept unconfirmed Google partial
+AssertionError: promise resolved "{ platform: 'google_ads', …(2) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "campaign_id": "222",
++   "platform": "google_ads",
++   "status": "paused",
+  }
+
+ ❯ src/lib/server/office/advertising-preflight.test.js:20:163
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  src/lib/server/office/advertising-preflight.test.js > blocks invalid activation budget 0 without requests
+ FAIL  src/lib/server/office/advertising-preflight.test.js > blocks invalid activation budget -1 without requests
+ FAIL  src/lib/server/office/advertising-preflight.test.js > blocks invalid activation budget NaN without requests
+ FAIL  src/lib/server/office/advertising-preflight.test.js > blocks invalid activation budget 1000.5 without requests
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      "https://oauth2.googleapis.com/token",
+      Object {
+        "body": URLSearchParams {},
+        "headers": Object {
+          "content-type": "application/x-www-form-urlencoded",
+        },
+        "method": "POST",
+        "signal": AbortSignal {
+          Symbol(kEvents): undefined,
+          Symbol(events.maxEventTargetListeners): 0,
+          Symbol(events.maxEventTargetListenersWarned): false,
+          Symbol(kHandlers): undefined,
+          Symbol(kAborted): false,
+          Symbol(kReason): undefined,
+          Symbol(kComposite): false,
+          Symbol(kTimeout): true,
+        },
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ src/lib/server/office/advertising-preflight.test.js:22:245
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed | 1 passed (14)
+   Start at  15:45:22
+   Duration  435ms (transform 29ms, setup 273ms, import 29ms, tests 29ms, environment 0ms)
+

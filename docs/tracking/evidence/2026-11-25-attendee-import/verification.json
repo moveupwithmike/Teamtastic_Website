@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-25",
+  "scope": "Only client-facing attendee import/list code",
+  "source_sha": "4501c02ceba479fd7fd5cdd914b7024d1c7a02e7",
+  "base_main": "62f023d67152ba91176859ae1899909a6a892a84",
+  "worktree": "/private/tmp/eddy-client-recap-main",
+  "changed_files": [
+    "src/components/client/ClientAttendeeManager.jsx",
+    "src/components/client/ClientAttendeeManager.test.jsx",
+    "src/components/client/attendeeImport.js",
+    "src/components/client/attendeeImport.test.js"
+  ],
+  "tests": {
+    "baseline_failures": 7,
+    "final_passed": 61,
+    "files": 7,
+    "lint_errors": 0,
+    "lint_warnings": [
+      "ClientAttendeeManager complexity 25; configured advisory maximum 20"
+    ],
+    "boundary": "passed",
+    "architecture_merge": "passed, local layers only",
+    "production_build": "passed"
+  },
+  "publication": "Published; exact live source/runtime fingerprint, backend and retained-feature markers verified",
+  "controls": {
+    "reddit": false,
+    "nurture": false,
+    "followups": false,
+    "advertising": false,
+    "prospecting": false,
+    "outbound_mode": "off",
+    "meta_ad_writes": false,
+    "google_ad_writes": false,
+    "ad_safety_monitor": false
+  },
+  "live_attendees_created": 0,
+  "invitations_sent": 0,
+  "backend_changed": false,
+  "gameplay_or_host_changed": false,
+  "stripe_called": false,
+  "remaining": [
+    "Ordinary-client signed-in recap check: no current session available; requested user sign-in without requesting credentials",
+    "Controlled live attendee import and server-side cross-client denial not performed; positive saving/context-change tests mocked"
+  ],
+  "status": "Partial",
+  "live_manifest": {
+    "source_sha": "4501c02ceba479fd7fd5cdd914b7024d1c7a02e7",
+    "runtime_fingerprint": "a2c324ab4066883744f19aac4a2a7ea0325f9d4bb1340a05e9adffc97219e017",
+    "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+    "features": {
+      "private_chat": true,
+      "hype": true,
+      "player_identity": true,
+      "host_music": true,
+      "broadcast_holding": true
+    }
+  }
+}

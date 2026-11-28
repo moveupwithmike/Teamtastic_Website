@@ -1,0 +1,102 @@
+--- before/ingest-gmail-replies/handler.ts
++++ after/ingest-gmail-replies/handler.ts
+@@ -129,8 +129,28 @@
+   return response.json();
+ }
+ 
+-type Dependencies = { createClient: typeof serviceClient; fetcher: typeof fetch; authorize: typeof authorizeWebhook; serviceAuthorized: typeof authorizeServiceRole };
++type Dependencies = { createClient: typeof serviceClient; fetcher: typeof fetch; authorize: typeof authorizeWebhook; serviceAuthorized: typeof authorizeServiceRole; sleep?: (milliseconds: number) => Promise<void> };
+ const defaults: Dependencies = { createClient: serviceClient, fetcher: fetch, authorize: authorizeWebhook, serviceAuthorized: authorizeServiceRole };
++async function refreshAccessToken(clientId: string, clientSecret: string, refreshToken: string, dependencies: Dependencies): Promise<string> {
++  const pause = dependencies.sleep || ((milliseconds: number) => new Promise<void>(resolve => setTimeout(resolve, milliseconds)));
++  for (let attempt = 0; attempt < 3; attempt++) {
++    const response = await dependencies.fetcher("https://oauth2.googleapis.com/token", {
++      method: "POST",
++      headers: { "Content-Type": "application/x-www-form-urlencoded" },
++      body: new URLSearchParams({ client_id: clientId, client_secret: clientSecret, refresh_token: refreshToken, grant_type: "refresh_token" }),
++      signal: AbortSignal.timeout(15_000),
++    });
++    const data = await response.json().catch(() => ({}));
++    if (response.ok && typeof data.access_token === "string" && data.access_token) return data.access_token;
++    // Retry temporary provider failures only. Invalid grants require operator recovery.
++    if (attempt < 2 && [500, 502, 503, 504].includes(response.status)) {
++      await pause(250 * (attempt + 1));
++      continue;
++    }
++    throw new Error(`Google OAuth HTTP ${response.status}: ${data.error || "access_token_missing"}`);
++  }
++  throw new Error("Google OAuth retry limit reached");
++}
+ function checked<T>(r: {data:T;error:unknown}): T { if(r.error) throw new Error(errorText(r.error)); return r.data; }
+ export function replyText(body: string) {
+   return body.split(/\nOn [^\n]+wrote:|\n-{2,}\s*Original Message\s*-{2,}|\nFrom: [^\n]+\nSent:/i)[0].split("\n").filter(line=>!/^\s*>/.test(line)).join("\n").trim();
+@@ -156,33 +176,19 @@
+   const clientSecret = Deno.env.get("GMAIL_CLIENT_SECRET");
+   const refreshToken = Deno.env.get("GMAIL_REFRESH_TOKEN");
+   if (!clientId || !clientSecret || !refreshToken) {
+-    await supabase.from("mailbox_sync_state").update({
++    if (MAILBOX !== "unverified") await supabase.from("mailbox_sync_state").upsert({
++      mailbox: MAILBOX, provider: "gmail",
+       status: "not_configured",
+       last_error: "Gmail OAuth secrets are incomplete",
+-    }).eq("mailbox", MAILBOX);
++    }, { onConflict: "mailbox" });
++    await supabase.from("agent_log").insert({ agent_name: "gmail-reply-ingestion", action: "poll_inbox", outcome: "failed", error: "Gmail OAuth secrets are incomplete", decision: { mailbox: MAILBOX } });
+     return new Response("Gmail OAuth is not configured", { status: 503 });
+   }
+ 
+-  await supabase.from("mailbox_sync_state").update({ status: "syncing", last_error: null }).eq("mailbox", MAILBOX);
+-
+   try {
+-    const tokenResponse = await dependencies.fetcher("https://oauth2.googleapis.com/token", {
+-      method: "POST",
+-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+-      body: new URLSearchParams({
+-        client_id: clientId,
+-        client_secret: clientSecret,
+-        refresh_token: refreshToken,
+-        grant_type: "refresh_token",
+-      }),
+-      signal: AbortSignal.timeout(15_000),
+-    });
+-    const tokenData = await tokenResponse.json();
+-    if (!tokenResponse.ok || !tokenData.access_token) {
+-      throw new Error(`Google OAuth HTTP ${tokenResponse.status}: ${tokenData.error || "access_token_missing"}`);
+-    }
+-
+-    const profile = await gmailFetch("profile", tokenData.access_token, dependencies.fetcher);
++    const accessToken = await refreshAccessToken(clientId, clientSecret, refreshToken, dependencies);
++
++    const profile = await gmailFetch("profile", accessToken, dependencies.fetcher);
+     if (!profile.emailAddress) throw new Error("Gmail profile identity missing");
+     if (MAILBOX!=="unverified" && MAILBOX!==profile.emailAddress.toLowerCase()) throw new Error("Gmail mailbox identity mismatch");
+     MAILBOX=profile.emailAddress.toLowerCase();
+@@ -192,7 +198,7 @@
+     const scanQuery=previousMeta.next_page_token && previousMeta.scan_query ? previousMeta.scan_query : `after:${Math.floor(since/1000)} -in:spam -in:trash -from:${MAILBOX}`;
+     const page=previousMeta.next_page_token ? `&pageToken=${encodeURIComponent(previousMeta.next_page_token)}` : "";
+     checked(await supabase.from("mailbox_sync_state").upsert({mailbox:MAILBOX,provider:"gmail",status:"syncing",last_error:null},{onConflict:"mailbox"}));
+-    const listing = await gmailFetch(`messages?maxResults=50&q=${encodeURIComponent(scanQuery)}${page}`,tokenData.access_token,dependencies.fetcher);
++    const listing = await gmailFetch(`messages?maxResults=50&q=${encodeURIComponent(scanQuery)}${page}`,accessToken,dependencies.fetcher);
+     const summaries: Array<{ id: string }> = listing.messages || [];
+     const fullMessages: GmailMessage[] = [];
+     for (const summary of summaries) {
+@@ -203,7 +209,7 @@
+         .eq("provider_message_id", summary.id)
+         .maybeSingle();
+       if (existingError) throw existingError;
+-      if (!existing) fullMessages.push(await gmailFetch(`messages/${summary.id}?format=full`, tokenData.access_token, dependencies.fetcher));
++      if (!existing) fullMessages.push(await gmailFetch(`messages/${summary.id}?format=full`, accessToken, dependencies.fetcher));
+     }
+     fullMessages.sort((a, b) => Number(a.internalDate || 0) - Number(b.internalDate || 0));
+ 
+@@ -319,7 +325,9 @@
+     return Response.json({ processed: summaries.length, inserted, skipped_automated: skippedAutomated, skipped_unmatched: skippedUnmatched });
+   } catch (error) {
+     const message = errorText(error).slice(0, 1000);
+-    await supabase.from("mailbox_sync_state").upsert({
++    // Before Google confirms identity there is no mailbox checkpoint to update.
++    // Keep pre-identity failures in the agent log, never a fictitious mailbox row.
++    if (MAILBOX !== "unverified") await supabase.from("mailbox_sync_state").upsert({
+       mailbox: MAILBOX, provider:"gmail", status: "error",
+       last_error: message,
+     },{onConflict:"mailbox"});

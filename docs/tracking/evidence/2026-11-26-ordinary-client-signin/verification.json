@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-26",
+  "scope": "Fresh ordinary-client browser sign-in and tenant access; no code/deployment changes",
+  "account": {
+    "email": "accendollc+eddy-client-1126@gmail.com",
+    "client_name": "EDDY QA — Ordinary Client",
+    "client_id": "e774783d-1f4b-4205-a41a-2879faa63cfe",
+    "contact_id": "612b8972-6e4f-4d15-8b71-459c91b9a389",
+    "user_id": "d4bfd73d-7a6a-47d6-a450-0733844e5965",
+    "role": "client",
+    "portal_role": "organizer",
+    "classification": "test_qa"
+  },
+  "passed": [
+    "Separate in-app browser began unauthenticated at client login; owner Chrome session was not used for client proof",
+    "Initial passwordless account-confirmation email received in owned Gmail alias and followed in isolated browser; verified client contact automatically claimed",
+    "Ordinary client portal loaded, displayed its own test event and survived reload",
+    "Expanded navigation did not show Admin Panel; gameplay and host pages were not opened",
+    "Logout worked; reopening ClientPortal required login",
+    "Normal production Send Magic Link page requested the alias email; fresh received link signed in again to the correct ordinary-client portal",
+    "Own event recap loaded through the visible View results link",
+    "A direct link to another client’s controlled event returned the generic recap-unavailable error without exposing the foreign title or results",
+    "Final logout returned to login, reopening the protected portal stayed blocked, and database confirms zero remaining test-user auth sessions",
+    "Two temporary completed event fixtures removed; labelled empty test client/contact/account retained"
+  ],
+  "emails": {
+    "count": 2,
+    "recipient": "accendollc+eddy-client-1126@gmail.com",
+    "messages": [
+      {
+        "id": "1a2189e5a4fe6b29",
+        "subject": "Confirm Your Signup"
+      },
+      {
+        "id": "1a218a9cdc78b773",
+        "subject": "Your Magic Link"
+      }
+    ],
+    "marketing_sent": 0
+  },
+  "final": {
+    "controls": {
+      "ads": false,
+      "email": false,
+      "reddit": false,
+      "nurture": false,
+      "outbound": "off",
+      "followups": false,
+      "meta_write": false,
+      "prospecting": false,
+      "google_write": false
+    },
+    "test_account": {
+      "id": "d4bfd73d-7a6a-47d6-a450-0733844e5965",
+      "role": "client",
+      "email": "accendollc+eddy-client-1126@gmail.com",
+      "client_id": "e774783d-1f4b-4205-a41a-2879faa63cfe",
+      "confirmed": true,
+      "portal_role": "organizer",
+      "contact_bound": true,
+      "remaining_auth_sessions": 0
+    },
+    "fixture_events": 0,
+    "preserved_roles": [
+      {
+        "role": "host",
+        "email": "accendollc+eddy-intake-1121@gmail.com"
+      },
+      {
+        "role": "admin",
+        "email": "accendollc@gmail.com"
+      }
+    ]
+  },
+  "limits": [
+    "New test identity provisioning used the standard passwordless account creation API; the second sign-in was requested from the real production client login UI.",
+    "No new full gameplay, real Stripe checkout or client approval/branding/feedback/rebooking test is implied.",
+    "Temporary sign-in links were kept only long enough for navigation and removed; no token or password is saved in this evidence."
+  ],
+  "recovery": "Chrome control timed out; used Gmail connector to read only the owned test emails and continued all actual sign-in/browser checks through CUA in the isolated in-app browser.",
+  "stripe_api_calls": 0,
+  "backend_schema_changed": false,
+  "gameplay_or_host_code_changed": false,
+  "outbound_controls_changed": false,
+  "status": "Passed"
+}

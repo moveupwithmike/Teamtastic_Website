@@ -1,5 +1,7 @@
 # 13 — Outbound Automation Pipeline
 
+> **November 21 production update:** The hosted corporate pilot uses campaign-specific targeting, 30 candidates, 25 total enrichment attempts and five per day. Discovery/enrichment/drafting chain after owner activation without enabling sending. Each exact message requires human review. Sending uses atomic claims, five messages per weekday, current provider checks, postal/opt-out requirements, final certification and reply/booking/customer stops. Stale claims are held for reconciliation. Runtime/campaign/email helpers are shared. Older descriptions below are historical where they conflict; the [current launch runbook](../EDDY_HOSTED_CAMPAIGN_LAUNCH.md) documents the authoritative controls, cron additions and activation state. Research and cold outreach remain off.
+
 > **August 23, 2026 launch-hardening note:** Production scheduling is active,
 > while sending remains gated by `system_config` and the controlled activation
 > workflow. Launch readiness now blocks on unresolved high/critical incidents,
@@ -70,3 +72,21 @@ Classic OAuth2 refresh-token flow against a single mailbox — **polling**, not 
 5. **`signal_sources.enabled` is an independent, easy-to-forget kill switch** not visible from `system_config` — flipping the system-wide research flag on is insufficient by itself.
 6. **Blanket rollback on enrichment failure** resets every in-flight `apollo` row to `pending`, not just the failing run's rows.
 7. **No advisory lock on `send-approved-outreach`'s draft selection** — a real (if narrow) double-send race under concurrent invocation, distinct from the daily-cap counter, which is race-safe.
+
+
+## November 21, 2026 — Eddie sales workspace
+
+Campaign settings, reviewed event evidence, AI outreach drafts, and campaign-level review extend the existing launch controls. Pending research-contact drafts can be reviewed in `/office/campaigns`; the existing approval and sender gates remain authoritative. The event collector tags company activity without claiming purchase intent. Industry keywords and domain exclusions extend the selected audience. See [Eddie sales workspace](25-Eddie-Sales-Workspace.md) for implementation, limitations and deployment requirements.
+
+
+## November 21, 2026 — bounded remote-employer pilot
+
+At the owner's request, the existing hosted corporate game-show campaign was narrowed to HR/People Operations leaders at remote employers, U.S. headquarters and 25–500 employees. Discovery worker v29 adds Apollo's documented `q_organization_domains_list[]` filter from the campaign's optional `targeting.organization_domains`. Existing campaigns without that field keep their prior search behavior. The shortlist was verified using company-published work-model evidence for Buffer, Help Scout, Close, Customer.io and Hubstaff. No purchasing intent was inferred from remote status. The domain filter passed the six campaign research tests and Edge type/lint checks.
+
+The bounded run used five discovered candidates and five enrichment attempts: four verified work-email contacts at two employers; one candidate failed fit/work-domain verification and was excluded. Four evidence-grounded draft emails are saved in `review`. Customer.io's three contacts are alternatives (People/Culture primary, People Operations alternative, HR systems referral), not an instruction to contact all three. Help Scout provides a second-employer People-leadership contact. Existing default template drafts were replaced without approving or sending them.
+
+Campaign: `/office/campaigns?id=2db3bb98-3d4d-4156-bd22-5d0b639bae37`. Sourcing and enrichment were paused after completion. Prospecting remains disabled, outbound mode off, sequence follow-ups disabled, and both cold sender/follow-up cron jobs inactive. No inquiries, outbound messages, or production-classified buyers were created by the research run. The campaign authorization audit records the owner's research/drafting instruction; it does not claim owner review of email wording or permission to publish marketing assets. No further sourcing or sending is scheduled for this batch.
+
+### November 22, 2026: control repairs, outbound remains off
+
+The legacy lead-email worker now uses the same central eligibility, suppression, reservation and cap controls as the current pipeline. Manual nudges cannot bypass nurture being off. The marketing schema repair does not install or activate a sending schedule. Live checks retain `prospecting_enabled=false`, `outbound_mode=off`, `phase4_email_enabled=false`, `sequence_followups_enabled=false`, and `nurture_enabled=false`. Social/ad writes and the new review-only generator/autopilot switches are also off. See the module assessment repair follow-up for evidence and remaining external-journey checks.

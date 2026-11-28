@@ -1,0 +1,15 @@
+
+> temp_next_app@0.1.0 test
+> vitest run src/lib/server/office/advertising-controls.test.js src/lib/server/office/eddie.test.js
+
+(node:17448) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website
+
+
+ Test Files  2 passed (2)
+      Tests  42 passed (42)
+   Start at  10:15:18
+   Duration  670ms (transform 161ms, setup 339ms, import 99ms, tests 382ms, environment 0ms)
+

@@ -1,0 +1,33 @@
+--- before/collect-phase3-signals/handler.ts
++++ after/collect-phase3-signals/handler.ts
+@@ -42,7 +42,8 @@
+ // A signal must be about the company, not merely mention it somewhere in the
+ // body. Requiring the name in the headline is the deterministic proxy for that.
+ function titleMentionsCompany(title: string, companyName: string) {
+-  return normalizeTitle(title).includes(normalizeTitle(companyName));
++  const company = normalizeTitle(companyName);
++  return company.length >= 3 && (` ${normalizeTitle(title)} `).includes(` ${company} `);
+ }
+ 
+ async function fingerprint(value: string) {
+@@ -171,9 +172,10 @@
+           if (inserted) created++;
+           else duplicates++;
+         }
+-        await supabase.from("companies").update({
++        const checkpoint = await supabase.from("companies").update({
+           metadata: { ...(company.metadata || {}), signal_checked_at: new Date().toISOString() },
+-        }).eq("id", company.id);
++        }).eq("id", company.id).select("id").single();
++        if (checkpoint.error || !checkpoint.data) throw new Error("news_company_checkpoint_failed");
+         companiesCompleted++;
+       } catch (error) {
+         if (error instanceof NewsBudgetReached) {
+@@ -214,6 +216,7 @@
+       agent_name: "phase3-signal-collector",
+       action: "collect_public_news_signals",
+       outcome: failures.length > 0 ? "failed" : "completed",
++      error: failures.length ? failures.map(item => item.error).join("; ").slice(0, 1000) : null,
+       decision: { configured_company_limit: companyLimit, companies_attempted: companiesChecked, companies_completed: companiesCompleted, stop_reason: stopReason, wall_time_budget_ms: RUN_BUDGET_MS, discovered, created, duplicates, irrelevant, failed_companies: failures.length, rate_limited: rateLimited, retry_at: retryAt, send_enabled: false },
+     });
+     if(auditReceipt.error) throw new Error("news_audit_receipt_failed");

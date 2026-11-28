@@ -1,0 +1,17 @@
+{
+  "baseline_deployment": "dpl_E7BdLuB4FW2k73yySER848wWhBJi",
+  "source_baseline": "/private/tmp/eddy-scheduler-release",
+  "candidate": "/private/tmp/eddy-brand-drafts-release",
+  "changed_source_and_tests": [
+    "src/app/office/(private)/distribution/page.js",
+    "src/app/office/(private)/distribution/page.test.jsx",
+    "src/lib/server/office/social-voice.test.js",
+    "src/lib/server/office/social-desk.js",
+    "src/lib/server/office/social-generator.test.js",
+    "src/lib/server/office/brand-organic-journey.test.js",
+    "src/lib/server/office/social-generator.js",
+    "src/lib/server/office/social-voice.js"
+  ],
+  "production_files": 4,
+  "source_changes_only_expected": true
+}

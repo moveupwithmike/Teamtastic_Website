@@ -1,0 +1,32 @@
+[
+  {
+    "public_function": "collect_production_incidents()",
+    "internal_function": "automation.collect_production_incidents()",
+    "wrapper_allowed": true,
+    "internal_allowed": false
+  },
+  {
+    "public_function": "escalate_holiday_sla()",
+    "internal_function": "automation.escalate_holiday_sla()",
+    "wrapper_allowed": true,
+    "internal_allowed": false
+  },
+  {
+    "public_function": "prepare_daily_growth_agenda(date)",
+    "internal_function": "automation.prepare_daily_growth_agenda(date)",
+    "wrapper_allowed": true,
+    "internal_allowed": false
+  },
+  {
+    "public_function": "prepare_distribution_queue(date)",
+    "internal_function": "automation.prepare_distribution_queue(date)",
+    "wrapper_allowed": true,
+    "internal_allowed": false
+  },
+  {
+    "public_function": "prepare_growth_experiment_queue()",
+    "internal_function": "automation.prepare_growth_experiment_queue()",
+    "wrapper_allowed": true,
+    "internal_allowed": false
+  }
+]

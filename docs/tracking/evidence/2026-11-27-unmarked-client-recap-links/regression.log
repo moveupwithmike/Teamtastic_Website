@@ -1,0 +1,41 @@
+
+ RUN  v4.1.11 /private/tmp/eddy-recap-loading-fix
+
+(node:48164) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:48168) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:48178) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:48179) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TypeError: Failed to fetch dynamically imported module: private-asset-url
+    at /private/tmp/eddy-recap-loading-fix/src/components/client/ClientRecapView.test.jsx:29:38
+    at /Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/react/dist/act-compat.js:47:24
+    at act (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react/cjs/react.development.js:2512:16)
+    at Proxy.<anonymous> (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/react/dist/act-compat.js:46:25)
+    at /private/tmp/eddy-recap-loading-fix/src/components/client/ClientRecapView.test.jsx:29:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+TypeError: Failed to fetch dynamically imported module: private-asset-url
+    at /private/tmp/eddy-recap-loading-fix/src/components/client/ClientRecapView.test.jsx:29:38
+    at /Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/react/dist/act-compat.js:47:24
+    at act (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react/cjs/react.development.js:2512:16)
+    at Proxy.<anonymous> (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/react/dist/act-compat.js:46:25)
+    at /private/tmp/eddy-recap-loading-fix/src/components/client/ClientRecapView.test.jsx:29:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+(node:48190) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  49 passed (49)
+      Tests  273 passed (273)
+   Start at  18:22:10
+   Duration  17.79s (transform 796ms, setup 2.45s, import 8.78s, tests 8.96s, environment 11.52s)
+

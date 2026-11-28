@@ -58,10 +58,25 @@ export async function authorizeWebhook(request: Request, secretName: string) {
 }
 
 export async function authorizeServiceRole(request: Request) {
-  const expected = resolveInjectedSecretKey();
   const provided = request.headers.get("apikey")
     || request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
-  return Boolean(expected && provided && await timingSafeEqual(provided, expected));
+  if (!provided) return false;
+  // Named backend keys have the same service authority. The website can use
+  // its own named key while the Edge client selects the default key. Once
+  // modern keys exist, never re-admit the retired legacy JWT as a fallback.
+  let expectedKeys: string[] = [];
+  try {
+    const named: unknown = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
+    if (named && typeof named === "object" && !Array.isArray(named)) {
+      expectedKeys = Object.values(named).filter((v): v is string => typeof v === "string" && Boolean(v.trim())).map((v) => v.trim());
+    }
+  } catch { return false; }
+  if (!expectedKeys.length) {
+    const legacy = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")?.trim();
+    if (legacy) expectedKeys.push(legacy);
+  }
+  for (const expected of expectedKeys) if (await timingSafeEqual(provided, expected)) return true;
+  return false;
 }
 
 export function errorText(error: unknown) {

@@ -1,0 +1,70 @@
+{
+  "scope": "Website-only code, deployed-source simulations and rollback-only database tests; no live provider lookup/send/ad operation",
+  "operating_state": "All nine remain Off",
+  "modules": [
+    {
+      "id": "M07",
+      "readiness": "Needs fixes before automatic use",
+      "findings": "A deployed-source simulation saved a mocked Apollo candidate, but configured results-per-run=1 produced per_page=10 in campaign discovery. The campaign helper overrides the per-run setting. Manually approved search has a separate limit. No selected/approved researching campaign exists in the live setup. Actual Apollo key/account/provider results were not exercised.",
+      "next": "Respect the configured automatic search limit, then test pagination/failure recovery and an approved campaign with mocked Apollo responses."
+    },
+    {
+      "id": "M08",
+      "readiness": "Needs completion and recovery fixes",
+      "findings": "The deployed enrichment worker stored a mocked verified company-domain contact and research-seed classification. When saving the enrichment completion receipt was forced to fail, it still returned completed=1. Several terminal writes are unchecked. The live claim function does enforce its bounded daily attempt allowance. No real enrichment or credit consumption was requested.",
+      "next": "Check receipt/candidate updates and add recoverable completion handling before enabling paid enrichment."
+    },
+    {
+      "id": "M09",
+      "readiness": "Blocked by missing source configuration",
+      "findings": "The deployed collector created a signal from a mocked relevant article. The live signal_sources table has no provider=gdelt row; the required single-row lookup fails before the collection branch. The exact missing-row error was reproduced in isolation. Real GDELT operation remains unverified.",
+      "next": "Restore the required GDELT source record in a disabled state, test the off gate before source lookup, and verify mocked throttling/failure paths."
+    },
+    {
+      "id": "M10",
+      "readiness": "Core scoring and drafting tested; activation setup required",
+      "findings": "Real backend scoring assigned the expected 84 points and wrote score history for a synthetic prospect inside a rolled-back transaction. The deployed pipeline produced a review-only draft with mocked database data. Automatic work requires both scoring and drafting gates and a selected approved researching campaign; no such campaign is selected. This is not live acquisition certification.",
+      "next": "Retain existing scoring rules; include them in a complete simulated search-to-approved-draft journey after upstream repairs."
+    },
+    {
+      "id": "M11",
+      "readiness": "Blocked by setup and draft-save failure handling",
+      "findings": "The live organic_sources table has no reddit-approved-api row, and commercial approval is false. The missing-row lookup blocks the collector. A separate deployed-source fault test showed that a failed response-draft insert is ignored and the opportunity is still marked drafted. Existing-opportunity deduplication then prevents that path recreating the missing draft. No Reddit search or public response was made. The source-settings action also reported success when the required source row was absent and zero rows were updated.",
+      "next": "Restore source configuration disabled, preserve the approval gate, and make draft creation plus opportunity status consistent and recoverable. Reject a zero-row source-settings update."
+    },
+    {
+      "id": "M12",
+      "readiness": "CRM review path exists; queue failure reporting needs fixing",
+      "findings": "Existing simulations exercise manual warm signals and task review; live backend function permissions and disabled gates passed. In a fresh action simulation, queue_closed_lost_reactivations returned an error but enabling warm-signal settings still redirected to settings_saved. This module records manual relationship signals and queues old lost deals; it does not itself discover every promotion/job change from an external feed.",
+      "next": "Report or recover reactivation queue errors instead of showing unconditional success; test signal/task deduplication and failure recovery."
+    },
+    {
+      "id": "M19",
+      "readiness": "Simulated controls pass; advertising setup and provider checks required",
+      "findings": "Existing Google/Meta adapter tests pass. The deployed safety monitor built a pause request for a mocked over-cap Google campaign. The live setup has zero mapped advertising campaigns, and master/platform-write/safety-monitor switches are off. Real account permissions, campaign mappings, spend reporting and provider-side pauses were not exercised. No advertisement was changed.",
+      "next": "Keep all ad writes off; prepare exact campaign/budget mappings and verify account access and fail-safe behavior before any separately authorised advertising test."
+    },
+    {
+      "id": "M25",
+      "readiness": "Not ready for live prospecting; accepted-send history needs repair",
+      "findings": "A mocked approved production draft reached the deployed sender. When its messages insert was forced to fail after provider acceptance, the worker still returned sent=1; there is no matching atomic/reconcile path like the repaired reply/proposal sender. Actual sending is additionally blocked by outbound mode, inactive send schedule, no active approved campaign and no passed certification. No email was sent.",
+      "next": "Make accepted-send recording recoverable and replay-safe, with no resend during history recovery, before considering activation gates."
+    },
+    {
+      "id": "M28",
+      "readiness": "Not ready; sequence progression and delivery-history fixes required",
+      "findings": "The deployed follow-up worker advances current_step and its next timer when a draft is created, and marks the last step completed before approval or sending. A failed step lookup is also treated as sequence completion. The deployed nurture handler returned sent=1 after both delivery-receipt and message writes were forced to fail. Existing stop-rule and template tests pass, but those do not prove reliable enabled operation.",
+      "next": "Advance sequences only after accepted/recorded delivery, distinguish failed lookups from absent steps, and add recoverable nurture delivery receipts."
+    }
+  ],
+  "checks": {
+    "existing_office_tests": 35,
+    "existing_edge_tests": 14,
+    "deployed_source_simulations": 16,
+    "deployed_source_simulation_meaning": "Includes deliberate defect reproductions; passing a reproduction is evidence of a bug, not a repaired module",
+    "connected_backend_regression": "passed; score=84, history and off gates verified; all synthetic data rolled back",
+    "live_provider_calls": 0,
+    "live_control_changes": 0
+  },
+  "evidence": "docs/tracking/evidence/2026-11-22-disabled-modules/"
+}

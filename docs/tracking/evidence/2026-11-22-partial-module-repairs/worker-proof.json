@@ -1,0 +1,42 @@
+{
+  "scope": "Website leads only; no Game App or Host dashboard changes",
+  "deployed": [
+    {
+      "slug": "ingest-gmail-replies",
+      "before": 42,
+      "after": 43,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "changed_files": [
+        "functions/_shared/runtime.ts"
+      ]
+    },
+    {
+      "slug": "collect-organic-opportunities",
+      "before": 26,
+      "after": 27,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "changed_files": [
+        "functions/_shared/runtime.ts"
+      ]
+    },
+    {
+      "slug": "enforce-advertising-safety",
+      "before": 13,
+      "after": 14,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "changed_files": [
+        "functions/_shared/runtime.ts"
+      ]
+    }
+  ],
+  "verification": {
+    "local_worker_tests": 107,
+    "retrieved_deployed_runtime_tests": 11,
+    "live_bad_key_rejections": 4,
+    "positive_named_key_live_request": "Not exercised: downloadable production environment values were redacted. Retrieved deployed helper tested in isolation; scheduled Gmail polling healthy."
+  },
+  "certification_worker": "v23 already contained the corrected helper and was not redeployed"
+}

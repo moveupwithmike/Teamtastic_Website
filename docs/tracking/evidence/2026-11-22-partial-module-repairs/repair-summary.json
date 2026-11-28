@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-22",
+  "scope": "Website leads only; no Game App or Host dashboard changes; Stripe simulated; outbound off",
+  "modules_moved_to_working": [
+    "M13",
+    "M21",
+    "M48"
+  ],
+  "website_deployment": "dpl_CNChZexFr4tay9NVrgPvMHkfE3qG",
+  "website_runtime_files": [
+    "src/lib/server/office/eddie.js",
+    "src/lib/server/office/sales-workspace.js"
+  ],
+  "worker_versions": {
+    "ingest-gmail-replies": 43,
+    "collect-organic-opportunities": 27,
+    "enforce-advertising-safety": 14
+  },
+  "migrations": [
+    "20261122193142_repair_website_audience_reporting",
+    "20261122193840_restore_website_review_worker_permissions"
+  ],
+  "verification": "Current deployed Website candidate: 523 tests / 78 files, type checking, scoped lint and production build passed. 107 local worker tests and 11 isolated tests of the retrieved deployed helper passed; four live invalid-key requests rejected. Ten earlier connected rollback regressions plus two new audience/review regressions passed.",
+  "limits": "Stripe checkout remains simulated, outbound stays off, M34\u2013M43 were not reassessed and provider/sign-off proofs remain incomplete. An earlier broad workspace run had 529 passing assertions plus three runner errors; it was not a clean pass. The isolated release passed completely with the installed Node 22 LTS thread runner, without excluding tests.",
+  "evidence_directory": "docs/tracking/evidence/2026-11-22-partial-module-repairs",
+  "public_smoke": {
+    "passed_pages": 106,
+    "passed_boundaries": 7
+  }
+}

@@ -108,7 +108,8 @@ function drawCard(ctx, card, rise = 0, t = 0) {
   ctx.restore();
 }
 
-export default function VideoRecorder({ itemId, renderJobId, title, hook, cta, destination, shots = [] }) {
+/** @param {{itemId?: string, renderJobId?: string, title?: string, hook?: string, cta?: string, destination?: string, shots?: {time?: string, shot?: string}[], downloadName?: string, videoCards?: string[]}} props */
+export default function VideoRecorder({ itemId = "", renderJobId = "", title, hook, cta, destination, shots = [], downloadName, videoCards = [] }) {
   const router = useRouter();
   const canvasRef = useRef(null);
   const [state, setState] = useState("idle");
@@ -116,6 +117,13 @@ export default function VideoRecorder({ itemId, renderJobId, title, hook, cta, d
   const [message, setMessage] = useState("");
 
   function buildCards() {
+    if (downloadName) {
+      return videoCards.map((body, index) => ({
+        kicker: index === videoCards.length - 1 ? "NEXT STEP" : "TEAMTASTIC",
+        body,
+        footer: "teamtastic.events",
+      }));
+    }
     const target = destination || "teamtastic.events";
     const titleLine = title || hook || "Teamtastic";
     const cards = [
@@ -130,14 +138,15 @@ export default function VideoRecorder({ itemId, renderJobId, title, hook, cta, d
   }
 
   async function runRender(cards, ctx) {
-    const total = cards.length * CARD_MS;
+    const cardDuration = downloadName ? 4000 : CARD_MS;
+    const total = cards.length * cardDuration;
     let lastSecond = -1;
     return new Promise((resolve) => {
       const start = performance.now();
       function frame(now) {
         const t = now - start;
-        const index = Math.min(cards.length - 1, Math.floor(t / CARD_MS));
-        const local = t - index * CARD_MS;
+        const index = Math.min(cards.length - 1, Math.floor(t / cardDuration));
+        const local = t - index * cardDuration;
         const fade = easeInOut(clamp01(Math.min(local / FADE_MS, (CARD_MS - local) / FADE_MS)));
         drawCard(ctx, cards[index], (1 - fade) * 42, t);
 
@@ -152,7 +161,7 @@ export default function VideoRecorder({ itemId, renderJobId, title, hook, cta, d
 
   async function handleRender() {
     const canvas = canvasRef.current;
-    if (!canvas || typeof MediaRecorder === "undefined") {
+    if (!canvas?.captureStream || typeof MediaRecorder === "undefined") {
       setState("error");
       setMessage("This browser can't record video.");
       return;
@@ -177,9 +186,21 @@ export default function VideoRecorder({ itemId, renderJobId, title, hook, cta, d
     recorder.onstop = async () => {
       setState("encoding");
       const blob = new Blob(chunks, { type: mimeType.split(";")[0] });
-      const file = new File([blob], `render-${renderJobId}.${extension}`, { type: mimeType.split(";")[0] });
+      const file = new File([blob], `${downloadName || `render-${renderJobId}`}.${extension}`, { type: mimeType.split(";")[0] });
       try {
         if (!file.size || file.size > MAX_RENDER_SIZE) throw new Error("The rendered video is too large to save.");
+        if (downloadName) {
+          const url = URL.createObjectURL(file);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = file.name;
+          document.body.append(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 10_000);
+          setState("done");
+          return;
+        }
         const request = new FormData();
         request.append("item_id", itemId);
         request.append("render_job_id", renderJobId);
@@ -226,15 +247,15 @@ export default function VideoRecorder({ itemId, renderJobId, title, hook, cta, d
     <div className="mt-3 space-y-2">
       <canvas ref={canvasRef} width={WIDTH} height={HEIGHT} className="max-h-56 w-auto rounded-lg border border-white/10 bg-slate-950" />
       <div className="flex flex-wrap items-center gap-2">
-        {state === "idle" && (
-          <button type="button" onClick={handleRender} className="rounded-lg border border-white/10 px-3 py-2 text-sm">Render video in this tab</button>
+        {(state === "idle" || state === "error" || (downloadName && state === "done")) && (
+          <button type="button" onClick={handleRender} className="rounded-lg border border-white/10 px-3 py-2 text-sm">{downloadName ? "Render and download video" : "Render video in this tab"}</button>
         )}
         {state === "recording" && <span className="text-xs text-amber-300">Recording… {seconds}s — keep this tab open</span>}
-        {state === "encoding" && <span className="text-xs text-sky-300">Finalizing and attaching to the post…</span>}
-        {state === "done" && <span className="text-xs text-emerald-300">Video attached. Opening the refreshed post…</span>}
+        {state === "encoding" && <span className="text-xs text-sky-300">{downloadName ? "Preparing download…" : "Finalizing and attaching to the post…"}</span>}
+        {state === "done" && <span className="text-xs text-emerald-300">{downloadName ? "Video ready. Check your browser downloads." : "Video attached. Opening the refreshed post…"}</span>}
         {state === "error" && <span className="text-xs text-red-300">{message}</span>}
       </div>
-      <p className="text-xs text-slate-500">Renders a branded card video from the shot list in your browser, then attaches it as post media. Nothing publishes until you approve.</p>
+      <p className="text-xs text-slate-500">{downloadName ? "Downloads a vertical Teamtastic video. Include the approved caption and its tracked link when posting." : "Renders a branded card video from the shot list in your browser, then attaches it as post media. Nothing publishes until you approve."}</p>
     </div>
   );
 }

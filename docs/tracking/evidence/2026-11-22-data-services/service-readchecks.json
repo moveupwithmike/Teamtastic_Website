@@ -1,0 +1,35 @@
+{
+  "started_at": "2026-11-22T23:44:33.997Z",
+  "scope": "Read-only checks with existing local Website service credentials; no secret export, content generation, email send, event creation or Stripe request",
+  "checks": [
+    {
+      "service": "Resend owned QA delivery record",
+      "http": 200,
+      "passed": true,
+      "last_event": "delivered"
+    },
+    {
+      "service": "Google Calendar availability read",
+      "http": 200,
+      "passed": true,
+      "calendar_error": false
+    },
+    {
+      "service": "Zoom website scheduling identity",
+      "http": 400,
+      "passed": false,
+      "active": false
+    },
+    {
+      "service": "OpenAI account access",
+      "passed": false,
+      "reason": "local_key_missing"
+    },
+    {
+      "service": "ElevenLabs voice access",
+      "passed": false,
+      "reason": "local_key_missing"
+    }
+  ],
+  "finished_at": "2026-11-22T23:44:36.695Z"
+}

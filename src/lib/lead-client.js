@@ -13,6 +13,7 @@ export function createSubmissionId() {
 // internal page — deliberately first-touch, not last-touch: the goal is "don't lose
 // the acquisition source to normal browsing," not campaign-replacement semantics. No
 // PII is stored, only campaign/landing metadata already sent to /api/leads regardless.
+const ENTRY_KEY = "teamtastic_session_entry";
 const ATTRIBUTION_KEY = "teamtastic_first_touch_attribution";
 
 function readUtmFromCurrentUrl() {
@@ -33,6 +34,12 @@ function readUtmFromCurrentUrl() {
 export function captureFirstTouchAttribution() {
   if (typeof window === "undefined") return;
   try {
+    if (!sessionStorage.getItem(ENTRY_KEY)) {
+      sessionStorage.setItem(ENTRY_KEY, JSON.stringify({
+        entryPage: window.location.pathname,
+        entryReferrer: document.referrer || null,
+      }));
+    }
     if (sessionStorage.getItem(ATTRIBUTION_KEY)) return;
     const attribution = readUtmFromCurrentUrl();
     const hasUtm = Object.values(attribution.utm).some(Boolean);
@@ -48,7 +55,8 @@ export function getAttribution() {
   if (typeof window === "undefined") return {};
   try {
     const stored = sessionStorage.getItem(ATTRIBUTION_KEY);
-    if (stored) return JSON.parse(stored);
+    const entry = JSON.parse(sessionStorage.getItem(ENTRY_KEY) || "{}");
+    return { ...(stored ? JSON.parse(stored) : readUtmFromCurrentUrl()), ...entry };
   } catch {
     // fall through to a live read below
   }

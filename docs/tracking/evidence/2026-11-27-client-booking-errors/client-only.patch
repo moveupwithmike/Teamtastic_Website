@@ -1,0 +1,96 @@
+diff --git a/src/components/client/BookingManagementDialog.test.jsx b/src/components/client/BookingManagementDialog.test.jsx
+index 420f12ad4..bbfe0a1c7 100644
+--- a/src/components/client/BookingManagementDialog.test.jsx
++++ b/src/components/client/BookingManagementDialog.test.jsx
+@@ -2,6 +2,7 @@ import React from 'react';
+ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+ import BookingManagementDialog from './BookingManagementDialog';
++import { FunctionsHttpError } from '@supabase/supabase-js';
+ 
+ const { requestBookingChange, toast, selectedSlot } = vi.hoisted(() => ({
+   requestBookingChange: vi.fn(),
+@@ -102,7 +103,7 @@ describe('BookingManagementDialog', () => {
+     render(<BookingManagementDialog booking={booking} action="cancel" open onOpenChange={vi.fn()} />);
+     fireEvent.change(screen.getByPlaceholderText('e.g., Scheduling conflict...'), { target: { value: 'Conflict' } });
+     fireEvent.click(screen.getByRole('button', { name: 'Submit Request' }));
+-    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Already pending'));
++    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('We could not confirm your request. Your details have been kept. Please try again.'));
+     expect(screen.getByRole('button', { name: 'Submit Request' })).toBeEnabled();
+   });
+ });
+@@ -125,3 +126,16 @@ it('shows the complete current date/time in the event timezone',()=>{
+  render(<BookingManagementDialog booking={{...booking,event_timezone:'America/Los_Angeles',scheduled_start_time:'2030-12-17T01:00:00Z'}} action="cancel" open onOpenChange={vi.fn()}/>);
+  expect(screen.getByText(/December 16, 2030 at 5:00 PM.*America\/Los_Angeles/)).toBeInTheDocument();
+ });
++
++it.each([['cancel','cancellation'],['reschedule','reschedule']])('keeps the %s draft after a real SDK conflict',async(action,type)=>{
++ vi.clearAllMocks();requestBookingChange.mockRejectedValueOnce(new FunctionsHttpError(new Response('{"error":"already pending"}',{status:409})));
++ const onOpenChange=vi.fn(),onSuccess=vi.fn();
++ render(<BookingManagementDialog booking={booking} action={action} open onOpenChange={onOpenChange} onSuccess={onSuccess}/>);
++ if(action==='reschedule') {fireEvent.click(screen.getByRole('button',{name:'Choose slot (2h)'}));fireEvent.click(screen.getByRole('button',{name:'Continue to Confirmation'}));}
++ const reason=screen.getByRole('textbox');fireEvent.change(reason,{target:{value:'Please keep this typed reason'}});
++ fireEvent.click(screen.getByRole('button',{name:'Submit Request'}));
++ await waitFor(()=>expect(toast.error).toHaveBeenCalledWith(`A ${type} request is already waiting for review. You do not need to submit it again.`));
++ expect(reason).toHaveValue('Please keep this typed reason');expect(reason).toBeEnabled();expect(screen.getByRole('button',{name:'Submit Request'})).toBeEnabled();
++ if(action==='reschedule') expect(screen.getByText(/October 12th, 2099 at 15:30/)).toBeInTheDocument();
++ expect(onOpenChange).not.toHaveBeenCalled();expect(onSuccess).not.toHaveBeenCalled();expect(toast.success).not.toHaveBeenCalled();expect(requestBookingChange).toHaveBeenCalledOnce();
++});
+diff --git a/src/components/client/bookingChangeRequests.js b/src/components/client/bookingChangeRequests.js
+index 177999451..7e50043cb 100644
+--- a/src/components/client/bookingChangeRequests.js
++++ b/src/components/client/bookingChangeRequests.js
+@@ -28,5 +28,14 @@ export async function submitBookingChangeRequest({ action, eventId, reason, newS
+     } : {}),
+   };
+ 
+-  return requestBookingChange(functionName, body);
++  try {
++    return await requestBookingChange(functionName, body);
++  } catch (error) {
++    // These two endpoints use HTTP 409 only for an existing pending request.
++    if (error?.context?.status === 409) {
++      const type = action === 'cancel' ? 'cancellation' : 'reschedule';
++      throw new Error(`A ${type} request is already waiting for review. You do not need to submit it again.`);
++    }
++    throw new Error('We could not confirm your request. Your details have been kept. Please try again.');
++  }
+ }
+diff --git a/src/components/client/bookingChangeRequests.test.js b/src/components/client/bookingChangeRequests.test.js
+index 1f4cbbed4..7dcc64385 100644
+--- a/src/components/client/bookingChangeRequests.test.js
++++ b/src/components/client/bookingChangeRequests.test.js
+@@ -1,4 +1,5 @@
+ import { describe, expect, it, vi } from 'vitest';
++import { FunctionsHttpError, FunctionsFetchError } from '@supabase/supabase-js';
+ import { submitBookingChangeRequest } from './bookingChangeRequests';
+ 
+ const { requestBookingChange } = vi.hoisted(() => ({ requestBookingChange: vi.fn() }));
+@@ -32,11 +33,11 @@ describe('booking change requests', () => {
+     });
+   });
+ 
+-  it('surfaces function response errors', async () => {
+-    requestBookingChange.mockRejectedValue(new Error('Already pending'));
++  it('uses a safe message for unrecognised server errors', async () => {
++    requestBookingChange.mockRejectedValue(new Error('internal database detail'));
+     await expect(submitBookingChangeRequest({
+       action: 'cancel', eventId: 'event-1', reason: 'Conflict',
+-    })).rejects.toThrow('Already pending');
++    })).rejects.toThrow('We could not confirm your request. Your details have been kept. Please try again.');
+   });
+ });
+ 
+@@ -45,3 +46,12 @@ it('rejects invalid actions, malformed times and past slots before calling the s
+  await expect(submitBookingChangeRequest({action:'reschedule',eventId:'e1',reason:'QA',newSlot:{date:new Date(2099,9,12),time:'25:00'}})).rejects.toThrow('valid new date and time');
+  await expect(submitBookingChangeRequest({action:'reschedule',eventId:'e1',reason:'QA',newSlot:{date:new Date(2020,0,1),time:'09:00'}})).rejects.toThrow('future date and time');
+ });
++
++it.each([['cancel','cancellation'],['reschedule','reschedule']])('explains an HTTP conflict for %s without depending on the response body', async (action,type) => {
++  requestBookingChange.mockRejectedValueOnce(new FunctionsHttpError(new Response('not-json',{status:409})));
++  await expect(submitBookingChangeRequest({action,eventId:'event-1',reason:'Keep my reason',newSlot:{date:new Date(2099,9,12),time:'15:30'}})).rejects.toThrow(`A ${type} request is already waiting for review. You do not need to submit it again.`);
++});
++it('does not claim success when delivery cannot be confirmed',async()=>{
++  requestBookingChange.mockRejectedValueOnce(new FunctionsFetchError(new Error('network failure')));
++  await expect(submitBookingChangeRequest({action:'cancel',eventId:'event-1',reason:'Keep my reason'})).rejects.toThrow('We could not confirm your request. Your details have been kept. Please try again.');
++});

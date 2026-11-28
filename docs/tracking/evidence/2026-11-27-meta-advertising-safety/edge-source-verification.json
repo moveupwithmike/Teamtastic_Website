@@ -1,0 +1,18 @@
+{
+  "baseline_version": 19,
+  "deployed_version": 20,
+  "all_six_files_match": true,
+  "unchanged_auth_runtime": true,
+  "changed_files": [
+    "functions/enforce-advertising-safety/handler.ts",
+    "functions/_shared/meta-ads-safety.js"
+  ],
+  "sha256": {
+    "functions/enforce-advertising-safety/index.ts": "15ba043684a71d6b1a598d94d15b3ebf3f151c36d1f322c0d1752900264a99f9",
+    "functions/enforce-advertising-safety/handler.ts": "4914c20013fdcce8ca31f1b3beb0df4ec570f1f2dedded139fbad18567ef6e81",
+    "functions/_shared/meta-ads-safety.js": "c7019ad839993504b22896553e3783124926eff40e0abdbf6334c410cbaef7ac",
+    "functions/_shared/runtime.ts": "2e20649bf3b1e0d33be9ed707ecbeb5a425e9c993144ec288030a2b64ca8939e",
+    "functions/_shared/google-ads-read.ts": "753e5a54f42bdb812d2414261cc61cece90e5faf62601e1671d4df0ee1683940",
+    "functions/enforce-advertising-safety/deno.json": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537"
+  }
+}

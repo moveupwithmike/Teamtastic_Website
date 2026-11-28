@@ -1,0 +1,15 @@
+
+> temp_next_app@0.1.0 test
+> vitest run --run src/lib/server/office/proposals.test.js src/app/api/stripe/proposal-checkout/route.test.js
+
+(node:25729) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website
+
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  16:17:29
+   Duration  313ms (transform 83ms, setup 236ms, import 69ms, tests 94ms, environment 0ms)
+

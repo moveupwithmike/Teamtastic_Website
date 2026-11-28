@@ -1,0 +1,59 @@
+{
+  "deployed_function": "sendScheduledEventEmail",
+  "version": 56,
+  "worker_changed_or_deployed_this_task": false,
+  "entry_provider_delivery_match_local": true,
+  "files": [
+    {
+      "file": "functions/_shared/apiKeys.ts",
+      "sha256_ignoring_final_newlines": "daa6c96221c6801290a03efe556a619b52547dcefdbda53088a3a5f80448db69",
+      "matches_local_ignoring_final_newlines": false
+    },
+    {
+      "file": "functions/_shared/auth.ts",
+      "sha256_ignoring_final_newlines": "4e686d12da8bc173b354eaa2c0602ca34a21b20756e9e62ac8d857fee07c0708",
+      "matches_local_ignoring_final_newlines": false
+    },
+    {
+      "file": "functions/_shared/email.ts",
+      "sha256_ignoring_final_newlines": "b5fa10629ce71219b74658080ed54c5052df0f456052923e1f9391e067de85e0",
+      "matches_local_ignoring_final_newlines": true
+    },
+    {
+      "file": "functions/_shared/html.ts",
+      "sha256_ignoring_final_newlines": "2eb23f9e408af6bbe6bd0184abbe078b0bcdb8bd8d3a5157cc0df41389de78b9",
+      "matches_local_ignoring_final_newlines": true
+    },
+    {
+      "file": "functions/_shared/http.ts",
+      "sha256_ignoring_final_newlines": "cbabc93d9d3e37ddab97a0d20b09e4fe8b9d210427298d72751a77175c8268c6",
+      "matches_local_ignoring_final_newlines": true
+    },
+    {
+      "file": "functions/_shared/observability.ts",
+      "sha256_ignoring_final_newlines": "d713fcee394423466311f34b65f8fbf5600828d6d5fa71ce818867c8ee1dd7ba",
+      "matches_local_ignoring_final_newlines": false
+    },
+    {
+      "file": "functions/sendScheduledEventEmail/delivery.ts",
+      "sha256_ignoring_final_newlines": "f845e4ef427f2611b1273c91dd500846e6fc7c8db2d85c945f2571c46396c9fa",
+      "matches_local_ignoring_final_newlines": true
+    },
+    {
+      "file": "functions/sendScheduledEventEmail/deno.json",
+      "sha256_ignoring_final_newlines": "c3e35c3fa9f31537196d35670e608adacf3af7ee2d4bb8f61d8f24c72e27176a",
+      "matches_local_ignoring_final_newlines": true
+    },
+    {
+      "file": "functions/sendScheduledEventEmail/index.ts",
+      "sha256_ignoring_final_newlines": "9ac63018832b4c16fb861633927cf60be468b4c8c7dec9d99ac147b0953a9ac1",
+      "matches_local_ignoring_final_newlines": true
+    },
+    {
+      "file": "functions/sendScheduledEventEmail/provider.ts",
+      "sha256_ignoring_final_newlines": "59637fd3a680f088596bfb3f8b349c251a31e90d206be8a23514966e95cb678d",
+      "matches_local_ignoring_final_newlines": true
+    }
+  ],
+  "shared_helper_difference": "Retrieved auth/apiKeys omit an unused newer internal-service helper. Combined journey uses retrieved entrypoint/delivery plus isolated auth/provider/database doubles; it does not claim live authentication or provider transport."
+}

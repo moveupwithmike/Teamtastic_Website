@@ -1,0 +1,72 @@
+{
+  "scope": "Isolated local browser, real UI components with mocked repository and client recap module; no live data or auth",
+  "downloadFailureCaught": true,
+  "noAutomaticReload": true,
+  "explicitReloadRecovered": true,
+  "returnToPortal": true,
+  "missingMetricsUnavailable": true,
+  "mobileNoOverflow": true,
+  "externalRequests": [],
+  "colors": [
+    {
+      "name": "CSV",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(30, 41, 59)",
+      "contrast": 14.628718079350337
+    },
+    {
+      "name": "CSV hover",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(51, 65, 85)",
+      "contrast": 10.35474573184942
+    },
+    {
+      "name": "CSV focus",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(51, 65, 85)",
+      "contrast": 10.35474573184942
+    },
+    {
+      "name": "PDF",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(30, 41, 59)",
+      "contrast": 14.628718079350337
+    },
+    {
+      "name": "PDF hover",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(51, 65, 85)",
+      "contrast": 10.35474573184942
+    },
+    {
+      "name": "PDF focus",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(51, 65, 85)",
+      "contrast": 10.35474573184942
+    },
+    {
+      "name": "View recap",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(30, 41, 59)",
+      "contrast": 14.628718079350337
+    },
+    {
+      "name": "View recap hover",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(51, 65, 85)",
+      "contrast": 10.35474573184942
+    },
+    {
+      "name": "Retry results",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(30, 41, 59)",
+      "contrast": 14.628718079350337
+    },
+    {
+      "name": "Retry results hover",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(51, 65, 85)",
+      "contrast": 10.35474573184942
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "date": "2026-11-26",
+  "module": "M39",
+  "status": "Working within tested client preparation/scheduling/cancellation/manual-delivery/access and retry scope; scheduled automation intentionally Off",
+  "scope": "Client-facing attendee invitations/reminders including two owner-approved real manual deliveries only to the owned Gmail alias; no gameplay, Host dashboard or real payment processing",
+  "release": {
+    "source_sha": "47e6859e254679cc11e453365ffe66712d32bc48",
+    "runtime_fingerprint": "0b91a461abbed8599f5412ec6188b464320fba5bcaf4d0157b46430a02baaab3",
+    "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+    "features": {
+      "private_chat": true,
+      "hype": true,
+      "player_identity": true,
+      "host_music": true,
+      "broadcast_holding": true
+    }
+  },
+  "changed_files": [
+    "src/components/client/ClientCommunications.jsx",
+    "src/components/client/ClientCommunications.test.jsx",
+    "src/repositories/clientPortal.js"
+  ],
+  "worker": {
+    "name": "sendScheduledEventEmail",
+    "version": 56,
+    "changed": false,
+    "core_deployed_source_matches_tested_source_ignoring_final_newlines": true,
+    "source_details": "deployed-worker.json"
+  },
+  "fixes": [
+    {
+      "problem": "Zero-row cancellation could claim success after the sender had already claimed the message",
+      "fix": "Require a returned cancelled row; otherwise report no longer scheduled, refresh history and never claim success",
+      "live_proof": "Simulated sender claim on one isolated QA row, then clicked stale Cancel in real ordinary-client portal. Page reported refusal and showed Confirming delivery \u2014 do not resend. No provider request."
+    },
+    {
+      "problem": "Draft, recipients and schedule could be edited during send/save and then overwritten by completion",
+      "fix": "Disable full compose fieldset during send/schedule; preserve draft and unlock after failure",
+      "proof": "Send/schedule pending/failure regression tests passed"
+    },
+    {
+      "problem": "Separate attendee dispatch schedule was active despite marketing/prospecting Off; worker does not consult those marketing flags",
+      "fix": "Disabled only cron job 16 send-scheduled-event-email and verified it remains false; no cron run triggered",
+      "before": true,
+      "after": false
+    }
+  ],
+  "checks": {
+    "pre_fix_failing_regressions": 4,
+    "client_tests_passed": 203,
+    "client_test_files": 44,
+    "provider_and_delivery_tests_passed": 8,
+    "retrieved_handler_combined_simulations_passed": 7,
+    "combined_simulations_network_access": false,
+    "database_rollback_checks": "passed; see connected-checks.sql",
+    "scoped_lint": "passed; zero errors/warnings",
+    "data_access_boundary": "passed",
+    "build": "passed; 5072 modules; 34.32s",
+    "live_unsigned_request": {
+      "status": 401,
+      "body": {
+        "error": "Authentication required"
+      }
+    }
+  },
+  "live_browser": {
+    "profile_role": "client",
+    "portal_role": "organizer",
+    "identity": "accendollc+eddy-client-1126@gmail.com",
+    "sign_in": "Admin-generated normal magic link for existing QA identity, no email sent. Not a fresh inbox sign-in test; no injected browser session.",
+    "reminder_scheduled_local": "2030-12-16 14:00 America/New_York",
+    "reminder_saved_utc": "2030-12-16T19:00:00Z",
+    "reminder_cancelled": true,
+    "cancellation_race_refused": true,
+    "claimed_row_was_simulated": true,
+    "real_provider_calls": 0,
+    "signed_out": true
+  },
+  "simulated_journey": [
+    "Claim/render/provider receipt/history",
+    "Same-request duplicate prevented and changed request conflicts",
+    "Network ambiguity held without duplicate retry",
+    "Definite provider rejection records failure",
+    "Unauthenticated/wrong-recipient/revoked-organizer blocked in simulated dependencies",
+    "Scheduled reminder claimed once, cancelled record skipped",
+    "Delivery-time cancelled event, removed recipient and revoked organizer stopped",
+    "Invalid cron secret blocked in simulated dependencies"
+  ],
+  "simulation_limits": "Retrieved production handler and delivery logic ran with database/auth/provider doubles. Connected database RLS/guards were tested separately in rollback transactions; actual client UI scheduling/cancellation tested live. No production cron or fresh email-provider delivery was executed. Follow-up: owner-approved real manual invitation/reminder deliveries have now passed provider receipt plus Gmail inbox/content verification. The scheduled cron itself was kept Off and never executed live.",
+  "fresh_delivery": {
+    "approved": true,
+    "sent": true,
+    "pending_owner_choice": false,
+    "drafts": "proposed-owned-inbox-test.html",
+    "recipient": "accendollc+eddy-client-1126@gmail.com",
+    "planned_count": 2,
+    "automation_stays_off": true,
+    "actual_count": 2,
+    "ordinary_client_profile": true,
+    "provider_accepted": true,
+    "gmail_inbox_arrival_verified": true,
+    "gmail_messages": [
+      {
+        "id": "1a21a184338abc99",
+        "subject": "[EDDY QA] Attendee invitation delivery check"
+      },
+      {
+        "id": "1a21a18496455be6",
+        "subject": "[EDDY QA] Attendee reminder delivery check"
+      }
+    ],
+    "receipt_evidence": "owned-inbox-delivery.json",
+    "content_evidence": "inbox-proof.json",
+    "method": "Normal public Auth verification of an admin-generated magic link for the existing QA client, then the real sendScheduledEventEmail endpoint using that ordinary client session. Stable request IDs; exactly one request per approved message. No cron, sending switch, role, password or credential changed."
+  },
+  "cleanup": {
+    "qa_events": 0,
+    "qa_attendees": 0,
+    "qa_communications": 0,
+    "qa_snapshots": 0,
+    "auth_sessions": 0,
+    "contact_role": "organizer",
+    "sender_schedule_active": false,
+    "config_hash": "23b51ca78390989a6b4688d82044e10d",
+    "config_hash_unchanged": true,
+    "empty_qa_account_retained": true,
+    "approved_manual_test_emails_sent": 2,
+    "gmail_messages_retained": true,
+    "credential_saved": false,
+    "keys_changed": false
+  },
+  "cleanup_recovery": "Initial event deletion was blocked by its auto-created QA content snapshot. Inspected dependencies: no host assignments/jobs, one QA snapshot. Removed that exact QA snapshot and event; verified all fixture counts zero. No existing game or host data changed.",
+  "stripe_api_calls": 0,
+  "backend_schema_changes": false,
+  "gameplay_host_code_changes": false,
+  "operating_controls": {
+    "prospecting": false,
+    "outbound": "off",
+    "nurture": false,
+    "followups": false,
+    "reddit": false,
+    "ads": false,
+    "google_write": false,
+    "meta_write": false,
+    "phase4_email": false,
+    "attendee_cron": false
+  },
+  "credential_saved": false,
+  "keys_changed": false,
+  "real_email_delivery_completed": true,
+  "manual_api_followup": {
+    "real_attendee_sender_requests": 2,
+    "received_emails": 2,
+    "profile_role": "client",
+    "portal_role": "organizer",
+    "session_signed_out": true,
+    "no_additional_auth_email_sent": true,
+    "automation_enabled": false
+  }
+}

@@ -77,7 +77,10 @@ export async function runDailyAutopilot({ db, now = new Date(), trigger = "offic
 
 async function guardedStep(name, run) {
   try {
-    return { step: name, ...(await run()) };
+    const result = await run();
+    const failed = result.status === "failed" || result.ok === false || result.error
+      || (result.enabled === false && /(?:failed|unavailable)$/.test(result.reason || ""));
+    return { step: name, ...result, ...(failed ? { error: result.error || result.reason || `${name}_failed` } : {}) };
   } catch (error) {
     return { step: name, error: error?.message || `${name}_failed` };
   }
@@ -99,8 +102,8 @@ export async function toggleOfficeAutopilot(formData) {
 export async function runOfficeAutopilot() {
   const user = await requireOfficeUser();
   const result = await runDailyAutopilot({ db: getSupabaseAdmin(), now: new Date(), trigger: "office" });
-  const failed = result.enabled === false;
-  await audit("run_office_autopilot", user, { ...result, automatic_publishing: false }, null, failed ? "failed" : "completed", failed ? result.reason : null);
+  const failed = result.enabled === false || result.status === "failed";
+  await audit("run_office_autopilot", user, { ...result, automatic_publishing: false }, null, failed ? "failed" : "completed", failed ? result.reason || "autopilot_step_failed" : null);
   revalidatePath(DISTRIBUTION_PATH);
   if (failed) return redirect(`${DISTRIBUTION_PATH}?error=autopilot_failed`);
   return redirect(`${DISTRIBUTION_PATH}?success=autopilot:${result.skipped ? "skipped" : result.status}`);

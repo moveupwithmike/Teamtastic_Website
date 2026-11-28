@@ -9,7 +9,7 @@ const welcome = {
   content: "Good morning. Ask me what needs attention, which leads are hottest, or tell me to prepare a sales task. Once an approved campaign is connected, you can also tell me to turn it on for today or turn it off. I will always ask before changing anything or spending money.",
 };
 
-function friendlyError(reason) {
+export function friendlyError(reason) {
   const messages = {
     office_login_required: "Your Office session expired. Refresh the page and sign in again.",
     ai_gateway_not_configured: "Eddie's AI connection is not available yet.",
@@ -29,6 +29,24 @@ function friendlyError(reason) {
     google_ads_write_not_configured: "Google Ads is not authorized for protected changes yet. Nothing was activated.",
     meta_ads_write_not_configured: "Meta is not authorized for protected changes yet. Nothing was activated.",
     google_ads_change_failed: "Google did not accept the campaign change. Nothing was recorded as active.",
+    meta_mapping_invalid: "The Meta account, campaign or ad-set mapping is incomplete. Eddie stopped before changing it.",
+    meta_credentials_missing: "Meta authorization or the account/API version is missing. Eddie stopped before changing it.",
+    meta_account_settings_unverified: "Meta activation is blocked: the account must match the approved currency, timezone and account status.",
+    meta_campaign_ownership_unverified: "Eddie could not verify this campaign belongs to the configured Meta account. Review it in Ads Manager.",
+    meta_campaign_budget_unsupported: "This Meta campaign's budget or status is outside the supported single-ad-set setup. Eddie stopped before activating it.",
+    meta_adset_budget_or_stop_unverified: "Meta activation is blocked: verify the single mapped ad set, existing budget and native end time.",
+    meta_safety_bounds_invalid: "Meta activation is blocked: the budget, safety ceiling or end time is invalid.",
+    meta_spend_unverified: "Eddie could not verify today's Meta spending. The campaign was not activated.",
+    meta_daily_cap_reached: "That Meta campaign has reached today's safety ceiling. It was not activated.",
+    meta_request_failed: "Meta did not confirm the request. Check Meta Ads Manager before trying again.",
+    meta_response_unverified: "Meta returned an unreadable response. Check Meta Ads Manager before trying again.",
+    meta_status_unconfirmed: "Meta did not confirm the requested campaign status. Check Meta Ads Manager before trying again.",
+    meta_recovery_unconfirmed: "Eddie could not confirm the campaign was paused. Check Meta Ads Manager before trying again.",
+    ad_recovery_unconfirmed: "Eddie could not confirm the safety pause. Check Ads Manager before trying again.",
+    ad_provider_receipt_unconfirmed: "The advertising platform did not confirm the change. Check Ads Manager before trying again.",
+    ad_control_completion_unconfirmed: "The campaign change could not be recorded completely; Eddie attempted a safety pause. Check Ads Manager before trying again.",
+    ad_control_failure_receipt_failed: "The advertising outcome and error record could not both be confirmed. Check Ads Manager before trying again.",
+    ad_stop_time_invalid: "The automatic stop time expired or changed. Eddie did not activate the campaign.",
     meta_ads_change_failed: "Meta did not accept the campaign change. Nothing was recorded as active.",
     ad_campaign_record_update_failed: "The advertising safety record could not be confirmed, so Eddie attempted to pause the campaign.",
     action_already_started: "That action is already being processed.",

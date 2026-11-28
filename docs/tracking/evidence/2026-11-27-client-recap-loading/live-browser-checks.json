@@ -1,0 +1,88 @@
+{
+  "scope": "Published client portal, existing ordinary client and one labelled completed-event input; no game was played",
+  "successfulResponsesMocked": false,
+  "checks": [
+    "ordinary client signed in and only QA event shown",
+    "CSV and PDF real browser downloads; missing scores Not recorded",
+    "real deployed recap module blocked once; recovery message replaces blank screen; no automatic reload",
+    "explicit Reload recap recovers against real authorized RPC; no fabricated metrics; existing feedback retained",
+    "completed-event View results opens same client recap normally",
+    "real results read rejected; no totals/downloads shown; visible Retry results recovers on real read",
+    "phone Results layout no horizontal overflow",
+    "phone client recap no horizontal overflow",
+    "client UI logout completed"
+  ],
+  "colors": [
+    {
+      "label": "CSV",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(30, 41, 59)",
+      "ratio": 14.628718079350337
+    },
+    {
+      "label": "CSV hover",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(51, 65, 85)",
+      "ratio": 10.35474573184942
+    },
+    {
+      "label": "PDF",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(30, 41, 59)",
+      "ratio": 14.628718079350337
+    },
+    {
+      "label": "PDF hover",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(51, 65, 85)",
+      "ratio": 10.35474573184942
+    },
+    {
+      "label": "View recap",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(30, 41, 59)",
+      "ratio": 14.628718079350337
+    },
+    {
+      "label": "View recap hover",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(51, 65, 85)",
+      "ratio": 10.35474573184942
+    },
+    {
+      "label": "Retry results",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(30, 41, 59)",
+      "ratio": 14.628718079350337
+    },
+    {
+      "label": "Retry results hover",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(51, 65, 85)",
+      "ratio": 10.35474573184942
+    }
+  ],
+  "blockedMutations": [],
+  "blockedDiagnostics": [
+    "/rest/v1/rpc/append_live_sync_client_records",
+    "/rest/v1/rpc/append_live_sync_client_records",
+    "/rest/v1/rpc/append_live_sync_client_records",
+    "/rest/v1/rpc/append_live_sync_client_records",
+    "/rest/v1/rpc/append_live_sync_client_records",
+    "/rest/v1/rpc/append_live_sync_client_records",
+    "/rest/v1/rpc/append_live_sync_client_records",
+    "/rest/v1/rpc/append_live_sync_client_records",
+    "/rest/v1/rpc/record_live_event_metric",
+    "/rest/v1/rpc/append_live_sync_client_records",
+    "/rest/v1/rpc/append_live_sync_client_records",
+    "/rest/v1/rpc/append_live_sync_client_records",
+    "/rest/v1/rpc/append_live_sync_client_records",
+    "/rest/v1/rpc/append_live_sync_client_records",
+    "/rest/v1/rpc/append_live_sync_client_records"
+  ],
+  "blockedThirdParty": [],
+  "readRpcSuccess": 2,
+  "callbackOrigin": "https://www.teamtastic.games",
+  "passed": true,
+  "mobile_evidence_limit": "Loaded Results/header/tab layout verified at 390px. Recap phone screenshot caught its loading state; fully loaded recap content was verified on desktop."
+}

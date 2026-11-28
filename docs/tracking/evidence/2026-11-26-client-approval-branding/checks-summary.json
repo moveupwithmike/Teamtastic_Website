@@ -1,0 +1,9 @@
+{
+  "initial_client_regression": {"files_passed": 43, "tests_passed": 196},
+  "full_regression": {"files_passed": 1017, "files_failed": 3, "tests_passed": 13452, "tests_failed": 32, "tests_skipped": 1},
+  "untouched_main_reproduction": {"files_failed": 3, "tests_failed": 32, "tests_passed": 5, "source": "86f005490f9e03fdcdfd8f4e7abace0c2e6ba8c5"},
+  "baseline_failures": ["scripts/orchestration/validate-registry.test.mjs", "scripts/release/ignore-docs-only.test.mjs", "scripts/release/write-prototype-release.test.mjs"],
+  "cause": "Existing documentation move left old orchestration paths and release-test fixture paths. Reproduced on untouched main; left outside this client-only fix.",
+  "lint": {"errors": 0, "existing_warnings": 3},
+  "data_access_boundary": "passed"
+}

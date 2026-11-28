@@ -1,0 +1,5 @@
+HTTP/1.1 429 Too Many Requests
+Date: Mon, 23 Nov 2026 11:28:01 GMT
+Server: GDELT Server
+Content-Length: 444
+

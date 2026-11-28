@@ -1,0 +1,13 @@
+
+> teamtastic-game-app@0.0.0 test
+> vitest run src/components/client/ClientAccountSummary.test.jsx
+
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  10:05:30
+   Duration  919ms (transform 79ms, setup 105ms, import 84ms, tests 174ms, environment 468ms)
+

@@ -1,0 +1,94 @@
+{
+  "date": "2026-11-22",
+  "scope": "Website lead-management email-history and follow-ups only",
+  "migration": [
+    {
+      "name": "reliable_marketing_email_history",
+      "version": "20261123014159"
+    }
+  ],
+  "worker_tests": {
+    "passed": 48,
+    "failed": 0,
+    "files": [
+      "marketing-entrypoints-test.ts",
+      "marketing-delivery-test.ts",
+      "followup-drafting-test.ts",
+      "outreach-history-gates-test.ts",
+      "send-nurture-emails-integration-test.ts",
+      "nurture-test.ts",
+      "outreach-test.ts"
+    ]
+  },
+  "database_regression": "Passed candidate and applied-migration rollback-only tests: claim ownership, blocked safe retry, uncertainty hold, atomic history failure, recovery, nurture receipts, replay, follow-up timing, reply/opt-out races, final-step completion, missing-step holds, access controls and unchanged sending switches.",
+  "deployments": {
+    "send-approved-outreach": {
+      "version": 30,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "ezbr_sha256": "0328166970df59088857a91acc7355e29a6e6c913cc52f75b5548733bc711be0",
+      "mismatch": []
+    },
+    "draft-sequence-followups": {
+      "version": 26,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "ezbr_sha256": "d0a59734063ce1cb126a475d00fa64915cfce18ab161234cd5b1385a7cbe59e5",
+      "mismatch": []
+    },
+    "send-nurture-emails": {
+      "version": 47,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "ezbr_sha256": "c22fd23c01c6565c0872405f570e44653abcd9ea3027a0aed36208fc80705635",
+      "mismatch": []
+    }
+  },
+  "live_post_auth_checks": {
+    "all_three_unsigned_calls": 401
+  },
+  "advisors": {
+    "security_groups_before": 127,
+    "security_groups_after": 127,
+    "changed_findings_excluding_observation_time": 0,
+    "health_findings": 0
+  },
+  "final_snapshot": {
+    "controls": {
+      "outbound_mode": "off",
+      "nurture_enabled": false,
+      "prospecting_enabled": false,
+      "meta_ads_write_enabled": false,
+      "phase3_scoring_enabled": false,
+      "proposal_email_enabled": false,
+      "organic_scoring_enabled": false,
+      "phase3_drafting_enabled": false,
+      "phase3_research_enabled": false,
+      "google_ads_write_enabled": false,
+      "organic_drafting_enabled": false,
+      "organic_research_enabled": false,
+      "phase3_enrichment_enabled": false,
+      "advertising_master_enabled": false,
+      "sequence_followups_enabled": false,
+      "phase3_apollo_discovery_enabled": false,
+      "warm_relationship_signals_enabled": false,
+      "advertising_safety_monitor_enabled": false,
+      "organic_reddit_commercial_approval_confirmed": false
+    },
+    "migration": [
+      {
+        "name": "reliable_marketing_email_history",
+        "version": "20261123014159"
+      }
+    ],
+    "attempt_count": 0,
+    "recovery_task_count": 0
+  },
+  "limitations": [
+    "Provider sending was simulated; no real email was sent and inbox delivery was not retested.",
+    "Pending or uncertain provider outcomes require receipt investigation; Eddy does not automatically resend them.",
+    "The initial live check caught a two-worker Deno connection-info adapter error. It was fixed, regression-tested and redeployed before final live checks passed.",
+    "Only M25/M28 repaired in this batch. Other readiness findings retain their prior status.",
+    "No Stripe provider operation, external prospecting/research/ad call, Website Vercel release, Game or Host change."
+  ]
+}

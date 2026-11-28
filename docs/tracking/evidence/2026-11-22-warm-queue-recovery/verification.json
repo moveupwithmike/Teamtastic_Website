@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-22",
+  "module": "M12",
+  "scope": "Website warm-signal queue error reporting and settings-preserving retry",
+  "website": {
+    "deployment_id": "dpl_4PBR5KjpCxrigKLphcdmkd9RocJ5",
+    "url": "https://teamtastic-website-qtc0squov-accendo.vercel.app",
+    "production": "https://www.teamtastic.events",
+    "baseline": "dpl_2SqjuCvyzWLJDW8x4b5yoAottqbR",
+    "isolated_source": "/private/tmp/eddy-warm-queue-release",
+    "production_files": [
+      "src/lib/server/office/relationship-signals.js",
+      "src/app/office/actions.js",
+      "src/app/office/(private)/warm-signals/page.js"
+    ],
+    "full_suite": {
+      "passed": 653,
+      "files": 91
+    },
+    "targeted_tests": {
+      "passed": 37,
+      "files": 4
+    },
+    "build_types_lint": "passed",
+    "public_pages": 106,
+    "access_checks": {
+      "warm_signals": 307,
+      "office": 307,
+      "office_login": 200
+    }
+  },
+  "database": "Two real service-role queue calls inside a rolled-back transaction returned queued=0 with warm_relationship_signals_disabled; browser roles cannot execute the queue; entire system_config hash and signal/task counts stayed unchanged.",
+  "controls": {
+    "outbound_mode": "off",
+    "nurture_enabled": false,
+    "prospecting_enabled": false,
+    "phase3_scoring_enabled": false,
+    "organic_scoring_enabled": false,
+    "phase3_drafting_enabled": false,
+    "phase3_research_enabled": false,
+    "organic_drafting_enabled": false,
+    "organic_research_enabled": false,
+    "phase3_enrichment_enabled": false,
+    "advertising_master_enabled": false,
+    "sequence_followups_enabled": false,
+    "closed_lost_reactivation_days": 90,
+    "phase3_apollo_discovery_enabled": false,
+    "warm_relationship_signals_enabled": false,
+    "organic_reddit_commercial_approval_confirmed": false
+  },
+  "limits": [
+    "Positive enabled queue failures/retries were tested with mocked database responses, not live CRM mutations.",
+    "The full suite passed before a test-fixture-only typing correction. All 37 targeted tests, local TypeScript and the production build passed after the correction, before promotion.",
+    "The first staged build failed on that test-fixture type mismatch. Public domains remained unchanged until the corrected build and access checks passed.",
+    "No module was enabled and no email, research provider, paid enrichment or Stripe operation was performed.",
+    "Existing signal/task deduplication is retained; no database function, migration, Edge worker, Game App or Host dashboard was changed.",
+    "This remains a manual/CRM relationship-signal module; no external promotion/job-change feed was added. Next is the combined simulated acquisition journey."
+  ]
+}

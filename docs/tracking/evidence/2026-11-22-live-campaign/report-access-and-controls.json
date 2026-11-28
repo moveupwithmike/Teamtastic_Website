@@ -1,0 +1,25 @@
+[
+  {
+    "proof": {
+      "controls": {
+        "ads": false,
+        "email": false,
+        "voice": false,
+        "social": false,
+        "nurture": false,
+        "sequences": false,
+        "prospecting": false,
+        "outbound_mode": "off"
+      },
+      "reports_rls": true,
+      "audio_bucket": {
+        "public": false
+      },
+      "report_policies": [],
+      "reports_browser_select": {
+        "anon": false,
+        "authenticated": false
+      }
+    }
+  }
+]

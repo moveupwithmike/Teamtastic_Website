@@ -1,0 +1,10 @@
+select jsonb_build_object(
+'config_hash',(select md5(jsonb_agg(to_jsonb(s) order by id)::text) from public.system_config s),
+'operating_controls',(select jsonb_object_agg(key,value) from public.system_config s cross join lateral jsonb_each(to_jsonb(s)) e where key ~ 'advertising_master|advertising_safety|google_ads_write|meta_ads_write|marketing_reporting|outbound_mode|prospecting_enabled|nurture_enabled|organic_reddit_commercial'),
+'ad_controls_count',(select count(*) from public.advertising_campaign_controls),'ad_requests_count',(select count(*) from public.advertising_control_requests),
+'jobs',(select jsonb_agg(jsonb_build_object('name',jobname,'active',active,'schedule',schedule)) from cron.job where jobname in('sync-marketing-performance','website-advertising-safety') or jobid=16),
+'refresh_receipts',(select jsonb_agg(jsonb_build_object('id',id,'status',status_code,'timeout',timed_out,'result',case when content is json then content::jsonb else null end)) from net._http_response where id in(65681,65682,65683,65684)),
+'latest_reports',(select jsonb_agg(r) from (select distinct on(platform) platform,snapshot_date,fetched_at,error,metrics->>'customer_id' as customer_id,metrics->>'property_id' as property_id,metrics->>'account_id' as account_id,jsonb_array_length(coalesce(metrics->'campaigns',metrics->'channels',metrics->'pages','[]'::jsonb)) as row_count from public.marketing_performance_snapshots order by platform,snapshot_date desc) r),
+'qa_receipts_left',(select count(*) from public.eddie_action_receipts where actor_email='eddy-qa-storage'),
+'report_trigger_private',not has_function_privilege('anon','automation.trigger_marketing_performance_sync()','execute') and not has_function_privilege('authenticated','automation.trigger_marketing_performance_sync()','execute') and not has_function_privilege('service_role','automation.trigger_marketing_performance_sync()','execute')
+) as final_verification;

@@ -1,0 +1,21 @@
+begin;
+do $$
+declare f jsonb:='{"campaign": {"id": "211a115a-3f17-41b9-8281-58c0cedbd0ab", "approved_at": "2026-11-27", "research_status": "researching", "candidate_limit": 2, "targeting": {"titles": ["HR Director"], "seniorities": ["director"], "locations": ["United States"], "employee_min": 25, "employee_max": 250}}, "discoveryRun": "eed7d69a-2684-4586-aa63-0f0b0c9eb75d", "enrichmentRun": "946f82c0-07c8-43a6-97b1-69054aa4bfcf", "personId": "qa-contact-bbb9af01-4d52-473b-b4ef-8028384de5e9", "domain": "qa-contact-bbb9af01-4d52-473b-b4ef-8028384de5e9.invalid", "email": "qa@qa-contact-bbb9af01-4d52-473b-b4ef-8028384de5e9.invalid", "snapshots": {"discovery": [{"apollo_person_id": "qa-contact-bbb9af01-4d52-473b-b4ef-8028384de5e9", "apollo_organization_id": null, "first_name": "QA", "last_name": null, "full_name": "QA", "job_title": "HR Director", "linkedin_url": null, "location": null, "company_name": "EDDY QA Capture Company", "company_domain": null, "company_employee_count": null, "discovery_query": {"campaign_id": "211a115a-3f17-41b9-8281-58c0cedbd0ab", "protected_search_id": null, "audience_name": "Default People and workplace leaders", "business_purpose": "Existing scheduled B2B discovery configuration", "titles": ["HR Director"], "industry_keywords": [], "seniorities": ["director"], "organization_locations": ["United States"], "employee_range": "25,250"}, "provider_summary": {"has_email": true, "email_status": null, "photo_url_present": false}}], "enrichment": [{"id": "qa-contact-bbb9af01-4d52-473b-b4ef-8028384de5e9", "email": " QA@QA-CONTACT-BBB9AF01-4D52-473B-B4EF-8028384DE5E9.INVALID ", "email_status": "verified", "first_name": "QA", "last_name": "Contact", "name": "EDDY QA Capture Contact", "title": "HR Director", "organization": {"website_url": "https://www.qa-contact-bbb9af01-4d52-473b-b4ef-8028384de5e9.invalid/about", "name": "EDDY QA Capture Company", "estimated_num_employees": "100"}}]}, "provider_calls_simulated": 2}'::jsonb;cand uuid;person uuid;company uuid;camp uuid:=(f->'campaign'->>'id')::uuid;
+begin
+ select id into cand from public.apollo_candidates where apollo_person_id=f->>'personId';
+ select id,company_id into person,company from public.prospects where email_normalized=f->>'email' and full_name='EDDY QA Capture Contact' and status='researching' and metadata->>'campaign_id'=camp::text;
+ if cand is null or person is null or company is null then raise exception 'Owned QA fixture identity changed; cleanup stopped';end if;
+ if not exists(select 1 from public.companies where id=company and domain=f->>'domain' and name='EDDY QA Capture Company') or exists(select 1 from public.prospects where company_id=company and id<>person) then raise exception 'Company ownership changed; cleanup stopped';end if;
+ delete from public.apollo_provider_attempts where campaign_id=camp and run_id in((f->>'discoveryRun')::uuid,(f->>'enrichmentRun')::uuid);
+ delete from public.enrichment_requests where apollo_candidate_id=cand and request_payload->>'campaign_id'=camp::text;
+ delete from public.tasks where prospect_id=person or fingerprint in('apollo-result:'||(f->>'discoveryRun'),'apollo-result:'||(f->>'enrichmentRun'));
+ delete from public.prospects where id=person;
+ delete from public.companies where id=company;
+ delete from public.apollo_candidates where id=cand;
+ delete from public.source_runs where id in((f->>'discoveryRun')::uuid,(f->>'enrichmentRun')::uuid);
+ delete from public.eddie_campaigns where id=camp and name='EDDY QA contact capture replay';
+ if exists(select 1 from public.prospects where id=person) or exists(select 1 from public.companies where id=company) or exists(select 1 from public.apollo_candidates where id=cand) or exists(select 1 from public.eddie_campaigns where id=camp) then raise exception 'QA cleanup incomplete';end if;
+ if (select md5(jsonb_agg(to_jsonb(s) order by id)::text) from public.system_config s)<>'23b51ca78390989a6b4688d82044e10d' then raise exception 'Controls changed';end if;
+end $$;
+commit;
+select 'PASS: owned QA campaign, two runs/attempts, candidate, enrichment request, company, prospect and associated recovery tasks removed; audit classifications retained; controls unchanged' as evidence;

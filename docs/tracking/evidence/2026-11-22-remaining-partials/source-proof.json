@@ -1,0 +1,27 @@
+{
+  "base_deployment": "dpl_CNChZexFr4tay9NVrgPvMHkfE3qG",
+  "changed_files": [
+    "vitest.config.mjs",
+    "src/app/office/(private)/health/page.js",
+    "src/app/office/(private)/health/page.test.jsx",
+    "src/app/office/(private)/campaigns/actions.test.js",
+    "src/app/office/(private)/campaigns/page.js",
+    "src/app/office/(private)/campaigns/actions.js",
+    "src/components/FamilyTriviaStarter.test.jsx",
+    "src/components/FamilyTriviaStarter.jsx",
+    "src/lib/server/office/video-render.test.js",
+    "src/lib/server/office/video-render.js",
+    "src/lib/server/office/campaigns.test.js",
+    "src/lib/server/office/search-console.js",
+    "src/lib/server/office/search-console.test.js"
+  ],
+  "runtime_files": [
+    "src/app/office/(private)/health/page.js",
+    "src/app/office/(private)/campaigns/page.js",
+    "src/app/office/(private)/campaigns/actions.js",
+    "src/components/FamilyTriviaStarter.jsx",
+    "src/lib/server/office/video-render.js",
+    "src/lib/server/office/search-console.js"
+  ],
+  "scope": "Website only; no Game App or Host dashboard source; no dependency changes"
+}

@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website
+
+
+ Test Files  4 passed (4)
+      Tests  38 passed (38)
+   Start at  18:22:52
+   Duration  2.75s (transform 220ms, setup 1.07s, import 395ms, tests 478ms, environment 1ms)
+

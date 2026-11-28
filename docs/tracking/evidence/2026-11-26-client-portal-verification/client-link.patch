@@ -1,0 +1,27 @@
+diff --git a/src/pages/ClientPortal.jsx b/src/pages/ClientPortal.jsx
+index 55c197e8d..40d3c7db3 100644
+--- a/src/pages/ClientPortal.jsx
++++ b/src/pages/ClientPortal.jsx
+@@ -84,7 +84,7 @@ export default function ClientPortal() {
+           <p className="flex items-center gap-2 text-sm text-slate-300"><Clock className="h-4 w-4" />{eventDateLabel(event,timeZone)}</p>
+           <div className="flex gap-2">
+             {canManageEvents && <Button variant="outline" className="border-slate-600 bg-slate-800 text-white" onClick={() => setEventToDuplicate(event)}><Copy className="mr-2 h-4 w-4" />Duplicate</Button>}
+-            {completedEvent && <Button asChild variant="outline" className="bg-slate-800 border-slate-600 text-white hover:bg-slate-700 hover:text-white"><Link to={`/GameRecap?eventId=${event.id}`}><Trophy className="h-4 w-4 mr-2" />View results</Link></Button>}
++            {completedEvent && <Button asChild variant="outline" className="bg-slate-800 border-slate-600 text-white hover:bg-slate-700 hover:text-white"><Link to={`/GameRecap?eventId=${event.id}&audience=client`}><Trophy className="h-4 w-4 mr-2" />View results</Link></Button>}
+           </div>
+         </div>
+         <p className="mt-3 text-sm text-slate-300">{eventNextStep(event)}</p>
+diff --git a/src/pages/ClientPortal.test.jsx b/src/pages/ClientPortal.test.jsx
+index 9a3bced15..81d09e329 100644
+--- a/src/pages/ClientPortal.test.jsx
++++ b/src/pages/ClientPortal.test.jsx
+@@ -39,7 +39,7 @@ describe('ClientPortal', () => {
+     expect(screen.getByText('Summer Games')).toBeInTheDocument();
+     expect(screen.getByText('Teamtastic Event')).toBeInTheDocument();
+     expect(screen.getAllByText('Date to be confirmed').length).toBeGreaterThan(0);
+-    expect(screen.getByRole('link', { name: /view results/i })).toHaveAttribute('href', '/GameRecap?eventId=e2');
++    expect(screen.getByRole('link', { name: /view results/i })).toHaveAttribute('href', '/GameRecap?eventId=e2&audience=client');
+     expect(screen.getByText('Booking history loaded')).toBeInTheDocument();
+     await user.click(screen.getAllByRole('button', { name: /duplicate/i })[0]);
+     expect(screen.getByText('Duplicating Planning Day')).toBeInTheDocument();
+

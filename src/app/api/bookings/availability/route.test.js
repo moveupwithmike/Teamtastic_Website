@@ -41,7 +41,7 @@ function baseTables({ settings = settingsRow(), bookingType = BOOKING_TYPE_ROW, 
     system_config: () => ({ data: CONFIG_ROW, error: null }),
     booking_settings: () => ({ data: settings, error: null }),
     booking_types: () => ({ data: bookingType, error: null }),
-    bookings: () => ({ data: existingBookings, error: null }),
+    bookings: () => ({ data: existingBookings.map(b => ({ starts_at: b.blocked_starts_at, ...b })), error: null }),
   };
 }
 
@@ -67,6 +67,7 @@ describe("booking availability", () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     process.env = { ...originalEnv };
   });
 
@@ -205,4 +206,22 @@ describe("booking availability", () => {
     const body = await response.json();
     expect(body.reason).toBe("availability_unavailable");
   });
+  it("rejects impossible calendar dates instead of normalizing them", async () => {
+    const response=await getAvailability({date:'2099-02-31',ip:'203.0.113.81'});expect(response.status).toBe(400);expect(getCalendarBusyRanges).not.toHaveBeenCalled();
+  });
+  it("enforces the exact booking horizon for every slot", async () => {
+    vi.useFakeTimers();vi.setSystemTime(new Date('2026-11-22T15:30:00Z'));
+    getSupabaseAdmin.mockReturnValue(createSupabaseAdminMock({tables:baseTables({settings:settingsRow({owner_timezone:'America/New_York',booking_horizon_days:1,working_hours:{monday:[{start:'09:00',end:'12:00'}]}})})}));
+    const response=await getAvailability({date:'2026-11-23',ip:'203.0.113.82'});const body=await response.json();
+    expect(body.slots).toHaveLength(4);expect(body.slots.every(s=>Date.parse(s.startsAt)<=Date.parse('2026-11-23T15:30:00Z'))).toBe(true);
+  });
+  it("deduplicates slots in overlapping working windows", async () => {
+    getSupabaseAdmin.mockReturnValue(createSupabaseAdminMock({tables:baseTables({settings:settingsRow({working_hours:{monday:[{start:'09:00',end:'10:00'},{start:'09:00',end:'10:00'}]}})})}));
+    const body=await(await getAvailability({ip:'203.0.113.83'})).json();expect(body.slots).toHaveLength(2);
+  });
+  it("does not advertise nonexistent daylight-saving wall times", async () => {
+    getSupabaseAdmin.mockReturnValue(createSupabaseAdminMock({tables:baseTables({settings:settingsRow({owner_timezone:'America/New_York',working_hours:{sunday:[{start:'01:00',end:'04:00'}]}})})}));
+    const body=await(await getAvailability({date:'2027-03-14',ip:'203.0.113.84'})).json();expect(body.slots).toHaveLength(4);expect(new Set(body.slots.map(s=>s.startsAt)).size).toBe(4);
+  });
+
 });

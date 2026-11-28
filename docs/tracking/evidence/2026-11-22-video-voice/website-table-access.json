@@ -1,0 +1,121 @@
+[
+  {
+    "table_name": "agent_log",
+    "rls": true,
+    "anon_select": false,
+    "authenticated_select": false,
+    "service_select": true
+  },
+  {
+    "table_name": "companies",
+    "rls": true,
+    "anon_select": false,
+    "authenticated_select": false,
+    "service_select": true
+  },
+  {
+    "table_name": "daily_reports",
+    "rls": true,
+    "anon_select": false,
+    "authenticated_select": false,
+    "service_select": true
+  },
+  {
+    "table_name": "deals",
+    "rls": true,
+    "anon_select": false,
+    "authenticated_select": false,
+    "service_select": true
+  },
+  {
+    "table_name": "distribution_items",
+    "rls": true,
+    "anon_select": false,
+    "authenticated_select": false,
+    "service_select": true
+  },
+  {
+    "table_name": "eddie_campaigns",
+    "rls": true,
+    "anon_select": false,
+    "authenticated_select": false,
+    "service_select": true
+  },
+  {
+    "table_name": "email_delivery_evidence",
+    "rls": true,
+    "anon_select": false,
+    "authenticated_select": false,
+    "service_select": true
+  },
+  {
+    "table_name": "leads",
+    "rls": true,
+    "anon_select": false,
+    "authenticated_select": true,
+    "service_select": true
+  },
+  {
+    "table_name": "messages",
+    "rls": true,
+    "anon_select": false,
+    "authenticated_select": false,
+    "service_select": true
+  },
+  {
+    "table_name": "notification_deliveries",
+    "rls": true,
+    "anon_select": false,
+    "authenticated_select": false,
+    "service_select": true
+  },
+  {
+    "table_name": "payment_requests",
+    "rls": true,
+    "anon_select": false,
+    "authenticated_select": false,
+    "service_select": true
+  },
+  {
+    "table_name": "proposals",
+    "rls": true,
+    "anon_select": false,
+    "authenticated_select": false,
+    "service_select": true
+  },
+  {
+    "table_name": "prospects",
+    "rls": true,
+    "anon_select": false,
+    "authenticated_select": false,
+    "service_select": true
+  },
+  {
+    "table_name": "sales_response_drafts",
+    "rls": true,
+    "anon_select": false,
+    "authenticated_select": false,
+    "service_select": true
+  },
+  {
+    "table_name": "social_video_renders",
+    "rls": true,
+    "anon_select": false,
+    "authenticated_select": false,
+    "service_select": true
+  },
+  {
+    "table_name": "system_config",
+    "rls": true,
+    "anon_select": false,
+    "authenticated_select": false,
+    "service_select": true
+  },
+  {
+    "table_name": "tasks",
+    "rls": true,
+    "anon_select": false,
+    "authenticated_select": false,
+    "service_select": true
+  }
+]

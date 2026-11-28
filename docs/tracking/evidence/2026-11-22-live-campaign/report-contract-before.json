@@ -1,0 +1,20 @@
+[
+  {
+    "evidence": {
+      "report": {
+        "date": "2026-11-22",
+        "status": "sent",
+        "sent_at": "2026-11-22T12:30:05.251+00:00",
+        "subject": "Teamtastic action queue — 2026-11-22",
+        "recipient": "info@teamtastic.events"
+      },
+      "audio_bucket": {
+        "id": "daily-report-audio",
+        "public": false,
+        "file_size_limit": null,
+        "allowed_mime_types": null
+      },
+      "voice_toggle_exists": false
+    }
+  }
+]

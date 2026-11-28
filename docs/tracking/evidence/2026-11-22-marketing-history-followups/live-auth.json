@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "send-approved-outreach",
+    "status": 401,
+    "body": "Unauthorized"
+  },
+  {
+    "slug": "draft-sequence-followups",
+    "status": 401,
+    "body": "Unauthorized"
+  },
+  {
+    "slug": "send-nurture-emails",
+    "status": 401,
+    "body": "Unauthorized"
+  }
+]

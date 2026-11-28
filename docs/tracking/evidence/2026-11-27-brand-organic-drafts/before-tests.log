@@ -1,0 +1,102 @@
+(node:16254) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website
+
+ ❯ src/lib/server/office/social-generator.test.js (19 tests | 9 failed) 71ms
+   × does not generate or consume a successful date after context read failure: {"failVoice":true} 4ms
+   × does not generate or consume a successful date after context read failure: {"failAccounts":true} 3ms
+   × does not generate or consume a successful date after context read failure: {"failRecent":true} 3ms
+   × does not report a running daily claim as already completed 3ms
+   × does not report success or release its lock after unconfirmed completion: {"failComplete":true} 2ms
+   × does not report success or release its lock after unconfirmed completion: {"missingComplete":true} 2ms
+   × retains approved hook and CTA in the actual platform caption 3ms
+   × missing setup does not permanently consume the daily generation slot: {"voice":[]} 3ms
+   × missing setup does not permanently consume the daily generation slot: {"accounts":[]} 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/server/office/social-generator.test.js > does not generate or consume a successful date after context read failure: {"failVoice":true}
+ FAIL  src/lib/server/office/social-generator.test.js > does not generate or consume a successful date after context read failure: {"failAccounts":true}
+ FAIL  src/lib/server/office/social-generator.test.js > does not generate or consume a successful date after context read failure: {"failRecent":true}
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/lib/server/office/social-generator.test.js:169:122
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  src/lib/server/office/social-generator.test.js > does not report a running daily claim as already completed
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/lib/server/office/social-generator.test.js:172:162
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  src/lib/server/office/social-generator.test.js > does not report success or release its lock after unconfirmed completion: {"failComplete":true}
+ FAIL  src/lib/server/office/social-generator.test.js > does not report success or release its lock after unconfirmed completion: {"missingComplete":true}
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/lib/server/office/social-generator.test.js:175:157
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  src/lib/server/office/social-generator.test.js > retains approved hook and CTA in the actual platform caption
+AssertionError: expected 'A quick thought for your feed:\n\nEve…' to contain 'A team that plays together stays toge…'
+
+- Expected
++ Received
+
+- A team that plays together stays together.
++ A quick thought for your feed:
++
++ Events are hosted live by a Master Emcee.
++
++ Every session turns the screen into a game show.
+
+ ❯ src/lib/server/office/social-generator.test.js:178:122
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  src/lib/server/office/social-generator.test.js > missing setup does not permanently consume the daily generation slot: {"voice":[]}
+ FAIL  src/lib/server/office/social-generator.test.js > missing setup does not permanently consume the daily generation slot: {"accounts":[]}
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/lib/server/office/social-generator.test.js:181:158
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  9 failed | 20 passed (29)
+   Start at  15:23:52
+   Duration  357ms (transform 77ms, setup 258ms, import 112ms, tests 91ms, environment 0ms)
+

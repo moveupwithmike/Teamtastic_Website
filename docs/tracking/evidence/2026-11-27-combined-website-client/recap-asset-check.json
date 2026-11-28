@@ -1,0 +1,5 @@
+{
+  "observed_failed_module_url": "https://www.teamtastic.games/assets/GameRecap-SfeLqx5A.js",
+  "later_direct_http_status": 200,
+  "interpretation": "One browser dynamic-import failure recovered after reload; the later HTTP status alone does not establish cause or fix."
+}

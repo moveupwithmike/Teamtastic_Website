@@ -55,3 +55,12 @@ describe("morning social Cron", () => {
     expect(buildMorningProposals).toHaveBeenCalledWith({ db, now: expect.any(Date), trigger: "vercel_cron" });
   });
 });
+
+it.each([
+ [{enabled:false,reason:"generator_off"},200,true,true],
+ [{enabled:false,reason:"generator_config_unavailable"},503,false,false],
+ [{enabled:false,reason:"generator_failed"},503,false,false],
+])("distinguishes an off generator from a failed generator: %j",async(result,status,success,skipped)=>{
+ vi.useFakeTimers();vi.setSystemTime(new Date("2026-01-10T13:10:00Z"));vi.stubEnv("CRON_SECRET","test-secret");buildMorningProposals.mockResolvedValue(result);
+ const {GET}=await import("./route");const response=await GET(request());expect(response.status).toBe(status);const body=await response.json();expect(body.success).toBe(success);expect(Boolean(body.skipped)).toBe(skipped);vi.useRealTimers();
+});

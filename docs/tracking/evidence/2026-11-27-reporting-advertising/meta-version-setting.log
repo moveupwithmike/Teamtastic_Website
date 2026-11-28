@@ -1,0 +1,3 @@
+Target: project Teamtastic Antigravity (cutcpkegxwhnafrvfbcd) · production
+Confirmed by --yes: Set 1 secret on project Teamtastic Antigravity (cutcpkegxwhnafrvfbcd) · production
+{"project_ref":"cutcpkegxwhnafrvfbcd","count":1,"message":"Finished supabase secrets set.","target":{"kind":"linked","project_ref":"cutcpkegxwhnafrvfbcd","project_name":"Teamtastic Antigravity","environment":"production"}}

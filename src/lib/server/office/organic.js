@@ -1,6 +1,5 @@
 "use server";
 
-import { createHash } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getSupabaseAdmin } from "@/lib/server/supabase-admin";
@@ -21,20 +20,28 @@ export async function createOrganicOpportunity(formData) {
   const community = clean(formData.get("community"), 200);
   if (!sourceUrl || !excerpt) redirect("/office/organic?error=incomplete");
   const db = getSupabaseAdmin();
-  const [{ data: source }, { data: config }] = await Promise.all([
+  const [sourceResult, configResult] = await Promise.all([
     db.from("organic_sources").select("id").eq("source_key", "manual").single(),
     db.from("system_config").select("organic_min_draft_score").eq("id", true).single(),
   ]);
+  if (sourceResult.error || !sourceResult.data || configResult.error || !configResult.data) redirect("/office/organic?error=create_failed");
+  const source = sourceResult.data, config = configResult.data;
   const scored = scoreOrganicIntent(title, excerpt);
   const fingerprint = organicFingerprint(sourceUrl, excerpt);
   const page = recommendLandingPage(`${title} ${excerpt}`);
-  const { data: opportunity, error } = await db.from("organic_opportunities").upsert({ source_id: source?.id, source_url: sourceUrl, title: title || null, excerpt, community: community || null, intent_score: scored.score, score_reasons: scored.reasons, confidence: scored.confidence, status: "review", recommended_page: page, fingerprint, raw_data: { intake: "office", actor: user.email } }, { onConflict: "fingerprint" }).select("id,tracking_token,intent_score").single();
+  let { data: opportunity, error } = await db.from("organic_opportunities").upsert({ source_id: source?.id, source_url: sourceUrl, title: title || null, excerpt, community: community || null, intent_score: scored.score, score_reasons: scored.reasons, confidence: scored.confidence, status: "review", recommended_page: page, fingerprint, raw_data: { intake: "office", actor: user.email } }, { onConflict: "fingerprint", ignoreDuplicates: true }).select("id,tracking_token,intent_score,recommended_page").maybeSingle();
+  if (!error && !opportunity) ({ data: opportunity, error } = await db.from("organic_opportunities").select("id,tracking_token,intent_score,recommended_page").eq("fingerprint", fingerprint).maybeSingle());
   if (error || !opportunity) redirect("/office/organic?error=create_failed");
   if (opportunity.intent_score >= (config?.organic_min_draft_score ?? 80)) {
-    const draft = createHelpfulDraft({ excerpt, recommendedPage: page, trackingToken: opportunity.tracking_token });
-    const draftFingerprint = createHash("sha256").update(`${opportunity.id}|helpful-response-v1`).digest("hex");
-    await db.from("organic_response_drafts").upsert({ opportunity_id: opportunity.id, body_text: draft.bodyText, tracked_url: draft.trackedUrl, status: "review", fingerprint: draftFingerprint, decision: { generated_by: "deterministic_template", automatic_publishing: false } }, { onConflict: "fingerprint" });
-    await db.from("organic_opportunities").update({ status: "drafted", updated_at: new Date().toISOString() }).eq("id", opportunity.id);
+    const draft = createHelpfulDraft({ excerpt, recommendedPage: opportunity.recommended_page || page, trackingToken: opportunity.tracking_token });
+    const { data: saved, error: draftError } = await db.rpc("save_organic_review_draft", {
+      p_opportunity_id: opportunity.id, p_body_text: draft.bodyText, p_tracked_url: draft.trackedUrl,
+    });
+    if (draftError || (!saved?.saved && saved?.reason !== "opportunity_not_draftable")) {
+      await audit("create_organic_opportunity", user, { opportunity_id: opportunity.id, automatic_publishing: false }, null, "failed", draftError?.message || "draft_save_not_confirmed");
+      revalidatePath("/office/organic");
+      redirect("/office/organic?error=draft_save_failed");
+    }
   }
   await audit("create_organic_opportunity", user, { opportunity_id: opportunity.id, score: opportunity.intent_score, automatic_publishing: false });
   revalidatePath("/office/organic");
@@ -78,9 +85,9 @@ export async function updateOrganicSourceConfig(formData) {
   };
   if (!config.queries.length) redirect("/office/organic?error=queries_required");
   const db = getSupabaseAdmin();
-  const { error } = await db.from("organic_sources").update({ config, updated_at: new Date().toISOString() }).eq("source_key", "reddit-approved-api");
-  await audit("update_organic_source_config", user, { ...config, automatic_publishing: false }, null, error ? "failed" : "completed", error?.message);
-  if (error) redirect("/office/organic?error=source_config_failed");
+  const { data: source, error } = await db.from("organic_sources").update({ config, updated_at: new Date().toISOString() }).eq("source_key", "reddit-approved-api").select("id").maybeSingle();
+  await audit("update_organic_source_config", user, { ...config, automatic_publishing: false }, null, error || !source ? "failed" : "completed", error?.message || (!source ? "source_missing" : null));
+  if (error || !source) redirect("/office/organic?error=source_config_failed");
   revalidatePath("/office/organic");
   redirect("/office/organic?success=source_config_saved");
 }

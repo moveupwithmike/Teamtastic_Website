@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "owner_approved": true,
+  "qa_events": 0,
+  "qa_proposals": 0,
+  "qa_logo_objects": 0,
+  "test_auth_sessions": 0,
+  "qa_branding_config": {},
+  "qa_logo_url": null,
+  "branding_activation": false,
+  "test_contact_role": "organizer",
+  "empty_test_account_retained": true,
+  "config_hash": "23b51ca78390989a6b4688d82044e10d",
+  "config_hash_unchanged": true,
+  "stripe_api_calls": 0,
+  "gameplay_host_changes": false,
+  "credential_saved": false,
+  "keys_changed": false
+}

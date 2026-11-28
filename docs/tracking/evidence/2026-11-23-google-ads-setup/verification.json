@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-23",
+  "scope": "Website Google Ads setup and read-only reporting; no ad mutation",
+  "controls": {
+    "ads": false,
+    "hash": "7fb3eb717da791214a08310bbf2c0229",
+    "reddit": false,
+    "meta_writes": false,
+    "prospecting": false,
+    "google_writes": false,
+    "outbound_mode": "off",
+    "safety_monitor": false,
+    "reddit_approved": false
+  },
+  "provider_check": {
+    "stripe": "not_called",
+    "results": [
+      {
+        "check": "hosted_configuration",
+        "provider": "google_ads",
+        "requests_made": 0,
+        "invalid_settings": [],
+        "missing_settings": [
+          "GOOGLE_ADS_DEVELOPER_TOKEN",
+          "GOOGLE_ADS_CUSTOMER_ID"
+        ],
+        "manager_id_configured": false,
+        "credentials_configured": false
+      },
+      {
+        "http": 200,
+        "check": "oauth_refresh",
+        "passed": true,
+        "provider": "google_ads",
+        "ads_scope_present": false
+      },
+      {
+        "check": "ads_authorization_scope",
+        "passed": false,
+        "reason": "adwords_scope_missing_no_permission_change",
+        "provider": "google_ads"
+      }
+    ],
+    "read_only": true,
+    "checked_at": "2026-11-23T12:02:28.837Z",
+    "external_messages": 0,
+    "enrichment_executed": false,
+    "prospect_records_saved": 0,
+    "provider_pacing_state_updated": false
+  },
+  "google_campaign_mappings": 0,
+  "fixes": [
+    "Validate and normalize 10-digit customer and optional manager IDs, including display dashes",
+    "Trim developer-token header; omit manager header for direct access",
+    "Suppress raw provider error text in Google Ads report failures",
+    "Dedicated Google-only diagnostic refreshes OAuth, inspects returned scope and conditionally reads exact selected account; missing Ads authorization prevents Ads call"
+  ],
+  "tests": {
+    "passed": 38,
+    "failed": 0,
+    "exact_release_types": "passed",
+    "exact_release_tests": "38 passed",
+    "unsigned_live_post": {
+      "reporting": 401,
+      "diagnostic": 401
+    }
+  },
+  "release": {
+    "sync-marketing-performance": {
+      "version": 21,
+      "sha256": "b2cd50198fe11fe63700a1c1253e0854690abf2aa789e394056c98340f026016",
+      "source_matches": true
+    },
+    "check-website-provider-access": {
+      "version": 7,
+      "sha256": "245bed6ca961cd73f723a69e89b6b7584d494332d976d19c35015bb3678f6dfc",
+      "source_matches": true
+    }
+  },
+  "limits": [
+    "OAuth refresh passed but returned no adwords scope; no permission broadened",
+    "Developer token and customer ID still missing; no Ads API reporting/spend/pause verified",
+    "No campaign mapping or budget invented; no credential export/download",
+    "Other platform reporting source restored/preserved exactly in final isolated release; no Website Vercel release",
+    "Reddit and prospecting Off; Stripe not called; Game and Host excluded"
+  ],
+  "sources": [
+    "https://developers.google.com/google-ads/api/docs/oauth/overview",
+    "https://developers.google.com/google-ads/api/rest/auth",
+    "https://developers.google.com/google-ads/api/docs/sunset-dates"
+  ]
+}

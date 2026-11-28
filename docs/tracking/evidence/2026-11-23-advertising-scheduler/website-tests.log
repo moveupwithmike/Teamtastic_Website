@@ -1,0 +1,17 @@
+
+> temp_next_app@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /private/tmp/eddy-scheduler-release
+
+(node:17685) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:17792) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  91 passed (91)
+      Tests  683 passed (683)
+   Start at  10:17:29
+   Duration  8.40s (transform 3.43s, setup 12.09s, import 6.33s, tests 7.80s, environment 18.47s)
+

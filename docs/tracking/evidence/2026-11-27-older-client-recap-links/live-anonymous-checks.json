@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "signed-out older gameId client link retains exact protected recap next",
+    "expired older client link shows existing expired-link guidance and strips error fragment",
+    "actual sign-in form requests exact recap redirect; OTP email request aborted before transmission"
+  ],
+  "otpRequestsIntercepted": 1,
+  "unexpectedWrites": [],
+  "successfulResponsesMocked": false,
+  "capturedRedirectTo": "https://teamtastic.games/ClientPortal?view=recap&eventId=f0001127-7730-4000-8000-000000000001&audience=client",
+  "passed": true
+}

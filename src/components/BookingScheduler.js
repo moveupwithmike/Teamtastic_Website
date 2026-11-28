@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowRight, CalendarDays, CheckCircle2, Clock3, Loader2, ShieldCheck, Sparkles } from "lucide-react";
 import TurnstileWidget from "@/components/TurnstileWidget";
+import useAvailability from "@/components/useAvailability";
+import AvailabilityVerification from "@/components/AvailabilityVerification";
 
 const CONFIRM_ERROR_MESSAGES = {
   invalid_request: "Please check your name and email and try again.",
@@ -12,10 +14,12 @@ const CONFIRM_ERROR_MESSAGES = {
   outside_booking_horizon: "That date isn't open yet. Please pick a closer date.",
   daily_limit: "That day is fully booked. Please pick another date.",
   request_already_used: "This request was already submitted.",
+  booking_confirmation_pending: "We need to check this booking before you try again. Please contact hello@teamtastic.events so we can confirm your call.",
   booking_type_unavailable: "That call type is no longer available.",
   zoom_meeting_failed: "We couldn't finish setting up the call. Please try again or email hello@teamtastic.events.",
   calendar_event_failed: "We couldn't finish setting up the call. Please try again or email hello@teamtastic.events.",
   bot_verification_failed: "Secure verification failed. Please retry.",
+  availability_unavailable: "We couldn’t verify live calendar availability. Please try again shortly.",
   verification_unavailable: "Secure verification is temporarily unavailable. Please try again shortly.",
 };
 
@@ -57,42 +61,10 @@ function dateLabel(date, timeZone) {
 }
 
 function LiveSlots({ date, bookingType, visitorTimezone, selectedSlot, onSelect }) {
-  /** @type {[{loading: boolean, slots: any[], error?: boolean}, (value: any) => void]} */
-  const [result, setResult] = useState({ loading: true, slots: [] });
-  const [accessGranted, setAccessGranted] = useState(false);
-  const [accessReset, setAccessReset] = useState(0);
-  const [accessError, setAccessError] = useState("");
-  const grantAccess = useCallback(async (token) => {
-    const response = await fetch("/api/bookings/availability-access", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ turnstileToken: token }),
-    });
-    if (response.ok) setAccessGranted(true);
-    else {
-      setAccessError("Could not verify access to live availability.");
-      setAccessReset((value) => value + 1);
-    }
-  }, []);
-  useEffect(() => {
-    if (!accessGranted) return undefined;
-    const controller = new AbortController();
-    fetch(`/api/bookings/availability?${new URLSearchParams({ date, type: bookingType, timezone: visitorTimezone })}`, {
-      cache: "no-store", signal: controller.signal,
-    })
-      .then(async (response) => {
-        const data = await response.json();
-        if (!response.ok || !data.available) throw new Error(data.reason || "availability_unavailable");
-        setResult({ loading: false, slots: data.slots || [] });
-      })
-      .catch((error) => {
-        if (error.name !== "AbortError") setResult({ loading: false, slots: [], error: true });
-      });
-    return () => controller.abort();
-  }, [accessGranted, date, bookingType, visitorTimezone]);
-
-  if (!accessGranted) return <div className="space-y-3 rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="text-sm text-zinc-300">Complete a quick check to view live calendar availability.</p><TurnstileWidget onToken={grantAccess} resetKey={accessReset} />{accessError && <p className="text-xs text-amber-300">{accessError}</p>}</div>;
+  const { result, access, grantAccess, retry } = useAvailability({ date, bookingType, visitorTimezone });
+  if (access.status !== "ready") return <AvailabilityVerification access={access} grantAccess={grantAccess} retry={retry} />;
   if (result.loading) return <div className="flex min-h-36 items-center justify-center"><Loader2 className="h-6 w-6 animate-spin text-pink-400" /></div>;
-  if (result.error) return <p className="rounded-xl border border-amber-400/20 bg-amber-500/5 p-4 text-sm text-amber-200">Live availability is temporarily unavailable. Please try another date.</p>;
+  if (result.error) return <div><p role="alert" className="rounded-xl border border-amber-400/20 bg-amber-500/5 p-4 text-sm text-amber-200">{result.error}</p><button type="button" onClick={retry} className="min-h-11 text-sm font-bold text-purple-300">Retry availability</button></div>;
   if (!result.slots.length) return <p className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-zinc-400">No open times on this date. Try the next day.</p>;
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -113,6 +85,29 @@ function LiveSlots({ date, bookingType, visitorTimezone, selectedSlot, onSelect 
         );
       })}
     </div>
+  );
+}
+
+export function BookingConfirmation({ booking, email, timeZone }) {
+  return (
+            <div className="mt-6 flex items-start gap-3 rounded-2xl border border-emerald-400/25 bg-emerald-500/[0.07] p-5">
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+              <div>
+                <p className="font-bold text-white">You&rsquo;re booked!</p>
+                <p className="mt-1 text-sm text-zinc-300">
+                  {new Intl.DateTimeFormat("en-US", { timeZone: timeZone, dateStyle: "full", timeStyle: "short" }).format(new Date(booking.startsAt))}
+                </p>
+                {booking.confirmationEmailSent === false
+                  ? <p role="alert" className="mt-2 text-sm leading-relaxed text-amber-200">Your call is booked, but we couldn’t confirm the email was sent. Save the links below. You don’t need to book again.</p>
+                  : <p className="mt-2 text-sm leading-relaxed text-zinc-300">Check {email} for your confirmation and calendar invite.</p>}
+                {booking.manageUrl && <a href={booking.manageUrl} className="mt-3 mr-4 inline-flex text-sm font-bold text-purple-300 hover:text-purple-200">Manage this booking</a>}
+                {booking.joinUrl && (
+                  <a href={booking.joinUrl} className="mt-3 inline-flex text-sm font-bold text-pink-300 hover:text-pink-200">
+                    Zoom join link <ArrowRight className="ml-1 h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
+            </div>
   );
 }
 
@@ -264,24 +259,10 @@ export default function BookingScheduler({ fallbackUrl }) {
             ))}
           </div>
           <div className="mt-5">
-            {activeDate && <LiveSlots key={`${selectedType}:${activeDate}`} date={activeDate} bookingType={selectedType} visitorTimezone={visitorTimezone} selectedSlot={selectedSlot} onSelect={(slot) => { setSelectedSlot(slot); setConfirmState({ status: "idle" }); }} />}
+            {activeDate && <LiveSlots date={activeDate} bookingType={selectedType} visitorTimezone={visitorTimezone} selectedSlot={selectedSlot} onSelect={(slot) => { setSelectedSlot(slot); setConfirmState({ status: "idle" }); }} />}
           </div>
           {selectedSlot && confirmState.status === "success" && (
-            <div className="mt-6 flex items-start gap-3 rounded-2xl border border-emerald-400/25 bg-emerald-500/[0.07] p-5">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
-              <div>
-                <p className="font-bold text-white">You&rsquo;re booked!</p>
-                <p className="mt-1 text-sm text-zinc-300">
-                  {new Intl.DateTimeFormat("en-US", { timeZone: visitorTimezone, dateStyle: "full", timeStyle: "short" }).format(new Date(confirmState.booking.startsAt))}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-300">A calendar invite is on its way to {contact.email}.</p>
-                {confirmState.booking.joinUrl && (
-                  <a href={confirmState.booking.joinUrl} className="mt-3 inline-flex text-sm font-bold text-pink-300 hover:text-pink-200">
-                    Zoom join link <ArrowRight className="ml-1 h-3.5 w-3.5" />
-                  </a>
-                )}
-              </div>
-            </div>
+            <BookingConfirmation booking={confirmState.booking} email={contact.email} timeZone={visitorTimezone} />
           )}
           {selectedSlot && confirmState.status !== "success" && (
             <div className="mt-6 rounded-2xl border border-white/10 bg-black/20 p-5">
@@ -312,7 +293,7 @@ export default function BookingScheduler({ fallbackUrl }) {
                 <p className="mt-3 text-sm text-amber-300">{confirmErrorMessage(confirmState.reason)}</p>
               )}
               <button
-                type="button" onClick={confirmBooking} disabled={confirmState.status === "loading" || !turnstileToken}
+                type="button" onClick={confirmBooking} disabled={confirmState.status === "loading" || confirmState.reason === "booking_confirmation_pending" || !turnstileToken}
                 className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-pink-600 px-5 text-sm font-bold text-white hover:bg-pink-500 disabled:opacity-60 sm:w-auto"
               >
                 {confirmState.status === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}

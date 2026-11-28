@@ -1,0 +1,175 @@
+diff --git a/src/components/client/ClientEventRecap.jsx b/src/components/client/ClientEventRecap.jsx
+index 10e801f8b..c616cb023 100644
+--- a/src/components/client/ClientEventRecap.jsx
++++ b/src/components/client/ClientEventRecap.jsx
+@@ -2,6 +2,7 @@ import React from 'react';
+ import { useQuery } from '@tanstack/react-query';
+ import { Link } from 'react-router-dom';
+ import { getClientEventRecap } from '@/repositories/clientPortal';
++import { clientRecapSummary } from './clientRecapSummary';
+ import { Button } from '@/components/ui/button';
+ import { Card, CardContent } from '@/components/ui/card';
+ 
+@@ -10,12 +11,12 @@ const metric = (value, suffix = '') => value == null ? 'Unavailable' : `${value}
+ export default function ClientEventRecap({ eventId, identityId, feedback }) {
+   const recap = useQuery({
+     queryKey: ['client-event-recap', eventId, identityId],
+-    queryFn: ({ signal }) => getClientEventRecap(eventId, signal),
++    queryFn: async ({ signal }) => clientRecapSummary(await getClientEventRecap(eventId, signal), eventId),
+     enabled: !!eventId && !!identityId,
+     gcTime: 0,
+     retry: false,
+   });
+-  const summary = recap.data;
++  const summary = eventId && identityId && !recap.isError ? recap.data : null;
+   return <main className="min-h-screen bg-slate-900 px-4 py-12 text-white">
+     <div className="mx-auto max-w-4xl space-y-6">
+       <h1 className="text-3xl font-bold">Event recap</h1>
+@@ -40,7 +41,7 @@ export default function ClientEventRecap({ eventId, identityId, feedback }) {
+           <h2 className="text-xl font-semibold">Final standings</h2>
+           {summary.standings == null ? <p role="status">Final result unavailable.</p>
+             : summary.standings.length === 0 ? <p>No final standings recorded.</p>
+-              : <ol className="space-y-2">{summary.standings.map((row, index) => <li key={index} className="flex justify-between gap-4"><span>{row.rank}. {row.name}</span><span>{metric(row.score)} points</span></li>)}</ol>}
++              : <ol className="space-y-2">{summary.standings.map((row, index) => <li key={index} className="flex justify-between gap-4"><span>{row.rank}. {row.name}</span><span>{row.score == null ? 'Score unavailable' : `${row.score} points`}</span></li>)}</ol>}
+         </section>
+         {feedback}
+       </>}
+diff --git a/src/components/client/ClientEventRecap.test.jsx b/src/components/client/ClientEventRecap.test.jsx
+index 8d1dc7601..7f2522f2a 100644
+--- a/src/components/client/ClientEventRecap.test.jsx
++++ b/src/components/client/ClientEventRecap.test.jsx
+@@ -1,17 +1,18 @@
+ import React from 'react';
+-import { render, screen, fireEvent } from '@testing-library/react';
++import { act, render, screen, fireEvent } from '@testing-library/react';
+ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+ import { MemoryRouter } from 'react-router-dom';
+ import { beforeEach, expect, it, vi } from 'vitest';
+ import GameRecap from '@/pages/GameRecap';
+ import { getClientEventRecap } from '@/repositories/clientPortal';
+ import { getEvent } from '@/repositories/events';
++vi.mock('@/lib/supabase', () => ({ supabase: {} }));
+ vi.mock('@/lib/AuthContext', () => ({ useAuth: () => ({ user: { id: 'contact', role: 'client' }, isLoadingAuth: false }) }));
+ vi.mock('@/repositories/clientPortal', () => ({ getClientEventRecap: vi.fn() }));
+ vi.mock('@/repositories/events', () => ({ getEvent: vi.fn() }));
+ function mount() {
+   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+-  return render(<QueryClientProvider client={client}><MemoryRouter><GameRecap /></MemoryRouter></QueryClientProvider>);
++  return { ...render(<QueryClientProvider client={client}><MemoryRouter><GameRecap /></MemoryRouter></QueryClientProvider>), client };
+ }
+ beforeEach(() => { vi.clearAllMocks(); window.history.replaceState(null, '', '/GameRecap?eventId=event'); });
+ it('uses only the authorized summary for a direct client recap, including frozen standings', async () => {
+@@ -41,3 +42,39 @@ it('hides failed data and retries a denied or unavailable summary', async () =>
+   expect(screen.getAllByText('0')).toHaveLength(2);
+   expect(getEvent).not.toHaveBeenCalled();
+ });
++it('shows missing scores as unavailable while preserving actual zero metrics', async () => {
++  getClientEventRecap.mockResolvedValue({event_id:'event',title:'Recorded zeros',participant_count:0,participation_percentage:0,accuracy_percentage:0,badge_count:0,standings:[{rank:1,name:'Unknown score',score:null}]});
++  mount();
++  expect(await screen.findByText('Unknown score',{exact:false})).toBeVisible();
++  expect(screen.getByText('Score unavailable')).toBeVisible();
++  expect(screen.queryByText('0 points')).toBeNull();
++  expect(screen.getAllByText('0%')).toHaveLength(2);
++});
++it.each([{}, {event_id:'someone-elses-event',participant_count:12}])('blocks malformed or wrong-event summaries without misleading zeros: %j',async data=>{
++  getClientEventRecap.mockResolvedValue(data);mount();
++  expect(await screen.findByRole('alert')).toHaveTextContent('Recap unavailable');
++  expect(screen.queryByText('Participants')).toBeNull();
++});
++
++it('removes previously loaded results when a refresh fails, then recovers without fake zeros', async () => {
++  getClientEventRecap.mockResolvedValue({ title: 'Existing result', participant_count: 1, accuracy_percentage: 100, standings: [{rank:1,name:'Recorded winner',score:100}] });
++  const {client}=mount();
++  expect(await screen.findByText('100 points')).toBeVisible();
++  getClientEventRecap.mockRejectedValueOnce(new Error('private server details'));
++  await act(async()=>{await client.invalidateQueries({queryKey:['client-event-recap']});});
++  expect(await screen.findByRole('alert')).toHaveTextContent('Recap unavailable');
++  expect(screen.queryByText('100 points')).toBeNull();
++  expect(screen.queryByText('0%')).toBeNull();
++  expect(screen.queryByText('private server details')).toBeNull();
++  fireEvent.click(screen.getByRole('button',{name:'Retry recap'}));
++  expect(await screen.findByText('100 points')).toBeVisible();
++});
++it('shows loading rather than empty results while the summary request is pending', async () => {
++  let complete;
++  getClientEventRecap.mockImplementationOnce(()=>new Promise(resolve=>{complete=resolve;}));
++  mount();expect(screen.getByRole('status')).toHaveTextContent('Loading recap');
++  expect(screen.queryByText('Participants')).toBeNull();
++  expect(screen.queryByText('0%')).toBeNull();
++  await act(async()=>{complete({title:'Loaded result',participant_count:1,standings:[{rank:1,name:'Winner',score:100}]});});
++  expect(await screen.findByText('100 points')).toBeVisible();
++});
+diff --git a/src/components/client/clientRecapSummary.js b/src/components/client/clientRecapSummary.js
+new file mode 100644
+index 000000000..36067416c
+--- /dev/null
++++ b/src/components/client/clientRecapSummary.js
+@@ -0,0 +1,40 @@
++// Client presentation only. Missing/malformed metrics are never evidence of zero.
++const numericValue = value => {
++  if (typeof value !== 'number' && typeof value !== 'string') return null;
++  if (typeof value === 'string' && !value.trim()) return null;
++  const number = Number(value);
++  return Number.isFinite(number) ? number : null;
++};
++const countValue = value => {
++  const number = numericValue(value);
++  return Number.isSafeInteger(number) && number >= 0 ? number : null;
++};
++const percentageValue = value => {
++  const number = numericValue(value);
++  return number !== null && number >= 0 && number <= 100 ? number : null;
++};
++
++export function clientRecapSummary(data, eventId) {
++  if (!data || typeof data !== 'object' || Array.isArray(data)
++    || (data.event_id != null && data.event_id !== eventId)
++    || !['participant_count', 'participation_percentage', 'accuracy_percentage', 'badge_count', 'standings'].some(key => Object.hasOwn(data, key))) {
++    throw new Error('Client recap summary unavailable');
++  }
++  let standings = null;
++  if (Array.isArray(data.standings)) {
++    const validRows = data.standings.every(row => row && typeof row === 'object'
++      && Number.isSafeInteger(numericValue(row.rank)) && numericValue(row.rank) > 0
++      && typeof row.name === 'string' && row.name.trim());
++    if (validRows) standings = data.standings.map(row => ({
++      rank: Number(row.rank), name: row.name, score: numericValue(row.score),
++    }));
++  }
++  return {
++    title: typeof data.title === 'string' && data.title.trim() ? data.title : 'Event results',
++    participant_count: countValue(data.participant_count),
++    participation_percentage: percentageValue(data.participation_percentage),
++    accuracy_percentage: percentageValue(data.accuracy_percentage),
++    badge_count: countValue(data.badge_count),
++    standings,
++  };
++}
+diff --git a/src/components/client/clientRecapSummary.test.js b/src/components/client/clientRecapSummary.test.js
+new file mode 100644
+index 000000000..849b55c89
+--- /dev/null
++++ b/src/components/client/clientRecapSummary.test.js
+@@ -0,0 +1,22 @@
++import { describe, expect, it } from 'vitest';
++import { clientRecapSummary } from './clientRecapSummary';
++const base = {event_id:'event',title:'Completed event',participant_count:1,participation_percentage:100,accuracy_percentage:100,badge_count:0,standings:[{rank:1,name:'Winner',score:100}]};
++describe('client recap evidence',()=>{
++  it('preserves the authorised completed result and recorded zeros',()=>{
++    expect(clientRecapSummary(base,'event')).toMatchObject({participant_count:1,accuracy_percentage:100,badge_count:0,standings:[{rank:1,name:'Winner',score:100}]});
++    expect(clientRecapSummary({...base,participation_percentage:0,accuracy_percentage:'0',standings:[{rank:1,name:'Zero score',score:0}]},'event')).toMatchObject({participation_percentage:0,accuracy_percentage:0,standings:[{score:0}]});
++  });
++  it.each([null,undefined,'',false,true,{},[],NaN,Infinity])('does not turn missing or invalid values into zero: %s',value=>{
++    expect(clientRecapSummary({...base,participant_count:value,participation_percentage:value,accuracy_percentage:value,badge_count:value,standings:[{rank:1,name:'Winner',score:value}]},'event')).toMatchObject({participant_count:null,participation_percentage:null,accuracy_percentage:null,badge_count:null,standings:[{score:null}]});
++  });
++  it('rejects negative counts, fractional counts and out-of-range percentages',()=>{
++    expect(clientRecapSummary({...base,participant_count:-1,badge_count:1.5,participation_percentage:101,accuracy_percentage:-1},'event')).toMatchObject({participant_count:null,badge_count:null,participation_percentage:null,accuracy_percentage:null});
++  });
++  it.each([null,{},[],{event_id:'other',participant_count:1}])('rejects absent, malformed or wrong-event summaries: %j',data=>{
++    expect(()=>clientRecapSummary(data,'event')).toThrow('summary unavailable');
++  });
++  it('does not fabricate standings from invalid rows or unavailable results',()=>{
++    for(const standings of [null,{},[{rank:0,name:'Wrong',score:50}],[null]])expect(clientRecapSummary({...base,standings},'event').standings).toBeNull();
++    expect(clientRecapSummary({...base,standings:[]},'event').standings).toEqual([]);
++  });
++});

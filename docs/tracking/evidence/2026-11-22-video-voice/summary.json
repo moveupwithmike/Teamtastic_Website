@@ -1,0 +1,24 @@
+{
+  "deployment": "dpl_2YMXozU6iRgwcKKjswoLttRp479U",
+  "status_counts": {
+    "Working": 20,
+    "Off": 9,
+    "Setup missing": 2,
+    "Partial": 8,
+    "Not reassessed": 10,
+    "Pending": 1
+  },
+  "qa_item_id": "cf76170b-6e80-4bb3-8bfe-13dad5b3f57e",
+  "qa_render_id": "64316481-d086-4f1d-a41a-ac6f845fbd09",
+  "video_bytes": 3028412,
+  "video_published": false,
+  "voice_output_live": true,
+  "voice_microphone_live": "Owner confirmed: Eddy answered aloud",
+  "tests_passed": 95,
+  "test_files": 11,
+  "evidence": "docs/tracking/evidence/2026-11-22-video-voice/",
+  "scope_incident": "An offscreen native click hit the shared Host Login link; returned immediately to Website. No Game/Host code, settings or records changed. Later browser-focus changes blocked further input; no actions were sent to the newly focused Game tab.",
+  "public_pages_passed": 106,
+  "boundary_checks_passed": 7,
+  "voice_microphone_evidence_source": "Owner confirmation in this chat; not an independently captured microphone transcript."
+}

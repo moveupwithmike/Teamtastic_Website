@@ -1,0 +1,17 @@
+{
+  "file_bytes_match_local": {
+    "discovery/discover-apollo-candidates/index.ts": true,
+    "discovery/discover-apollo-candidates/handler.ts": true,
+    "discovery/_shared/campaign.ts": true,
+    "discovery/_shared/apollo-recovery.ts": true,
+    "discovery/_shared/runtime.ts": false,
+    "enrichment/process-apollo-enrichment/index.ts": true,
+    "enrichment/process-apollo-enrichment/handler.ts": true,
+    "enrichment/_shared/apollo-recovery.ts": true,
+    "enrichment/_shared/runtime.ts": false
+  },
+  "difference": "Only unused authorizeServiceRole implementation differs. Neither handler imports/calls it. All used runtime code and worker/recovery/campaign code match. Tests rerun against the exact downloaded live source.",
+  "shared_runtime_same_across_both_live_workers": true,
+  "exact_deployed_tests": 39,
+  "exact_deployed_test_failures": 0
+}

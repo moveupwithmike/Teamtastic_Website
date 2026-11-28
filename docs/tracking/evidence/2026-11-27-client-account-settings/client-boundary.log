@@ -1,0 +1,6 @@
+
+> teamtastic-game-app@0.0.0 architecture:boundary
+> node scripts/check-data-access-boundary.mjs
+
+Data-access boundary: 88 files, 0 legacy imports, 0 Base44 SDK imports, 0 retired API-surface calls, 0 direct table calls, 0 direct RPC calls, 0 unauthorized repository channel calls, 0 structural rule violations (79 channel, 14 functions.invoke, 24 auth calls outside repositories/, baseline-gated).
+Improvement from baseline: 12 files, 0 legacy imports, 0 Base44 SDK imports, 0 retired API-surface calls, 0 table calls, 0 RPC calls removed.

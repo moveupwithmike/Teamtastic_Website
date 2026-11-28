@@ -1,0 +1,1 @@
+import React from 'react';const signedOut=new URLSearchParams(location.search).get('qaSignedOut')==='1';export const useAuth=()=>({user:signedOut?null:{id:'qa-client',role:'client'},isAuthenticated:!signedOut,isLoadingAuth:false,isLoadingPublicSettings:false,authError:null});export const AuthProvider=({children})=>children;

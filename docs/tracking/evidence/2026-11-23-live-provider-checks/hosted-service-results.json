@@ -1,0 +1,188 @@
+[
+  {
+    "id": 62655,
+    "status_code": 200,
+    "timed_out": false,
+    "error_msg": null,
+    "result": {
+      "stripe": "not_called",
+      "results": [
+        {
+          "http": 200,
+          "check": "authentication",
+          "passed": true,
+          "provider": "apollo"
+        },
+        {
+          "http": 200,
+          "check": "owned_company_zero_credit_search",
+          "passed": true,
+          "provider": "apollo",
+          "requested_max": 1,
+          "contacts_saved": 0,
+          "returned_count": 0,
+          "credits_consumed": 0
+        },
+        {
+          "http": 200,
+          "check": "enrichment_endpoint_usage_access",
+          "passed": true,
+          "provider": "apollo",
+          "enrichment_executed": false,
+          "endpoint_usage_read_only": true
+        },
+        {
+          "http": 200,
+          "check": "credit_balance_read_access",
+          "passed": true,
+          "provider": "apollo",
+          "credits_consumed": 0,
+          "lead_credits_available": 2495
+        },
+        {
+          "http": 200,
+          "check": "configured_sender_domain",
+          "passed": true,
+          "provider": "resend",
+          "emails_sent": 0,
+          "domain_status": "verified",
+          "sender_domain": "tryteamtastic.com"
+        }
+      ],
+      "read_only": true,
+      "checked_at": "2026-11-23T10:16:32.200Z",
+      "external_messages": 0,
+      "enrichment_executed": false,
+      "prospect_records_saved": 0
+    }
+  },
+  {
+    "id": 62656,
+    "status_code": 200,
+    "timed_out": false,
+    "error_msg": null,
+    "result": {
+      "stripe": "not_called",
+      "results": [
+        {
+          "http": 429,
+          "check": "owned_company_public_news_query",
+          "passed": false,
+          "provider": "gdelt",
+          "signals_saved": 0,
+          "returned_count": null
+        },
+        {
+          "check": "commercial_access_gate",
+          "passed": false,
+          "reason": "commercial_approval_not_confirmed",
+          "provider": "reddit",
+          "requests_made": 0,
+          "credentials_configured": false
+        },
+        {
+          "http": 200,
+          "check": "oauth_and_mailbox_identity",
+          "passed": true,
+          "provider": "gmail",
+          "mail_read_or_sent": false
+        },
+        {
+          "http": 200,
+          "check": "account_read_access",
+          "passed": true,
+          "provider": "openai",
+          "generation_performed": false
+        },
+        {
+          "http": 401,
+          "check": "account_read_access",
+          "passed": false,
+          "provider": "elevenlabs",
+          "generation_performed": false
+        },
+        {
+          "check": "hosted_configuration",
+          "reason": "account_mapping_and_readonly_check_required",
+          "provider": "google_ads",
+          "requests_made": 0,
+          "credentials_configured": false
+        },
+        {
+          "check": "hosted_configuration",
+          "reason": "account_mapping_and_readonly_check_required",
+          "provider": "meta_ads",
+          "requests_made": 0,
+          "credentials_configured": true
+        }
+      ],
+      "read_only": true,
+      "checked_at": "2026-11-23T10:16:45.202Z",
+      "external_messages": 0,
+      "enrichment_executed": false,
+      "prospect_records_saved": 0
+    }
+  },
+  {
+    "id": 62657,
+    "status_code": 200,
+    "timed_out": false,
+    "error_msg": null,
+    "result": {
+      "stripe": "not_called",
+      "results": [
+        {
+          "http": 429,
+          "check": "owned_company_public_news_query",
+          "passed": false,
+          "provider": "gdelt",
+          "signals_saved": 0,
+          "returned_count": null
+        },
+        {
+          "http": 200,
+          "check": "account_read_access",
+          "passed": true,
+          "provider": "openai",
+          "generation_performed": false
+        },
+        {
+          "http": 401,
+          "check": "account_read_access",
+          "passed": false,
+          "reason": "missing_permissions",
+          "provider": "elevenlabs",
+          "generation_performed": false
+        },
+        {
+          "http": 401,
+          "check": "model_read_access",
+          "passed": false,
+          "reason": "missing_permissions",
+          "provider": "elevenlabs",
+          "generation_performed": false
+        },
+        {
+          "check": "hosted_configuration",
+          "reason": "account_mapping_and_readonly_check_required",
+          "provider": "google_ads",
+          "requests_made": 0,
+          "credentials_configured": false
+        },
+        {
+          "check": "hosted_configuration",
+          "reason": "token_or_api_version_missing",
+          "provider": "meta_ads",
+          "requests_made": 0,
+          "version_configured": false,
+          "credentials_configured": true
+        }
+      ],
+      "read_only": true,
+      "checked_at": "2026-11-23T10:19:41.289Z",
+      "external_messages": 0,
+      "enrichment_executed": false,
+      "prospect_records_saved": 0
+    }
+  }
+]

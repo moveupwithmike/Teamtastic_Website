@@ -1,0 +1,230 @@
+{
+  "deployment_id": "dpl_x8NVLABWeGfSkRtUHNMTJnc1Rrit",
+  "original_booking": "1bc3d3c0-3f03-4245-a39a-95704041565d",
+  "replacement_booking": "35c34a16-f260-4e9f-9b43-c94b2949e741",
+  "after_reschedule": {
+    "tasks": [
+      {
+        "status": "cancelled",
+        "fingerprint": "booking:prep:1bc3d3c0-3f03-4245-a39a-95704041565d"
+      },
+      {
+        "status": "open",
+        "fingerprint": "booking:prep:35c34a16-f260-4e9f-9b43-c94b2949e741"
+      }
+    ],
+    "bookings": [
+      {
+        "id": "35c34a16-f260-4e9f-9b43-c94b2949e741",
+        "status": "confirmed",
+        "ends_at": "2026-12-02T16:15:00+00:00",
+        "starts_at": "2026-12-02T16:00:00+00:00",
+        "google_event_id": "gggss7bkl0093d0ha88ii4ga4o",
+        "zoom_meeting_id": "81490546358",
+        "rescheduled_to_id": null,
+        "rescheduled_from_id": "1bc3d3c0-3f03-4245-a39a-95704041565d"
+      },
+      {
+        "id": "1bc3d3c0-3f03-4245-a39a-95704041565d",
+        "status": "rescheduled",
+        "ends_at": "2026-12-01T15:15:00+00:00",
+        "starts_at": "2026-12-01T15:00:00+00:00",
+        "google_event_id": "6vjq18nf92srseok45eq0qs4l4",
+        "zoom_meeting_id": "87980759406",
+        "rescheduled_to_id": "35c34a16-f260-4e9f-9b43-c94b2949e741",
+        "rescheduled_from_id": null
+      }
+    ]
+  },
+  "final_database": {
+    "tasks": [
+      {
+        "source": "native_booking",
+        "status": "cancelled",
+        "fingerprint": "booking:prep:1bc3d3c0-3f03-4245-a39a-95704041565d"
+      },
+      {
+        "source": "native_booking",
+        "status": "cancelled",
+        "fingerprint": "booking:prep:35c34a16-f260-4e9f-9b43-c94b2949e741"
+      }
+    ],
+    "bookings": [
+      {
+        "id": "1bc3d3c0-3f03-4245-a39a-95704041565d",
+        "status": "rescheduled",
+        "starts_at": "2026-12-01T15:00:00+00:00",
+        "cancelled_at": null,
+        "synthetic_test": "true",
+        "rescheduled_to_id": "35c34a16-f260-4e9f-9b43-c94b2949e741",
+        "rescheduled_from_id": null
+      },
+      {
+        "id": "35c34a16-f260-4e9f-9b43-c94b2949e741",
+        "status": "cancelled",
+        "starts_at": "2026-12-02T16:00:00+00:00",
+        "cancelled_at": "2026-11-22T18:14:32.801+00:00",
+        "synthetic_test": "true",
+        "rescheduled_to_id": null,
+        "rescheduled_from_id": "1bc3d3c0-3f03-4245-a39a-95704041565d"
+      }
+    ],
+    "messages": [
+      {
+        "status": "delivered",
+        "sent_at": "2026-11-22T18:14:35.123+00:00",
+        "subject": "Canceled: 15-minute planning call with Teamtastic"
+      },
+      {
+        "status": "delivered",
+        "sent_at": "2026-11-22T18:05:24.195+00:00",
+        "subject": "Rescheduled: 15-minute planning call with Teamtastic"
+      },
+      {
+        "status": "delivered",
+        "sent_at": "2026-11-22T17:58:09.433+00:00",
+        "subject": "Confirmed: 15-minute planning call with Teamtastic"
+      }
+    ],
+    "outbound": {
+      "mode": "off",
+      "nurture_enabled": false,
+      "prospecting_enabled": false,
+      "phase4_email_enabled": false,
+      "sequence_followups_enabled": false
+    },
+    "open_tasks": 0,
+    "active_bookings": 0
+  },
+  "email_receipts": [
+    {
+      "id": "1a20477bbd2918f7",
+      "thread_id": "1a20477bbd2918f7",
+      "subject": "Canceled event: 15-minute planning call: Teamtastic + EDDY QA Post-fix Bo... @ Wed Dec 2, 2026 4pm - 4:15pm (UTC) (accendollc+eddy-booking-postfix-1122@gmail.com)",
+      "url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a20477bbd2918f7"
+    },
+    {
+      "id": "1a2047794e462616",
+      "thread_id": "1a204302206017af",
+      "subject": "Canceled: 15-minute planning call with Teamtastic",
+      "url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a2047794e462616"
+    },
+    {
+      "id": "1a2046f404b5421a",
+      "thread_id": "1a2046f404b5421a",
+      "subject": "Invitation: 15-minute planning call: Teamtastic + EDDY QA Post-fix Bo... @ Wed Dec 2, 2026 4pm - 4:15pm (UTC) (accendollc+eddy-booking-postfix-1122@gmail.com)",
+      "url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a2046f404b5421a"
+    },
+    {
+      "id": "1a2046f341ba84f6",
+      "thread_id": "1a2046f341ba84f6",
+      "subject": "Canceled event: 15-minute planning call: Teamtastic + EDDY QA Post-fix Bo... @ Tue Dec 1, 2026 3pm - 3:15pm (UTC) (accendollc+eddy-booking-postfix-1122@gmail.com)",
+      "url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a2046f341ba84f6"
+    },
+    {
+      "id": "1a2046f2da8780ec",
+      "thread_id": "1a2042c6f97fe80e",
+      "subject": "Rescheduled: 15-minute planning call with Teamtastic",
+      "url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a2046f2da8780ec"
+    },
+    {
+      "id": "1a20468ab8cbcb76",
+      "thread_id": "1a20468ab8cbcb76",
+      "subject": "Invitation: 15-minute planning call: Teamtastic + EDDY QA Post-fix Bo... @ Tue Dec 1, 2026 3pm - 3:15pm (UTC) (accendollc+eddy-booking-postfix-1122@gmail.com)",
+      "url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a20468ab8cbcb76"
+    },
+    {
+      "id": "1a204688af4f3060",
+      "thread_id": "1a2042a43ab266a8",
+      "subject": "Confirmed: 15-minute planning call with Teamtastic",
+      "url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a204688af4f3060"
+    }
+  ],
+  "email_assertions": {
+    "confirmation_time": true,
+    "confirmation_manage_link": true,
+    "confirmation_zoom": true,
+    "reschedule_time": true,
+    "reschedule_manage_link": true,
+    "reschedule_zoom": true,
+    "cancellation_time": true
+  },
+  "scope": "Fresh public Website booking after the availability-verification release",
+  "status": "passed_live_end_to_end",
+  "date": "2026-11-22",
+  "original_time_local": "December 1, 2026 at 10:00 AM America/New_York",
+  "replacement_time_local": "December 2, 2026 at 11:00 AM America/New_York",
+  "original_resources_after_reschedule": [
+    {
+      "phase": "original_after_reschedule",
+      "expected": "removed",
+      "calendar_http": 200,
+      "calendar_status": "cancelled",
+      "zoom_method": "DELETE",
+      "zoom_http": 404,
+      "zoom_code": 3001,
+      "zoom_message": "Meeting does not exist: 87980759406.",
+      "passed": true
+    }
+  ],
+  "replacement_resources_after_cancellation": [
+    {
+      "phase": "replacement_after_cancellation",
+      "expected": "removed",
+      "calendar_http": 200,
+      "calendar_status": "cancelled",
+      "zoom_method": "DELETE",
+      "zoom_http": 404,
+      "zoom_code": 3001,
+      "zoom_message": "Meeting does not exist: 81490546358.",
+      "passed": true
+    }
+  ],
+  "released_slots": [
+    {
+      "date": "2026-12-01",
+      "start": "2026-12-01T15:00:00.000Z",
+      "status": 200,
+      "available": true,
+      "verification": "server-signed read-only API test; browser grant not repeated"
+    },
+    {
+      "date": "2026-12-02",
+      "start": "2026-12-02T16:00:00.000Z",
+      "status": 200,
+      "available": true,
+      "verification": "server-signed read-only API test; browser grant not repeated"
+    }
+  ],
+  "browser_flow": [
+    "Chrome: fresh booking through normal verification and public form",
+    "Chrome: management page reused existing availability access without another challenge",
+    "Chrome automation became unresponsive before replacement selection completed; no duplicate booking submitted",
+    "In-app browser: reopened the same management link, verified its separate browser session normally, selected the new time and submitted rescheduling",
+    "In-app browser: opened replacement management link, used normal cancellation verification, and observed You\u2019re canceled"
+  ],
+  "preparation_cleanup": "Observed automatically during the real reschedule/cancel requests. No task repair, status replay or manual completion was required.",
+  "classification_counts": {
+    "booking": 2,
+    "prospect": 1,
+    "deal": 1,
+    "task": 2,
+    "all_classification": "test_qa"
+  },
+  "code_changed": false,
+  "schema_changed": false,
+  "application_deployed": false,
+  "game_app_changed": false,
+  "host_dashboard_changed": false,
+  "game_schema_or_data_changed": false,
+  "stripe_contacted": false,
+  "limits": [
+    "Chrome control interruption required continuing the same booking in the in-app browser.",
+    "An automatic browser approval review timed out on selecting the optional cancellation reason. The selected reason remained unchanged; cancellation then succeeded through its normal button. This was a timeout, not an approval rejection.",
+    "Zoom meeting-read permission is unavailable. After each normal cleanup, a repeat DELETE probe returned 404 / code 3001, confirming the meeting was already absent; neither probe deleted a remaining meeting.",
+    "Released times were read through the live availability API with a server-signed QA session; no extra booking was submitted.",
+    "No meeting was joined and no Stripe checkout or payment was attempted.",
+    "Retained cancelled/rescheduled records, delivered-message history and cancelled tasks as labelled QA audit evidence.",
+    "The confirmation screenshot shows the initial booking before it was rescheduled and cancelled. The reschedule screenshot captured the footer rather than its success panel and is not used as result evidence."
+  ]
+}

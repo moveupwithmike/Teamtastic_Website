@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+stderr | src/components/client/ClientProfileSettings.test.jsx > preserves a failed profile draft and safely reports refresh failure after a successful save
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+ ❯ src/components/client/ClientProfileSettings.test.jsx (11 tests | 1 failed) 137799ms
+   × preserves a failed profile draft and safely reports refresh failure after a successful save 38737ms
+ ❯ src/pages/ClientPortal.test.jsx (1 test | 1 failed) 32490ms
+     × shows only the linked client home with upcoming, completed, booking history and recap links 32465ms

@@ -1,0 +1,35 @@
+{
+  "started_at": "2026-11-22T23:00:05.566Z",
+  "proposal_id": "26c74ad1-c852-4f84-afd6-134c98c56bf4",
+  "scope": "Real Website action/helper, database RPCs and Resend; narrow SQL adapter uses existing management connection. Owner action context injected; browser proposal click not tested.",
+  "config_before": {
+    "outbound_mode": "off",
+    "prospecting_enabled": false,
+    "nurture_enabled": false,
+    "sequence_followups_enabled": false,
+    "phase4_email_enabled": false,
+    "social_master_enabled": false,
+    "advertising_master_enabled": false,
+    "proposal_email_enabled": false
+  },
+  "result": "REDIRECT:/office?success=proposal_sent",
+  "proposal": {
+    "id": "26c74ad1-c852-4f84-afd6-134c98c56bf4",
+    "status": "sent",
+    "provider_message_id": "01a2057d-0992-7420-aa5e-8766f1190144",
+    "sent_at": "2026-11-22 23:00:10.715+00"
+  },
+  "provider_calls": 1,
+  "repeat_send_blocked": true,
+  "config_after": {
+    "outbound_mode": "off",
+    "prospecting_enabled": false,
+    "nurture_enabled": false,
+    "sequence_followups_enabled": false,
+    "phase4_email_enabled": false,
+    "social_master_enabled": false,
+    "advertising_master_enabled": false,
+    "proposal_email_enabled": false
+  },
+  "finished_at": "2026-11-22T23:00:13.833Z"
+}

@@ -1,0 +1,32 @@
+(node:16657) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website
+
+ ❯ src/lib/server/office/social-generator.test.js (21 tests | 2 failed) 95ms
+   × keeps the date claim and reports unconfirmed saved/history rows: {"missingInserted":true} 6ms
+   × keeps the date claim and reports unconfirmed saved/history rows: {"eventError":true} 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/server/office/social-generator.test.js > keeps the date claim and reports unconfirmed saved/history rows: {"missingInserted":true}
+ FAIL  src/lib/server/office/social-generator.test.js > keeps the date claim and reports unconfirmed saved/history rows: {"eventError":true}
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/lib/server/office/social-generator.test.js:186:179
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 19 passed (21)
+   Start at  15:26:17
+   Duration  402ms (transform 53ms, setup 129ms, import 84ms, tests 95ms, environment 0ms)
+

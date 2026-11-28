@@ -1,0 +1,6 @@
+
+/private/tmp/eddy-client-recap-main/src/components/client/ClientAttendeeManager.jsx
+  45:16  warning  Function 'ClientAttendeeManager' has a complexity of 25. Maximum allowed is 20  complexity
+
+✖ 1 problem (0 errors, 1 warning)
+

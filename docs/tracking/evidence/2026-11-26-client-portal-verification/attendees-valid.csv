@@ -1,0 +1,4 @@
+name,email,department,team
+EDDY QA Alex,portal-alex@example.invalid,QA,Blue
+EDDY QA Alex Duplicate,portal-alex@example.invalid,QA,Blue
+EDDY QA Sam,portal-sam@example.invalid,QA,Green

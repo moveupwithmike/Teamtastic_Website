@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-26",
+  "owner_request": "Send a usable client portal sign-in email to accendollc@gmail.com",
+  "recipient": "accendollc@gmail.com",
+  "client_name": "EDDY QA \u2014 Owner Client Portal",
+  "contact_id": "cb491f9b-fde8-4476-9bff-a8dc7912952b",
+  "client_classification": "test_qa",
+  "client_events": 0,
+  "scope": "Created only empty QA client/contact; linked existing verified owner identity without changing owner/host role; no event/payment/gameplay records created",
+  "send": {
+    "email": "accendollc@gmail.com",
+    "state": "signin_email_requested",
+    "status": 200,
+    "error_code": null,
+    "time": "2026-11-26T14:32:07.596Z",
+    "automation_changed": false
+  },
+  "gmail_message_id": "1a2184558eb8b595",
+  "gmail_subject": "Your Magic Link",
+  "gmail_sender": "Supabase Auth <noreply@mail.app.supabase.io>",
+  "tokens_saved": false,
+  "stripe_called": false,
+  "operating_controls_changed": false,
+  "prospecting_off": true,
+  "outbound": "off",
+  "advertising_off": true,
+  "reddit_off": true,
+  "limitation": "This empty owner-accessible QA portal supports viewing the client UI, not ordinary-client isolation or completed-event recap certification."
+}

@@ -1,0 +1,5 @@
+[
+  {
+    "evidence": "PASS: service-only queue access, two real disabled queue calls, unchanged controls, no new signals or tasks; transaction rolled back"
+  }
+]

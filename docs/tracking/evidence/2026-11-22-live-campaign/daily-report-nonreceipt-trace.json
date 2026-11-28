@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-22",
+  "owner_confirmation": "Owner subsequently found the 7:30 a.m. email titled Teamtastic action queue after clarifying that it was the earlier report.",
+  "report_recipient": "info@teamtastic.events",
+  "sender": "hello@notifications.teamtastic.events",
+  "subject": "Teamtastic action queue \u2014 2026-11-22",
+  "provider_message_id": "01a2033c-2d37-7969-bded-2477d170d375",
+  "signed_provider_event": "email.delivered",
+  "event_at_utc": "2026-11-22T12:30:08.717Z",
+  "event_recorded_at_utc": "2026-11-22T12:30:09.736367Z",
+  "internet_message_id": "<010001a2033c2e4f-6dcd4df6-899f-4141-80be-90d56a428c42-000000@email.amazonses.com>",
+  "mx": "teamtastic-events.mail.protection.outlook.com",
+  "connected_mailbox": "accendollc@gmail.com",
+  "connected_gmail_exact_message_search_results": 0,
+  "interpretation": "Provider server-acceptance event and owner-observed matching subject/time now confirm receipt of the original report. The prior missing-email investigation is closed; no resend or routing change was needed.",
+  "no_new_email_sent": true,
+  "source_definition": "https://resend.com/guides/email/users-never-got-login-code",
+  "receipt_confirmed": true,
+  "resend_performed": false
+}

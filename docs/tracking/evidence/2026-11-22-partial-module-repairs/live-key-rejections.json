@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-11-22T19:20:42.407Z",
+  "results": [
+    {
+      "slug": "ingest-gmail-replies",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "slug": "run-email-certification",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "slug": "collect-organic-opportunities",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "slug": "enforce-advertising-safety",
+      "status": 401,
+      "passed": true
+    }
+  ]
+}

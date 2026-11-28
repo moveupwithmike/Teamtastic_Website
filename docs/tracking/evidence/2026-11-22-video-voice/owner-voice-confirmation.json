@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-22",
+  "source": "Owner reply in this chat",
+  "test": "Website Office \u2192 Talk to Eddie \u2192 Start live voice \u2192 This is a voice test",
+  "owner_result": "Yes, Eddy answered aloud",
+  "module": "M23",
+  "status": "Working",
+  "limits": "Confirms the owner-observed conversation test. Does not certify scheduled voice briefs or all future voice requests.",
+  "configuration_changed": false
+}

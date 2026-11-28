@@ -40,8 +40,8 @@ export function classifyStripeSession(session) {
   if (linkId && linkId === process.env.STRIPE_DEPOSIT_PAYMENT_LINK_ID) return PRODUCT_KEYS.DEPOSIT;
   if (linkId && linkId === process.env.STRIPE_FAMILY_DEPOSIT_PAYMENT_LINK_ID) return PRODUCT_KEYS.DEPOSIT;
 
-  // Calendly-created paid bookings do not use a Teamtastic Payment Link.
-  if (!linkId && session.mode === "payment") return PRODUCT_KEYS.DEPOSIT;
+  // An arbitrary payment on the shared Stripe account is not proof that a
+  // Teamtastic event was sold. Known links or our checkout metadata identify it.
   if (session.mode === "subscription") return PRODUCT_KEYS.PRO;
   return PRODUCT_KEYS.UNCLASSIFIED;
 }

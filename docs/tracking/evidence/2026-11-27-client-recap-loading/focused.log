@@ -1,0 +1,31 @@
+
+ RUN  v4.1.11 /private/tmp/eddy-recap-loading-fix
+
+TypeError: Failed to fetch dynamically imported module: private-asset-url
+    at /private/tmp/eddy-recap-loading-fix/src/components/client/ClientRecapView.test.jsx:29:38
+    at /Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/react/dist/act-compat.js:47:24
+    at act (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react/cjs/react.development.js:2512:16)
+    at Proxy.<anonymous> (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/react/dist/act-compat.js:46:25)
+    at /private/tmp/eddy-recap-loading-fix/src/components/client/ClientRecapView.test.jsx:29:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+TypeError: Failed to fetch dynamically imported module: private-asset-url
+    at /private/tmp/eddy-recap-loading-fix/src/components/client/ClientRecapView.test.jsx:29:38
+    at /Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/react/dist/act-compat.js:47:24
+    at act (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react/cjs/react.development.js:2512:16)
+    at Proxy.<anonymous> (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/react/dist/act-compat.js:46:25)
+    at /private/tmp/eddy-recap-loading-fix/src/components/client/ClientRecapView.test.jsx:29:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+
+ Test Files  3 passed (3)
+      Tests  16 passed (16)
+   Start at  17:05:14
+   Duration  2.50s (transform 226ms, setup 271ms, import 1.19s, tests 1.80s, environment 1.05s)
+

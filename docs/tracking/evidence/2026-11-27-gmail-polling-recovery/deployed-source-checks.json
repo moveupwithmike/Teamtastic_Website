@@ -1,0 +1,7 @@
+{
+  "ingest-gmail-replies/deno.json": true,
+  "ingest-gmail-replies/index.ts": true,
+  "ingest-gmail-replies/handler.ts": true,
+  "_shared/runtime.ts": true,
+  "_shared/gmail-classification.ts": true
+}

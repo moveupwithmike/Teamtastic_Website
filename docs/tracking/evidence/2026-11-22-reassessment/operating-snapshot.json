@@ -1,0 +1,72 @@
+{
+  "mailbox": [
+    {
+      "status": "healthy",
+      "has_error": false,
+      "last_synced_at": "2026-11-22T18:40:02.989+00:00"
+    }
+  ],
+  "controls": {
+    "outbound_mode": "off",
+    "master_enabled": true,
+    "nurture_enabled": false,
+    "x_write_enabled": false,
+    "prospecting_enabled": false,
+    "daily_report_enabled": true,
+    "growth_brief_enabled": false,
+    "phase4_email_enabled": false,
+    "booking_email_enabled": true,
+    "sales_reporting_since": null,
+    "social_master_enabled": false,
+    "desk_autopilot_enabled": false,
+    "facebook_write_enabled": false,
+    "linkedin_write_enabled": false,
+    "meta_ads_write_enabled": false,
+    "native_booking_enabled": true,
+    "phase3_scoring_enabled": false,
+    "proposal_email_enabled": false,
+    "gmail_ingestion_enabled": true,
+    "instagram_write_enabled": false,
+    "organic_scoring_enabled": false,
+    "phase3_drafting_enabled": false,
+    "phase3_research_enabled": false,
+    "phase4_learning_enabled": false,
+    "google_ads_write_enabled": false,
+    "organic_drafting_enabled": false,
+    "organic_research_enabled": false,
+    "phase4_lifecycle_enabled": true,
+    "social_generator_enabled": false,
+    "booking_reminders_enabled": false,
+    "phase3_enrichment_enabled": false,
+    "phase4_escalation_enabled": false,
+    "advertising_master_enabled": false,
+    "inbound_auto_reply_enabled": true,
+    "sequence_followups_enabled": false,
+    "eddie_apollo_search_enabled": true,
+    "organic_attribution_enabled": false,
+    "internal_notifications_enabled": true,
+    "phase3_apollo_discovery_enabled": false,
+    "gmail_llm_classification_enabled": false,
+    "marketing_reporting_sync_enabled": true,
+    "warm_relationship_signals_enabled": false,
+    "advertising_safety_monitor_enabled": false,
+    "family_competitor_research_enabled": false
+  },
+  "checked_at": "2026-11-22T18:41:18.745338+00:00",
+  "render_jobs": 0,
+  "daily_report": {
+    "date": "2026-11-22",
+    "status": "sent",
+    "sent_at": "2026-11-22T12:30:05.251+00:00"
+  },
+  "certification": {
+    "status": "running",
+    "owner_signed_off": false,
+    "observation_ends_at": "2026-11-22T20:58:08.587624+00:00"
+  },
+  "open_incidents": 0,
+  "social_accounts": 0,
+  "daily_queue_count": 0,
+  "voice_library_entries": 0,
+  "booking_recovery_tasks": 0
+}

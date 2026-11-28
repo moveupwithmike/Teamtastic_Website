@@ -1,0 +1,24 @@
+{
+  "baseline_deployment": "dpl_2HzLUBShPDtRdpMhaeWXBF2pvCbA",
+  "website_source_files": 3,
+  "test_files": 4,
+  "paths": [
+    "src/lib/server/office/advertising-controls.js",
+    "src/lib/server/office/eddie.js",
+    "src/lib/server/office/google-ads-reporting.js",
+    "src/lib/server/office/advertising-controls.test.js",
+    "src/lib/server/office/eddie.test.js",
+    "src/lib/server/office/advertising-preflight.test.js",
+    "src/lib/server/office/reporting-freshness.test.js"
+  ],
+  "only_expected_src_changes": true,
+  "sha256": {
+    "src/lib/server/office/advertising-controls.js": "79c34e3beb0ac567825f8e4ca584a6261216569e09dbf50cbe41d06082e8d37c",
+    "src/lib/server/office/eddie.js": "049ee687db965da8ee2d06c86ccc94ddc37f106d459546f3acad1863d8f424cc",
+    "src/lib/server/office/google-ads-reporting.js": "7f7a0d39c726056ff4f3ba3a6d819c629eecc7184840eb48c05e1bd3b440e896",
+    "src/lib/server/office/advertising-controls.test.js": "85652445b31848836221eb8fbeefee7ad68ee49898cd4f65f8d225488c3c4e75",
+    "src/lib/server/office/eddie.test.js": "c4c103a344aa5653d3b35ac14ffd07ca461d0a1867536a456502a900a5279dd1",
+    "src/lib/server/office/advertising-preflight.test.js": "a0729e500b7d85a79c9625f29d7e357cf7d01bbf62b0df0bcfca3bd658c969dd",
+    "src/lib/server/office/reporting-freshness.test.js": "f0261d777dd012d0bcbd212ed15f44bd0693904f8d85b87912448ec4789f3b93"
+  }
+}

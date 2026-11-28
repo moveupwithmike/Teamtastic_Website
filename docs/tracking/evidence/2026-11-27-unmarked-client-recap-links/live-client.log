@@ -1,0 +1,7 @@
+provider callback to exact recap
+older eventId and gameId variants
+failed module and reload
+phone recap content
+missing event and portal return
+sign out
+PASS: real provider return, older link forms, module recovery/reload, loaded phone recap, missing ID, portal return and logout.

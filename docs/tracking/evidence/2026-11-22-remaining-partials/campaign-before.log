@@ -1,0 +1,83 @@
+
+ RUN  v4.1.12 /private/tmp/eddy-remaining-modules-release
+
+ ❯ src/app/office/(private)/campaigns/actions.test.js (7 tests | 7 failed) 109ms
+   × approves only the reviewed settings version and does not send or start research 49ms
+   × rejects an old review rather than showing approval after another owner changed the campaign 8ms
+   × rejects an absent or invalid review version "" before a database write 5ms
+   × rejects an absent or invalid review version "0" before a database write 11ms
+   × rejects an absent or invalid review version "-1" before a database write 6ms
+   × rejects an absent or invalid review version "1.5" before a database write 15ms
+   × rejects an absent or invalid review version "invalid" before a database write 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/office/(private)/campaigns/actions.test.js > approves only the reviewed settings version and does not send or start research
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'settings_version', 2 ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "settings_version",
+-   2,
++   "id",
++   "11111111-1111-4111-8111-111111111111",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/app/office/(private)/campaigns/actions.test.js:26:22
+     24|   await expect(approveCampaign(review())).rejects.toThrow("result=appr…
+     25|   const builder = db.from.mock.results[0].value;
+     26|   expect(builder.eq).toHaveBeenCalledWith("settings_version", 2);
+       |                      ^
+     27|   expect(builder.is).toHaveBeenCalledWith("approved_at", null);
+     28|   expect(db.rpc).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/app/office/(private)/campaigns/actions.test.js > rejects an old review rather than showing approval after another owner changed the campaign
+AssertionError: expected [Function] to throw error including 'error=review_changed' but got 'REDIRECT:/office/campaigns?result=alr…'
+
+Expected: "error=review_changed"
+Received: "REDIRECT:/office/campaigns?result=already_reviewed&id=11111111-1111-4111-8111-111111111111"
+
+ ❯ src/app/office/(private)/campaigns/actions.test.js:34:45
+     32|   const db = createSupabaseAdminMock({ tables: { eddie_campaigns: { da…
+     33|   getSupabaseAdmin.mockReturnValue(db);
+     34|   await expect(approveCampaign(review("1"))).rejects.toThrow("error=re…
+       |                                             ^
+     35| });
+     36|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/app/office/(private)/campaigns/actions.test.js > rejects an absent or invalid review version "" before a database write
+ FAIL  src/app/office/(private)/campaigns/actions.test.js > rejects an absent or invalid review version "0" before a database write
+ FAIL  src/app/office/(private)/campaigns/actions.test.js > rejects an absent or invalid review version "-1" before a database write
+ FAIL  src/app/office/(private)/campaigns/actions.test.js > rejects an absent or invalid review version "1.5" before a database write
+ FAIL  src/app/office/(private)/campaigns/actions.test.js > rejects an absent or invalid review version "invalid" before a database write
+AssertionError: expected [Function] to throw error including 'error=review_changed' but got 'REDIRECT:/office/campaigns?result=alr…'
+
+Expected: "error=review_changed"
+Received: "REDIRECT:/office/campaigns?result=already_reviewed&id=11111111-1111-4111-8111-111111111111"
+
+ ❯ src/app/office/(private)/campaigns/actions.test.js:39:49
+     37| it.each(["", "0", "-1", "1.5", "invalid"])("rejects an absent or inval…
+     38|   const db = createSupabaseAdminMock(); getSupabaseAdmin.mockReturnVal…
+     39|   await expect(approveCampaign(review(version))).rejects.toThrow("erro…
+       |                                                 ^
+     40|   expect(db.from).not.toHaveBeenCalled();
+     41| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  15:01:49
+   Duration  2.48s (transform 280ms, setup 1.06s, import 329ms, tests 109ms, environment 0ms)
+

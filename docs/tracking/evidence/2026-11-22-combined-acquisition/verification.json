@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-22",
+  "scope": "Website acquisition through review, simulated email and inbound reply/opt-out control; organic and warm-task branches included",
+  "connected_checkpoints": 10,
+  "worker_regression_tests": 126,
+  "database_replay": "Passed one connected rollback transaction with deployed-worker-generated fixture bytes through real backend discovery/enrichment recording, scoring/history, draft/approval boundaries, sent-history replay, follow-up timing, Gmail reply task/cold stop, opt-out/nurture suppression, later-interest protection, QA action-queue exclusion and organic review-draft saving. Every system_config column hash stayed unchanged.",
+  "execution_boundaries": {
+    "simulation": "Actual deployed worker TypeScript/JavaScript in a persistent in-memory database. Provider HTTP responses, database RPCs, trigger behavior and owner authorization were test doubles.",
+    "database": "Real service-role Website backend functions and triggers in one BEGIN/ROLLBACK. Claimed provider receipts were synthetic fixtures; real activation/claim/reservation controls remained Off. Synthetic QA approval was blocked; QA was never promoted to production.",
+    "warm": "Positive settings/queue error and retry used the verified Website action source with modeled RPCs; the real disabled warm queue was checked in the database replay.",
+    "stripe": "Not called; simulation-only constraint retained",
+    "game_host": "Excluded"
+  },
+  "worker_versions": {
+    "discover-apollo-candidates": 31,
+    "process-apollo-enrichment": 28,
+    "collect-phase3-signals": 36,
+    "process-phase3-pipeline": 40,
+    "collect-organic-opportunities": 28,
+    "send-approved-outreach": 30,
+    "draft-sequence-followups": 26,
+    "send-nurture-emails": 47,
+    "ingest-gmail-replies": 43
+  },
+  "pipeline_fix": {
+    "previous_version": 39,
+    "version": 40,
+    "changes": [
+      "Fail closed when opt-out-list read fails",
+      "Reject unconfirmed completion receipts",
+      "Retain zero draft caps and score thresholds",
+      "Handle absent configuration as an error"
+    ],
+    "source_match": {
+      "version": 40,
+      "sha": "7b90156b6cbcc0f6b5387d2b145b11d0ae8fd60167496de9627309be69379726",
+      "mismatches": []
+    },
+    "types": "passed",
+    "unsigned_live_call": 401
+  },
+  "website_release": "dpl_4PBR5KjpCxrigKLphcdmkd9RocJ5",
+  "snapshot": {
+    "controls": {
+      "outbound_mode": "off",
+      "nurture_enabled": false,
+      "prospecting_enabled": false,
+      "phase3_scoring_enabled": false,
+      "organic_scoring_enabled": false,
+      "phase3_drafting_enabled": false,
+      "phase3_research_enabled": false,
+      "active_sales_campaign_id": null,
+      "organic_drafting_enabled": false,
+      "organic_research_enabled": false,
+      "phase3_enrichment_enabled": false,
+      "advertising_master_enabled": false,
+      "sequence_followups_enabled": false,
+      "phase3_apollo_discovery_enabled": false,
+      "warm_relationship_signals_enabled": false,
+      "organic_reddit_commercial_approval_confirmed": false
+    },
+    "apollo_attempts": 0,
+    "marketing_attempts": 0,
+    "leftover_qa_organic": 0,
+    "leftover_qa_campaigns": 0,
+    "leftover_qa_companies": 0,
+    "leftover_qa_prospects": 0,
+    "passed_launch_certifications": 0
+  },
+  "limits": [
+    "This is simulated acquisition verification, not live acquisition certification or an enabled campaign.",
+    "No actual search, paid enrichment, Gmail API request, email, Reddit public response, payment or advertising change was made. Read-only deployment/database tools were used separately.",
+    "No booking, payment, client portal, event, Game App or Host dashboard path was added to this acquisition-only test.",
+    "Positive provider permissions/credit usage, a live approved campaign, advertising setup, certification and owner sign-off remain outstanding."
+  ]
+}

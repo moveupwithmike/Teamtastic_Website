@@ -16,18 +16,12 @@ export async function reviewOutreachDraft(formData) {
   const { data: existing, error: readError } = await db.from("outreach_drafts").select("id,prospect_id,status").eq("id", id).single();
   if (readError || !existing || !["draft", "review"].includes(existing.status)) return;
 
-  const update = decision === "approve" ? {
-    subject: clean(formData.get("subject"), 300),
-    body_text: clean(formData.get("body_text"), 10000),
-    status: "approved",
-    approved_at: new Date().toISOString(),
-    approved_by: user.email,
-    approval_notes: clean(formData.get("notes"), 1000) || null,
-  } : {
-    status: "rejected",
-    approval_notes: clean(formData.get("notes"), 1000) || "Rejected in Office",
-  };
-  const { error } = await db.from("outreach_drafts").update(update).eq("id", id);
+  const { error } = await db.rpc("review_campaign_outreach", {
+    p_id: id, p_decision: decision,
+    p_subject: clean(formData.get("subject"), 300),
+    p_body: clean(formData.get("body_text"), 10000),
+    p_notes: clean(formData.get("notes"), 1000) || null, p_actor: user.email,
+  });
   await audit("review_outreach_draft", user, { draft_id: id, decision }, existing.prospect_id, error ? "failed" : "completed", error?.message);
   revalidatePath("/office");
 }

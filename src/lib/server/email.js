@@ -27,7 +27,7 @@ export async function sendViaResend(supabase, options) {
       reason: "idempotency_key_required",
     };
   }
-  const { data: reservation, error: reserveError } = await supabase.rpc("reserve_email_send", {
+  const { data: reservation, error: reserveError } = await supabase.rpc(messageType === "office_sign_in" ? "reserve_office_sign_in" : "reserve_email_send", {
     p_message_type: messageType,
     p_recipient: Array.isArray(recipient) ? recipient[0] : recipient,
   });

@@ -1,0 +1,24 @@
+Fetching deployment "www.teamtastic.events" in accendo
+> Fetched deployment "teamtastic-website-qtc0squov-accendo.vercel.app" in accendo [323ms]
+
+  General
+
+    id		dpl_4PBR5KjpCxrigKLphcdmkd9RocJ5
+    name	teamtastic-website
+    target	production
+    status	● Ready
+    url		https://teamtastic-website-qtc0squov-accendo.vercel.app
+    created	Sun Nov 22 2026 22:00:55 GMT-0500 (Eastern Standard Time) [2m ago]
+
+
+  Builds
+
+    ┌ .        [0ms]
+    ├── λ index (1.89MB) [iad1]
+    ├── λ _global-error (1.89MB) [iad1]
+    ├── λ _global-error.rsc (1.89MB) [iad1]
+    ├── λ _global-error.segments/__PAGE__.segment.rsc (1.89MB) [iad1]
+    ├── λ _global-error.segments/_full.segment.rsc (1.89MB) [iad1]
+    └── 643 output items hidden
+    
+

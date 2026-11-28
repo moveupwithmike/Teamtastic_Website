@@ -1,0 +1,23 @@
+[
+  {
+    "evidence": {
+      "search": {
+        "pages": 6,
+        "end_date": "2026-11-19",
+        "property": "sc-domain:teamtastic.events",
+        "has_error": false,
+        "fetched_at": "2026-11-22T12:00:11.263+00:00",
+        "start_date": "2026-10-23"
+      },
+      "outbound": {
+        "mode": "off",
+        "phase4": false,
+        "nurture": false,
+        "sequences": false,
+        "prospecting": false
+      },
+      "campaigns": 2,
+      "provider_check": null
+    }
+  }
+]

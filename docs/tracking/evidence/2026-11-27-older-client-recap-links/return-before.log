@@ -1,0 +1,115 @@
+
+ RUN  v4.1.11 /private/tmp/eddy-recap-loading-fix
+
+(node:42994) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stderr | src/components/client/ClientRecapEntry.test.jsx > older client recap links through the actual app router > asks signed-out explicit client links to sign in, without opening the shared page
+Warning: React.jsx: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+
+Check your code at App.jsx:173.
+    at AuthenticatedApp
+    at Router (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-router/dist/development/chunk-62JRHF6Z.mjs:7036:13)
+    at BrowserRouter (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-router/dist/development/chunk-62JRHF6Z.mjs:10392:3)
+    at QueryClientProvider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+    at AuthProvider (/private/tmp/eddy-recap-loading-fix/src/components/client/ClientRecapEntry.test.jsx:7:107)
+    at App
+Warning: React.jsx: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+
+Check your code at App.jsx:179.
+    at AuthenticatedApp
+    at Router (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-router/dist/development/chunk-62JRHF6Z.mjs:7036:13)
+    at BrowserRouter (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-router/dist/development/chunk-62JRHF6Z.mjs:10392:3)
+    at QueryClientProvider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+    at AuthProvider (/private/tmp/eddy-recap-loading-fix/src/components/client/ClientRecapEntry.test.jsx:7:107)
+    at App
+Warning: React.jsx: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+
+Check your code at App.jsx:188.
+    at AuthenticatedApp
+    at Router (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-router/dist/development/chunk-62JRHF6Z.mjs:7036:13)
+    at BrowserRouter (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-router/dist/development/chunk-62JRHF6Z.mjs:10392:3)
+    at QueryClientProvider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+    at AuthProvider (/private/tmp/eddy-recap-loading-fix/src/components/client/ClientRecapEntry.test.jsx:7:107)
+    at App
+Warning: React.jsx: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+
+Check your code at App.jsx:201.
+    at AuthenticatedApp
+    at Router (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-router/dist/development/chunk-62JRHF6Z.mjs:7036:13)
+    at BrowserRouter (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-router/dist/development/chunk-62JRHF6Z.mjs:10392:3)
+    at QueryClientProvider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+    at AuthProvider (/private/tmp/eddy-recap-loading-fix/src/components/client/ClientRecapEntry.test.jsx:7:107)
+    at App
+Warning: React.jsx: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+
+Check your code at App.jsx:206.
+    at AuthenticatedApp
+    at Router (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-router/dist/development/chunk-62JRHF6Z.mjs:7036:13)
+    at BrowserRouter (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-router/dist/development/chunk-62JRHF6Z.mjs:10392:3)
+    at QueryClientProvider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+    at AuthProvider (/private/tmp/eddy-recap-loading-fix/src/components/client/ClientRecapEntry.test.jsx:7:107)
+    at App
+Warning: React.jsx: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+
+Check your code at App.jsx:211.
+    at AuthenticatedApp
+    at Router (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-router/dist/development/chunk-62JRHF6Z.mjs:7036:13)
+    at BrowserRouter (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-router/dist/development/chunk-62JRHF6Z.mjs:10392:3)
+    at QueryClientProvider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+    at AuthProvider (/private/tmp/eddy-recap-loading-fix/src/components/client/ClientRecapEntry.test.jsx:7:107)
+    at App
+Warning: React.jsx: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+
+Check your code at App.jsx:216.
+    at AuthenticatedApp
+    at Router (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-router/dist/development/chunk-62JRHF6Z.mjs:7036:13)
+    at BrowserRouter (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-router/dist/development/chunk-62JRHF6Z.mjs:10392:3)
+    at QueryClientProvider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+    at AuthProvider (/private/tmp/eddy-recap-loading-fix/src/components/client/ClientRecapEntry.test.jsx:7:107)
+    at App
+Warning: React.jsx: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+
+Check your code at App.jsx:222.
+    at AuthenticatedApp
+    at Router (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-router/dist/development/chunk-62JRHF6Z.mjs:7036:13)
+    at BrowserRouter (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-router/dist/development/chunk-62JRHF6Z.mjs:10392:3)
+    at QueryClientProvider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+    at AuthProvider (/private/tmp/eddy-recap-loading-fix/src/components/client/ClientRecapEntry.test.jsx:7:107)
+    at App
+Warning: React.jsx: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+
+Check your code at App.jsx:228.
+    at AuthenticatedApp
+    at Router (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-router/dist/development/chunk-62JRHF6Z.mjs:7036:13)
+    at BrowserRouter (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-router/dist/development/chunk-62JRHF6Z.mjs:10392:3)
+    at QueryClientProvider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+    at AuthProvider (/private/tmp/eddy-recap-loading-fix/src/components/client/ClientRecapEntry.test.jsx:7:107)
+    at App
+
+ ❯ src/components/client/ClientRecapEntry.test.jsx (18 tests | 1 failed | 17 skipped) 63ms
+     × asks signed-out explicit client links to sign in, without opening the shared page 62ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/client/ClientRecapEntry.test.jsx > older client recap links through the actual app router > asks signed-out explicit client links to sign in, without opening the shared page
+AssertionError: expected '/ClientPortal' to contain '/ClientPortal?view=recap&eventId=qa-e…'
+
+Expected: "/ClientPortal?view=recap&eventId=qa-event&audience=client"
+Received: "/ClientPortal"
+
+ ❯ src/components/client/ClientRecapEntry.test.jsx:54:69
+     52|     Object.assign(fixture.auth,{user:null,isAuthenticated:false});open…
+     53|     expect(await screen.findByRole('heading',{name:'Sign in'})).toBeIn…
+     54|     expect(new URLSearchParams(window.location.search).get('next')).to…
+       |                                                                     ^
+     55|   });
+     56|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 skipped (18)
+   Start at  17:53:33
+   Duration  1.25s (transform 184ms, setup 98ms, import 617ms, tests 63ms, environment 395ms)
+

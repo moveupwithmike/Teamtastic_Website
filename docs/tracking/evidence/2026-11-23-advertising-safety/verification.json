@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-23",
+  "scope": "Website advertising-safety repair, inactive schedule/auth setup and read-only campaign inventory; no campaign activation",
+  "trigger": {
+    "queued": false,
+    "reason": "safety_monitor_disabled"
+  },
+  "controls": {
+    "hash": "7fb3eb717da791214a08310bbf2c0229",
+    "reddit": false,
+    "ads_master": false,
+    "meta_writes": false,
+    "prospecting": false,
+    "google_writes": false,
+    "safety_monitor": false,
+    "reddit_approved": false
+  },
+  "mappings": 0,
+  "schedule": {
+    "name": "website-advertising-safety",
+    "active": false,
+    "schedule": "*/5 * * * *"
+  },
+  "inventory": {
+    "stripe": "not_called",
+    "results": [
+      {
+        "http": 200,
+        "check": "campaign_inventory",
+        "passed": true,
+        "provider": "google_ads",
+        "campaigns": [],
+        "more_results": false,
+        "mappings_saved": 0,
+        "requires_owner_review": true
+      }
+    ],
+    "read_only": true,
+    "checked_at": "2026-11-23T14:56:54.630Z",
+    "external_messages": 0,
+    "enrichment_executed": false,
+    "prospect_records_saved": 0,
+    "provider_pacing_state_updated": false
+  },
+  "write_requests": 0,
+  "safety_off_check": {
+    "reason": "safety_monitor_disabled",
+    "checked": false
+  },
+  "authentication_prepared": true,
+  "release": {
+    "enforce-advertising-safety": {
+      "version": 18,
+      "sha256": "ddcf76f991aabaec6046c801df9ad045cd03b95eec2cf9613a872fc96d037811",
+      "source_matches": true
+    },
+    "check-website-provider-access": {
+      "version": 12,
+      "sha256": "4f81ebf97f4dc882e77c9109e739877b4167b4b201a96f83cf084353886038fa",
+      "source_matches": true
+    }
+  },
+  "repairs": [
+    "Safety worker no longer requires/sends retired developer token; validates campaign IDs and OAuth scope",
+    "Failed/malformed spending reads are unknown, never written as zero; tracking/receipt failures trigger fail-safe pause attempts in simulations",
+    "Pause confirmation and database receipt are checked separately; incomplete pause outcomes return HTTP 503",
+    "Global/advertising/platform kills, missing/invalid stop schedules and invalid caps require a pause when the safety monitor is enabled",
+    "Prepared a private every-five-minutes cron job, explicitly inactive; trigger sends no request while monitor Off",
+    "Prepared a new worker/Vault webhook secret in memory and secure stores without printing/exporting it"
+  ],
+  "tests": {
+    "worker_regressions": 60,
+    "types": "passed",
+    "candidate_database_rollback": "passed",
+    "applied_database_rollback": "passed",
+    "live_unsigned": {
+      "safety": 401,
+      "inventory": 401
+    },
+    "live_monitor_off": "Authenticated safety worker returned safety_monitor_disabled; trigger queued false"
+  },
+  "security": {
+    "before": 127,
+    "after": 127,
+    "added": []
+  },
+  "website_release_unchanged": "dpl_8vJMPrE765w1erw3qKNyoRVbCrz3",
+  "limits": [
+    "No non-removed campaigns returned; no mapping, campaign or budget invented",
+    "Positive spend/stop/provider-pause paths used fake providers; no live pause or safety schedule execution",
+    "Schedule inactive and monitor Off; automatic protection is not certified as operational",
+    "Before activation, remaining work includes scheduler readiness gating, shared-budget/ownership preflight, provider account currency/timezone validation and durable Website action receipts",
+    "Website Vercel Ads grant remains unverified for writes; no real campaign change attempted",
+    "Prospecting and Reddit Off; Stripe simulated/no API call; Game and Host code/UI not operated"
+  ]
+}

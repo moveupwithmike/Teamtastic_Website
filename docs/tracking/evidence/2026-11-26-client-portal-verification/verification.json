@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-26",
+  "scope": "Authorised client-portal verification with disposable QA fixtures; no live charges or gameplay/host source changes",
+  "browser_account": "Existing owner identity linked to isolated QA client; not a fresh ordinary-client browser account",
+  "backend_identity": "Separate temporary ordinary-client auth users and authenticated database roles; all rolled back",
+  "passed": {
+    "event_details": "Live Chrome: draft and completed titles, 17 December 2026 2 PM America/New_York and next steps correct",
+    "payments": "Live portal and connected rollback: unpaid $1000/$0/$1000; deposit $1000/$500/$500 with no repeat deposit; paid $1000/$1000/$0; full refund displayed without inventing a new balance; partial/full refund and unknown-total server assertions passed",
+    "attendees": "Live invalid email saves nothing; nameless-row CSV saves nothing; valid duplicate CSV imports two attendees; repeating import leaves two; invitation action disabled and never used",
+    "results": "Live known recap: 2 participants, 50% participation, 100% graded accuracy, one badge, standings 100 and 0; true zero remains zero; missing metrics unavailable; dashboard points 100 and average 33.33 across three recorded scores",
+    "failure_retry": "Live denied/unavailable recap showed error with no made-up values; Retry recovered after isolated fixture became available. This is not a network-outage injection.",
+    "permissions": "Ordinary authenticated database-role assertions: own attendee writes and duplicate prevention; foreign-client read/write denied; mismatched event/client denied; viewer writes denied; client recap denies outsiders and exposes no raw answers/private state",
+    "cleanup": {
+      "controls": {
+        "ads": false,
+        "reddit": false,
+        "nurture": false,
+        "outbound": "off",
+        "followups": false,
+        "meta_write": false,
+        "prospecting": false,
+        "google_write": false,
+        "phase4_email": false
+      },
+      "qa_deals": 0,
+      "qa_events": 0,
+      "qa_attendees": 0,
+      "qa_proposals": 0,
+      "qa_auth_users": 0,
+      "qa_payment_receipts": 0
+    }
+  },
+  "defect_found": "ClientPortal event-card View results omitted audience=client and owner identity entered legacy recap showing false zeros. Results-tab recap link was correct.",
+  "fix": {
+    "source_sha": "1920edb2ba6aea254d835354f46a16eb468ddcde",
+    "runtime_fingerprint": "ef8b3c94aa805bb431de266ed1f223a62146e105390ff763759df8c361e6b69a",
+    "files": [
+      "src/pages/ClientPortal.jsx",
+      "src/pages/ClientPortal.test.jsx"
+    ],
+    "published": true,
+    "live_retested": true,
+    "main_reconciled": "Preserved newer main documentation/reference updates; no force push."
+  },
+  "checks": {
+    "client_tests": 79,
+    "test_files": 11,
+    "lint": "0 errors; one pre-existing ClientPortal complexity warning",
+    "boundary": "passed",
+    "architecture": "local merge gate passed; not a live gameplay conformance test",
+    "build": "passed; retained feature assertions passed",
+    "release": "Public source/fingerprint/backend/feature markers matched; event-card link rechecked live"
+  },
+  "remaining": [
+    "A fresh ordinary-client browser invitation/sign-in journey was not performed; owner-browser proof and separate ordinary-client database-role proof are distinguished.",
+    "No Stripe API, real checkout, charge or refund; synthetic receipts livemode=false with skipped lifecycle/suppressed alerts.",
+    "No attendee invitations, reminders or emails sent in this run.",
+    "Experience approval, branding, feedback submission and repeat booking were not reassessed by these checks.",
+    "The browser tab became unavailable after the final cleanup navigation; cleanup is confirmed by database counts, not a final browser screenshot."
+  ],
+  "retained": "Empty EDDY QA — Owner Client Portal and its existing contact remain. Append-only QA classification/audit history retained.",
+  "cleanup_tool_note": "Initial database deletion confirmation expired; the exact scoped cleanup was resubmitted and succeeded."
+}

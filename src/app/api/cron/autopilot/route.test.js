@@ -55,3 +55,13 @@ describe("daily autopilot Cron", () => {
     expect(runDailyAutopilot).toHaveBeenCalledWith({ db, now: expect.any(Date), trigger: "vercel_cron" });
   });
 });
+
+it.each([
+ [{enabled:false,reason:"autopilot_off"},200,true,true],
+ [{enabled:false,reason:"master_off"},200,true,true],
+ [{enabled:false,reason:"autopilot_config_unavailable"},503,false,false],
+ [{enabled:true,status:"failed",reason:"autopilot_finalize_failed"},503,false,false],
+])("reports a scheduled result honestly: %j",async(result,status,success,skipped)=>{
+ vi.useFakeTimers();vi.setSystemTime(new Date("2026-01-10T12:10:00Z"));vi.stubEnv("CRON_SECRET","test-secret");runDailyAutopilot.mockResolvedValue(result);
+ const {GET}=await import("./route");const response=await GET(request());expect(response.status).toBe(status);const body=await response.json();expect(body.success).toBe(success);expect(Boolean(body.skipped)).toBe(skipped);vi.useRealTimers();
+});

@@ -1,0 +1,10 @@
+Bounded search creates one candidate; repeat does not search again
+Enrichment failure recovers saved response without a second provider request
+Research and scoring create one review draft; zero limits and failed reads/writes are handled
+A draft requires the owner review step before simulated sending
+Accepted email history recovers while sending is off, without resending
+Due follow-up stays review-only and does not advance the delivered sequence
+Warm-task failure is visible; retry preserves settings and avoids duplicate tasks
+Actual Gmail parsing classifies the new pricing reply and stops later marketing
+Opt-out survives replay and later interest; no additional email is sent
+Organic draft failure recovers the existing opportunity without another search or public response

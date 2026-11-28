@@ -1,0 +1,31 @@
+{
+  "approval_required": false,
+  "sent": true,
+  "automation_stays_off": true,
+  "event": {
+    "title": "EDDY QA \u2014 Attendee invitations and reminders",
+    "code": "EDDY-QA-CLIENT-1126",
+    "scheduled_start_time": "2030-12-17T19:00:00Z",
+    "event_timezone": "America/New_York"
+  },
+  "drafts": [
+    {
+      "type": "invitation",
+      "subject": "[EDDY QA] Attendee invitation delivery check",
+      "message": "This is the Teamtastic owner\u2019s invitation delivery test. This is test data, not a real event booking. No booking or payment is requested. No automated follow-up will be sent.",
+      "recipient": "accendollc+eddy-client-1126@gmail.com",
+      "html": "<!doctype html><html><body style=\"margin:0;background:#f8fafc;font-family:Arial,sans-serif;color:#1e293b\"><div style=\"max-width:600px;margin:auto;background:white;padding:24px\">\n  <h1>[EDDY QA] Attendee invitation delivery check</h1><h2>EDDY QA \u2014 Attendee invitations and reminders</h2><p><strong>When:</strong> Tuesday, December 17, 2030 at 2:00 PM \u00b7 America/New_York</p>\n  <p style=\"white-space:pre-wrap\">This is the Teamtastic owner\u2019s invitation delivery test. This is test data, not a real event booking. No booking or payment is requested. No automated follow-up will be sent.</p><p>Player join code: <strong>EDDY-QA-CLIENT-1126</strong></p>\n  <p><a href=\"https://www.teamtastic.games/join-game?code=EDDY-QA-CLIENT-1126\" style=\"background:#6d28d9;color:white;padding:12px 20px;display:inline-block;border-radius:8px\">Join event</a></p>\n  <p>Open this link on your phone or computer. No client portal sign-in is needed. If the lobby is not open yet, choose Check again when your host is ready.</p>\n  <p>This message contains player access only. Contact your organizer if you need help.</p></div></body></html>"
+    },
+    {
+      "type": "reminder",
+      "subject": "[EDDY QA] Attendee reminder delivery check",
+      "message": "This is the Teamtastic owner\u2019s reminder delivery test. This is test data, not a real event booking. No booking or payment is requested. No automated follow-up will be sent.",
+      "recipient": "accendollc+eddy-client-1126@gmail.com",
+      "html": "<!doctype html><html><body style=\"margin:0;background:#f8fafc;font-family:Arial,sans-serif;color:#1e293b\"><div style=\"max-width:600px;margin:auto;background:white;padding:24px\">\n  <h1>[EDDY QA] Attendee reminder delivery check</h1><h2>EDDY QA \u2014 Attendee invitations and reminders</h2><p><strong>When:</strong> Tuesday, December 17, 2030 at 2:00 PM \u00b7 America/New_York</p>\n  <p style=\"white-space:pre-wrap\">This is the Teamtastic owner\u2019s reminder delivery test. This is test data, not a real event booking. No booking or payment is requested. No automated follow-up will be sent.</p><p>Player join code: <strong>EDDY-QA-CLIENT-1126</strong></p>\n  <p><a href=\"https://www.teamtastic.games/join-game?code=EDDY-QA-CLIENT-1126\" style=\"background:#6d28d9;color:white;padding:12px 20px;display:inline-block;border-radius:8px\">Join event</a></p>\n  <p>Open this link on your phone or computer. No client portal sign-in is needed. If the lobby is not open yet, choose Check again when your host is ready.</p>\n  <p>This message contains player access only. Contact your organizer if you need help.</p></div></body></html>"
+    }
+  ],
+  "owner_approved": true,
+  "actual_sent_count": 2,
+  "delivery_evidence": "owned-inbox-delivery.json",
+  "inbox_evidence": "inbox-proof.json"
+}

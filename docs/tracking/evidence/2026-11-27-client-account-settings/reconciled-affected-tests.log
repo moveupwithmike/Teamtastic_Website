@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+
+ Test Files  4 passed (4)
+      Tests  26 passed (26)
+   Start at  10:33:54
+   Duration  62.40s (transform 2.92s, setup 5.03s, import 17.73s, tests 19.19s, environment 17.10s)
+

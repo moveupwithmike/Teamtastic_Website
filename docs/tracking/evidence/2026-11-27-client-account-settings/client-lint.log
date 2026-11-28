@@ -1,0 +1,7 @@
+
+/private/tmp/eddy-client-recap-main/src/components/client/ClientProfileSettings.jsx
+  16:16  warning  Function 'ClientProfileSettings' has a complexity of 27. Maximum allowed is 20  complexity
+  37:23  warning  Async arrow function has a complexity of 28. Maximum allowed is 20              complexity
+
+✖ 2 problems (0 errors, 2 warnings)
+

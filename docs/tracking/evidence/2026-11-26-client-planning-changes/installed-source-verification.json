@@ -1,0 +1,14 @@
+{
+  "public.resolve_booking_change_request_body_exact": true,
+  "public.resolve_booking_change_request_security_correct": true,
+  "public.resolve_booking_change_request_empty_search_path": true,
+  "public.resolve_booking_change_request_no_anon_or_public_execute": true,
+  "private.validate_client_booking_change_request_body_exact": true,
+  "private.validate_client_booking_change_request_security_correct": true,
+  "private.validate_client_booking_change_request_empty_search_path": true,
+  "private.validate_client_booking_change_request_no_anon_or_public_execute": true,
+  "private.resolve_booking_change_request_body_exact": true,
+  "private.resolve_booking_change_request_security_correct": true,
+  "private.resolve_booking_change_request_empty_search_path": true,
+  "private.resolve_booking_change_request_no_anon_or_public_execute": true
+}

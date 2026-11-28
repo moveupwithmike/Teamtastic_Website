@@ -1,0 +1,32 @@
+Browser tab: 20, Title: "Teamtastic – Virtual Team Building Games & Live Event Platform", URL: "https://www.teamtastic.games/ClientPortal".
+1 AXWebArea Teamtastic – Virtual Team Building Games & Live Event Platform, URL: teamtastic.games/ClientPortal
+	2 container
+		3 container Notifications alt+T
+			124 content list
+				125 container
+					126 image
+					127 text A reschedule request is already waiting for review. You do not need to submit it again.
+		4 container Reschedule Event, ID: radix-:rp:
+			5 heading Reschedule Event, Value: 2, ID: radix-:rq:
+				6 image
+				7 text Reschedule Event
+			8 text Request to reschedule your event booking
+			110 text Event
+			111 text EDDY QA — Duplicate request messages
+			112 text Current Time
+			113 text December 17, 2030 at 2:00 PM · America/New_York
+			114 text New Time
+			115 container
+				116 text December 17th, 2026  at  15:00  ·  America/New_York
+			117 container
+				118 text Reason for  Reschedule
+			119 text entry area (settable) EDDY QA keep my reschedule reason and December 17 at 15:00.
+			120 container
+				121 text 59 /200
+			122 button Back
+			123 button Submit Request
+			107 button Close
+				108 image
+				109 text Close
+
+The focused UI element is 1 AXWebArea Teamtastic – Virtual Team Building Games & Live Event Platform, URL: teamtastic.games/ClientPortal

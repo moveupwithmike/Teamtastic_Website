@@ -1,0 +1,200 @@
+[
+  {
+    "name": "discover-apollo-candidates",
+    "version": 29,
+    "files": [
+      {
+        "path": "_shared/campaign.ts",
+        "sha256": "4fc4bb4cad43bbbf7d5511a263ae1e1646be905e09c9f823a4a6994b8c1fac69"
+      },
+      {
+        "path": "_shared/runtime.ts",
+        "sha256": "2e8e4e85f99b4656f876490adf5bdfc96a6ca561a995ab602dd7630a932d5ac0"
+      },
+      {
+        "path": "discover-apollo-candidates/deno.json",
+        "sha256": "fc73988087bd3f748d2533640b9a9f0ab56f4d8996205fb4b344d149e8a949ce"
+      },
+      {
+        "path": "discover-apollo-candidates/index.ts",
+        "sha256": "cdd1e6639e75c426c9a568f137dfcec2eb8181e9df5733838f8a68de51bb23c1"
+      }
+    ]
+  },
+  {
+    "name": "process-apollo-enrichment",
+    "version": 27,
+    "files": [
+      {
+        "path": "_shared/runtime.ts",
+        "sha256": "2e8e4e85f99b4656f876490adf5bdfc96a6ca561a995ab602dd7630a932d5ac0"
+      },
+      {
+        "path": "process-apollo-enrichment/deno.json",
+        "sha256": "fc73988087bd3f748d2533640b9a9f0ab56f4d8996205fb4b344d149e8a949ce"
+      },
+      {
+        "path": "process-apollo-enrichment/index.ts",
+        "sha256": "096d2eb9051e458ecf084c44144330e70054cb82bf9d968a159bd558ac6dd6cb"
+      }
+    ]
+  },
+  {
+    "name": "collect-phase3-signals",
+    "version": 35,
+    "files": [
+      {
+        "path": "_shared/event-signals.ts",
+        "sha256": "776e1125d075129714a2014a29dad00d12d3c194849f7fa8d856796cb2ebf266"
+      },
+      {
+        "path": "_shared/runtime.ts",
+        "sha256": "2e8e4e85f99b4656f876490adf5bdfc96a6ca561a995ab602dd7630a932d5ac0"
+      },
+      {
+        "path": "collect-phase3-signals/deno.json",
+        "sha256": "fc73988087bd3f748d2533640b9a9f0ab56f4d8996205fb4b344d149e8a949ce"
+      },
+      {
+        "path": "collect-phase3-signals/index.ts",
+        "sha256": "e7330f2dcd3eb88625561ae435cc01afb30180be8b2a0874559069eb493fa85c"
+      }
+    ]
+  },
+  {
+    "name": "process-phase3-pipeline",
+    "version": 39,
+    "files": [
+      {
+        "path": "_shared/campaign.ts",
+        "sha256": "1959e53ccaa5c5ac15c2be92a89ea90527b9023a3fb4be6ee615f4de60e23076"
+      },
+      {
+        "path": "_shared/runtime.ts",
+        "sha256": "2e8e4e85f99b4656f876490adf5bdfc96a6ca561a995ab602dd7630a932d5ac0"
+      },
+      {
+        "path": "process-phase3-pipeline/deno.json",
+        "sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537"
+      },
+      {
+        "path": "process-phase3-pipeline/index.ts",
+        "sha256": "f7fb92bd6359100896d973b7ab6025d95c17199783d962d023e9656e2ae3c6a8"
+      }
+    ]
+  },
+  {
+    "name": "collect-organic-opportunities",
+    "version": 27,
+    "files": [
+      {
+        "path": "_shared/runtime.ts",
+        "sha256": "2e20649bf3b1e0d33be9ed707ecbeb5a425e9c993144ec288030a2b64ca8939e"
+      },
+      {
+        "path": "collect-organic-opportunities/deno.json",
+        "sha256": "855e8f07bc4af5b19198b7f8aa05212dec0531a0ca690738efcd15b65ee0c826"
+      },
+      {
+        "path": "collect-organic-opportunities/index.ts",
+        "sha256": "a8f383eadfb64b0ed50d941f754fc267505e88932528179f429a780abed9813a"
+      }
+    ]
+  },
+  {
+    "name": "enforce-advertising-safety",
+    "version": 14,
+    "files": [
+      {
+        "path": "_shared/runtime.ts",
+        "sha256": "2e20649bf3b1e0d33be9ed707ecbeb5a425e9c993144ec288030a2b64ca8939e"
+      },
+      {
+        "path": "enforce-advertising-safety/deno.json",
+        "sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537"
+      },
+      {
+        "path": "enforce-advertising-safety/index.ts",
+        "sha256": "2210a66ed2839f6378b7153664945fce5e581262b367d27bcea8c7b19e8ca0ac"
+      }
+    ]
+  },
+  {
+    "name": "send-approved-outreach",
+    "version": 28,
+    "files": [
+      {
+        "path": "_shared/email.ts",
+        "sha256": "eb55732d279b06059a41c919dedd2819b979ba2707147ee97379768936ff0f1f"
+      },
+      {
+        "path": "_shared/outreach.ts",
+        "sha256": "573e24ec441c821fc78186a4b610c5ef357ca924eb0ac9f6b8c7661571df6cf9"
+      },
+      {
+        "path": "_shared/runtime.ts",
+        "sha256": "2e8e4e85f99b4656f876490adf5bdfc96a6ca561a995ab602dd7630a932d5ac0"
+      },
+      {
+        "path": "send-approved-outreach/deno.json",
+        "sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537"
+      },
+      {
+        "path": "send-approved-outreach/index.ts",
+        "sha256": "5b5b3e804f6c2d55f8ed25e25060f60998b6d316632b27b9642074cb12ab65e4"
+      }
+    ]
+  },
+  {
+    "name": "draft-sequence-followups",
+    "version": 24,
+    "files": [
+      {
+        "path": "_shared/runtime.ts",
+        "sha256": "2e8e4e85f99b4656f876490adf5bdfc96a6ca561a995ab602dd7630a932d5ac0"
+      },
+      {
+        "path": "draft-sequence-followups/deno.json",
+        "sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537"
+      },
+      {
+        "path": "draft-sequence-followups/index.ts",
+        "sha256": "eaee4278d83084aa58fe8763af83d38b83bcb7b44c130c4f474204ab1b972b84"
+      }
+    ]
+  },
+  {
+    "name": "send-nurture-emails",
+    "version": 46,
+    "files": [
+      {
+        "path": "_shared/email.ts",
+        "sha256": "eb55732d279b06059a41c919dedd2819b979ba2707147ee97379768936ff0f1f"
+      },
+      {
+        "path": "_shared/nurture.ts",
+        "sha256": "1561b3a86210cd8620436fd258a2725e594b5b3460adf5fe4673b8b04dd62e59"
+      },
+      {
+        "path": "_shared/recommendations.json",
+        "sha256": "23a00308f066257f822246fc563bdeb11cf260e993a88859c8d1e23a16377f88"
+      },
+      {
+        "path": "_shared/runtime.ts",
+        "sha256": "2e8e4e85f99b4656f876490adf5bdfc96a6ca561a995ab602dd7630a932d5ac0"
+      },
+      {
+        "path": "send-nurture-emails/deno.json",
+        "sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537"
+      },
+      {
+        "path": "send-nurture-emails/handler.ts",
+        "sha256": "647ddde8ef9362b65c5da4f0573c6fd29c7c1ced78a1e88d290b33bf1be642b9"
+      },
+      {
+        "path": "send-nurture-emails/index.ts",
+        "sha256": "7c964de65565f15503bded7617303fd097b08733d2704ef17879e70f0899609e"
+      }
+    ]
+  }
+]

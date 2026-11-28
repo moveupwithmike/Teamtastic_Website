@@ -1,0 +1,4 @@
+
+> temp_next_app@0.1.0 typecheck:strict
+> tsc --project tsconfig.strict.json --noEmit
+

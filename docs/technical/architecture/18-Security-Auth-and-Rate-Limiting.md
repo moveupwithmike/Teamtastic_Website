@@ -1,5 +1,7 @@
 # 18 — Security, Auth & Rate Limiting
 
+> **November 21 named-key correction:** The shared Edge service gate now accepts registered named backend keys supplied by `apikey`, allowing the website's backend key alongside the Edge default. It rejects unknown keys and does not re-admit a retired legacy JWT when modern keys are registered. This version is deployed with the certification worker; other running workers retain their existing deployed bundles. Fixed owner inbox-test operations require service authority, an active certificate, a verified sending domain and exact reviewed sender/recipient/content. Owner Office actions require authentication and the specific owner identity. Provider credentials remain server-side. Regression tests cover unauthenticated/unknown/retired keys, fixed-recipient enforcement, unverified sender and wrong mailbox. [Verification evidence](../EDDY_HOSTED_CAMPAIGN_LAUNCH.md).
+
 Consolidates the security-relevant findings scattered across docs 10–14 into one cross-cutting picture: who can do what, what stops abuse, and where those controls have gaps.
 
 ## Three distinct auth models, by surface
@@ -44,3 +46,14 @@ Every Supabase Edge Function in both the outbound pipeline ([13](13-Outbound-Aut
 3. **`/api/leads` duplicates rather than shares the booking routes' rate-limit/Turnstile implementations** — no drift today, but two copies to keep in sync going forward.
 4. **Soft race condition in the office magic-link rate limiter** (no advisory lock) — low severity given it only gates email-sending, not data access.
 5. Booking's capability-token trust model (anyone with the emailed link can cancel/reschedule) is sound *given* the entropy and hashing in place, but should be stated as an explicit, understood tradeoff in any customer-facing security review — not silently assumed to be account-protected.
+
+
+## November 21, 2026 — Eddie sales workspace
+
+The Eddie sales workspace uses authorized server actions, server-only invoker RPCs, RLS and revoked browser grants. Campaign settings are versioned; chat confirmations bind campaign fingerprints. Personalized drafts are checked again for suppression, replies, bookings, approved outreach, company exclusions and evidence freshness before save/approval/sending. No new public intake or sending endpoint is introduced. See [Eddie sales workspace](25-Eddie-Sales-Workspace.md) for implementation, limitations and deployment requirements.
+
+### November 22, 2026: fail-closed legacy email policy and private evidence
+
+Authenticated manual lead-email requests and secret-authenticated webhooks now share the central sending policy. Missing/failed eligibility lookups do not authorize delivery; client-supplied recipients are ignored. Tests cover nurture off, suppression, replies, bookings, payment stops, failed policy lookup, daily caps, sequence jumps and unauthorized calls. The host dashboard, game runtime and authentication settings are unchanged.
+
+New marketing and email-evidence tables use RLS and service-role-only grants. The email-evidence writer and cancellation RPC deny browser roles. Signed Resend receipts are recorded atomically; API acceptance is distinct from actual delivery. Rollback regressions verify grants and replay boundaries.

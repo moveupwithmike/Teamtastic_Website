@@ -1,0 +1,652 @@
+
+> teamtastic-game-app@0.0.0 test
+> vitest run src/components/client/ClientFeedbackInsights.test.jsx src/components/client/clientFeedbackInsights.test.js
+
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+ ❯ src/components/client/clientFeedbackInsights.test.js (4 tests | 2 failed) 20ms
+     × sorts aggregate breakdowns by count then label 13ms
+     × tolerates absent breakdowns and excludes malformed or non-positive counts 2ms
+TypeError: Cannot convert undefined or null to object
+    at Object.entries (<anonymous>)
+    at feedbackBreakdownEntries (/private/tmp/eddy-client-recap-main/src/components/client/feedbackInsights.js:9:17)
+    at /private/tmp/eddy-client-recap-main/src/components/client/ClientFeedbackInsights.jsx:27:25
+    at Array.map (<anonymous>)
+    at ClientFeedbackInsights (/private/tmp/eddy-client-recap-main/src/components/client/ClientFeedbackInsights.jsx:24:16)
+    at renderWithHooks (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+TypeError: Cannot convert undefined or null to object
+    at Object.entries (<anonymous>)
+    at feedbackBreakdownEntries (/private/tmp/eddy-client-recap-main/src/components/client/feedbackInsights.js:9:17)
+    at /private/tmp/eddy-client-recap-main/src/components/client/ClientFeedbackInsights.jsx:27:25
+    at Array.map (<anonymous>)
+    at ClientFeedbackInsights (/private/tmp/eddy-client-recap-main/src/components/client/ClientFeedbackInsights.jsx:24:16)
+    at renderWithHooks (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+stderr | src/components/client/ClientFeedbackInsights.test.jsx > ClientFeedbackInsights > handles absent breakdowns without crashing or inventing zero-count answers
+The above error occurred in the <ClientFeedbackInsights> component:
+
+    at ClientFeedbackInsights (/private/tmp/eddy-client-recap-main/src/components/client/ClientFeedbackInsights.jsx:9:35)
+    at QueryClientProvider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+ ❯ src/components/client/ClientFeedbackInsights.test.jsx (7 tests | 4 failed) 3167ms
+     × recovers a failed feedback load through Retry without exposing raw errors 1012ms
+     × handles absent breakdowns without crashing or inventing zero-count answers 1008ms
+     × keeps a below-threshold summary private even if returned by the API 1008ms
+     × only shows repeated words and keeps missing rating separate from a genuine zero percent 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/client/ClientFeedbackInsights.test.jsx > ClientFeedbackInsights > recovers a failed feedback load through Retry without exposing raw errors
+TestingLibraryElementError: Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"rounded-xl border text-card-foreground shadow border-red-500/30 bg-slate-800"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"p-5 text-red-300"[39m
+      [36m>[39m
+        [0mParticipant feedback is temporarily unavailable.[0m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"rounded-xl border text-card-foreground shadow border-red-500/30 bg-slate-800"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"p-5 text-red-300"[39m
+      [36m>[39m
+        [0mParticipant feedback is temporarily unavailable.[0m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/components/client/ClientFeedbackInsights.test.jsx:50:25
+     48|     rpc.mockResolvedValueOnce({ data: null, error: new Error('Private …
+     49|     renderInsights(completed);
+     50|     expect(await screen.findByRole('alert')).toHaveTextContent('tempor…
+       |                         ^
+     51|     expect(screen.queryByText('Private database details')).not.toBeInT…
+     52|     fireEvent.click(screen.getByRole('button', { name: 'Retry feedback…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/components/client/ClientFeedbackInsights.test.jsx > ClientFeedbackInsights > handles absent breakdowns without crashing or inventing zero-count answers
+TestingLibraryElementError: Unable to find an element with the text: 4 / 5. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/components/client/ClientFeedbackInsights.test.jsx:59:25
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/components/client/ClientFeedbackInsights.test.jsx > ClientFeedbackInsights > keeps a below-threshold summary private even if returned by the API
+TestingLibraryElementError: Unable to find an element with the text: /at least three participants/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-labelledby[39m=[32m"participant-feedback-title"[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"flex items-center gap-2 text-xl font-semibold text-white"[39m
+          [33mid[39m=[32m"participant-feedback-title"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33mclass[39m=[32m"lucide lucide-message-circle-heart text-pink-400"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M7.9 20A9 9 0 1 0 4 16.1L2 22Z"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M15.8 9.2a2.5 2.5 0 0 0-3.5 0l-.3.4-.35-.3a2.42 2.42 0 1 0-3.2 3.6l3.6 3.5 3.6-3.5c1.2-1.2 1.1-2.7.2-3.7"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [0mParticipant feedback[0m
+        [36m</h2>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-sm text-slate-400"[39m
+        [36m>[39m
+          [0mAnonymous event-level trends. Individual responses are never shown.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"rounded-xl border text-card-foreground shadow border-slate-700 bg-slate-800"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-col space-y-1.5 p-6"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"font-semibold leading-none tracking-tight text-white"[39m
+          [36m>[39m
+            [0mSummer Social[0m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"p-6 pt-0 space-y-5"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid gap-3 sm:grid-cols-3"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"rounded-md bg-slate-900 p-3"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-users mb-2 h-4 w-4 text-blue-400"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"9"[39m
+                  [33mcy[39m=[32m"7"[39m
+                  [33mr[39m=[32m"4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M22 21v-2a4 4 0 0 0-3-3.87"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 3.13a4 4 0 0 1 0 7.75"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs text-slate-400"[39m
+              [36m>[39m
+                [0mResponses[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xl font-bold text-white"[39m
+              [36m>[39m
+                [0m2[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"rounded-md bg-slate-900 p-3"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-star mb-2 h-4 w-4 text-amber-400"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs text-slate-400"[39m
+              [36m>[39m
+                [0mAverage rating[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xl font-bold text-white"[39m
+              [36m>[39m
+                [0m5[0m
+                [0m / 5[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"rounded-md bg-slate-900 p-3"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-thumbs-up mb-2 h-4 w-4 text-emerald-400"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M7 10v12"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs text-slate-400"[39m
+              [36m>[39m
+                [0mWould recommend[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xl font-bold text-white"[39m
+              [36m>[39m
+                [0m100%[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid gap-5 md:grid-cols-2"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"mb-2 text-sm font-medium text-slate-300"[39m
+              [36m>[39m
+                [0mFavorite moments[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-sm text-slate-500"[39m
+              [36m>[39m
+                [0mNo responses yet.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"mb-2 text-sm font-medium text-slate-300"[39m
+              [36m>[39m
+                [0mDifficulty[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-sm text-slate-500"[39m
+              [36m>[39m
+                [0mNo responses yet.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mb-2 text-sm font-medium text-slate-300"[39m
+            [36m>[39m
+              [0mRepeated words[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent text-primary-foreground shadow hover:bg-primary/80 bg-purple-600"[39m
+              [36m>[39m
+                [0mprivate[0m
+                [0m · [0m
+                [0m2[0m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-labelledby[39m=[32m"participant-feedback-title"[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"flex items-center gap-2 text-xl font-semibold text-white"[39m
+          [33mid[39m=[32m"participant-feedback-title"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33mclass[39m=[32m"lucide lucide-message-circle-heart text-pink-400"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M7.9 20A9 9 0 1 0 4 16.1L2 22Z"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M15.8 9.2a2.5 2.5 0 0 0-3.5 0l-.3.4-.35-.3a2.42 2.42 0 1 0-3.2 3.6l3.6 3.5 3.6-3.5c1.2-1.2 1.1-2.7.2-3.7"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [0mParticipant feedback[0m
+        [36m</h2>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-sm text-slate-400"[39m
+        [36m>[39m
+          [0mAnonymous event-level trends. Individual responses are never shown.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"rounded-xl border text-card-foreground shadow border-slate-700 bg-slate-800"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-col space-y-1.5 p-6"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"font-semibold leading-none tracking-tight text-white"[39m
+          [36m>[39m
+            [0mSummer Social[0m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"p-6 pt-0 space-y-5"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid gap-3 sm:grid-cols-3"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"rounded-md bg-slate-900 p-3"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-users mb-2 h-4 w-4 text-blue-400"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"9"[39m
+                  [33mcy[39m=[32m"7"[39m
+                  [33mr[39m=[32m"4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M22 21v-2a4 4 0 0 0-3-3.87"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 3.13a4 4 0 0 1 0 7.75"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs text-slate-400"[39m
+              [36m>[39m
+                [0mResponses[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xl font-bold text-white"[39m
+              [36m>[39m
+                [0m2[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"rounded-md bg-slate-900 p-3"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-star mb-2 h-4 w-4 text-amber-400"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs text-slate-400"[39m
+              [36m>[39m
+                [0mAverage rating[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xl font-bold text-white"[39m
+              [36m>[39m
+                [0m5[0m
+                [0m / 5[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"rounded-md bg-slate-900 p-3"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-thumbs-up mb-2 h-4 w-4 text-emerald-400"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M7 10v12"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs text-slate-400"[39m
+              [36m>[39m
+                [0mWould recommend[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xl font-bold text-white"[39m
+              [36m>[39m
+                [0m100%[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid gap-5 md:grid-cols-2"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"mb-2 text-sm font-medium text-slate-300"[39m
+              [36m>[39m
+                [0mFavorite moments[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-sm text-slate-500"[39m
+              [36m>[39m
+                [0mNo responses yet.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"mb-2 text-sm font-medium text-slate-300"[39m
+              [36m>[39m
+                [0mDifficulty[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-sm text-slate-500"[39m
+              [36m>[39m
+                [0mNo responses yet.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mb-2 text-sm font-medium text-slate-300"[39m
+            [36m>[39m
+              [0mRepeated words[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent text-primary-foreground shadow hover:bg-primary/80 bg-purple-600"[39m
+              [36m>[39m
+                [0mprivate[0m
+                [0m · [0m
+                [0m2[0m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/components/client/ClientFeedbackInsights.test.jsx:67:25
+     65|     rpc.mockResolvedValueOnce({ data: [{ event_id: 'e1', response_coun…
+     66|     renderInsights([completed[0]]);
+     67|     expect(await screen.findByText(/at least three participants/i)).to…
+       |                         ^
+     68|     expect(screen.queryByText('5 / 5')).not.toBeInTheDocument();
+     69|     expect(screen.queryByText('private · 2')).not.toBeInTheDocument();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/components/client/ClientFeedbackInsights.test.jsx > ClientFeedbackInsights > only shows repeated words and keeps missing rating separate from a genuine zero percent
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <div
+  class="inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent text-primary-foreground shadow hover:bg-primary/80 bg-purple-600"
+>
+  confidential
+   · 
+  1
+</div> instead
+ ❯ src/components/client/ClientFeedbackInsights.test.jsx:78:56
+     76|     expect(screen.getByText('0%')).toBeInTheDocument();
+     77|     expect(screen.getByText('fun · 2')).toBeInTheDocument();
+     78|     expect(screen.queryByText('confidential · 1')).not.toBeInTheDocume…
+       |                                                        ^
+     79|   });
+     80| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/components/client/clientFeedbackInsights.test.js > client feedback insight helpers > sorts aggregate breakdowns by count then label
+AssertionError: expected [ …(4) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+@@ -9,6 +9,10 @@
+    },
+    {
+      "count": 2,
+      "label": "Competition",
+    },
++   {
++     "count": 0,
++     "label": "Empty",
++   },
+  ]
+
+ ❯ src/components/client/clientFeedbackInsights.test.js:25:98
+     23|
+     24|   it('sorts aggregate breakdowns by count then label', () => {
+     25|     expect(feedbackBreakdownEntries({ Competition: 2, Badges: 2, Quest…
+       |                                                                                                  ^
+     26|       { label: 'Questions', count: 4 }, { label: 'Badges', count: 2 },…
+     27|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/components/client/clientFeedbackInsights.test.js > client feedback insight helpers > tolerates absent breakdowns and excludes malformed or non-positive counts
+TypeError: Cannot convert undefined or null to object
+ ❯ Module.feedbackBreakdownEntries src/components/client/feedbackInsights.js:9:17
+      7|
+      8| export function feedbackBreakdownEntries(breakdown = {}) {
+      9|   return Object.entries(breakdown)
+       |                 ^
+     10|     .map(([label, count]) => ({ label, count: Number(count) || 0 }))
+     11|     .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label…
+ ❯ src/components/client/clientFeedbackInsights.test.js:32:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot convert undefined or null to object
+ ❯ feedbackBreakdownEntries src/components/client/feedbackInsights.js:9:17
+      7|
+      8| export function feedbackBreakdownEntries(breakdown = {}) {
+      9|   return Object.entries(breakdown)
+       |                 ^
+     10|     .map(([label, count]) => ({ label, count: Number(count) || 0 }))
+     11|     .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label…
+ ❯ src/components/client/ClientFeedbackInsights.jsx:27:25
+ ❯ ClientFeedbackInsights src/components/client/ClientFeedbackInsights.jsx:24:16
+ ❯ renderWithHooks ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ updateFunctionComponent ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:19617:20
+ ❯ beginWork ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:21640:16
+ ❯ beginWork$1 ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+
+This error originated in "src/components/client/ClientFeedbackInsights.test.jsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "handles absent breakdowns without crashing or inventing zero-count answers". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 5 passed (11)
+     Errors  1 error
+   Start at  18:36:30
+   Duration  4.47s (transform 104ms, setup 287ms, import 459ms, tests 3.19s, environment 1.13s)
+

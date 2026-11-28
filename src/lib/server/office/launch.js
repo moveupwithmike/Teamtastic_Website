@@ -13,7 +13,7 @@ export async function transitionB2bLaunch(formData) {
   const reason = clean(formData.get("reason"), 1000) || null;
   const rawCap = Number(formData.get("daily_cap"));
   if (!["begin_pilot", "enable_proposals", "enable_outbound", "pause", "rollback"].includes(action)) redirect("/office/activation?error=invalid_action");
-  const dailyCap = Number.isFinite(rawCap) ? Math.min(10, Math.max(1, Math.round(rawCap))) : 5;
+  const dailyCap = Number.isFinite(rawCap) ? Math.min(5, Math.max(1, Math.round(rawCap))) : 5;
   const { data, error } = await db.rpc("transition_b2b_launch", { p_action: action, p_actor: user.email, p_reason: reason, p_daily_cap: dailyCap });
   const failure = error?.message || (!data?.changed ? data?.reason : null);
   await audit("transition_b2b_launch", user, { action, reason, daily_cap: dailyCap, result: data }, null, failure ? "blocked" : "completed", failure);

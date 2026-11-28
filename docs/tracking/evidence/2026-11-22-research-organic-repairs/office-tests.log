@@ -1,0 +1,37 @@
+
+ RUN  v4.1.12 /private/tmp/eddy-research-release
+
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > creates, releases, and updates event capacity records 7ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > configures, records, and reviews warm relationship signals 4ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > resumes outbound sending after a healthy deliverability review 2ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > approves an outreach draft with reviewed content 3ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > creates a high-intent organic opportunity and deterministic response draft 4ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > approves organic content and saves bounded source configuration 1ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > resolves a production incident and records its resolution update 3ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > completes an open holiday SLA escalation 2ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > manual intake: saved 10ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > manual intake: draft_error 1ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > manual intake: unconfirmed 0ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > manual intake: duplicate 1ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > manual intake: protected 0ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > manual intake: source_error 0ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > manual intake: config_error 0ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > source settings: saved 1ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > source settings: zero_rows 1ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > source settings: query_error 0ms
+ ✓ src/lib/server/office/organic-discovery.test.js > discovery safety gates > stops before invoking Reddit when { master_enabled: false } 2ms
+ ✓ src/lib/server/office/organic-discovery.test.js > discovery safety gates > stops before invoking Reddit when { organic_reddit_commercial_approval_confirmed: false } 0ms
+ ✓ src/lib/server/office/organic-discovery.test.js > discovery safety gates > stops before invoking Reddit when { organic_research_enabled: false } 0ms
+ ✓ src/lib/server/office/organic-discovery.test.js > discovery safety gates > stops before invoking Reddit when { organic_scoring_enabled: false } 0ms
+ ✓ src/lib/server/office/organic-discovery.test.js > discovery safety gates > fails closed when configuration cannot be read 0ms
+ ✓ src/lib/server/office/organic-discovery.test.js > authenticated collector delegation > invokes the established Edge Function and normalizes its result 1ms
+ ✓ src/lib/server/office/organic-discovery.test.js > authenticated collector delegation > surfaces a collector failure without falling back to anonymous Reddit 0ms
+ ✓ src/lib/server/office/organic-discovery.test.js > authenticated collector delegation > preserves the Edge Function's protected skip result 0ms
+ ✓ src/lib/server/office/organic-discovery.test.js > runOrganicDiscoveryAction > explains when a safety gate is off 1ms
+ ✓ src/lib/server/office/organic-discovery.test.js > runOrganicDiscoveryAction > lands on a count after the authenticated collector completes 0ms
+
+ Test Files  3 passed (3)
+      Tests  28 passed (28)
+   Start at  21:01:15
+   Duration  515ms (transform 65ms, setup 232ms, import 64ms, tests 48ms, environment 0ms)
+

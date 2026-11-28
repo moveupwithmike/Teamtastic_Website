@@ -1,0 +1,129 @@
+{
+  "module": "M40 Joining the event and game handoff",
+  "status": "Partial",
+  "date": "2026-11-26",
+  "commit": "5f60d0f70aad5664f381abf6168b1754fdd787a6",
+  "published": true,
+  "scope": "Published client portal event-day selection, display, player URL construction and copying only. Live QA fixtures simulated draft/scheduled/lobby data states; no host/player commands, host page or gameplay were executed.",
+  "fixes": [
+    "Exclude draft, archived, closed and unknown-status records from event-day takeover",
+    "Prioritize open same-day events over earlier unopened scheduled events",
+    "Handle blocked clipboard with an error; never claim a failed copy succeeded",
+    "Reject whitespace-only player code without falling back to a host code",
+    "Tolerate invalid time and timezone without a render crash; keep full-portal access",
+    "Explain missing player link on an open event instead of misleading waiting-for-opening text"
+  ],
+  "tests": {
+    "old_code_failed": 5,
+    "old_code_passed": 5,
+    "old_unhandled_errors": 1,
+    "final_passed": 220,
+    "files": 46,
+    "scoped_lint_errors": 0,
+    "scoped_lint_warnings": 0,
+    "data_boundary": "passed",
+    "committed_production_build": "passed"
+  },
+  "browser_preview": {
+    "environment": "loopback-only synthetic in-memory fixture; no sign-in and no backend writes",
+    "draft_leaves_portal_available": true,
+    "open_event_priority": true,
+    "scheduled_waiting_message": true,
+    "player_url": "/join-game?code=QA%20PLAYER",
+    "join_link_opened": false,
+    "host_link_exposed": false,
+    "clipboard_rejection_shows_error": true,
+    "missing_player_link_message": true,
+    "full_portal_escape": true,
+    "payment_next_step_children_retained": true,
+    "server_stopped": true
+  },
+  "controls": {
+    "config_hash": "23b51ca78390989a6b4688d82044e10d",
+    "config_unchanged": true,
+    "outbound_mode": "off",
+    "prospecting": false,
+    "phase4_email": false,
+    "nurture": false,
+    "followups": false,
+    "reddit": false,
+    "ads": false,
+    "attendee_sender_schedule_active": false,
+    "qa_sessions": 0
+  },
+  "remote_fixtures_created": 3,
+  "stripe_calls": 0,
+  "emails_sent": 0,
+  "gameplay_host_source_changed": false,
+  "remaining": [
+    "Actual player admission, gameplay, host opening and complete live event delivery remain excluded and uncertified."
+  ],
+  "tested_manifest": {
+    "source_sha": "5f60d0f70aad5664f381abf6168b1754fdd787a6",
+    "runtime_fingerprint": "e8ac3422b99ae0476b7a80d6372f49371ce90d23bb162b3063030c98a4a19a64",
+    "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+    "features": {
+      "private_chat": true,
+      "hype": true,
+      "player_identity": true,
+      "host_music": true,
+      "broadcast_holding": true
+    }
+  },
+  "publication_owner_approved": true,
+  "live_client_display_status": "Working within the tested client-page/link scope",
+  "production_manifest": {
+    "source_sha": "5f60d0f70aad5664f381abf6168b1754fdd787a6",
+    "runtime_fingerprint": "e8ac3422b99ae0476b7a80d6372f49371ce90d23bb162b3063030c98a4a19a64",
+    "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+    "features": {
+      "private_chat": true,
+      "hype": true,
+      "player_identity": true,
+      "host_music": true,
+      "broadcast_holding": true
+    }
+  },
+  "cleanup": {
+    "qa_events": 0,
+    "qa_snapshots": 0,
+    "queued_email": 0,
+    "qa_sessions": 0,
+    "removed_events": 3,
+    "removed_snapshots": 1,
+    "linked_players": 0,
+    "linked_attendees": 0,
+    "linked_host_assignments": 0,
+    "linked_jobs": 0,
+    "linked_feedback": 0,
+    "linked_communications": 0,
+    "config_hash": "23b51ca78390989a6b4688d82044e10d",
+    "config_unchanged": true,
+    "outbound_mode": "off",
+    "prospecting": false,
+    "phase4_email": false,
+    "nurture": false,
+    "followups": false,
+    "reddit": false,
+    "ads": false,
+    "sender_schedule_active": false,
+    "emails_sent": 0,
+    "stripe_calls": 0,
+    "empty_qa_account_retained": true
+  },
+  "remote_fixtures_removed": 3,
+  "live_checks": {
+    "ordinary_client_signin": true,
+    "drafts_leave_full_portal_available": true,
+    "scheduled_event_waiting_no_join_action": true,
+    "open_event_prioritized_over_earlier_scheduled": true,
+    "missing_player_code_help_and_no_link": true,
+    "payment_next_step_content_retained": true,
+    "join_url": "https://teamtastic.games/join-game?code=QA-DAYOF-PLAYER",
+    "new_tab_url_matches": true,
+    "copy_join_link_success": true,
+    "join_link_followed": false,
+    "full_portal_return": true,
+    "signed_out_and_protected_login": true
+  }
+}

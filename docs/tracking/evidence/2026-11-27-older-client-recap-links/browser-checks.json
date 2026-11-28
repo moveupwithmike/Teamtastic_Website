@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "scope": "Local real App router/client guard/recap recovery components; fake auth, pages and repository; no live credentials or data",
+  "checks": [
+    "older gameId link redirected before recap module load; scoped error display catches failed download",
+    "explicit reload opens authorized client summary with unavailable metrics",
+    "signed-out explicit client link preserves event-specific sign-in return",
+    "expired old link selects existing login recovery and strips error fragment",
+    "missing event ID shows unavailable guidance without inventing results"
+  ],
+  "externalRequests": []
+}

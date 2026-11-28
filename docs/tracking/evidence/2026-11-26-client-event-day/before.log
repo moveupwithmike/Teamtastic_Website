@@ -1,0 +1,209 @@
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+ ❯ src/components/client/dayOfEvent.test.js (4 tests | 2 failed) 90ms
+   × keeps drafts, archived and unknown-status records out of the event-day takeover 13ms
+   × prioritizes an event already open over an earlier unopened event in the event timezone 4ms
+RangeError: Invalid time zone specified: Invalid/Zone
+    at new DateTimeFormat (<anonymous>)
+    at ClientDayOfEventView (/private/tmp/eddy-client-recap-main/src/components/client/ClientDayOfEventView.jsx:12:21)
+    at renderWithHooks (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:20103:13)
+    at beginWork (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+RangeError: Invalid time zone specified: Invalid/Zone
+    at new DateTimeFormat (<anonymous>)
+    at ClientDayOfEventView (/private/tmp/eddy-client-recap-main/src/components/client/ClientDayOfEventView.jsx:12:21)
+    at renderWithHooks (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:20103:13)
+    at beginWork (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+stderr | src/components/client/ClientDayOfEventView.test.jsx > tolerates an invalid date and timezone without breaking access to the full portal
+The above error occurred in the <ClientDayOfEventView> component:
+
+    at ClientDayOfEventView (/private/tmp/eddy-client-recap-main/src/components/client/ClientDayOfEventView.jsx:10:33)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+ ❯ src/components/client/ClientDayOfEventView.test.jsx (6 tests | 3 failed) 278ms
+   × handles blocked clipboard access without reporting success 34ms
+   × reports a missing player code for an open event without falling back to host access 31ms
+   × tolerates an invalid date and timezone without breaking access to the full portal 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/client/ClientDayOfEventView.test.jsx > handles blocked clipboard access without reporting success
+AssertionError: expected "vi.fn()" to be called with arguments: [ Array(1) ]
+
+Number of calls: 0
+
+ ❯ src/components/client/ClientDayOfEventView.test.jsx:54:22
+     52|  render(<ClientDayOfEventView event={event} timeZone="UTC" onViewFullP…
+     53|  await user.click(screen.getByRole('button',{name:'Copy join link'}));
+     54|  expect(toast.error).toHaveBeenCalledWith('Could not copy the link. Pl…
+       |                      ^
+     55|  expect(toast.success).not.toHaveBeenCalled();
+     56| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/components/client/ClientDayOfEventView.test.jsx > reports a missing player code for an open event without falling back to host access
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <a
+  class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 text-primary-foreground shadow px-4 py-2 h-16 w-full bg-purple-600 text-xl font-bold hover:bg-purple-700"
+  href="http://localhost:3000/join-game?code=%20%20%20"
+>
+  <svg
+    class="lucide lucide-arrow-right mr-3 h-6 w-6"
+    fill="none"
+    height="24"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="2"
+    viewBox="0 0 24 24"
+    width="24"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M5 12h14"
+    />
+    <path
+      d="m12 5 7 7-7 7"
+    />
+  </svg>
+  Join the event
+</a> instead
+ ❯ src/components/client/ClientDayOfEventView.test.jsx:59:65
+     57| it('reports a missing player code for an open event without falling ba…
+     58|  render(<ClientDayOfEventView event={{...event,code:'   ',host_code:'P…
+     59|  expect(screen.queryByRole('link',{name:'Join the event'})).not.toBeIn…
+       |                                                                 ^
+     60|  expect(screen.getByText(/player join link is unavailable/i)).toBeInTh…
+     61|  expect(screen.queryByText('PRIVATE-HOST')).not.toBeInTheDocument();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/components/client/ClientDayOfEventView.test.jsx > tolerates an invalid date and timezone without breaking access to the full portal
+RangeError: Invalid time zone specified: Invalid/Zone
+ ❯ ClientDayOfEventView src/components/client/ClientDayOfEventView.jsx:12:21
+     10|   const joinUrl = buildJoinUrl(event, getBaseUrl());
+     11|   const canJoin = !!joinUrl && ['lobby','active','paused'].includes(ev…
+     12|   const eventTime = new Intl.DateTimeFormat(undefined, { timeZone, hou…
+       |                     ^
+     13|   const copyJoinLink = async () => {
+     14|     await navigator.clipboard.writeText(joinUrl);
+ ❯ renderWithHooks ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ mountIndeterminateComponent ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:20103:13
+ ❯ beginWork ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:21626:16
+ ❯ beginWork$1 ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+ ❯ renderRootSync ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:26473:7
+ ❯ recoverFromConcurrentError ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/react-dom/cjs/react-dom.development.js:25889:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/components/client/dayOfEvent.test.js > keeps drafts, archived and unknown-status records out of the event-day takeover
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "id": "0",
++     "scheduled_start_time": "2030-12-16T16:00:00.000Z",
++     "status": "draft",
++   },
++   {
++     "id": "3",
++     "scheduled_start_time": "2030-12-16T16:00:00.000Z",
++     "status": "unknown",
++   },
++   {
++     "archived_at": "2030-12-16T16:00:00.000Z",
++     "id": "archived",
++     "scheduled_start_time": "2030-12-16T16:00:00.000Z",
++     "status": "scheduled",
++   },
++ ]
+
+ ❯ src/components/client/dayOfEvent.test.js:29:44
+     27|  const events=['draft','cancelled','completed','unknown'].map((status,…
+     28|  events.push({id:'archived',status:'scheduled',archived_at:now.toISOSt…
+     29|  expect(findDayOfEvents(events,'UTC',now)).toEqual([]);
+       |                                            ^
+     30| });
+     31| it('prioritizes an event already open over an earlier unopened event i…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/components/client/dayOfEvent.test.js > prioritizes an event already open over an earlier unopened event in the event timezone
+AssertionError: expected [ 'waiting', 'open' ] to deeply equal [ 'open', 'waiting' ]
+
+- Expected
++ Received
+
+  [
+-   "open",
+    "waiting",
++   "open",
+  ]
+
+ ❯ src/components/client/dayOfEvent.test.js:35:57
+     33|  const events=[{id:'waiting',status:'scheduled',scheduled_start_time:'…
+     34|  {id:'open',status:'active',scheduled_start_time:'2030-12-17T01:00:00Z…
+     35|  expect(findDayOfEvents(events,'UTC',now).map(e=>e.id)).toEqual(['open…
+       |                                                         ^
+     36| });
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: NotAllowedError
+ ❯ src/components/client/ClientDayOfEventView.test.jsx:50:73
+     48|
+     49| it('handles blocked clipboard access without reporting success',async(…
+     50|  const user=userEvent.setup();const writeText=vi.fn().mockRejectedValu…
+       |                                                                         ^
+     51|  Object.defineProperty(navigator,'clipboard',{configurable:true,value:…
+     52|  render(<ClientDayOfEventView event={event} timeZone="UTC" onViewFullP…
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+ ❯ runWithCancel ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+ ❯ runWithTimeout ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64
+
+This error originated in "src/components/client/ClientDayOfEventView.test.jsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "handles blocked clipboard access without reporting success". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 5 passed (10)
+     Errors  1 error
+   Start at  20:55:46
+   Duration  5.53s (transform 346ms, setup 1.54s, import 959ms, tests 369ms, environment 6.55s)
+

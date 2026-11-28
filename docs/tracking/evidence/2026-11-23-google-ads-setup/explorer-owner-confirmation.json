@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-23",
+  "access_approval": "Explorer approved, confirmed by owner",
+  "approval_proof_scope": "Owner statement; no successful production account API read yet",
+  "fresh_diagnostic": [
+    {
+      "id": 62783,
+      "status_code": 200,
+      "result": {
+        "stripe": "not_called",
+        "results": [
+          {
+            "check": "hosted_configuration",
+            "provider": "google_ads",
+            "requests_made": 0,
+            "invalid_settings": [],
+            "missing_settings": [],
+            "manager_id_configured": false,
+            "credentials_configured": true
+          },
+          {
+            "http": 200,
+            "check": "oauth_refresh",
+            "passed": true,
+            "provider": "google_ads",
+            "ads_scope_present": false
+          },
+          {
+            "check": "ads_authorization_scope",
+            "passed": false,
+            "reason": "adwords_scope_missing_no_permission_change",
+            "provider": "google_ads"
+          }
+        ],
+        "read_only": true,
+        "checked_at": "2026-11-23T14:08:19.476Z",
+        "external_messages": 0,
+        "enrichment_executed": false,
+        "prospect_records_saved": 0,
+        "provider_pacing_state_updated": false
+      }
+    }
+  ],
+  "remaining": "Existing OAuth grant lacks Ads scope; reauthorization needed. No ad activation.",
+  "changes": "Status documentation only; no credential/permission/operating-control changes"
+}

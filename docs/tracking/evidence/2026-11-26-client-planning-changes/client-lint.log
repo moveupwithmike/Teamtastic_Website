@@ -1,0 +1,10 @@
+
+/private/tmp/eddy-client-recap-main/src/components/client/BookingManagementDialog.jsx
+   18:16  warning  Function 'BookingManagementDialog' has too many lines (166). Maximum allowed is 150  max-lines-per-function
+  152:15  warning  Form label must have ALL of the following types of associated control: nesting, id   jsx-a11y/label-has-for
+
+/private/tmp/eddy-client-recap-main/src/pages/ClientPortal.jsx
+  34:16  warning  Function 'ClientPortal' has a complexity of 48. Maximum allowed is 20  complexity
+
+✖ 3 problems (0 errors, 3 warnings)
+

@@ -1,0 +1,11 @@
+
+ RUN  v4.1.12 /Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website
+
+(node:17390) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:29:28
+   Duration  464ms (transform 79ms, setup 153ms, import 132ms, tests 66ms, environment 0ms)
+

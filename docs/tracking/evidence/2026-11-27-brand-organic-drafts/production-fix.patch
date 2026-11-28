@@ -1,0 +1,196 @@
+--- before/src/lib/server/office/social-generator.js
++++ after/src/lib/server/office/social-generator.js
+@@ -79,14 +79,15 @@
+ }
+ 
+ async function completeDailyRun(db, runId, result) {
+-  await db.from("social_generation_runs").update({
++  const { data, error } = await db.from("social_generation_runs").update({
+     status: "completed",
+     created_count: Number(result.created || 0),
+     batch_id: result.batch_id || null,
+     result,
+     error: null,
+     completed_at: new Date().toISOString(),
+-  }).eq("id", runId);
++  }).eq("id", runId).eq("status", "running").select("id").single();
++  return !error && Boolean(data);
+ }
+ 
+ async function releaseFailedRun(db, runId) {
+@@ -117,6 +118,9 @@
+   const generationDate = easternGenerationDate(now);
+   const claimed = await claimDailyRun(db, { generationDate, trigger: trigger === "vercel_cron" ? "vercel_cron" : "office" });
+   if (claimed.existing) {
++    if (claimed.existing.status !== "completed") return {
++      enabled: false, created: 0, reason: "generator_run_in_progress", generation_date: generationDate,
++    };
+     return {
+       enabled: true,
+       created: 0,
+@@ -130,15 +134,20 @@
+   const runId = claimed.run.id;
+ 
+   const cutoff = new Date(now.getTime() - DEDUP_LOOKBACK_DAYS * 24 * 60 * 60 * 1000).toISOString();
+-  const [voice, accountsResult, recentResult] = await Promise.all([
+-    buildVoiceContext(db),
++  const context = await Promise.all([
++    buildVoiceContext(db, { strict: true }),
+     db.from("social_accounts")
+       .select("id,platform,account_name,destination,requires_manual_post,status")
+       .eq("status", "connected").order("platform", { ascending: true }).limit(50),
+     db.from("distribution_items")
+       .select("id,channel,status,caption,body_text,source_evidence")
+       .gte("created_at", cutoff).limit(200),
+-  ]);
++  ]).catch(() => null);
++  if (!context || context[1].error || context[2].error) {
++    await releaseFailedRun(db, runId);
++    return { enabled: false, created: 0, reason: "generator_context_failed" };
++  }
++  const [voice, accountsResult, recentResult] = context;
+ 
+   const accounts = (accountsResult.data || [])
+     .filter((account) => account && account.platform)
+@@ -149,14 +158,14 @@
+   for (const item of recent) {
+     const hash = generatorHash(item.channel, item.caption || item.body_text);
+     usedHashes.add(hash);
++    if (item.body_text) usedHashes.add(generatorHash(item.channel, item.body_text));
+     if (item.source_evidence?.generator_hash) usedHashes.add(String(item.source_evidence.generator_hash));
+   }
+ 
+   const { signatures, openers, phrases, facts, avoid } = voice;
+-  if (!signatures.length && !openers.length && !facts.length) {
+-    const result = { enabled: true, created: 0, generation_date: generationDate, skipped: { no_voice: accounts.length } };
+-    await completeDailyRun(db, runId, result);
+-    return result;
++  if (!accounts.length || (!signatures.length && !openers.length && !facts.length)) {
++    await releaseFailedRun(db, runId);
++    return { enabled: false, created: 0, generation_date: generationDate, reason: "generator_setup_missing" };
+   }
+ 
+   const campaign = `social_${now.toISOString().slice(0, 7).replace("-", "_")}`;
+@@ -182,9 +191,9 @@
+         const title = anchor.length > 60 ? `${anchor.slice(0, 57)}…` : anchor;
+         const hook = opener?.body || signature?.body || fact?.body;
+         const lead = PLATFORM_LEAD[account.platform] || "";
+-        const caption = [lead, fact?.body, phrase?.body].filter(Boolean).join("\n\n");
+         const cta = CTA_TEMPLATES[objective];
+-        const fullCopy = [hook, caption, cta].join("\n");
++        const caption = [hook, lead, fact?.body, phrase?.body, cta].filter(Boolean).join("\n\n");
++        const fullCopy = caption;
+         if (containsAvoid(fullCopy, avoid)) { avoided += 1; continue; }
+ 
+         const hash = generatorHash(account.platform, caption);
+@@ -205,7 +214,7 @@
+           channel: account.platform,
+           audience: "",
+           target_page: targetPage,
+-          body_text: [hook, caption, cta].filter(Boolean).join("\n\n"),
++          body_text: caption,
+           utm_source: account.platform,
+           utm_medium: "organic_distribution",
+           utm_campaign: campaign,
+@@ -246,8 +255,7 @@
+ 
+   if (!proposed.length) {
+     const result = { enabled: true, created: 0, batch_id: batchId, generation_date: generationDate, skipped: { no_content: true, duplicates, avoided } };
+-    await completeDailyRun(db, runId, result);
+-    return result;
++    return await completeDailyRun(db, runId, result) ? result : { ...result, enabled: false, reason: "generator_receipt_failed" };
+   }
+ 
+   const { data, error } = await db.from("distribution_items").insert(proposed).select("id,title,channel,status");
+@@ -255,15 +263,23 @@
+     await releaseFailedRun(db, runId);
+     return { enabled: false, reason: "generator_failed" };
+   }
++  if (data.length !== proposed.length) return {
++    enabled: false, reason: "generator_receipt_failed", created: data.length,
++    batch_id: batchId, generation_date: generationDate,
++  };
+ 
+   for (const row of data) {
+-    await recordDistributionEvent(db, row.id, {
++    const eventError = await recordDistributionEvent(db, row.id, {
+       action: "created",
+       statusBefore: null,
+       statusAfter: "draft",
+       actor: "morning_generator",
+       decision: { generated_by: "morning_generator", batch_id: batchId, automatic_publishing: false },
+     });
++    if (eventError) return {
++      enabled: false, reason: "generator_receipt_failed", created: data.length,
++      batch_id: batchId, generation_date: generationDate,
++    };
+   }
+ 
+   const result = {
+@@ -274,6 +290,5 @@
+     campaigns: campaign,
+     skipped: { duplicates, avoided },
+   };
+-  await completeDailyRun(db, runId, result);
+-  return result;
+-}
++  return await completeDailyRun(db, runId, result) ? result : { ...result, enabled: false, reason: "generator_receipt_failed" };
++}
+--- before/src/lib/server/office/social-voice.js
++++ after/src/lib/server/office/social-voice.js
+@@ -10,11 +10,14 @@
+ // { id, label, body, examples, source } so both the Office voice page and the
+ // generators can cite what they used. Fail-open to empty groups: voice is an
+ // enhancement, never a blocker for the office.
+-export async function buildVoiceContext(db = getSupabaseAdmin()) {
++export async function buildVoiceContext(db = getSupabaseAdmin(), { strict = false } = {}) {
+   const { data, error } = await db.from("social_voice_entries")
+     .select("id,kind,label,body,examples,source,sort_order")
+     .eq("enabled", true)
++    .not("approved_at", "is", null)
++    .not("approved_by", "is", null)
+     .order("sort_order", { ascending: true });
++  if (error && strict) throw new Error("voice_context_unavailable");
+   const entries = error ? [] : (data || []);
+   const pick = (kind) => entries
+     .filter((entry) => entry.kind === kind)
+@@ -28,4 +31,4 @@
+     facts: pick("fact"),
+     needs_evidence: pick("needs_evidence"),
+   };
+-}+}
+--- before/src/lib/server/office/social-desk.js
++++ after/src/lib/server/office/social-desk.js
+@@ -305,5 +305,5 @@
+     ? result.already_generated
+       ? `${DISTRIBUTION_PATH}?success=already-generated:${result.previous_created || 0}`
+       : `${DISTRIBUTION_PATH}?success=proposed:${result.created}`
+-    : `${DISTRIBUTION_PATH}?error=${result.reason === "generator_failed" ? "generator_failed" : "generator_off"}`);
+-}
++    : `${DISTRIBUTION_PATH}?error=${["generator_off", "generator_context_failed", "generator_setup_missing", "generator_run_in_progress", "generator_receipt_failed", "generator_run_unavailable"].includes(result.reason) ? result.reason : "generator_failed"}`);
++}
+--- before/src/app/office/(private)/distribution/page.js
++++ after/src/app/office/(private)/distribution/page.js
+@@ -16,6 +16,13 @@
+ 
+ const SELECT_CLASS = "mt-1 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-400";
+ const STATUS_TONE = { draft: "text-slate-300", approved: "text-sky-300", scheduled: "text-amber-300", paused: "text-amber-300", publish_failed: "text-red-300", published: "text-emerald-300", rejected: "text-slate-400" };
++const GENERATOR_ERRORS = {
++  generator_context_failed: "The draft generator could not load approved brand wording, accounts or recent drafts. No new drafts were created. Try again later.",
++  generator_setup_missing: "Add approved brand wording and a connected account before generating drafts. Nothing was published.",
++  generator_run_in_progress: "Today's draft run is still open. Review its existing drafts before starting another batch.",
++  generator_receipt_failed: "Drafts may have been saved, but the run could not be confirmed. Review existing drafts before retrying.",
++  generator_run_unavailable: "The draft run could not be started. Try again later.",
++};
+ 
+ async function signedMedia(item) {
+   if (!Array.isArray(item.media) || !item.media.length) return [];
+@@ -88,7 +95,7 @@
+     <div className="space-y-8">
+       {(params?.success || params?.error) && (
+         <p className={`rounded-xl p-4 text-sm ${params.error ? "bg-red-500/10 text-red-300" : "bg-emerald-500/10 text-emerald-300"}`}>
+-          {params.error ? `The action couldn't be completed (${params.error}). The item stayed where it was — review it before trying again.` : (
++          {params.error ? GENERATOR_ERRORS[params.error] || `The action couldn't be completed (${params.error}). Review the item before trying again.` : (
+             typeof params.success === "string" && params.success.startsWith("proposed:")
+               ? `Morning generator proposed ${params.success.split(":")[1]} review-only draft${params.success.split(":")[1] === "1" ? "" : "s"}. Nothing is approved or published until you review them.`
+               : typeof params.success === "string" && params.success.startsWith("already-generated:")

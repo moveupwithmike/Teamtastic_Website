@@ -1,0 +1,8 @@
+{
+  "_shared/news-provider.ts": true,
+  "_shared/runtime.ts": true,
+  "_shared/event-signals.ts": true,
+  "collect-phase3-signals/deno.json": true,
+  "collect-phase3-signals/index.ts": true,
+  "collect-phase3-signals/handler.ts": true
+}

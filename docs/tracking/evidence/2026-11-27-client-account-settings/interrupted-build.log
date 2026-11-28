@@ -1,0 +1,6 @@
+
+> teamtastic-game-app@0.0.0 build
+> node scripts/release/build.mjs
+
+vite v6.4.3 building for production...
+transforming...

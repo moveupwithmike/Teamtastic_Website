@@ -1,0 +1,36 @@
+Check supabase/tests/advertising-safety-test.ts
+Check supabase/tests/meta-advertising-safety-test.ts
+running 18 tests from ./supabase/tests/advertising-safety-test.ts
+ad safety: auth ... ok (40ms)
+ad safety: off ... ok (567µs)
+ad safety: config_error ... ok (166µs)
+ad safety: global_off ... ok (61ms)
+ad safety: within ... ok (674µs)
+ad safety: cap ... ok (499µs)
+ad safety: tracking_error ... ok (350µs)
+ad safety: missing_metric ... ok (261µs)
+ad safety: invalid_json ... ok (241µs)
+ad safety: pause_denied ... ok (364µs)
+ad safety: unconfirmed_pause ... ok (280µs)
+ad safety: spend_save_error ... ok (367µs)
+ad safety: spend_save_throw ... ok (340µs)
+ad safety: pause_receipt_error ... ok (291µs)
+ad safety: invalid_id ... ok (288µs)
+ad safety: invalid_schedule ... ok (216µs)
+ad safety: meta_tracking_error ... ok (964µs)
+ad safety: meta_unconfirmed ... ok (402µs)
+running 11 tests from ./supabase/tests/meta-advertising-safety-test.ts
+Meta safety worker: within ... ok (11ms)
+Meta safety worker: cap ... ok (1ms)
+Meta safety worker: currency ... ok (1ms)
+Meta safety worker: timezone ... ok (676µs)
+Meta safety worker: owner ... ok (607µs)
+Meta safety worker: multiple ... ok (302µs)
+Meta safety worker: budget ... ok (267µs)
+Meta safety worker: expired ... ok (416µs)
+Meta safety worker: missing_spend ... ok (513µs)
+Meta safety worker: readback ... ok (2ms)
+Meta safety worker: receipt ... ok (547µs)
+
+ok | 29 passed | 0 failed (445ms)
+

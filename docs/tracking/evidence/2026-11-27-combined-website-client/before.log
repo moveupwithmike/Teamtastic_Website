@@ -1,0 +1,60 @@
+
+> temp_next_app@0.1.0 test
+> vitest run --run src/lib/server/office/proposals.test.js src/app/api/stripe/proposal-checkout/route.test.js
+
+(node:25666) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website
+
+ ❯ src/app/api/stripe/proposal-checkout/route.test.js (9 tests | 2 failed) 37ms
+     × does not expose checkout for invalid_expiry 3ms
+     × does not expose checkout for missing_link_receipt 1ms
+ ❯ src/lib/server/office/proposals.test.js (13 tests | 6 failed) 74ms
+     × cannot report a usable proposal after lead_read 4ms
+     × cannot report a usable proposal after hold_read 2ms
+     × cannot report a usable proposal after missing_proposal 1ms
+     × cannot report a usable proposal after missing_payment 2ms
+     × cannot report a usable proposal after bad_date 3ms
+     × cannot report a usable proposal after past_date 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/server/office/proposals.test.js > proposal journey failure boundaries > cannot report a usable proposal after lead_read
+ FAIL  src/lib/server/office/proposals.test.js > proposal journey failure boundaries > cannot report a usable proposal after hold_read
+ FAIL  src/lib/server/office/proposals.test.js > proposal journey failure boundaries > cannot report a usable proposal after missing_proposal
+ FAIL  src/lib/server/office/proposals.test.js > proposal journey failure boundaries > cannot report a usable proposal after missing_payment
+ FAIL  src/lib/server/office/proposals.test.js > proposal journey failure boundaries > cannot report a usable proposal after bad_date
+ FAIL  src/lib/server/office/proposals.test.js > proposal journey failure boundaries > cannot report a usable proposal after past_date
+AssertionError: expected [Function] to throw error matching /REDIRECT:.*error=/ but got 'REDIRECT:/office?success=proposal_dra…'
+
+- Expected:
+/REDIRECT:.*error=/
+
++ Received:
+"REDIRECT:/office?success=proposal_drafted"
+
+ ❯ src/lib/server/office/proposals.test.js:196:179
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/app/api/stripe/proposal-checkout/route.test.js > checkout handoff receipts > does not expose checkout for invalid_expiry
+ FAIL  src/app/api/stripe/proposal-checkout/route.test.js > checkout handoff receipts > does not expose checkout for missing_link_receipt
+AssertionError: expected [ 410, 503 ] to include 303
+ ❯ src/app/api/stripe/proposal-checkout/route.test.js:59:21
+     57|   getSupabaseAdmin.mockReturnValue(createSupabaseAdminMock({tables:{pa…
+     58|   sessionsCreate.mockResolvedValue({id:'cs_qa',url:'https://checkout.s…
+     59|   expect([410,503]).toContain((await call()).status);
+       |                     ^
+     60|   if(mode!=='missing_link_receipt')expect(sessionsCreate).not.toHaveBe…
+     61|  });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  8 failed | 14 passed (22)
+   Start at  16:17:02
+   Duration  370ms (transform 97ms, setup 330ms, import 90ms, tests 111ms, environment 0ms)
+

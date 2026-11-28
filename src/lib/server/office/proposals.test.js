@@ -95,7 +95,7 @@ describe("approveAndSendProposal", () => {
       leads: () => ({ data: null, error: null }),
       event_capacity_holds: () => ({ data: null, error: null }),
       proposals: ({ calls }) => { const insert = calls.find(c => c.method === "insert"); if (insert) inserts.proposal = insert.args[0]; return { data: { id: "proposal_1" }, error: null }; },
-      payment_requests: ({ calls }) => { inserts.payment = calls.find(c => c.method === "insert")?.args[0]; return { data: null, error: null }; },
+      payment_requests: ({ calls }) => { inserts.payment = calls.find(c => c.method === "insert")?.args[0]; return { data: {id:"pr_1"}, error: null }; },
       agent_log: () => ({ data: null, error: null }),
     } });
     getSupabaseAdmin.mockReturnValue(db);
@@ -119,7 +119,7 @@ describe("approveAndSendProposal", () => {
         if (insert) proposals.push(insert.args[0]);
         return { data: { id: "proposal_1" }, error: null };
       },
-      payment_requests: () => ({ data: null, error: null }),
+      payment_requests: () => ({ data: {id:"pr_1"}, error: null }),
       agent_log: () => ({ data: null, error: null }),
     } });
     getSupabaseAdmin.mockReturnValue(db);
@@ -154,5 +154,46 @@ describe("approveAndSendProposal", () => {
 
     await expect(reconcileProposalSend(formData({ id: "proposal_1" })))
       .rejects.toThrow("REDIRECT:/office?success=proposal_reconciled");
+    expect(sendViaResend).not.toHaveBeenCalled();
+    expect(db.rpc).toHaveBeenCalledWith("finalize_proposal_send", expect.objectContaining({ p_subject: "Proposal", p_body_text: "Details", p_provider_message_id: "msg_1" }));
   });
+
+  it("preserves an accepted receipt and inserts an owner recovery task when history fails", async () => {
+    const updates = [], taskCalls = [];
+    const db = createSupabaseAdminMock({ tables: {
+      proposals: ({ calls }) => {
+        const update = calls.find(c => c.method === "update");
+        if (update) { updates.push(update.args[0]); return { data: { id: "proposal_1" }, error: null }; }
+        return { data: { id: "proposal_1", prospect_id: "p1", recipient_email: "buyer@example.com", status: "draft" }, error: null };
+      },
+      tasks: ({ calls }) => { taskCalls.push(...calls); return { data: null, error: null }; },
+      agent_log: () => ({ data: null, error: null }),
+    }, rpc: { finalize_proposal_send: () => ({ data: null, error: { message: "history unavailable" } }) } });
+    getSupabaseAdmin.mockReturnValue(db);
+    sendViaResend.mockResolvedValue({ reserved: true, sent: true, providerMessageId: "accepted_1" });
+    const { approveAndSendProposal } = await import("./proposals");
+    await expect(approveAndSendProposal(formData({ id: "proposal_1", subject: "Proposal", body_text: "Details" })))
+      .rejects.toThrow("REDIRECT:/office?error=proposal_send_failed");
+    expect(updates).toContainEqual(expect.objectContaining({ status: "reconcile_required", provider_message_id: "accepted_1" }));
+    expect(taskCalls).toContainEqual(expect.objectContaining({ method: "insert", args: [expect.objectContaining({ source: "proposal_reconciliation", fingerprint: "proposal:reconcile:proposal_1", description: expect.stringContaining("without resending") })] }));
+    expect(taskCalls.some(c => c.method === "upsert")).toBe(false);
+    expect(sendViaResend).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('proposal journey failure boundaries',()=>{
+ beforeEach(()=>{vi.resetModules();getSupabaseAdmin.mockReset();});
+ it.each(['lead_read','hold_read','missing_proposal','missing_payment','bad_date','past_date'])('cannot report a usable proposal after %s',async mode=>{
+  const writes=[];
+  const db=createSupabaseAdminMock({tables:{
+   deals:{data:{id:'d',prospect_id:'p',prospects:{email:'qa@example.invalid',full_name:'EDDY QA'}},error:null},
+   leads:{data:null,error:mode==='lead_read'?{code:'08006'}:null},
+   event_capacity_holds:{data:null,error:mode==='hold_read'?{code:'08006'}:null},
+   proposals:({calls})=>{const ins=calls.find(c=>c.method==='insert');if(ins)writes.push(ins.args[0]);return {data:mode==='missing_proposal'?null:{id:'q'},error:null};},
+   payment_requests:{data:mode==='missing_payment'?null:{id:'pr'},error:null},agent_log:{data:null,error:null}
+  }});getSupabaseAdmin.mockReturnValue(db);
+  const {createProposal}=await import('./proposals');
+  await expect(createProposal(formData({deal_id:'d',package_name:'EDDY QA',price:'1000',expires_on:mode==='bad_date'?'2099-02-30':mode==='past_date'?'2000-01-01':'2099-12-01'}))).rejects.toThrow(/REDIRECT:.*error=/);
+  if(['lead_read','hold_read','bad_date','past_date'].includes(mode))expect(writes).toHaveLength(0);
+ });
 });

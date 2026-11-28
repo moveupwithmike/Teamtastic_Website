@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-23",
+  "status": "Waiting for owner Google passkey/sign-in and scope consent",
+  "tests": {
+    "passed": 8,
+    "typecheck": "passed",
+    "unsigned_live": 401
+  },
+  "release": {
+    "version": 1,
+    "source_matches": true
+  },
+  "scope_policy": "Preserve current webmasters.readonly and analytics.readonly; add adwords. Require selected Teamtastic account read before replacing reporting-worker grant.",
+  "security": "PKCE and state validated by local callback. Existing client secret stays in Edge runtime. Backend exchange is authenticated and time-limited. New grant is handled in RAM; transient private HTTP response is removed; no tokens printed or written to evidence.",
+  "limits": "No grant replacement or successful new account read yet. Vercel grant remains unchanged. All ad/prospecting controls remain Off; Stripe/Game/Host excluded."
+}

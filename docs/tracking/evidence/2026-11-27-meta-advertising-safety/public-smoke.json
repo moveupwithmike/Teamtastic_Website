@@ -1,0 +1,22 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/office/morning-brief",
+    "status": 307,
+    "location": "/office/login"
+  },
+  {
+    "path": "/api/bookings/config",
+    "status": 200,
+    "location": null,
+    "ready": true
+  },
+  {
+    "function": "enforce-advertising-safety",
+    "unsigned_status": 401
+  }
+]

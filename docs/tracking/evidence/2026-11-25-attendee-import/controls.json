@@ -1,0 +1,11 @@
+{
+  "reddit": false,
+  "nurture": false,
+  "followups": false,
+  "advertising": false,
+  "prospecting": false,
+  "outbound_mode": "off",
+  "meta_ad_writes": false,
+  "google_ad_writes": false,
+  "ad_safety_monitor": false
+}

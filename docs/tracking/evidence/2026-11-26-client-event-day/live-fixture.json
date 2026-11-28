@@ -1,0 +1,14 @@
+{
+  "ids": [
+    "f0001126-9700-4000-8000-000000000001",
+    "f0001126-9700-4000-8000-000000000002",
+    "f0001126-9700-4000-8000-000000000003"
+  ],
+  "client_id": "e774783d-1f4b-4205-a41a-2879faa63cfe",
+  "date": "2026-11-26",
+  "timeZone": "America/New_York",
+  "initial_status": "draft",
+  "host_assigned": false,
+  "gameplay_executed": false,
+  "emails_sent": 0
+}

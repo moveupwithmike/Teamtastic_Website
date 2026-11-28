@@ -1,0 +1,13 @@
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+(node:77319) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:77319) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  08:02:49
+   Duration  2.35s (transform 75ms, setup 184ms, import 571ms, tests 428ms, environment 906ms)
+

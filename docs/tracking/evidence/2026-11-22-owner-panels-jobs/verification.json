@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-11-22T23:37:54.539Z",
+  "module_count": 50,
+  "status_counts": {
+    "Working": 23,
+    "Off": 9,
+    "Setup missing": 2,
+    "Partial": 5,
+    "Not reassessed": 10,
+    "Pending": 1
+  },
+  "all_current_status_tables_match": true,
+  "release_source_matches": true,
+  "runtime_files": 8,
+  "test_files": 4,
+  "dependencies_and_cron_config_unchanged": true,
+  "tests_passed": 619,
+  "test_files_passed": 88,
+  "test_run_exit_code": 0,
+  "typescript_exit_code": 0,
+  "lint_exit_code": 0,
+  "build": "passed",
+  "published_deployment": "dpl_5kW3TZmPMxcdPSMTTZezUtn5NQPc",
+  "postrelease_signed_in_browser_check": "incomplete: Chrome automation timeout"
+}

@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-11-22T23:46:14.189Z",
+  "oauth_http": 200,
+  "oauth_valid": true,
+  "meeting_create_scope": true,
+  "meeting_delete_scope": true,
+  "identity_read_scope": false,
+  "identity_http": 400,
+  "identity_error_code": 4711,
+  "identity_required_scopes": [
+    "user:read:user:admin",
+    "user:read:user"
+  ]
+}

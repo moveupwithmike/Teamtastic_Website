@@ -1,0 +1,16 @@
+Check file:///private/tmp/eddy-partial-deployed/supabase/tests/runtime-test.ts
+running 11 tests from ../../../../../private/tmp/eddy-partial-deployed/supabase/tests/runtime-test.ts
+authorizeWebhook rejects unsupported methods before reading secrets ... ok (1s)
+authorizeWebhook rejects missing and incorrect credentials ... ok (849ms)
+authorizeWebhook accepts the configured credential ... ok (255ms)
+runtime error helpers preserve safe error information ... ok (105ms)
+new named Supabase secret keys take precedence over the legacy key ... ok (9ms)
+service authorization accepts a modern key on apikey ... ok (91ms)
+named website authority works without admitting the retired legacy key ... ok (360ms)
+service authorization accepts each modern key using either supported header ... ok (397ms)
+service authorization fails closed for malformed modern key configuration ... ok (1ms)
+service authorization supports a legacy-only installation ... ok (42ms)
+service authorization never admits empty or non-string key values ... ok (58ms)
+
+ok | 11 passed | 0 failed (4s)
+

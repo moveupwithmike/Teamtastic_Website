@@ -10,10 +10,11 @@ function fakeQuery(
   table: string,
   writes: Array<{ table: string; value: unknown }>,
   leadOverrides: Record<string, unknown> = {},
+  errorTable = "",
 ) {
   const calls: Call[] = [];
   const query: Record<string, unknown> = {};
-  for (const method of ["select", "eq", "lte", "gte", "in"]) {
+  for (const method of ["select", "eq", "lte", "gte", "in", "order", "limit"]) {
     query[method] = (...args: unknown[]) => {
       calls.push({ method, args });
       return query;
@@ -27,6 +28,7 @@ function fakeQuery(
     };
   }
   query.then = (resolve: (value: unknown) => unknown) => {
+    if (table === errorTable) return Promise.resolve(resolve({data:null,error:{message:"query failed"}}));
     if (table === "leads") {
       return Promise.resolve(resolve({
         data: [{
@@ -62,6 +64,9 @@ Deno.test("send-nurture-emails handles an authenticated due lead end to end", as
     rpc(name: string) {
       if (name === "lead_nurture_stop_reason") return Promise.resolve({ data: null, error: null });
       if (name === "lead_has_paid_hosted_event") return Promise.resolve({ data: false, error: null });
+      if (name === "begin_marketing_email_attempt") return Promise.resolve({ data: { allowed: true, attempt_id: "attempt_1" }, error: null });
+      if (name === "settle_marketing_email_attempt") return Promise.resolve({ data: { status: "accepted" }, error: null });
+      if (name === "finalize_marketing_email_attempt") { writes.push({ table: "atomic_finalizer", value: name }); return Promise.resolve({ data: { finalized: true }, error: null }); }
       throw new Error(`unexpected rpc: ${name}`);
     },
   };
@@ -83,8 +88,7 @@ Deno.test("send-nurture-emails handles an authenticated due lead end to end", as
   assert(payload.processed === 1 && payload.sent === 1, "expected one processed and sent lead");
   assert(sends.length === 1, "expected one email delivery");
   assert(sends[0].idempotencyKey === "nurture/lead_1/nurture_day1", "expected a stable idempotency key");
-  assert(writes.some((write) => write.table === "notification_deliveries"), "expected delivery state to be persisted");
-  assert(writes.some((write) => write.table === "messages"), "expected the outbound message to be logged");
+  assert(writes.some((write) => write.table === "atomic_finalizer"), "expected receipt and message to be recorded atomically");
 });
 
 Deno.test("send-nurture-emails routes a family lead into the private-event sequence", async () => {
@@ -106,6 +110,9 @@ Deno.test("send-nurture-emails routes a family lead into the private-event seque
     rpc(name: string) {
       if (name === "lead_nurture_stop_reason") return Promise.resolve({ data: null, error: null });
       if (name === "lead_has_paid_hosted_event") return Promise.resolve({ data: false, error: null });
+      if (name === "begin_marketing_email_attempt") return Promise.resolve({ data: { allowed: true, attempt_id: "attempt_1" }, error: null });
+      if (name === "settle_marketing_email_attempt") return Promise.resolve({ data: { status: "accepted" }, error: null });
+      if (name === "finalize_marketing_email_attempt") { writes.push({ table: "atomic_finalizer", value: name }); return Promise.resolve({ data: { finalized: true }, error: null }); }
       throw new Error(`unexpected rpc: ${name}`);
     },
   };
@@ -127,3 +134,22 @@ Deno.test("send-nurture-emails routes a family lead into the private-event seque
   assert(sends[0].idempotencyKey === "nurture/family_lead_1/family_nurture_day2", "expected the family sequence idempotency key");
   assert(String(sends[0].subject).includes("Rivera Family"), "expected family-specific copy");
 });
+
+for (const scenario of ["nurture_disabled", "replied", "suppressed", "stop_error", "paid_error", "delivery_history_error", "receipt_error", "finalize_error"]) {
+  Deno.test(`nurture handler fails closed: ${scenario}`, async () => {
+    let sends=0; const writes: Array<{table:string;value:unknown}>=[];
+    const client={from(table:string){return fakeQuery(table,writes,{},scenario === "delivery_history_error"?"notification_deliveries":"");},rpc(name:string){
+      if(name === "lead_nurture_stop_reason")return Promise.resolve({data:["nurture_disabled","replied","suppressed"].includes(scenario)?scenario:null,error:scenario === "stop_error"?{message:"stop read failed"}:null});
+      if(name === "lead_has_paid_hosted_event")return Promise.resolve({data:false,error:scenario === "paid_error"?{message:"paid read failed"}:null});
+      if(name === "begin_marketing_email_attempt")return Promise.resolve({data:{allowed:true,attempt_id:"attempt"},error:null});
+      if(name === "settle_marketing_email_attempt")return Promise.resolve({data:{},error:scenario === "receipt_error"?{message:"receipt save failed"}:null});
+      if(name === "finalize_marketing_email_attempt")return Promise.resolve({data:{finalized:true},error:scenario === "finalize_error"?{message:"history save failed"}:null});
+      throw Error(name);
+    }};
+    const response=await handleNurtureRequest(new Request("https://example.invalid/qa"),{authorize:()=>Promise.resolve(null),createClient:()=>client,now:()=>Date.parse("2026-08-16T12:00:00Z"),sendEmail:()=>{sends++;return Promise.resolve({sent:true,reserved:true,providerMessageId:"qa-only",reason:null,status:200});}} as never);
+    const payload=await response.json();
+    assert(payload.sent === 0,"must never report incomplete or blocked delivery as sent");
+    assert(sends === (["receipt_error","finalize_error"].includes(scenario)?1:0),"stop and read failures prevent provider calls");
+    assert(response.status === (["nurture_disabled","replied","suppressed"].includes(scenario)?200:500),"errors must be visible");
+  });
+}

@@ -1,0 +1,36 @@
+-- Website reservation rules only. All fixtures and temporary booking-settings overrides roll back.
+begin;
+set local role service_role;
+set local request.jwt.claims='{"role":"service_role"}';
+do $$ declare d date; t timestamptz; z text; token text:=gen_random_uuid()::text; mail text; r jsonb; first_id uuid; second_id uuid;
+begin
+ select owner_timezone into z from public.booking_settings where id=true;
+ d:=date_trunc('week',now() at time zone z)::date+14;t:=(d+time '10:00') at time zone z;mail:='availability-qa-'||token||'@example.invalid';
+ update public.booking_settings set working_hours='{"monday":[{"start":"09:00","end":"17:00"}],"tuesday":[{"start":"09:00","end":"17:00"}],"wednesday":[{"start":"09:00","end":"17:00"}],"thursday":[{"start":"09:00","end":"17:00"}],"friday":[{"start":"09:00","end":"17:00"}],"saturday":[],"sunday":[]}',slot_interval_minutes=15,maximum_bookings_per_day=2,blocked_dates=jsonb_build_array(d::text) where id=true;
+ insert into public.prospects(full_name,email,source,metadata) values('EDDY QA availability',mail,'native_booking','{"synthetic_test":true}');
+ r:=public.hold_booking_slot('intro-call-15','EDDY QA availability',mail,null,z,t,null,'qa_website_availability','{"synthetic_test":true}',gen_random_uuid()::text);
+ if r->>'held'<>'false' then raise exception 'Blocked date accepted';end if;
+ update public.booking_settings set blocked_dates='[]' where id=true;
+ r:=public.hold_booking_slot('intro-call-15','EDDY QA availability',mail,null,z,t-interval '8 hours',null,'qa_website_availability','{"synthetic_test":true}',gen_random_uuid()::text);
+ if r->>'held'<>'false' then raise exception 'Outside working hours accepted';end if;
+ r:=public.hold_booking_slot('intro-call-15','EDDY QA availability',mail,null,z,t+interval '7 minutes',null,'qa_website_availability','{"synthetic_test":true}',gen_random_uuid()::text);
+ if r->>'held'<>'false' then raise exception 'Off-grid time accepted';end if;
+ r:=public.hold_booking_slot('intro-call-15','EDDY QA availability',mail,null,z,t+interval '1 second',null,'qa_website_availability','{"synthetic_test":true}',gen_random_uuid()::text);
+ if r->>'held'<>'false' then raise exception 'Sub-minute time accepted';end if;
+ r:=public.hold_booking_slot('intro-call-15','EDDY QA availability',mail,null,z,t+interval '5 days',null,'qa_website_availability','{"synthetic_test":true}',gen_random_uuid()::text);
+ if r->>'held'<>'false' then raise exception 'Closed weekend accepted';end if;
+ r:=public.hold_booking_slot('intro-call-15','EDDY QA availability',mail,null,z,t,null,'qa_website_availability','{"synthetic_test":true}',gen_random_uuid()::text);
+ if r->>'held'<>'true' then raise exception 'Valid reservation failed: %',r;end if;first_id:=(r->>'booking_id')::uuid;
+ r:=public.hold_booking_slot('intro-call-15','EDDY QA availability',mail,null,z,t+interval '15 minutes',null,'qa_website_availability','{"synthetic_test":true}',gen_random_uuid()::text);
+ if r->>'reason'<>'slot_unavailable' then raise exception 'Buffered overlap accepted: %',r;end if;
+ r:=public.hold_booking_slot('intro-call-15','EDDY QA availability',mail,null,z,t+interval '30 minutes',null,'qa_website_availability','{"synthetic_test":true}',gen_random_uuid()::text);
+ if r->>'held'<>'true' then raise exception 'Adjacent buffered slot rejected: %',r;end if;second_id:=(r->>'booking_id')::uuid;
+ r:=public.hold_booking_slot('intro-call-15','EDDY QA availability',mail,null,z,t+interval '60 minutes',null,'qa_website_availability','{"synthetic_test":true}',gen_random_uuid()::text);
+ if r->>'reason'<>'daily_limit' then raise exception 'Daily cap bypass: %',r;end if;
+ update public.bookings set hold_expires_at=now()-interval '1 second' where id=first_id;
+ r:=public.hold_booking_slot('intro-call-15','EDDY QA availability',mail,null,z,t,null,'qa_website_availability','{"synthetic_test":true}',gen_random_uuid()::text);
+ if r->>'held'<>'true' then raise exception 'Expired hold blocked reuse: %',r;end if;
+ if has_function_privilege('anon','public.hold_booking_slot(text,text,text,text,text,timestamptz,uuid,text,jsonb,text)','execute') or has_function_privilege('authenticated','public.hold_booking_slot(text,text,text,text,text,timestamptz,uuid,text,jsonb,text)','execute') then raise exception 'Browser reservation grant expanded';end if;
+end $$;
+rollback;
+select 'PASS: blocked dates, working hours, weekends, cadence, whole minutes, buffers, daily cap, expiry and unchanged server-only grants; all fixtures/settings rolled back' as evidence;

@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-11-22T18:34:01.464Z",
+  "sitemap_http": 200,
+  "public_count": 106,
+  "public_passed": 106,
+  "public_failures": [],
+  "boundaries": [
+    {
+      "path": "/office",
+      "status": 307,
+      "expected": 307,
+      "passed": true,
+      "redirect": "/office/login"
+    },
+    {
+      "path": "/api/bookings/config",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "booking_ready": true
+    },
+    {
+      "path": "/api/bookings/availability-access",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "path": "/api/leads",
+      "status": 400,
+      "expected": 400,
+      "passed": true
+    },
+    {
+      "path": "/api/stripe/webhook",
+      "status": 400,
+      "expected": 400,
+      "passed": true
+    },
+    {
+      "path": "/api/resend/webhook",
+      "status": 400,
+      "expected": 400,
+      "passed": true
+    },
+    {
+      "path": "/api/office/eddie",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    }
+  ]
+}

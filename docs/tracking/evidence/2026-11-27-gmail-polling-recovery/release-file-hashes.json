@@ -1,0 +1,7 @@
+{
+  "ingest-gmail-replies/deno.json": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537",
+  "ingest-gmail-replies/index.ts": "f48af624c4dd054f70b9841c92c499a5ee9f0cecb636055d8acb11f9d8fb473c",
+  "ingest-gmail-replies/handler.ts": "d8b48334962d9134524d34b595e46fb807548d4a47f45b1e7770ab15eabe38ab",
+  "_shared/runtime.ts": "2e20649bf3b1e0d33be9ed707ecbeb5a425e9c993144ec288030a2b64ca8939e",
+  "_shared/gmail-classification.ts": "18ddf0bdef2e8031a9d06f1ee69dd2b1d925ac77d138c8d230288588dd60d7fd"
+}

@@ -36,6 +36,7 @@ const GOOGLE_ENV_KEYS = [
   "GOOGLE_ADS_CUSTOMER_ID",
   "GOOGLE_ADS_DEVELOPER_TOKEN",
   "GOOGLE_ADS_LOGIN_CUSTOMER_ID",
+  "META_GRAPH_API_VERSION",
   "META_AD_ACCOUNT_ID",
   "META_MARKETING_ACCESS_TOKEN",
 ];
@@ -174,18 +175,19 @@ Deno.test("syncSearchConsole throws on a non-2xx query response", async () => {
 
 // -- Google Ads -----------------------------------------------------------
 
-Deno.test("syncGoogleAds returns null when customer id or developer token is unset", async () => {
+Deno.test("syncGoogleAds skips missing customer and reports without a retired developer token", async () => {
   await withEnv({ ...GOOGLE_CREDS }, async () => {
     const result = await syncGoogleAds();
     assert(result === null, "must return null when Google Ads isn't connected");
   });
   await withEnv({ ...GOOGLE_CREDS, GOOGLE_ADS_CUSTOMER_ID: "1234567890" }, async () => {
-    const result = await syncGoogleAds();
-    assert(result === null, "must still return null with only the customer id set and no developer token");
+    await withStubbedFetch(tokenThenApi(()=>Response.json({results:[]})),async()=>{
+      const result=await syncGoogleAds();assert(result!==null,"retired developer token is not required");
+    });
   });
 });
 
-Deno.test("syncGoogleAds sends the developer token and current API version, returns shaped campaign metrics", async () => {
+Deno.test("syncGoogleAds omits retired developer token, pins version and shapes campaign metrics", async () => {
   await withEnv({ ...GOOGLE_CREDS, GOOGLE_ADS_CUSTOMER_ID: "1234567890", GOOGLE_ADS_DEVELOPER_TOKEN: "dev-token" }, async () => {
     let capturedUrl = "";
     let capturedHeaders: HeadersInit | undefined;
@@ -205,8 +207,9 @@ Deno.test("syncGoogleAds sends the developer token and current API version, retu
       async () => {
         const result = await syncGoogleAds();
         assert(result !== null, "expected metrics, got null");
+        assert(result.customer_id === "1234567890", "snapshot binds reporting evidence to the selected account");
         assert(capturedUrl.includes(`/${GOOGLE_ADS_API_VERSION}/`), `expected the pinned API version in the URL, got ${capturedUrl}`);
-        assert((capturedHeaders as Record<string, string>)["developer-token"] === "dev-token", "must send the developer token header");
+        assert(!("developer-token" in (capturedHeaders as Record<string,string>)), "retired developer token must be omitted");
         assert(!("login-customer-id" in (capturedHeaders as Record<string, string>)), "must not send login-customer-id when GOOGLE_ADS_LOGIN_CUSTOMER_ID is unset");
         const campaigns = result!.campaigns as { campaign: string; cost_usd: number }[];
         assert(campaigns[0].campaign === "Holiday Push", `unexpected campaign: ${JSON.stringify(campaigns[0])}`);
@@ -262,6 +265,20 @@ Deno.test("syncGoogleAds throws on a non-2xx search response", async () => {
 
 // -- Meta Ads ---------------------------------------------------------------
 
+Deno.test('Google Ads reporting normalizes customer and manager display IDs',async()=>{
+ await withEnv({...GOOGLE_CREDS,GOOGLE_ADS_CUSTOMER_ID:'123-456-7890',GOOGLE_ADS_LOGIN_CUSTOMER_ID:'999-888-7777',GOOGLE_ADS_DEVELOPER_TOKEN:'dev-token'},async()=>{
+  await withStubbedFetch(tokenThenApi(()=>Response.json({results:[]})),async()=>{
+   const original=globalThis.fetch;globalThis.fetch=async(input,init)=>{if(String(input).includes('googleads.googleapis.com')){assert(String(input).includes('/customers/1234567890/'),'customer normalized');assert((init?.headers as Record<string,string>)['login-customer-id']==='9998887777','manager normalized');}return original(input,init);};
+   await syncGoogleAds();
+  });
+ });
+});
+Deno.test('Google Ads reporting rejects malformed customer IDs before network access',async()=>{
+ await withEnv({...GOOGLE_CREDS,GOOGLE_ADS_CUSTOMER_ID:'wrong1234567890',GOOGLE_ADS_DEVELOPER_TOKEN:'dev-token'},async()=>{
+  await withStubbedFetch(async()=>{throw Error('network must not run');},async()=>{let message='';try{await syncGoogleAds();}catch(e){message=(e as Error).message;}assert(message==='google_ads_customer_id_invalid','invalid ID fails closed');});
+ });
+});
+
 Deno.test("syncMetaAds returns null when ad account id or access token is unset", async () => {
   await withEnv({}, async () => {
     const result = await syncMetaAds();
@@ -270,7 +287,7 @@ Deno.test("syncMetaAds returns null when ad account id or access token is unset"
 });
 
 Deno.test("syncMetaAds returns shaped campaign metrics on a well-formed response, using a plain GET (read-only)", async () => {
-  await withEnv({ META_AD_ACCOUNT_ID: "111222333", META_MARKETING_ACCESS_TOKEN: "meta-token" }, async () => {
+  await withEnv({ META_GRAPH_API_VERSION: "v25.0", META_AD_ACCOUNT_ID: "111222333", META_MARKETING_ACCESS_TOKEN: "meta-token" }, async () => {
     let capturedMethod = "";
     await withStubbedFetch(
       (_input, init) => {
@@ -292,7 +309,7 @@ Deno.test("syncMetaAds returns shaped campaign metrics on a well-formed response
 });
 
 Deno.test("syncMetaAds throws on a non-2xx insights response", async () => {
-  await withEnv({ META_AD_ACCOUNT_ID: "111222333", META_MARKETING_ACCESS_TOKEN: "meta-token" }, async () => {
+  await withEnv({ META_GRAPH_API_VERSION: "v25.0", META_AD_ACCOUNT_ID: "111222333", META_MARKETING_ACCESS_TOKEN: "meta-token" }, async () => {
     await withStubbedFetch(
       () => Promise.resolve(new Response("invalid token", { status: 401 })),
       async () => {

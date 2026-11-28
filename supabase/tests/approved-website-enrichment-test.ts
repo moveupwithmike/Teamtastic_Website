@@ -1,0 +1,10 @@
+import {handleApprovedEnrichment} from "../functions/check-approved-website-enrichment/handler.ts";
+function assert(v:unknown,m:string):asserts v{if(!v)throw Error(m);}
+for(const mode of ['auth','wrong_contact','claim_failure','success','uncertain','save_failure'])Deno.test('approved one-shot enrichment: '+mode,async()=>{
+ let calls=0,claimed=false;const saved:any[]=[];
+ const response=await handleApprovedEnrichment(new Request('https://example.invalid',{method:'POST',body:JSON.stringify({email:mode==='wrong_contact'?'unapproved@example.invalid':'alan.glass@gmail.com'})}),{authorize:async()=>mode==='auth'?new Response('Unauthorized',{status:401}):null,env:()=> 'qa-key',createClient:()=>({from(t:string){assert(t==='source_runs','no contact or email writes');return{insert:async(v:any)=>{assert(!JSON.stringify(v).includes('@'),'no email stored');claimed=true;return{error:mode==='claim_failure'?{}:null};},update:(v:any)=>{saved.push(v);return{eq:()=>({select:()=>({single:async()=>({data:mode==='save_failure'?null:{id:'test'},error:mode==='save_failure'?{}:null})})})};}};}}),fetcher:async(url:any,init:any)=>{calls++;assert(claimed,'durable claim first');assert(String(url).includes('reveal_personal_emails=false')&&String(url).includes('reveal_phone_number=false'),'no personal reveal');assert(JSON.parse(init.body).details.length===1,'one contact');if(mode==='uncertain')throw Error('private provider detail');return Response.json({matches:[{email:'alan.glass@gmail.com',name:'Private Name',phone:'private'}]});}} as never);
+ const raw=await response.text();assert(!raw.includes('Private Name')&&!raw.includes('alan.glass@gmail.com')&&!raw.includes('private provider detail'),'sanitised receipt only');
+ if(['auth','wrong_contact','claim_failure'].includes(mode))assert(calls===0,'gate before provider');else assert(calls===1,'no retries');
+ const expected:any={auth:401,wrong_contact:400,claim_failure:409,success:200,uncertain:502,save_failure:503};assert(response.status===expected[mode],'honest outcome');
+ if(mode==='uncertain')assert(saved[0].decision.uncertain===true,'uncertain remains held');
+});

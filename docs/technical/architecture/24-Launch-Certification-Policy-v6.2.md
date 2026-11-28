@@ -1,5 +1,7 @@
 # 24 — Launch Certification Policy V6.2 (Circular-Dependency Correction)
 
+> **November 21 live reconciliation:** The active database still had the legacy observer requiring a real customer before launch. Campaign migrations restore the documented pre/post-launch split while preserving the 24-hour observation and named sign-off. The active certificate starts November 21 at 20:58 UTC, ending November 22 at 3:58 p.m. Eastern. Actual sandbox Checkout, Safari/Firefox forms, real inbox/reply verification and host/capacity review remain pending. Missing optional legacy gate views no longer crash Office; their absence is not treated as completed evidence. The [launch runbook](../EDDY_HOSTED_CAMPAIGN_LAUNCH.md) records deployed controls and verification limits.
+
 **Status:** Deployed policy. **Date:** August 25, 2026. **Supersedes:** the journey-gate
 semantics of `23-Website-and-Sales-Engine-Reassessment-v6.1.md` (§5/§7). Migration:
 `supabase/migrations/20260825120000_launch_certification_policy_v62.sql`.

@@ -23,7 +23,7 @@ export default function FamilyTriviaStarter() {
   const [unlocked, setUnlocked] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [submissionId] = useState(() => createSubmissionId());
+  const [submissionId, setSubmissionId] = useState(() => createSubmissionId());
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileReset, setTurnstileReset] = useState(0);
   const [status, setStatus] = useState("idle");
@@ -37,30 +37,47 @@ export default function FamilyTriviaStarter() {
 
   function makePreview(event) {
     event.preventDefault();
+    if (status === "submitting") return;
+    // Read native date pickers and autofill even before React sees a change.
+    const values = new FormData(event.currentTarget);
+    const submitted = { ...details, ...Object.fromEntries(Object.keys(initialDetails).map(key => [key, String(values.get(key) || "")])) };
+    setDetails(submitted);
+    if (status === "success") {
+      setSubmissionId(createSubmissionId());
+      setTurnstileToken("");
+      setTurnstileReset(value => value + 1);
+    }
+    setStatus("idle");
     setPreviewReady(true);
     setUnlocked(false);
     setError("");
     track("family_trivia_preview_generated", {
-      occasion: details.occasion,
-      player_count: details.playerCount,
-      age_range: details.ageRange,
+      occasion: submitted.occasion,
+      player_count: submitted.playerCount,
+      age_range: submitted.ageRange,
     });
   }
 
   async function unlockPack(event) {
     event.preventDefault();
+    if (status === "submitting") return;
     if (!turnstileToken) {
       setError("Please complete secure verification.");
       return;
     }
     setStatus("submitting");
     setError("");
+    const values = new FormData(event.currentTarget);
+    const submittedName = String(values.get("name") || "").trim();
+    const submittedEmail = String(values.get("email") || "").trim();
+    setName(submittedName);
+    setEmail(submittedEmail);
     try {
       await captureLead({
         submissionId,
         source: "family_trivia_starter",
-        name,
-        email,
+        name: submittedName,
+        email: submittedEmail,
         teamSize: details.playerCount,
         occasion: details.occasion,
         preferredEventDate: details.preferredEventDate || null,
@@ -105,6 +122,7 @@ export default function FamilyTriviaStarter() {
       <section className="py-14 sm:py-20">
         <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-2">
           <form onSubmit={makePreview} className="rounded-3xl border border-zinc-200 bg-zinc-50 p-6 shadow-sm sm:p-8">
+            <fieldset disabled={status === "submitting"} className="contents">
             <h2 className="text-2xl font-black">1. Tell us about your family game</h2>
             <p className="mt-2 text-zinc-600">Your optional memory stays in this browser. We do not save it with your lead.</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -137,6 +155,7 @@ export default function FamilyTriviaStarter() {
               Please do not enter children’s full names, addresses, medical or financial information, or anything you would not want included in a family game.
             </div>
             <button className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-purple-700 px-5 font-bold text-white hover:bg-purple-800">Make my preview <Sparkles className="h-5 w-5" /></button>
+            </fieldset>
           </form>
 
           <div aria-live="polite" className="rounded-3xl border border-purple-200 bg-purple-50 p-6 sm:p-8">

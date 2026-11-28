@@ -1,0 +1,21 @@
+
+ RUN  v4.1.12 /Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website
+
+ ✓ src/app/office/(private)/page.test.jsx > does not show dashboard zero totals when leads fails 124ms
+ ✓ src/app/office/(private)/page.test.jsx > does not show dashboard zero totals when messages fails 89ms
+ ✓ src/app/office/(private)/page.test.jsx > does not show dashboard zero totals when bookings fails 768ms
+ ✓ src/app/office/(private)/page.test.jsx > does not show dashboard zero totals when deal_payments fails 32ms
+ ✓ src/app/office/(private)/page.test.jsx > does not show dashboard zero totals when tasks fails 64ms
+ ✓ src/app/office/(private)/page.test.jsx > does not show an empty activity timeline after a failed query 14ms
+ ✓ src/app/office/(private)/page.test.jsx > keeps a genuine empty activity feed available 44ms
+ ✓ src/app/office/(private)/page.test.jsx > does not hide pending proposal approvals when the work query fails 400ms
+ ✓ src/app/office/(private)/page.test.jsx > does not show an empty daily queue after an RPC failure 33ms
+ ✓ src/app/office/(private)/page.test.jsx > does not report business totals when live record classification fails 97ms
+ ✓ src/app/office/(private)/page.test.jsx > keeps the real empty owner dashboard usable 244ms
+ ✓ src/app/office/(private)/page.test.jsx > keeps the real empty daily work queue usable 30ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  17:43:24
+   Duration  7.87s (transform 1.49s, setup 2.23s, import 2.59s, tests 1.96s, environment 0ms)
+

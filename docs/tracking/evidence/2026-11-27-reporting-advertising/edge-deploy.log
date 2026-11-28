@@ -1,0 +1,9 @@
+Target: project cutcpkegxwhnafrvfbcd
+Confirmed by --yes: Deploy 1 Function on project cutcpkegxwhnafrvfbcd
+Uploading asset (sync-marketing-performance): supabase/functions/sync-marketing-performance/deno.json
+Uploading asset (sync-marketing-performance): supabase/functions/sync-marketing-performance/index.ts
+Uploading asset (sync-marketing-performance): supabase/functions/sync-marketing-performance/handler.ts
+Uploading asset (sync-marketing-performance): supabase/functions/_shared/marketing-performance.ts
+Uploading asset (sync-marketing-performance): supabase/functions/_shared/google-ads-read.ts
+Uploading asset (sync-marketing-performance): supabase/functions/_shared/runtime.ts
+{"project_ref":"cutcpkegxwhnafrvfbcd","functions":["sync-marketing-performance"],"dashboard_url":"https://supabase.com/dashboard/project/cutcpkegxwhnafrvfbcd/functions","message":"Deployed Functions.","target":{"kind":"linked","project_ref":"cutcpkegxwhnafrvfbcd","environment":"unverified"}}

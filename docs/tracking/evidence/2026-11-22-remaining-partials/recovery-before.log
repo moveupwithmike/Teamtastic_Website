@@ -1,0 +1,9 @@
+file:///private/tmp/eddy-delivery-inspect.mjs:1
+import{createRequire}from'node:module';import fs from'node:fs';const require=createRequire(process.cwd()+'/package.json');require('@next/env').loadEnvConfig(process.cwd(),false,{info(){},error(){}});const query=fs.readFileSync(process.argv[2],'utf8');const r=await fetch('https://api.supabase.com/v1/projects/cutcpkegxwhnafrvfbcd/database/query',{method:'POST',headers:{Authorization:`Bearer ${process.env.SUPABASE_ACCESS_TOKEN}`,'Content-Type':'application/json'},body:JSON.stringify({query})});const data=await r.json();if(!r.ok)throw Error(JSON.stringify(data));if(process.argv[3]){fs.writeFileSync(process.argv[3],JSON.stringify(data,null,2));console.log('Saved inspection results');}else console.log(JSON.stringify(data));
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^
+
+Error: {"message":"Failed to run sql query: ERROR:  P0001: Resolved incident left its task open\nCONTEXT:  PL/pgSQL function inline_code_block line 13 at RAISE\n"}
+    at file:///private/tmp/eddy-delivery-inspect.mjs:1:538
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v26.7.0

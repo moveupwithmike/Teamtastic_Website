@@ -1,0 +1,7 @@
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+ ❯ src/pages/ClientPortal.test.jsx (1 test | 1 failed) 30476ms
+     × shows only the linked client home with upcoming, completed, booking history and recap links 30436ms
+(node:80684) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)

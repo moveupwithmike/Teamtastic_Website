@@ -1,0 +1,5 @@
+[
+  {
+    "evidence": "PASS: prior schema mismatch reproduced; atomic reply history, replay, content binding, receipt conflict, rollback and browser denial checked; all fixtures rolled back"
+  }
+]

@@ -1,0 +1,106 @@
+
+ RUN  v4.1.11 /private/tmp/eddy-recap-loading-fix
+
+ ❯ src/components/client/ClientResultsDashboard.test.jsx (8 tests | 4 failed) 292ms
+     × separates score averages and exports the same successful aggregate results 149ms
+     × blocks misleading totals and downloads after a failed players load, then recovers on retry 13ms
+     × blocks misleading totals and downloads after a failed teams load, then recovers on retry 13ms
+     × blocks stale results and exports if a refresh fails after a successful load 21ms
+ ❯ src/pages/ClientPortal.test.jsx (5 tests | 2 failed) 407ms
+     × keeps recap navigation inside the client portal instead of the unguarded shared page 19ms
+     × shows only the linked client home with upcoming, completed, booking history and recap links 139ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/ClientPortal.test.jsx > ClientPortal > keeps recap navigation inside the client portal instead of the unguarded shared page
+TestingLibraryElementError: Unable to find an element with the text: Protected client recap loading view. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen bg-slate-900 flex items-center justify-center text-white"[39m
+    [36m>[39m
+      [0mLoading your events…[0m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/pages/ClientPortal.test.jsx:42:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/pages/ClientPortal.test.jsx > ClientPortal > shows only the linked client home with upcoming, completed, booking history and recap links
+Error: expect(element).toHaveAttribute("href", "/ClientPortal?view=recap&eventId=e2&audience=client") // element.getAttribute("href") === "/ClientPortal?view=recap&eventId=e2&audience=client"
+
+Expected the element to have attribute:
+  href="/ClientPortal?view=recap&eventId=e2&audience=client"
+Received:
+  href="/GameRecap?eventId=e2&audience=client"
+ ❯ src/pages/ClientPortal.test.jsx:53:65
+     51|     expect(screen.getByText('Teamtastic Event')).toBeInTheDocument();
+     52|     expect(screen.getAllByText('Date to be confirmed').length).toBeGre…
+     53|     expect(screen.getByRole('link', { name: /view results/i })).toHave…
+       |                                                                 ^
+     54|     expect(screen.getByText('Booking history loaded')).toBeInTheDocume…
+     55|     await user.click(screen.getAllByRole('button', { name: /duplicate/…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/components/client/ClientResultsDashboard.test.jsx > ClientResultsDashboard > separates score averages and exports the same successful aggregate results
+Error: expect(element).toHaveClass("bg-slate-800 text-white hover:bg-slate-700 hover:text-white")
+
+Expected the element to have class:
+  bg-slate-800 text-white hover:bg-slate-700 hover:text-white
+Received:
+  inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 border-slate-600 text-white
+ ❯ src/components/client/ClientResultsDashboard.test.jsx:39:23
+     37|     expect(listTeams).toHaveBeenCalledWith(['team']);
+     38|     for (const control of [screen.getByRole('button',{name:'CSV'}), sc…
+     39|       expect(control).toHaveClass('bg-slate-800','text-white','hover:b…
+       |                       ^
+     40|     }
+     41|     expect(screen.getAllByRole('link',{name:'View recap'})[0]).toHaveA…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/components/client/ClientResultsDashboard.test.jsx > ClientResultsDashboard > blocks misleading totals and downloads after a failed players load, then recovers on retry
+ FAIL  src/components/client/ClientResultsDashboard.test.jsx > ClientResultsDashboard > blocks misleading totals and downloads after a failed teams load, then recovers on retry
+Error: expect(element).toHaveClass("bg-slate-800 text-white hover:text-white")
+
+Expected the element to have class:
+  bg-slate-800 text-white hover:text-white
+Received:
+  inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2
+ ❯ src/components/client/ClientResultsDashboard.test.jsx:55:63
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/components/client/ClientResultsDashboard.test.jsx > ClientResultsDashboard > blocks stale results and exports if a refresh fails after a successful load
+Error: expect(element).toHaveClass("bg-slate-800 text-white hover:text-white")
+
+Expected the element to have class:
+  bg-slate-800 text-white hover:text-white
+Received:
+  inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2
+ ❯ src/components/client/ClientResultsDashboard.test.jsx:63:63
+     61|     await act(async()=>{await client.invalidateQueries({queryKey:['cli…
+     62|     expect(await screen.findByRole('alert')).toBeInTheDocument();expec…
+     63|     expect(screen.getByRole('button',{name:'Retry results'})).toHaveCl…
+       |                                                               ^
+     64|     fireEvent.click(screen.getByRole('button',{name:'Retry results'}))…
+     65|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 7 passed (13)
+   Start at  17:04:30
+   Duration  1.52s (transform 184ms, setup 262ms, import 971ms, tests 699ms, environment 756ms)
+

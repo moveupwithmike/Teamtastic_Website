@@ -1,0 +1,49 @@
+Check supabase/tests/research-collectors-test.ts
+Check supabase/tests/news-provider-test.ts
+Check supabase/tests/event-signals-test.ts
+Check supabase/tests/news-warm-journey-test.ts
+running 28 tests from ./supabase/tests/research-collectors-test.ts
+organic collector: auth ... ok (7ms)
+organic collector: off ... ok (394µs)
+organic collector: approval_off ... ok (85µs)
+organic collector: source_off ... ok (80µs)
+organic collector: source_missing ... ok (78µs)
+organic collector: fresh ... ok (6ms)
+organic collector: draft_error ... ok (435µs)
+organic collector: unconfirmed_draft ... ok (279µs)
+organic collector: recover_duplicate ... ok (187µs)
+organic collector: recovery_error ... ok (80µs)
+organic collector: zero_cap ... ok (56µs)
+organic collector: count_error ... ok (53µs)
+organic collector: oauth_429 ... ok (97µs)
+organic collector: search_429 ... ok (338µs)
+organic collector: run_receipt_error ... ok (150µs)
+news collector: auth ... ok (307µs)
+news collector: off ... ok (86µs)
+news collector: source_off ... ok (34µs)
+news collector: source_missing ... ok (27µs)
+news collector: article ... ok (671µs)
+news collector: 429 ... ok (1ms)
+news collector: provider_error ... ok (138µs)
+news collector: invalid_payload ... ok (251µs)
+news collector: run_receipt_error ... ok (543µs)
+news collector: company_receipt_error ... ok (201µs)
+news collector: company_receipt_missing ... ok (125µs)
+news collector: substring_company ... ok (75µs)
+news collector: nonword_company ... ok (120µs)
+running 8 tests from ./supabase/tests/news-provider-test.ts
+news Retry-After respects seconds, dates and safe fallback ... ok (264µs)
+news request: 429 ... ok (4ms)
+news request: persist_error ... ok (6ms)
+news request: reserve_error ... ok (37µs)
+news request: cooldown ... ok (56µs)
+news request: spacing ... ok (129µs)
+news request: articles ... ok (40µs)
+news request: invalid_receipt ... ok (33µs)
+running 1 test from ./supabase/tests/event-signals-test.ts
+event evidence requires a company headline match and never assumes purchasing intent ... ok (423µs)
+running 1 test from ./supabase/tests/news-warm-journey-test.ts
+successful news capture maps relevant company/event evidence and deduplicates syndicated stories ... ok (6ms)
+
+ok | 38 passed | 0 failed (120ms)
+

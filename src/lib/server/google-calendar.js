@@ -41,10 +41,15 @@ export async function getCalendarBusyRanges({ calendarId, timeMin, timeMax, time
   const data = await response.json();
   const calendar = data.calendars?.[calendarId];
   if (calendar?.errors?.length) throw new Error(`calendar_freebusy_${calendar.errors[0]?.reason || "error"}`);
-  return (calendar?.busy || []).map((range) => ({
+  if (!calendar || !Array.isArray(calendar.busy)) throw new Error("calendar_freebusy_incomplete");
+  const ranges = calendar.busy.map((range) => ({
     start: new Date(range.start),
     end: new Date(range.end),
   }));
+  if (ranges.some(range => !Number.isFinite(range.start.getTime()) || !Number.isFinite(range.end.getTime()) || range.end <= range.start)) {
+    throw new Error("calendar_freebusy_invalid_range");
+  }
+  return ranges;
 }
 
 export async function createCalendarEvent({ calendarId, summary, description, startsAt, endsAt, timeZone, attendeeEmail, attendeeName }) {

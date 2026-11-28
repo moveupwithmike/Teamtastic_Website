@@ -1,0 +1,2941 @@
+{
+  "date": "2026-11-27",
+  "scope": "Evidence reassessment plus fresh read-only operating/service/source checks; no new 50-module end-to-end execution, sending, Stripe calls, feature activation or game/Host operation.",
+  "definitions": {
+    "Working in tested scope": "The specified checked pieces passed. This is not a universal live or autonomous certificate.",
+    "Partial": "Required pieces are unfinished, unpublished, blocked or unverified.",
+    "Tested; live cycle unverified": "Controlled logic checks passed; the enabled live cycle is unverified.",
+    "Setup/approval missing": "Required setup, connection or approval is absent.",
+    "Pending sign-off": "Owner approval/certification is outstanding."
+  },
+  "modules": [
+    {
+      "id": "M01",
+      "readiness": "Working in tested scope",
+      "mode": "Live website",
+      "works": "Public pages, offers and prices passed the earlier website checks; homepage responds today.",
+      "remaining": "Some local page changes remain unpublished.",
+      "next": "Keep public-page checks with each website release."
+    },
+    {
+      "id": "M02",
+      "readiness": "Working in tested scope",
+      "mode": "Live website",
+      "works": "Catalogue, quiz and recommendations work in recorded tests.",
+      "remaining": "Playing the separate games is outside this assessment.",
+      "next": "Retain website tests; keep gameplay separate."
+    },
+    {
+      "id": "M03",
+      "readiness": "Working in tested scope",
+      "mode": "Live enquiries",
+      "works": "Family/private-event capture, autofill, dates and safe retries were repaired and tested.",
+      "remaining": "Optional competitor research remains off.",
+      "next": "Retain the enquiry regression tests."
+    },
+    {
+      "id": "M04",
+      "readiness": "Working in tested scope",
+      "mode": "Inbound replies/notices enabled",
+      "works": "Actual inquiry route mapping/deduplication passed in connected simulation. Real rollback inquiry-to-CRM/outbox path retained QA isolation; preferences flowed to client request.",
+      "remaining": "No new live public submission or notification delivery; external sending remained off.",
+      "next": "Retain connected inquiry tests; live inbox delivery requires separately scoped owned-inbox testing."
+    },
+    {
+      "id": "M05",
+      "readiness": "Working in tested scope",
+      "mode": "Tracking/consent available",
+      "works": "Consent and website event tracking tests pass.",
+      "remaining": "Ad attribution accuracy and business conversion gains remain unproven.",
+      "next": "Check attribution before using it to control ad spend."
+    },
+    {
+      "id": "M06",
+      "readiness": "Working in tested scope",
+      "mode": "Owner review; campaign paused",
+      "works": "Owner generated and saved campaign drafts; approval-version checks work.",
+      "remaining": "An approved running acquisition campaign has not been proven.",
+      "next": "Keep campaigns unapproved/off until controlled readiness checks pass."
+    },
+    {
+      "id": "M07",
+      "readiness": "Tested; live cycle unverified",
+      "mode": "Automatic discovery OFF; manual lookup allowed",
+      "works": "Positive test-data search/capture passed current minimal provider mapping, one-result bounds and duplicate prevention. Exact mapped candidate survived real database commit/readback. Actual discovery claim and campaign queue passed rollback checks. Live signed worker skips while Off; unsigned access rejected. No production defect found. Remaining limit: no new positive live Apollo provider result in this run.",
+      "remaining": "A fresh live provider-to-CRM journey is unverified; all current provider responses were synthetic and no credits were spent.",
+      "next": "Keep automatic discovery Off. A separately authorized positive live provider-to-CRM run remains deferred; QA capture/claim/save checks passed."
+    },
+    {
+      "id": "M08",
+      "readiness": "Tested; live cycle unverified",
+      "mode": "Automatic enrichment OFF",
+      "works": "Positive test-data enrichment passed actual database company/contact normalization and linkage, independent committed readback, real bounded claim/queue tests, duplicate hold, atomic failure/recovery and suppression branches. Forty-five tests (39 against exact deployed core) and types pass. QA business records removed, controls unchanged. Remaining limit: fresh paid provider-to-CRM cycle unverified.",
+      "remaining": "A fresh live provider-to-CRM journey is unverified; all current provider responses were synthetic and no credits were spent.",
+      "next": "Keep automatic enrichment Off. Do not repeat paid lookups without a defined need/approval; QA enrichment, durability and recovery checks passed."
+    },
+    {
+      "id": "M09",
+      "readiness": "Tested; live cycle unverified",
+      "mode": "Research OFF",
+      "works": "Four news regression failures reproduced and fixed in the deployed collector: strict company matching and acknowledged company checkpoint writes, with honest failure auditing. All 38 collector/provider/event/journey tests and types pass. Two synthetic news signals plus receipt survived independent committed readback and were removed. Live signed worker skips while Off; actual successful GDELT retrieval remains unverified.",
+      "remaining": "Fresh successful live feed and enabled active-campaign/CRM cycle remain unverified; controls stay Off.",
+      "next": "Keep research Off. A bounded successful live news-provider retrieval remains deferred; tested capture/receipt repairs are deployed."
+    },
+    {
+      "id": "M10",
+      "readiness": "Tested; live cycle unverified",
+      "mode": "Scoring/drafting OFF",
+      "works": "Company/event evidence mapped through the corrected collector and real database, deduplicated and kept unreviewed company activity; it did not become approved purchasing intent. Existing score/draft proof remains; warm-record SQL invoked normal scoring during rollback. No new real active-campaign qualification cycle was run; scoring/drafting remain Off.",
+      "remaining": "Fresh successful live feed and enabled active-campaign/CRM cycle remain unverified; controls stay Off.",
+      "next": "Keep scoring/drafting Off; fresh real-provider active-campaign qualification remains unverified."
+    },
+    {
+      "id": "M11",
+      "readiness": "Setup/approval missing",
+      "mode": "Reddit OFF by instruction",
+      "works": "Manual organic scoring/draft creation, atomic saving, injected-failure recovery and replay pass; one QA review draft independently read back and removed.",
+      "remaining": "Reddit commercial approval and credentials absent; no live Reddit collection or public response.",
+      "next": "Keep Reddit off until commercial approval exists; organic QA saving needs no further fix."
+    },
+    {
+      "id": "M12",
+      "readiness": "Tested; live cycle unverified",
+      "mode": "Warm intake/reactivation OFF",
+      "works": "Actual warm queue passed an isolated QA rollback cycle: one eligible closed-lost review task, suppressed/recent deals excluded, repeated queue call zero duplicates, manual signal replay one task. Sixteen server-action error/retry/auth checks and repeated real Off checks pass. Global warm switch remains Off; no live enabled/committed CRM automation or external job-change feed was run.",
+      "remaining": "Fresh successful live feed and enabled active-campaign/CRM cycle remain unverified; controls stay Off.",
+      "next": "Keep warm automation Off. Enabled live CRM operation remains deferred; QA queue/replay/error tests pass."
+    },
+    {
+      "id": "M13",
+      "readiness": "Working in tested scope",
+      "mode": "Backend reporting",
+      "works": "Production-only audience summaries, dates and rates passed backend checks.",
+      "remaining": "The owner-facing view was not freshly retested in this pass.",
+      "next": "Verify the normal owner view when consolidating reporting checks."
+    },
+    {
+      "id": "M14",
+      "readiness": "Working in tested scope",
+      "mode": "Controlled review workflow",
+      "works": "Experiment proposal, approval, evaluation and decision checks pass with test data.",
+      "remaining": "No real public experiment or business uplift was demonstrated.",
+      "next": "Use real, consented production samples before claiming uplift."
+    },
+    {
+      "id": "M15",
+      "readiness": "Working in tested scope",
+      "mode": "Search reporting enabled",
+      "works": "A fresh error-free Search Console snapshot is saved for November 27; page/date/access checks passed earlier.",
+      "remaining": "Ranking improvements are not guaranteed by a successful import.",
+      "next": "Retain freshness checks and review the search suggestions."
+    },
+    {
+      "id": "M16",
+      "readiness": "Setup/approval missing",
+      "mode": "Draft generator OFF",
+      "works": "Published approved-voice filtering, complete captions, safe read/setup retries and honest save/history/completion failure reporting. Two QA social drafts saved/read back/removed; 701 release tests pass.",
+      "remaining": "Zero enabled real brand examples and no real connected account; no enabled live generation cycle or final authenticated browser visual pass.",
+      "next": "Owner supplies and approves real brand wording; configure a draft-only account and verify that wording before any activation."
+    },
+    {
+      "id": "M17",
+      "readiness": "Setup/approval missing",
+      "mode": "Publishing OFF; no accounts",
+      "works": "Publishing stays gated off. Full caption now preserves hook/CTA; disconnected write-disabled QA account and zero publishing attempts verified.",
+      "remaining": "Zero connected accounts; public delivery untested and non-LinkedIn automatic adapters unfinished.",
+      "next": "Connect only the intended account securely and finish/test its adapter; retain publishing Off."
+    },
+    {
+      "id": "M18",
+      "readiness": "Working in tested scope",
+      "mode": "Manual browser-video workflow",
+      "works": "A real QA MP4 was recorded, uploaded, attached and played to completion.",
+      "remaining": "Unattended external rendering and public publishing were not exercised.",
+      "next": "Keep browser-render proof separate from automatic rendering/publishing readiness."
+    },
+    {
+      "id": "M19",
+      "readiness": "Partial",
+      "mode": "Advertising writes/monitor OFF",
+      "works": "Google safeguards retained. Meta ownership, USD/timezone, single-ad-set fixed budget/native stop, exact cents, status readback and pause recovery now pass simulated Website/monitor tests and are published. Unknown outcomes no longer claim nothing changed.",
+      "remaining": "No mapped real campaign or live spend/stop/recovery proof. Multiple-ad-set, campaign-level/shared and lifetime budgets remain blocked. Monitor and ad writes Off.",
+      "next": "Review an intended existing campaign read-only against the supported setup; retain writes Off. Real activation/positive protection needs separate authorization and evidence."
+    },
+    {
+      "id": "M20",
+      "readiness": "Working in tested scope",
+      "mode": "Reporting/calculation available",
+      "works": "Google Ads, Analytics and Meta refreshed successfully today; Search Console detailed snapshot retained. Report-save failures are explicit; account-bound freshness checks repaired. Earlier controlled ROI/net-refund tests retained.",
+      "remaining": "Ads/Meta return no campaign rows; no real ROI established. Currency/cost/outcome attribution still needs business evidence.",
+      "next": "Verify cost/outcome attribution with controlled data before claiming ROI; no ad spend needed."
+    },
+    {
+      "id": "M21",
+      "readiness": "Working in tested scope",
+      "mode": "CRM available",
+      "works": "Connected QA inquiry/prospect/deal/proposal/payment/client links, replay protection and payer attribution passed the real rollback journey.",
+      "remaining": "No live autonomous cold acquisition or external message cycle.",
+      "next": "Retain linked-identity and replay guards."
+    },
+    {
+      "id": "M22",
+      "readiness": "Working in tested scope",
+      "mode": "Work queue available",
+      "works": "Daily tasks, overdue queries and obsolete booking-task cleanup passed.",
+      "remaining": "Fresh task completion by an operator was not retested today.",
+      "next": "Review the queue alongside the outstanding inbox incident."
+    },
+    {
+      "id": "M23",
+      "readiness": "Working in tested scope",
+      "mode": "Manual voice; scheduled briefs OFF",
+      "works": "Typed/spoken replies and an owner-confirmed microphone conversation passed earlier.",
+      "remaining": "No fresh speech session today; restricted account-read permissions do not prove speech is broken.",
+      "next": "Retest the actual speech path when needed; do not broaden keys just for account reads."
+    },
+    {
+      "id": "M24",
+      "readiness": "Working in tested scope",
+      "mode": "Reply sender currently OFF",
+      "works": "An approved QA reply reached the owned inbox; atomic history and recovery prevented resends.",
+      "remaining": "Normal sending is disabled and broader customer delivery is not certified.",
+      "next": "Keep the sender off unless separately authorized."
+    },
+    {
+      "id": "M25",
+      "readiness": "Partial",
+      "mode": "Prospecting sender OFF",
+      "works": "Claims/history/recovery passed tests; one owned internal email was delivered.",
+      "remaining": "That internal message did not test an actual cold prospect campaign.",
+      "next": "Complete a separately approved controlled cold-path test before activation."
+    },
+    {
+      "id": "M26",
+      "readiness": "Working in tested scope",
+      "mode": "Gmail polling enabled",
+      "works": "Gmail worker repaired and deployed: only verified identities get sync rows; temporary OAuth server errors receive bounded retries. Forty tests/types and rollback reply/opt-out controls pass. Unsigned rejection and authenticated live poll pass; next five-minute scheduled poll completed. Real mailbox healthy; false unverified row archived/removed and did not return. No new email sent; fresh reply delivery remains separately dated.",
+      "remaining": "No new live reply email in this run; persistent errors still require review.",
+      "next": "Keep the existing inbound poll schedule; persistent provider/authorization errors remain visible for operator review. No outbound activation."
+    },
+    {
+      "id": "M27",
+      "readiness": "Working in tested scope",
+      "mode": "Protection logic available",
+      "works": "Opt-out suppression, reply stops and delivery-evidence checks passed; legacy bypass was repaired.",
+      "remaining": "No fresh bulk/cold delivery test was performed.",
+      "next": "Keep these gates mandatory on every marketing send path."
+    },
+    {
+      "id": "M28",
+      "readiness": "Tested; live cycle unverified",
+      "mode": "Follow-ups/nurture OFF",
+      "works": "Accepted-delivery timing, recovery and reply/opt-out stops passed controlled tests.",
+      "remaining": "No actual live follow-up/nurture sequence was sent or scheduled.",
+      "next": "Use a separately approved owned-inbox sequence test before enabling marketing."
+    },
+    {
+      "id": "M29",
+      "readiness": "Working in tested scope",
+      "mode": "Native booking/confirmation enabled",
+      "works": "Actual booking confirmation route, mapped inquiry identity and duplicate provider prevention passed with mocked Calendar/Zoom/email; broader booking unit checks pass.",
+      "remaining": "No new real calendar/Zoom mutation, confirmation email, reschedule or cancellation in this journey.",
+      "next": "Keep sales appointments distinct from client-event reservations; preserve provider boundaries."
+    },
+    {
+      "id": "M30",
+      "readiness": "Working in tested scope",
+      "mode": "Availability rules active",
+      "works": "Reservation hours, expiry and collision prevention passed, including concurrent requests.",
+      "remaining": "Actual staffing/game delivery remains separate.",
+      "next": "Retain collision and expired-hold checks."
+    },
+    {
+      "id": "M31",
+      "readiness": "Working in tested scope",
+      "mode": "Proposal delivery currently OFF",
+      "works": "Published capacity-read fail-closed checks, valid future expiry and acknowledged proposal/payment-request saves. Connected approval/send/receipt path used fake delivery and stable linked IDs.",
+      "remaining": "No fresh real owner-browser proposal approval/send; no actual message delivered.",
+      "next": "Keep proposal delivery off; retain the new failure/connected tests."
+    },
+    {
+      "id": "M32",
+      "readiness": "Partial",
+      "mode": "Assessment payments SIMULATED",
+      "works": "Published checkout expiry/provider-response/linkage receipt safeguards; mocked session create/reuse, amount binding and test-mode webhook suppression pass. Real rollback summary shows $1000 paid, zero remaining and no second deposit.",
+      "remaining": "Real Stripe provider checkout/charge/refund remains untested; financial fixtures never persisted.",
+      "next": "Keep Stripe simulated; real provider proof needs separate authorization."
+    },
+    {
+      "id": "M33",
+      "readiness": "Working in tested scope",
+      "mode": "Simulated sale handoff proved",
+      "works": "Real connected rollback payment-to-one-client/request/draft handoff passed, including afternoon/Los Angeles preferences, retry-safe finalization and no duplicate revenue.",
+      "remaining": "No real paid production handoff, gameplay or Host delivery.",
+      "next": "Retain simulated commercial/client handoff and explicit staff confirmation."
+    },
+    {
+      "id": "M34",
+      "readiness": "Working in tested scope",
+      "mode": "Client portal LIVE; QA details/role restored",
+      "works": "Ordinary QA client sign-in, contact access and logout verified with zero sessions; profile safeguards retained. Fresh unmarked entry kept the exact client recap through keyboard sign-in and a real no-email provider callback. Actual OTP request was intercepted before transmission; mailbox delivery not tested.",
+      "remaining": "Mailbox delivery excluded; actual OTP request intercepted before transmission.",
+      "next": "Retain tenant/session safeguards; mailbox delivery remains outside the no-email QA test and marketing stays off."
+    },
+    {
+      "id": "M35",
+      "readiness": "Working in tested scope",
+      "mode": "Client portal live",
+      "works": "Client draft/completed fixture dates displayed correctly in Los Angeles timezone, with draft-not-confirmed explanation. Rollback paid summary/preferences and exact handoff links passed.",
+      "remaining": "Live browser event fixtures were nonfinancial; paid status proof is SQL rollback, not a live charge.",
+      "next": "Retain date/status/payment boundary checks."
+    },
+    {
+      "id": "M36",
+      "readiness": "Working in tested scope",
+      "mode": "Client approval live",
+      "works": "Experience review, change requests, revised approval and lineup locking passed.",
+      "remaining": "Staff authoring/actual launch was not tested.",
+      "next": "Retain client approval/access/recovery checks."
+    },
+    {
+      "id": "M37",
+      "readiness": "Working in tested scope",
+      "mode": "Branding preparation live",
+      "works": "Colors/text and real logo upload/replacement/save/reload passed; new guards preserve permitted edits.",
+      "remaining": "Applying branding inside an actual game remains unverified.",
+      "next": "Keep game activation/application separate from client preparation."
+    },
+    {
+      "id": "M38",
+      "readiness": "Working in tested scope",
+      "mode": "Attendee management live",
+      "works": "Ordinary QA client added an attendee in live portal; own/foreign access passed rollback checks. Attendee saved without email and was removed after testing.",
+      "remaining": "No attendee actually joined a player/game surface.",
+      "next": "Keep admission/game testing separate and deferred."
+    },
+    {
+      "id": "M39",
+      "readiness": "Working in tested scope",
+      "mode": "Scheduled attendee sender OFF",
+      "works": "Draft invitations correctly blocked. Separate prepared client fixture scheduled/cancelled an unsent invitation in rollback; live UI explains confirmation/code requirement.",
+      "remaining": "No fresh message delivery or scheduled dispatch; sender remains inactive.",
+      "next": "Keep sender off; use separately authorized owned-inbox testing for delivery."
+    },
+    {
+      "id": "M40",
+      "readiness": "Partial",
+      "mode": "Client links live; gameplay excluded",
+      "works": "Waiting/open-event display, safe player URL, copy link and portal return passed live.",
+      "remaining": "No actual player joined, host opened a game or game ran under these checks.",
+      "next": "Keep Partial until separately authorized admission/game delivery testing."
+    },
+    {
+      "id": "M41",
+      "readiness": "Working in tested scope",
+      "mode": "Client recap and fresh unmarked entry live",
+      "works": "Published fresh signed-out unmarked recap entry offers Client sign-in before any shared recap download/private recap read. Live keyboard, readable buttons, phone choice, both ID forms, expired guidance and exact no-email provider return pass. Authorized recap/reload, loaded phone content, portal return and logout also pass; 273 client tests retain existing audience/session exclusions.",
+      "remaining": "Existing authenticated attendee identities (including anonymous sessions) intentionally retain their route; explicit client link/portal sign-in switches audience. Attendee continuation inspected live and unit-tested with route markers; no game/Host or email delivery/real Stripe proof.",
+      "next": "Observe the published client entry/recap; retain explicit session/audience, provider-delivery, payment and gameplay limits. No further defect was demonstrated in the tested fresh browser-guest client path."
+    },
+    {
+      "id": "M42",
+      "readiness": "Working in tested scope",
+      "mode": "Client feedback live",
+      "works": "Live ordinary client submitted feedback; database and portal independently showed 3 responses, 4/5 mean and 50% recommendation. Replay/privacy/foreign denial passed rollback.",
+      "remaining": "Controlled completed-event input; no real game-generated feedback cycle.",
+      "next": "Retain feedback replay/privacy checks."
+    },
+    {
+      "id": "M43",
+      "readiness": "Working in tested scope",
+      "mode": "Repeat-booking/recognition live",
+      "works": "Saved-package reuse, counts, date reset, safe retry, draft copy and loyalty progress passed.",
+      "remaining": "Loyalty is recognition; no discount or reserved inventory was proved.",
+      "next": "Retain the controlled repeat-booking path."
+    },
+    {
+      "id": "M44",
+      "readiness": "Working in tested scope",
+      "mode": "Office/reporting available",
+      "works": "Office/daily-report evidence retained. Marketing context now uses fresh successful account-bound reporting; stale/error Analytics/Meta cannot appear connected.",
+      "remaining": "Daily email inbox arrival and owner browser reporting display were not freshly checked in this follow-up.",
+      "next": "Verify the refreshed reporting display during the next authorized owner-browser review."
+    },
+    {
+      "id": "M45",
+      "readiness": "Working in tested scope",
+      "mode": "Gated schedules active",
+      "works": "Published worker shares exact Meta guard logic with Website actions. Authenticated live worker returns safety_monitor_disabled; unsigned calls return 401. Reporting-only schedule remains active; ad/attendee schedules inactive.",
+      "remaining": "Positive automatic safety execution and the next automatic reporting run remain unobserved; no ad schedule was enabled.",
+      "next": "Observe the permitted read-only reporting schedule; keep ad/outbound automation Off."
+    },
+    {
+      "id": "M46",
+      "readiness": "Working in tested scope",
+      "mode": "Health/incident monitoring active",
+      "works": "November 25 Gmail OAuth server failure recovered on the next poll; reviewed and resolved the stale incident with audit history after fresh live/scheduled proof. Its owner task completed. Open incidents now zero; health advisory check clear. Broader automatic agent-incident recovery remains unapplied and was not broadened in this scoped repair.",
+      "remaining": "Generic automatic agent-incident recovery remains unapplied; this specific recovered alert was reviewed and closed.",
+      "next": "Continue incident monitoring and explicit recovery review. Next assessment work: permitted positive search/contact capture, enrichment, news and warm-queue checks; no outbound activation."
+    },
+    {
+      "id": "M47",
+      "readiness": "Pending sign-off",
+      "mode": "Owner sign-off absent",
+      "works": "The latest readiness record says ready_for_signoff.",
+      "remaining": "It is unsigned and does not replace a fresh whole-journey check of updated code.",
+      "next": "Refresh final evidence, document limits and obtain the owner's sign-off."
+    },
+    {
+      "id": "M48",
+      "readiness": "Working in tested scope",
+      "mode": "Owner access controls available",
+      "works": "Owner/client permissions passed recorded checks; protected staff role and new account guards were verified.",
+      "remaining": "The full set of existing security advisories was not deeply audited in this pass.",
+      "next": "Keep least-privilege tests and triage the advisory list separately."
+    },
+    {
+      "id": "M49",
+      "readiness": "Working in tested scope",
+      "mode": "Scoped retention/audit rules active",
+      "works": "Website isolation, append-only history, configured retention and QA cleanup checks passed.",
+      "remaining": "This is not a full privacy/security certification of every shared app object.",
+      "next": "Retain scoped checks and review broader retention/security requirements."
+    },
+    {
+      "id": "M50",
+      "readiness": "Working in tested scope",
+      "mode": "Hosting/connections available",
+      "works": "Published scoped two-file Website fix; public Website/booking readiness and invalid-token rejection pass. Client app source untouched; current manifest recorded.",
+      "remaining": "One client recap module-download failure recovered after refresh; cause unconfirmed. Normal load recovery needs further client-only investigation.",
+      "next": "Investigate recap loading reliability without changing gameplay/Host; retain all off controls."
+    }
+  ],
+  "readiness_counts": {
+    "Working in tested scope": 36,
+    "Tested; live cycle unverified": 6,
+    "Setup/approval missing": 3,
+    "Partial": 4,
+    "Pending sign-off": 1
+  },
+  "checked_at": "2026-11-27T15:10:55.802301+00:00",
+  "live_checks": {
+    "config_hash": "23b51ca78390989a6b4688d82044e10d",
+    "marketing_and_attendee_automation_off": true,
+    "manual_apollo_lookup_flag": true,
+    "transactional_booking_email_enabled": true,
+    "inbound_auto_reply_enabled": true,
+    "internal_notifications_enabled": true,
+    "primary_gmail_healthy": true,
+    "extra_unverified_mailbox_state": "Removed empty phantom row after verified identity/poll; zero placeholder rows after next scheduled poll.",
+    "daily_report": {
+      "date": "2026-11-27",
+      "status": "sent",
+      "sent_at": "2026-11-27T12:30:05.9+00:00",
+      "voice_brief_status": null,
+      "has_provider_receipt": true
+    },
+    "certification": {
+      "status": "ready_for_signoff",
+      "updated_at": "2026-11-27T14:15:00.618889+00:00",
+      "owner_signed_off": false,
+      "observation_ends_at": "2026-11-22T20:58:08.587624+00:00"
+    },
+    "open_incident_count": 0,
+    "reporting_freshness": [
+      {
+        "platform": "google_ads",
+        "has_error": false,
+        "fetched_at": "2026-11-23T14:42:14.34+00:00",
+        "snapshot_date": "2026-11-23"
+      },
+      {
+        "platform": "google_analytics",
+        "has_error": false,
+        "fetched_at": "2026-11-23T14:42:13.179+00:00",
+        "snapshot_date": "2026-11-23"
+      },
+      {
+        "platform": "google_search_console",
+        "has_error": false,
+        "fetched_at": "2026-11-27T12:00:11.771+00:00",
+        "snapshot_date": "2026-11-27"
+      },
+      {
+        "platform": "meta_ads",
+        "has_error": false,
+        "fetched_at": "2026-11-23T14:42:15.295+00:00",
+        "snapshot_date": "2026-11-23"
+      }
+    ],
+    "brand_voice_entries": 0,
+    "social_accounts": 0,
+    "profile_guards_installed": true
+  },
+  "source_coverage": {
+    "module_count": 50,
+    "mapped_source_count": 213,
+    "all_paths_present": true,
+    "website_basis": "Current workspace; contains unpublished changes and is not asserted equal to deployed Website",
+    "client_basis": "origin/main e5d3008f604d3cd6fa92418e9b0c8c4dae2eef68; source existence checks only, no game/Host operation",
+    "modules": [
+      {
+        "module": "M01",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/app/page.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/products.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/pricing.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M02",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/components/GamesCatalog.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/components/GameQuiz.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/components/SoloDemo.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/recommendations.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M03",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/components/FamilyOccasionPage.jsx",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/components/FamilyTriviaStarter.jsx",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/family-demand.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/collect-family-competitors/index.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/components/FamilyTriviaStarter.test.jsx",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M04",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/components/CorporateLeadForm.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/api/leads/route.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/notify-new-lead/index.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/_shared/lead-notifications.ts",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M05",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/app/api/funnel-events/route.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/components/ConsentBanner.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/analytics.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/posthog.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M06",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/campaigns.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/_shared/campaign.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/office/(private)/campaigns/actions.test.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M07",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/eddie-lead-search.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/discover-apollo-candidates/index.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/test-apollo-connection/index.ts",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "supabase/functions/prospect-leads/index.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/migrations/20261123024300_reliable_apollo_search_and_enrichment.sql",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/_shared/apollo-recovery.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/discover-apollo-candidates/handler.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/migrations/20261123024755_require_saved_apollo_response_arrays.sql",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M08",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "supabase/functions/process-apollo-enrichment/index.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/migrations/20261123024300_reliable_apollo_search_and_enrichment.sql",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/_shared/apollo-recovery.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/process-apollo-enrichment/handler.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/migrations/20261123024755_require_saved_apollo_response_arrays.sql",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M09",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "supabase/functions/collect-phase3-signals/index.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/_shared/event-signals.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/migrations/20261123020037_reliable_research_sources_and_organic_drafts.sql",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/collect-phase3-signals/handler.ts",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M10",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "supabase/functions/process-phase3-pipeline/index.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/hot-lead.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M11",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/organic.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/organic-discovery.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/organic-intent.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/collect-organic-opportunities/index.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/migrations/20261123020037_reliable_research_sources_and_organic_drafts.sql",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/collect-organic-opportunities/handler.ts",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M12",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/relationship-signals.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/office/(private)/warm-signals/page.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M13",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/intelligence.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/migrations/20261122193142_repair_website_audience_reporting.sql",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/tests/audience-snapshot.sql",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M14",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/marketing-recommendations.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/growth-actions.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/growth-experiments.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/migrations/20261122193840_restore_website_review_worker_permissions.sql",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/migrations/20261122201055_repair_website_experiment_evaluation.sql",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/tests/growth-experiment-review-cycle.sql",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M15",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/search-console.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/search-pages.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/api/cron/search-console/route.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/audit-conversion-pages/index.ts",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M16",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/social-voice.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/social-generator.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/social-desk.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/voice-actions.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M17",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/social-accounts.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/social-publish.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/social-publishers.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/social-events.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/social-shared.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/distribution.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/eddie-social.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M18",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/video-render.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/office/(private)/distribution/render-video-recorder.jsx",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M19",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/advertising-controls.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/enforce-advertising-safety/index.ts",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M20",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/social-measurement.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/sync-marketing-performance/index.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/_shared/marketing-performance.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/office/(private)/campaigns/sales-roi.jsx",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M21",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/sales-workspace.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/deal-events.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M22",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/action-queue.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/sla.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M23",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/eddie.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/eddie-error.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/elevenlabs-speech.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/api/office/eddie/route.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/api/office/eddie/realtime/route.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/api/office/eddie/speech/route.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M24",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/sales-response.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/sales-response-actions.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M25",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/outreach.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/send-approved-outreach/index.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/_shared/outreach.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/_shared/marketing-delivery.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/migrations/20261123014159_reliable_marketing_email_history.sql",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/send-approved-outreach/handler.ts",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M26",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "supabase/functions/ingest-gmail-replies/index.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/ingest-gmail-replies/handler.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/_shared/gmail-classification.ts",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M27",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/deliverability.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/api/resend/webhook/route.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M28",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "supabase/functions/draft-sequence-followups/index.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/send-nurture-emails/index.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/_shared/nurture.ts",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "supabase/functions/handle-new-lead/index.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/_shared/marketing-delivery.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/migrations/20261123014159_reliable_marketing_email_history.sql",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/draft-sequence-followups/handler.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/send-nurture-emails/handler.ts",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M29",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/components/BookingScheduler.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/components/BookingManage.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/api/bookings/availability-access/route.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/api/bookings/availability/route.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/api/bookings/config/route.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/api/bookings/confirm/route.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/api/bookings/reschedule/route.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/api/bookings/cancel/route.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/google-calendar.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/zoom.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/send-booking-reminders/index.ts",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M30",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/capacity.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M31",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/proposals.js",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/ClientProposalCard.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/createClientDealProposal.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M32",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/app/api/stripe/checkout/route.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/api/stripe/proposal-checkout/route.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/api/stripe/webhook/route.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/stripe.js",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "supabase/functions/createEventDepositCheckout/index.ts",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "supabase/functions/stripeWebhook/index.ts",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M33",
+        "sources": [
+          {
+            "repository": "games",
+            "path": "src/components/client/leadConversion.js",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/eventRequestConversion.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/migrations/20261121193017_link_paid_handoffs_to_delivery_events.sql",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M34",
+        "sources": [
+          {
+            "repository": "games",
+            "path": "src/pages/Login.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/ClientRouteGuard.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/retryPortalInvitation.js",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/ClientProfileSettings.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "supabase/functions/inviteClientPortalContact/index.ts",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M35",
+        "sources": [
+          {
+            "repository": "games",
+            "path": "src/pages/ClientPortal.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/portalEventDetails.js",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/ClientPlanningCalendar.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/ClientDayOfEventView.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/BookingManagementDialog.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "supabase/functions/requestBookingReschedule/index.ts",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "supabase/functions/requestBookingCancellation/index.ts",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M36",
+        "sources": [
+          {
+            "repository": "games",
+            "path": "src/components/client/ClientExperienceApproval.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/experienceApproval.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M37",
+        "sources": [
+          {
+            "repository": "games",
+            "path": "src/components/client/ClientBrandingSettings.jsx",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M38",
+        "sources": [
+          {
+            "repository": "games",
+            "path": "src/components/client/ClientAttendeeManager.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/attendeeImport.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M39",
+        "sources": [
+          {
+            "repository": "games",
+            "path": "src/components/client/ClientCommunications.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/communicationDrafts.js",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "supabase/functions/sendScheduledEventEmail/index.ts",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "supabase/functions/processEventLifecycleJobs/index.ts",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M40",
+        "sources": [
+          {
+            "repository": "games",
+            "path": "src/pages/JoinGame.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/lib/playerDestination.js",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/lib/gameplayIdentity.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M41",
+        "sources": [
+          {
+            "repository": "games",
+            "path": "src/components/client/ClientResultsDashboard.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/clientResultsAnalytics.js",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/clientResultsExport.js",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/pages/GameRecap.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "supabase/functions/send-game-recap/index.ts",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "supabase/functions/send-game-recap-rich/index.ts",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M42",
+        "sources": [
+          {
+            "repository": "games",
+            "path": "src/components/client/ClientFeedbackInsights.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/feedbackInsights.js",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/pages/GameRecap.jsx",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M43",
+        "sources": [
+          {
+            "repository": "games",
+            "path": "src/components/client/ClientBookingHistory.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/ClientSavedEventPackages.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/ClientRecommendations.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/components/client/ClientLoyaltyProgress.jsx",
+            "present": true
+          },
+          {
+            "repository": "games",
+            "path": "src/repositories/eventRebooking.js",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M44",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/app/office/(private)/command-center/page.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/activity-feed.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/send-daily-sales-report/index.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/generate-daily-voice-brief/index.ts",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M45",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/autopilot.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/cron-windows.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/api/cron/autopilot/route.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/api/cron/social-morning/route.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "vercel.json",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/migrations/20261122193840_restore_website_review_worker_permissions.sql",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/tests/website-review-worker-permissions.sql",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M46",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/incidents.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/office/(private)/health/page.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/migrations/20261122193840_restore_website_review_worker_permissions.sql",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/tests/website-review-worker-permissions.sql",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/migrations/20261122201654_close_resolved_website_incident_tasks.sql",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/tests/website-incident-recovery.sql",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/app/office/(private)/health/page.test.jsx",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M47",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/launch.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/certification.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/run-email-certification/index.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/check-sales-readiness/index.ts",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M48",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office-auth.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/authentication.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/proxy.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/_shared/runtime.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/tests/runtime-test.ts",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M49",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/live-records.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/shared.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/supabase-admin.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/migrations",
+            "present": true
+          }
+        ]
+      },
+      {
+        "module": "M50",
+        "sources": [
+          {
+            "repository": "website",
+            "path": "src/lib/server/office/configuration.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/config.toml",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "supabase/functions/_shared/runtime.ts",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/email.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/rate-limit.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "src/lib/server/turnstile.js",
+            "present": true
+          },
+          {
+            "repository": "website",
+            "path": "package.json",
+            "present": true
+          }
+        ]
+      }
+    ]
+  },
+  "client_source_comparison": {
+    "verified_client_release": "12a0eeb5592ccaaa77f1c20112679e3b42b7f3ef",
+    "live_main": "e5d3008f604d3cd6fa92418e9b0c8c4dae2eef68",
+    "changed_client_paths_since_verified_release": [],
+    "pending_client_fix_paths": [
+      "src/components/client/ClientProfileSettings.jsx",
+      "src/components/client/ClientProfileSettings.test.jsx",
+      "src/repositories/clientPortal.js",
+      "src/repositories/clientProfilePersistence.test.js"
+    ],
+    "scope": "Client paths only; no Host/game operation or certification."
+  },
+  "not_yet_proven": [
+    "A complete live autonomous company search to enriched contact to scored lead to approved cold email to reply/opt-out/booking cycle.",
+    "A fresh positive live Apollo provider response reaching CRM. Synthetic worker-to-database capture, committed contact durability and actual claim/queue/finalization now pass.",
+    "Fresh successful live news-provider retrieval and enabled warm CRM operation. Synthetic capture, durable news saving, and the actual QA warm queue now pass.",
+    "Actual cold, nurture/follow-up sequence and automatic attendee dispatch delivery with all stop/recovery gates.",
+    "Unattended external video rendering and public social publishing; non-LinkedIn automatic adapters are unfinished.",
+    "A live approved advertising campaign ownership/spending/stop/recovery cycle. Google and supported single-ad-set Meta guard code pass simulations; other Meta budget layouts remain blocked. Saved Ads/Analytics/Meta reports were refreshed November 27.",
+    "Real Stripe checkout/charge/refund and actual player admission/game/Host delivery, deliberately outside the allowed scope.",
+    "A fresh normal owner browser proposal click; actual game-generated results feeding client recaps.",
+    "Full multi-client notification/context-switch edge cases and a deep review of existing security advisories.",
+    "A full cross-system regression/end-to-end run covering every latest deployed/local change. The M34 follow-up passed all 240 client tests / 46 files; the earlier timeout is historical.",
+    "Reliable client recap first navigation: one dynamic module-load failure required reload during the combined journey; no loader fix is certified."
+  ],
+  "next_steps": [
+    {
+      "order": 1,
+      "action": "Investigate client-only recap module-load recovery and result-button contrast first; leave gameplay/Host unchanged.",
+      "modules": [
+        "M41",
+        "M50"
+      ],
+      "boundary": "Client-facing loading/contrast only; no gameplay/Host or outbound activation."
+    },
+    {
+      "order": 2,
+      "action": "Draft repairs and test-data saving are complete. Owner must supply/approve real brand examples and securely configure the intended account; finish the required adapter before any public delivery.",
+      "modules": [
+        "M16",
+        "M17",
+        "M18"
+      ],
+      "boundary": "Keep public publishing off. Reddit stays off until commercial approval exists."
+    },
+    {
+      "order": 3,
+      "action": "Google and supported single-ad-set Meta safeguards now pass simulations. Review intended existing campaign mappings read-only; live permissions/spend-stop proof and unsupported budget layouts remain unverified. Observe the read-only reporting schedule; no ad-write activation.",
+      "modules": [
+        "M19",
+        "M20",
+        "M50"
+      ],
+      "boundary": "No advertising write/monitor activation under the present instruction."
+    },
+    {
+      "order": 4,
+      "action": "Run one documented combined website-to-client servicing journey after the remaining website/client fixes, using simulated payment and labelled completed-event/result fixtures.",
+      "modules": [
+        "M04",
+        "M21",
+        "M29",
+        "M31",
+        "M32",
+        "M33",
+        "M34",
+        "M35",
+        "M38",
+        "M39",
+        "M41",
+        "M42",
+        "M43"
+      ],
+      "boundary": "Only separately approved owned-inbox messages; no real Stripe, gameplay or Host activity."
+    },
+    {
+      "order": 5,
+      "action": "Refresh final evidence against the selected release, triage existing security advisories and obtain owner sign-off with explicit remaining limits.",
+      "modules": [
+        "M47",
+        "M48",
+        "M49"
+      ],
+      "boundary": "Do not treat stored ready_for_signoff as permission to enable outbound. Real Stripe/game proof remains deferred."
+    }
+  ],
+  "security_advisories_note": "127 existing advisory entries were observed in the latest project checks; they are not 127 newly confirmed defects. Their detailed remediation was not reassessed here. Latest database health advisor check was clear.",
+  "m34_publication_followup": {
+    "owner_approved": true,
+    "approval_scope": "Same approved four-file patch; rebased unchanged onto newer main before publication.",
+    "source_sha": "e18cd47ddf5971334bd85415be2c8ac4eaad4139",
+    "base_main": "c3be8a34b5f614d7e16e0e2a45db2c34f2a21a9f",
+    "patch_sha256": "74653733a43668e00cb183ff8fb857690731f124f1a4bd8115d510a297592cc6",
+    "patch_identical_to_approved": true,
+    "files": 4,
+    "published": true,
+    "live_manifest": {
+      "source_sha": "e18cd47ddf5971334bd85415be2c8ac4eaad4139",
+      "runtime_fingerprint": "014d5739713056e554b94423e28a99db7cf9845aabbc9e5bfe86e6e16cc34bc0",
+      "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+      "features": {
+        "private_chat": true,
+        "hype": true,
+        "player_identity": true,
+        "host_music": true,
+        "broadcast_holding": true
+      }
+    },
+    "live_verified": true,
+    "client_tests": {
+      "passed": 240,
+      "files": 46,
+      "original_time_limits": true
+    },
+    "lint": {
+      "errors": 0,
+      "complexity_warnings": 2
+    },
+    "boundary": "pass; zero violations",
+    "build": "passed; exact current-main candidate, 15.73s",
+    "database_change": false,
+    "live_checks": {
+      "ordinary_client_signin": true,
+      "organizer_profile_only": true,
+      "blank_profile_name_blocked": true,
+      "profile_save_and_reload": true,
+      "profile_whitespace_trimmed": true,
+      "profile_restored_through_form": true,
+      "client_admin_organization_tab": true,
+      "blank_organization_name_blocked": true,
+      "malformed_billing_email_blocked": true,
+      "pending_save_inputs_and_tabs_disabled_observed": true,
+      "organization_save_and_reload": true,
+      "billing_email_lowercased_and_trimmed": true,
+      "plan_read_only_and_unchanged": true,
+      "organization_restored_through_form": true,
+      "organizer_role_restored": true,
+      "organization_tab_hidden_after_role_restore": true,
+      "settings_dialog_closed": true,
+      "signed_out_to_login": true,
+      "qa_sessions": 0,
+      "controls_hash_unchanged": true,
+      "attendee_sender_off": true
+    },
+    "limitations": "Provider/network failure, retry, zero-row update, stale-account response and pending-save dismissal protection have automated proof. No live outage was forced; no new external invitation email was sent. Previous invitation/sign-in and database safeguards retain their separately dated evidence.",
+    "final_state": {
+      "contact_restored": true,
+      "client_restored": true,
+      "public_role_restored": true,
+      "qa_sessions": 0,
+      "config_hash": "23b51ca78390989a6b4688d82044e10d",
+      "attendee_sender_off": true,
+      "consumed_private_link_removed": true
+    },
+    "emails_sent": 0,
+    "stripe_api_calls": 0,
+    "outbound_changed": false,
+    "gameplay_host_source_changed": false,
+    "gameplay_host_executed": false,
+    "new_persistent_qa_records": 0
+  },
+  "gmail_polling_followup": {
+    "modules": [
+      "M26",
+      "M46"
+    ],
+    "date": "2026-11-27",
+    "status": "Working in tested scope",
+    "scope": "Gmail inbound polling, identity checkpoint reporting and the single recovered Gmail incident; no Website UI, gameplay, Host or Stripe changes.",
+    "root_causes": {
+      "incident": "One Google OAuth HTTP 500 internal_failure on November 25 at 15:35 UTC. Next scheduled poll completed at 15:40 UTC. Live incident collector lacks the old generic agent-recovery helper, so the recovered alert required evidence-based resolution.",
+      "mailbox": "The failed pre-identity request created an unverified row; each old poll marked that placeholder syncing before resolving Google profile identity, then completed against the real mailbox and left the placeholder behind."
+    },
+    "changes": [
+      "Write mailbox checkpoints only after Google confirms identity; pre-identity failures stay visible in agent_log without inventing a mailbox.",
+      "Retry temporary OAuth HTTP 500/502/503/504 responses at most three times with 250ms/500ms backoff. Invalid credentials and throttling are not immediately retried.",
+      "Log incomplete OAuth configuration as a failure; update a configured actual mailbox only when its identity is supplied.",
+      "Guarded audited resolution of the single recovered incident and its task; archived and removed only the empty unverified placeholder after fresh healthy poll proof."
+    ],
+    "before_tests": {
+      "passed": 14,
+      "failed": 5,
+      "note": "Five targeted new regression checks failed before the repair; later safety checks were added to the final run."
+    },
+    "tests": {
+      "passed": 40,
+      "failed": 0,
+      "scope": "Gmail ingestion, parsing, pagination, idempotency, auth/disabled controls, identity mismatch, missing config, OAuth retry/failure, classification/injection/LLM fallback"
+    },
+    "typecheck": "passed on exact staged entrypoint",
+    "database_controls": "Existing rollback-only reply/opt-out SQL passed. Replies stop cold sequences/tasks/drafts, daily queue shows reply, suppression blocks prospecting/nurture and survives later replies. All fixtures/control changes rolled back; no sender called.",
+    "deployment": {
+      "function": "ingest-gmail-replies",
+      "deployed_source_matches": true,
+      "shared_dependencies_changed": false,
+      "custom_auth_preserved": true,
+      "unsigned_status": 401,
+      "authenticated_status": 200,
+      "processed": 0,
+      "inserted": 0,
+      "manual_poll_at": "2026-11-27T19:33:23.403Z",
+      "scheduled_poll_at": "2026-11-27T19:35:03.407391Z",
+      "cron": "unchanged, active every five minutes"
+    },
+    "data_repair": {
+      "rehearsal_passed": true,
+      "applied": true,
+      "incident_id": "d2a6fdc1-0b9a-4b61-976e-c17187dfe2ba",
+      "incident_status": "resolved",
+      "owner_task_completed": true,
+      "resolution_audit_count": 1,
+      "placeholder_count": 0,
+      "real_mailboxes_retained": 1
+    },
+    "final_state": {
+      "mailbox_healthy": true,
+      "open_incident_count": 0,
+      "config_hash": "23b51ca78390989a6b4688d82044e10d",
+      "controls_unchanged": true,
+      "attendee_sender_off": true,
+      "health_advisories": 0,
+      "emails_sent": 0,
+      "stripe_api_calls": 0,
+      "outbound_changed": false,
+      "gameplay_host_changed_or_executed": false
+    },
+    "limitations": [
+      "No new email was sent to create an end-to-end reply in this run; matching/stop/opt-out handling used provider mocks and real-backend rollback tests.",
+      "Google server errors were simulated; no real provider outage was induced. Network exceptions still fail visibly for the next scheduled poll.",
+      "The broader absent automatic incident-recovery helper was not installed; this one recovered Gmail incident was resolved with recorded evidence. Persistent future failures remain operator-review incidents."
+    ]
+  },
+  "contact_capture_followup": {
+    "date": "2026-11-27",
+    "modules": [
+      "M07",
+      "M08"
+    ],
+    "readiness": "Tested; live cycle unverified",
+    "operating_state": "Automatic search/enrichment and all outbound remain Off; existing manual lookup permission unchanged.",
+    "application_defects_found": 0,
+    "production_code_changes": 0,
+    "production_deployments": 0,
+    "new_test": "supabase/tests/contact-capture-journey-test.ts",
+    "test_results": {
+      "local_worker_and_diagnostic_tests": 45,
+      "failures": 0,
+      "exact_downloaded_worker_tests": 39,
+      "type_checks": "pass"
+    },
+    "checked_steps": [
+      "Bounded search maps current minimal/masked provider results without inventing email/full surname; excess people ignored.",
+      "Claimed enrichment identity matches search identity; unclaimed records and phone data discarded.",
+      "Exact worker-mapped snapshots save through actual database finalizers; normalized verified work email, website domain and employee count link one company and one contact.",
+      "A committed synthetic journey survives readback through a separate database connection, with one candidate/company/contact/completed request and research-seed classification.",
+      "Actual discovery claim, campaign candidate queue and one-shot enrichment claim pass in a rollback-only transaction; duplicate/in-flight claims are held.",
+      "Existing rollback tests pass failed-save atomicity, saved-result recovery, replay, bounds, suppression/exclusion/no-match, service-only access and uncertain paid-request hold.",
+      "Live unsigned workers return 401; signed live workers return 200/skipped while Off and create no provider attempts."
+    ],
+    "temporary_research_settings": "Used only inside an uncommitted rollback test for actual claims; invisible to other sessions. Prospecting/nurture/follow-ups/outbound mode stayed Off even inside that test. No dispatch/HTTP function was called in the test transaction.",
+    "deployed_source_note": "Handlers, campaign/recovery helpers and used runtime code match local. Both live bundles have the same older unused authorizeServiceRole implementation. No change required; 39 tests passed against exact downloaded live code.",
+    "provider_schema_reference": "https://docs.apollo.io/reference/people-api-search",
+    "provider_calls": 0,
+    "paid_credits_consumed": 0,
+    "emails_sent": 0,
+    "stripe_api_calls": 0,
+    "cleanup": {
+      "owned_qa_business_records_removed": true,
+      "qa_candidate_company_prospect_request_attempt_counts": 0,
+      "qa_campaign_and_runs_removed": true,
+      "recovery_tasks_removed": true,
+      "immutable_audit_receipts_retained": true,
+      "existing_apollo_requests_unchanged": {
+        "completed": 4,
+        "no_match": 1
+      },
+      "remaining_provider_attempts": 0
+    },
+    "controls": {
+      "system_config_hash": "23b51ca78390989a6b4688d82044e10d",
+      "unchanged": true,
+      "outbound_off": true,
+      "attendee_sender_off": true,
+      "stripe": "simulated",
+      "gameplay_host_changed_or_executed": false
+    },
+    "limits": [
+      "Provider responses were synthetic. No fresh positive live Apollo search or paid campaign enrichment was requested.",
+      "This proves the tested search/capture/enrichment code and database flow with QA data; a live provider-to-CRM cycle remains unverified.",
+      "No owner browser search approval or new live campaign was run; automatic research and outbound remain Off."
+    ]
+  },
+  "news_warm_followup": {
+    "date": "2026-11-27",
+    "modules": [
+      "M09",
+      "M10",
+      "M12"
+    ],
+    "readiness": "Tested; live cycle unverified",
+    "operating_state": "Research/scoring/drafting/warm intake and outbound remain Off; Stripe simulated.",
+    "confirmed_defects": [
+      "Headline substring/empty-normalized company matching attached unrelated news.",
+      "Company checkpoint errors/zero-row writes were ignored, falsely counting research complete."
+    ],
+    "repairs": [
+      "Require a nonempty whole normalized company-name match in headlines.",
+      "Require an acknowledged company checkpoint row; failed writes remain due and return failed/partial status.",
+      "Include actual company failure reason in the failed collector audit receipt."
+    ],
+    "production_change": {
+      "function": "collect-phase3-signals",
+      "handler_sha256": "ad8bb76750a3ff95af6a51fbf6df3b950050d44c2206fe5e6d3db5c9bc13890c",
+      "published": true,
+      "source_file_count_changed": 1,
+      "shared_dependencies_and_auth_unchanged": true,
+      "deployed_source_matches_all_six_files": true,
+      "website_ui_deployed": false,
+      "schema_changes": false
+    },
+    "tests": {
+      "before": {
+        "passed": 33,
+        "failed": 4
+      },
+      "collector_provider_event_and_journey": {
+        "passed": 38,
+        "failed": 0
+      },
+      "warm_actions": {
+        "passed": 16,
+        "failed": 0
+      },
+      "typecheck": "pass; exact staged collector"
+    },
+    "database_checks": [
+      "Existing news spacing/nonshortening cooldown and service-only permissions passed rollback checks.",
+      "Existing disabled warm-queue repeated-call and unchanged-control checks passed.",
+      "Exact worker-mapped company/event signals saved once on replay; public event evidence stayed company_activity/unreviewed.",
+      "Actual enabled warm queue, in an uncommitted rollback test restricted by guard to QA targets, created one review task, skipped suppressed/recent deals and created no duplicate on retry.",
+      "Manual job-change warm signal replay produced one signal/task; no outbound messages.",
+      "Two synthetic news signals, company checkpoint and QA completion receipt were committed, read independently, then removed."
+    ],
+    "test_setup_note": "Initial warm database fixture omitted the required lost_reason on two lost deals; database rejected it and rolled back. Added the required QA reasons and reran successfully. This was test setup, not an application defect. Failed setup evidence retained.",
+    "live_checks": {
+      "unsigned_status": 401,
+      "signed_off_status": 200,
+      "signed_off_reason": "phase3_research_disabled",
+      "warm_off_queued": 0,
+      "warm_off_reason": "warm_relationship_signals_disabled"
+    },
+    "final_state": {
+      "owned_qa_companies": 0,
+      "owned_qa_news_signals": 0,
+      "owned_qa_runs": 0,
+      "owned_qa_prospects": 0,
+      "owned_qa_deals": 0,
+      "owned_qa_warm_signals": 0,
+      "config_hash": "23b51ca78390989a6b4688d82044e10d",
+      "controls_unchanged": true,
+      "research_and_outbound_off": true,
+      "attendee_sender_off": true,
+      "provider_feed_calls": 0,
+      "messages_sent": 0,
+      "stripe_api_calls": 0,
+      "gameplay_host_changed_or_executed": false
+    },
+    "limits": [
+      "News success/failure responses were synthetic; no fresh successful live GDELT retrieval was claimed.",
+      "The warm feature was enabled only inside a rolled-back test transaction, invisible to other sessions. No real eligible relationship was processed; a guard would stop the test if one existed.",
+      "Prior scoring/drafting evidence is retained; no new real active-campaign qualification or marketing cycle was run.",
+      "No external job-change feed was added. Warm review UI was not re-tested live; 16 existing server-action checks passed."
+    ]
+  },
+  "brand_organic_followup": {
+    "date": "2026-11-27",
+    "modules": [
+      "M11",
+      "M16",
+      "M17"
+    ],
+    "readiness": "Draft code repaired and tested; real brand/account setup and public publishing remain unverified.",
+    "operating_state": "Brand generator, organic research/scoring/drafting and publishing remain Off; Reddit and outbound Off; Stripe simulated.",
+    "confirmed_defects": [
+      "Enabled but unapproved brand entries could be consumed.",
+      "Voice/account/recent-draft read failures were treated as empty setup and could falsely finish the daily run.",
+      "Publishable caption omitted the hook and call to action that existed in the draft body.",
+      "Draft insertion/history/completion receipts could fail or return incomplete data without reporting an incomplete run."
+    ],
+    "repairs": [
+      "Use only enabled, approved brand examples; strict generation context reads fail safely.",
+      "Release the running date claim on pre-save context/setup failures so setup can be corrected and retried.",
+      "Store the full approved hook/body/CTA in both caption and body; retain legacy body-hash duplicate protection.",
+      "Require acknowledged insert/history/completion receipts. Retain saved drafts and the date claim on uncertain receipts; show a review-before-retry warning."
+    ],
+    "production_change": {
+      "published": true,
+      "source_file_count_changed": 4,
+      "test_file_count_changed": 4,
+      "baseline_deployment": "dpl_E7BdLuB4FW2k73yySER848wWhBJi",
+      "deployment_id": "dpl_2HzLUBShPDtRdpMhaeWXBF2pvCbA",
+      "url": "teamtastic-website-5v0s6grug-accendo.vercel.app",
+      "readyState": "READY",
+      "production_alias": "https://www.teamtastic.events",
+      "isolated_source": "/private/tmp/eddy-brand-drafts-release",
+      "schema_changes": false,
+      "gameplay_host_changes": false
+    },
+    "tests": {
+      "unique_regressions_reproduced": 11,
+      "focused_suite_passed": 82,
+      "additional_fixture_test_passed": 1,
+      "exact_release_suite": {
+        "tests": 701,
+        "files": 93,
+        "failed": 0
+      },
+      "exact_release_types": "pass",
+      "production_build": "pass",
+      "lint": "0 errors; one pre-existing img warning"
+    },
+    "database_checks": [
+      "Existing source-setup and atomic organic-save rollback tests pass, including injected failure/retry, legacy recovery, replay, reviewed-work protection and zero-limit.",
+      "Actual generator and organic-intent code produced synthetic mapped fixtures with mocked generation controls; no provider or publisher was called.",
+      "Saved two social drafts, creation history, completed run and one organic review draft in the real Website database; read back independently after commit.",
+      "QA brand samples were disabled/unapproved in the real database; QA account was disconnected, write-disabled and had no credentials.",
+      "Removed only scoped QA data and confirmed all QA counts zero; 19 pre-existing distribution items retained."
+    ],
+    "final_database": {
+      "controls_unchanged": true,
+      "enabled_voice": 0,
+      "existing_distribution_items": 19,
+      "generation_runs": 0,
+      "organic_drafts": 0,
+      "qa_accounts": 0,
+      "qa_organic_drafts": 0,
+      "qa_organic_opportunities": 0,
+      "qa_runs": 0,
+      "qa_social_drafts": 0,
+      "qa_social_history": 0,
+      "qa_voices": 0,
+      "social_accounts": 0
+    },
+    "public_smoke": [
+      {
+        "path": "/",
+        "status": 200,
+        "location": null
+      },
+      {
+        "path": "/office/distribution",
+        "status": 307,
+        "location": "/office/login"
+      },
+      {
+        "path": "/office/voice",
+        "status": 307,
+        "location": "/office/login"
+      },
+      {
+        "path": "/office/social-accounts",
+        "status": 307,
+        "location": "/office/login"
+      },
+      {
+        "path": "/api/cron/social-morning",
+        "status": 401,
+        "location": null
+      }
+    ],
+    "browser_verification": {
+      "passed": false,
+      "limitation": "Chrome attachment failed (timeout then debugger unavailable). No fresh authenticated visual pass claimed; error presentation has automated rendering tests."
+    },
+    "limits": [
+      "No approved real brand library: zero enabled entries.",
+      "No real connected social accounts; no public social post, provider authentication or enabled scheduled draft cycle tested.",
+      "Only LinkedIn has an automatic adapter; other automatic platform adapters remain unfinished.",
+      "Unknown/incomplete saved-run receipts intentionally require operator review; automatic reconciliation was not added.",
+      "Reddit commercial approval/credentials remain absent and Reddit stays Off.",
+      "No new email, paid provider, Stripe, gameplay or Host operation."
+    ],
+    "evidence": "docs/tracking/evidence/2026-11-27-brand-organic-drafts/verification.json"
+  },
+  "reporting_advertising_followup": {
+    "date": "2026-11-27",
+    "modules": [
+      "M19",
+      "M20",
+      "M44",
+      "M45",
+      "M50"
+    ],
+    "scope": "Read-only Website reporting freshness and simulated advertising safeguards. No live ad mutation, outbound message, Stripe, gameplay or Host operation.",
+    "confirmed_issues": [
+      "Analytics/Google Ads/Meta snapshots were November 23; the reporting trigger and cron job were missing despite reporting being enabled.",
+      "Report upsert errors or missing returned rows were ignored, falsely reporting successful saves.",
+      "Analytics/Meta connection flags trusted configured credentials rather than recent successful account-bound snapshots.",
+      "Meta reporting used a hard-coded version; its explicit API version setting was missing.",
+      "Google activation lacked account/campaign/budget ownership, shared-budget, currency/timezone and fresh-spend preflight.",
+      "Provider mutation payloads and Website completion receipts could be unconfirmed yet reported successful.",
+      "Global master, invalid budget bounds and stale end-of-day stop details needed stronger action checks."
+    ],
+    "repairs": [
+      "Require acknowledged report saves; provider/save failures return a safe failure result and HTTP 503 while other platforms still run.",
+      "Bind Analytics/Meta reports to the configured account/property and require recent error-free snapshots for connection status.",
+      "Use explicit Meta API version; saved only non-secret META_GRAPH_API_VERSION=v25.0 and confirmed live reporting recovery.",
+      "Keep the dedicated Website Search Console collector as sole owner of its richer page/query snapshots.",
+      "Restore private security-invoker reporting trigger and daily 12:05 UTC read-only job; no ad or messaging schedule activated.",
+      "Require exact Google account/campaign/budget mapping, paused campaign, unshared budget with one reference, unchanged approved USD budget/Eastern timezone, valid limits and fresh under-cap spend before writes.",
+      "Verify exact provider mutation resource receipts. An uncertain activation attempts a confirmed pause; unconfirmed recovery remains an error.",
+      "Require acknowledged Website request completion; after a confirmed activation, failed control/completion storage triggers a pause attempt and checked paused-state receipt.",
+      "Keep Meta activation explicitly blocked until its ownership/campaign/ad-set-budget preflight is implemented."
+    ],
+    "website_release": {
+      "deployment_id": "dpl_97DKJdmuHxqqBPbwyGhTWenE1VzQ",
+      "url": "teamtastic-website-lvrr7zndc-accendo.vercel.app",
+      "state": "READY",
+      "baseline": "dpl_2HzLUBShPDtRdpMhaeWXBF2pvCbA",
+      "production_source_files": 3,
+      "test_files": 4,
+      "isolated_release": "/private/tmp/eddy-report-ads-release",
+      "only_scoped_source_changes": true
+    },
+    "edge_release": {
+      "version": 28,
+      "all_six_deployed_files_match": true,
+      "changed_files": [
+        "functions/sync-marketing-performance/index.ts",
+        "functions/sync-marketing-performance/handler.ts",
+        "functions/_shared/marketing-performance.ts"
+      ],
+      "unchanged_runtime_auth": true,
+      "hashes": {
+        "functions/sync-marketing-performance/index.ts": "1c82b3d7023fb0084f0230c67e0bef10be1869f8346b7d5256c409a37577ecf4",
+        "functions/sync-marketing-performance/handler.ts": "d7ac98b07798728639892b02fd57d9dd81726bcc707d98edcb885a1087fc07fc",
+        "functions/_shared/runtime.ts": "2e8e4e85f99b4656f876490adf5bdfc96a6ca561a995ab602dd7630a932d5ac0",
+        "functions/_shared/marketing-performance.ts": "2bebe908ec8b984984d9675a144da189631ddcb6a50a2252803aedaf4caece53",
+        "functions/_shared/google-ads-read.ts": "a3232c8b16b788f70b47ee271faf2fdb3653f72935d231ac15ab470672f5210f",
+        "functions/sync-marketing-performance/deno.json": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537"
+      }
+    },
+    "database_change": {
+      "migration": "20261127204752_restore_website_marketing_reporting_schedule.sql",
+      "applied": true,
+      "rollback_rehearsal": "pass",
+      "trigger_privileges": "public/anon/authenticated/service_role execution revoked; security invoker",
+      "schedule": "5 12 * * *",
+      "schedule_active": true,
+      "read_only_reporting_only": true
+    },
+    "checks": {
+      "website_tests": 719,
+      "website_test_files": 95,
+      "worker_tests": 43,
+      "types": "pass; exact Website and reporting worker",
+      "lint": "pass; zero warnings/errors",
+      "production_build": "local supported Webpack build passed; Vercel default Turbopack build passed. Local Turbopack attempts failed on font network/worker-port environment restrictions.",
+      "real_receipt_storage": "QA receipt insert/completion/replay passed in rollback; zero leftovers",
+      "live_reporting": "Google Ads/Analytics/Meta refreshed twice successfully; 4 Analytics channels, empty Ads/Meta campaign results; dedicated Search Console snapshot retained",
+      "manual_scheduled_wrapper": "HTTP 200, synced true; first future automatic cron cycle not yet observed",
+      "disabled_safety_worker": "HTTP 200 checked false, safety_monitor_disabled",
+      "unsigned_workers": "both reject with 401",
+      "browser": "No fresh authenticated browser visual verification; Website changes are server-side."
+    },
+    "final_database": {
+      "ad_controls_count": 0,
+      "ad_requests_count": 0,
+      "config_hash": "23b51ca78390989a6b4688d82044e10d",
+      "jobs": [
+        {
+          "active": false,
+          "name": "send-scheduled-event-email",
+          "schedule": "*/15 * * * *"
+        },
+        {
+          "active": false,
+          "name": "website-advertising-safety",
+          "schedule": "*/5 * * * *"
+        },
+        {
+          "active": true,
+          "name": "sync-marketing-performance",
+          "schedule": "5 12 * * *"
+        }
+      ],
+      "latest_reports": [
+        {
+          "account_id": null,
+          "customer_id": "6851409318",
+          "error": null,
+          "fetched_at": "2026-11-27T20:52:56.645+00:00",
+          "platform": "google_ads",
+          "property_id": null,
+          "row_count": 0,
+          "snapshot_date": "2026-11-27"
+        },
+        {
+          "account_id": null,
+          "customer_id": null,
+          "error": null,
+          "fetched_at": "2026-11-27T20:52:56.032+00:00",
+          "platform": "google_analytics",
+          "property_id": "545003539",
+          "row_count": 4,
+          "snapshot_date": "2026-11-27"
+        },
+        {
+          "account_id": null,
+          "customer_id": null,
+          "error": null,
+          "fetched_at": "2026-11-27T12:00:11.771+00:00",
+          "platform": "google_search_console",
+          "property_id": null,
+          "row_count": 6,
+          "snapshot_date": "2026-11-27"
+        },
+        {
+          "account_id": "3498943623617389",
+          "customer_id": null,
+          "error": null,
+          "fetched_at": "2026-11-27T20:52:56.96+00:00",
+          "platform": "meta_ads",
+          "property_id": null,
+          "row_count": 0,
+          "snapshot_date": "2026-11-27"
+        }
+      ],
+      "operating_controls": {
+        "advertising_master_enabled": false,
+        "advertising_safety_monitor_enabled": false,
+        "google_ads_write_enabled": false,
+        "marketing_reporting_sync_enabled": true,
+        "meta_ads_write_enabled": false,
+        "nurture_enabled": false,
+        "organic_reddit_commercial_approval_confirmed": false,
+        "outbound_mode": "off",
+        "prospecting_enabled": false
+      },
+      "qa_receipts_left": 0,
+      "refresh_receipts": [
+        {
+          "id": 65681,
+          "result": {
+            "results": {
+              "google_ads": "synced",
+              "google_analytics": "synced",
+              "google_search_console": "dedicated_collector",
+              "meta_ads": "provider_failed"
+            },
+            "snapshot_date": "2026-11-27",
+            "synced": false
+          },
+          "status": 503,
+          "timeout": false
+        },
+        {
+          "id": 65682,
+          "result": {
+            "results": {
+              "google_ads": "synced",
+              "google_analytics": "synced",
+              "google_search_console": "dedicated_collector",
+              "meta_ads": "synced"
+            },
+            "snapshot_date": "2026-11-27",
+            "synced": true
+          },
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "id": 65683,
+          "result": {
+            "results": {
+              "google_ads": "synced",
+              "google_analytics": "synced",
+              "google_search_console": "dedicated_collector",
+              "meta_ads": "synced"
+            },
+            "snapshot_date": "2026-11-27",
+            "synced": true
+          },
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "id": 65684,
+          "result": {
+            "checked": false,
+            "reason": "safety_monitor_disabled"
+          },
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "report_trigger_private": true
+    },
+    "public_smoke": [
+      {
+        "path": "/",
+        "status": 200,
+        "location": null
+      },
+      {
+        "path": "/office/morning-brief",
+        "status": 307,
+        "location": "/office/login"
+      },
+      {
+        "path": "/office/roi",
+        "status": 307,
+        "location": "/office/login"
+      },
+      {
+        "path": "/api/bookings/config",
+        "status": 200,
+        "location": null,
+        "ready": true
+      },
+      {
+        "function": "sync-marketing-performance",
+        "unsigned_status": 401
+      },
+      {
+        "function": "enforce-advertising-safety",
+        "unsigned_status": 401
+      }
+    ],
+    "remaining": [
+      "M19 remains Partial: no mapped real campaigns and no live enable/spend/stop/provider-pause cycle.",
+      "Meta account/campaign/ad-set ownership and budget preflight remain unfinished; activation is blocked.",
+      "Google safety preflight and compensation are simulated; live production write credentials and positive protection are unverified.",
+      "Polling and an average daily platform budget cannot certify an instantaneous hard spending guarantee.",
+      "Automatic reporting job is restored and its wrapper passed manually; next scheduled run still needs observation.",
+      "Reports returned no Google/Meta campaign rows; successful empty reads do not prove ROI or successful advertising. Currency/cost attribution and complete business outcomes require further evidence before making ROI claims.",
+      "127 existing advisory groups remain; no full security review completed."
+    ],
+    "boundaries": {
+      "Stripe": "simulated; no API calls",
+      "outbound": "off",
+      "Reddit": "off; commercial approval false",
+      "ad_writes": "off; zero actual campaign write requests/records",
+      "ad_safety_cron": "inactive",
+      "attendee_dispatch": "inactive",
+      "config_hash_unchanged": true,
+      "gameplay_host": "untouched"
+    },
+    "documentation": [
+      "https://supabase.com/docs/guides/functions/schedule-functions",
+      "https://developers.google.com/google-ads/api/docs/campaigns/budgets/overview",
+      "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign-group"
+    ],
+    "evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json"
+  },
+  "meta_advertising_safety_followup": {
+    "date": "2026-11-27",
+    "modules": [
+      "M19",
+      "M45",
+      "M50"
+    ],
+    "scope": "Website Meta advertising action/monitor safeguards using synthetic providers, with live authenticated Off-gate/source verification only. No actual Meta API call or campaign write.",
+    "confirmed_gaps": [
+      "Meta activation was deliberately blocked because ownership/budget preflight was absent.",
+      "Meta pause previously trusted success:true without verifying account ownership or reading the final campaign status.",
+      "Meta monitor did not verify account currency/timezone, mapped ad-set budget/end time or precise cents before trusting spend.",
+      "Office fallback could claim Nothing was changed for unconfirmed advertising outcomes."
+    ],
+    "repairs": [
+      "One portable Meta helper is shared by the Website and safety worker; exact deployed source equality verified.",
+      "Verify configured account ownership/status/USD/New York timezone; exact campaign and single mapped ad set; unchanged fixed daily ad-set budget; no campaign/lifetime/shared/multiple-ad-set budget layout.",
+      "Activation requires a paused campaign and an already-active mapped ad set with a valid native end time no later than the signed stop, within 24 hours. Only the exact campaign status is changed; no budget, ad set, schedule, targeting or creative mutation is made.",
+      "Today spending accepts precise nonnegative cents only; invalid, missing, multirow or paginated evidence is unknown. A genuine empty insights array is zero only after the full ownership/budget checks.",
+      "Every status change requires success:true plus an exact owned-campaign status readback. Uncertain activation attempts an owned-campaign pause; unconfirmed recovery is an error.",
+      "Monitor reuses the ownership/budget/timezone/stop/spend checks. Unsafe/unknown tracking attempts a confirmed pause; foreign ownership cannot cause a cross-account pause.",
+      "Signed Website action passes its reviewed stop time to the Meta helper and retains master/platform/campaign/readiness/receipt gates. Full Meta signed action and completion-failure recovery pass with mocked controls/providers.",
+      "Owner-facing error messages distinguish blocked setup from unknown results and direct manual Ads Manager checking before retrying uncertain changes."
+    ],
+    "supported_tested_scope": {
+      "account_currency": "USD",
+      "account_timezone": "America/New_York",
+      "budget_type": "single mapped ad set with existing fixed daily budget; no campaign-level/lifetime budget",
+      "campaign_state_before_activation": "PAUSED",
+      "adset_state_before_activation": "already ACTIVE under the paused campaign",
+      "native_stop_required": true,
+      "provider_mutations": "exact campaign status only",
+      "unsupported_layouts_remain_blocked": [
+        "campaign-level/shared budget",
+        "multiple or paginated ad sets",
+        "lifetime budgets",
+        "missing/expired/late native end time",
+        "paused/mismapped ad set"
+      ]
+    },
+    "website_release": {
+      "baseline": "dpl_97DKJdmuHxqqBPbwyGhTWenE1VzQ",
+      "deployment_id": "dpl_6RSZmw5XgQxJ41X4MXjrXHHDrKdE",
+      "url": "teamtastic-website-i95ib5r7h-accendo.vercel.app",
+      "readyState": "READY",
+      "production_files": 4,
+      "test_files": 4,
+      "isolated_release": "/private/tmp/eddy-meta-ads-release",
+      "shared_helper_included_in_build": true
+    },
+    "edge_release": {
+      "baseline_version": 19,
+      "deployed_version": 20,
+      "all_six_files_match": true,
+      "unchanged_auth_runtime": true,
+      "changed_files": [
+        "functions/enforce-advertising-safety/handler.ts",
+        "functions/_shared/meta-ads-safety.js"
+      ],
+      "sha256": {
+        "functions/enforce-advertising-safety/index.ts": "15ba043684a71d6b1a598d94d15b3ebf3f151c36d1f322c0d1752900264a99f9",
+        "functions/enforce-advertising-safety/handler.ts": "4914c20013fdcce8ca31f1b3beb0df4ec570f1f2dedded139fbad18567ef6e81",
+        "functions/_shared/meta-ads-safety.js": "c7019ad839993504b22896553e3783124926eff40e0abdbf6334c410cbaef7ac",
+        "functions/_shared/runtime.ts": "2e20649bf3b1e0d33be9ed707ecbeb5a425e9c993144ec288030a2b64ca8939e",
+        "functions/_shared/google-ads-read.ts": "753e5a54f42bdb812d2414261cc61cece90e5faf62601e1671d4df0ee1683940",
+        "functions/enforce-advertising-safety/deno.json": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537"
+      }
+    },
+    "schema_changes": false,
+    "credential_or_setting_changes": false,
+    "tests": {
+      "website_tests": 768,
+      "website_files": 97,
+      "worker_tests": 54,
+      "meta_worker_cases": 11,
+      "focused_website_before_UI_addition": 98,
+      "owner_error_message_cases": 9,
+      "exact_types": "pass; Website and staged worker",
+      "lint": "pass; no warnings/errors",
+      "local_production_build": "pass; supported Webpack compiler",
+      "hosted_production_build": "pass; default Vercel compiler",
+      "live_authenticated_worker": "HTTP200 checked:false safety_monitor_disabled",
+      "live_unsigned_worker": "401",
+      "public_home": "200",
+      "booking_config": "200 ready:true"
+    },
+    "final_database": {
+      "ad_controls": 0,
+      "ad_requests": 0,
+      "config_hash": "23b51ca78390989a6b4688d82044e10d",
+      "disabled_worker": {
+        "request_id": 65691,
+        "result": {
+          "checked": false,
+          "reason": "safety_monitor_disabled"
+        },
+        "status": 200,
+        "timeout": false
+      },
+      "jobs": [
+        {
+          "active": false,
+          "name": "send-scheduled-event-email",
+          "schedule": "*/15 * * * *"
+        },
+        {
+          "active": false,
+          "name": "website-advertising-safety",
+          "schedule": "*/5 * * * *"
+        },
+        {
+          "active": true,
+          "name": "sync-marketing-performance",
+          "schedule": "5 12 * * *"
+        }
+      ],
+      "operating_controls": {
+        "advertising_master_enabled": false,
+        "advertising_safety_monitor_enabled": false,
+        "google_ads_write_enabled": false,
+        "meta_ads_write_enabled": false,
+        "nurture_enabled": false,
+        "organic_reddit_commercial_approval_confirmed": false,
+        "outbound_mode": "off",
+        "prospecting_enabled": false
+      }
+    },
+    "public_smoke": [
+      {
+        "path": "/",
+        "status": 200,
+        "location": null
+      },
+      {
+        "path": "/office/morning-brief",
+        "status": 307,
+        "location": "/office/login"
+      },
+      {
+        "path": "/api/bookings/config",
+        "status": 200,
+        "location": null,
+        "ready": true
+      },
+      {
+        "function": "enforce-advertising-safety",
+        "unsigned_status": 401
+      }
+    ],
+    "remaining": [
+      "M19 remains Partial: no mapped real campaign and no live activation/spending/stop/readback/recovery proof.",
+      "Actual Website Meta write credentials/provider permissions and real campaign native-end configuration are unverified; no broad credential extraction or permission expansion was performed.",
+      "Multiple-ad-set/campaign-level/lifetime budget layouts remain deliberately unsupported and blocked, not certified working.",
+      "An average daily budget and periodic polling cannot certify an instantaneous hard spending cap; live safeguard monitoring remains inactive.",
+      "No authenticated owner-browser visual pass was performed; new error wording has automated tests.",
+      "Read-only reporting cron remains as restored previously; its first future automatic cycle remains unobserved in this follow-up."
+    ],
+    "controls": {
+      "full_system_config_hash_unchanged": true,
+      "outbound": "off",
+      "Reddit": "off",
+      "ad_writes": "off",
+      "ad_safety_monitor": "off; cron inactive",
+      "attendee_dispatch": "inactive",
+      "Stripe": "simulated; zero API calls",
+      "gameplay_host": "untouched",
+      "real_ad_controls_added": 0,
+      "real_ad_requests_added": 0,
+      "QA_database_records_created": 0
+    },
+    "health_advisors": {
+      "groups": 0,
+      "scope": "read before changes"
+    },
+    "documentation": [
+      "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account",
+      "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign",
+      "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign-group"
+    ],
+    "evidence": "docs/tracking/evidence/2026-11-27-meta-advertising-safety/verification.json"
+  },
+  "combined_website_client_followup": {
+    "date": "2026-11-27",
+    "modules": [
+      "M04",
+      "M21",
+      "M29",
+      "M31",
+      "M32",
+      "M33",
+      "M34",
+      "M35",
+      "M38",
+      "M39",
+      "M41",
+      "M42",
+      "M50"
+    ],
+    "scope": "Combined Website route simulation + connected real-database rollback journey + separate live ordinary-client nonfinancial fixture checks. Not one uninterrupted live browser sale; no real provider email/calendar/Zoom/Stripe, player or Host operation.",
+    "confirmed_defects": [
+      "Proposal capacity/dated-lead read errors were ignored.",
+      "Missing proposal/payment-request save data could be reported as a successfully created proposal.",
+      "Proposal expiry accepted invalid/past dates; checkout did not consistently reject malformed expiry.",
+      "Checkout session linkage did not require an acknowledged saved row."
+    ],
+    "repairs": [
+      "Fail closed when capacity or dated-lead reads fail.",
+      "Validate a real future ISO proposal expiry before inserting anything.",
+      "Require proposal/payment-request save receipts; report missing records as failed rather than usable payment links.",
+      "Reject missing/malformed checkout expiry and incomplete provider responses. Require an acknowledged checkout linkage in an eligible request status before redirecting. Stable Stripe idempotency keys retained."
+    ],
+    "website_release": {
+      "deployment_id": "dpl_Do4BwyZadzmKT1iTC7UR58Hnp4Zq",
+      "url": "teamtastic-website-hdovg5v2p-accendo.vercel.app",
+      "readyState": "READY",
+      "baseline": "dpl_6RSZmw5XgQxJ41X4MXjrXHHDrKdE",
+      "production_files": 2,
+      "test_files": 3,
+      "isolated_release": "/private/tmp/eddy-combined-client-release",
+      "source_scope": "proposals.js and proposal-checkout route only; no client-app source/deployment change"
+    },
+    "checks": {
+      "regressions_before": {
+        "failed": 8,
+        "passed": 14
+      },
+      "website_release_tests": 781,
+      "website_release_files": 98,
+      "exact_types": "pass",
+      "lint": "pass; no warnings/errors",
+      "local_build": "pass; Webpack",
+      "hosted_build": "pass; default Vercel build",
+      "connected_real_database_checks": {
+        "completed_fixture_no_gameplay": true,
+        "draft_invitation_correctly_blocked": true,
+        "feedback_submit_replay_averages_privacy": true,
+        "foreign_event_and_recap_denied": true,
+        "invitation_scheduled_then_cancelled_unsent": true,
+        "missing_recap_results_not_fabricated": true,
+        "own_attendee_preparation": true,
+        "all_links_match_one_draft": true,
+        "client_full_payment_no_balance_or_second_deposit": true,
+        "controls_unchanged": true,
+        "different_event_relink_denied": true,
+        "foreign_event_denied": true,
+        "no_host_players_or_gameplay": true,
+        "ordinary_client_finalize_denied": true,
+        "paid_contract_and_payer_attribution": true,
+        "payment_retry_no_duplicate_revenue": true,
+        "preferred_date_time_visible": true,
+        "same_event_finalize_retry_safe": true,
+        "single_client_request_and_handoff": true,
+        "stale_version_denied": true,
+        "test_mode_receipt_not_production_eligible": true
+      }
+    },
+    "website_route_journey": [
+      "Actual inquiry route saves/maps the form and deduplicates replay, retaining afternoon/Los Angeles/date preferences.",
+      "Actual appointment route uses mocked Calendar/Zoom/email; confirms once and blocks duplicate provider creation. The appointment is separate from client-event reservation.",
+      "Actual post-call/proposal actions create a token-bound quote/payment request; approved send and receipt finalization use fake delivery only.",
+      "Actual proposal checkout route creates one mocked session and reuses it; amount/metadata/payment token hash binding verified.",
+      "Actual webhook receives a simulated test-mode event and must not invoke production paid conversion.",
+      "Global fetch is replaced with a throwing guard, so unexpected provider/network calls fail the connected route test."
+    ],
+    "real_database_boundary": "The route-derived IDs and actual form preference values continue through real inquiry/CRM/payment/client RPCs inside BEGIN/ROLLBACK. A fabricated livemode=true receipt flag exercises the paid contract only in that transaction; livemode=false rejection is separately asserted. All financial, auth, client, notification queue and event changes roll back. Separate prepared communication and completed recap inputs cover client servicing without gameplay.",
+    "client_live": {
+      "release_manifest": {
+        "source_sha": "4148ace864787f11807a94e079390b4e4ccad043",
+        "runtime_fingerprint": "fa4074c86028f6814e72aaeb38b46df038d5b5a578a160d912f6276a6249d737",
+        "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+        "features": {
+          "private_chat": true,
+          "hype": true,
+          "player_identity": true,
+          "host_music": true,
+          "broadcast_holding": true
+        }
+      },
+      "client_source_changed": false,
+      "identity": "Existing ordinary client account accendollc+eddy-client-1126@gmail.com; role client, organizer in its QA tenant only",
+      "sign_in": "Admin-generated no-email QA magic link used existing verified account. Link redirect fell back to configured root; ClientPortal was then opened explicitly. Normal emailed client invitation/login delivery was not retested.",
+      "passed": [
+        "Portal own draft/completed labelled events loaded; draft labelled not confirmed.",
+        "Event dates displayed 2 PM America/Los_Angeles correctly.",
+        "One QA attendee added through normal portal UI; no invitation sent.",
+        "Draft invitation button remained disabled with explanation that date/code need confirmation.",
+        "Client recap displayed genuine zero participants and unavailable participation/accuracy/badges/standings for missing game data.",
+        "Four-star feedback submitted through UI, confirmed and independently read back.",
+        "Results dashboard showed one completed event, zero participants, points/individual average Not recorded, team average Not applicable.",
+        "Feedback aggregate showed three responses, 4/5 average and 50% recommendation, without individual answers.",
+        "Logout returned to protected login; zero remaining auth sessions."
+      ],
+      "payment_browser_limit": "Live browser fixtures had no ledger/payment data; no payment linked was the correct display. The paid $1000/zero-balance/no-repeat-deposit summary was verified in the rollback SQL journey, not in the browser.",
+      "reliability_gap": "Initial View results navigation produced a blank screen after a dynamic GameRecap module fetch failed. Reload recovered; later direct module HTTP was 200. Cause is unconfirmed and no route/loader recovery fix was made. Results action buttons also need contrast review against the saved screenshot."
+    },
+    "cleanup": {
+      "two_labelled_events_removed": true,
+      "feedback_rows_removed": 3,
+      "attendee_rows_removed": 1,
+      "QA_client_contact_account_preserved": true,
+      "temporary_auth_link_removed": true,
+      "financial_fixtures_persisted": false,
+      "final_database": {
+        "config_hash": "23b51ca78390989a6b4688d82044e10d",
+        "jobs": [
+          {
+            "active": false,
+            "name": "send-scheduled-event-email"
+          },
+          {
+            "active": false,
+            "name": "website-advertising-safety"
+          },
+          {
+            "active": true,
+            "name": "sync-marketing-performance"
+          }
+        ],
+        "off_controls": {
+          "advertising_master_enabled": false,
+          "advertising_safety_monitor_enabled": false,
+          "google_ads_write_enabled": false,
+          "meta_ads_write_enabled": false,
+          "nurture_enabled": false,
+          "organic_reddit_commercial_approval_confirmed": false,
+          "outbound_mode": "off",
+          "prospecting_enabled": false
+        },
+        "ordinary_qa_account": {
+          "client_id": "e774783d-1f4b-4205-a41a-2879faa63cfe",
+          "portal_role": "organizer",
+          "role": "client"
+        },
+        "qa_attendees": 0,
+        "qa_events": 0,
+        "qa_feedback": 0,
+        "rollback_auth_users": 0,
+        "rollback_leads": 0,
+        "rollback_payments": 0,
+        "sessions": 0
+      }
+    },
+    "remaining": [
+      "M41 moved to Partial: initial client recap module-load failure required reload; investigate client-scoped loading recovery and result-button contrast without gameplay/Host changes.",
+      "No live Stripe checkout/charge/refund, email/invitation delivery, Calendar/Zoom mutation, attendee admission, gameplay or Host execution.",
+      "No fresh normal owner-browser proposal action or emailed client sign-in test; these route actions used simulations and existing QA sign-in was prepared without email.",
+      "No real game-generated nonzero scores. Known score/average behavior retains prior client automated evidence; this fresh live fixture tests missing results only.",
+      "Rescheduling/cancellation/repeat-booking retain previous dedicated test evidence; they were not new live provider/browser steps of this journey.",
+      "This combined evidence does not certify the full autonomous acquisition-to-paid-game-delivery system."
+    ],
+    "boundaries": {
+      "Stripe": "simulated; no API calls",
+      "external_messages_sent": 0,
+      "Calendar_Zoom_provider_calls": 0,
+      "outbound_Reddit_ad_writes": "off, unchanged",
+      "gameplay_host_source_changed": false,
+      "gameplay_host_executed": false,
+      "schema_changes": false,
+      "client_app_source_changed": false
+    },
+    "health_advisors_before": 0,
+    "skill": "Stripe best practices applied; Checkout Sessions/idempotency kept, no new keys or sandbox provisioning.",
+    "evidence": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json"
+  },
+  "client_recap_loading_followup": {
+    "published": true,
+    "client_commit": "76186c1bc592369ede464d40efa11a16e7c18873",
+    "tests": 247,
+    "status": "Working in tested scope",
+    "evidence": "docs/tracking/evidence/2026-11-27-client-recap-loading/verification.json",
+    "qa_cleaned": true
+  },
+  "older_client_recap_links_followup": {
+    "published": true,
+    "client_commit": "04a19b8298a6b043482697e9d9504b4246ef71fc",
+    "status": "Working in tested scope",
+    "client_tests": 266,
+    "evidence": "docs/tracking/evidence/2026-11-27-older-client-recap-links/verification.json",
+    "qa_cleaned": true
+  },
+  "unmarked_client_recap_links_followup": {
+    "published": true,
+    "client_commit": "c602cb84ab62bd61888fb6ecf9245325b8cea1f2",
+    "status": "Working in tested scope",
+    "client_tests": 273,
+    "evidence": "docs/tracking/evidence/2026-11-27-unmarked-client-recap-links/verification.json",
+    "qa_cleaned": true
+  }
+}

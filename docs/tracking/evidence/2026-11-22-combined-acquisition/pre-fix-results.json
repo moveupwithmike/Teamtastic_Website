@@ -1,0 +1,65 @@
+{
+  "checks": [
+    {
+      "name": "Bounded search creates one candidate; repeat does not search again",
+      "passed": true
+    },
+    {
+      "name": "Enrichment failure recovers saved response without a second provider request",
+      "passed": true
+    },
+    {
+      "name": "Research evidence and scoring feed one review-only draft",
+      "passed": true
+    },
+    {
+      "name": "A draft requires the owner review step before simulated sending",
+      "passed": true
+    },
+    {
+      "name": "Accepted email history recovers while sending is off, without resending",
+      "passed": true
+    },
+    {
+      "name": "Due follow-up stays review-only and does not advance the delivered sequence",
+      "passed": true
+    },
+    {
+      "name": "Warm-task failure is visible; retry preserves settings and avoids duplicate tasks",
+      "passed": true
+    },
+    {
+      "name": "Actual Gmail parsing classifies the new pricing reply and stops later marketing",
+      "passed": true
+    },
+    {
+      "name": "Opt-out survives replay and later interest; no additional email is sent",
+      "passed": true
+    }
+  ],
+  "providerCounts": {
+    "search": 1,
+    "enrichment": 1,
+    "news": 1,
+    "email": 1,
+    "gmail": 11
+  },
+  "real_provider_calls": 0,
+  "rpc_models": true,
+  "records": {
+    "prospects": 1,
+    "drafts": 2,
+    "messages": 4
+  },
+  "suppression_read_probe": {
+    "status": 200,
+    "data": {
+      "scored": 1,
+      "drafted": 0,
+      "suppressed": 0,
+      "missing_signal": 0,
+      "send_enabled": false,
+      "outbound_mode": "review"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+import React from 'react';import ClientEventRecap from './src/components/client/ClientEventRecap';export default function QaRecap(){const p=new URLSearchParams(location.search);return <ClientEventRecap eventId={p.get('eventId')||p.get('gameId')} identityId="qa-client"/>}

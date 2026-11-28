@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-11-22T23:51:01.174Z",
+  "scope": "all dependencies, including development tools",
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 52,
+      "dev": 510,
+      "optional": 120,
+      "peer": 11,
+      "peerOptional": 0,
+      "total": 600
+    }
+  }
+}

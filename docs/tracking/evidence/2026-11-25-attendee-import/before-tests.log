@@ -1,0 +1,997 @@
+
+> teamtastic-game-app@0.0.0 test
+> vitest run src/components/client/ClientAttendeeManager.test.jsx src/components/client/attendeeImport.test.js -t CSV save boundaries|nameless row|failed attendee load
+
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+ ❯ src/components/client/attendeeImport.test.js (7 tests | 1 failed | 6 skipped) 6ms
+   × rejects a nameless row instead of silently importing only the other attendees 5ms
+stderr | src/components/client/ClientAttendeeManager.test.jsx > attendee CSV save boundaries > locks the selected event during file reading and saves once to the original event
+Warning: An update to ClientAttendeeManager inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ClientAttendeeManager (/private/tmp/eddy-client-recap-main/src/components/client/ClientAttendeeManager.jsx:16:34)
+    at QueryClientProvider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+ ❯ src/components/client/ClientAttendeeManager.test.jsx (10 tests | 6 failed | 3 skipped) 4229ms
+     × locks the selected event during file reading and saves once to the original event 34ms
+     × aborts before saving if role access changes while reading the file 1026ms
+     × aborts before saving if client access changes while reading the file 1021ms
+     × aborts before saving if event access changes while reading the file 1014ms
+     × does not silently save a partial CSV when a row has no name 1018ms
+   × does not label a failed attendee load as zero and recovers on retry 98ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/client/ClientAttendeeManager.test.jsx > attendee CSV save boundaries > locks the selected event during file reading and saves once to the original event
+Error: expect(element).toBeDisabled()
+
+Received element is not disabled:
+  <select
+  class="w-full rounded-md border border-slate-600 bg-slate-800 px-3 py-2 text-white"
+  id="attendee-event"
+/>
+ ❯ src/components/client/ClientAttendeeManager.test.jsx:80:44
+     78|     const input=screen.getByLabelText('Import attendee CSV');
+     79|     fireEvent.change(input,{target:{files:[fixture.file]}});
+     80|     expect(screen.getByLabelText('Event')).toBeDisabled();
+       |                                            ^
+     81|     expect(input).toBeDisabled();
+     82|     expect(screen.getByLabelText('Attendee name')).toBeDisabled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/components/client/ClientAttendeeManager.test.jsx > attendee CSV save boundaries > aborts before saving if role access changes while reading the file
+AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…} ]
+
+Number of calls: 0
+
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-5"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"mb-2 block text-sm font-medium text-slate-300"[39m
+            [33mfor[39m=[32m"attendee-event"[39m
+          [36m>[39m
+            [0mEvent[0m
+          [36m</label>[39m
+          [36m<select[39m
+            [33mclass[39m=[32m"w-full rounded-md border border-slate-600 bg-slate-800 px-3 py-2 text-white"[39m
+            [33mid[39m=[32m"attendee-event"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"event-1"[39m
+            [36m>[39m
+              [0mFall Social[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid gap-5 lg:grid-cols-[1fr_260px]"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rounded-xl border text-card-foreground shadow bg-slate-800 border-slate-700"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col space-y-1.5 p-6"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"font-semibold leading-none tracking-tight flex items-center gap-2 text-white"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33mclass[39m=[32m"lucide lucide-users text-purple-400"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                  [36m/>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"9"[39m
+                    [33mcy[39m=[32m"7"[39m
+                    [33mr[39m=[32m"4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M22 21v-2a4 4 0 0 0-3-3.87"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 3.13a4 4 0 0 1 0 7.75"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+                [0mAttendees ([0m
+                [0m0[0m
+                [0m)[0m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"p-6 pt-0 space-y-4"[39m
+            [36m>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"rounded-lg border border-dashed border-slate-600 p-8 text-center text-slate-400"[39m
+              [36m>[39m
+                [0mNo attendees added yet.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rounded-xl border text-card-foreground shadow h-fit bg-slate-800 border-slate-700"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col space-y-1.5 p-6"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"font-semibold leading-none tracking-tight text-white"[39m
+              [36m>[39m
+                [0mPlayer join access[0m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"p-6 pt-0 space-y-3 text-center"[39m
+            [36m>[39m
+              [36m<img[39m
+                [33malt[39m=[32m"Player join QR code"[39m
+                [33mclass[39m=[32m"mx-auto rounded-lg bg-white p-2"[39m
+                [33msrc[39m=[32m"data:image/png;base64,qr"[39m
+              [36m/>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-sm text-slate-300"[39m
+              [36m>[39m
+                [0mShare this player link with attendees. Joining opens when the event lobby is ready; no client portal sign-in is needed.[0m
+              [36m</p>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 w-full border-slate-600 text-white"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33mclass[39m=[32m"lucide lucide-clipboard mr-2 h-4 w-4"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<rect[39m
+                    [33mheight[39m=[32m"4"[39m
+                    [33mrx[39m=[32m"1"[39m
+                    [33mry[39m=[32m"1"[39m
+                    [33mwidth[39m=[32m"8"[39m
+                    [33mx[39m=[32m"8"[39m
+                    [33my[39m=[32m"2"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+                [0mCopy join link[0m
+              [36m</button>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-sm text-slate-400"[39m
+              [36m>[39m
+                [0mCode: [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-mono font-bold text-white"[39m
+                [36m>[39m
+                  [0mPLAY12[0m
+                [36m</span>[39m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ src/components/client/ClientAttendeeManager.test.jsx:97:43
+     95|     await act(async()=>fixture.finish());
+     96|     const {toast}=await import('sonner');
+     97|     await waitFor(()=>expect(toast.error).toHaveBeenCalledWith(expect.…
+       |                                           ^
+     98|     expect(upsert).not.toHaveBeenCalled();
+     99|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/components/client/ClientAttendeeManager.test.jsx > attendee CSV save boundaries > aborts before saving if client access changes while reading the file
+AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…} ]
+
+Number of calls: 0
+
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-5"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"mb-2 block text-sm font-medium text-slate-300"[39m
+            [33mfor[39m=[32m"attendee-event"[39m
+          [36m>[39m
+            [0mEvent[0m
+          [36m</label>[39m
+          [36m<select[39m
+            [33mclass[39m=[32m"w-full rounded-md border border-slate-600 bg-slate-800 px-3 py-2 text-white"[39m
+            [33mid[39m=[32m"attendee-event"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"event-1"[39m
+            [36m>[39m
+              [0mFall Social[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid gap-5 lg:grid-cols-[1fr_260px]"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rounded-xl border text-card-foreground shadow bg-slate-800 border-slate-700"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col space-y-1.5 p-6"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"font-semibold leading-none tracking-tight flex items-center gap-2 text-white"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33mclass[39m=[32m"lucide lucide-users text-purple-400"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                  [36m/>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"9"[39m
+                    [33mcy[39m=[32m"7"[39m
+                    [33mr[39m=[32m"4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M22 21v-2a4 4 0 0 0-3-3.87"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 3.13a4 4 0 0 1 0 7.75"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+                [0mAttendees ([0m
+                [0m0[0m
+                [0m)[0m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"p-6 pt-0 space-y-4"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"grid gap-2 md:grid-cols-2"[39m
+              [36m>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Attendee name"[39m
+                  [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600"[39m
+                  [33mplaceholder[39m=[32m"Name *"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Attendee email"[39m
+                  [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600"[39m
+                  [33mplaceholder[39m=[32m"Email"[39m
+                  [33mtype[39m=[32m"email"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Department"[39m
+                  [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600"[39m
+                  [33mplaceholder[39m=[32m"Department"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Team"[39m
+                  [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600"[39m
+                  [33mplaceholder[39m=[32m"Team or group"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Accessibility notes"[39m
+                  [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600 md:col-span-2"[39m
+                  [33mplaceholder[39m=[32m"Accessibility notes"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 text-primary-foreground shadow h-9 px-4 py-2 bg-purple-600 hover:bg-purple-700"[39m
+                  [33mdisabled[39m=[32m""[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33mclass[39m=[32m"lucide lucide-user-plus mr-2 h-4 w-4"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                    [36m/>[39m
+                    [36m<circle[39m
+                      [33mcx[39m=[32m"9"[39m
+                      [33mcy[39m=[32m"7"[39m
+                      [33mr[39m=[32m"4"[39m
+                    [36m/>[39m
+                    [36m<line[39m
+                      [33mx1[39m=[32m"19"[39m
+                      [33mx2[39m=[32m"19"[39m
+                      [33my1[39m=[32m"8"[39m
+                      [33my2[39m=[32m"14"[39m
+                    [36m/>[39m
+                    [36m<line[39m
+                      [33mx1[39m=[32m"22"[39m
+                      [33mx2[39m=[32m"16"[39m
+                      [33my1[39m=[32m"11"[39m
+                      [33my2[39m=[32m"11"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [0mAdd attendee[0m
+                [36m</button>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 border-slate-600 text-white"[39m
+                  [33mfor[39m=[32m"attendee-csv"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33mclass[39m=[32m"lucide lucide-upload mr-2 h-4 w-4"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"[39m
+                    [36m/>[39m
+                    [36m<polyline[39m
+                      [33mpoints[39m=[32m"17 8 12 3 7 8"[39m
+                    [36m/>[39m
+                    [36m<line[39m
+                      [33mx1[39m=[32m"12"[39m
+                      [33mx2[39m=[32m"12"[39m
+                      [33my1[39m=[32m"3"[39m
+                      [33my2[39m=[32m"15"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [0mImport CSV[0m
+                  [36m<input[39m
+                    [33maccept[39m=[32m".csv,text/csv"[39m
+                    [33maria-label[39m=[32m"Import attendee CSV"[39m
+                    [33mclass[39m=[32m"sr-only"[39m
+                    [33mid[39m=[32m"attendee-csv"[39m
+                    [33mtype[39m=[32m"file"[39m
+                  [36m/>[39m
+                [36m</label>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs text-slate-500"[39m
+              [36m>[39m
+                [0mCSV columns: name, email, department, team, accessibility notes. Adding attendees does not send an invitation.[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"rounded-lg border border-dashed border-slate-600 p-8 text-center text-slate-400"[39m
+              [36m>[39m
+                [0mNo attendees added yet.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rounded-xl border text-card-foreground shadow h-fit bg-slate-800 border-slate-700"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col space-y-1.5 p-6"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"font-semibold leading-none tracking-tight text-white"[39m
+              [36m>[39m
+                [0mPlayer join access[0m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"p-6 pt-0 space-y-3 text-center"[39m
+            [36m>[39m
+              [36m<img[39m
+                [33malt[39m=[32m"Player join QR code"[39m
+                [33mclass[39m=[32m"mx-auto rounded-lg bg-white p-2"[39m
+                [33msrc[39m=[32m"data:image/png;base64,qr"[39m
+              [36m/>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-sm text-slate-300"[39m
+              [36m>[39m
+                [0mShare this player link with attendees. Joining opens when the event lobby is ready; no client portal sign-in is needed.[0m
+              [36m</p>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 w-full border-slate-600 text-white"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33mclass[39m=[32m"lucide lucide-clipboard mr-2 h-4 w-4"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<rect[39m
+                    [33mheight[39m=[32m"4"[39m
+                    [33mrx[39m=[32m"1"[39m
+                    [33mry[39m=[32m"1"[39m
+                    [33mwidth[39m=[32m"8"[39m
+                    [33mx[39m=[32m"8"[39m
+                    [33my[39m=[32m"2"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+                [0mCopy join link[0m
+              [36m</button>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-sm text-slate-400"[39m
+              [36m>[39m
+                [0mCode: [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-mono font-bold text-white"[39m
+                [36m>[39m
+                  [0mPLAY12[0m
+                [36m</span>[39m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ src/components/client/ClientAttendeeManager.test.jsx:97:43
+     95|     await act(async()=>fixture.finish());
+     96|     const {toast}=await import('sonner');
+     97|     await waitFor(()=>expect(toast.error).toHaveBeenCalledWith(expect.…
+       |                                           ^
+     98|     expect(upsert).not.toHaveBeenCalled();
+     99|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/components/client/ClientAttendeeManager.test.jsx > attendee CSV save boundaries > aborts before saving if event access changes while reading the file
+AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…} ]
+
+Number of calls: 0
+
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"rounded-xl border text-card-foreground shadow bg-slate-800 border-slate-700"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"p-8 text-center text-slate-400"[39m
+        [36m>[39m
+          [0mCreate or schedule an event before adding attendees.[0m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ src/components/client/ClientAttendeeManager.test.jsx:97:43
+     95|     await act(async()=>fixture.finish());
+     96|     const {toast}=await import('sonner');
+     97|     await waitFor(()=>expect(toast.error).toHaveBeenCalledWith(expect.…
+       |                                           ^
+     98|     expect(upsert).not.toHaveBeenCalled();
+     99|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/components/client/ClientAttendeeManager.test.jsx > attendee CSV save boundaries > does not silently save a partial CSV when a row has no name
+AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining "CSV row 3" ]
+
+Number of calls: 0
+
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-5"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"mb-2 block text-sm font-medium text-slate-300"[39m
+            [33mfor[39m=[32m"attendee-event"[39m
+          [36m>[39m
+            [0mEvent[0m
+          [36m</label>[39m
+          [36m<select[39m
+            [33mclass[39m=[32m"w-full rounded-md border border-slate-600 bg-slate-800 px-3 py-2 text-white"[39m
+            [33mid[39m=[32m"attendee-event"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"event-1"[39m
+            [36m>[39m
+              [0mFall Social[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid gap-5 lg:grid-cols-[1fr_260px]"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rounded-xl border text-card-foreground shadow bg-slate-800 border-slate-700"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col space-y-1.5 p-6"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"font-semibold leading-none tracking-tight flex items-center gap-2 text-white"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33mclass[39m=[32m"lucide lucide-users text-purple-400"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                  [36m/>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"9"[39m
+                    [33mcy[39m=[32m"7"[39m
+                    [33mr[39m=[32m"4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M22 21v-2a4 4 0 0 0-3-3.87"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 3.13a4 4 0 0 1 0 7.75"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+                [0mAttendees ([0m
+                [0m0[0m
+                [0m)[0m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"p-6 pt-0 space-y-4"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"grid gap-2 md:grid-cols-2"[39m
+              [36m>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Attendee name"[39m
+                  [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600"[39m
+                  [33mplaceholder[39m=[32m"Name *"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Attendee email"[39m
+                  [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600"[39m
+                  [33mplaceholder[39m=[32m"Email"[39m
+                  [33mtype[39m=[32m"email"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Department"[39m
+                  [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600"[39m
+                  [33mplaceholder[39m=[32m"Department"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Team"[39m
+                  [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600"[39m
+                  [33mplaceholder[39m=[32m"Team or group"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Accessibility notes"[39m
+                  [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600 md:col-span-2"[39m
+                  [33mplaceholder[39m=[32m"Accessibility notes"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 text-primary-foreground shadow h-9 px-4 py-2 bg-purple-600 hover:bg-purple-700"[39m
+                  [33mdisabled[39m=[32m""[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33mclass[39m=[32m"lucide lucide-user-plus mr-2 h-4 w-4"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                    [36m/>[39m
+                    [36m<circle[39m
+                      [33mcx[39m=[32m"9"[39m
+                      [33mcy[39m=[32m"7"[39m
+                      [33mr[39m=[32m"4"[39m
+                    [36m/>[39m
+                    [36m<line[39m
+                      [33mx1[39m=[32m"19"[39m
+                      [33mx2[39m=[32m"19"[39m
+                      [33my1[39m=[32m"8"[39m
+                      [33my2[39m=[32m"14"[39m
+                    [36m/>[39m
+                    [36m<line[39m
+                      [33mx1[39m=[32m"22"[39m
+                      [33mx2[39m=[32m"16"[39m
+                      [33my1[39m=[32m"11"[39m
+                      [33my2[39m=[32m"11"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [0mAdd attendee[0m
+                [36m</button>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 border-slate-600 text-white"[39m
+                  [33mfor[39m=[32m"attendee-csv"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33mclass[39m=[32m"lucide lucide-upload mr-2 h-4 w-4"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"[39m
+                    [36m/>[39m
+                    [36m<polyline[39m
+                      [33mpoints[39m=[32m"17 8 12 3 7 8"[39m
+                    [36m/>[39m
+                    [36m<line[39m
+                      [33mx1[39m=[32m"12"[39m
+                      [33mx2[39m=[32m"12"[39m
+                      [33my1[39m=[32m"3"[39m
+                      [33my2[39m=[32m"15"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [0mImport CSV[0m
+                  [36m<input[39m
+                    [33maccept[39m=[32m".csv,text/csv"[39m
+                    [33maria-label[39m=[32m"Import attendee CSV"[39m
+                    [33mclass[39m=[32m"sr-only"[39m
+                    [33mid[39m=[32m"attendee-csv"[39m
+                    [33mtype[39m=[32m"file"[39m
+                  [36m/>[39m
+                [36m</label>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs text-slate-500"[39m
+              [36m>[39m
+                [0mCSV columns: name, email, department, team, accessibility notes. Adding attendees does not send an invitation.[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"rounded-lg border border-dashed border-slate-600 p-8 text-center text-slate-400"[39m
+              [36m>[39m
+                [0mNo attendees added yet.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rounded-xl border text-card-foreground shadow h-fit bg-slate-800 border-slate-700"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col space-y-1.5 p-6"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"font-semibold leading-none tracking-tight text-white"[39m
+              [36m>[39m
+                [0mPlayer join access[0m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"p-6 pt-0 space-y-3 text-center"[39m
+            [36m>[39m
+              [36m<img[39m
+                [33malt[39m=[32m"Player join QR code"[39m
+                [33mclass[39m=[32m"mx-auto rounded-lg bg-white p-2"[39m
+                [33msrc[39m=[32m"data:image/png;base64,qr"[39m
+              [36m/>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-sm text-slate-300"[39m
+              [36m>[39m
+                [0mShare this player link with attendees. Joining opens when the event lobby is ready; no client portal sign-in is needed.[0m
+              [36m</p>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 w-full border-slate-600 text-white"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33mclass[39m=[32m"lucide lucide-clipboard mr-2 h-4 w-4"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<rect[39m
+                    [33mheight[39m=[32m"4"[39m
+                    [33mrx[39m=[32m"1"[39m
+                    [33mry[39m=[32m"1"[39m
+                    [33mwidth[39m=[32m"8"[39m
+                    [33mx[39m=[32m"8"[39m
+                    [33my[39m=[32m"2"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+                [0mCopy join link[0m
+              [36m</button>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-sm text-slate-400"[39m
+              [36m>[39m
+                [0mCode: [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-mono font-bold text-white"[39m
+                [36m>[39m
+                  [0mPLAY12[0m
+                [36m</span>[39m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ src/components/client/ClientAttendeeManager.test.jsx:103:43
+    101|     const {toast}=await import('sonner');renderManager();
+    102|     fireEvent.change(screen.getByLabelText('Import attendee CSV'),{tar…
+    103|     await waitFor(()=>expect(toast.error).toHaveBeenCalledWith(expect.…
+       |                                           ^
+    104|     expect(upsert).not.toHaveBeenCalled();
+    105|     expect(screen.getByLabelText('Event')).toBeEnabled();
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/components/client/ClientAttendeeManager.test.jsx > does not label a failed attendee load as zero and recovers on retry
+TestingLibraryElementError: Unable to find an element with the text: Attendees (unavailable). This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-5"[39m
+    [36m>[39m
+      [36m<div>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"mb-2 block text-sm font-medium text-slate-300"[39m
+          [33mfor[39m=[32m"attendee-event"[39m
+        [36m>[39m
+          [0mEvent[0m
+        [36m</label>[39m
+        [36m<select[39m
+          [33mclass[39m=[32m"w-full rounded-md border border-slate-600 bg-slate-800 px-3 py-2 text-white"[39m
+          [33mid[39m=[32m"attendee-event"[39m
+        [36m>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"event-1"[39m
+          [36m>[39m
+            [0mFall Social[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"grid gap-5 lg:grid-cols-[1fr_260px]"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"rounded-xl border text-card-foreground shadow bg-slate-800 border-slate-700"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col space-y-1.5 p-6"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"font-semibold leading-none tracking-tight flex items-center gap-2 text-white"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-users text-purple-400"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"9"[39m
+                  [33mcy[39m=[32m"7"[39m
+                  [33mr[39m=[32m"4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M22 21v-2a4 4 0 0 0-3-3.87"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 3.13a4 4 0 0 1 0 7.75"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mAttendees ([0m
+              [0m0[0m
+              [0m)[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"p-6 pt-0 space-y-4"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"grid gap-2 md:grid-cols-2"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Attendee name"[39m
+                [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600"[39m
+                [33mplaceholder[39m=[32m"Name *"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Attendee email"[39m
+                [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600"[39m
+                [33mplaceholder[39m=[32m"Email"[39m
+                [33mtype[39m=[32m"email"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Department"[39m
+                [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600"[39m
+                [33mplaceholder[39m=[32m"Department"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Team"[39m
+                [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600"[39m
+                [33mplaceholder[39m=[32m"Team or group"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Accessibility notes"[39m
+                [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600 md:col-span-2"[39m
+                [33mplaceholder[39m=[32m"Accessibility notes"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 text-primary-foreground shadow h-9 px-4 py-2 bg-purple-600 hover:bg-purple-700"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33mclass[39m=[32m"lucide lucide-user-plus mr-2 h-4 w-4"[39m
+                  [3...
+ ❯ Object.getElementError ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/client/ClientAttendeeManager.test.jsx:123:17
+    121|   renderManager();
+    122|   expect(await screen.findByRole('alert')).toHaveTextContent('Attendee…
+    123|   expect(screen.getByText('Attendees (unavailable)')).toBeInTheDocumen…
+       |                 ^
+    124|   expect(screen.queryByText('Attendees (0)')).not.toBeInTheDocument();
+    125|   expect(screen.queryByText('private detail')).not.toBeInTheDocument();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/components/client/attendeeImport.test.js > rejects a nameless row instead of silently importing only the other attendees
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ src/components/client/attendeeImport.test.js:40:93
+     38|
+     39| it('rejects a nameless row instead of silently importing only the othe…
+     40|   expect(()=>parseAttendeeCsv('name,email\nValid,valid@example.com\n,m…
+       |                                                                                             ^
+     41| });
+     42|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  7 failed | 1 passed | 9 skipped (17)
+   Start at  08:23:58
+   Duration  5.22s (transform 90ms, setup 212ms, import 383ms, tests 4.24s, environment 867ms)
+

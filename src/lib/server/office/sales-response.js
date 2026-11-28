@@ -68,19 +68,24 @@ export async function approveAndSendSalesResponse(user, formData) {
   if (!id || !subject || !body) return { ok: false, errorCode: "response_incomplete" };
 
   const db = getSupabaseAdmin();
-  const { data: draft } = await db.from("sales_response_drafts").select("*").eq("id", id).in("status", ["draft", "send_failed"]).single();
-  if (!draft) return { ok: false, errorCode: "response_unavailable" };
+  const { data: draft, error: readError } = await db.from("sales_response_drafts").select("*").eq("id", id).in("status", ["draft", "send_failed"]).single();
+  if (readError || !draft) return { ok: false, errorCode: "response_unavailable" };
 
   const approvedAt = new Date().toISOString();
-  const { data: claimed } = await db.from("sales_response_drafts").update({
+  const { data: claimed, error: claimError } = await db.from("sales_response_drafts").update({
     subject, body_text: body, status: "sending", approved_by: user.email, approved_at: approvedAt, last_error: null,
   }).eq("id", id).in("status", ["draft", "send_failed"]).select("id").maybeSingle();
-  if (!claimed) return { ok: false, errorCode: "response_claim_failed" };
+  if (claimError || !claimed) return { ok: false, errorCode: "response_claim_failed" };
 
-  await db.from("sales_response_revisions").insert({
+  const { error: revisionError } = await db.from("sales_response_revisions").insert({
     response_id: id, revision_type: "approved_edit", subject, body_text: body, actor: user.email,
     metadata: { edited: subject !== draft.subject || body !== draft.generated_body },
   });
+
+  if (revisionError) {
+    await db.from("sales_response_drafts").update({ status: "draft", last_error: "Approval history could not be saved" }).eq("id", id).eq("status", "sending");
+    return { ok: false, errorCode: "response_approval_failed" };
+  }
 
   const from = process.env.INTERNAL_NOTIFICATION_EMAIL
     ? `Teamtastic <${process.env.INTERNAL_NOTIFICATION_EMAIL}>`
@@ -114,17 +119,33 @@ export async function approveAndSendSalesResponse(user, formData) {
     return { ok: false, errorCode: "send_failed" };
   }
 
+  if (!providerMessageId) return { ok: false, errorCode: "response_reconcile_required" };
   const sentAt = new Date().toISOString();
-  await db.from("sales_response_drafts").update({ status: "sent", provider_message_id: providerMessageId, sent_at: sentAt, last_error: null }).eq("id", id);
-  await db.from("sales_response_revisions").insert({
-    response_id: id, revision_type: "sent", subject, body_text: body, actor: user.email, metadata: { provider_message_id: providerMessageId },
-  });
-  await db.from("messages").insert({
-    prospect_id: draft.prospect_id, direction: "outbound", message_type: "manual", provider: "resend",
-    from_address: from, to_addresses: [draft.recipient_email], subject, body_text: body,
-    provider_message_id: providerMessageId, sent_at: sentAt, status: "sent",
-    metadata: { sales_response_id: id, response_type: draft.response_type },
-  });
-  await audit("send_sales_response", user, { response_id: id, response_type: draft.response_type, provider_message_id: providerMessageId }, draft.prospect_id);
+  const { data: finalized, error: finalizeError } = await Promise.resolve(db.rpc("finalize_sales_response_send", {
+    p_response_id: id, p_provider_message_id: providerMessageId, p_from_address: from,
+    p_subject: subject, p_body_text: body, p_sent_at: sentAt, p_actor: user.email,
+  })).catch(() => ({ data: null, error: true }));
+  if (finalizeError || !finalized?.finalized) {
+    await db.from("sales_response_drafts").update({ status: "reconcile_required", provider_message_id: providerMessageId, sent_at: sentAt, last_error: "Email accepted; history needs reconciliation" }).eq("id", id).eq("status", "sending");
+    await db.from("tasks").insert({ prospect_id: draft.prospect_id, title: "Reconcile sent Website reply", description: `Email provider accepted Website reply ${id}. Record delivery without resending. Provider message: ${providerMessageId}.`, priority: "urgent", source: "sales_response_reconciliation", fingerprint: `sales-response:reconcile:${id}` });
+    await audit("send_sales_response", user, { response_id: id, provider_message_id: providerMessageId }, draft.prospect_id, "reconcile_required");
+    return { ok: false, errorCode: "response_reconcile_required" };
+  }
   return { ok: true };
+}
+
+// Recovery only records an already accepted email. It never calls the email provider.
+export async function reconcileSalesResponseSend(user, formData) {
+  const id = clean(formData.get("id"), 50);
+  if (!id) return { ok: false, errorCode: "response_not_reconcilable" };
+  const db = getSupabaseAdmin();
+  const { data: draft, error } = await db.from("sales_response_drafts").select("*").eq("id", id).eq("status", "reconcile_required").maybeSingle();
+  if (error || !draft?.provider_message_id || !draft.sent_at) return { ok: false, errorCode: "response_not_reconcilable" };
+  const from = process.env.INTERNAL_NOTIFICATION_EMAIL ? `Teamtastic <${process.env.INTERNAL_NOTIFICATION_EMAIL}>` : process.env.RESEND_FROM_EMAIL;
+  if (!from) return { ok: false, errorCode: "email_not_configured" };
+  const { data: finalized, error: finalizeError } = await Promise.resolve(db.rpc("finalize_sales_response_send", {
+    p_response_id: id, p_provider_message_id: draft.provider_message_id, p_from_address: from,
+    p_subject: draft.subject, p_body_text: draft.body_text, p_sent_at: draft.sent_at, p_actor: user.email,
+  })).catch(() => ({ data: null, error: true }));
+  return finalizeError || !finalized?.finalized ? { ok: false, errorCode: "response_reconcile_failed" } : { ok: true };
 }

@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-27",
+  "modules": [
+    "M09",
+    "M10",
+    "M12"
+  ],
+  "readiness": "Tested; live cycle unverified",
+  "operating_state": "Research/scoring/drafting/warm intake and outbound remain Off; Stripe simulated.",
+  "confirmed_defects": [
+    "Headline substring/empty-normalized company matching attached unrelated news.",
+    "Company checkpoint errors/zero-row writes were ignored, falsely counting research complete."
+  ],
+  "repairs": [
+    "Require a nonempty whole normalized company-name match in headlines.",
+    "Require an acknowledged company checkpoint row; failed writes remain due and return failed/partial status.",
+    "Include actual company failure reason in the failed collector audit receipt."
+  ],
+  "production_change": {
+    "function": "collect-phase3-signals",
+    "handler_sha256": "ad8bb76750a3ff95af6a51fbf6df3b950050d44c2206fe5e6d3db5c9bc13890c",
+    "published": true,
+    "source_file_count_changed": 1,
+    "shared_dependencies_and_auth_unchanged": true,
+    "deployed_source_matches_all_six_files": true,
+    "website_ui_deployed": false,
+    "schema_changes": false
+  },
+  "tests": {
+    "before": {
+      "passed": 33,
+      "failed": 4
+    },
+    "collector_provider_event_and_journey": {
+      "passed": 38,
+      "failed": 0
+    },
+    "warm_actions": {
+      "passed": 16,
+      "failed": 0
+    },
+    "typecheck": "pass; exact staged collector"
+  },
+  "database_checks": [
+    "Existing news spacing/nonshortening cooldown and service-only permissions passed rollback checks.",
+    "Existing disabled warm-queue repeated-call and unchanged-control checks passed.",
+    "Exact worker-mapped company/event signals saved once on replay; public event evidence stayed company_activity/unreviewed.",
+    "Actual enabled warm queue, in an uncommitted rollback test restricted by guard to QA targets, created one review task, skipped suppressed/recent deals and created no duplicate on retry.",
+    "Manual job-change warm signal replay produced one signal/task; no outbound messages.",
+    "Two synthetic news signals, company checkpoint and QA completion receipt were committed, read independently, then removed."
+  ],
+  "test_setup_note": "Initial warm database fixture omitted the required lost_reason on two lost deals; database rejected it and rolled back. Added the required QA reasons and reran successfully. This was test setup, not an application defect. Failed setup evidence retained.",
+  "live_checks": {
+    "unsigned_status": 401,
+    "signed_off_status": 200,
+    "signed_off_reason": "phase3_research_disabled",
+    "warm_off_queued": 0,
+    "warm_off_reason": "warm_relationship_signals_disabled"
+  },
+  "final_state": {
+    "owned_qa_companies": 0,
+    "owned_qa_news_signals": 0,
+    "owned_qa_runs": 0,
+    "owned_qa_prospects": 0,
+    "owned_qa_deals": 0,
+    "owned_qa_warm_signals": 0,
+    "config_hash": "23b51ca78390989a6b4688d82044e10d",
+    "controls_unchanged": true,
+    "research_and_outbound_off": true,
+    "attendee_sender_off": true,
+    "provider_feed_calls": 0,
+    "messages_sent": 0,
+    "stripe_api_calls": 0,
+    "gameplay_host_changed_or_executed": false
+  },
+  "limits": [
+    "News success/failure responses were synthetic; no fresh successful live GDELT retrieval was claimed.",
+    "The warm feature was enabled only inside a rolled-back test transaction, invisible to other sessions. No real eligible relationship was processed; a guard would stop the test if one existed.",
+    "Prior scoring/drafting evidence is retained; no new real active-campaign qualification or marketing cycle was run.",
+    "No external job-change feed was added. Warm review UI was not re-tested live; 16 existing server-action checks passed."
+  ]
+}

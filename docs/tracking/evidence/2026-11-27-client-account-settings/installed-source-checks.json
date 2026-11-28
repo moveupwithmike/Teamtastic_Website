@@ -1,0 +1,12 @@
+{
+  "guard_client_account_profile_fields_exact_body": true,
+  "guard_client_account_profile_fields_private_invoker_owner": true,
+  "guard_client_account_profile_fields_empty_search_path": true,
+  "guard_client_account_profile_fields_no_browser_or_service_execute": true,
+  "guard_client_contact_profile_fields_exact_body": true,
+  "guard_client_contact_profile_fields_private_invoker_owner": true,
+  "guard_client_contact_profile_fields_empty_search_path": true,
+  "guard_client_contact_profile_fields_no_browser_or_service_execute": true,
+  "both_guard_triggers_present": true,
+  "staff_role_protected": true
+}

@@ -1,0 +1,259 @@
+{
+  "fixtureTag": "90649b92",
+  "fixtureDomain": "qa-combined-90649b92.invalid",
+  "fixturePerson": "qa-combined-90649b92",
+  "discovery": [
+    {
+      "apollo_person_id": "qa-combined-90649b92",
+      "apollo_organization_id": null,
+      "first_name": "Jordan",
+      "last_name": null,
+      "full_name": "Jordan QA",
+      "job_title": "People operations manager",
+      "linkedin_url": null,
+      "location": null,
+      "company_name": "QA Combined Company",
+      "company_domain": "qa-combined-90649b92.invalid",
+      "company_employee_count": 100,
+      "discovery_query": {
+        "campaign_id": "d3a8da5e-73b3-4d8c-bbac-b8f21f41ca59",
+        "protected_search_id": null,
+        "audience_name": "Default People and workplace leaders",
+        "business_purpose": "Existing scheduled B2B discovery configuration",
+        "titles": [
+          "People operations"
+        ],
+        "industry_keywords": [],
+        "seniorities": [
+          "manager"
+        ],
+        "organization_locations": [
+          "United States"
+        ],
+        "employee_range": "25,250"
+      },
+      "provider_summary": {
+        "has_email": false,
+        "email_status": null,
+        "photo_url_present": false
+      }
+    }
+  ],
+  "enrichment": [
+    {
+      "id": "qa-combined-90649b92",
+      "email": "jordan@qa-combined-90649b92.invalid",
+      "email_status": "verified",
+      "first_name": "Jordan",
+      "name": "Jordan QA",
+      "title": "People operations manager",
+      "organization": {
+        "primary_domain": "qa-combined-90649b92.invalid",
+        "name": "QA Combined Company",
+        "industry": "software",
+        "estimated_num_employees": "100"
+      }
+    }
+  ],
+  "signal": {
+    "id": "98de72de-fa01-4b2e-8ef1-69a8f09ffac9",
+    "created_at": "2026-11-23T15:00:00.000Z",
+    "updated_at": "2026-11-23T15:00:00.000Z",
+    "company_id": "85eafc4d-ceb1-48d3-b881-1ab017011bb6",
+    "signal_type": "office_expansion",
+    "source_url": "https://news.example.invalid/qa",
+    "observed_at": "2026-11-23T15:00:00.000Z",
+    "expires_at": "2026-12-23T15:00:00.000Z",
+    "strength": 0.8,
+    "evidence": "QA Combined Company opens new office",
+    "raw_data": {
+      "provider": "gdelt",
+      "language": "English",
+      "query_company": "QA Combined Company"
+    },
+    "fingerprint": "70d7fc8a387a4ad49cff27780e0f64ed53706e2398d16d28dd384ae75cff7276"
+  },
+  "initial_draft": {
+    "id": "b15d046d-be43-4efd-943e-58c9e85f02cc",
+    "created_at": "2026-11-23T15:00:00.000Z",
+    "updated_at": "2026-11-23T15:00:00.000Z",
+    "prospect_id": "5645ceae-4cb3-4d62-b1aa-d698809345cc",
+    "campaign_id": "d3a8da5e-73b3-4d8c-bbac-b8f21f41ca59",
+    "signal_id": "98de72de-fa01-4b2e-8ef1-69a8f09ffac9",
+    "source_run_id": "1f484a37-6545-421c-bf05-1368987b4b29",
+    "subject": "A hosted game-show idea for QA Combined Company",
+    "body_text": "Hi Jordan,\n\nI'm reaching out to people who organize team events at companies like QA Combined Company.\n\nI host Teamtastic: live corporate game shows where colleagues can play together from their browsers while I handle the hosting and pacing.\n\nIf you're planning a team social or kickoff, would you like a short demo and a couple of format ideas for your group? We would confirm the date and scope together before booking.\n\nMichael\nTeamtastic\n123 QA Street, Test City\nA promotional message from Teamtastic.\nIf this isn't relevant, reply no thanks and I won't follow up.",
+    "personalization_evidence": [
+      {
+        "signal_type": "office_expansion",
+        "evidence": "QA Combined Company opens new office",
+        "observed_at": "2026-11-23T15:00:00.000Z"
+      }
+    ],
+    "status": "review",
+    "approved_at": null,
+    "approved_by": null,
+    "model": "deterministic-template",
+    "prompt_version": "corporate-campaign-v1",
+    "fingerprint": "48636e447cd0b8734df5411521b5979dd2b7250fe25b156cffb6b5e4a2547f9c"
+  },
+  "suppression_read_probe": {
+    "status": 500,
+    "data": "Phase 3 pipeline failed"
+  },
+  "completion_write_probe": {
+    "status": 500,
+    "data": "Phase 3 pipeline failed"
+  },
+  "followup_draft": {
+    "id": "d7e7bb48-8609-47d0-9910-67caa3efdfdf",
+    "created_at": "2026-11-23T15:11:00.000Z",
+    "updated_at": "2026-11-23T15:11:00.000Z",
+    "campaign_id": "d3a8da5e-73b3-4d8c-bbac-b8f21f41ca59",
+    "prospect_id": "5645ceae-4cb3-4d62-b1aa-d698809345cc",
+    "sequence_enrollment_id": "00b58692-8ed2-48e6-b2f8-d0403f292fe7",
+    "sequence_step": 2,
+    "subject": "Follow-up for Jordan",
+    "body_text": "QA follow-up for QA Combined Company\n\nMichael\nTeamtastic\n123 QA Street, Test City\nA promotional message from Teamtastic.\nIf this isn't relevant, reply no thanks and I won't follow up.",
+    "personalization_evidence": [
+      {
+        "signal_type": "sequence_followup",
+        "evidence": "Scheduled follow-up from sequence step 8cd2acf7-cc64-44eb-b670-c9f9ddbdd7c1."
+      }
+    ],
+    "status": "review",
+    "model": "deterministic-template",
+    "prompt_version": "sequence-followups-v2-data-driven",
+    "fingerprint": "17db3291917e432b666bbdf61e2f653df033c2d2ae0ee835346d14589fb2e4a4"
+  },
+  "reply": {
+    "id": "3650b637-f436-407c-b35e-f5ab20ec6f01",
+    "created_at": "2026-11-23T15:11:00.000Z",
+    "updated_at": "2026-11-23T15:11:00.000Z",
+    "prospect_id": "5645ceae-4cb3-4d62-b1aa-d698809345cc",
+    "direction": "inbound",
+    "message_type": "inbound_reply",
+    "provider": "gmail",
+    "provider_message_id": "qa-pricing",
+    "provider_thread_id": "qa-thread",
+    "header_message_id": null,
+    "in_reply_to": null,
+    "reference_headers": [],
+    "from_address": "jordan@qa-combined-90649b92.invalid",
+    "to_addresses": [
+      "qa@example.invalid"
+    ],
+    "cc_addresses": [],
+    "subject": "Re: Teamtastic",
+    "body_text": "Can you send pricing?",
+    "snippet": "Can you send pricing?",
+    "raw_headers": {
+      "from": "Jordan <jordan@qa-combined-90649b92.invalid>",
+      "to": "qa@example.invalid",
+      "cc": null,
+      "date": null,
+      "auto_submitted": null,
+      "precedence": null
+    },
+    "status": "received",
+    "classification": "pricing_request",
+    "classification_confidence": 0.82,
+    "classification_method": "regex",
+    "decision_reason": "pricing request language",
+    "received_at": "2026-11-23T15:11:00.000Z"
+  },
+  "optout": {
+    "id": "9de3b4c4-ff47-42d3-9007-3d50fbf1b7f6",
+    "created_at": "2026-11-23T15:11:00.000Z",
+    "updated_at": "2026-11-23T15:11:00.000Z",
+    "prospect_id": "5645ceae-4cb3-4d62-b1aa-d698809345cc",
+    "direction": "inbound",
+    "message_type": "inbound_reply",
+    "provider": "gmail",
+    "provider_message_id": "qa-optout",
+    "provider_thread_id": "qa-thread",
+    "header_message_id": null,
+    "in_reply_to": null,
+    "reference_headers": [],
+    "from_address": "jordan@qa-combined-90649b92.invalid",
+    "to_addresses": [
+      "qa@example.invalid"
+    ],
+    "cc_addresses": [],
+    "subject": "Re: Teamtastic",
+    "body_text": "Please unsubscribe me.",
+    "snippet": "Please unsubscribe me.",
+    "raw_headers": {
+      "from": "Jordan <jordan@qa-combined-90649b92.invalid>",
+      "to": "qa@example.invalid",
+      "cc": null,
+      "date": null,
+      "auto_submitted": null,
+      "precedence": null
+    },
+    "status": "received",
+    "classification": "unsubscribe",
+    "classification_confidence": 0.99,
+    "classification_method": "regex",
+    "decision_reason": "explicit opt-out language",
+    "received_at": "2026-11-23T15:11:00.000Z"
+  },
+  "organic": {
+    "opportunity": {
+      "id": "1adadd2c-f8c9-48eb-806e-46665dcc0ddb",
+      "created_at": "2026-11-23T15:11:00.000Z",
+      "updated_at": "2026-11-23T15:11:00.000Z",
+      "source_id": "b2556a30-46d5-4344-a070-01cf4105f3d6",
+      "external_id": "qa-organic-90649b92",
+      "source_url": "https://www.reddit.com/r/qa/comments/90649b92",
+      "title": "Planning virtual corporate holiday team building for 100 employees; need vendor budget ideas for November",
+      "excerpt": "Remote company event",
+      "author_display_name": null,
+      "community": null,
+      "published_at": "2026-11-23T15:11:00.000Z",
+      "persona": "corporate",
+      "intent_category": "corporate_event",
+      "intent_score": 100,
+      "score_reasons": [
+        "Seasonal event request",
+        "Virtual or distributed team",
+        "Corporate team-event intent",
+        "Active research language",
+        "Large-group signal",
+        "Timing signal",
+        "Commercial signal"
+      ],
+      "confidence": 0.95,
+      "status": "drafted",
+      "recommended_page": "/virtual-holiday-party-for-large-groups",
+      "fingerprint": "1c7a123c676cf6e07da6a862b533b85686df7cea09c528a8e964fdff2bcc8d4d",
+      "raw_data": {
+        "provider": "reddit-approved-api",
+        "query": "virtual corporate holiday event",
+        "audience": "corporate",
+        "automatic_publishing": false
+      },
+      "tracking_token": "7475b8da-60ab-4814-a3ba-cec05466743c"
+    },
+    "draft": {
+      "id": "0a620103-7d36-426f-a89c-693cf8491430",
+      "opportunity_id": "1adadd2c-f8c9-48eb-806e-46665dcc0ddb",
+      "body_text": "A useful way to narrow this down is to confirm the date, time zone, group size, and desired format first. For a 60-minute event, allow about 5 minutes for arrival, 45–50 minutes for hosted play, and 5 minutes for awards. We run these at Teamtastic; this planning page may help: https://www.teamtastic.events/virtual-holiday-party-for-large-groups?utm_source=organic_intent&utm_medium=helpful_response&utm_campaign=organic_intent_radar&utm_content=7475b8da-60ab-4814-a3ba-cec05466743c",
+      "tracked_url": "https://www.teamtastic.events/virtual-holiday-party-for-large-groups?utm_source=organic_intent&utm_medium=helpful_response&utm_campaign=organic_intent_radar&utm_content=7475b8da-60ab-4814-a3ba-cec05466743c",
+      "status": "review"
+    }
+  },
+  "providerCounts": {
+    "search": 1,
+    "enrichment": 1,
+    "news": 1,
+    "email": 1,
+    "gmail": 11,
+    "organic": 1
+  },
+  "records": {
+    "prospects": 1,
+    "drafts": 2,
+    "messages": 4
+  }
+}

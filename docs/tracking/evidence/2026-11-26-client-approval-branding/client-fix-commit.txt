@@ -1,0 +1,17 @@
+commit 55328e80bcabb5f9355fbce15b0fda935c440b1a
+Author:     Michael Glass <accendollc@gmail.com>
+AuthorDate: Thu Nov 26 12:47:19 2026 -0500
+Commit:     Michael Glass <accendollc@gmail.com>
+CommitDate: Thu Nov 26 12:47:19 2026 -0500
+
+    Handle client approval failures and branding upload races
+    
+    Show an explicit proposal-load error with retry. Prevent branding saves during logo upload and edits during save. Add focused recovery and pending-operation tests.
+    
+    Story: 24.1
+
+ src/components/client/ClientBrandingSettings.jsx   |  8 +++---
+ .../client/ClientBrandingSettings.test.jsx         | 31 ++++++++++++++++++++++
+ src/components/client/ClientExperienceApproval.jsx |  8 +++++-
+ .../client/ClientExperienceApproval.test.jsx       | 25 ++++++++++++++++-
+ 4 files changed, 67 insertions(+), 5 deletions(-)

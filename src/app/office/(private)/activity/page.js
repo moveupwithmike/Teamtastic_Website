@@ -8,13 +8,16 @@ export default async function ActivityFeedPage() {
   // eslint-disable-next-line react-hooks/purity
   const since = new Date(Date.now() - 24 * 60 * 60_000).toISOString();
   const [agentLogResult, sourceRunsResult, scoreHistoryResult] = await Promise.all([
-    db.from("agent_log").select("id,agent_name,action,outcome,decision,error,created_at,prospect_id,run_id")
-      .gte("created_at", since).order("created_at", { ascending: false }).limit(200),
-    db.from("source_runs").select("id,run_type,provider,status,records_scanned,records_created,records_updated,decision,error,started_at,completed_at,created_at")
-      .gte("created_at", since).order("created_at", { ascending: false }).limit(100),
-    db.from("prospect_score_history").select("prospect_id,score,reasons,scoring_version,created_at")
-      .gte("created_at", since).order("created_at", { ascending: false }).limit(100),
+    Promise.resolve(db.from("agent_log").select("id,agent_name,action,outcome,decision,error,created_at,prospect_id,run_id")
+      .gte("created_at", since).order("created_at", { ascending: false }).limit(200)).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("source_runs").select("id,run_type,provider,status,records_scanned,records_created,records_updated,decision,error,started_at,completed_at,created_at")
+      .gte("created_at", since).order("created_at", { ascending: false }).limit(100)).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("prospect_score_history").select("prospect_id,score,reasons,scoring_version,created_at")
+      .gte("created_at", since).order("created_at", { ascending: false }).limit(100)).catch(() => ({ data: null, error: true })),
   ]);
+  if ([agentLogResult, sourceRunsResult, scoreHistoryResult].some(result => result.error)) {
+    return <div role="alert"><h2 className="text-3xl font-bold">Activity could not be loaded</h2><p className="mt-2 text-slate-400">Refresh this page to try again. Recent work cannot be verified right now.</p></div>;
+  }
   const timeline = mergeActivityTimeline(
     agentLogResult.data || [],
     sourceRunsResult.data || [],

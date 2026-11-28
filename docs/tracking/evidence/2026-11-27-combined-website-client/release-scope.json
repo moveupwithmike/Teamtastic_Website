@@ -1,0 +1,20 @@
+{
+  "baseline_deployment": "dpl_6RSZmw5XgQxJ41X4MXjrXHHDrKdE",
+  "production_files": 2,
+  "test_files": 3,
+  "paths": [
+    "src/lib/server/office/proposals.js",
+    "src/app/api/stripe/proposal-checkout/route.js",
+    "src/lib/server/office/proposals.test.js",
+    "src/app/api/stripe/proposal-checkout/route.test.js",
+    "src/test/website-client-journey.test.js"
+  ],
+  "only_expected_src_changes": true,
+  "hashes": {
+    "src/lib/server/office/proposals.js": "a5f4839d798dcd792c2dcafd3966adc2836d0b3aedc709463d0bcb3ddd7fdd68",
+    "src/app/api/stripe/proposal-checkout/route.js": "7f7931cbde77b9dff0207871b3f3c6cb4fe8af68727cd5bda2af1cc3f7e8d16d",
+    "src/lib/server/office/proposals.test.js": "d02062eaaac273eee963ffff81bcbdb9fb54e8a08ec2c25d5b0b39b67029f8a4",
+    "src/app/api/stripe/proposal-checkout/route.test.js": "8039f40de9037ead5085517a9b3588173cc223d92010504b875b26323fcc87a2",
+    "src/test/website-client-journey.test.js": "29bd9a2cdb32a3c5e0aa4d353c870cf0efed1ac0b1378177d3123d3e2a6900be"
+  }
+}

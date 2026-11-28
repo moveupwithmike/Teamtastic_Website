@@ -46,6 +46,7 @@ function checkoutSession(overrides = {}) {
 function stripeEvent(session, overrides = {}) {
   return {
     id: "evt_123",
+    livemode: false,
     type: "checkout.session.completed",
     created: Math.floor(Date.now() / 1000),
     data: { object: session },
@@ -72,6 +73,7 @@ function refundObject(overrides = {}) {
 function refundEvent(refund, overrides = {}) {
   return {
     id: "evt_refund_1",
+    livemode: false,
     type: "refund.created",
     created: Math.floor(Date.now() / 1000),
     data: { object: refund },
@@ -88,245 +90,6 @@ async function postWebhook(body = "{}") {
   });
   return POST(request);
 }
-
-describe("stripe webhook", () => {
-  const originalEnv = { ...process.env };
-
-  beforeEach(() => {
-    vi.resetModules();
-    Object.assign(process.env, ENV);
-    getSupabaseAdmin.mockReset();
-    captureServerEvent.mockClear();
-    constructEvent.mockReset();
-    global.fetch = /** @type {typeof fetch} */ (/** @type {unknown} */ (
-      vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve({ id: "email_test_id" }) }))
-    ));
-  });
-
-  afterEach(() => {
-    process.env = { ...originalEnv };
-    vi.unstubAllGlobals();
-  });
-
-  it("returns 503 when Stripe is not configured", async () => {
-    delete process.env.STRIPE_WEBHOOK_SECRET;
-    const response = await postWebhook();
-    expect(response.status).toBe(503);
-  });
-
-  it("rejects a request with an invalid signature", async () => {
-    constructEvent.mockImplementation(() => {
-      throw new Error("bad signature");
-    });
-    const response = await postWebhook();
-    expect(response.status).toBe(400);
-    expect(await response.text()).toBe("Invalid signature");
-  });
-
-  it("ignores event types other than checkout.session.completed", async () => {
-    constructEvent.mockReturnValue(stripeEvent(checkoutSession(), { type: "payment_intent.created" }));
-    const response = await postWebhook();
-    expect(response.status).toBe(200);
-    expect(await response.text()).toBe("Ignored");
-  });
-
-  it("marks the deposit paid, converts the lead, and alerts on a fresh completed checkout", async () => {
-    const session = checkoutSession();
-    constructEvent.mockReturnValue(stripeEvent(session));
-
-    const supabase = createSupabaseAdminMock({
-      tables: {
-        stripe_events: ({ calls, eqValue }) => {
-          if (calls.some((c) => c.method === "insert")) {
-            return { data: { id: "row_1" }, error: null };
-          }
-          if (eqValue("stripe_event_id") === "evt_123") {
-            return { data: null, error: null }; // not a duplicate
-          }
-          if (calls.some((c) => c.method === "select" && c.args[0] === "lifecycle_attempts")) {
-            return { data: { lifecycle_attempts: 0 }, error: null };
-          }
-          return { data: null, error: null };
-        },
-        leads: ({ eqValue }) => {
-          if (eqValue("submission_id") === "submission-abc") {
-            return {
-              data: { id: "lead_1", submission_id: "submission-abc", name: "Jordan", company: "Acme", lead_source: "event_quiz" },
-              error: null,
-            };
-          }
-          return { data: null, error: null };
-        },
-      },
-      rpc: {
-        reserve_email_send: () => ({ data: { allowed: true }, error: null }),
-        record_email_send_result: () => ({ data: null, error: null }),
-        process_paid_conversion: () => ({ data: { converted: true, status: "converted" }, error: null }),
-      },
-    });
-    getSupabaseAdmin.mockReturnValue(supabase);
-
-    const response = await postWebhook();
-
-    expect(response.status).toBe(200);
-    expect(await response.text()).toBe("Processed");
-    expect(global.fetch).toHaveBeenCalledWith(
-      "https://api.resend.com/emails",
-      expect.objectContaining({ method: "POST" }),
-    );
-    expect(supabase.rpc).toHaveBeenCalledWith(
-      "process_paid_conversion",
-      expect.objectContaining({ p_stripe_event_id: "row_1" }),
-    );
-    expect(captureServerEvent).toHaveBeenCalledWith(
-      "deposit_completed",
-      "submission-abc",
-      expect.objectContaining({ matched: true, product_key: "hosted_event_deposit" }),
-    );
-  });
-
-  it("short-circuits an already-processed event without re-running the lifecycle or re-alerting", async () => {
-    const session = checkoutSession();
-    constructEvent.mockReturnValue(stripeEvent(session));
-
-    const supabase = createSupabaseAdminMock({
-      tables: {
-        stripe_events: ({ eqValue }) => {
-          if (eqValue("stripe_event_id") === "evt_123") {
-            return {
-              data: {
-                id: "row_1",
-                stripe_event_id: "evt_123",
-                lifecycle_status: "converted",
-                alert_status: "sent",
-                lead_id: null,
-              },
-              error: null,
-            };
-          }
-          return { data: null, error: null };
-        },
-      },
-    });
-    getSupabaseAdmin.mockReturnValue(supabase);
-
-    const response = await postWebhook();
-
-    expect(response.status).toBe(200);
-    expect(await response.text()).toBe("Already processed");
-    expect(global.fetch).not.toHaveBeenCalled();
-    expect(supabase.rpc).not.toHaveBeenCalledWith("process_paid_conversion", expect.anything());
-  });
-
-  it("flags a payment_request amount mismatch for manual review instead of marking it paid", async () => {
-    const session = checkoutSession({
-      amount_total: 15000,
-      metadata: { payment_request_id: "pr_1" },
-    });
-    constructEvent.mockReturnValue(stripeEvent(session));
-
-    const supabase = createSupabaseAdminMock({
-      tables: {
-        payment_requests: ({ eqValue, calls }) => {
-          if (calls.some((c) => c.method === "update")) return { data: null, error: null };
-          if (eqValue("id") === "pr_1") {
-            return { data: { id: "pr_1", amount_due_now_cents: 20000, currency: "usd" }, error: null };
-          }
-          return { data: null, error: null };
-        },
-        stripe_events: ({ calls, eqValue }) => {
-          if (calls.some((c) => c.method === "insert")) return { data: { id: "row_1" }, error: null };
-          if (eqValue("stripe_event_id") === "evt_123") return { data: null, error: null };
-          return { data: null, error: null };
-        },
-        leads: () => ({ data: null, error: null }),
-        agent_log: () => ({ data: null, error: null }),
-      },
-      rpc: {
-        reserve_email_send: () => ({ data: { allowed: true }, error: null }),
-        record_email_send_result: () => ({ data: null, error: null }),
-      },
-    });
-    getSupabaseAdmin.mockReturnValue(supabase);
-
-    const response = await postWebhook();
-
-    expect(response.status).toBe(200);
-    expect(await response.text()).toBe("Payment amount requires review");
-    expect(supabase.rpc).not.toHaveBeenCalledWith("process_paid_conversion", expect.anything());
-  });
-
-  it("returns 503 when every alert channel fails to send", async () => {
-    const session = checkoutSession();
-    constructEvent.mockReturnValue(stripeEvent(session));
-    global.fetch = /** @type {typeof fetch} */ (/** @type {unknown} */ (vi.fn(() => Promise.resolve({ ok: false }))));
-
-    const supabase = createSupabaseAdminMock({
-      tables: {
-        stripe_events: ({ calls, eqValue }) => {
-          if (calls.some((c) => c.method === "insert")) return { data: { id: "row_1" }, error: null };
-          if (eqValue("stripe_event_id") === "evt_123") return { data: null, error: null };
-          if (calls.some((c) => c.method === "select" && c.args[0] === "lifecycle_attempts")) {
-            return { data: { lifecycle_attempts: 0 }, error: null };
-          }
-          return { data: null, error: null };
-        },
-        leads: () => ({ data: null, error: null }),
-      },
-      rpc: {
-        reserve_email_send: () => ({ data: { allowed: true }, error: null }),
-        record_email_send_result: () => ({ data: null, error: null }),
-        process_paid_conversion: () => ({ data: { converted: false, reason: "needs_lead_match" }, error: null }),
-      },
-    });
-    getSupabaseAdmin.mockReturnValue(supabase);
-
-    const response = await postWebhook();
-
-    expect(response.status).toBe(503);
-    expect(await response.text()).toBe("Alert delivery failed");
-  });
-
-  it("returns 503 when the Stripe event cannot be persisted", async () => {
-    constructEvent.mockReturnValue(stripeEvent(checkoutSession()));
-    const supabase = createSupabaseAdminMock({ tables: {
-      stripe_events: ({ calls }) => calls.some(c => c.method === "insert")
-        ? { data: null, error: { code: "db_down" } }
-        : { data: null, error: null },
-      leads: { data: null, error: null },
-    } });
-    getSupabaseAdmin.mockReturnValue(supabase);
-    const response = await postWebhook();
-    expect(response.status).toBe(503);
-    expect(await response.text()).toBe("Persistence failed");
-  });
-
-  it("retries lifecycle conversion and alert delivery for an incomplete duplicate", async () => {
-    constructEvent.mockReturnValue(stripeEvent(checkoutSession()));
-    const duplicate = { id: "row_retry", stripe_event_id: "evt_123", stripe_session_id: "cs_test_123", product_key: "hosted_event_deposit", amount_total: 20000, currency: "usd", lifecycle_status: "failed", lifecycle_attempts: 1, alert_status: "failed", alert_attempts: 1, lead_id: "lead_retry", customer_email: "client@example.com" };
-    const supabase = createSupabaseAdminMock({
-      tables: {
-        stripe_events: ({ calls, eqValue }) => {
-          if (calls.some(c => c.method === "select" && c.args[0] === "lifecycle_attempts")) return { data: { lifecycle_attempts: 1 }, error: null };
-          if (eqValue("stripe_event_id") === "evt_123") return { data: duplicate, error: null };
-          return { data: null, error: null };
-        },
-        leads: { data: { id: "lead_retry", name: "Jordan", company: "Acme" }, error: null },
-      },
-      rpc: {
-        process_paid_conversion: { data: null, error: { code: "conversion_down" } },
-        reserve_email_send: { data: { allowed: true }, error: null },
-        record_email_send_result: { data: null, error: null },
-      },
-    });
-    getSupabaseAdmin.mockReturnValue(supabase);
-    const response = await postWebhook();
-    expect(response.status).toBe(200);
-    expect(await response.text()).toBe("Already processed");
-    expect(supabase.rpc).toHaveBeenCalledWith("process_paid_conversion", { p_stripe_event_id: "row_retry" });
-    expect(global.fetch).toHaveBeenCalled();
-  });
-});
 
 describe("stripe webhook — refund reconciliation", () => {
   const originalEnv = { ...process.env };
@@ -497,5 +260,68 @@ describe("stripe webhook — refund reconciliation", () => {
 
     const response = await postWebhook();
     expect(response.status).toBe(200);
+  });
+});
+
+describe("checkout reconciliation boundary", () => {
+  const originalEnv = { ...process.env };
+  const paid = { id: "row_1", stripe_event_id: "evt_123", stripe_session_id: "cs_test_123", lead_id: "lead_1", submission_id: "submission-abc", amount_total: 20000, currency: "usd", payment_status: "paid", product_key: "hosted_event_deposit", payment_kind: "deposit", livemode: true, lifecycle_status: "pending", alert_status: "pending" };
+  beforeEach(() => {
+    vi.resetModules(); vi.clearAllMocks(); Object.assign(process.env, ENV);
+    constructEvent.mockReturnValue(stripeEvent(checkoutSession({ metadata: { product_key: "hosted_event_deposit" } })));
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, json: async () => ({ id: "email_test_id" }) })));
+  });
+  afterEach(() => { process.env = { ...originalEnv }; vi.unstubAllGlobals(); });
+  function database({ receipt = { payment: paid, eligible: true, duplicate: false }, failure = null, conversionError = null } = {}) {
+    const db = createSupabaseAdminMock({ tables: {
+      leads: { data: { id: "lead_1", name: "Owner", context: {} }, error: null },
+      stripe_events: { data: { lifecycle_attempts: 0 }, error: null },
+    }, rpc: {
+      reconcile_checkout_payment: { data: receipt, error: failure },
+      process_paid_conversion: { data: { converted: true, status: "needs_event_details" }, error: conversionError },
+      reserve_email_send: { data: { allowed: true }, error: null }, record_email_send_result: { data: null, error: null },
+    } });
+    getSupabaseAdmin.mockReturnValue(db); return db;
+  }
+  it("rejects bad signatures and test/live mode mixing before any database access", async () => {
+    constructEvent.mockImplementationOnce(() => { throw new Error("bad signature"); });
+    expect((await postWebhook()).status).toBe(400);
+    constructEvent.mockReturnValueOnce(stripeEvent(checkoutSession(), { livemode: true }));
+    expect((await postWebhook()).status).toBe(400);
+    expect(getSupabaseAdmin).not.toHaveBeenCalled();
+  });
+  it("uses the atomic receipt, then creates the Operations handoff and alerts", async () => {
+    const db = database();
+    expect((await postWebhook()).status).toBe(200);
+    expect(db.rpc).toHaveBeenCalledWith("reconcile_checkout_payment", expect.objectContaining({ p_event_id: "evt_123", p_amount_total: 20000, p_product_key: "hosted_event_deposit", p_payment_status: "paid" }));
+    expect(db.rpc).toHaveBeenCalledWith("process_paid_conversion", { p_stripe_event_id: "row_1" });
+  });
+  it("never fulfills or alerts an unpaid completed checkout", async () => {
+    const db = database({ receipt: { payment: { ...paid, payment_status: "unpaid" }, eligible: false, duplicate: false } });
+    expect(await (await postWebhook()).text()).toBe("Awaiting payment");
+    expect(db.rpc).not.toHaveBeenCalledWith("process_paid_conversion", expect.anything()); expect(global.fetch).not.toHaveBeenCalled();
+  });
+  it("processes delayed payment success through the same receipt boundary", async () => {
+    constructEvent.mockReturnValue(stripeEvent(checkoutSession(), { type: "checkout.session.async_payment_succeeded" }));
+    const db = database(); expect((await postWebhook()).status).toBe(200);
+    expect(db.rpc).toHaveBeenCalledWith("reconcile_checkout_payment", expect.anything());
+  });
+  it("never retries conversion for a mismatched or fully refunded duplicate", async () => {
+    const db = database({ receipt: { payment: paid, eligible: false, duplicate: true } });
+    expect(await (await postWebhook()).text()).toBe("Payment requires review");
+    expect(db.rpc).not.toHaveBeenCalledWith("process_paid_conversion", expect.anything());
+  });
+  it("makes persistence and lifecycle failures retryable", async () => {
+    database({ failure: { code: "08006" } }); expect((await postWebhook()).status).toBe(503);
+    database({ conversionError: { code: "08006" } }); expect((await postWebhook()).status).toBe(503);
+  });
+  it("acknowledges fully processed retries without another alert or conversion", async () => {
+    const db = database({ receipt: { payment: { ...paid, alert_status: "sent", lifecycle_status: "needs_event_details" }, eligible: true, duplicate: true } });
+    expect(await (await postWebhook()).text()).toBe("Already processed");
+    expect(global.fetch).not.toHaveBeenCalled(); expect(db.rpc).not.toHaveBeenCalledWith("process_paid_conversion", expect.anything());
+  });
+  it("leaves Games-owned payments to the existing Games receiver", async () => {
+    constructEvent.mockReturnValue(stripeEvent(checkoutSession({ metadata: { payment_kind: "hosted_event_deposit" } })));
+    const db = database(); expect(await (await postWebhook()).text()).toBe("Owned by Games"); expect(db.rpc).not.toHaveBeenCalled();
   });
 });

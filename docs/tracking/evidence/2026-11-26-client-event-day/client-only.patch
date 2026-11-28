@@ -1,0 +1,148 @@
+commit 5f60d0f70aad5664f381abf6168b1754fdd787a6
+Author:     Michael Glass <accendollc@gmail.com>
+AuthorDate: Thu Nov 26 21:00:32 2026 -0500
+Commit:     Michael Glass <accendollc@gmail.com>
+CommitDate: Thu Nov 26 21:00:32 2026 -0500
+
+    Repair client event-day selection and handoff recovery
+    
+    Story: 24.1
+
+diff --git a/src/components/client/ClientDayOfEventView.jsx b/src/components/client/ClientDayOfEventView.jsx
+index cda5f0143..3e044185f 100644
+--- a/src/components/client/ClientDayOfEventView.jsx
++++ b/src/components/client/ClientDayOfEventView.jsx
+@@ -3,16 +3,24 @@ import { ArrowRight, CalendarClock, Clipboard, ExternalLink, LayoutDashboard } f
+ import { toast } from 'sonner';
+ import { getBaseUrl } from '@/utils/helpers';
+ import { buildJoinUrl } from './attendeeImport';
++import { eventTimeZone } from './portalEventDetails';
+ import { Button } from '@/components/ui/button';
+ import { Card, CardContent } from '@/components/ui/card';
+ 
+ export default function ClientDayOfEventView({ event, client, timeZone, onViewFullPortal, children }) {
+-  const joinUrl = buildJoinUrl(event, getBaseUrl());
+-  const canJoin = !!joinUrl && ['lobby','active','paused'].includes(event.status);
+-  const eventTime = new Intl.DateTimeFormat(undefined, { timeZone, hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(new Date(event.scheduled_start_time));
++  const playerCode = typeof event.code === 'string' ? event.code.trim() : '';
++  const joinUrl = playerCode ? buildJoinUrl({ ...event, code: playerCode }, getBaseUrl()) : '';
++  const isOpen = !event.archived_at && ['lobby','active','paused'].includes(event.status);
++  const canJoin = !!joinUrl && isOpen;
++  const eventTime = event.scheduled_start_time && Number.isFinite(Date.parse(event.scheduled_start_time))
++    ? new Intl.DateTimeFormat(undefined, { timeZone: eventTimeZone(event, timeZone), hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(new Date(event.scheduled_start_time)) : null;
+   const copyJoinLink = async () => {
+-    await navigator.clipboard.writeText(joinUrl);
+-    toast.success('Join link copied');
++    try {
++      await navigator.clipboard.writeText(joinUrl);
++      toast.success('Join link copied');
++    } catch {
++      toast.error('Could not copy the link. Please try again.');
++    }
+   };
+ 
+   return <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-950 via-purple-950 to-slate-900 p-5 text-white">
+@@ -20,12 +28,12 @@ export default function ClientDayOfEventView({ event, client, timeZone, onViewFu
+       <div><p className="mb-2 text-sm font-semibold uppercase tracking-[0.25em] text-purple-300">{client?.name} · Event day</p><h1 className="text-4xl font-black sm:text-6xl">{event.title || 'Teamtastic Event'}</h1></div>
+       <Card className="border-purple-400/40 bg-slate-900/90 shadow-2xl shadow-purple-950/40">
+         <CardContent className="space-y-6 p-6 sm:p-10">
+-          <div className="flex items-center justify-center gap-2 text-xl text-slate-200"><CalendarClock className="h-6 w-6 text-purple-400" />Today at {eventTime}</div>
++          <div className="flex items-center justify-center gap-2 text-xl text-slate-200"><CalendarClock className="h-6 w-6 text-purple-400" />{eventTime ? `Today at ${eventTime}` : 'Event time to be confirmed'}</div>
+           {canJoin ? <>
+             <Button asChild className="h-16 w-full bg-purple-600 text-xl font-bold hover:bg-purple-700"><a href={joinUrl}><ArrowRight className="mr-3 h-6 w-6" />Join the event</a></Button>
+-            <div className="rounded-lg bg-slate-800 p-4"><p className="text-sm text-slate-400">Player join code</p><p className="mt-1 font-mono text-3xl font-black tracking-[0.2em] text-white">{event.code}</p></div>
++            <div className="rounded-lg bg-slate-800 p-4"><p className="text-sm text-slate-400">Player join code</p><p className="mt-1 font-mono text-3xl font-black tracking-[0.2em] text-white">{playerCode}</p></div>
+             <div className="flex flex-wrap justify-center gap-2"><Button variant="outline" onClick={copyJoinLink} className="border-slate-600 text-white"><Clipboard className="mr-2 h-4 w-4" />Copy join link</Button><Button asChild variant="outline" className="border-slate-600 text-white"><a href={joinUrl} target="_blank" rel="noreferrer"><ExternalLink className="mr-2 h-4 w-4" />Open in new tab</a></Button></div>
+-          </> : <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-5 text-amber-200">Your event is scheduled for today. The join link will appear here once the event is opened.</div>}
++          </> : <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-5 text-amber-200">{isOpen ? 'Your event is open, but the player join link is unavailable. Contact Teamtastic for help.' : event.status === 'draft' ? 'This draft is not a confirmed booking. View the full client portal for next steps.' : 'Your event is scheduled for today. The join link will appear here once the event is opened.'}</div>}
+         </CardContent>
+       </Card>
+       {children}
+diff --git a/src/components/client/ClientDayOfEventView.test.jsx b/src/components/client/ClientDayOfEventView.test.jsx
+index c5d3b4e41..74915dcb2 100644
+--- a/src/components/client/ClientDayOfEventView.test.jsx
++++ b/src/components/client/ClientDayOfEventView.test.jsx
+@@ -5,13 +5,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
+ import ClientDayOfEventView from './ClientDayOfEventView';
+ import { toast } from 'sonner';
+ 
+-vi.mock('sonner', () => ({ toast: { success: vi.fn() } }));
++vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+ 
+ const event = { id: 'e1', title: 'Summer Social', status: 'lobby', code: 'PLAY42', scheduled_start_time: '2099-08-08T19:00:00Z' };
+ 
+ describe('ClientDayOfEventView', () => {
+   const writeText = vi.fn();
+   beforeEach(() => {
++    vi.clearAllMocks();
+     writeText.mockReset().mockResolvedValue(undefined);
+     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+   });
+@@ -34,7 +35,7 @@ describe('ClientDayOfEventView', () => {
+   it('does not expose join access while the event remains a draft', () => {
+     render(<ClientDayOfEventView event={{ ...event, title: '', status: 'draft', code: null }} client={null} timeZone="UTC" onViewFullPortal={() => {}} />);
+     expect(screen.getByText('Teamtastic Event')).toBeInTheDocument();
+-    expect(screen.getByText(/once the event is opened/i)).toBeInTheDocument();
++    expect(screen.getByText(/draft is not a confirmed booking/i)).toBeInTheDocument();
+     expect(screen.queryByRole('link', { name: /join the event/i })).not.toBeInTheDocument();
+   });
+ });
+@@ -44,3 +45,23 @@ it('waits for lobby opening on a scheduled event and retains payment/next-step c
+  expect(screen.queryByRole('link',{name:'Join the event'})).not.toBeInTheDocument();
+  expect(screen.getByText(/Deposit received/)).toBeInTheDocument();
+ });
++
++it('handles blocked clipboard access without reporting success',async()=>{
++ const user=userEvent.setup();const writeText=vi.fn().mockRejectedValue(new Error('NotAllowedError'));
++ Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText}});
++ render(<ClientDayOfEventView event={event} timeZone="UTC" onViewFullPortal={vi.fn()}/>);
++ await user.click(screen.getByRole('button',{name:'Copy join link'}));
++ expect(toast.error).toHaveBeenCalledWith('Could not copy the link. Please try again.');
++ expect(toast.success).not.toHaveBeenCalled();
++});
++it('reports a missing player code for an open event without falling back to host access',()=>{
++ render(<ClientDayOfEventView event={{...event,code:'   ',host_code:'PRIVATE-HOST'}} timeZone="UTC" onViewFullPortal={vi.fn()}/>);
++ expect(screen.queryByRole('link',{name:'Join the event'})).not.toBeInTheDocument();
++ expect(screen.getByText(/player join link is unavailable/i)).toBeInTheDocument();
++ expect(screen.queryByText('PRIVATE-HOST')).not.toBeInTheDocument();
++});
++it('tolerates an invalid date and timezone without breaking access to the full portal',()=>{
++ render(<ClientDayOfEventView event={{...event,status:'scheduled',scheduled_start_time:'bad'}} timeZone="Invalid/Zone" onViewFullPortal={vi.fn()}/>);
++ expect(screen.getByText('Event time to be confirmed')).toBeInTheDocument();
++ expect(screen.getByRole('button',{name:'View full client portal'})).toBeInTheDocument();
++});
+diff --git a/src/components/client/dayOfEvent.js b/src/components/client/dayOfEvent.js
+index 68bf91d82..21ea411aa 100644
+--- a/src/components/client/dayOfEvent.js
++++ b/src/components/client/dayOfEvent.js
+@@ -22,7 +22,7 @@ export function clientTimeZone(client) {
+ 
+ export function findDayOfEvents(events = [], timeZone = 'UTC', now = new Date()) {
+   return events
+-    .filter(event => event.scheduled_start_time && Number.isFinite(Date.parse(event.scheduled_start_time)) && !['completed', 'cancelled'].includes(event.status))
++    .filter(event => event.scheduled_start_time && Number.isFinite(Date.parse(event.scheduled_start_time)) && !event.archived_at && ['scheduled', 'lobby', 'active', 'paused'].includes(event.status))
+     .filter(event => dateKey(new Date(event.scheduled_start_time), eventTimeZone(event,timeZone)) === dateKey(now,eventTimeZone(event,timeZone)))
+-    .sort((a, b) => new Date(a.scheduled_start_time) - new Date(b.scheduled_start_time));
++    .sort((a, b) => Number(['lobby', 'active', 'paused'].includes(b.status)) - Number(['lobby', 'active', 'paused'].includes(a.status)) || new Date(a.scheduled_start_time) - new Date(b.scheduled_start_time));
+ }
+diff --git a/src/components/client/dayOfEvent.test.js b/src/components/client/dayOfEvent.test.js
+index 4a7db121f..e7487a481 100644
+--- a/src/components/client/dayOfEvent.test.js
++++ b/src/components/client/dayOfEvent.test.js
+@@ -21,3 +21,16 @@ describe('day-of event selection', () => {
+     expect(clientTimeZone()).toBe('UTC');
+   });
+ });
++
++it('keeps drafts, archived and unknown-status records out of the event-day takeover', () => {
++ const now=new Date('2030-12-16T16:00:00Z');
++ const events=['draft','cancelled','completed','unknown'].map((status,i)=>({id:String(i),status,scheduled_start_time:now.toISOString()}));
++ events.push({id:'archived',status:'scheduled',archived_at:now.toISOString(),scheduled_start_time:now.toISOString()});
++ expect(findDayOfEvents(events,'UTC',now)).toEqual([]);
++});
++it('prioritizes an event already open over an earlier unopened event in the event timezone',()=>{
++ const now=new Date('2030-12-17T02:00:00Z');
++ const events=[{id:'waiting',status:'scheduled',scheduled_start_time:'2030-12-16T15:00:00Z',event_timezone:'America/New_York'},
++ {id:'open',status:'active',scheduled_start_time:'2030-12-17T01:00:00Z',event_timezone:'America/New_York'}];
++ expect(findDayOfEvents(events,'UTC',now).map(e=>e.id)).toEqual(['open','waiting']);
++});

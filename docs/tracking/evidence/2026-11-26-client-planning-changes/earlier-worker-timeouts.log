@@ -1,0 +1,126 @@
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+[vitest-pool]: Timeout terminating forks worker for test files /private/tmp/eddy-client-recap-main/src/components/client/ClientCommunications.test.jsx.
+(node:55953) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ src/components/client/ClientProposalCard.test.jsx (2 tests | 1 failed) 7645ms
+   × does not offer checkout for a paid proposal even if its old proposal status still says sent 1965ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/client/ClientProposalCard.test.jsx > does not offer checkout for a paid proposal even if its old proposal status still says sent
+TestingLibraryElementError: Unable to find an element with the text: Holiday games. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<p[39m
+      [33mclass[39m=[32m"text-slate-400"[39m
+    [36m>[39m
+      [0mLoading proposals…[0m
+    [36m</p>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<p[39m
+      [33mclass[39m=[32m"text-slate-400"[39m
+    [36m>[39m
+      [0mLoading proposals…[0m
+    [36m</p>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/components/client/ClientProposalCard.test.jsx:10:266
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 6 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files /private/tmp/eddy-client-recap-main/src/components/client/CalendarSlotPicker.test.jsx.
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3532:94
+ ❯ runNextTicks node:internal/process/task_queues:65:5
+ ❯ listOnTimeout node:internal/timers:644:9
+ ❯ processTimers node:internal/timers:618:7
+ ❯ Pool.schedule ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3532:5
+
+Caused by: Error: [vitest-pool-runner]: Timeout waiting for worker to respond
+ ❯ Timeout.<anonymous> ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3108:58
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files /private/tmp/eddy-client-recap-main/src/pages/ClientPortal.test.jsx.
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3532:94
+ ❯ Pool.schedule ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3532:5
+
+Caused by: Error: [vitest-pool-runner]: Timeout waiting for worker to respond
+ ❯ Timeout.<anonymous> ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3108:58
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files /private/tmp/eddy-client-recap-main/src/components/client/ClientCommunications.test.jsx.
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3532:94
+ ❯ Pool.schedule ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3532:5
+
+Caused by: Error: [vitest-pool-runner]: Timeout waiting for worker to respond
+ ❯ Timeout.<anonymous> ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3108:58
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files /private/tmp/eddy-client-recap-main/src/components/client/BookingManagementDialog.test.jsx.
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3532:94
+ ❯ runNextTicks node:internal/process/task_queues:65:5
+ ❯ processTimers node:internal/timers:615:9
+ ❯ Pool.schedule ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3532:5
+
+Caused by: Error: [vitest-pool-runner]: Timeout waiting for worker to respond
+ ❯ Timeout.<anonymous> ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3108:58
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files /private/tmp/eddy-client-recap-main/src/components/client/ClientPlanningCalendar.test.jsx.
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3532:94
+ ❯ Pool.schedule ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3532:5
+
+Caused by: Error: [vitest-pool-runner]: Timeout waiting for worker to respond
+ ❯ Timeout.<anonymous> ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3108:58
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files /private/tmp/eddy-client-recap-main/src/components/client/ClientEventRecap.test.jsx.
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3532:94
+ ❯ Pool.schedule ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3532:5
+
+Caused by: Error: [vitest-pool-runner]: Timeout waiting for worker to respond
+ ❯ Timeout.<anonymous> ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3108:58
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed | 39 passed (40)
+      Tests  1 failed | 196 passed (197)
+     Errors  6 errors
+   Start at  23:45:17
+   Duration  458.22s (transform 24.78s, setup 55.21s, import 141.31s, tests 52.78s, environment 189.31s)
+

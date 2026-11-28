@@ -1,15 +1,20 @@
 import Link from "next/link";
+import OutreachEvidence from "./campaigns/outreach-evidence";
+import { loadDailyActionQueue } from "@/lib/server/office/action-queue";
 import { getOfficeDb } from "@/lib/server/office-auth";
 import { officeErrorMessage } from "@/lib/server/office-errors";
 import { dateInTimeZone, zonedDayRangeUtc } from "@/lib/server/booking-time";
 import { Card, Empty, KpiTile, ProspectLink, formatDate, formatMoney, inputClass, buttonClass } from "../office-ui";
 import { HOT_INTENTS, HOT_MIN_CONFIDENCE, ageBucketForDate } from "@/lib/server/office/hot-lead";
 import { approveAndSendProposal, createProposal, reconcileProposalSend, recordCallOutcome, reviewOutreachDraft } from "../actions";
-import { loadLiveRecordFilter } from "@/lib/server/office/live-records";
+import { createLiveRecordFilter, loadLiveRecordFilter } from "@/lib/server/office/live-records";
 
 export default async function OfficeDashboard({ searchParams }) {
   const params = await searchParams;
   const db = (await getOfficeDb()).db;
+  const [actionQueue, mailboxResult] = await Promise.all([
+    loadDailyActionQueue(db).catch(() => ({ready:false,items:[]})), Promise.resolve(db.from("mailbox_sync_state").select("mailbox,status,last_synced_at")).catch(() => ({data:null,error:true})),
+  ]);
   const nowDate = new Date();
   const now = nowDate.toISOString();
   const sevenDaysAgo = new Date(nowDate.getTime() - 7 * 86400000).toISOString();
@@ -18,29 +23,34 @@ export default async function OfficeDashboard({ searchParams }) {
   const [todayStart, todayEnd] = zonedDayRangeUtc(easternDate, "America/New_York").map((date) => date.toISOString());
 
   const [repliesResult, overdueResult, callsResult, failuresResult, postCallsResult, draftsResult, proposalDealsResult, proposalsResult, proposalConfigResult, proposalCounterResult, liveRecords] = await Promise.all([
-    db.from("messages").select("id,prospect_id,subject,body_text,received_at,from_address,classification,classification_confidence").eq("direction", "inbound").in("classification", HOT_INTENTS).gte("classification_confidence", HOT_MIN_CONFIDENCE).gte("received_at", sevenDaysAgo).order("received_at", { ascending: false }).limit(20),
-    db.from("deals").select("id,prospect_id,title,stage,expected_value,currency,next_action,next_action_due_at,created_at").eq("outcome", "open").lt("next_action_due_at", now).order("next_action_due_at").limit(30),
-    db.from("bookings").select("id,prospect_id,name,email,company,starts_at,ends_at,zoom_join_url,status,created_at").eq("status", "confirmed").gte("starts_at", todayStart).lt("starts_at", todayEnd).order("starts_at"),
-    db.from("agent_log").select("id,agent_name,action,outcome,error,decision,created_at,prospect_id").in("outcome", ["failed", "blocked", "escalated"]).gte("created_at", sevenDaysAgo).order("created_at", { ascending: false }).limit(30),
-    db.from("bookings").select("id,prospect_id,name,email,company,starts_at,ends_at,status,created_at").eq("status", "confirmed").lte("ends_at", now).order("ends_at", { ascending: false }).limit(20),
-    db.from("outreach_drafts").select("id,prospect_id,subject,body_text,status,personalization_evidence,sequence_step,created_at").in("status", ["draft", "review"]).order("created_at").limit(50),
-    db.from("deals").select("id,prospect_id,title,stage,expected_value,currency,package_name,budget_amount,created_at").eq("outcome", "open").in("stage", ["proposal_needed", "call_completed"]).order("updated_at", { ascending: false }).limit(30),
-    db.from("proposals").select("id,deal_id,prospect_id,recipient_email,package_name,price,currency,expires_on,subject,body_text,status,last_error,created_at").in("status", ["draft", "approved", "failed", "send_failed", "reconcile_required"]).order("created_at", { ascending: false }).limit(30),
-    db.from("system_config").select("proposal_email_enabled,daily_proposal_cap").eq("id", true).single(),
-    db.from("email_send_counters").select("reserved_count,sent_count,failed_count").eq("send_date", now.slice(0, 10)).eq("message_type", "proposal").maybeSingle(),
-    loadLiveRecordFilter(db, ["prospect", "deal", "booking"]),
+    Promise.resolve(db.from("messages").select("id,prospect_id,subject,body_text,received_at,from_address,classification,classification_confidence").eq("direction", "inbound").in("classification", HOT_INTENTS).gte("classification_confidence", HOT_MIN_CONFIDENCE).gte("received_at", sevenDaysAgo).order("received_at", { ascending: false }).limit(20)).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("deals").select("id,prospect_id,title,stage,expected_value,currency,next_action,next_action_due_at,created_at").eq("outcome", "open").lt("next_action_due_at", now).order("next_action_due_at").limit(30)).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("bookings").select("id,prospect_id,name,email,company,starts_at,ends_at,zoom_join_url,status,created_at").eq("status", "confirmed").gte("starts_at", todayStart).lt("starts_at", todayEnd).order("starts_at")).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("agent_log").select("id,agent_name,action,outcome,error,decision,created_at,prospect_id").in("outcome", ["failed", "blocked", "escalated"]).gte("created_at", sevenDaysAgo).order("created_at", { ascending: false }).limit(30)).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("bookings").select("id,prospect_id,name,email,company,starts_at,ends_at,status,created_at").eq("status", "confirmed").lte("ends_at", now).order("ends_at", { ascending: false }).limit(20)).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("outreach_drafts").select("id,prospect_id,subject,body_text,status,personalization_evidence,sequence_step,created_at").in("status", ["draft", "review"]).order("created_at").limit(50)).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("deals").select("id,prospect_id,title,stage,expected_value,currency,package_name,budget_amount,created_at").eq("outcome", "open").in("stage", ["proposal_needed", "call_completed"]).order("updated_at", { ascending: false }).limit(30)).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("proposals").select("id,deal_id,prospect_id,recipient_email,package_name,price,currency,expires_on,subject,body_text,status,last_error,created_at").in("status", ["draft", "approved", "failed", "send_failed", "reconcile_required"]).order("created_at", { ascending: false }).limit(30)).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("system_config").select("proposal_email_enabled,daily_proposal_cap").eq("id", true).single()).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("email_send_counters").select("reserved_count,sent_count,failed_count").eq("send_date", now.slice(0, 10)).eq("message_type", "proposal").maybeSingle()).catch(() => ({ data: null, error: true })),
+    loadLiveRecordFilter(db, ["prospect", "deal", "booking"]).catch(() => createLiveRecordFilter({ ready: false })),
   ]);
+
+  if (!actionQueue.ready || !liveRecords.ready || mailboxResult.error || [repliesResult, overdueResult, callsResult, failuresResult, postCallsResult, draftsResult, proposalDealsResult, proposalsResult, proposalConfigResult, proposalCounterResult].some(result => result.error)) {
+    return <div role="alert"><h2 className="text-3xl font-bold">Daily work data unavailable</h2><p className="mt-2 text-slate-400">Refresh this page to try again. Pending replies, calls and approvals cannot be verified right now.</p></div>;
+  }
 
   const prospectIds = [...new Set([
     ...(repliesResult.data || []), ...(overdueResult.data || []), ...(callsResult.data || []), ...(failuresResult.data || []),
     ...(postCallsResult.data || []), ...(draftsResult.data || []), ...(proposalDealsResult.data || []), ...(proposalsResult.data || []),
   ].map((row) => row.prospect_id).filter(Boolean))];
-  const { data: prospects = [] } = prospectIds.length
-    ? await db.from("prospects").select("id,full_name,email,status,source").in("id", prospectIds)
+  const { data: prospects = [], error: prospectsError } = prospectIds.length
+    ? await Promise.resolve(db.from("prospects").select("id,full_name,email,status,source").in("id", prospectIds)).catch(() => ({data:null,error:true}))
     : { data: [] };
-  const { data: linkedLeads = [] } = prospectIds.length
-    ? await db.from("leads").select("prospect_id,context").in("prospect_id", prospectIds)
+  const { data: linkedLeads = [], error: linkedLeadsError } = prospectIds.length
+    ? await Promise.resolve(db.from("leads").select("prospect_id,context").in("prospect_id", prospectIds)).catch(() => ({data:null,error:true}))
     : { data: [] };
+  if (prospectsError || linkedLeadsError) return <div role="alert"><h2 className="text-3xl font-bold">Daily work data unavailable</h2><p className="mt-2 text-slate-400">Refresh this page to try again. Customer details cannot be verified right now.</p></div>;
   const people = new Map(prospects.map((p) => [p.id, p]));
   const syntheticProspectIds = new Set(linkedLeads.filter((lead) => lead.context?.synthetic_test === true).map((lead) => lead.prospect_id));
   const isLiveProspectActivity = (prospectId, createdAt) => !syntheticProspectIds.has(prospectId) && liveRecords.isLiveId("prospect", prospectId, createdAt);
@@ -85,6 +95,16 @@ export default async function OfficeDashboard({ searchParams }) {
         <div className="mt-2 flex items-start justify-between gap-4"><div><h3 className="text-xl font-bold text-white">{focus.title}</h3><p className="mt-1 text-sm text-slate-300">{focus.detail}</p></div><span aria-hidden="true" className="text-xl">→</span></div>
       </Link>
 
+      <Card title="Daily action queue" count={actionQueue.items.length}>
+        <p className="mb-4 text-sm text-slate-400">{mailboxResult.error || !mailboxResult.data?.length ? "Gmail connection status is unavailable." : mailboxResult.data.map(mailbox => `${mailbox.mailbox}: ${mailbox.status}${mailbox.last_synced_at ? ` · last synced ${formatDate(mailbox.last_synced_at)}` : " · initial sync pending"}`).join("; ")}</p>
+        {!actionQueue.ready ? <p role="alert" className="text-amber-300">The action queue is unavailable. Check the connection before treating this as an empty queue.</p>
+          : !actionQueue.items.length ? <Empty>No open customer actions.</Empty>
+          : <ol className="space-y-3">{actionQueue.items.map(item => <li key={`${item.kind}:${item.id}`} className="rounded-xl bg-white/[0.03] p-4">
+            <p className="font-semibold">{item.title}</p><p className="mt-1 text-sm text-slate-400">{item.priority} · {formatDate(item.due_at)}</p>
+            <p className="mt-1 text-sm text-slate-300">{item.description}</p>
+            {item.prospect_id && <Link className="mt-2 inline-block text-purple-300" href={`/office/prospects/${item.prospect_id}`}>Open customer conversation</Link>}
+          </li>)}</ol>}
+      </Card>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <KpiTile label="Hot replies" value={replies.length} href="#hot-replies" tone={replies.length ? "green" : "purple"} detail="High-intent customer messages" />
         <KpiTile label="Overdue actions" value={overdue.length} href="#overdue-deals" tone={overdue.length ? "red" : "purple"} detail="Open deals past their next step" />
@@ -126,8 +146,8 @@ export default async function OfficeDashboard({ searchParams }) {
         </form>)}</div>}
       </Card>
 
-      <Card title="Outreach drafts awaiting review" count={drafts.length}>
-        {!drafts.length ? <Empty>No outreach drafts are waiting.</Empty> : <div className="space-y-4">{drafts.map((draft) => { const person = people.get(draft.prospect_id); return <form action={reviewOutreachDraft} key={draft.id} className="rounded-xl bg-white/[0.03] p-4"><input type="hidden" name="id" value={draft.id} /><div className="flex flex-wrap items-center gap-2"><ProspectLink id={draft.prospect_id} name={person?.full_name} email={person?.email} />{draft.sequence_step > 1 && <span className="rounded-full bg-purple-500/15 px-2 py-0.5 text-xs font-semibold text-purple-300">Follow-up #{draft.sequence_step}</span>}</div><label className="mt-3 block text-sm">Subject<input name="subject" defaultValue={draft.subject} required className={inputClass} /></label><label className="mt-3 block text-sm">Email<textarea name="body_text" defaultValue={draft.body_text} required rows={9} className={inputClass} /></label><label className="mt-3 block text-sm">Review notes<input name="notes" className={inputClass} /></label><div className="mt-3 flex gap-3"><button name="decision" value="approve" className={buttonClass}>Approve</button><button name="decision" value="reject" className="rounded-lg border border-red-400/30 px-4 py-2 text-sm text-red-300 hover:bg-red-500/10">Reject</button></div></form>; })}</div>}
+      <Card id="outreach" title="Outreach drafts awaiting review" count={drafts.length}>
+        {!drafts.length ? <Empty>No outreach drafts are waiting.</Empty> : <div className="space-y-4">{drafts.map((draft) => { const person = people.get(draft.prospect_id); return <form action={reviewOutreachDraft} key={draft.id} className="rounded-xl bg-white/[0.03] p-4"><input type="hidden" name="id" value={draft.id} /><div className="flex flex-wrap items-center gap-2"><ProspectLink id={draft.prospect_id} name={person?.full_name} email={person?.email} />{draft.sequence_step > 1 && <span className="rounded-full bg-purple-500/15 px-2 py-0.5 text-xs font-semibold text-purple-300">Follow-up #{draft.sequence_step}</span>}</div><label className="mt-3 block text-sm">Subject<input name="subject" defaultValue={draft.subject} required className={inputClass} /></label><label className="mt-3 block text-sm">Email<textarea name="body_text" defaultValue={draft.body_text} required rows={9} className={inputClass} /></label><OutreachEvidence evidence={draft.personalization_evidence} /><label className="mt-3 block text-sm">Review notes<input name="notes" className={inputClass} /></label><div className="mt-3 flex gap-3"><button name="decision" value="approve" className={buttonClass}>Approve</button><button name="decision" value="reject" className="rounded-lg border border-red-400/30 px-4 py-2 text-sm text-red-300 hover:bg-red-500/10">Reject</button></div></form>; })}</div>}
       </Card>
 
       <Card title="Proposal builder" count={proposalDeals.length}>

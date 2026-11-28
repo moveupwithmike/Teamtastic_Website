@@ -1,0 +1,16 @@
+[
+  {
+    "controls": {
+      "ads": false,
+      "social": false,
+      "nurture": false,
+      "sequences": false,
+      "prospecting": false,
+      "phase4_email": false,
+      "outbound_mode": "off",
+      "organic_scoring": false,
+      "organic_drafting": false,
+      "organic_research": false
+    }
+  }
+]

@@ -1,0 +1,20 @@
+Check docs/tracking/evidence/2026-11-26-client-attendee-communications/harness/journey.test.ts
+running 7 tests from ./docs/tracking/evidence/2026-11-26-client-attendee-communications/harness/journey.test.ts
+actual deployed handler claims, renders, sends and records one invitation; same request cannot duplicate it ... ok (36ms)
+ambiguous delivery stays held and a retry never sends a duplicate ...
+------- output -------
+{"type":"email_send_failure","operation":"event_communication","provider":"resend","error_code":"EMAIL_SEND_FAILED","provider_status":null,"retryable":false,"error_class":"Error","communication_id":"f0001126-8200-4000-8000-000000000001"}
+----- output end -----
+ambiguous delivery stays held and a retry never sends a duplicate ... ok (2ms)
+definite provider rejection records failure without claiming accepted delivery ...
+------- output -------
+{"type":"email_send_failure","operation":"event_communication","provider":"resend","error_code":"EMAIL_INVALID_REQUEST","provider_status":422,"retryable":false,"error_class":"EmailSendError","communication_id":"f0001126-8200-4000-8000-000000000001"}
+----- output end -----
+definite provider rejection records failure without claiming accepted delivery ... ok (540µs)
+invalid user, wrong attendee and revoked organizer cannot send ... ok (342µs)
+scheduled reminder is claimed once; cancelled rows never send ... ok (784µs)
+delivery-time event cancellation, removed attendee and revoked organizer stop scheduled reminders ... ok (290µs)
+scheduled dispatch with a wrong cron secret performs no delivery ... ok (77µs)
+
+ok | 7 passed | 0 failed (46ms)
+

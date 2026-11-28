@@ -1,0 +1,33 @@
+
+ RUN  v4.1.12 /private/tmp/eddy-remaining-modules-release
+
+ ❯ src/lib/server/office/search-console.test.js (5 tests | 1 failed) 128ms
+   × does not treat missing, invalid or future Search Console timestamps as fresh 39ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/server/office/search-console.test.js > does not treat missing, invalid or future Search Console timestamps as fresh
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/lib/server/office/search-console.test.js:15:138
+     13|   const clock = vi.spyOn(Date, "now").mockReturnValue(now);
+     14|   try {
+     15|     for (const value of [null, "", "invalid-date", "2026-11-23T20:00:0…
+       |                                                                                                                                          ^
+     16|     expect(searchSnapshotIsStale("2026-11-22T12:00:00Z")).toBe(false);
+     17|     expect(searchSnapshotIsStale("2026-11-20T20:00:00Z")).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  15:07:03
+   Duration  5.27s (transform 97ms, setup 632ms, import 79ms, tests 128ms, environment 3.75s)
+

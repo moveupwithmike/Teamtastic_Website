@@ -1,0 +1,60 @@
+{
+  "mailbox": [
+    {
+      "status": "syncing",
+      "provider": "gmail",
+      "has_error": false,
+      "last_synced_at": null
+    },
+    {
+      "status": "healthy",
+      "provider": "gmail",
+      "has_error": false,
+      "last_synced_at": "2026-11-27T15:10:02.88+00:00"
+    }
+  ],
+  "checked_at": "2026-11-27T15:12:04.192693+00:00",
+  "daily_report": {
+    "date": "2026-11-27",
+    "status": "sent",
+    "sent_at": "2026-11-27T12:30:05.9+00:00",
+    "voice_brief_status": null,
+    "has_provider_receipt": true
+  },
+  "certification": {
+    "status": "ready_for_signoff",
+    "updated_at": "2026-11-27T14:15:00.618889+00:00",
+    "owner_signed_off": false,
+    "observation_ends_at": "2026-11-22T20:58:08.587624+00:00"
+  },
+  "open_incidents": 1,
+  "latest_reporting": [
+    {
+      "platform": "google_ads",
+      "has_error": false,
+      "fetched_at": "2026-11-23T14:42:14.34+00:00",
+      "snapshot_date": "2026-11-23"
+    },
+    {
+      "platform": "google_analytics",
+      "has_error": false,
+      "fetched_at": "2026-11-23T14:42:13.179+00:00",
+      "snapshot_date": "2026-11-23"
+    },
+    {
+      "platform": "google_search_console",
+      "has_error": false,
+      "fetched_at": "2026-11-27T12:00:11.771+00:00",
+      "snapshot_date": "2026-11-27"
+    },
+    {
+      "platform": "meta_ads",
+      "has_error": false,
+      "fetched_at": "2026-11-23T14:42:15.295+00:00",
+      "snapshot_date": "2026-11-23"
+    }
+  ],
+  "enabled_voice_entries": 0,
+  "all_social_account_rows": 0,
+  "connected_social_accounts": 0
+}

@@ -1,0 +1,470 @@
+commit 28ec9aeb6a87cf30cf21799870a71a201e6090f7
+Author:     Michael Glass <accendollc@gmail.com>
+AuthorDate: Thu Nov 26 19:59:10 2026 -0500
+Commit:     Michael Glass <accendollc@gmail.com>
+CommitDate: Thu Nov 26 19:59:10 2026 -0500
+
+    Repair client repeat booking recovery and loyalty counts
+    
+    Story: 24.1
+
+diff --git a/src/components/client/CalendarSlotPicker.jsx b/src/components/client/CalendarSlotPicker.jsx
+index 726cc2a32..83325bfe2 100644
+--- a/src/components/client/CalendarSlotPicker.jsx
++++ b/src/components/client/CalendarSlotPicker.jsx
+@@ -25,21 +25,22 @@ export default function CalendarSlotPicker({ onSlotSelected, duration }) {
+     setDaysToShow(days);
+   }, []);
+ 
+-  const slotDuration = duration || 2;
++  const slotDuration = Number.isFinite(duration) && duration > 0 && duration <= 9 ? duration : 2;
+   const slots = [];
+-  for (let hour = BUSINESS_HOURS.start; hour < BUSINESS_HOURS.end; hour += slotDuration) {
+-    slots.push(`${String(hour).padStart(2, '0')}:00`);
++  for (let minutes = BUSINESS_HOURS.start * 60; minutes + slotDuration * 60 <= BUSINESS_HOURS.end * 60; minutes += slotDuration * 60) {
++    slots.push(`${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`);
+   }
+ 
+   const handleSelectSlot = (time) => {
+-    const [hour] = time.split(':').map(Number);
+-    const fullDate = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate(), hour, 0);
++    const [hour, minute] = time.split(':').map(Number);
++    const fullDate = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate(), hour, minute);
+     setSelectedTime(time);
+     onSlotSelected({ date: selectedDate, time, fullDateTime: fullDate, duration: slotDuration });
+   };
+ 
+   return (
+     <div className="space-y-6">
++      <p className="text-sm text-slate-400">Choose a preferred time in {Intl.DateTimeFormat().resolvedOptions().timeZone}. Staff will confirm availability; this does not reserve a slot.</p>
+       {/* Date Picker */}
+       <Card className="bg-slate-900/50 border-slate-700">
+         <CardHeader>
+@@ -57,7 +58,7 @@ export default function CalendarSlotPicker({ onSlotSelected, duration }) {
+               return (
+                 <button
+                   key={format(day, 'yyyy-MM-dd')}
+-                  onClick={() => !isPast && setSelectedDate(day)}
++                  onClick={() => { if (!isPast) { setSelectedDate(day); setSelectedTime(null); onSlotSelected(null); } }}
+                   disabled={isPast}
+                   className={`p-3 rounded-lg transition-all text-center text-sm font-medium ${
+                     isPast
+@@ -82,7 +83,7 @@ export default function CalendarSlotPicker({ onSlotSelected, duration }) {
+           <CardHeader>
+             <CardTitle className="text-white text-lg flex items-center gap-2">
+               <Clock className="w-5 h-5" />
+-              Available Times - {format(selectedDate, 'MMMM d, yyyy')}
++              Preferred Times - {format(selectedDate, 'MMMM d, yyyy')}
+             </CardTitle>
+           </CardHeader>
+           <CardContent>
+diff --git a/src/components/client/CalendarSlotPicker.test.jsx b/src/components/client/CalendarSlotPicker.test.jsx
+new file mode 100644
+index 000000000..d85f00e9c
+--- /dev/null
++++ b/src/components/client/CalendarSlotPicker.test.jsx
+@@ -0,0 +1,15 @@
++import React from 'react';
++import {render,screen,fireEvent} from '@testing-library/react';
++import {describe,it,expect,vi} from 'vitest';
++import CalendarSlotPicker from './CalendarSlotPicker';
++describe('preferred request times',()=>{
++ it('supports fractional durations and invalidates an old time when the date changes',()=>{
++ const onSlotSelected=vi.fn();render(<CalendarSlotPicker duration={1.5} onSlotSelected={onSlotSelected}/>);
++ fireEvent.click(screen.getAllByRole('button')[0]);fireEvent.click(screen.getByRole('button',{name:'10:30'}));
++ expect(onSlotSelected).toHaveBeenLastCalledWith(expect.objectContaining({time:'10:30',duration:1.5,fullDateTime:expect.any(Date)}));
++ expect(onSlotSelected.mock.calls.at(-1)[0].fullDateTime.getMinutes()).toBe(30);
++ fireEvent.click(screen.getAllByRole('button')[1]);expect(onSlotSelected).toHaveBeenLastCalledWith(null);expect(screen.queryByText('Time Slot Selected')).not.toBeInTheDocument();
++ expect(screen.queryByRole('button',{name:'18:00'})).not.toBeInTheDocument();
++ expect(screen.getByText(/this does not reserve a slot/i)).toBeInTheDocument();
++ });
++});
+diff --git a/src/components/client/ClientRecommendations.jsx b/src/components/client/ClientRecommendations.jsx
+index 4fb7f58c5..668dbd804 100644
+--- a/src/components/client/ClientRecommendations.jsx
++++ b/src/components/client/ClientRecommendations.jsx
+@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+ import { friendlyGameType, recommendTemplates } from './recommendationEngine';
+ 
+ export default function ClientRecommendations({ events = [], onPlanEvent }) {
+-  const { data: templates = [], isLoading, error } = useQuery({
++  const { data: templates = [], isLoading, error, isFetching, refetch } = useQuery({
+     queryKey: ['clientRecommendationTemplates'],
+     queryFn: listClientRecommendationTemplates,
+   });
+@@ -18,7 +18,7 @@ export default function ClientRecommendations({ events = [], onPlanEvent }) {
+   const freshCount = recommendations.filter(template => template.freshnessStatus === 'never_played').length;
+ 
+   if (isLoading) return <Card className="bg-slate-800 border-slate-700"><CardContent className="flex items-center gap-2 p-8 text-slate-300"><RefreshCw className="h-4 w-4 animate-spin" />Finding fresh formats…</CardContent></Card>;
+-  if (error) return <Card className="bg-slate-800 border-slate-700"><CardContent className="p-8 text-red-300">Recommendations are temporarily unavailable.</CardContent></Card>;
++  if (error) return <Card className="bg-slate-800 border-slate-700"><CardContent className="p-8 text-red-300"><p role="alert">Recommendations are temporarily unavailable.</p><Button disabled={isFetching} onClick={() => refetch()} className="mt-3">Retry recommendations</Button></CardContent></Card>;
+ 
+   return (
+     <Card className="bg-slate-800 border-slate-700">
+diff --git a/src/components/client/ClientRecommendations.test.jsx b/src/components/client/ClientRecommendations.test.jsx
+index 4a706f316..8f4a3ea53 100644
+--- a/src/components/client/ClientRecommendations.test.jsx
++++ b/src/components/client/ClientRecommendations.test.jsx
+@@ -81,3 +81,10 @@ describe('ClientRecommendations', () => {
+     expect(await screen.findByText(/No published recommendations/i)).toBeInTheDocument();
+   });
+ });
++
++it('retries a failed recommendation load', async () => {
++ rpc.mockResolvedValueOnce({data:null,error:{message:'Unavailable'}}).mockResolvedValueOnce({data:[],error:null});
++ renderRecommendations({events:[]});await screen.findByText(/temporarily unavailable/i);
++ await userEvent.click(screen.getByRole('button',{name:'Retry recommendations'}));
++ expect(await screen.findByText(/No published recommendations/i)).toBeInTheDocument();
++});
+diff --git a/src/components/client/ClientSavedEventPackages.jsx b/src/components/client/ClientSavedEventPackages.jsx
+index 353f6a267..5c7a61fe1 100644
+--- a/src/components/client/ClientSavedEventPackages.jsx
++++ b/src/components/client/ClientSavedEventPackages.jsx
+@@ -11,7 +11,7 @@ export default function ClientSavedEventPackages({ clientId, contactId, portalRo
+   const queryClient = useQueryClient();
+   const canManage = ['client_admin', 'organizer'].includes(portalRole);
+   const completedEvents = events.filter(event => event.status === 'completed');
+-  const { data: packages = [], isLoading } = useQuery({
++  const { data: packages = [], isLoading, isError, isFetching, refetch } = useQuery({
+     queryKey: ['clientSavedEventPackages', clientId],
+     queryFn: () => listSavedEventPackages(clientId),
+     enabled: !!clientId,
+@@ -29,6 +29,8 @@ export default function ClientSavedEventPackages({ clientId, contactId, portalRo
+   });
+ 
+   if (isLoading) return <p className="text-slate-400">Loading saved packages…</p>;
++  if (isError) return <div role="alert" className="space-y-3 text-red-300"><p>Saved packages are temporarily unavailable.</p><Button disabled={isFetching} onClick={() => refetch()}>Retry saved packages</Button></div>;
++  const busy = saveMutation.isPending || deleteMutation.isPending;
+   return <div className="space-y-6">
+     <div><h2 className="text-xl font-semibold">Saved event packages</h2><p className="text-sm text-slate-400">Reuse a proven format while choosing a fresh date and contact details.</p></div>
+     <div className="grid gap-3 md:grid-cols-2">
+@@ -37,11 +39,11 @@ export default function ClientSavedEventPackages({ clientId, contactId, portalRo
+         <CardContent className="space-y-3 text-sm text-slate-300">
+           <p>{savedPackage.participants_count ? `${savedPackage.participants_count} participants · ` : ''}{savedPackage.duration_hours ? `${savedPackage.duration_hours} hours` : 'Flexible duration'}</p>
+           <div className="flex gap-2"><Button onClick={() => onBook(bookingSeedFromPackage(savedPackage))} className="bg-purple-600 hover:bg-purple-700"><CalendarPlus className="mr-2 h-4 w-4" />Book again</Button>
+-          {canManage && <Button variant="outline" aria-label={`Delete ${savedPackage.name}`} onClick={() => deleteMutation.mutate(savedPackage.id)} className="border-slate-600 bg-slate-800 text-white"><Trash2 className="h-4 w-4" /></Button>}</div>
++          {canManage && <Button disabled={busy} variant="outline" aria-label={`Delete ${savedPackage.name}`} onClick={() => deleteMutation.mutate(savedPackage.id)} className="border-slate-600 bg-slate-800 text-white"><Trash2 className="h-4 w-4" /></Button>}</div>
+         </CardContent>
+       </Card>)}
+       {!packages.length && <Card className="bg-slate-800 border-slate-700"><CardContent className="p-8 text-center text-slate-400">No saved packages yet.</CardContent></Card>}
+     </div>
+-    {canManage && completedEvents.length > 0 && <section><h3 className="mb-3 font-semibold">Save a successful past event</h3><div className="flex flex-wrap gap-2">{completedEvents.map(event => <Button key={event.id} variant="outline" onClick={() => saveMutation.mutate(event)} className="border-slate-600 bg-slate-800 text-white"><BookmarkPlus className="mr-2 h-4 w-4" />{event.title || 'Teamtastic event'}</Button>)}</div></section>}
++    {canManage && completedEvents.length > 0 && <section><h3 className="mb-3 font-semibold">Save a successful past event</h3><div className="flex flex-wrap gap-2">{completedEvents.map(event => <Button key={event.id} disabled={busy} variant="outline" onClick={() => saveMutation.mutate(event)} className="border-slate-600 bg-slate-800 text-white"><BookmarkPlus className="mr-2 h-4 w-4" />{event.title || 'Teamtastic event'}</Button>)}</div></section>}
+   </div>;
+ }
+diff --git a/src/components/client/ClientSavedEventPackages.test.jsx b/src/components/client/ClientSavedEventPackages.test.jsx
+index 636c584d7..f5c560944 100644
+--- a/src/components/client/ClientSavedEventPackages.test.jsx
++++ b/src/components/client/ClientSavedEventPackages.test.jsx
+@@ -17,7 +17,7 @@ vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+ const renderComponent = props => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><ClientSavedEventPackages clientId="client-1" contactId="contact-1" portalRole="client_admin" events={[]} onBook={vi.fn()} {...props} /></QueryClientProvider>);
+ 
+ describe('ClientSavedEventPackages', () => {
+-  beforeEach(() => { from.mockReset(); insert.mockReset(); deleteRow.mockReset(); from.mockReturnValue(selectBuilder); selectResult.data = []; });
++  beforeEach(() => { from.mockReset(); insert.mockReset(); deleteRow.mockReset(); from.mockReturnValue(selectBuilder); selectResult.data = []; selectResult.error = null; });
+ 
+   it('books again from a real saved package', async () => {
+     const onBook = vi.fn();
+@@ -43,3 +43,12 @@ describe('ClientSavedEventPackages', () => {
+     expect(screen.queryByLabelText(/delete/i)).not.toBeInTheDocument();
+   });
+ });
++
++it('reports a failed package load and retries without claiming the list is empty', async () => {
++ selectResult.error={message:'Unavailable'};renderComponent();
++ expect(await screen.findByRole('alert')).toHaveTextContent('Saved packages are temporarily unavailable');
++ expect(screen.queryByText('No saved packages yet.')).not.toBeInTheDocument();
++ selectResult.error=null;selectResult.data=[{id:'p2',name:'Recovered package'}];
++ fireEvent.click(screen.getByRole('button',{name:'Retry saved packages'}));
++ expect(await screen.findByText('Recovered package')).toBeInTheDocument();
++});
+diff --git a/src/components/client/DuplicateEventDialog.jsx b/src/components/client/DuplicateEventDialog.jsx
+index 9ae82acb6..b4e1d2f3d 100644
+--- a/src/components/client/DuplicateEventDialog.jsx
++++ b/src/components/client/DuplicateEventDialog.jsx
+@@ -25,13 +25,13 @@ export default function DuplicateEventDialog({ event, open, onClose, onDuplicate
+     onError: error => toast.error(error.message),
+   });
+ 
+-  return <Dialog open={open} onOpenChange={nextOpen => !nextOpen && onClose()}>
++  return <Dialog open={open} onOpenChange={nextOpen => !nextOpen && !duplicate.isPending && onClose()}>
+     <DialogContent className="border-slate-700 bg-slate-900 text-white">
+       <DialogHeader><DialogTitle>Duplicate this event</DialogTitle></DialogHeader>
+-      <p className="text-sm text-slate-400">Copies the experience, running order, settings, and branding into a fresh draft. Participants and results are not copied.</p>
+-      <label className="space-y-2 text-sm"><span>New event title</span><Input aria-label="New event title" value={title} onChange={change => setTitle(change.target.value)} className="border-slate-600 bg-slate-800" /></label>
+-      <label className="space-y-2 text-sm"><span>New date and time</span><Input aria-label="New date and time" type="datetime-local" value={scheduledStartTime} onChange={change => setScheduledStartTime(change.target.value)} className="border-slate-600 bg-slate-800" /></label>
+-      <div className="flex justify-end gap-2"><Button variant="outline" onClick={onClose} className="border-slate-600 text-white">Cancel</Button><Button disabled={duplicate.isPending} onClick={() => duplicate.mutate()} className="bg-purple-600 hover:bg-purple-700"><Copy className="mr-2 h-4 w-4" />{duplicate.isPending ? 'Duplicating…' : 'Create draft copy'}</Button></div>
++      <p className="text-sm text-slate-400">Copies the experience, running order, settings, and branding into a fresh draft. Participants and results are not copied. The copy is a draft; staff must confirm availability and payment separately.</p>
++      <label className="space-y-2 text-sm"><span>New event title</span><Input disabled={duplicate.isPending} aria-label="New event title" value={title} onChange={change => setTitle(change.target.value)} className="border-slate-600 bg-slate-800" /></label>
++      <label className="space-y-2 text-sm"><span>New date and time ({Intl.DateTimeFormat().resolvedOptions().timeZone})</span><Input disabled={duplicate.isPending} aria-label="New date and time" type="datetime-local" value={scheduledStartTime} onChange={change => setScheduledStartTime(change.target.value)} className="border-slate-600 bg-slate-800" /></label>
++      <div className="flex justify-end gap-2"><Button disabled={duplicate.isPending} variant="outline" onClick={onClose} className="border-slate-600 text-white">Cancel</Button><Button disabled={duplicate.isPending} onClick={() => duplicate.mutate()} className="bg-purple-600 hover:bg-purple-700"><Copy className="mr-2 h-4 w-4" />{duplicate.isPending ? 'Duplicating…' : 'Create draft copy'}</Button></div>
+     </DialogContent>
+   </Dialog>;
+ }
+diff --git a/src/components/client/EventBookingWizard.jsx b/src/components/client/EventBookingWizard.jsx
+index 1b516b9e5..fde90671b 100644
+--- a/src/components/client/EventBookingWizard.jsx
++++ b/src/components/client/EventBookingWizard.jsx
+@@ -1,4 +1,4 @@
+-import React, { useEffect, useState } from 'react';
++import React, { useEffect, useRef, useState } from 'react';
+ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+ import { Button } from "@/components/ui/button";
+ import { Input } from "@/components/ui/input";
+@@ -8,6 +8,7 @@ import { ChevronRight, ChevronLeft, CheckCircle } from 'lucide-react';
+ import { toast } from 'sonner';
+ import { insertEventRequest } from '@/repositories/clientPortal';
+ import CalendarSlotPicker from './CalendarSlotPicker';
++import { format } from 'date-fns';
+ 
+ const EMPTY_FORM = {
+   title: '', event_type: 'team_building', preferred_date: '', preferred_time: '',
+@@ -17,10 +18,12 @@ const EMPTY_FORM = {
+ 
+ export default function EventBookingWizard({ open, onClose, clientId, contactId, onSubmit, initialFormData = null }) {
+   const [step, setStep] = useState(1);
++  const [isSubmitting, setIsSubmitting] = useState(false);
++  const submitting = useRef(false);
+   const [formData, setFormData] = useState(EMPTY_FORM);
+ 
+   useEffect(() => {
+-    if (open) setFormData({ ...EMPTY_FORM, ...(initialFormData || {}) });
++    if (open) { setStep(1); setFormData({ ...EMPTY_FORM, ...(initialFormData || {}) }); }
+   }, [open, initialFormData]);
+ 
+   const eventTypes = [
+@@ -33,15 +36,15 @@ export default function EventBookingWizard({ open, onClose, clientId, contactId,
+ 
+   const handleNext = () => {
+     // Validation
+-    if (step === 1 && (!formData.title || !formData.event_type)) {
++    if (step === 1 && (!formData.title.trim() || !formData.event_type || !Number.isInteger(Number(formData.participants_count)) || Number(formData.participants_count) < 1)) {
+       toast.error('Please fill in all required fields');
+       return;
+     }
+-    if (step === 2 && (!formData.preferred_date || !formData.participants_count)) {
++    if (step === 2 && (!formData.preferred_date || !formData.preferred_time)) {
+       toast.error('Please fill in all required fields');
+       return;
+     }
+-    if (step === 3 && (!formData.contact_name || !formData.contact_email)) {
++    if (step === 3 && (!formData.contact_name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.contact_email.trim()))) {
+       toast.error('Please fill in all required fields');
+       return;
+     }
+@@ -53,28 +56,32 @@ export default function EventBookingWizard({ open, onClose, clientId, contactId,
+ 
+   const handleBack = () => {
+     if (step > 1) {
++      if (step === 3) setFormData({ ...formData, preferred_date: '', preferred_time: '' });
+       setStep(step - 1);
+     }
+   };
+ 
+   const handleSubmit = async () => {
++    if (submitting.current) return;
++    submitting.current = true;
++    setIsSubmitting(true);
+     try {
+       const data = await insertEventRequest({
+         client_id: clientId,
+         requested_by_contact_id: contactId || null,
+-        title: formData.title,
++        title: formData.title.trim(),
+         event_type: formData.event_type,
+         preferred_date: formData.preferred_date || null,
+         preferred_time: formData.preferred_time || null,
+         participants_count: formData.participants_count ? Number(formData.participants_count) : null,
+         duration_hours: formData.duration_hours ? Number(formData.duration_hours) : null,
+         custom_requests: formData.custom_requests || null,
+-        contact_name: formData.contact_name,
++        contact_name: formData.contact_name.trim(),
+         contact_email: formData.contact_email.trim().toLowerCase(),
+         contact_phone: formData.contact_phone || null
+       });
+ 
+-      await onSubmit?.(data);
++      Promise.resolve().then(() => onSubmit?.(data)).catch(() => toast.error('Your request was saved, but the list could not refresh. Reload the portal.'));
+ 
+       toast.success('Event request submitted! Our team will follow up within 24 hours.');
+       onClose();
+@@ -82,13 +89,15 @@ export default function EventBookingWizard({ open, onClose, clientId, contactId,
+       setStep(1);
+       setFormData(EMPTY_FORM);
+     } catch (error) {
+-      console.error('Submission error:', error);
+       toast.error(`Failed to submit event request: ${error.message}`);
++    } finally {
++      submitting.current = false;
++      setIsSubmitting(false);
+     }
+   };
+ 
+   return (
+-    <Dialog open={open} onOpenChange={onClose}>
++    <Dialog open={open} onOpenChange={nextOpen => !nextOpen && !submitting.current && onClose()}>
+       <DialogContent className="bg-slate-800 border-slate-700 max-w-2xl">
+         <DialogHeader>
+           <DialogTitle className="text-white text-2xl">Book New Event</DialogTitle>
+@@ -155,11 +164,12 @@ export default function EventBookingWizard({ open, onClose, clientId, contactId,
+           {step === 2 && (
+             <CalendarSlotPicker 
+               eventType={formData.event_type}
+-              duration={parseInt(formData.duration_hours)}
++              duration={Number(formData.duration_hours)}
+               onSlotSelected={(slot) => {
++                if (!slot) { setFormData({ ...formData, preferred_date: '', preferred_time: '' }); return; }
+                 setFormData({
+                   ...formData,
+-                  preferred_date: slot.date.toISOString().split('T')[0],
++                  preferred_date: format(slot.date, 'yyyy-MM-dd'),
+                   preferred_time: slot.time,
+                   duration_hours: slot.duration.toString()
+                 });
+@@ -234,7 +244,7 @@ export default function EventBookingWizard({ open, onClose, clientId, contactId,
+                   <div>
+                     <p className="text-slate-400">Date</p>
+                     <p className="text-white font-medium">
+-                      {new Date(formData.preferred_date).toLocaleDateString()}
++                      {new Date(`${formData.preferred_date}T12:00:00`).toLocaleDateString()}
+                       {formData.preferred_time && ` at ${formData.preferred_time}`}
+                     </p>
+                   </div>
+@@ -278,6 +288,7 @@ export default function EventBookingWizard({ open, onClose, clientId, contactId,
+         {/* Navigation */}
+         <div className="flex justify-between mt-6 pt-6 border-t border-slate-700">
+           <Button
++            disabled={isSubmitting}
+             variant="outline"
+             onClick={step === 1 ? onClose : handleBack}
+             className="bg-slate-800 border-slate-600 text-white hover:bg-slate-700 hover:text-white"
+@@ -287,12 +298,13 @@ export default function EventBookingWizard({ open, onClose, clientId, contactId,
+           </Button>
+           
+           <Button
++            disabled={isSubmitting}
+             onClick={step === 4 ? handleSubmit : handleNext}
+             className="bg-purple-600 hover:bg-purple-700"
+           >
+             {step === 4 ? (
+               <>
+-                Submit Request
++                {isSubmitting ? 'Submitting…' : 'Submit Request'}
+                 <CheckCircle className="w-4 h-4 ml-2" />
+               </>
+             ) : (
+diff --git a/src/components/client/clientRetention.js b/src/components/client/clientRetention.js
+index 70fd06500..24d760ea6 100644
+--- a/src/components/client/clientRetention.js
++++ b/src/components/client/clientRetention.js
+@@ -1,7 +1,7 @@
+ const MILESTONES = [1, 3, 5, 10, 20, 50];
+ 
+ const eventDate = event => {
+-  const value = event.scheduled_start_time || event.completed_at || event.created_at;
++  const value = event.completed_at || event.scheduled_start_time;
+   if (!value) return null;
+   const date = new Date(value);
+   return Number.isNaN(date.getTime()) ? null : date;
+@@ -9,7 +9,7 @@ const eventDate = event => {
+ 
+ export function buildClientRetention(events = [], now = new Date()) {
+   const completed = events.filter(event => event.status === 'completed');
+-  const upcoming = events.filter(event => !['completed', 'cancelled'].includes(event.status) && eventDate(event) && eventDate(event) >= now);
++  const upcoming = events.filter(event => ['scheduled', 'confirmed'].includes(event.status) && eventDate(event) && eventDate(event) >= now);
+   const completedDates = completed.map(eventDate).filter(Boolean).sort((a, b) => b - a);
+   const completedEventCount = completed.length;
+   const unlockedMilestones = MILESTONES.filter(value => value <= completedEventCount);
+@@ -21,7 +21,7 @@ export function buildClientRetention(events = [], now = new Date()) {
+ 
+   let prompt = { tone: 'new', title: 'Plan your first Teamtastic event', message: 'Start building a repeatable team tradition.' };
+   if (nextEventAt) prompt = { tone: 'planned', title: 'Your next event is already planned', message: 'Your team has another experience on the calendar.' };
+-  else if (completedEventCount && daysSinceLastEvent >= 90) prompt = { tone: 'due', title: 'It may be time to bring the team together again', message: `Your last completed event was ${daysSinceLastEvent} days ago.` };
++  else if (completedEventCount && daysSinceLastEvent !== null && daysSinceLastEvent >= 90) prompt = { tone: 'due', title: 'It may be time to bring the team together again', message: `Your last completed event was ${daysSinceLastEvent} days ago.` };
+   else if (completedEventCount) prompt = { tone: 'active', title: 'Keep the momentum going', message: 'Reuse a successful package or try a format that is new to your team.' };
+ 
+   return { completedEventCount, eventsThisYear, unlockedMilestones, nextMilestone, lastCompletedAt, daysSinceLastEvent, nextEventAt, prompt };
+diff --git a/src/components/client/clientRetention.test.js b/src/components/client/clientRetention.test.js
+index 9d13f3917..2267f8130 100644
+--- a/src/components/client/clientRetention.test.js
++++ b/src/components/client/clientRetention.test.js
+@@ -28,3 +28,8 @@ describe('buildClientRetention', () => {
+   });
+ });
+ 
++
++it('does not mistake a dated draft for a confirmed upcoming event or invent a completion date', () => {
++ const result=buildClientRetention([{status:'draft',scheduled_start_time:'2099-01-01T12:00:00Z'},{status:'completed',created_at:'2026-07-01T12:00:00Z'}],new Date('2026-08-08T12:00:00Z'));
++ expect(result.nextEventAt).toBeNull(); expect(result.lastCompletedAt).toBeNull(); expect(result.eventsThisYear).toBe(0); expect(result.prompt.tone).toBe('active');
++});
+diff --git a/src/components/client/repeatBookingRecovery.test.jsx b/src/components/client/repeatBookingRecovery.test.jsx
+new file mode 100644
+index 000000000..7102cd7bc
+--- /dev/null
++++ b/src/components/client/repeatBookingRecovery.test.jsx
+@@ -0,0 +1,26 @@
++import React from 'react';
++import {render,screen,fireEvent,waitFor} from '@testing-library/react';
++import {describe,it,expect,vi,beforeEach} from 'vitest';
++import EventBookingWizard from './EventBookingWizard';
++const {insert}=vi.hoisted(()=>({insert:vi.fn()}));
++vi.mock('@/repositories/clientPortal',()=>({insertEventRequest:insert}));
++vi.mock('./CalendarSlotPicker',()=>({default:({onSlotSelected})=><button onClick={()=>onSlotSelected({date:new Date(2030,5,15),time:'09:00',duration:1.5})}>Select test time</button>}));
++vi.mock('sonner',()=>({toast:{success:vi.fn(),error:vi.fn()}}));
++const seed={title:'Repeat event',participants_count:'24',duration_hours:'1.5'};
++const start=(props={})=>render(<EventBookingWizard open clientId="c1" contactId="cc1" onClose={vi.fn()} initialFormData={seed} {...props}/>);
++const review=()=>{fireEvent.click(screen.getByText('Next'));fireEvent.click(screen.getByText('Select test time'));fireEvent.click(screen.getByText('Next'));fireEvent.change(screen.getByPlaceholderText('Your name'),{target:{value:'QA Client'}});fireEvent.change(screen.getByPlaceholderText('your.email@company.com'),{target:{value:'owner@example.com'}});fireEvent.click(screen.getByText('Next'));};
++beforeEach(()=>{insert.mockReset();});
++describe('repeat booking recovery',()=>{
++ it('reopens at the first step instead of submitting stale review data',()=>{
++ const view=start();fireEvent.click(screen.getByText('Next'));
++ view.rerender(<EventBookingWizard open={false} clientId="c1" onClose={vi.fn()} initialFormData={seed}/>);
++ view.rerender(<EventBookingWizard open clientId="c1" onClose={vi.fn()} initialFormData={{...seed,title:'Different package'}}/>);
++ expect(screen.getByText('Step 1 of 4')).toBeInTheDocument();expect(screen.getByDisplayValue('Different package')).toBeInTheDocument();
++ });
++ it('locks submission and retains the review after a failed save',async()=>{
++ let reject;insert.mockImplementation(()=>new Promise((_,r)=>{reject=r}));start();review();
++ fireEvent.click(screen.getByText('Submit Request'));
++ expect(screen.getByRole('button',{name:/Submitting/})).toBeDisabled();expect(screen.getByRole('button',{name:'Back'})).toBeDisabled();fireEvent.click(screen.getByRole('button',{name:'Close'}));expect(screen.getByText('Booking Summary')).toBeInTheDocument();
++ reject(new Error('Unavailable'));await waitFor(()=>expect(screen.getByRole('button',{name:'Submit Request'})).toBeEnabled());expect(screen.getByText('Booking Summary')).toBeInTheDocument();expect(insert).toHaveBeenCalledTimes(1);
++ });
++});
+diff --git a/src/components/client/savedEventPackages.js b/src/components/client/savedEventPackages.js
+index 1666da7d9..a35334008 100644
+--- a/src/components/client/savedEventPackages.js
++++ b/src/components/client/savedEventPackages.js
+@@ -3,7 +3,7 @@ export const packageFromEvent = (event, clientId, contactId) => ({
+   created_by_contact_id: contactId,
+   name: `${event.title || 'Teamtastic event'} package`,
+   event_type: event.event_type || event.mode || 'team_building',
+-  participants_count: event.participants_count || event.expected_attendance || event.max_players || null,
++  participants_count: event.attendee_count || event.participants_count || event.expected_attendance || event.max_players || null,
+   duration_hours: event.duration_hours || null,
+   custom_requests: event.custom_requests || null,
+   source_event_id: event.id,
+@@ -11,9 +11,9 @@ export const packageFromEvent = (event, clientId, contactId) => ({
+ 
+ export const bookingSeedFromPackage = (savedPackage) => ({
+   title: savedPackage.name.replace(/\s+package$/i, ''),
+-  event_type: savedPackage.event_type || 'team_building',
++  event_type: ['team_building', 'training', 'celebration', 'conference', 'custom'].includes(savedPackage.event_type) ? savedPackage.event_type : 'team_building',
+   participants_count: savedPackage.participants_count ? String(savedPackage.participants_count) : '',
+   duration_hours: savedPackage.duration_hours ? String(savedPackage.duration_hours) : '2',
+-  custom_requests: savedPackage.custom_requests || '',
++  custom_requests: [savedPackage.custom_requests, savedPackage.event_type && !['team_building', 'training', 'celebration', 'conference', 'custom'].includes(savedPackage.event_type) ? `Preferred format: ${savedPackage.event_type}.` : null].filter(Boolean).join('\n'),
+ });
+ 
+diff --git a/src/components/client/savedEventPackages.test.js b/src/components/client/savedEventPackages.test.js
+index 169f3fe1a..38344e789 100644
+--- a/src/components/client/savedEventPackages.test.js
++++ b/src/components/client/savedEventPackages.test.js
+@@ -28,3 +28,9 @@ describe('saved event package helpers', () => {
+     });
+   });
+ });
++
++it('retains the attendee count supplied by the portal and maps a game format to a valid request type', () => {
++ const saved=packageFromEvent({id:'e1',title:'Trivia',event_type:'trivia',attendee_count:24},'c1','cc1');
++ expect(saved.participants_count).toBe(24);
++ expect(bookingSeedFromPackage({...saved,name:'Trivia package'})).toMatchObject({event_type:'team_building',participants_count:'24',custom_requests:expect.stringContaining('trivia')});
++});

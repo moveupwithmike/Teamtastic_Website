@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-25",
+  "scope": "Client-facing recap only; gameplay and host source unchanged",
+  "source_sha": "62f023d67152ba91176859ae1899909a6a892a84",
+  "base_main": "0a15017b1cd1ee705fbd394e1c75b57213864675",
+  "branch": "codex/client-recap-missing-results",
+  "worktree": "/private/tmp/eddy-client-recap-main",
+  "changed_files": [
+    "src/components/client/ClientEventRecap.jsx",
+    "src/components/client/ClientEventRecap.test.jsx",
+    "src/components/client/clientRecapSummary.js",
+    "src/components/client/clientRecapSummary.test.js"
+  ],
+  "existing_repair_found": "Authorised client-only recap route and get_client_event_recap already exist in current main; database presence confirmed by read-only metadata query. Older unresolved status did not reflect current source.",
+  "repairs": [
+    "Client recap validates the authorised summary before rendering and rejects wrong-event or empty malformed payloads",
+    "Missing, nonnumeric, boolean, out-of-range and invalid count values are unavailable; actual recorded zero values remain zero",
+    "Frozen authorised standings are displayed without reading raw submissions or round state; unknown individual scores display Score unavailable",
+    "Failed refresh hides stale results and supports retry without leaking server details"
+  ],
+  "tests": {
+    "client_results": 44,
+    "test_files": 5,
+    "scoped_lint": "passed",
+    "data_access_boundary": "passed",
+    "orchestration_merge_gate": "passed within reported local evidence layers; no live server conformance claimed",
+    "production_build": "passed",
+    "retained_feature_assertions": "passed"
+  },
+  "publication": "Published; live manifest source, runtime fingerprint, backend and retained-feature markers match tested commit",
+  "limits": [
+    "No fresh ordinary-client authenticated live journey; positive results and retries tested with mocked authorised summaries",
+    "No backend schema, permissions, game data, gameplay or host source changed",
+    "No email sent and no Stripe API called; prospecting controls not changed"
+  ],
+  "status": "Partial: client code repaired/tested; fresh ordinary-client live proof outstanding",
+  "live_manifest": {
+    "source_sha": "62f023d67152ba91176859ae1899909a6a892a84",
+    "runtime_fingerprint": "63ce6e8f169bc67e003d07cd102e8ffa9bd0e0da913bf99a689ec06fb2ed9c55",
+    "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+    "features": {
+      "private_chat": true,
+      "hype": true,
+      "player_identity": true,
+      "host_music": true,
+      "broadcast_holding": true
+    }
+  },
+  "prospecting_controls": {
+    "prospecting_enabled": false,
+    "outbound_mode": "off",
+    "nurture_enabled": false,
+    "sequence_followups_enabled": false
+  },
+  "asset_check_note": "Production uses build-specific chunk names; resolved the published recap reference instead of assuming local asset names. No byte-for-byte local chunk equality is claimed.",
+  "published_client_assets": [
+    {
+      "asset": "GameRecap-f8x_VyOG.js",
+      "sha256": "11fc6ac85b1795e6a1c754c25854441c98bb6ab4992479b8d5d5107868540254",
+      "repair_markers": {
+        "Score unavailable": true,
+        "Client recap summary unavailable": true,
+        "Object.hasOwn": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+Browser tab: 20, Title: "Teamtastic – Virtual Team Building Games & Live Event Platform", URL: "https://www.teamtastic.games/ClientPortal".
+1 AXWebArea Teamtastic – Virtual Team Building Games & Live Event Platform, URL: teamtastic.games/ClientPortal
+	2 container
+		3 container Notifications alt+T
+			23 content list
+				24 container
+					25 image
+					26 text A cancellation request is already waiting for review. You do not need to submit it again.
+		4 container Cancel Event, ID: radix-:rm:
+			5 heading Cancel Event, Value: 2, ID: radix-:rn:
+				6 image
+				7 text Cancel Event
+			8 text Request to cancel your event booking
+			9 text Event
+			10 text EDDY QA — Duplicate request messages
+			11 text Current Booking
+			12 text December 17, 2030 at 2:00 PM · America/New_York
+			13 container
+				14 text Reason for  Cancellation
+			15 text entry area (settable) EDDY QA keep this cancellation reason after the duplicate error.
+			16 container
+				17 text 64 /200
+			18 button Back
+			19 button Submit Request
+			20 button Close
+				21 image
+				22 text Close
+
+The focused UI element is 1 AXWebArea Teamtastic – Virtual Team Building Games & Live Event Platform, URL: teamtastic.games/ClientPortal

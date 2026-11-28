@@ -1,0 +1,15 @@
+
+> teamtastic-game-app@0.0.0 test
+> vitest run src/components/client src/pages/ClientPortal.test.jsx src/pages/GameRecap.feedback.test.jsx src/repositories/eventFeedback.test.js
+
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+(node:38258) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  45 passed (45)
+      Tests  211 passed (211)
+   Start at  18:37:45
+   Duration  20.46s (transform 905ms, setup 3.46s, import 9.24s, tests 7.87s, environment 14.61s)
+

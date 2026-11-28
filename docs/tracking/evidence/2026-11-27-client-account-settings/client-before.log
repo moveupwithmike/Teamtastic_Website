@@ -1,0 +1,1170 @@
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+stderr | src/components/client/ClientProfileSettings.test.jsx > ClientProfileSettings > validates required names and surfaces repository failures
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | src/components/client/ClientProfileSettings.test.jsx > ClientProfileSettings > validates organization name and surfaces organization update failures
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | src/components/client/ClientProfileSettings.test.jsx > locks all contact edits, tabs and dismissal until save finishes
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | src/components/client/ClientProfileSettings.test.jsx > preserves a failed profile draft and safely reports refresh failure after a successful save
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | src/components/client/ClientProfileSettings.test.jsx > resets another account's draft and ignores its late save result
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | src/components/client/ClientProfileSettings.test.jsx > rejects malformed billing email before saving organization details
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | src/components/client/ClientProfileSettings.test.jsx > rejects malformed billing email before saving organization details
+Warning: An update to ClientProfileSettings inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ClientProfileSettings (/private/tmp/eddy-client-recap-main/src/components/client/ClientProfileSettings.jsx:12:34)
+
+stderr | src/components/client/ClientProfileSettings.test.jsx > rejects malformed billing email before saving organization details
+Warning: An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:93:64
+    at /private/tmp/eddy-client-recap-main/src/components/ui/dialog.jsx:21:59
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:33:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:9:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-primitive/dist/index.mjs:28:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-portal/dist/index.mjs:11:22
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:85:11)
+    at /private/tmp/eddy-client-recap-main/src/components/ui/dialog.jsx:41:59
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at ClientProfileSettings (/private/tmp/eddy-client-recap-main/src/components/client/ClientProfileSettings.jsx:12:34)
+Warning: An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:85:11)
+    at /private/tmp/eddy-client-recap-main/src/components/ui/dialog.jsx:41:59
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at ClientProfileSettings (/private/tmp/eddy-client-recap-main/src/components/client/ClientProfileSettings.jsx:12:34)
+Warning: An update to FocusScope inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-focus-scope/dist/index.mjs:15:5
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:206:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:132:58
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:123:64
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:33:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:9:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-primitive/dist/index.mjs:28:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-portal/dist/index.mjs:11:22
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:85:11)
+    at /private/tmp/eddy-client-recap-main/src/components/ui/dialog.jsx:41:59
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at ClientProfileSettings (/private/tmp/eddy-client-recap-main/src/components/client/ClientProfileSettings.jsx:12:34)
+Warning: An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:123:64
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:33:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:9:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-primitive/dist/index.mjs:28:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-portal/dist/index.mjs:11:22
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:85:11)
+    at /private/tmp/eddy-client-recap-main/src/components/ui/dialog.jsx:41:59
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at ClientProfileSettings (/private/tmp/eddy-client-recap-main/src/components/client/ClientProfileSettings.jsx:12:34)
+Warning: An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:85:11)
+    at /private/tmp/eddy-client-recap-main/src/components/ui/dialog.jsx:41:59
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at ClientProfileSettings (/private/tmp/eddy-client-recap-main/src/components/client/ClientProfileSettings.jsx:12:34)
+Warning: An update to DismissableLayer inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs:24:7
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:33:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:9:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-primitive/dist/index.mjs:28:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-focus-scope/dist/index.mjs:15:5
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:206:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:132:58
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:123:64
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:33:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:9:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-primitive/dist/index.mjs:28:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-portal/dist/index.mjs:11:22
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:85:11)
+    at /private/tmp/eddy-client-recap-main/src/components/ui/dialog.jsx:41:59
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at ClientProfileSettings (/private/tmp/eddy-client-recap-main/src/components/client/ClientProfileSettings.jsx:12:34)
+Warning: An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:93:64
+    at /private/tmp/eddy-client-recap-main/src/components/ui/dialog.jsx:21:59
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:33:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:9:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-primitive/dist/index.mjs:28:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-portal/dist/index.mjs:11:22
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:85:11)
+    at /private/tmp/eddy-client-recap-main/src/components/ui/dialog.jsx:41:59
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at ClientProfileSettings (/private/tmp/eddy-client-recap-main/src/components/client/ClientProfileSettings.jsx:12:34)
+Warning: An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:85:11)
+    at /private/tmp/eddy-client-recap-main/src/components/ui/dialog.jsx:41:59
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at ClientProfileSettings (/private/tmp/eddy-client-recap-main/src/components/client/ClientProfileSettings.jsx:12:34)
+Warning: An update to FocusScope inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-focus-scope/dist/index.mjs:15:5
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:206:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:132:58
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:123:64
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:33:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:9:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-primitive/dist/index.mjs:28:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-portal/dist/index.mjs:11:22
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:85:11)
+    at /private/tmp/eddy-client-recap-main/src/components/ui/dialog.jsx:41:59
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at ClientProfileSettings (/private/tmp/eddy-client-recap-main/src/components/client/ClientProfileSettings.jsx:12:34)
+Warning: An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:123:64
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:33:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:9:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-primitive/dist/index.mjs:28:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-portal/dist/index.mjs:11:22
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:85:11)
+    at /private/tmp/eddy-client-recap-main/src/components/ui/dialog.jsx:41:59
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at ClientProfileSettings (/private/tmp/eddy-client-recap-main/src/components/client/ClientProfileSettings.jsx:12:34)
+Warning: An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:85:11)
+    at /private/tmp/eddy-client-recap-main/src/components/ui/dialog.jsx:41:59
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at ClientProfileSettings (/private/tmp/eddy-client-recap-main/src/components/client/ClientProfileSettings.jsx:12:34)
+Warning: An update to DismissableLayer inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs:24:7
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:33:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:9:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-primitive/dist/index.mjs:28:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-focus-scope/dist/index.mjs:15:5
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:206:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:132:58
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:123:64
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:33:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-slot/dist/index.mjs:9:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-primitive/dist/index.mjs:28:13
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-portal/dist/index.mjs:11:22
+    at Presence (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:85:11)
+    at /private/tmp/eddy-client-recap-main/src/components/ui/dialog.jsx:41:59
+    at Provider (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at ClientProfileSettings (/private/tmp/eddy-client-recap-main/src/components/client/ClientProfileSettings.jsx:12:34)
+
+stderr | src/components/client/ClientProfileSettings.test.jsx > locks the organization draft and profile tab during saving
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | src/components/client/ClientProfileSettings.test.jsx > returns to profile when organization permission is removed
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+ ❯ src/components/client/ClientProfileSettings.test.jsx (11 tests | 8 failed) 16942ms
+     × validates required names and surfaces repository failures 1989ms
+     × validates organization name and surfaces organization update failures 2155ms
+   × locks all contact edits, tabs and dismissal until save finishes 794ms
+   × preserves a failed profile draft and safely reports refresh failure after a successful save 1428ms
+   × resets another account's draft and ignores its late save result 535ms
+   × rejects malformed billing email before saving organization details 729ms
+   × locks the organization draft and profile tab during saving 634ms
+   × returns to profile when organization permission is removed 865ms
+ ❯ src/repositories/clientProfilePersistence.test.js (3 tests | 3 failed) 53ms
+   × requires a returned own profile row before confirming a save 32ms
+   × refuses a zero-row update instead of reporting success 11ms
+   × does not confirm a different contact or hide a database refusal 4ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/repositories/clientProfilePersistence.test.js > requires a returned own profile row before confirming a save
+AssertionError: expected undefined to deeply equal { id: 'contact-1' }
+
+- Expected:
+{
+  "id": "contact-1",
+}
+
++ Received:
+undefined
+
+ ❯ src/repositories/clientProfilePersistence.test.js:7:60
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  src/repositories/clientProfilePersistence.test.js > refuses a zero-row update instead of reporting success
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ src/repositories/clientProfilePersistence.test.js:10:117
+      8| });
+      9| it('refuses a zero-row update instead of reporting success',async()=>{
+     10|  builder.single.mockResolvedValue({data:null,error:null});await expect…
+       |                                                                                                                     ^
+     11| });
+     12| it('does not confirm a different contact or hide a database refusal',a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  src/repositories/clientProfilePersistence.test.js > does not confirm a different contact or hide a database refusal
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ src/repositories/clientProfilePersistence.test.js:13:133
+     11| });
+     12| it('does not confirm a different contact or hide a database refusal',a…
+     13|  builder.single.mockResolvedValueOnce({data:{id:'contact-2'},error:nul…
+       |                                                                                                                                     ^
+     14|  const denied=new Error('denied');builder.single.mockResolvedValueOnce…
+     15| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  src/components/client/ClientProfileSettings.test.jsx > ClientProfileSettings > validates required names and surfaces repository failures
+AssertionError: expected "vi.fn()" to be called with arguments: [ Array(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "Your profile could not be saved. Your details have been kept. Please try again.",
++   "Name is required",
+  ]
+
+  2nd vi.fn() call:
+
+  [
+-   "Your profile could not be saved. Your details have been kept. Please try again.",
++   "Failed to update profile: offline",
+  ]
+
+
+Number of calls: 2
+
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body[39m
+    [33mdata-scroll-locked[39m=[32m"1"[39m
+    [33mstyle[39m=[32m"pointer-events: none;"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mdata-aria-hidden[39m=[32m"true"[39m
+      [33mdata-radix-focus-guard[39m=[32m""[39m
+      [33mstyle[39m=[32m"outline: none; opacity: 0; position: fixed; pointer-events: none;"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mdata-aria-hidden[39m=[32m"true"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mclass[39m=[32m"fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"[39m
+      [33mdata-aria-hidden[39m=[32m"true"[39m
+      [33mdata-state[39m=[32m"open"[39m
+      [33mstyle[39m=[32m"pointer-events: auto;"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33maria-describedby[39m=[32m"radix-:rj:"[39m
+      [33maria-labelledby[39m=[32m"radix-:ri:"[39m
+      [33mclass[39m=[32m"fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-4 border p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg bg-slate-800 border-slate-700 max-w-lg"[39m
+      [33mdata-state[39m=[32m"open"[39m
+      [33mid[39m=[32m"radix-:rh:"[39m
+      [33mrole[39m=[32m"dialog"[39m
+      [33mstyle[39m=[32m"pointer-events: auto;"[39m
+      [33mtabindex[39m=[32m"-1"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-col space-y-1.5 text-center sm:text-left"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-lg font-semibold leading-none tracking-tight text-white"[39m
+          [33mid[39m=[32m"radix-:ri:"[39m
+        [36m>[39m
+          [0mAccount settings[0m
+        [36m</h2>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mt-2"[39m
+        [33mdata-orientation[39m=[32m"horizontal"[39m
+        [33mdir[39m=[32m"ltr"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-orientation[39m=[32m"horizontal"[39m
+          [33mclass[39m=[32m"inline-flex h-9 items-center justify-center rounded-lg p-1 text-muted-foreground bg-slate-900"[39m
+          [33mdata-orientation[39m=[32m"horizontal"[39m
+          [33mrole[39m=[32m"tablist"[39m
+          [33mstyle[39m=[32m"outline: none;"[39m
+          [33mtabindex[39m=[32m"0"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-controls[39m=[32m"radix-:rk:-content-profile"[39m
+            [33maria-selected[39m=[32m"true"[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow"[39m
+            [33mdata-orientation[39m=[32m"horizontal"[39m
+            [33mdata-radix-collection-item[39m=[32m""[39m
+            [33mdata-state[39m=[32m"active"[39m
+            [33mid[39m=[32m"radix-:rk:-trigger-profile"[39m
+            [33mrole[39m=[32m"tab"[39m
+            [33mtabindex[39m=[32m"-1"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mProfile[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-controls[39m=[32m"radix-:rk:-content-billing"[39m
+            [33maria-selected[39m=[32m"false"[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow"[39m
+            [33mdata-orientation[39m=[32m"horizontal"[39m
+            [33mdata-radix-collection-item[39m=[32m""[39m
+            [33mdata-state[39m=[32m"inactive"[39m
+            [33mid[39m=[32m"radix-:rk:-trigger-billing"[39m
+            [33mrole[39m=[32m"tab"[39m
+            [33mtabindex[39m=[32m"-1"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mOrganization & billing[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-labelledby[39m=[32m"radix-:rk:-trigger-profile"[39m
+          [33mclass[39m=[32m"mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 space-y-4 pt-4"[39m
+          [33mdata-orientation[39m=[32m"horizontal"[39m
+          [33mdata-state[39m=[32m"active"[39m
+          [33mid[39m=[32m"radix-:rk:-content-profile"[39m
+          [33mrole[39m=[32m"tabpanel"[39m
+          [33mstyle[39m=[32m"animation-duration: 0s;"[39m
+          [33mtabindex[39m=[32m"0"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-white"[39m
+            [36m>[39m
+              [0mYour name[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Your name"[39m
+              [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600 text-white mt-2"[39m
+              [33mvalue[39m=[32m"Jamie"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-white"[39m
+            [36m>[39m
+              [0mPhone[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Your phone"[39m
+              [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600 text-white mt-2"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 text-primary-foreground shadow h-9 px-4 py-2 bg-purple-600 hover:bg-purple-700"[39m
+          [36m>[39m
+            [0mSave profile[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-labelledby[39m=[32m"radix-:rk:-trigger-billing"[39m
+          [33mclass[39m=[32m"mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 space-y-4 pt-4"[39m
+          [33mdata-orientation[39m=[32m"horizontal"[39m
+          [33mdata-state[39m=[32m"inactive"[39m
+          [33mhidden[39m=[32m""[39m
+          [33mid[39m=[32m"radix-:rk:-content-billing"[39m
+          [33mrole[39m=[32m"tabpanel"[39m
+          [33mtabindex[39m=[32m"0"[39m
+        [36m/>[39m
+      [36m</div>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33mclass[39m=[32m"lucide lucide-x h-4 w-4"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M18 6 6 18"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"m6 6 12 12"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"sr-only"[39m
+        [36m>[39m
+          [0mClose[0m
+        [36m</span>[39m
+      [36m</button>[39m
+    [36m</div>[39m
+    [36m<span[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mdata-aria-hidden[39m=[32m"true"[39m
+      [33mdata-radix-focus-guard[39m=[32m""[39m
+      [33mstyle[39m=[32m"outline: none; opacity: 0; position: fixed; pointer-events: none;"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m/>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ src/components/client/ClientProfileSettings.test.jsx:67:45
+     65|     repository.updateClientContact.mockRejectedValueOnce(new Error('of…
+     66|     fireEvent.click(screen.getByText('Save profile'));
+     67|     await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Your…
+       |                                             ^
+     68|   });
+     69|
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  src/components/client/ClientProfileSettings.test.jsx > ClientProfileSettings > validates organization name and surfaces organization update failures
+AssertionError: expected "vi.fn()" to be called with arguments: [ Array(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "Organization details could not be saved. Your details have been kept. Please try again.",
++   "Organization name is required",
+  ]
+
+  2nd vi.fn() call:
+
+  [
+-   "Organization details could not be saved. Your details have been kept. Please try again.",
++   "Failed to update organization: denied",
+  ]
+
+
+Number of calls: 2
+
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body[39m
+    [33mdata-scroll-locked[39m=[32m"1"[39m
+    [33mstyle[39m=[32m"pointer-events: none;"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mdata-aria-hidden[39m=[32m"true"[39m
+      [33mdata-radix-focus-guard[39m=[32m""[39m
+      [33mstyle[39m=[32m"outline: none; opacity: 0; position: fixed; pointer-events: none;"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mdata-aria-hidden[39m=[32m"true"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mclass[39m=[32m"fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"[39m
+      [33mdata-aria-hidden[39m=[32m"true"[39m
+      [33mdata-state[39m=[32m"open"[39m
+      [33mstyle[39m=[32m"pointer-events: auto;"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33maria-describedby[39m=[32m"radix-:rp:"[39m
+      [33maria-labelledby[39m=[32m"radix-:ro:"[39m
+      [33mclass[39m=[32m"fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-4 border p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg bg-slate-800 border-slate-700 max-w-lg"[39m
+      [33mdata-state[39m=[32m"open"[39m
+      [33mid[39m=[32m"radix-:rn:"[39m
+      [33mrole[39m=[32m"dialog"[39m
+      [33mstyle[39m=[32m"pointer-events: auto;"[39m
+      [33mtabindex[39m=[32m"-1"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-col space-y-1.5 text-center sm:text-left"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-lg font-semibold leading-none tracking-tight text-white"[39m
+          [33mid[39m=[32m"radix-:ro:"[39m
+        [36m>[39m
+          [0mAccount settings[0m
+        [36m</h2>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mt-2"[39m
+        [33mdata-orientation[39m=[32m"horizontal"[39m
+        [33mdir[39m=[32m"ltr"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-orientation[39m=[32m"horizontal"[39m
+          [33mclass[39m=[32m"inline-flex h-9 items-center justify-center rounded-lg p-1 text-muted-foreground bg-slate-900"[39m
+          [33mdata-orientation[39m=[32m"horizontal"[39m
+          [33mrole[39m=[32m"tablist"[39m
+          [33mstyle[39m=[32m"outline: none;"[39m
+          [33mtabindex[39m=[32m"0"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-controls[39m=[32m"radix-:rq:-content-profile"[39m
+            [33maria-selected[39m=[32m"false"[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow"[39m
+            [33mdata-orientation[39m=[32m"horizontal"[39m
+            [33mdata-radix-collection-item[39m=[32m""[39m
+            [33mdata-state[39m=[32m"inactive"[39m
+            [33mid[39m=[32m"radix-:rq:-trigger-profile"[39m
+            [33mrole[39m=[32m"tab"[39m
+            [33mtabindex[39m=[32m"-1"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mProfile[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-controls[39m=[32m"radix-:rq:-content-billing"[39m
+            [33maria-selected[39m=[32m"true"[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow"[39m
+            [33mdata-orientation[39m=[32m"horizontal"[39m
+            [33mdata-radix-collection-item[39m=[32m""[39m
+            [33mdata-state[39m=[32m"active"[39m
+            [33mid[39m=[32m"radix-:rq:-trigger-billing"[39m
+            [33mrole[39m=[32m"tab"[39m
+            [33mtabindex[39m=[32m"0"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mOrganization & billing[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-labelledby[39m=[32m"radix-:rq:-trigger-profile"[39m
+          [33mclass[39m=[32m"mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 space-y-4 pt-4"[39m
+          [33mdata-orientation[39m=[32m"horizontal"[39m
+          [33mdata-state[39m=[32m"inactive"[39m
+          [33mhidden[39m=[32m""[39m
+          [33mid[39m=[32m"radix-:rq:-content-profile"[39m
+          [33mrole[39m=[32m"tabpanel"[39m
+          [33mstyle[39m=[32m""[39m
+          [33mtabindex[39m=[32m"0"[39m
+        [36m/>[39m
+        [36m<div[39m
+          [33maria-labelledby[39m=[32m"radix-:rq:-trigger-billing"[39m
+          [33mclass[39m=[32m"mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 space-y-4 pt-4"[39m
+          [33mdata-orientation[39m=[32m"horizontal"[39m
+          [33mdata-state[39m=[32m"active"[39m
+          [33mid[39m=[32m"radix-:rq:-content-billing"[39m
+          [33mrole[39m=[32m"tabpanel"[39m
+          [33mtabindex[39m=[32m"0"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-2"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-sm text-slate-400"[39m
+            [36m>[39m
+              [0mCurrent plan[0m
+            [36m</span>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent text-primary-foreground shadow hover:bg-primary/80 bg-purple-600"[39m
+            [36m>[39m
+              [0mStandard[0m
+            [36m</div>[39m
+          [36m</di...
+ ❯ src/components/client/ClientProfileSettings.test.jsx:81:45
+     79|     repository.updateClientProfile.mockRejectedValueOnce(new Error('de…
+     80|     fireEvent.click(screen.getByText('Save organization details'));
+     81|     await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Orga…
+       |                                             ^
+     82|   });
+     83| });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  src/components/client/ClientProfileSettings.test.jsx > locks all contact edits, tabs and dismissal until save finishes
+Error: expect(element).toBeDisabled()
+
+Received element is not disabled:
+  <input
+  aria-label="Your name"
+  class="flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600 text-white mt-2"
+  value="Jamie"
+/>
+ ❯ src/components/client/ClientProfileSettings.test.jsx:89:45
+     87|  render(<ClientProfileSettings open onClose={onClose} contact={contact…
+     88|  fireEvent.click(screen.getByRole('button',{name:'Save profile'}));
+     89|  expect(screen.getByLabelText('Your name')).toBeDisabled();expect(scre…
+       |                                             ^
+     90|  fireEvent.keyDown(document,{key:'Escape',code:'Escape'});expect(onClo…
+     91|  await act(async()=>finish());expect(screen.getByRole('button',{name:'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  src/components/client/ClientProfileSettings.test.jsx > preserves a failed profile draft and safely reports refresh failure after a successful save
+AssertionError: expected "vi.fn()" to be called with arguments: [ Array(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "Your profile could not be saved. Your details have been kept. Please try again.",
++   "Failed to update profile: private database detail",
+  ]
+
+
+Number of calls: 1
+
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body[39m
+    [33mdata-scroll-locked[39m=[32m"1"[39m
+    [33mstyle[39m=[32m"pointer-events: none;"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mdata-aria-hidden[39m=[32m"true"[39m
+      [33mdata-radix-focus-guard[39m=[32m""[39m
+      [33mstyle[39m=[32m"outline: none; opacity: 0; position: fixed; pointer-events: none;"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mdata-aria-hidden[39m=[32m"true"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mclass[39m=[32m"fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"[39m
+      [33mdata-aria-hidden[39m=[32m"true"[39m
+      [33mdata-state[39m=[32m"open"[39m
+      [33mstyle[39m=[32m"pointer-events: auto;"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33maria-describedby[39m=[32m"radix-:r15:"[39m
+      [33maria-labelledby[39m=[32m"radix-:r14:"[39m
+      [33mclass[39m=[32m"fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-4 border p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg bg-slate-800 border-slate-700 max-w-lg"[39m
+      [33mdata-state[39m=[32m"open"[39m
+      [33mid[39m=[32m"radix-:r13:"[39m
+      [33mrole[39m=[32m"dialog"[39m
+      [33mstyle[39m=[32m"pointer-events: auto;"[39m
+      [33mtabindex[39m=[32m"-1"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-col space-y-1.5 text-center sm:text-left"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-lg font-semibold leading-none tracking-tight text-white"[39m
+          [33mid[39m=[32m"radix-:r14:"[39m
+        [36m>[39m
+          [0mAccount settings[0m
+        [36m</h2>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mt-2"[39m
+        [33mdata-orientation[39m=[32m"horizontal"[39m
+        [33mdir[39m=[32m"ltr"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-orientation[39m=[32m"horizontal"[39m
+          [33mclass[39m=[32m"inline-flex h-9 items-center justify-center rounded-lg p-1 text-muted-foreground bg-slate-900"[39m
+          [33mdata-orientation[39m=[32m"horizontal"[39m
+          [33mrole[39m=[32m"tablist"[39m
+          [33mstyle[39m=[32m"outline: none;"[39m
+          [33mtabindex[39m=[32m"0"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-controls[39m=[32m"radix-:r16:-content-profile"[39m
+            [33maria-selected[39m=[32m"true"[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow"[39m
+            [33mdata-orientation[39m=[32m"horizontal"[39m
+            [33mdata-radix-collection-item[39m=[32m""[39m
+            [33mdata-state[39m=[32m"active"[39m
+            [33mid[39m=[32m"radix-:r16:-trigger-profile"[39m
+            [33mrole[39m=[32m"tab"[39m
+            [33mtabindex[39m=[32m"-1"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mProfile[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-controls[39m=[32m"radix-:r16:-content-billing"[39m
+            [33maria-selected[39m=[32m"false"[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow"[39m
+            [33mdata-orientation[39m=[32m"horizontal"[39m
+            [33mdata-radix-collection-item[39m=[32m""[39m
+            [33mdata-state[39m=[32m"inactive"[39m
+            [33mid[39m=[32m"radix-:r16:-trigger-billing"[39m
+            [33mrole[39m=[32m"tab"[39m
+            [33mtabindex[39m=[32m"-1"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mOrganization & billing[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-labelledby[39m=[32m"radix-:r16:-trigger-profile"[39m
+          [33mclass[39m=[32m"mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 space-y-4 pt-4"[39m
+          [33mdata-orientation[39m=[32m"horizontal"[39m
+          [33mdata-state[39m=[32m"active"[39m
+          [33mid[39m=[32m"radix-:r16:-content-profile"[39m
+          [33mrole[39m=[32m"tabpanel"[39m
+          [33mstyle[39m=[32m"animation-duration: 0s;"[39m
+          [33mtabindex[39m=[32m"0"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-white"[39m
+            [36m>[39m
+              [0mYour name[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Your name"[39m
+              [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600 text-white mt-2"[39m
+              [33mvalue[39m=[32m"Keep this name"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-white"[39m
+            [36m>[39m
+              [0mPhone[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Your phone"[39m
+              [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600 text-white mt-2"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 text-primary-foreground shadow h-9 px-4 py-2 bg-purple-600 hover:bg-purple-700"[39m
+          [36m>[39m
+            [0mSave profile[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-labelledby[39m=[32m"radix-:r16:-trigger-billing"[39m
+          [33mclass[39m=[32m"mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 space-y-4 pt-4"[39m
+          [33mdata-orientation[39m=[32m"horizontal"[39m
+          [33mdata-state[39m=[32m"inactive"[39m
+          [33mhidden[39m=[32m""[39m
+          [33mid[39m=[32m"radix-:r16:-content-billing"[39m
+          [33mrole[39m=[32m"tabpanel"[39m
+          [33mtabindex[39m=[32m"0"[39m
+        [36m/>[39m
+      [36m</div>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33mclass[39m=[32m"lucide lucide-x h-4 w-4"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M18 6 6 18"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"m6 6 12 12"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"sr-only"[39m
+        [36m>[39m
+          [0mClose[0m
+        [36m</span>[39m
+      [36m</button>[39m
+    [36m</div>[39m
+    [36m<span[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mdata-aria-hidden[39m=[32m"true"[39m
+      [33mdata-radix-focus-guard[39m=[32m""[39m
+      [33mstyle[39m=[32m"outline: none; opacity: 0; position: fixed; pointer-events: none;"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m/>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ src/components/client/ClientProfileSettings.test.jsx:97:40
+     95|  render(<ClientProfileSettings open onClose={vi.fn()} contact={contact…
+     96|  const name=screen.getByLabelText('Your name');fireEvent.change(name,{…
+     97|  await waitFor(()=>expect(toast.error).toHaveBeenCalledWith('Your prof…
+       |                                        ^
+     98|  repository.updateClientContact.mockResolvedValueOnce({id:contact.id})…
+     99|  await waitFor(()=>expect(toast.error).toHaveBeenCalledWith('Your chan…
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  src/components/client/ClientProfileSettings.test.jsx > resets another account's draft and ignores its late save result
+Error: expect(element).toHaveValue(New account)
+
+Expected the element to have value:
+  New account
+Received:
+  Old draft
+ ❯ src/components/client/ClientProfileSettings.test.jsx:107:45
+    105|  fireEvent.change(screen.getByLabelText('Your name'),{target:{value:'O…
+    106|  view.rerender(<ClientProfileSettings open onClose={vi.fn()} contact={…
+    107|  expect(screen.getByLabelText('Your name')).toHaveValue('New account')…
+       |                                             ^
+    108| });
+    109| it('rejects malformed billing email before saving organization details…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  src/components/client/ClientProfileSettings.test.jsx > rejects malformed billing email before saving organization details
+AssertionError: expected "vi.fn()" to be called with arguments: [ Array(1) ]
+
+Number of calls: 0
+
+ ❯ src/components/client/ClientProfileSettings.test.jsx:112:22
+    110|  const user=userEvent.setup();render(<ClientProfileSettings open onClo…
+    111|  fireEvent.change(screen.getByLabelText('Billing email'),{target:{valu…
+    112|  expect(toast.error).toHaveBeenCalledWith('Enter a valid billing email…
+       |                      ^
+    113| });
+    114| it('locks the organization draft and profile tab during saving',async(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  src/components/client/ClientProfileSettings.test.jsx > locks the organization draft and profile tab during saving
+Error: expect(element).toBeDisabled()
+
+Received element is not disabled:
+  <input
+  aria-label="Organization name"
+  class="flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-slate-900 border-slate-600 text-white mt-2"
+  value="Acme"
+/>
+ ❯ src/components/client/ClientProfileSettings.test.jsx:117:143
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  src/components/client/ClientProfileSettings.test.jsx > returns to profile when organization permission is removed
+TestingLibraryElementError: Unable to find a label with the text of: Your name
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mdata-scroll-locked[39m=[32m"1"[39m
+  [33mstyle[39m=[32m"pointer-events: none;"[39m
+[36m>[39m
+  [36m<span[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+    [33mdata-radix-focus-guard[39m=[32m""[39m
+    [33mstyle[39m=[32m"outline: none; opacity: 0; position: fixed; pointer-events: none;"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mclass[39m=[32m"fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+    [33mdata-state[39m=[32m"open"[39m
+    [33mstyle[39m=[32m"pointer-events: auto;"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-describedby[39m=[32m"radix-:r1t:"[39m
+    [33maria-labelledby[39m=[32m"radix-:r1s:"[39m
+    [33mclass[39m=[32m"fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-4 border p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg bg-slate-800 border-slate-700 max-w-lg"[39m
+    [33mdata-state[39m=[32m"open"[39m
+    [33mid[39m=[32m"radix-:r1r:"[39m
+    [33mrole[39m=[32m"dialog"[39m
+    [33mstyle[39m=[32m"pointer-events: auto;"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex flex-col space-y-1.5 text-center sm:text-left"[39m
+    [36m>[39m
+      [36m<h2[39m
+        [33mclass[39m=[32m"text-lg font-semibold leading-none tracking-tight text-white"[39m
+        [33mid[39m=[32m"radix-:r1s:"[39m
+      [36m>[39m
+        [0mAccount settings[0m
+      [36m</h2>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"mt-2"[39m
+      [33mdata-orientation[39m=[32m"horizontal"[39m
+      [33mdir[39m=[32m"ltr"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-orientation[39m=[32m"horizontal"[39m
+        [33mclass[39m=[32m"inline-flex h-9 items-center justify-center rounded-lg p-1 text-muted-foreground bg-slate-900"[39m
+        [33mdata-orientation[39m=[32m"horizontal"[39m
+        [33mrole[39m=[32m"tablist"[39m
+        [33mstyle[39m=[32m"outline: none;"[39m
+        [33mtabindex[39m=[32m"0"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"radix-:r1u:-content-profile"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mclass[39m=[32m"inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow"[39m
+          [33mdata-orientation[39m=[32m"horizontal"[39m
+          [33mdata-radix-collection-item[39m=[32m""[39m
+          [33mdata-state[39m=[32m"inactive"[39m
+          [33mid[39m=[32m"radix-:r1u:-trigger-profile"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mProfile[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-labelledby[39m=[32m"radix-:r1u:-trigger-profile"[39m
+        [33mclass[39m=[32m"mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 space-y-4 pt-4"[39m
+        [33mdata-orientation[39m=[32m"horizontal"[39m
+        [33mdata-state[39m=[32m"inactive"[39m
+        [33mhidden[39m=[32m""[39m
+        [33mid[39m=[32m"radix-:r1u:-content-profile"[39m
+        [33mrole[39m=[32m"tabpanel"[39m
+        [33mstyle[39m=[32m""[39m
+        [33mtabindex[39m=[32m"0"[39m
+      [36m/>[39m
+    [36m</div>[39m
+    [36m<button[39m
+      [33mclass[39m=[32m"absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33mclass[39m=[32m"lucide lucide-x h-4 w-4"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"24"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"24"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M18 6 6 18"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m6 6 12 12"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"sr-only"[39m
+      [36m>[39m
+        [0mClose[0m
+      [36m</span>[39m
+    [36m</button>[39m
+  [36m</div>[39m
+  [36m<span[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+    [33mdata-radix-focus-guard[39m=[32m""[39m
+    [33mstyle[39m=[32m"outline: none; opacity: 0; position: fixed; pointer-events: none;"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/client/ClientProfileSettings.test.jsx:121:139
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  11 failed | 3 passed (14)
+   Start at  08:49:34
+   Duration  58.83s (transform 2.15s, setup 2.50s, import 25.12s, tests 17.00s, environment 10.08s)
+

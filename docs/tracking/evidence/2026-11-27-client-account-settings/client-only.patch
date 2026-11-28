@@ -1,0 +1,267 @@
+diff --git a/src/components/client/ClientProfileSettings.jsx b/src/components/client/ClientProfileSettings.jsx
+index a7cf0a846..e73c2258f 100644
+--- a/src/components/client/ClientProfileSettings.jsx
++++ b/src/components/client/ClientProfileSettings.jsx
+@@ -1,4 +1,4 @@
+-import React, { useState } from 'react';
++import React, { useEffect, useRef, useState } from 'react';
+ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+ import { Button } from "@/components/ui/button";
+@@ -22,71 +22,66 @@ export default function ClientProfileSettings({ open, onClose, contact, client,
+     primary_contact_phone: client?.primary_contact_phone || '',
+     billing_email: client?.billing_email || ''
+   });
+-  const [savingContact, setSavingContact] = useState(false);
+-  const [savingOrg, setSavingOrg] = useState(false);
++  const [saving, setSaving] = useState(null);
++  const [activeTab, setActiveTab] = useState('profile');
++  const busy = useRef(false);
++  const generation = useRef(0);
++  useEffect(() => {
++    generation.current += 1;busy.current=false;setSaving(null);setActiveTab('profile');
++    setContactForm({name:contact?.name || '',phone:contact?.phone || ''});
++    setOrgForm({name:client?.name || '',primary_contact_name:client?.primary_contact_name || '',primary_contact_phone:client?.primary_contact_phone || '',billing_email:client?.billing_email || ''});
++    return () => {generation.current += 1;};
++    // Refreshes of the same account must not erase an unsaved draft.
++  }, [open,contact?.id,client?.id,contact?.portal_role]);
+ 
+-  const saveContact = async () => {
+-    if (!contactForm.name.trim()) {
+-      toast.error('Name is required');
+-      return;
+-    }
+-    setSavingContact(true);
+-    try {
+-      await updateClientContact(contact.id, { name: contactForm.name.trim(), phone: contactForm.phone.trim() || null });
+-      toast.success('Profile updated');
+-      onUpdated?.();
+-    } catch (error) {
+-      toast.error(`Failed to update profile: ${error.message}`);
+-    } finally {
+-      setSavingContact(false);
+-    }
+-  };
+-
+-  const saveOrg = async () => {
+-    if (!orgForm.name.trim()) {
+-      toast.error('Organization name is required');
+-      return;
+-    }
+-    setSavingOrg(true);
++  const saveDetails = async kind => {
++    if (busy.current) return;
++    const isOrg = kind === 'organization';
++    if (!contact?.id || (isOrg && (!isClientAdmin || !client?.id))) return;
++    const name = (isOrg ? orgForm.name : contactForm.name).trim();
++    if (!name) {toast.error(isOrg ? 'Organization name is required' : 'Name is required');return;}
++    const billingEmail = orgForm.billing_email.trim().toLowerCase();
++    if (isOrg && billingEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(billingEmail)) {toast.error('Enter a valid billing email address');return;}
++    const current = generation.current;
++    busy.current=true;setSaving(kind);
+     try {
+-      await updateClientProfile(client.id, {
+-        name: orgForm.name.trim(),
+-        primary_contact_name: orgForm.primary_contact_name.trim() || null,
+-        primary_contact_phone: orgForm.primary_contact_phone.trim() || null,
+-        billing_email: orgForm.billing_email.trim().toLowerCase() || null
+-      });
+-      toast.success('Organization details updated');
+-      onUpdated?.();
+-    } catch (error) {
+-      toast.error(`Failed to update organization: ${error.message}`);
++      if (isOrg) await updateClientProfile(client.id,{name,primary_contact_name:orgForm.primary_contact_name.trim() || null,primary_contact_phone:orgForm.primary_contact_phone.trim() || null,billing_email:billingEmail || null});
++      else await updateClientContact(contact.id,{name,phone:contactForm.phone.trim() || null});
++      if (current !== generation.current) return;
++      toast.success(isOrg ? 'Organization details updated' : 'Profile updated');
++      try {await onUpdated?.();} catch {
++        if (current === generation.current) toast.error('Your changes were saved, but the portal could not refresh. Close settings and reload the portal.');
++      }
++    } catch {
++      if (current === generation.current) toast.error(isOrg ? 'Organization details could not be saved. Your details have been kept. Please try again.' : 'Your profile could not be saved. Your details have been kept. Please try again.');
+     } finally {
+-      setSavingOrg(false);
++      if (current === generation.current) {busy.current=false;setSaving(null);}
+     }
+   };
+ 
+   return (
+-    <Dialog open={open} onOpenChange={onClose}>
++    <Dialog open={open} onOpenChange={nextOpen => {if (!nextOpen && !busy.current) onClose?.();}}>
+       <DialogContent className="bg-slate-800 border-slate-700 max-w-lg">
+         <DialogHeader>
+           <DialogTitle className="text-white">Account settings</DialogTitle>
+         </DialogHeader>
+-        <Tabs defaultValue="profile" className="mt-2">
++        <Tabs value={activeTab} onValueChange={value => {if (!busy.current) setActiveTab(value);}} className="mt-2">
+           <TabsList className="bg-slate-900">
+-            <TabsTrigger value="profile">Profile</TabsTrigger>
+-            {isClientAdmin && <TabsTrigger value="billing">Organization &amp; billing</TabsTrigger>}
++            <TabsTrigger disabled={!!saving} value="profile">Profile</TabsTrigger>
++            {isClientAdmin && <TabsTrigger disabled={!!saving} value="billing">Organization &amp; billing</TabsTrigger>}
+           </TabsList>
+ 
+           <TabsContent value="profile" className="space-y-4 pt-4">
+             <div>
+               <Label className="text-white">Your name</Label>
+-              <Input aria-label="Your name" value={contactForm.name} onChange={e => setContactForm({ ...contactForm, name: e.target.value })} className="bg-slate-900 border-slate-600 text-white mt-2" />
++              <Input disabled={!!saving} aria-label="Your name" value={contactForm.name} onChange={e => setContactForm({ ...contactForm, name: e.target.value })} className="bg-slate-900 border-slate-600 text-white mt-2" />
+             </div>
+             <div>
+               <Label className="text-white">Phone</Label>
+-              <Input aria-label="Your phone" value={contactForm.phone} onChange={e => setContactForm({ ...contactForm, phone: e.target.value })} className="bg-slate-900 border-slate-600 text-white mt-2" />
++              <Input disabled={!!saving} aria-label="Your phone" value={contactForm.phone} onChange={e => setContactForm({ ...contactForm, phone: e.target.value })} className="bg-slate-900 border-slate-600 text-white mt-2" />
+             </div>
+-            <Button onClick={saveContact} disabled={savingContact} className="bg-purple-600 hover:bg-purple-700">
+-              {savingContact ? 'Saving…' : 'Save profile'}
++            <Button onClick={() => saveDetails('contact')} disabled={!!saving || !contact?.id} className="bg-purple-600 hover:bg-purple-700">
++              {saving === 'contact' ? 'Saving…' : 'Save profile'}
+             </Button>
+           </TabsContent>
+ 
+@@ -98,22 +93,22 @@ export default function ClientProfileSettings({ open, onClose, contact, client,
+               </div>
+               <div>
+                 <Label className="text-white">Organization name</Label>
+-                <Input aria-label="Organization name" value={orgForm.name} onChange={e => setOrgForm({ ...orgForm, name: e.target.value })} className="bg-slate-900 border-slate-600 text-white mt-2" />
++                <Input disabled={!!saving} aria-label="Organization name" value={orgForm.name} onChange={e => setOrgForm({ ...orgForm, name: e.target.value })} className="bg-slate-900 border-slate-600 text-white mt-2" />
+               </div>
+               <div>
+                 <Label className="text-white">Primary contact name</Label>
+-                <Input aria-label="Primary contact name" value={orgForm.primary_contact_name} onChange={e => setOrgForm({ ...orgForm, primary_contact_name: e.target.value })} className="bg-slate-900 border-slate-600 text-white mt-2" />
++                <Input disabled={!!saving} aria-label="Primary contact name" value={orgForm.primary_contact_name} onChange={e => setOrgForm({ ...orgForm, primary_contact_name: e.target.value })} className="bg-slate-900 border-slate-600 text-white mt-2" />
+               </div>
+               <div>
+                 <Label className="text-white">Primary contact phone</Label>
+-                <Input aria-label="Primary contact phone" value={orgForm.primary_contact_phone} onChange={e => setOrgForm({ ...orgForm, primary_contact_phone: e.target.value })} className="bg-slate-900 border-slate-600 text-white mt-2" />
++                <Input disabled={!!saving} aria-label="Primary contact phone" value={orgForm.primary_contact_phone} onChange={e => setOrgForm({ ...orgForm, primary_contact_phone: e.target.value })} className="bg-slate-900 border-slate-600 text-white mt-2" />
+               </div>
+               <div>
+                 <Label className="text-white">Billing email</Label>
+-                <Input aria-label="Billing email" type="email" value={orgForm.billing_email} onChange={e => setOrgForm({ ...orgForm, billing_email: e.target.value })} className="bg-slate-900 border-slate-600 text-white mt-2" />
++                <Input disabled={!!saving} aria-label="Billing email" type="email" value={orgForm.billing_email} onChange={e => setOrgForm({ ...orgForm, billing_email: e.target.value })} className="bg-slate-900 border-slate-600 text-white mt-2" />
+               </div>
+-              <Button onClick={saveOrg} disabled={savingOrg} className="bg-purple-600 hover:bg-purple-700">
+-                {savingOrg ? 'Saving…' : 'Save organization details'}
++              <Button onClick={() => saveDetails('organization')} disabled={!!saving || !client?.id} className="bg-purple-600 hover:bg-purple-700">
++                {saving === 'organization' ? 'Saving…' : 'Save organization details'}
+               </Button>
+             </TabsContent>
+           )}
+diff --git a/src/components/client/ClientProfileSettings.test.jsx b/src/components/client/ClientProfileSettings.test.jsx
+index 2e48a48c9..e5d4a16bc 100644
+--- a/src/components/client/ClientProfileSettings.test.jsx
++++ b/src/components/client/ClientProfileSettings.test.jsx
+@@ -1,5 +1,5 @@
+ import React from 'react';
+-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
++import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
+ import userEvent from '@testing-library/user-event';
+ import { beforeEach, describe, expect, it, vi } from 'vitest';
+ import ClientProfileSettings from './ClientProfileSettings';
+@@ -12,6 +12,12 @@ vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+ const contact = { id: 'contact-1', name: 'Jamie', phone: '', portal_role: 'client_admin' };
+ const client = { id: 'client-1', name: 'Acme', primary_contact_name: 'Jamie', primary_contact_phone: '', billing_email: '', subscription_tier: 'Standard' };
+ 
++beforeEach(() => {
++  vi.clearAllMocks();
++  repository.updateClientContact.mockReset().mockResolvedValue({id:contact.id});
++  repository.updateClientProfile.mockReset().mockResolvedValue({id:client.id});
++});
++
+ describe('ClientProfileSettings', () => {
+   beforeEach(() => {
+     vi.clearAllMocks();
+@@ -58,7 +64,7 @@ describe('ClientProfileSettings', () => {
+     fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Jamie' } });
+     repository.updateClientContact.mockRejectedValueOnce(new Error('offline'));
+     fireEvent.click(screen.getByText('Save profile'));
+-    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Failed to update profile: offline'));
++    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Your profile could not be saved. Your details have been kept. Please try again.'));
+   });
+ 
+   it('validates organization name and surfaces organization update failures', async () => {
+@@ -72,6 +78,45 @@ describe('ClientProfileSettings', () => {
+     fireEvent.change(screen.getByLabelText('Organization name'), { target: { value: 'Acme' } });
+     repository.updateClientProfile.mockRejectedValueOnce(new Error('denied'));
+     fireEvent.click(screen.getByText('Save organization details'));
+-    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Failed to update organization: denied'));
++    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Organization details could not be saved. Your details have been kept. Please try again.'));
+   });
+ });
++
++it('locks all contact edits, tabs and dismissal until save finishes',async()=>{
++ let finish;repository.updateClientContact.mockImplementationOnce(()=>new Promise(resolve=>{finish=resolve}));const onClose=vi.fn();
++ render(<ClientProfileSettings open onClose={onClose} contact={contact} client={client}/>);
++ fireEvent.click(screen.getByRole('button',{name:'Save profile'}));
++ expect(screen.getByLabelText('Your name')).toBeDisabled();expect(screen.getByLabelText('Your phone')).toBeDisabled();expect(screen.getByRole('tab',{name:/Organization & billing/})).toBeDisabled();
++ fireEvent.keyDown(document,{key:'Escape',code:'Escape'});expect(onClose).not.toHaveBeenCalled();
++ await act(async()=>finish());expect(screen.getByRole('button',{name:'Save profile'})).toBeEnabled();
++});
++it('preserves a failed profile draft and safely reports refresh failure after a successful save',async()=>{
++ repository.updateClientContact.mockRejectedValueOnce(new Error('private database detail'));
++ render(<ClientProfileSettings open onClose={vi.fn()} contact={contact} client={client} onUpdated={()=>{throw new Error('refresh failed')}}/>);
++ const name=screen.getByLabelText('Your name');fireEvent.change(name,{target:{value:'Keep this name'}});fireEvent.click(screen.getByRole('button',{name:'Save profile'}));
++ await waitFor(()=>expect(toast.error).toHaveBeenCalledWith('Your profile could not be saved. Your details have been kept. Please try again.'));expect(name).toHaveValue('Keep this name');
++ repository.updateClientContact.mockResolvedValueOnce({id:contact.id});fireEvent.click(screen.getByRole('button',{name:'Save profile'}));
++ await waitFor(()=>expect(toast.error).toHaveBeenCalledWith('Your changes were saved, but the portal could not refresh. Close settings and reload the portal.'));
++ expect(toast.success).toHaveBeenCalledWith('Profile updated');
++});
++it("resets another account's draft and ignores its late save result",async()=>{
++ let finish;repository.updateClientContact.mockImplementationOnce(()=>new Promise(resolve=>{finish=resolve}));const onUpdated=vi.fn();
++ const view=render(<ClientProfileSettings open onClose={vi.fn()} contact={contact} client={client} onUpdated={onUpdated}/>);
++ fireEvent.change(screen.getByLabelText('Your name'),{target:{value:'Old draft'}});fireEvent.click(screen.getByRole('button',{name:'Save profile'}));
++ view.rerender(<ClientProfileSettings open onClose={vi.fn()} contact={{...contact,id:'contact-2',name:'New account'}} client={{...client,id:'client-2'}} onUpdated={onUpdated}/>);
++ expect(screen.getByLabelText('Your name')).toHaveValue('New account');await act(async()=>finish());expect(onUpdated).not.toHaveBeenCalled();expect(toast.success).not.toHaveBeenCalled();
++});
++it('rejects malformed billing email before saving organization details',async()=>{
++ const user=userEvent.setup();render(<ClientProfileSettings open onClose={vi.fn()} contact={contact} client={client}/>);await user.click(screen.getByRole('tab',{name:/Organization & billing/}));
++ fireEvent.change(screen.getByLabelText('Billing email'),{target:{value:'not-an-email'}});fireEvent.click(screen.getByRole('button',{name:'Save organization details'}));
++ expect(toast.error).toHaveBeenCalledWith('Enter a valid billing email address');expect(repository.updateClientProfile).not.toHaveBeenCalled();
++});
++it('locks the organization draft and profile tab during saving',async()=>{
++ let finish;repository.updateClientProfile.mockImplementationOnce(()=>new Promise(resolve=>{finish=resolve}));const user=userEvent.setup();
++ render(<ClientProfileSettings open onClose={vi.fn()} contact={contact} client={client}/>);await user.click(screen.getByRole('tab',{name:/Organization & billing/}));fireEvent.click(screen.getByRole('button',{name:'Save organization details'}));
++ for(const label of ['Organization name','Primary contact name','Primary contact phone','Billing email'])expect(screen.getByLabelText(label)).toBeDisabled();expect(screen.getByRole('tab',{name:'Profile',exact:true})).toBeDisabled();await act(async()=>finish());
++});
++it('returns to profile when organization permission is removed',async()=>{
++ const user=userEvent.setup();const view=render(<ClientProfileSettings open onClose={vi.fn()} contact={contact} client={client}/>);await user.click(screen.getByRole('tab',{name:/Organization & billing/}));
++ view.rerender(<ClientProfileSettings open onClose={vi.fn()} contact={{...contact,portal_role:'viewer'}} client={client}/>);expect(screen.getByLabelText('Your name')).toBeVisible();expect(screen.queryByRole('tab',{name:/Organization & billing/})).not.toBeInTheDocument();
++});
+diff --git a/src/repositories/clientPortal.js b/src/repositories/clientPortal.js
+index 4799af014..0c50ad56f 100644
+--- a/src/repositories/clientPortal.js
++++ b/src/repositories/clientPortal.js
+@@ -89,8 +89,10 @@ export async function uploadClientBrandingLogo(clientId, file) {
+ }
+ 
+ export async function updateClientContact(contactId, patch) {
+-  const { error } = await supabase.from('client_contacts').update(patch).eq('id', contactId);
++  const { data, error } = await supabase.from('client_contacts').update(patch).eq('id', contactId).select('id').single();
+   if (error) throw error;
++  if (!data || data.id !== contactId) throw new Error('Profile update could not be confirmed.');
++  return data;
+ }
+ export async function updateClientProfile(clientId, patch) {
+   const { data, error } = await supabase.from('clients').update(patch).eq('id', clientId).select('*').single();
+diff --git a/src/repositories/clientProfilePersistence.test.js b/src/repositories/clientProfilePersistence.test.js
+new file mode 100644
+index 000000000..8e5ee9781
+--- /dev/null
++++ b/src/repositories/clientProfilePersistence.test.js
+@@ -0,0 +1,15 @@
++import {beforeEach,expect,it,vi} from 'vitest';
++const {from,builder}=vi.hoisted(()=>{const b={update:vi.fn(),eq:vi.fn(),select:vi.fn(),single:vi.fn()};for(const key of ['update','eq','select'])b[key].mockReturnValue(b);return {from:vi.fn(()=>b),builder:b};});
++vi.mock('@/lib/supabase',()=>({supabase:{from}}));
++import {updateClientContact} from './clientPortal';
++beforeEach(()=>{vi.clearAllMocks();for(const key of ['update','eq','select'])builder[key].mockReturnValue(builder);builder.single.mockResolvedValue({data:{id:'contact-1'},error:null});});
++it('requires a returned own profile row before confirming a save',async()=>{
++ await expect(updateClientContact('contact-1',{name:'QA'})).resolves.toEqual({id:'contact-1'});expect(from).toHaveBeenCalledWith('client_contacts');expect(builder.eq).toHaveBeenCalledWith('id','contact-1');expect(builder.select).toHaveBeenCalledWith('id');
++});
++it('refuses a zero-row update instead of reporting success',async()=>{
++ builder.single.mockResolvedValue({data:null,error:null});await expect(updateClientContact('contact-1',{name:'QA'})).rejects.toThrow('Profile update could not be confirmed.');
++});
++it('does not confirm a different contact or hide a database refusal',async()=>{
++ builder.single.mockResolvedValueOnce({data:{id:'contact-2'},error:null});await expect(updateClientContact('contact-1',{name:'QA'})).rejects.toThrow('Profile update could not be confirmed.');
++ const denied=new Error('denied');builder.single.mockResolvedValueOnce({data:null,error:denied});await expect(updateClientContact('contact-1',{name:'QA'})).rejects.toBe(denied);
++});

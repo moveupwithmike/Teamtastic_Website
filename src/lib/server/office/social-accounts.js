@@ -18,7 +18,7 @@ export async function createSocialAccount(formData) {
   const db = getSupabaseAdmin();
   const platform = clean(formData.get("platform"), 20);
   const accountName = clean(formData.get("account_name"), 120);
-  const accountType = clean(formData.get("account_type"), 30) || "organization";
+  const accountType = clean(formData.get("account_type"), 30) || "company_page";
   const providerId = clean(formData.get("provider_id"), 200);
   const destination = clean(formData.get("destination"), 200) || null;
   const requiresManualPost = formData.get("requires_manual_post") === "on";
@@ -31,7 +31,7 @@ export async function createSocialAccount(formData) {
 
   const credentials = accessToken
     ? { access_token: accessToken, ...(orgUrn ? { org_urn: orgUrn } : {}) }
-    : null;
+    : {};
 
   const { data, error } = await db.from("social_accounts").insert({
     platform,

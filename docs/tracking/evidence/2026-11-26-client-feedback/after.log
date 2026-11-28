@@ -1,0 +1,13 @@
+
+> teamtastic-game-app@0.0.0 test
+> vitest run src/components/client/ClientFeedbackInsights.test.jsx src/components/client/clientFeedbackInsights.test.js
+
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  18:37:08
+   Duration  1.26s (transform 145ms, setup 259ms, import 443ms, tests 154ms, environment 941ms)
+

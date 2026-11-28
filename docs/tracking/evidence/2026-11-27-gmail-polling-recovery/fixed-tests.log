@@ -1,0 +1,77 @@
+Check supabase/tests/gmail-ingestion-integration-test.ts
+Check supabase/tests/gmail-classification-injection-test.ts
+Check supabase/tests/gmail-classification-llm-failure-modes-test.ts
+running 24 tests from ./supabase/tests/gmail-ingestion-integration-test.ts
+Gmail identity, real parsing, opt-out classification, and duplicate receipt handling ... ok (11ms)
+Gmail persistence failure is visible and does not report a healthy checkpoint ... ok (940µs)
+quoted unsubscribe footers do not override the actual new reply ... ok (85µs)
+out-of-office replies still enter reply controls ... ok (288µs)
+Gmail pagination persists its cursor and completes before marking healthy ... ok (235µs)
+HTML Gmail quotes do not turn a new pricing reply into an opt-out ... ok (1ms)
+HTML Outlook quoted history keeps its line boundaries for reply extraction ... ok (364µs)
+a real opt-out below a quoted block is retained ... ok (143µs)
+nested plain reply wins over an earlier HTML alternative ... ok (378µs)
+text attachments are not mistaken for the customer reply ... ok (151µs)
+HTML numeric entities preserve a real opt-out and a non-ASCII name ... ok (1ms)
+forwarded email attachments do not override the new HTML reply ... ok (125µs)
+nested quote blocks and void tags do not swallow a new reply after the quote ... ok (123µs)
+unverified identity never creates or updates a pretend syncing mailbox ... ok (85µs)
+transient OAuth server errors recover within the same bounded poll ... ok (195µs)
+exhausted OAuth retries record a failure without inventing a mailbox ... ok (153µs)
+invalid refresh authorization is not retried and remains visible ... ok (62µs)
+configured identity mismatch never scans or marks a different mailbox healthy ... ok (263µs)
+verified sync-state persistence failure cannot report a completed poll ... ok (97µs)
+missing OAuth configuration is visible without writing a fictitious mailbox ... ok (42µs)
+a configured mailbox reports missing OAuth configuration on its own row ... ok (51µs)
+Google throttling is not retried immediately ... ok (70µs)
+disabled ingestion leaves provider and mailbox state untouched ... ok (53µs)
+unsigned requests cannot reach the database or provider ... ok (56µs)
+running 5 tests from ./supabase/tests/gmail-classification-injection-test.ts
+hostile inbound text always resolves to a known, closed-set label — never an injected/free-form one ... ok (2ms)
+classification result is always a plain data object — never contains callable/executable content ... ok (111µs)
+no hostile phrase classifies as an administrative/privileged label (none exist to select) ... ok (45µs)
+the LLM system prompt is a fixed template with no placeholder for interpolated email content ... ok (21µs)
+the model's output is structurally constrained to the closed enum via forced tool-use, not free text ... ok (57µs)
+running 11 tests from ./supabase/tests/gmail-classification-llm-failure-modes-test.ts
+classifyWithLLM throws when ANTHROPIC_API_KEY is not configured ... ok (781µs)
+classifyReply falls back to regex on a provider error (non-2xx response) ...
+------- post-test output -------
+gmail-reply LLM classification failed, falling back to regex: Error: Anthropic 429: rate limited
+----- post-test output end -----
+classifyReply falls back to regex on a provider error (non-2xx response) ... ok (79ms)
+classifyReply falls back to regex on a request timeout / network failure ...
+------- post-test output -------
+gmail-reply LLM classification failed, falling back to regex: AbortError: The signal has been aborted
+----- post-test output end -----
+classifyReply falls back to regex on a request timeout / network failure ... ok (1ms)
+classifyReply falls back to regex on malformed (non-JSON) response body ...
+------- post-test output -------
+gmail-reply LLM classification failed, falling back to regex: SyntaxError: Unexpected token 'o', "not json{{{" is not valid JSON
+----- post-test output end -----
+classifyReply falls back to regex on malformed (non-JSON) response body ... ok (2ms)
+classifyReply falls back to regex when the model returns an out-of-enum label ...
+------- post-test output -------
+gmail-reply LLM classification failed, falling back to regex: Error: Anthropic returned an unusable classification: {"classification":"closed_won","confidence":0.9,"reason":"hallucinated"}
+----- post-test output end -----
+classifyReply falls back to regex when the model returns an out-of-enum label ... ok (1ms)
+classifyReply falls back to regex when the model omits a numeric confidence ...
+------- post-test output -------
+gmail-reply LLM classification failed, falling back to regex: Error: Anthropic returned an unusable classification: {"classification":"interested","confidence":"high","reason":"vibes"}
+----- post-test output end -----
+classifyReply falls back to regex when the model omits a numeric confidence ... ok (1ms)
+classifyReply falls back to regex when confidence is out of the valid [0,1] range ...
+------- post-test output -------
+gmail-reply LLM classification failed, falling back to regex: Error: Anthropic returned an unusable classification: {"classification":"interested","confidence":1.5,"reason":"overconfident"}
+----- post-test output end -----
+classifyReply falls back to regex when confidence is out of the valid [0,1] range ... ok (435µs)
+classifyReply falls back to regex when no tool_use block is present at all ...
+------- post-test output -------
+gmail-reply LLM classification failed, falling back to regex: Error: Anthropic returned an unusable classification: undefined
+----- post-test output end -----
+classifyReply falls back to regex when no tool_use block is present at all ... ok (349µs)
+classifyReply never reaches the LLM for hard-stop content, regardless of llmEnabled ... ok (76µs)
+classifyReply skips the LLM entirely and uses regex directly when llmEnabled is false ... ok (61µs)
+classifyReply succeeds via LLM when the model returns a well-formed, in-enum response ... ok (80µs)
+
+ok | 40 passed | 0 failed (161ms)
+

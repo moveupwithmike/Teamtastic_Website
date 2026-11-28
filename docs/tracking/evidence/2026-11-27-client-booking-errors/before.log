@@ -1,0 +1,518 @@
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+(node:77270) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ src/components/client/BookingManagementDialog.test.jsx (9 tests | 3 failed) 3714ms
+     × shows the function error and keeps the confirmation available 1038ms
+   × keeps the cancel draft after a real SDK conflict 1053ms
+   × keeps the reschedule draft after a real SDK conflict 1085ms
+(node:77270) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ src/components/client/bookingChangeRequests.test.js (7 tests | 4 failed) 21ms
+     × uses a safe message for unrecognised server errors 6ms
+   × explains an HTTP conflict for cancel without depending on the response body 4ms
+   × explains an HTTP conflict for reschedule without depending on the response body 2ms
+   × does not claim success when delivery cannot be confirmed 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/client/BookingManagementDialog.test.jsx > BookingManagementDialog > shows the function error and keeps the confirmation available
+AssertionError: expected "vi.fn()" to be called with arguments: [ Array(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "We could not confirm your request. Your details have been kept. Please try again.",
++   "Already pending",
+  ]
+
+
+Number of calls: 1
+
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [36m<div>[39m
+            [36m<h2>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-triangle-alert w-5 h-5 text-red-400"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 9v4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 17h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mCancel Event[0m
+            [36m</h2>[39m
+            [36m<p>[39m
+              [0mRequest to cancel your event booking[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-4"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"bg-slate-800/50 border border-slate-700 rounded-lg p-4 space-y-3"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-xs text-slate-400 mb-1"[39m
+                [36m>[39m
+                  [0mEvent[0m
+                [36m</p>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-white font-medium"[39m
+                [36m>[39m
+                  [0mTeam Summit[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"grid grid-cols-2 gap-3"[39m
+              [36m>[39m
+                [36m<div>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"text-xs text-slate-400 mb-1"[39m
+                  [36m>[39m
+                    [0mCurrent Booking[0m
+                  [36m</p>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"text-slate-300 text-sm"[39m
+                  [36m>[39m
+                    [0mSeptember 1, 2026 at 6:00 PM · UTC[0m
+                  [36m</p>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"text-sm text-slate-300 mb-2 block"[39m
+              [36m>[39m
+                [0mReason for [0m
+                [0mCancellation[0m
+              [36m</label>[39m
+              [36m<textarea[39m
+                [33mclass[39m=[32m"bg-slate-800 border-slate-600 text-white resize-none h-20"[39m
+                [33mmaxlength[39m=[32m"200"[39m
+                [33mplaceholder[39m=[32m"e.g., Scheduling conflict..."[39m
+              [36m>[39m
+                [0mConflict[0m
+              [36m</textarea>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs text-slate-500 mt-1"[39m
+              [36m>[39m
+                [0m8[0m
+                [0m/200[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"flex-1 border-slate-600"[39m
+                [33mvariant[39m=[32m"outline"[39m
+              [36m>[39m
+                [0mBack[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"flex-1 bg-red-600 hover:bg-red-700"[39m
+              [36m>[39m
+                [0mSubmit Request[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ src/components/client/BookingManagementDialog.test.jsx:106:45
+    104|     fireEvent.change(screen.getByPlaceholderText('e.g., Scheduling con…
+    105|     fireEvent.click(screen.getByRole('button', { name: 'Submit Request…
+    106|     await waitFor(() => expect(toast.error).toHaveBeenCalledWith('We c…
+       |                                             ^
+    107|     expect(screen.getByRole('button', { name: 'Submit Request' })).toB…
+    108|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/components/client/BookingManagementDialog.test.jsx > keeps the cancel draft after a real SDK conflict
+AssertionError: expected "vi.fn()" to be called with arguments: [ Array(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "A cancellation request is already waiting for review. You do not need to submit it again.",
++   "Edge Function returned a non-2xx status code",
+  ]
+
+
+Number of calls: 1
+
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [36m<div>[39m
+            [36m<h2>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-triangle-alert w-5 h-5 text-red-400"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 9v4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 17h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mCancel Event[0m
+            [36m</h2>[39m
+            [36m<p>[39m
+              [0mRequest to cancel your event booking[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-4"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"bg-slate-800/50 border border-slate-700 rounded-lg p-4 space-y-3"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-xs text-slate-400 mb-1"[39m
+                [36m>[39m
+                  [0mEvent[0m
+                [36m</p>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-white font-medium"[39m
+                [36m>[39m
+                  [0mTeam Summit[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"grid grid-cols-2 gap-3"[39m
+              [36m>[39m
+                [36m<div>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"text-xs text-slate-400 mb-1"[39m
+                  [36m>[39m
+                    [0mCurrent Booking[0m
+                  [36m</p>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"text-slate-300 text-sm"[39m
+                  [36m>[39m
+                    [0mSeptember 1, 2026 at 6:00 PM · UTC[0m
+                  [36m</p>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"text-sm text-slate-300 mb-2 block"[39m
+              [36m>[39m
+                [0mReason for [0m
+                [0mCancellation[0m
+              [36m</label>[39m
+              [36m<textarea[39m
+                [33mclass[39m=[32m"bg-slate-800 border-slate-600 text-white resize-none h-20"[39m
+                [33mmaxlength[39m=[32m"200"[39m
+                [33mplaceholder[39m=[32m"e.g., Scheduling conflict..."[39m
+              [36m>[39m
+                [0mPlease keep this typed reason[0m
+              [36m</textarea>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs text-slate-500 mt-1"[39m
+              [36m>[39m
+                [0m29[0m
+                [0m/200[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"flex-1 border-slate-600"[39m
+                [33mvariant[39m=[32m"outline"[39m
+              [36m>[39m
+                [0mBack[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"flex-1 bg-red-600 hover:bg-red-700"[39m
+              [36m>[39m
+                [0mSubmit Request[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ src/components/client/BookingManagementDialog.test.jsx:137:40
+    135|  const reason=screen.getByRole('textbox');fireEvent.change(reason,{tar…
+    136|  fireEvent.click(screen.getByRole('button',{name:'Submit Request'}));
+    137|  await waitFor(()=>expect(toast.error).toHaveBeenCalledWith(`A ${type}…
+       |                                        ^
+    138|  expect(reason).toHaveValue('Please keep this typed reason');expect(re…
+    139|  if(action==='reschedule') expect(screen.getByText(/October 12th, 2099…
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/components/client/BookingManagementDialog.test.jsx > keeps the reschedule draft after a real SDK conflict
+AssertionError: expected "vi.fn()" to be called with arguments: [ Array(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "A reschedule request is already waiting for review. You do not need to submit it again.",
++   "Edge Function returned a non-2xx status code",
+  ]
+
+
+Number of calls: 1
+
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [36m<div>[39m
+            [36m<h2>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-clock w-5 h-5 text-blue-400"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"12"[39m
+                  [33mcy[39m=[32m"12"[39m
+                  [33mr[39m=[32m"10"[39m
+                [36m/>[39m
+                [36m<polyline[39m
+                  [33mpoints[39m=[32m"12 6 12 12 16 14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mReschedule Event[0m
+            [36m</h2>[39m
+            [36m<p>[39m
+              [0mRequest to reschedule your event booking[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-4"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"bg-slate-800/50 border border-slate-700 rounded-lg p-4 space-y-3"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-xs text-slate-400 mb-1"[39m
+                [36m>[39m
+                  [0mEvent[0m
+                [36m</p>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-white font-medium"[39m
+                [36m>[39m
+                  [0mTeam Summit[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"grid grid-cols-2 gap-3"[39m
+              [36m>[39m
+                [36m<div>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"text-xs text-slate-400 mb-1"[39m
+                  [36m>[39m
+                    [0mCurrent Time[0m
+                  [36m</p>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"text-slate-300 text-sm"[39m
+                  [36m>[39m
+                    [0mSeptember 1, 2026 at 6:00 PM · UTC[0m
+                  [36m</p>[39m
+                [36m</div>[39m
+                [36m<div>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"text-xs text-slate-400 mb-1"[39m
+                  [36m>[39m
+                    [0mNew Time[0m
+                  [36m</p>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"text-emerald-300 text-sm font-medium"[39m
+                  [36m>[39m
+                    [0mOctober 12th, 2099[0m
+                    [0m at [0m
+                    [0m15:30[0m
+                    [0m · [0m
+                    [0mAmerica/New_York[0m
+                  [36m</p>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"text-sm text-slate-300 mb-2 block"[39m
+              [36m>[39m
+                [0mReason for [0m
+                [0mReschedule[0m
+              [36m</label>[39m
+              [36m<textarea[39m
+                [33mclass[39m=[32m"bg-slate-800 border-slate-600 text-white resize-none h-20"[39m
+                [33mmaxlength[39m=[32m"200"[39m
+                [33mplaceholder[39m=[32m"e.g., Need to move to a different date..."[39m
+              [36m>[39m
+                [0mPlease keep this typed reason[0m
+              [36m</textarea>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs text-slate-500 mt-1"[39m
+              [36m>[39m
+                [0m29[0m
+                [0m/200[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"flex-1 border-slate-600"[39m
+                [33mvariant[39m=[32m"outline"[39m
+              [36m>[39m
+                [0mBack[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"flex-1 bg-blue-600 hover:bg-blue-700"[39m
+              [36m>[39m
+                [0mSubmit Request[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ src/components/client/BookingManagementDialog.test.jsx:137:40
+    135|  const reason=screen.getByRole('textbox');fireEvent.change(reason,{tar…
+    136|  fireEvent.click(screen.getByRole('button',{name:'Submit Request'}));
+    137|  await waitFor(()=>expect(toast.error).toHaveBeenCalledWith(`A ${type}…
+       |                                        ^
+    138|  expect(reason).toHaveValue('Please keep this typed reason');expect(re…
+    139|  if(action==='reschedule') expect(screen.getByText(/October 12th, 2099…
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/components/client/bookingChangeRequests.test.js > booking change requests > uses a safe message for unrecognised server errors
+AssertionError: expected [Function] to throw error including 'We could not confirm your request. Yo…' but got 'internal database detail'
+
+Expected: "We could not confirm your request. Your details have been kept. Please try again."
+Received: "internal database detail"
+
+ ❯ src/components/client/bookingChangeRequests.test.js:40:8
+     38|     await expect(submitBookingChangeRequest({
+     39|       action: 'cancel', eventId: 'event-1', reason: 'Conflict',
+     40|     })).rejects.toThrow('We could not confirm your request. Your detai…
+       |        ^
+     41|   });
+     42| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/components/client/bookingChangeRequests.test.js > explains an HTTP conflict for cancel without depending on the response body
+AssertionError: expected [Function] to throw error including 'A cancellation request is already wai…' but got 'Edge Function returned a non-2xx stat…'
+
+Expected: "A cancellation request is already waiting for review. You do not need to submit it again."
+Received: "Edge Function returned a non-2xx status code"
+
+ ❯ src/components/client/bookingChangeRequests.test.js:52:143
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/components/client/bookingChangeRequests.test.js > explains an HTTP conflict for reschedule without depending on the response body
+AssertionError: expected [Function] to throw error including 'A reschedule request is already waiti…' but got 'Edge Function returned a non-2xx stat…'
+
+Expected: "A reschedule request is already waiting for review. You do not need to submit it again."
+Received: "Edge Function returned a non-2xx status code"
+
+ ❯ src/components/client/bookingChangeRequests.test.js:52:143
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/components/client/bookingChangeRequests.test.js > does not claim success when delivery cannot be confirmed
+AssertionError: expected [Function] to throw error including 'We could not confirm your request. Yo…' but got 'Failed to send a request to the Edge …'
+
+Expected: "We could not confirm your request. Your details have been kept. Please try again."
+Received: "Failed to send a request to the Edge Function"
+
+ ❯ src/components/client/bookingChangeRequests.test.js:56:104
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  7 failed | 9 passed (16)
+   Start at  08:02:18
+   Duration  6.64s (transform 85ms, setup 228ms, import 1.29s, tests 3.74s, environment 1.20s)
+

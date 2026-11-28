@@ -1,0 +1,34 @@
+[
+  {
+    "gmail_id": "1a21a184338abc99",
+    "subject": "[EDDY QA] Attendee invitation delivery check",
+    "recipient": "accendollc+eddy-client-1126@gmail.com",
+    "inbox": true,
+    "has_test_label": true,
+    "has_qa_event": true,
+    "has_correct_time": true,
+    "has_timezone": true,
+    "has_player_code": true,
+    "has_public_join_link": true,
+    "no_host_access": true,
+    "no_booking_payment": true,
+    "no_automated_followup": true,
+    "time_comparison": "Unicode whitespace normalized; received 2:00 PM America/New_York"
+  },
+  {
+    "gmail_id": "1a21a18496455be6",
+    "subject": "[EDDY QA] Attendee reminder delivery check",
+    "recipient": "accendollc+eddy-client-1126@gmail.com",
+    "inbox": true,
+    "has_test_label": true,
+    "has_qa_event": true,
+    "has_correct_time": true,
+    "has_timezone": true,
+    "has_player_code": true,
+    "has_public_join_link": true,
+    "no_host_access": true,
+    "no_booking_payment": true,
+    "no_automated_followup": true,
+    "time_comparison": "Unicode whitespace normalized; received 2:00 PM America/New_York"
+  }
+]

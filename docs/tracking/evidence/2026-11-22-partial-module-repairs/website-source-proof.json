@@ -1,0 +1,11 @@
+{
+  "base_deployment": "dpl_x8NVLABWeGfSkRtUHNMTJnc1Rrit",
+  "changed_files": [
+    "src/lib/server/office/sales-workspace.test.js",
+    "src/lib/server/office/eddie.js",
+    "src/lib/server/office/eddie.test.js",
+    "src/lib/server/office/sales-workspace.js"
+  ],
+  "runtime_changes": 2,
+  "scope": "Website Office only; no homepage, Game App or Host dashboard changes"
+}

@@ -1,0 +1,66 @@
+{
+  "events": [
+    {
+      "id": "f0001126-9700-4000-8000-000000000001",
+      "client_id": "e774783d-1f4b-4205-a41a-2879faa63cfe",
+      "title": "EDDY QA — Dated draft",
+      "status": "draft",
+      "host_id": null,
+      "scheduled_start_time": "2026-11-26T14:00:00+00:00",
+      "event_timezone": "America/New_York",
+      "code": null,
+      "settings": {
+        "qa_purpose": "client_dayof_live_20261126",
+        "teams_enabled": false,
+        "synthetic_test": true,
+        "delivery_channel": "zoom_broadcast"
+      }
+    },
+    {
+      "id": "f0001126-9700-4000-8000-000000000002",
+      "client_id": "e774783d-1f4b-4205-a41a-2879faa63cfe",
+      "title": "EDDY QA — Waiting event",
+      "status": "scheduled",
+      "host_id": null,
+      "scheduled_start_time": "2026-11-26T15:00:00+00:00",
+      "event_timezone": "America/New_York",
+      "code": "QA-DAYOF-WAIT",
+      "settings": {
+        "qa_purpose": "client_dayof_live_20261126",
+        "teams_enabled": false,
+        "synthetic_test": true,
+        "delivery_channel": "zoom_broadcast"
+      }
+    },
+    {
+      "id": "f0001126-9700-4000-8000-000000000003",
+      "client_id": "e774783d-1f4b-4205-a41a-2879faa63cfe",
+      "title": "EDDY QA — Open event",
+      "status": "lobby",
+      "host_id": null,
+      "scheduled_start_time": "2026-11-27T01:00:00+00:00",
+      "event_timezone": "America/New_York",
+      "code": "QA-DAYOF-PLAYER",
+      "settings": {
+        "qa_purpose": "client_dayof_live_20261126",
+        "teams_enabled": false,
+        "synthetic_test": true,
+        "delivery_channel": "zoom_broadcast"
+      }
+    }
+  ],
+  "linked_counts": {
+    "players": 0,
+    "event_attendees": 0,
+    "event_host_assignments": 0,
+    "event_jobs": 0,
+    "event_feedback": 0,
+    "event_communications": 0
+  },
+  "snapshots": 1,
+  "gameplay_executed": false,
+  "player_admission_executed": false,
+  "host_opening_executed": false,
+  "emails_sent": 0,
+  "stripe_calls": 0
+}

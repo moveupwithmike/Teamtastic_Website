@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-11-22T23:29:19.999Z",
+  "scope": "production dependencies (--omit=dev); development dependencies not included",
+  "vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "dependencies": {
+    "prod": 52,
+    "dev": 510,
+    "optional": 120,
+    "peer": 11,
+    "peerOptional": 0,
+    "total": 600
+  }
+}

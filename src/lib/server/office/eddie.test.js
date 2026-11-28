@@ -69,6 +69,39 @@ describe("Eddie conversation", () => {
 
   afterEach(() => { process.env = { ...originalEnv }; });
 
+  it.each(["fresh", "stale", "future", "invalid_date", "provider_error", "query_error", "wrong_account", "no_account", "missing"])("uses verified Google Ads report evidence for connection status: %s", async (mode) => {
+    process.env.GOOGLE_ADS_CUSTOMER_ID = "685-140-9318";
+    delete process.env.GOOGLE_ADS_DEVELOPER_TOKEN;
+    const fetched = mode === "stale" ? new Date(Date.now()-72*3600000).toISOString()
+      : mode === "future" ? new Date(Date.now()+3600000).toISOString()
+      : mode === "invalid_date" ? "invalid" : new Date().toISOString();
+    const snapshot = {platform:"google_ads",snapshot_date:new Date().toISOString().slice(0,10),fetched_at:fetched,error:mode==="provider_error"?"failed":null,metrics:{customer_id:mode==="wrong_account"?"9999999999":mode==="no_account"?undefined:"6851409318",campaigns:[]}};
+    const db = createSupabaseAdminMock({tables:baseTables({marketing_performance_snapshots:{data:mode==="missing"?[]:[snapshot],error:mode==="query_error"?{message:"failed"}:null}})});
+    const {collectEddieContext} = await import("./eddie");
+    const context = await collectEddieContext(db);
+    expect(context.marketing_connections.google_ads.read_only_reporting_connected).toBe(mode==="fresh");
+    expect(context.marketing_connections.google_ads).toMatchObject({can_spend:false,can_change_campaigns:false});
+  });
+
+  it("keeps verified sales counts available when an optional marketing table is missing", async () => {
+    const db = createSupabaseAdminMock({
+      tables: baseTables({ marketing_recommendations: { data: null, error: { code: "42P01" } } }),
+      rpc: { get_live_sales_totals: { data: { leads_30d: 4, bookings_30d: 2 }, error: null } },
+    });
+    const { collectEddieContext } = await import("./eddie");
+    const context = await collectEddieContext(db);
+    expect(context.sales_totals).toEqual({ leads_30d: 4, bookings_30d: 2 });
+    expect(context.unavailable_sections).toContain("marketing_recommendations");
+  });
+
+  it("requires verified record classifications before returning sales data", async () => {
+    const db = createSupabaseAdminMock({
+      tables: baseTables({ production_record_classification_status: { data: null, error: { code: "42P01" } } }),
+    });
+    const { collectEddieContext } = await import("./eddie");
+    await expect(collectEddieContext(db)).rejects.toThrow("sales_data_unavailable");
+  });
+
   it("answers from bounded live context without preparing a write", async () => {
     const db = createSupabaseAdminMock({ tables: baseTables() });
     const fetchImpl = vi.fn((_url, _options) => modelResponse({ answer: "Jordan is the highest-scoring lead at 88.", action_type: "none" }));
@@ -317,23 +350,24 @@ describe("Eddie conversation", () => {
     expect(assetInserts).toHaveLength(0);
   });
 
-  it("shows exact spend controls and changes only the confirmed mapped Google campaign", async () => {
+  it.each(["google_ads","meta_ads"].flatMap(platform => ["healthy", "completion_error", "completion_empty", "lost_before_confirmation", "lost_after_confirmation"].map(health=>[platform,health])))("checks safety before confirming and executing the mapped campaign: %s / %s", async (platform,health) => {
     process.env.GOOGLE_MARKETING_CLIENT_ID = "client";
     process.env.GOOGLE_MARKETING_CLIENT_SECRET = "secret";
     process.env.GOOGLE_MARKETING_REFRESH_TOKEN = "refresh";
     process.env.GOOGLE_ADS_CUSTOMER_ID = "1234567890";
     process.env.GOOGLE_ADS_DEVELOPER_TOKEN = "developer";
+    Object.assign(process.env,{META_AD_ACCOUNT_ID:"111",META_MARKETING_ACCESS_TOKEN:"qa-token",META_GRAPH_API_VERSION:"v25.0"});
     const control = {
-      id: "c1", platform: "google_ads", name: "Family Reunion Search",
+      id: "c1", platform, name: "Family Reunion Search",
       external_campaign_id: "222", external_budget_id: "333", status: "paused",
       daily_budget_cents: 1000, hard_daily_cap_cents: 1500, currency: "USD",
       time_zone: "America/New_York", write_enabled: true, auto_pause_at: null,
       spend_date: "2026-09-06", today_spend_cents: 0, updated_at: "2026-09-06T13:00:00Z",
     };
     const enabledConfig = {
-      advertising_master_enabled: true, advertising_safety_monitor_enabled: true,
-      google_ads_write_enabled: true, meta_ads_write_enabled: false,
-      google_ads_daily_cap_cents: 1500, meta_ads_daily_cap_cents: 1000,
+      master_enabled:true, advertising_master_enabled: true, advertising_safety_monitor_enabled: true,
+      google_ads_write_enabled: true, meta_ads_write_enabled: true,
+      google_ads_daily_cap_cents: 1500, meta_ads_daily_cap_cents: 1500,
     };
     let receipt = null;
     const requests = [];
@@ -351,7 +385,10 @@ describe("Eddie conversation", () => {
       advertising_control_requests: ({ calls }) => {
         const insert = calls.find((call) => call.method === "insert");
         if (insert) { requests.push(insert.args[0]); return { data: { id: "q1" }, error: null }; }
-        return { data: null, error: null };
+        const completion=calls.find(call=>call.method==="update" && call.args[0].status==="completed");
+        if(completion && health==="completion_error")return {data:null,error:{message:"injected"}};
+        if(completion && health==="completion_empty")return {data:null,error:null};
+        return { data: {id:"q1"}, error: null };
       },
       eddie_action_receipts: ({ calls }) => {
         const insert = calls.find((call) => call.method === "insert");
@@ -362,19 +399,57 @@ describe("Eddie conversation", () => {
       },
     }) });
     getSupabaseAdmin.mockReturnValue(db);
-    const providerFetch = vi.fn((url) => url.includes("oauth2.googleapis.com")
-      ? Promise.resolve(new Response(JSON.stringify({ access_token: "access" }), { status: 200 }))
-      : Promise.resolve(new Response(JSON.stringify({ results: [{}] }), { status: 200 })));
+    let metaStatus="PAUSED";
+    const providerFetch = vi.fn((url,options) => {
+      if(url.includes('facebook')){
+        if(options.method==='POST'){metaStatus=options.body.get('status');return Promise.resolve(Response.json({success:true}));}
+        const path=new URL(url).pathname;
+        if(path.endsWith('/act_111'))return Promise.resolve(Response.json({id:'act_111',account_id:'111',account_status:1,currency:'USD',timezone_name:'America/New_York'}));
+        if(path.endsWith('/222'))return Promise.resolve(Response.json({id:'222',account_id:'111',status:metaStatus}));
+        if(path.endsWith('/adsets'))return Promise.resolve(Response.json({data:[{id:'333',account_id:'111',campaign_id:'222',status:'ACTIVE',daily_budget:'1000',end_time:nextEasternMidnight()}]}));
+        return Promise.resolve(Response.json({data:[{spend:'0.00'}]}));
+      }
+      const body=url.includes("oauth2.googleapis.com")?{access_token:"access",scope:"https://www.googleapis.com/auth/adwords"}
+        : url.includes("googleAds:search")?{results:[{customer:{id:"1234567890",currencyCode:"USD",timeZone:"America/New_York"},campaign:{id:"222",status:"PAUSED",campaignBudget:"customers/1234567890/campaignBudgets/333"},campaignBudget:{id:"333",amountMicros:"10000000",explicitlyShared:false,referenceCount:1},metrics:{costMicros:"0"}}]}
+        :{results:[{resourceName:JSON.parse(options.body).operations[0].update.resourceName}]};
+      return Promise.resolve(Response.json(body));
+    });
+    let safetyChecks = 0;
+    db.rpc.mockImplementation(async (name) => {
+      if (name !== "website_advertising_safety_readiness") return { data: null, error: null };
+      safetyChecks++;
+      return { data: { ready: ["healthy","completion_error","completion_empty"].includes(health) || (health === "lost_after_confirmation" && safetyChecks === 1), checked_at: new Date().toISOString() }, error: null };
+    });
     const modelFetch = vi.fn(() => modelResponse({ answer: "I can turn that campaign on for today.", action_type: "set_ad_campaign_status", target_id: "c1", desired_status: "active" }));
-    const { askEddie, executeEddieAction } = await import("./eddie");
+    const { askEddie, executeEddieAction, nextEasternMidnight } = await import("./eddie");
 
     const proposed = await askEddie({ db, user: USER, messages: [{ role: "user", content: "Turn on Google Search for today." }], fetchImpl: modelFetch });
+    if (health === "lost_before_confirmation") {
+      expect(proposed.pendingAction).toBeNull();
+      expect(proposed.message).toContain("automatic safety schedule");
+      expect(requests).toHaveLength(0);
+      expect(providerFetch).not.toHaveBeenCalled();
+      return;
+    }
     expect(proposed.pendingAction.dangerous).toBe(true);
     expect(proposed.pendingAction.details.join(" ")).toContain("$10.00 per day");
     expect(proposed.pendingAction.details.join(" ")).toContain("$15.00 today");
     expect(requests).toHaveLength(0);
 
+    if (health === "lost_after_confirmation") {
+      await expect(executeEddieAction({db,user:USER,token:proposed.pendingAction.token,fetchImpl:providerFetch})).rejects.toMatchObject({code:"ad_safety_schedule_not_ready"});
+      expect(requests).toHaveLength(0);
+      expect(providerFetch).not.toHaveBeenCalled();
+      return;
+    }
+    if(health.startsWith("completion_")){
+      await expect(executeEddieAction({db,user:USER,token:proposed.pendingAction.token,fetchImpl:providerFetch})).rejects.toMatchObject({code:"ad_control_completion_unconfirmed"});
+      expect(controlUpdates.at(-1)).toMatchObject({status:"paused",auto_pause_at:null});
+      expect(providerFetch.mock.calls.some(([url,options])=>url.includes("facebook") ? options.method==="POST" && options.body.get("status")==="PAUSED" : url.includes("campaigns:mutate") && JSON.parse(options.body).operations[0].update.status==="PAUSED")).toBe(true);
+      return;
+    }
     const completed = await executeEddieAction({ db, user: USER, token: proposed.pendingAction.token, fetchImpl: providerFetch });
+    expect(safetyChecks).toBe(2);
     expect(completed.message).toContain("turned on");
     expect(requests[0]).toMatchObject({ campaign_control_id: "c1", requested_status: "active", daily_budget_cents: 1000, hard_daily_cap_cents: 1500 });
     expect(controlUpdates).toContainEqual(expect.objectContaining({ status: "active", last_error: null }));

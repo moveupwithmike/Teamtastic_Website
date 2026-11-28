@@ -58,6 +58,23 @@ describe("lead capture", () => {
     expect(body.code).toBe("VALIDATION_ERROR");
   });
 
+  it("rejects valid JSON that is not a form object", async () => {
+    for (const value of [null, [], "hello", 42]) {
+      expect((await postLead(value)).status).toBe(400);
+    }
+    expect(getSupabaseAdmin).not.toHaveBeenCalled();
+  });
+
+  it("strips caller-controlled test and delivery overrides", async () => {
+    const supabase = createSupabaseAdminMock({ tables: { leads: { data: null, error: null } } });
+    getSupabaseAdmin.mockReturnValue(supabase);
+    expect((await postLead(leadPayload({ context: {
+      synthetic_test: true, external_send: false, certification_id: "spoof", entry_point: "quiz",
+    } }))).status).toBe(200);
+    const query = supabase.from.mock.results.map(result => result.value).find(builder => builder.insert.mock.calls.length);
+    expect(query.insert.mock.calls[0][0].context).toEqual({ entry_point: "quiz", entry_page: null, entry_referrer: null });
+  });
+
   it("rejects a payload with a source not in the allowed list", async () => {
     const response = await postLead(leadPayload({ source: "totally_made_up_source" }));
     expect(response.status).toBe(400);
@@ -135,6 +152,17 @@ describe("lead capture", () => {
       decision_timeline: "this-week",
       phone: "+1 555 010 0199",
     }));
+  });
+
+  it("rejects impossible, truncated, and reversed event dates before saving", async () => {
+    for (const dates of [
+      { preferredEventDate: "2026-02-30" },
+      { preferredEventDate: "2026-12-17-extra" },
+      { preferredEventDate: "2026-12-17", alternateEventDate: "2026-12-16" },
+    ]) {
+      expect((await postLead(leadPayload(dates))).status).toBe(400);
+    }
+    expect(getSupabaseAdmin).not.toHaveBeenCalled();
   });
 
   it("stores a family inquiry as a private audience without inventing a company", async () => {

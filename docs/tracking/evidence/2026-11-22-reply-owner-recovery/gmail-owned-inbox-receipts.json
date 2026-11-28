@@ -1,0 +1,60 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "emails": [
+      {
+        "id": "1a2057d0df3a95fd",
+        "thread_id": "1a2057d0df3a95fd",
+        "from_": "Teamtastic info@teamtastic.events",
+        "to": [
+          "accendollc+eddy-intake-1121@gmail.com"
+        ],
+        "cc": [],
+        "bcc": [],
+        "subject": "[EDDY QA] Proposal delivery check — no payment requested",
+        "snippet": "Internal system test only. This is not a commercial proposal or invoice. No payment or booking is requested. This checks approval, email delivery and saved proposal history. Outbound prospecting",
+        "labels": [
+          "UNREAD",
+          "CATEGORY_UPDATES",
+          "INBOX"
+        ],
+        "has_attachment": false,
+        "attachments": [],
+        "inline_images": [],
+        "email_ts": "2026-11-22T23:00:10+00:00",
+        "display_url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a2057d0df3a95fd",
+        "display_title": "[EDDY QA] Proposal delivery check — no payment requested"
+      },
+      {
+        "id": "1a2057b84e41e867",
+        "thread_id": "1a2057b84e41e867",
+        "from_": "Teamtastic info@teamtastic.events",
+        "to": [
+          "accendollc+eddy-intake-1121@gmail.com"
+        ],
+        "cc": [],
+        "bcc": [],
+        "subject": "[EDDY QA] Website reply delivery check",
+        "snippet": "Internal system test for Michael. This checks reply approval, email delivery and saved history. No booking, payment or customer action is requested. Outbound prospecting remains off.",
+        "labels": [
+          "UNREAD",
+          "CATEGORY_UPDATES",
+          "INBOX"
+        ],
+        "has_attachment": false,
+        "attachments": [],
+        "inline_images": [],
+        "email_ts": "2026-11-22T22:58:30+00:00",
+        "display_url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a2057b84e41e867",
+        "display_title": "[EDDY QA] Website reply delivery check"
+      }
+    ],
+    "next_page_token": null
+  },
+  "isError": false
+}

@@ -28,5 +28,7 @@ export async function GET(request) {
   }
 
   const result = await runDailyAutopilot({ db: getSupabaseAdmin(), now, trigger: "vercel_cron" });
-  return NextResponse.json({ success: result.enabled, ...result }, { status: result.enabled ? 200 : 503 });
+  const skipped = !result.enabled && ["master_off", "autopilot_off"].includes(result.reason);
+  const success = skipped || Boolean(result.enabled && result.status !== "failed");
+  return NextResponse.json({ ...result, success, ...(skipped ? { skipped: true } : {}) }, { status: success ? 200 : 503 });
 }

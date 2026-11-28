@@ -1,0 +1,6 @@
+
+> teamtastic-game-app@0.0.0 governance:docs
+> node scripts/verify-doc-governance.mjs
+
+Doc governance: scanned 925 active markdown files.
+Doc governance passed: no @base44/devdocs references, all relative links resolve.

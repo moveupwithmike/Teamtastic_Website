@@ -1,0 +1,54 @@
+Check supabase/tests/marketing-performance-sync-test.ts
+Check supabase/tests/marketing-report-receipts-test.ts
+Check supabase/tests/advertising-safety-test.ts
+Check supabase/tests/google-ads-inventory-test.ts
+running 17 tests from ./supabase/tests/marketing-performance-sync-test.ts
+syncGoogleAnalytics returns null (not connected) when GOOGLE_ANALYTICS_PROPERTY_ID is unset ... ok (2ms)
+syncGoogleAnalytics returns shaped channel metrics on a well-formed response ... ok (13ms)
+syncGoogleAnalytics throws (never returns fabricated data) on a non-2xx report response ... ok (1ms)
+syncSearchConsole returns null when GOOGLE_SEARCH_CONSOLE_SITE_URL is unset ... ok (460µs)
+syncSearchConsole returns shaped query metrics on a well-formed response ... ok (3ms)
+syncSearchConsole throws on a non-2xx query response ... ok (331µs)
+syncGoogleAds skips missing customer and reports without a retired developer token ... ok (425µs)
+syncGoogleAds omits retired developer token, pins version and shapes campaign metrics ... ok (205µs)
+syncGoogleAds sends login-customer-id only when configured for an MCC-managed account ... ok (111µs)
+syncGoogleAds throws on a non-2xx search response ... ok (133µs)
+Google Ads reporting normalizes customer and manager display IDs ... ok (105µs)
+Google Ads reporting rejects malformed customer IDs before network access ... ok (212µs)
+syncMetaAds returns null when ad account id or access token is unset ... ok (69µs)
+syncMetaAds returns shaped campaign metrics on a well-formed response, using a plain GET (read-only) ... ok (1ms)
+syncMetaAds throws on a non-2xx insights response ... ok (141µs)
+getGoogleMarketingAccessToken throws when credentials are not fully configured ... ok (90µs)
+getGoogleMarketingAccessToken throws on a failed token exchange ... ok (73µs)
+running 4 tests from ./supabase/tests/marketing-report-receipts-test.ts
+report sync checks save receipts and isolates provider failures ... ok (24ms)
+unauthorized sync never constructs a database client or calls a provider ... ok (132µs)
+disabled sync never fetches reports and does not overwrite Search Console ... ok (131µs)
+dedicated Search Console snapshot cannot be overwritten by generic sync ... ok (129µs)
+running 18 tests from ./supabase/tests/advertising-safety-test.ts
+ad safety: auth ... ok (3ms)
+ad safety: off ... ok (165µs)
+ad safety: config_error ... ok (75µs)
+ad safety: global_off ... ok (982µs)
+ad safety: within ... ok (239µs)
+ad safety: cap ... ok (241µs)
+ad safety: tracking_error ... ok (168µs)
+ad safety: missing_metric ... ok (152µs)
+ad safety: invalid_json ... ok (143µs)
+ad safety: pause_denied ... ok (198µs)
+ad safety: unconfirmed_pause ... ok (232µs)
+ad safety: spend_save_error ... ok (132µs)
+ad safety: spend_save_throw ... ok (169µs)
+ad safety: pause_receipt_error ... ok (128µs)
+ad safety: invalid_id ... ok (154µs)
+ad safety: invalid_schedule ... ok (119µs)
+ad safety: meta_tracking_error ... ok (153µs)
+ad safety: meta_unconfirmed ... ok (125µs)
+running 4 tests from ./supabase/tests/google-ads-inventory-test.ts
+Google campaign inventory: success ... ok (11ms)
+Google campaign inventory: wrong_account ... ok (132µs)
+Google campaign inventory: provider_failure ... ok (169µs)
+Google campaign inventory: missing_setup ... ok (18µs)
+
+ok | 43 passed | 0 failed (361ms)
+

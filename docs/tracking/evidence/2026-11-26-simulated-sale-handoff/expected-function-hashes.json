@@ -1,0 +1,4 @@
+{
+  "public.process_paid_conversion_after_eligibility(uuid)": "2cc1273f5fcefe2ca2b990ec265e10a3",
+  "private.finalize_event_request_conversion(uuid,uuid,timestamptz)": "37fc74ea6b0094449642c31d05111000"
+}

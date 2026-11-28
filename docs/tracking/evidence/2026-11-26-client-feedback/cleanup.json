@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "event_ids": [
+    "f0001126-9400-4000-8000-000000000001",
+    "f0001126-9400-4000-8000-000000000002"
+  ],
+  "client_id": "e774783d-1f4b-4205-a41a-2879faa63cfe",
+  "qa_purpose": "client_feedback_20261126",
+  "events_remaining": 0,
+  "feedback_remaining": 0,
+  "private_receipts_remaining": 0,
+  "auth_sessions": 0,
+  "email_queue": 0,
+  "rebooking_eligibilities": 0,
+  "sender_schedule_active": false,
+  "config_array_hash": "23b51ca78390989a6b4688d82044e10d",
+  "config_hash_unchanged": true,
+  "outbound_mode": "off",
+  "prospecting_enabled": false,
+  "phase4_email_enabled": false,
+  "nurture_enabled": false,
+  "sequence_followups_enabled": false,
+  "reddit_approval": false,
+  "guard": "Delete only exact labelled QA events after confirming client/purpose and zero players, jobs, host assignments, attendees and communications; remove own snapshots/feedback and generated eligibility/queue only. Keep empty QA account.",
+  "linked_record_counts": {
+    "players": 0,
+    "jobs": 0,
+    "host_assignments": 0,
+    "attendees": 0,
+    "communications": 0,
+    "snapshots": 0
+  },
+  "owner_approved": true,
+  "contact_restored": true,
+  "removed_events": 2,
+  "removed_feedback": 6,
+  "removed_snapshots": 0
+}

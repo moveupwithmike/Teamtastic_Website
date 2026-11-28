@@ -1,0 +1,263 @@
+{
+  "voice": [
+    {
+      "id": "f57cae2b-7023-4cb4-9d65-a7dbe254d21b",
+      "kind": "opener",
+      "body": "[EDDY QA] Make a moment for the team.",
+      "label": "EDDY QA fixture",
+      "source": "qa_fixture",
+      "enabled": true,
+      "approved_by": "qa-fixture",
+      "approved_at": "2001-03-01T12:00:00Z"
+    },
+    {
+      "id": "c2349e21-1520-4f46-80e1-b709dde4ce3c",
+      "kind": "fact",
+      "body": "[EDDY QA] This is sample wording for a draft test.",
+      "label": "EDDY QA fixture",
+      "source": "qa_fixture",
+      "enabled": true,
+      "approved_by": "qa-fixture",
+      "approved_at": "2001-03-01T12:00:00Z"
+    },
+    {
+      "id": "60e44db3-1610-41be-9530-7faa967201e9",
+      "kind": "phrase",
+      "body": "[EDDY QA] Plan a shared activity.",
+      "label": "EDDY QA fixture",
+      "source": "qa_fixture",
+      "enabled": true,
+      "approved_by": "qa-fixture",
+      "approved_at": "2001-03-01T12:00:00Z"
+    },
+    {
+      "id": "441a6e9c-4829-4e9e-871e-4a7455481ae1",
+      "kind": "avoid",
+      "body": "synergy",
+      "label": "EDDY QA fixture",
+      "source": "qa_fixture",
+      "enabled": true,
+      "approved_by": "qa-fixture",
+      "approved_at": "2001-03-01T12:00:00Z"
+    }
+  ],
+  "account": {
+    "id": "0f28c273-2c85-4a8f-8cf8-d4ba6b2cb33f",
+    "platform": "linkedin",
+    "account_name": "EDDY QA draft account",
+    "destination": "https://example.invalid/no-publishing",
+    "requires_manual_post": true,
+    "status": "connected"
+  },
+  "runId": "719aa8c5-9ee0-442a-b41b-38c0623e30f6",
+  "completion": {
+    "status": "completed",
+    "created_count": 2,
+    "batch_id": "562712b5-f65a-4670-ac0f-faef77defe80",
+    "result": {
+      "enabled": true,
+      "created": 2,
+      "batch_id": "562712b5-f65a-4670-ac0f-faef77defe80",
+      "generation_date": "2001-03-01",
+      "campaigns": "social_2001_03",
+      "skipped": {
+        "duplicates": 0,
+        "avoided": 0
+      }
+    },
+    "error": null,
+    "completed_at": "2026-11-27T20:29:29.376Z"
+  },
+  "drafts": [
+    {
+      "title": "[EDDY QA] This is sample wording for a draft test.",
+      "channel": "linkedin",
+      "audience": "",
+      "target_page": "/team-building/corporate",
+      "body_text": "[EDDY QA] Make a moment for the team.\n\nA quick thought for your feed:\n\n[EDDY QA] This is sample wording for a draft test.\n\n[EDDY QA] Plan a shared activity.\n\nWant to see it happen live? Tell us about your team.",
+      "utm_source": "linkedin",
+      "utm_medium": "organic_distribution",
+      "utm_campaign": "social_2001_03",
+      "utm_content": "eddy-qa-this-is-sample-wording-for-a-draft-test",
+      "tracked_url": "https://www.teamtastic.events/team-building/corporate?utm_source=linkedin&utm_medium=organic_distribution&utm_campaign=social_2001_03&utm_content=eddy-qa-this-is-sample-wording-for-a-draft-test",
+      "status": "draft",
+      "format": "text",
+      "content_objective": "awareness",
+      "funnel_stage": "top",
+      "hook": "[EDDY QA] Make a moment for the team.",
+      "caption": "[EDDY QA] Make a moment for the team.\n\nA quick thought for your feed:\n\n[EDDY QA] This is sample wording for a draft test.\n\n[EDDY QA] Plan a shared activity.\n\nWant to see it happen live? Tell us about your team.",
+      "cta": "Want to see it happen live? Tell us about your team.",
+      "media": [],
+      "destination": "https://example.invalid/no-publishing",
+      "platform_account_id": "0f28c273-2c85-4a8f-8cf8-d4ba6b2cb33f",
+      "publish_mode": "now",
+      "requires_manual_post": true,
+      "source_evidence": {
+        "generated_by": "morning_generator",
+        "batch_id": "562712b5-f65a-4670-ac0f-faef77defe80",
+        "generator_hash": "a1b6cd555fe401526cde1eb905d6133cd7b864f2247f83f28adbce03bbba2f31",
+        "generator_voice": [
+          {
+            "kind": "opener",
+            "id": "f57cae2b-7023-4cb4-9d65-a7dbe254d21b"
+          },
+          {
+            "kind": "phrase",
+            "id": "60e44db3-1610-41be-9530-7faa967201e9"
+          },
+          {
+            "kind": "fact",
+            "id": "c2349e21-1520-4f46-80e1-b709dde4ce3c"
+          }
+        ],
+        "reason": "Rotates approved awareness voice copy for linkedin; no live lead, SEO, or engagement signal was used to choose this topic.",
+        "measurement": "Track via linkedin post engagement and tracked-link clicks/leads under utm_campaign \"social_2001_03\"."
+      },
+      "voice_sources": [
+        {
+          "kind": "opener",
+          "id": "f57cae2b-7023-4cb4-9d65-a7dbe254d21b"
+        },
+        {
+          "kind": "phrase",
+          "id": "60e44db3-1610-41be-9530-7faa967201e9"
+        },
+        {
+          "kind": "fact",
+          "id": "c2349e21-1520-4f46-80e1-b709dde4ce3c"
+        }
+      ],
+      "fingerprint": "generator:562712b5-f65a-4670-ac0f-faef77defe80:21a1510c-7690-4eb5-9e19-7d7d9f7f90dc",
+      "decision": {
+        "generated_by": "morning_generator",
+        "batch_id": "562712b5-f65a-4670-ac0f-faef77defe80",
+        "automatic_publishing": false
+      },
+      "id": "ca2e3622-5a7e-458f-83da-763247789981"
+    },
+    {
+      "title": "[EDDY QA] This is sample wording for a draft test.",
+      "channel": "linkedin",
+      "audience": "",
+      "target_page": "/virtual-holiday-party",
+      "body_text": "[EDDY QA] Make a moment for the team.\n\nA quick thought for your feed:\n\n[EDDY QA] This is sample wording for a draft test.\n\n[EDDY QA] Plan a shared activity.\n\nCurious how it works? Book a 15-minute walkthrough.",
+      "utm_source": "linkedin",
+      "utm_medium": "organic_distribution",
+      "utm_campaign": "social_2001_03",
+      "utm_content": "eddy-qa-this-is-sample-wording-for-a-draft-test",
+      "tracked_url": "https://www.teamtastic.events/virtual-holiday-party?utm_source=linkedin&utm_medium=organic_distribution&utm_campaign=social_2001_03&utm_content=eddy-qa-this-is-sample-wording-for-a-draft-test",
+      "status": "draft",
+      "format": "text",
+      "content_objective": "consideration",
+      "funnel_stage": "middle",
+      "hook": "[EDDY QA] Make a moment for the team.",
+      "caption": "[EDDY QA] Make a moment for the team.\n\nA quick thought for your feed:\n\n[EDDY QA] This is sample wording for a draft test.\n\n[EDDY QA] Plan a shared activity.\n\nCurious how it works? Book a 15-minute walkthrough.",
+      "cta": "Curious how it works? Book a 15-minute walkthrough.",
+      "media": [],
+      "destination": "https://example.invalid/no-publishing",
+      "platform_account_id": "0f28c273-2c85-4a8f-8cf8-d4ba6b2cb33f",
+      "publish_mode": "now",
+      "requires_manual_post": true,
+      "source_evidence": {
+        "generated_by": "morning_generator",
+        "batch_id": "562712b5-f65a-4670-ac0f-faef77defe80",
+        "generator_hash": "6ec52568b7298c685113b93dee4d4ac2cf5b3eee1f5fc3671a1d9c8eb884b883",
+        "generator_voice": [
+          {
+            "kind": "opener",
+            "id": "f57cae2b-7023-4cb4-9d65-a7dbe254d21b"
+          },
+          {
+            "kind": "phrase",
+            "id": "60e44db3-1610-41be-9530-7faa967201e9"
+          },
+          {
+            "kind": "fact",
+            "id": "c2349e21-1520-4f46-80e1-b709dde4ce3c"
+          }
+        ],
+        "reason": "Rotates approved consideration voice copy for linkedin; no live lead, SEO, or engagement signal was used to choose this topic.",
+        "measurement": "Track via linkedin post engagement and tracked-link clicks/leads under utm_campaign \"social_2001_03\"."
+      },
+      "voice_sources": [
+        {
+          "kind": "opener",
+          "id": "f57cae2b-7023-4cb4-9d65-a7dbe254d21b"
+        },
+        {
+          "kind": "phrase",
+          "id": "60e44db3-1610-41be-9530-7faa967201e9"
+        },
+        {
+          "kind": "fact",
+          "id": "c2349e21-1520-4f46-80e1-b709dde4ce3c"
+        }
+      ],
+      "fingerprint": "generator:562712b5-f65a-4670-ac0f-faef77defe80:2ee2f806-e50e-4548-b7fc-3302c9fb838c",
+      "decision": {
+        "generated_by": "morning_generator",
+        "batch_id": "562712b5-f65a-4670-ac0f-faef77defe80",
+        "automatic_publishing": false
+      },
+      "id": "2d675ab7-2052-4032-99dc-44a282075f45"
+    }
+  ],
+  "events": [
+    {
+      "distribution_item_id": "ca2e3622-5a7e-458f-83da-763247789981",
+      "action": "created",
+      "status_before": null,
+      "status_after": "draft",
+      "actor": "morning_generator",
+      "decision": {
+        "generated_by": "morning_generator",
+        "batch_id": "562712b5-f65a-4670-ac0f-faef77defe80",
+        "automatic_publishing": false
+      },
+      "fingerprint": null,
+      "receipt_id": null,
+      "error": null
+    },
+    {
+      "distribution_item_id": "2d675ab7-2052-4032-99dc-44a282075f45",
+      "action": "created",
+      "status_before": null,
+      "status_after": "draft",
+      "actor": "morning_generator",
+      "decision": {
+        "generated_by": "morning_generator",
+        "batch_id": "562712b5-f65a-4670-ac0f-faef77defe80",
+        "automatic_publishing": false
+      },
+      "fingerprint": null,
+      "receipt_id": null,
+      "error": null
+    }
+  ],
+  "organic": {
+    "id": "c3fffad4-a0b2-475b-b99a-185ecd4c988b",
+    "title": "[EDDY QA] Planning a remote corporate holiday team building event for 100 employees next week",
+    "excerpt": "[EDDY QA] Looking for vendor ideas and budget guidance for a virtual holiday team event.",
+    "source_url": "https://example.invalid/eddy-qa/3d724a4f-d84b-4832-b541-19d13ad77001",
+    "tracking_token": "3d724a4f-d84b-4832-b541-19d13ad77001",
+    "page": "/virtual-holiday-party-for-large-groups",
+    "fingerprint": "ae0c2b2679bae48bf552db9a4ded2694613539130e1caf7b315305d320be531d",
+    "scored": {
+      "score": 100,
+      "reasons": [
+        "Seasonal event request",
+        "Virtual or distributed team",
+        "Corporate team-event intent",
+        "Active research language",
+        "Large-group signal",
+        "Timing signal",
+        "Commercial signal"
+      ],
+      "confidence": 0.95
+    },
+    "draft": {
+      "bodyText": "A useful way to narrow this down is to choose the date/time zone first, then confirm group size and whether you want one shared game or team-based scoring. For a 60-minute event, I’d allow 5 minutes for arrival, 45–50 minutes for hosted play, and 5 minutes for awards. We run these at Teamtastic; this planning page may help: https://www.teamtastic.events/virtual-holiday-party-for-large-groups?utm_source=organic_intent&utm_medium=helpful_response&utm_campaign=organic_intent_radar&utm_content=3d724a4f-d84b-4832-b541-19d13ad77001",
+      "trackedUrl": "https://www.teamtastic.events/virtual-holiday-party-for-large-groups?utm_source=organic_intent&utm_medium=helpful_response&utm_campaign=organic_intent_radar&utm_content=3d724a4f-d84b-4832-b541-19d13ad77001"
+    }
+  }
+}

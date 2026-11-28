@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /private/tmp/eddy-reply-recovery-release
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  18:00:05
+   Duration  8.61s (transform 51ms, setup 204ms, import 32ms, tests 8.27s, environment 0ms)
+

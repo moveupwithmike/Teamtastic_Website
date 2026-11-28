@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-23",
+  "scope": "Website Office Google Ads reporting labels and inactive campaign adapter; no ad writes",
+  "website_release": {
+    "id": "dpl_8vJMPrE765w1erw3qKNyoRVbCrz3",
+    "url": "https://teamtastic-website-i24l3tha3-accendo.vercel.app",
+    "promoted": true,
+    "base_release": "dpl_4PBR5KjpCxrigKLphcdmkd9RocJ5",
+    "isolation": "Four production Website source files and three test files; no unrelated dirty workspace changes shipped"
+  },
+  "worker_release": {
+    "version": 25,
+    "source_matches": true
+  },
+  "fixes": [
+    "Visible Google Ads card and Eddie context use one recent successful report matching the selected customer ID",
+    "Missing, failed, stale, future-dated or wrong-account evidence never verifies a connection",
+    "Reporting snapshots now include customer_id; live saved snapshot was verified",
+    "Inactive Google write adapter omits retired developer token, validates IDs and requires returned Ads OAuth scope before campaign calls",
+    "Existing owner approval, campaign fingerprint, master/platform/safety/budget gates remain in force"
+  ],
+  "tests": {
+    "website_full": 673,
+    "website_files": 91,
+    "final_targeted_before_page_extension": 32,
+    "edge_reporting": 17,
+    "typecheck": "passed",
+    "scoped_lint": "passed",
+    "production_build": "passed with webpack locally; Vercel production build passed with Turbopack",
+    "test_fixture_correction": "Initial scope-test mock inferred an empty argument tuple; corrected and targeted/types rerun passed",
+    "staged_checks": {
+      "home": 200,
+      "pricing": 200,
+      "office_auth": 307,
+      "invalid_availability": 400
+    },
+    "public_smoke": "106 HTML routes (105 HTTP 200 plus existing /activities -> /games redirect ending 200), three metadata routes and three Office access boundaries passed",
+    "browser": "Signed-in Chrome Website Office shows Google Ads Read-only verified and advertising Locked"
+  },
+  "controls": {
+    "hash": "7fb3eb717da791214a08310bbf2c0229",
+    "reddit": false,
+    "ads_master": false,
+    "meta_writes": false,
+    "prospecting": false,
+    "google_writes": false,
+    "outbound_mode": "off",
+    "safety_monitor": false,
+    "reddit_approved": false
+  },
+  "google_report": {
+    "has_error": false,
+    "fetched_at": "2026-11-23T14:42:14.34+00:00",
+    "customer_id": "6851409318",
+    "campaign_rows": 0
+  },
+  "write_requests": 0,
+  "campaign_mappings": 0,
+  "limits": [
+    "No actual campaign/budget/pause operation; adapter positive and failure requests used fake providers",
+    "Zero campaign mappings and zero write requests; no campaign/budget invented",
+    "Website Vercel refresh grant remains unchanged and its Ads scope is not newly verified; direct write readiness is not certified",
+    "No positive spend dataset or historical ROI inferred from the empty seven-day report",
+    "Reddit and prospecting Off; Stripe simulated, no API call; Game/Host excluded"
+  ],
+  "build_notes": [
+    "Initial local Turbopack build could not follow the shared node_modules symlink; supported webpack build used",
+    "Local sandbox blocked existing Google Fonts downloads; network-authorized build passed",
+    "Unpromoted deployment URLs require Vercel authentication; staged checks used vercel curl without exporting credentials"
+  ],
+  "sources": [
+    "https://developers.google.com/google-ads/api/docs/api-policy/developer-token"
+  ]
+}

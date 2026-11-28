@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-23",
+  "status": "authorized_and_saved_in_reporting_worker",
+  "existing_scopes_preserved": true,
+  "ads_scope_granted": true,
+  "selected_account_verified": true,
+  "operating_controls_unchanged": true,
+  "vercel_refresh_grant_changed": false,
+  "notes": "Only reporting-worker refresh grant replaced after exact account check. Existing client secret never exported. Vercel existing grant remains unchanged pending separate client matching. No advertising writes, campaign changes, Stripe or Game/Host operation."
+}

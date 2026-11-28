@@ -1,0 +1,12 @@
+{
+  "security_count": 127,
+  "security_by_name": {
+    "rls_enabled_no_policy": 1,
+    "extension_in_public": 1,
+    "unsupported_reg_types": 1,
+    "anon_security_definer_function_executable": 1,
+    "authenticated_security_definer_function_executable": 1,
+    "auth_allow_anonymous_sign_ins": 122
+  },
+  "health_count": 0
+}

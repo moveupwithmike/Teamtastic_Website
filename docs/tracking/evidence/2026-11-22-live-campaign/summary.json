@@ -1,0 +1,26 @@
+{
+  "deployment": "dpl_CCJ1WVb4ibaZqpbSSVSSGcFXZdGY",
+  "modules": {
+    "Working": 18,
+    "Off": 9,
+    "Setup missing": 2,
+    "Partial": 10,
+    "Not reassessed": 10,
+    "Pending": 1
+  },
+  "tests": {
+    "assertions_passed": 560,
+    "files_passed": 85,
+    "broad_run_clean": false,
+    "broad_run_worker_startup_errors": 1,
+    "isolated_retry_passed": true
+  },
+  "public_pages_passed": 106,
+  "boundary_checks_passed": 7,
+  "outbound_off": true,
+  "stripe": "simulated only",
+  "game_and_host": "unchanged",
+  "live_video_and_voice": "unverified",
+  "owner_report_receipt_confirmed": true,
+  "resend_performed": false
+}

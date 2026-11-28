@@ -1,0 +1,12 @@
+[
+  {
+    "slug": "discover-apollo-candidates",
+    "status": 401,
+    "body": "Unauthorized"
+  },
+  {
+    "slug": "process-apollo-enrichment",
+    "status": 401,
+    "body": "Unauthorized"
+  }
+]

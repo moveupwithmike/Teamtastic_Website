@@ -1,0 +1,53 @@
+[
+  {
+    "worker": "collect-organic-opportunities",
+    "differences": []
+  },
+  {
+    "worker": "collect-phase3-signals",
+    "differences": [
+      "_shared/runtime.ts"
+    ]
+  },
+  {
+    "worker": "discover-apollo-candidates",
+    "differences": [
+      "_shared/runtime.ts"
+    ]
+  },
+  {
+    "worker": "draft-sequence-followups",
+    "differences": [
+      "_shared/runtime.ts"
+    ]
+  },
+  {
+    "worker": "enforce-advertising-safety",
+    "differences": []
+  },
+  {
+    "worker": "process-apollo-enrichment",
+    "differences": [
+      "_shared/runtime.ts"
+    ]
+  },
+  {
+    "worker": "process-phase3-pipeline",
+    "differences": [
+      "_shared/campaign.ts",
+      "_shared/runtime.ts"
+    ]
+  },
+  {
+    "worker": "send-approved-outreach",
+    "differences": [
+      "_shared/runtime.ts"
+    ]
+  },
+  {
+    "worker": "send-nurture-emails",
+    "differences": [
+      "_shared/runtime.ts"
+    ]
+  }
+]

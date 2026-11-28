@@ -18,7 +18,7 @@ const GROUPS = [
   },
   {
     label: "Marketing",
-    links: [["Growth brief", "/office/growth"], ["Campaign ROI", "/office/roi"], ["Audience", "/office/audience"], ["Intent radar", "/office/organic"]],
+    links: [["Eddy campaigns", "/office/campaigns"], ["Search performance", "/office/search"], ["Growth brief", "/office/growth"], ["Campaign ROI", "/office/roi"], ["Audience", "/office/audience"], ["Intent radar", "/office/organic"]],
   },
   {
     label: "Social",

@@ -1,0 +1,1324 @@
+{
+  "module_count": 50,
+  "mapped_source_count": 213,
+  "all_paths_present": true,
+  "website_basis": "Current workspace; contains unpublished changes and is not asserted equal to deployed Website",
+  "client_basis": "origin/main e5d3008f604d3cd6fa92418e9b0c8c4dae2eef68; source existence checks only, no game/Host operation",
+  "modules": [
+    {
+      "module": "M01",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/app/page.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/products.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/pricing.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M02",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/components/GamesCatalog.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/components/GameQuiz.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/components/SoloDemo.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/recommendations.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M03",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/components/FamilyOccasionPage.jsx",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/components/FamilyTriviaStarter.jsx",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/family-demand.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/collect-family-competitors/index.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/components/FamilyTriviaStarter.test.jsx",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M04",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/components/CorporateLeadForm.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/api/leads/route.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/notify-new-lead/index.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/_shared/lead-notifications.ts",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M05",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/app/api/funnel-events/route.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/components/ConsentBanner.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/analytics.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/posthog.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M06",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/campaigns.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/_shared/campaign.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/office/(private)/campaigns/actions.test.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M07",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/eddie-lead-search.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/discover-apollo-candidates/index.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/test-apollo-connection/index.ts",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "supabase/functions/prospect-leads/index.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/migrations/20261123024300_reliable_apollo_search_and_enrichment.sql",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/_shared/apollo-recovery.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/discover-apollo-candidates/handler.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/migrations/20261123024755_require_saved_apollo_response_arrays.sql",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M08",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "supabase/functions/process-apollo-enrichment/index.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/migrations/20261123024300_reliable_apollo_search_and_enrichment.sql",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/_shared/apollo-recovery.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/process-apollo-enrichment/handler.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/migrations/20261123024755_require_saved_apollo_response_arrays.sql",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M09",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "supabase/functions/collect-phase3-signals/index.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/_shared/event-signals.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/migrations/20261123020037_reliable_research_sources_and_organic_drafts.sql",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/collect-phase3-signals/handler.ts",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M10",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "supabase/functions/process-phase3-pipeline/index.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/hot-lead.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M11",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/organic.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/organic-discovery.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/organic-intent.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/collect-organic-opportunities/index.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/migrations/20261123020037_reliable_research_sources_and_organic_drafts.sql",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/collect-organic-opportunities/handler.ts",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M12",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/relationship-signals.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/office/(private)/warm-signals/page.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M13",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/intelligence.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/migrations/20261122193142_repair_website_audience_reporting.sql",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/tests/audience-snapshot.sql",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M14",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/marketing-recommendations.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/growth-actions.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/growth-experiments.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/migrations/20261122193840_restore_website_review_worker_permissions.sql",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/migrations/20261122201055_repair_website_experiment_evaluation.sql",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/tests/growth-experiment-review-cycle.sql",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M15",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/search-console.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/search-pages.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/api/cron/search-console/route.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/audit-conversion-pages/index.ts",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M16",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/social-voice.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/social-generator.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/social-desk.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/voice-actions.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M17",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/social-accounts.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/social-publish.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/social-publishers.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/social-events.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/social-shared.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/distribution.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/eddie-social.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M18",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/video-render.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/office/(private)/distribution/render-video-recorder.jsx",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M19",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/advertising-controls.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/enforce-advertising-safety/index.ts",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M20",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/social-measurement.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/sync-marketing-performance/index.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/_shared/marketing-performance.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/office/(private)/campaigns/sales-roi.jsx",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M21",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/sales-workspace.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/deal-events.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M22",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/action-queue.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/sla.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M23",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/eddie.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/eddie-error.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/elevenlabs-speech.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/api/office/eddie/route.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/api/office/eddie/realtime/route.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/api/office/eddie/speech/route.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M24",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/sales-response.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/sales-response-actions.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M25",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/outreach.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/send-approved-outreach/index.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/_shared/outreach.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/_shared/marketing-delivery.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/migrations/20261123014159_reliable_marketing_email_history.sql",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/send-approved-outreach/handler.ts",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M26",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "supabase/functions/ingest-gmail-replies/index.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/ingest-gmail-replies/handler.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/_shared/gmail-classification.ts",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M27",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/deliverability.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/api/resend/webhook/route.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M28",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "supabase/functions/draft-sequence-followups/index.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/send-nurture-emails/index.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/_shared/nurture.ts",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "supabase/functions/handle-new-lead/index.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/_shared/marketing-delivery.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/migrations/20261123014159_reliable_marketing_email_history.sql",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/draft-sequence-followups/handler.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/send-nurture-emails/handler.ts",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M29",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/components/BookingScheduler.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/components/BookingManage.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/api/bookings/availability-access/route.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/api/bookings/availability/route.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/api/bookings/config/route.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/api/bookings/confirm/route.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/api/bookings/reschedule/route.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/api/bookings/cancel/route.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/google-calendar.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/zoom.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/send-booking-reminders/index.ts",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M30",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/capacity.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M31",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/proposals.js",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/ClientProposalCard.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/createClientDealProposal.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M32",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/app/api/stripe/checkout/route.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/api/stripe/proposal-checkout/route.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/api/stripe/webhook/route.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/stripe.js",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "supabase/functions/createEventDepositCheckout/index.ts",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "supabase/functions/stripeWebhook/index.ts",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M33",
+      "sources": [
+        {
+          "repository": "games",
+          "path": "src/components/client/leadConversion.js",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/eventRequestConversion.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/migrations/20261121193017_link_paid_handoffs_to_delivery_events.sql",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M34",
+      "sources": [
+        {
+          "repository": "games",
+          "path": "src/pages/Login.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/ClientRouteGuard.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/retryPortalInvitation.js",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/ClientProfileSettings.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "supabase/functions/inviteClientPortalContact/index.ts",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M35",
+      "sources": [
+        {
+          "repository": "games",
+          "path": "src/pages/ClientPortal.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/portalEventDetails.js",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/ClientPlanningCalendar.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/ClientDayOfEventView.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/BookingManagementDialog.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "supabase/functions/requestBookingReschedule/index.ts",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "supabase/functions/requestBookingCancellation/index.ts",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M36",
+      "sources": [
+        {
+          "repository": "games",
+          "path": "src/components/client/ClientExperienceApproval.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/experienceApproval.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M37",
+      "sources": [
+        {
+          "repository": "games",
+          "path": "src/components/client/ClientBrandingSettings.jsx",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M38",
+      "sources": [
+        {
+          "repository": "games",
+          "path": "src/components/client/ClientAttendeeManager.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/attendeeImport.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M39",
+      "sources": [
+        {
+          "repository": "games",
+          "path": "src/components/client/ClientCommunications.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/communicationDrafts.js",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "supabase/functions/sendScheduledEventEmail/index.ts",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "supabase/functions/processEventLifecycleJobs/index.ts",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M40",
+      "sources": [
+        {
+          "repository": "games",
+          "path": "src/pages/JoinGame.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/lib/playerDestination.js",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/lib/gameplayIdentity.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M41",
+      "sources": [
+        {
+          "repository": "games",
+          "path": "src/components/client/ClientResultsDashboard.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/clientResultsAnalytics.js",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/clientResultsExport.js",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/pages/GameRecap.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "supabase/functions/send-game-recap/index.ts",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "supabase/functions/send-game-recap-rich/index.ts",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M42",
+      "sources": [
+        {
+          "repository": "games",
+          "path": "src/components/client/ClientFeedbackInsights.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/feedbackInsights.js",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/pages/GameRecap.jsx",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M43",
+      "sources": [
+        {
+          "repository": "games",
+          "path": "src/components/client/ClientBookingHistory.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/ClientSavedEventPackages.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/ClientRecommendations.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/components/client/ClientLoyaltyProgress.jsx",
+          "present": true
+        },
+        {
+          "repository": "games",
+          "path": "src/repositories/eventRebooking.js",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M44",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/app/office/(private)/command-center/page.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/activity-feed.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/send-daily-sales-report/index.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/generate-daily-voice-brief/index.ts",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M45",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/autopilot.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/cron-windows.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/api/cron/autopilot/route.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/api/cron/social-morning/route.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "vercel.json",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/migrations/20261122193840_restore_website_review_worker_permissions.sql",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/tests/website-review-worker-permissions.sql",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M46",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/incidents.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/office/(private)/health/page.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/migrations/20261122193840_restore_website_review_worker_permissions.sql",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/tests/website-review-worker-permissions.sql",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/migrations/20261122201654_close_resolved_website_incident_tasks.sql",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/tests/website-incident-recovery.sql",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/app/office/(private)/health/page.test.jsx",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M47",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/launch.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/certification.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/run-email-certification/index.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/check-sales-readiness/index.ts",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M48",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office-auth.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/authentication.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/proxy.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/_shared/runtime.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/tests/runtime-test.ts",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M49",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/live-records.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/shared.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/supabase-admin.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/migrations",
+          "present": true
+        }
+      ]
+    },
+    {
+      "module": "M50",
+      "sources": [
+        {
+          "repository": "website",
+          "path": "src/lib/server/office/configuration.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/config.toml",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "supabase/functions/_shared/runtime.ts",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/email.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/rate-limit.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "src/lib/server/turnstile.js",
+          "present": true
+        },
+        {
+          "repository": "website",
+          "path": "package.json",
+          "present": true
+        }
+      ]
+    }
+  ]
+}

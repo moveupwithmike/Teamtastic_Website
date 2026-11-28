@@ -24,9 +24,11 @@ vi.mock("@/lib/server/zoom", () => ({
   cancelZoomMeeting: (...args) => cancelZoomMeeting(...args),
 }));
 
+const getCalendarBusyRanges = vi.fn((..._args) => Promise.resolve([]));
 const createCalendarEvent = vi.fn((..._args) => undefined);
 const deleteCalendarEvent = vi.fn((..._args) => Promise.resolve());
 vi.mock("@/lib/server/google-calendar", () => ({
+  getCalendarBusyRanges: (...args) => getCalendarBusyRanges(...args),
   createCalendarEvent: (...args) => createCalendarEvent(...args),
   deleteCalendarEvent: (...args) => deleteCalendarEvent(...args),
 }));
@@ -98,6 +100,7 @@ describe("booking reschedule", () => {
     delete process.env.TURNSTILE_SECRET_KEY;
     delete process.env.RESEND_API_KEY;
     getSupabaseAdmin.mockReset();
+    getCalendarBusyRanges.mockReset().mockResolvedValue([]);
     resolveManagedBooking.mockReset();
     attemptBookingCleanup.mockClear();
     createZoomMeeting.mockReset();
@@ -276,4 +279,14 @@ describe("booking reschedule", () => {
     expect(response.status).toBe(502);
     expect(attemptBookingCleanup).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ operation: "rollback_new_zoom" }), expect.any(Function));
   });
+  it("preserves the old booking when the new slot became busy on Calendar", async () => {
+    resolveManagedBooking.mockResolvedValue({booking:OLD_BOOKING_ROW,error:null});
+    getCalendarBusyRanges.mockResolvedValue([{start:new Date(NEW_STARTS_AT),end:new Date('2099-01-02T15:15:00Z')}]);
+    const supabase=createSupabaseAdminMock({tables:baseTables(),rpc:{hold_booking_slot:()=>({data:{held:true,booking_id:'new_booking_1'},error:null})}});getSupabaseAdmin.mockReturnValue(supabase);
+    const response=await postReschedule(validBody({token:'calendar-conflict-token'}));
+    expect(response.status).toBe(409);expect(createZoomMeeting).not.toHaveBeenCalled();expect(createCalendarEvent).not.toHaveBeenCalled();
+    expect(cancelZoomMeeting).not.toHaveBeenCalled();expect(deleteCalendarEvent).not.toHaveBeenCalled();
+    expect(supabase.rpc).toHaveBeenCalledWith('fail_booking_hold',expect.objectContaining({p_booking_id:'new_booking_1'}));
+  });
+
 });

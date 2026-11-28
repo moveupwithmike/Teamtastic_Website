@@ -1,0 +1,27 @@
+Drift detected (11 discrepancies):
+  - Story 95.1 is referenced by commit 0920cee63 but its spec is still planned
+  - Story 95.2 is referenced by commit 0920cee63 but its spec is still planned
+  - Story 95.4 is referenced by commit ef9a65304 but its spec is still planned
+  - Story 95.5 is referenced by commit 66c58c8bc but its spec is still planned
+  - Story 95.6 is referenced by commit 66c58c8bc but its spec is still planned
+  - Story 95.7 is referenced by commit 66c58c8bc but its spec is still planned
+  - Story 95.8 is referenced by commit 66c58c8bc but its spec is still planned
+  - Story 95.10 is referenced by commit ef9a65304 but its spec is still planned
+  - Story 95.11 is referenced by commit 66c58c8bc but its spec is still planned
+  - Story 95.12 is referenced by commit 66c58c8bc but its spec is still planned
+  - Story 97.3 is referenced by commit e5d3008f6 but its spec is still planned
+================================================================================
+Agent OS Universal Documentation Reconciler & Linter
+Scope Filters:
+  • Target:        all
+  • Status Filter: ['in_progress', 'planned']
+  • Epic Filter:   ALL
+Matched:
+  • Epics:         11
+  • Stories:       221
+Mode:              LINT / CHECK ONLY
+================================================================================
+
+================================================================================
+Summary: Checked 233 files. Found 0 with template drift.
+SUCCESS: All checked files conform to canonical templates.

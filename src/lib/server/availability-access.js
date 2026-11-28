@@ -16,8 +16,9 @@ export function createAvailabilityAccess() {
 
 export function validAvailabilityAccess(value, maxAgeMs = 15 * 60 * 1000) {
   if (!value || !secret()) return false;
-  const [issuedAt, supplied] = String(value).split(".");
-  if (!issuedAt || !supplied || !/^\d+$/.test(issuedAt) || Date.now() - Number(issuedAt) > maxAgeMs) return false;
+  const [issuedAt, supplied, extra] = String(value).split(".");
+  const age = Date.now() - Number(issuedAt);
+  if (!issuedAt || !supplied || extra !== undefined || !/^\d+$/.test(issuedAt) || !Number.isSafeInteger(Number(issuedAt)) || age < 0 || age > maxAgeMs) return false;
   const expected = createHmac("sha256", secret()).update(issuedAt).digest("hex");
   const a = Buffer.from(expected);
   const b = Buffer.from(supplied);

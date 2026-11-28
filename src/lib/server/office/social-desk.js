@@ -305,5 +305,5 @@ export async function runMorningGenerator() {
     ? result.already_generated
       ? `${DISTRIBUTION_PATH}?success=already-generated:${result.previous_created || 0}`
       : `${DISTRIBUTION_PATH}?success=proposed:${result.created}`
-    : `${DISTRIBUTION_PATH}?error=${result.reason === "generator_failed" ? "generator_failed" : "generator_off"}`);
+    : `${DISTRIBUTION_PATH}?error=${["generator_off", "generator_context_failed", "generator_setup_missing", "generator_run_in_progress", "generator_receipt_failed", "generator_run_unavailable"].includes(result.reason) ? result.reason : "generator_failed"}`);
 }

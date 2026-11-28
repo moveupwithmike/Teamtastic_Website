@@ -14,29 +14,33 @@ export async function GET(request) {
 
   const tokenHash = hashKey(token);
   const db = getSupabaseAdmin();
-  const { data: paymentRequest } = await db.from("payment_requests")
+  const { data: paymentRequest, error: requestError } = await db.from("payment_requests")
     .select("*,proposals(id,recipient_email,package_name,status)")
     .eq("public_token_hash", tokenHash)
     .maybeSingle();
+  if (requestError) return new Response("Payment lookup unavailable", { status: 503 });
   if (!paymentRequest) return new Response("Payment link not found", { status: 404 });
+  const expiry = Date.parse(paymentRequest.expires_at);
   if (!["active", "checkout_created"].includes(paymentRequest.status)
-      || new Date(paymentRequest.expires_at) <= new Date()) {
+      || !Number.isFinite(expiry) || expiry <= Date.now()) {
     return new Response("This payment link has expired or was already used", { status: 410 });
   }
 
   const proposal = Array.isArray(paymentRequest.proposals)
     ? paymentRequest.proposals[0]
     : paymentRequest.proposals;
-  if (!proposal || proposal.status === "rejected") {
+  if (!proposal || !["approved", "sent"].includes(proposal.status)) {
     return new Response("Proposal is no longer payable", { status: 410 });
   }
   if (paymentRequest.deal_id) {
-    const { data: deal } = await db.from("deals").select("prospect_id").eq("id", paymentRequest.deal_id).maybeSingle();
+    const { data: deal, error: dealError } = await db.from("deals").select("prospect_id").eq("id", paymentRequest.deal_id).maybeSingle();
+    if (dealError || !deal) return new Response("Deal verification unavailable", { status: 503 });
     if (deal?.prospect_id) {
-      const [{ data: datedLead }, { data: hold }] = await Promise.all([
+      const [{ data: datedLead, error: leadError }, { data: hold, error: holdError }] = await Promise.all([
         db.from("leads").select("id").eq("prospect_id", deal.prospect_id).not("preferred_event_date", "is", null).limit(1).maybeSingle(),
         db.from("event_capacity_holds").select("id").eq("deal_id", paymentRequest.deal_id).in("status", ["tentative", "confirmed"]).or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`).limit(1).maybeSingle(),
       ]);
+      if (leadError || holdError) return new Response("Event capacity verification unavailable", { status: 503 });
       if (datedLead && !hold) return new Response("The requested event date must be reconfirmed before payment. Please contact Teamtastic.", { status: 409 });
     }
   }
@@ -44,6 +48,11 @@ export async function GET(request) {
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
     apiVersion: "2026-06-24.dahlia",
   });
+  if (paymentRequest.stripe_checkout_session_id) {
+    const existing = await stripe.checkout.sessions.retrieve(paymentRequest.stripe_checkout_session_id);
+    if (existing.status !== "open" || !existing.url) return new Response("This checkout is no longer available. Please request a refreshed payment link.", { status: 410 });
+    return Response.redirect(existing.url, 303);
+  }
   const origin = (process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin).replace(/\/$/, "");
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
@@ -70,10 +79,12 @@ export async function GET(request) {
     idempotencyKey: `payment-request/${paymentRequest.id}`,
   });
 
-  await db.from("payment_requests").update({
+  if (!session.id || !session.url) return new Response("Checkout provider response unavailable. Please retry this link.", { status: 503 });
+  const { data: linked, error: linkError } = await db.from("payment_requests").update({
     stripe_checkout_session_id: session.id,
     status: "checkout_created",
     updated_at: new Date().toISOString(),
-  }).eq("id", paymentRequest.id);
+  }).eq("id", paymentRequest.id).in("status", ["active", "checkout_created"]).select("id").single();
+  if (linkError || !linked) return new Response("Checkout linkage failed. Please retry this link.", { status: 503 });
   return Response.redirect(session.url, 303);
 }

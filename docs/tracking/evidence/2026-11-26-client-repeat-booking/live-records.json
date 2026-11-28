@@ -1,0 +1,72 @@
+{
+  "events": [
+    {
+      "id": "9daefbb8-bd11-4bbc-b15a-d7cd4216d358",
+      "client_id": "e774783d-1f4b-4205-a41a-2879faa63cfe",
+      "title": "EDDY QA — Repeat booking review — New Event",
+      "status": "draft",
+      "host_id": null,
+      "attendee_count": 24,
+      "scheduled_start_time": "2030-12-16T19:00:00+00:00",
+      "settings": {
+        "qa_purpose": "client_repeat_live_20261126",
+        "teams_enabled": false,
+        "synthetic_test": true,
+        "delivery_channel": "zoom_broadcast"
+      },
+      "lifecycle_metadata": {
+        "duplicated_at": "2026-11-27T01:09:03.402385+00:00",
+        "runtime_reset": true,
+        "staffing_reset": true,
+        "duplicated_by_contact_id": "612b8972-6e4f-4d15-8b71-459c91b9a389",
+        "duplicated_from_event_id": "f0001126-9600-4000-8000-000000000001"
+      }
+    },
+    {
+      "id": "f0001126-9600-4000-8000-000000000001",
+      "client_id": "e774783d-1f4b-4205-a41a-2879faa63cfe",
+      "title": "EDDY QA — Repeat booking review",
+      "status": "completed",
+      "host_id": null,
+      "attendee_count": 24,
+      "scheduled_start_time": "2026-11-25T19:00:00+00:00",
+      "settings": {
+        "qa_purpose": "client_repeat_live_20261126",
+        "teams_enabled": false,
+        "synthetic_test": true,
+        "delivery_channel": "zoom_broadcast"
+      },
+      "lifecycle_metadata": {}
+    }
+  ],
+  "request": {
+    "id": "43fb55de-5a45-4aaa-adc3-ce0cfdd931fc",
+    "client_id": "e774783d-1f4b-4205-a41a-2879faa63cfe",
+    "title": "EDDY QA — Repeat booking review",
+    "preferred_date": "2026-12-17",
+    "preferred_time": "09:00",
+    "participants_count": 24,
+    "duration_hours": 2,
+    "converted_event_id": null,
+    "contact_email": "accendollc+eddy-client-1126@gmail.com",
+    "custom_requests": "[EDDY QA] Preferred format: trivia. Owner test only; no payment or email follow-up requested."
+  },
+  "package": {
+    "id": "17fe69de-c465-4dd0-82a1-e6de3559779c",
+    "client_id": "e774783d-1f4b-4205-a41a-2879faa63cfe",
+    "name": "EDDY QA — Repeat booking review package",
+    "participants_count": 24,
+    "source_event_id": "f0001126-9600-4000-8000-000000000001"
+  },
+  "linked_counts": {
+    "players": 0,
+    "event_attendees": 0,
+    "event_host_assignments": 0,
+    "event_jobs": 0,
+    "event_feedback": 0,
+    "event_communications": 0
+  },
+  "snapshots": 0,
+  "emails_sent": 0,
+  "stripe_calls": 0
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-23",
+  "approved": true,
+  "sent": true,
+  "provider_message_id": "01a20810-71ee-7ea1-b4e1-02dc7a4d81f3",
+  "message_id": "860d9edf-5dff-49b7-a4f6-36cee5f681af",
+  "history_saved": true,
+  "history_repaired_without_resend": true,
+  "delivery": {
+    "http": 200,
+    "last_event": "delivered",
+    "recipient_matches": true,
+    "subject_matches": true,
+    "checked_at": "2026-11-23T11:01:20.425Z"
+  },
+  "controls_before": [
+    {
+      "hash": "7fb3eb717da791214a08310bbf2c0229",
+      "prospecting_enabled": false,
+      "outbound_mode": "off",
+      "nurture_enabled": false,
+      "sequence_followups_enabled": false
+    }
+  ],
+  "controls_after": [
+    {
+      "hash": "7fb3eb717da791214a08310bbf2c0229",
+      "prospecting_enabled": false,
+      "outbound_mode": "off",
+      "nurture_enabled": false,
+      "sequence_followups_enabled": false
+    }
+  ],
+  "controls_unchanged": true,
+  "scope": "One owned internal QA message through actual shared reserve/send/record helper. History repaired from accepted receipt after QA-only invalid classification. No prospect, campaign or follow-up activation. Stripe/Game/Host excluded."
+}

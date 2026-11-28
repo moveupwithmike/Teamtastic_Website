@@ -1,0 +1,30 @@
+[
+  {
+    "original": "docs/tracking/evidence/2026-11-27-client-recap-loading/published-client-fix.patch",
+    "archived": "docs/tracking/evidence/2026-11-27-client-recap-loading/published-client-fix.patch.gz",
+    "original_bytes": 43626370,
+    "original_sha256": "aedf7832abbc515cbd0401b8527ecc26e5131c7aaf86a9287902f7f09f1949a3",
+    "gzip_bytes": 10413336
+  },
+  {
+    "original": "docs/tracking/evidence/2026-11-27-client-recap-loading/prepared-client-fix.patch",
+    "archived": "docs/tracking/evidence/2026-11-27-client-recap-loading/prepared-client-fix.patch.gz",
+    "original_bytes": 43623906,
+    "original_sha256": "8d77d58bf93d46c8be1effddb3384a536d687bf28d7cc4c2681ad03a15dd1af6",
+    "gzip_bytes": 10412901
+  },
+  {
+    "original": "docs/tracking/evidence/2026-11-27-unmarked-client-recap-links/prepared-fix.patch",
+    "archived": "docs/tracking/evidence/2026-11-27-unmarked-client-recap-links/prepared-fix.patch.gz",
+    "original_bytes": 43668250,
+    "original_sha256": "2459ef50db587962caba9679ba1b55b5250fd5821edb04926632971f92d63762",
+    "gzip_bytes": 10422603
+  },
+  {
+    "original": "docs/tracking/evidence/2026-11-27-older-client-recap-links/prepared-fix.patch",
+    "archived": "docs/tracking/evidence/2026-11-27-older-client-recap-links/prepared-fix.patch.gz",
+    "original_bytes": 43638787,
+    "original_sha256": "eb0e82f4ab32abb02e09e098a07b7492b79220a04712fc115f4a73d277b20743",
+    "gzip_bytes": 10416623
+  }
+]

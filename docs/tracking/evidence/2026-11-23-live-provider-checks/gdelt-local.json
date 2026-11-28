@@ -1,0 +1,8 @@
+{
+  "provider": "gdelt",
+  "context": "local_read_only_owned_company_query",
+  "http": 429,
+  "passed": false,
+  "articles_returned": null,
+  "signals_saved": 0
+}

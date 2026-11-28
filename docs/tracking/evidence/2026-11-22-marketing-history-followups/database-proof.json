@@ -1,0 +1,5 @@
+[
+  {
+    "evidence": "PASS: marketing claim, safe blocked retry, uncertain hold, atomic save failure, history-only recovery, nurture receipt, replay, follow-up acceptance clock, reply and opt-out stops, final-step completion, missing-step hold, browser denial and off controls; all fixtures rolled back"
+  }
+]

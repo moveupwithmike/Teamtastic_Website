@@ -33,8 +33,10 @@ function validEmail(email) {
 }
 
 function optionalIsoDate(value) {
-  const date = clean(value, 10);
-  return /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(`${date}T00:00:00Z`)) ? date : null;
+  const date = typeof value === "string" ? value.trim() : "";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const parsed = new Date(`${date}T00:00:00Z`);
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date ? date : null;
 }
 
 export async function POST(request) {
@@ -48,6 +50,9 @@ export async function POST(request) {
     }
   } catch {
     return response(400, "INVALID_JSON", "The request could not be read.");
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return response(400, "VALIDATION_ERROR", "Please check your form details.");
   }
 
   const submissionId = clean(body.submissionId, 36) || randomUUID();
@@ -73,6 +78,12 @@ export async function POST(request) {
   }
 
   const recommendation = getRecommendation(clean(body.vibe, 80));
+  const preferredDate = optionalIsoDate(body.preferredEventDate);
+  const alternateDate = optionalIsoDate(body.alternateEventDate);
+  if ((body.preferredEventDate && !preferredDate) || (body.alternateEventDate && !alternateDate)
+      || (preferredDate && alternateDate && alternateDate < preferredDate)) {
+    return response(400, "INVALID_EVENT_DATE", "Please choose valid event dates, with the alternate date on or after your preferred date.");
+  }
   const audienceType = FAMILY_SOURCES.has(source) ? "family" : "corporate";
   // Provenance is server-authoritative. Callers may attach their own analytics
   // context, but certification/synthetic markers are stripped so public form
@@ -111,11 +122,13 @@ export async function POST(request) {
     utm_campaign: clean(body.utm?.campaign, 200) || null,
     utm_content: clean(body.utm?.content, 200) || null,
     utm_term: clean(body.utm?.term, 200) || null,
-    context: Object.fromEntries(
-      Object.entries(callerContext).filter(([key]) => !protectedContextKeys.has(key))
-    ),
-    preferred_event_date: optionalIsoDate(body.preferredEventDate),
-    alternate_event_date: optionalIsoDate(body.alternateEventDate),
+    context: {
+      ...Object.fromEntries(Object.entries(callerContext).filter(([key]) => !protectedContextKeys.has(key))),
+      entry_page: clean(body.entryPage, 1000) || null,
+      entry_referrer: clean(body.entryReferrer, 1000) || null,
+    },
+    preferred_event_date: preferredDate,
+    alternate_event_date: alternateDate,
     event_timezone: clean(body.timeZone, 80) || null,
     preferred_time: clean(body.preferredTime, 80) || null,
     budget_range: clean(body.budgetRange, 80) || null,

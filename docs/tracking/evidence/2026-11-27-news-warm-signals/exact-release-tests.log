@@ -1,0 +1,49 @@
+Check file:///private/tmp/eddy-signals-release/supabase/tests/research-collectors-test.ts
+Check file:///private/tmp/eddy-signals-release/supabase/tests/news-provider-test.ts
+Check file:///private/tmp/eddy-signals-release/supabase/tests/event-signals-test.ts
+Check file:///private/tmp/eddy-signals-release/supabase/tests/news-warm-journey-test.ts
+running 28 tests from ../../../../../private/tmp/eddy-signals-release/supabase/tests/research-collectors-test.ts
+organic collector: auth ... ok (6ms)
+organic collector: off ... ok (250µs)
+organic collector: approval_off ... ok (64µs)
+organic collector: source_off ... ok (68µs)
+organic collector: source_missing ... ok (73µs)
+organic collector: fresh ... ok (3ms)
+organic collector: draft_error ... ok (435µs)
+organic collector: unconfirmed_draft ... ok (229µs)
+organic collector: recover_duplicate ... ok (234µs)
+organic collector: recovery_error ... ok (92µs)
+organic collector: zero_cap ... ok (47µs)
+organic collector: count_error ... ok (49µs)
+organic collector: oauth_429 ... ok (101µs)
+organic collector: search_429 ... ok (336µs)
+organic collector: run_receipt_error ... ok (153µs)
+news collector: auth ... ok (294µs)
+news collector: off ... ok (79µs)
+news collector: source_off ... ok (30µs)
+news collector: source_missing ... ok (28µs)
+news collector: article ... ok (541µs)
+news collector: 429 ... ok (931µs)
+news collector: provider_error ... ok (136µs)
+news collector: invalid_payload ... ok (268µs)
+news collector: run_receipt_error ... ok (556µs)
+news collector: company_receipt_error ... ok (203µs)
+news collector: company_receipt_missing ... ok (117µs)
+news collector: substring_company ... ok (100µs)
+news collector: nonword_company ... ok (132µs)
+running 8 tests from ../../../../../private/tmp/eddy-signals-release/supabase/tests/news-provider-test.ts
+news Retry-After respects seconds, dates and safe fallback ... ok (228µs)
+news request: 429 ... ok (3ms)
+news request: persist_error ... ok (5ms)
+news request: reserve_error ... ok (28µs)
+news request: cooldown ... ok (43µs)
+news request: spacing ... ok (117µs)
+news request: articles ... ok (38µs)
+news request: invalid_receipt ... ok (30µs)
+running 1 test from ../../../../../private/tmp/eddy-signals-release/supabase/tests/event-signals-test.ts
+event evidence requires a company headline match and never assumes purchasing intent ... ok (351µs)
+running 1 test from ../../../../../private/tmp/eddy-signals-release/supabase/tests/news-warm-journey-test.ts
+successful news capture maps relevant company/event evidence and deduplicates syndicated stories ... ok (5ms)
+
+ok | 38 passed | 0 failed (106ms)
+

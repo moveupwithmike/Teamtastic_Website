@@ -1,0 +1,30 @@
+
+ RUN  v4.1.12 /private/tmp/eddy-video-voice-release
+
+ ✓ src/lib/server/office/video-render.test.js > queueSocialVideoRender > queues a render job derived from the post's video card and never changes content 21ms
+ ✓ src/lib/server/office/video-render.test.js > queueSocialVideoRender > rejects non-video posts 3ms
+ ✓ src/lib/server/office/video-render.test.js > queueSocialVideoRender > fails safely on a missing item 2ms
+ ✓ src/lib/server/office/video-render.test.js > queueSocialVideoRender > fails safely when the job insert errors 4ms
+ ✓ src/lib/server/office/video-render.test.js > newRenderJob > derives the job script from the video card or falls back to body_text 1ms
+ ✓ src/lib/server/office/video-render.test.js > finalizeSocialVideoRender > rejects a foreign, completed or unreadable render job before changing media: {"job":{"id":"job_1","item_id":"another_item","status":"pending"},"error":null} 3ms
+ ✓ src/lib/server/office/video-render.test.js > finalizeSocialVideoRender > rejects a foreign, completed or unreadable render job before changing media: {"job":{"id":"job_1","item_id":"item_video","status":"done"},"error":null} 2ms
+ ✓ src/lib/server/office/video-render.test.js > finalizeSocialVideoRender > rejects a foreign, completed or unreadable render job before changing media: {"job":{"id":"job_1","item_id":"item_video","status":"pending"},"error":{"message":"unavailable"}} 1ms
+ ✓ src/lib/server/office/video-render.test.js > finalizeSocialVideoRender > attaches the produced file as media, marks the job done, and records a rendered event 8ms
+ ✓ src/lib/server/office/video-render.test.js > prepareSocialVideoUpload > creates one private path-scoped upload token and marks the job rendering 5ms
+ ✓ src/lib/server/office/video-render.test.js > prepareSocialVideoUpload > rejects unsupported file types and mismatched jobs 3ms
+ ✓ src/lib/server/office/video-render.test.js > finishSocialVideoRender > verifies the direct upload, finalizes the job, and returns success 10ms
+ ✓ src/lib/server/office/video-render.test.js > finishSocialVideoRender > accepts webm output from Firefox/Chrome and stores it with the right extension 8ms
+ ✓ src/lib/server/office/video-render.test.js > finishSocialVideoRender > marks the job failed when the stored upload is missing or invalid 12ms
+ ✓ src/lib/server/office/video-render.test.js > finishSocialVideoRender > rejects a job that no longer belongs to the item or is already finished 14ms
+ ✓ src/app/office/(private)/distribution/page.test.jsx > allows recovery for a pending render 341ms
+ ✓ src/app/office/(private)/distribution/page.test.jsx > allows recovery for a rendering render 71ms
+ ✓ src/app/office/(private)/distribution/page.test.jsx > allows a new render after failed 119ms
+ ✓ src/app/office/(private)/distribution/page.test.jsx > allows a new render after canceled 1234ms
+ ✓ src/app/office/(private)/distribution/page.test.jsx > allows a new render after null 218ms
+ ✓ src/app/office/(private)/distribution/page.test.jsx > does not offer duplicate rendering for a finished job 194ms
+
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+   Start at  16:40:12
+   Duration  38.85s (transform 11.18s, setup 5.74s, import 28.80s, tests 2.33s, environment 0ms)
+

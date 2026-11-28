@@ -1,0 +1,292 @@
+{
+  "date": "2026-11-27",
+  "module": "M41",
+  "status": "Working in tested client portal scope",
+  "published": true,
+  "client_commit": "76186c1bc592369ede464d40efa11a16e7c18873",
+  "base_main": "5cfb2a7440ecfc39a6459cc1d230bdbe2c768c0a",
+  "candidate_checkout": "/private/tmp/eddy-recap-loading-fix",
+  "source_and_test_files": [
+    "src/components/client/ClientRecapView.jsx",
+    "src/components/client/ClientRecapView.test.jsx",
+    "src/components/client/ClientResultsDashboard.jsx",
+    "src/components/client/ClientResultsDashboard.test.jsx",
+    "src/pages/ClientPortal.jsx",
+    "src/pages/ClientPortal.test.jsx"
+  ],
+  "documentation_files": [
+    "docs/governance/STATUS.md",
+    "docs/governance/backlog/README.md",
+    "docs/governance/backlog/ROADMAP.md",
+    "docs/governance/backlog/epic-7-product-operations/EPIC-7-PRODUCT-OPERATIONS.md",
+    "docs/governance/backlog/epic-7-product-operations/stories/STORY-d62468-0007.0028-CLIENT-RECAP-LOADING.md",
+    "docs/governance/dashboard/status-dashboard.html",
+    "docs/governance/design-specs/CLIENT-RECAP-AND-HELP-RECOVERY.md",
+    "docs/governance/history/README.md",
+    "docs/governance/history/handoffs/HANDOFF-d62468-0099-product-operations.md"
+  ],
+  "changes": [
+    "Client-generated recap links stay inside existing protected ClientPortal route.",
+    "Scoped Suspense and error boundary keep pending/failed recap downloads visible, offer explicit Reload recap and Back to client portal, and never automatically reload.",
+    "Portal recap normalizes client audience and excludes player/feedback selectors; authorization and existing summary/feedback remain unchanged.",
+    "CSV, PDF, View recap and Retry results use explicit slate backgrounds, white labels, dark hover and visible focus."
+  ],
+  "tests": {
+    "baseline_new_regressions": {
+      "failed": 6,
+      "passed": 7
+    },
+    "fixed_focused": {
+      "passed": 16,
+      "files": 3
+    },
+    "client_regression": {
+      "passed": 247,
+      "files": 48
+    },
+    "eslint": "0 errors, one existing ClientPortal complexity warning",
+    "boundary": "pass, zero violations",
+    "local_production_build": "Pass from committed published source, production backend and retained-feature manifest verified",
+    "docs_lint": "233 files, no template drift",
+    "docs_references": "923 files, pass",
+    "browser": {
+      "scope": "Isolated local browser, real UI components with mocked repository and client recap module; no live data or auth",
+      "downloadFailureCaught": true,
+      "noAutomaticReload": true,
+      "explicitReloadRecovered": true,
+      "returnToPortal": true,
+      "missingMetricsUnavailable": true,
+      "mobileNoOverflow": true,
+      "externalRequests": [],
+      "colors": [
+        {
+          "name": "CSV",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(30, 41, 59)",
+          "contrast": 14.628718079350337
+        },
+        {
+          "name": "CSV hover",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(51, 65, 85)",
+          "contrast": 10.35474573184942
+        },
+        {
+          "name": "CSV focus",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(51, 65, 85)",
+          "contrast": 10.35474573184942
+        },
+        {
+          "name": "PDF",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(30, 41, 59)",
+          "contrast": 14.628718079350337
+        },
+        {
+          "name": "PDF hover",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(51, 65, 85)",
+          "contrast": 10.35474573184942
+        },
+        {
+          "name": "PDF focus",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(51, 65, 85)",
+          "contrast": 10.35474573184942
+        },
+        {
+          "name": "View recap",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(30, 41, 59)",
+          "contrast": 14.628718079350337
+        },
+        {
+          "name": "View recap hover",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(51, 65, 85)",
+          "contrast": 10.35474573184942
+        },
+        {
+          "name": "Retry results",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(30, 41, 59)",
+          "contrast": 14.628718079350337
+        },
+        {
+          "name": "Retry results hover",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(51, 65, 85)",
+          "contrast": 10.35474573184942
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Original transient asset-load cause remains unconfirmed; client portal now shows recovery controls and explicit reload was verified live.",
+    "Old standalone GameRecap URLs and global/client portal-entry loading are unchanged and outside this scoped boundary.",
+    "QA event had no gameplay or recorded scores; actual game delivery and real payment remain untested.",
+    "Phone screenshot proves loaded portal Results/header/tab layout; phone recap screenshot captured a loading state. Fully loaded recap content was verified on desktop."
+  ],
+  "controls": {
+    "live_config_hash": "23b51ca78390989a6b4688d82044e10d",
+    "outbound_mode": "off",
+    "nurture_enabled": false,
+    "prospecting_enabled": false,
+    "google_ads_write_enabled": false,
+    "meta_ads_write_enabled": false,
+    "advertising_master_enabled": false,
+    "advertising_safety_monitor_enabled": false,
+    "reddit_commercial_approval": false,
+    "stripe": "simulated; no Stripe calls",
+    "production_writes": "Only one disposable QA event inserted and removed plus ordinary QA authentication; no financial, marketing, gameplay or Host writes.",
+    "gameplay_host_changes": false
+  },
+  "cleanup": {
+    "qa_events": 0,
+    "qa_account": {
+      "role": "client",
+      "client_id": "e774783d-1f4b-4205-a41a-2879faa63cfe",
+      "portal_role": "organizer"
+    },
+    "qa_players": 0,
+    "config_hash": "23b51ca78390989a6b4688d82044e10d",
+    "qa_feedback": 0,
+    "qa_sessions": 0,
+    "off_controls": {
+      "outbound_mode": "off",
+      "nurture_enabled": false,
+      "prospecting_enabled": false,
+      "meta_ads_write_enabled": false,
+      "google_ads_write_enabled": false,
+      "advertising_master_enabled": false,
+      "advertising_safety_monitor_enabled": false,
+      "organic_reddit_commercial_approval_confirmed": false
+    },
+    "qa_attendees": 0,
+    "qa_email_queue": 0,
+    "qa_communications": 0,
+    "qa_host_assignments": 0,
+    "all_passed": true,
+    "login_link_removed": true
+  },
+  "runtime_fingerprint": "161d249e782bb9d6002ee05a8e3ee1bd7e9bae1ab364295d3089f9f2049354b6",
+  "scope_verification": {
+    "clean_candidate": true,
+    "three_production_three_test_files": true,
+    "shared_router_GameRecap_and_Button_bytes_unchanged": true,
+    "production_published": true,
+    "final_runtime_matches": true,
+    "only_documentation_after_tested_runtime": true
+  },
+  "initial_client_commit": "5a598d4dddc3def69339226e235fc802e789737a",
+  "live_manifest": {
+    "source_sha": "76186c1bc592369ede464d40efa11a16e7c18873",
+    "runtime_fingerprint": "161d249e782bb9d6002ee05a8e3ee1bd7e9bae1ab364295d3089f9f2049354b6",
+    "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+    "features": {
+      "private_chat": true,
+      "hype": true,
+      "player_identity": true,
+      "host_music": true,
+      "broadcast_holding": true
+    }
+  },
+  "live_browser": {
+    "scope": "Published client portal, existing ordinary client and one labelled completed-event input; no game was played",
+    "successfulResponsesMocked": false,
+    "checks": [
+      "ordinary client signed in and only QA event shown",
+      "CSV and PDF real browser downloads; missing scores Not recorded",
+      "real deployed recap module blocked once; recovery message replaces blank screen; no automatic reload",
+      "explicit Reload recap recovers against real authorized RPC; no fabricated metrics; existing feedback retained",
+      "completed-event View results opens same client recap normally",
+      "real results read rejected; no totals/downloads shown; visible Retry results recovers on real read",
+      "phone Results layout no horizontal overflow",
+      "phone client recap no horizontal overflow",
+      "client UI logout completed"
+    ],
+    "colors": [
+      {
+        "label": "CSV",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(30, 41, 59)",
+        "ratio": 14.628718079350337
+      },
+      {
+        "label": "CSV hover",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(51, 65, 85)",
+        "ratio": 10.35474573184942
+      },
+      {
+        "label": "PDF",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(30, 41, 59)",
+        "ratio": 14.628718079350337
+      },
+      {
+        "label": "PDF hover",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(51, 65, 85)",
+        "ratio": 10.35474573184942
+      },
+      {
+        "label": "View recap",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(30, 41, 59)",
+        "ratio": 14.628718079350337
+      },
+      {
+        "label": "View recap hover",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(51, 65, 85)",
+        "ratio": 10.35474573184942
+      },
+      {
+        "label": "Retry results",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(30, 41, 59)",
+        "ratio": 14.628718079350337
+      },
+      {
+        "label": "Retry results hover",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(51, 65, 85)",
+        "ratio": 10.35474573184942
+      }
+    ],
+    "blockedMutations": [],
+    "blockedDiagnostics": [
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/record_live_event_metric",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records",
+      "/rest/v1/rpc/append_live_sync_client_records"
+    ],
+    "blockedThirdParty": [],
+    "readRpcSuccess": 2,
+    "callbackOrigin": "https://www.teamtastic.games",
+    "passed": true,
+    "mobile_evidence_limit": "Loaded Results/header/tab layout verified at 390px. Recap phone screenshot caught its loading state; fully loaded recap content was verified on desktop."
+  },
+  "publication": {
+    "original_fix": "5a598d4dddc3def69339226e235fc802e789737a",
+    "phone_followup": "76186c1bc592369ede464d40efa11a16e7c18873",
+    "unique_source_and_test_files": 6,
+    "followup_reason": "Real phone check found pre-existing portal header/tab overflow; corrected only existing ClientPortal markup and repeated 247 tests/build/live checks.",
+    "deployment": "dpl_VtGp79zExxL87LdU8kLyJxJYzMNk",
+    "documentation_commit": "c6c940684e07603a7d39a19daf90cfaaa9075d64"
+  },
+  "mobile_evidence_limit": "Loaded Results/header/tab layout verified at 390px. Recap phone screenshot caught its loading state; fully loaded recap content was verified on desktop."
+}

@@ -1,0 +1,9 @@
+{
+  "unsigned_status": 401,
+  "authenticated_status": 200,
+  "processed": 0,
+  "inserted": 0,
+  "skipped_automated": 0,
+  "skipped_unmatched": 0,
+  "checked_at": "2026-11-27T19:33:23.403Z"
+}

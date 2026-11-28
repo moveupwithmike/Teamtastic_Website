@@ -1,0 +1,430 @@
+--- a/src/lib/server/office/advertising-controls.js
++++ b/src/lib/server/office/advertising-controls.js
+@@ -12,7 +12,7 @@
+ 
+ function digits(value) {
+   const result = String(value || "").replaceAll(/[^0-9]/g, "");
+-  if (!result) throw new AdvertisingControlError("ad_campaign_mapping_invalid", 409);
++  if (!/^[1-9]\d{0,19}$/.test(String(value || ""))) throw new AdvertisingControlError("ad_campaign_mapping_invalid", 409);
+   return result;
+ }
+ 
+@@ -70,18 +70,59 @@
+   return providerJson(response, "google_ads_change_failed");
+ }
+ 
++function requireConfirmedGoogleMutation(data, resource) {
++  if (data.partialFailureError || data.results?.length !== 1 || data.results[0]?.resourceName !== resource) {
++    throw new AdvertisingControlError("ad_provider_receipt_unconfirmed", 503);
++  }
++}
++
++async function requireGoogleActivationPreflight(control, customerId, campaignId, budgetId, fetchImpl) {
++  if (control.currency !== "USD" || control.time_zone !== "America/New_York"
++    || !Number.isSafeInteger(control.daily_budget_cents) || control.daily_budget_cents <= 0
++    || !Number.isSafeInteger(control.hard_daily_cap_cents) || control.hard_daily_cap_cents < control.daily_budget_cents) {
++    throw new AdvertisingControlError("ad_safety_bounds_invalid", 409);
++  }
++  const data = await googleRequest("googleAds:search", {query:
++    `SELECT customer.id, customer.currency_code, customer.time_zone, campaign.id, campaign.status, campaign.campaign_budget, campaign_budget.id, campaign_budget.amount_micros, campaign_budget.explicitly_shared, campaign_budget.reference_count, metrics.cost_micros FROM campaign WHERE campaign.id = ${campaignId} AND segments.date DURING TODAY`}, fetchImpl);
++  const row = data.results?.[0];
++  if (data.nextPageToken || data.results?.length !== 1 || String(row?.customer?.id) !== customerId
++    || String(row?.campaign?.id) !== campaignId || row.campaign.status !== "PAUSED"
++    || row.campaign.campaignBudget !== `customers/${customerId}/campaignBudgets/${budgetId}`
++    || String(row.campaignBudget?.id) !== budgetId
++    || row.campaignBudget.explicitlyShared !== false || String(row.campaignBudget.referenceCount) !== "1"
++    || row.customer.currencyCode !== control.currency || row.customer.timeZone !== control.time_zone
++    || String(row.campaignBudget.amountMicros) !== String(control.daily_budget_cents * 10000)) {
++    throw new AdvertisingControlError("ad_campaign_preflight_failed", 409);
++  }
++  const spend = String(row.metrics?.costMicros ?? "");
++  if (!/^\d+$/.test(spend) || !Number.isSafeInteger(Number(spend)) || Number(spend) >= control.hard_daily_cap_cents * 10000) {
++    throw new AdvertisingControlError("ad_spend_unverified_or_cap_reached", 409);
++  }
++}
++
+ async function changeGoogle(control, desiredStatus, fetchImpl) {
+   const customerId = googleCustomerId(process.env.GOOGLE_ADS_CUSTOMER_ID);
+   const campaignId = googleResourceId(control.external_campaign_id);
+   if (desiredStatus === "active") {
+     const budgetId = googleResourceId(control.external_budget_id);
+-    await googleRequest("campaignBudgets:mutate", {
+-      operations: [{ update: { resourceName: `customers/${customerId}/campaignBudgets/${budgetId}`, amountMicros: String(control.daily_budget_cents * 10_000) }, updateMask: "amountMicros" }],
+-    }, fetchImpl);
++    await requireGoogleActivationPreflight(control, customerId, campaignId, budgetId, fetchImpl);
++    const resource = `customers/${customerId}/campaignBudgets/${budgetId}`;
++    requireConfirmedGoogleMutation(await googleRequest("campaignBudgets:mutate", {
++      operations: [{ update: { resourceName: resource, amountMicros: String(control.daily_budget_cents * 10_000) }, updateMask: "amountMicros" }],
++    }, fetchImpl), resource);
+   }
+-  await googleRequest("campaigns:mutate", {
+-    operations: [{ update: { resourceName: `customers/${customerId}/campaigns/${campaignId}`, status: desiredStatus === "active" ? "ENABLED" : "PAUSED" }, updateMask: "status" }],
+-  }, fetchImpl);
++  const resource = `customers/${customerId}/campaigns/${campaignId}`;
++  const operations = [{ update: { resourceName: resource, status: desiredStatus === "active" ? "ENABLED" : "PAUSED" }, updateMask: "status" }];
++  try {
++    requireConfirmedGoogleMutation(await googleRequest("campaigns:mutate", {operations}, fetchImpl), resource);
++  } catch (error) {
++    if (desiredStatus === "active") {
++      try {
++        requireConfirmedGoogleMutation(await googleRequest("campaigns:mutate", {operations:[{update:{resourceName:resource,status:"PAUSED"},updateMask:"status"}]},fetchImpl),resource);
++      } catch { throw new AdvertisingControlError("ad_recovery_unconfirmed",503); }
++    }
++    throw error;
++  }
+   return { platform: "google_ads", campaign_id: campaignId, status: desiredStatus };
+ }
+ 
+@@ -100,13 +141,16 @@
+     body: new URLSearchParams({ ...values, access_token: token }),
+     signal: AbortSignal.timeout(20_000),
+   });
+-  return providerJson(response, "meta_ads_change_failed");
++  const data = await providerJson(response, "meta_ads_change_failed");
++  if (data.success !== true) throw new AdvertisingControlError("ad_provider_receipt_unconfirmed", 503);
++  return data;
+ }
+ 
+ async function changeMeta(control, desiredStatus, fetchImpl) {
+   if (desiredStatus === "active") {
+-    if (!control.external_budget_id) throw new AdvertisingControlError("ad_campaign_mapping_invalid", 409);
+-    await metaPost(control.external_budget_id, { daily_budget: String(control.daily_budget_cents), status: "ACTIVE" }, fetchImpl);
++    // Multiple ad sets and campaign-level budgets require a separate ownership/budget implementation.
++    // Until that exists, no setting combination may activate Meta through this adapter.
++    throw new AdvertisingControlError("meta_activation_preflight_unavailable", 409);
+   }
+   await metaPost(control.external_campaign_id, { status: desiredStatus === "active" ? "ACTIVE" : "PAUSED" }, fetchImpl);
+   return { platform: "meta_ads", campaign_id: digits(control.external_campaign_id), status: desiredStatus };
+--- a/src/lib/server/office/eddie.js
++++ b/src/lib/server/office/eddie.js
+@@ -1,4 +1,4 @@
+-import {googleAdsReportConnection} from "./google-ads-reporting";
++import {googleAdsReportConnection, reportingConnection} from "./google-ads-reporting";
+ import "server-only";
+ import { createHash, createHmac, randomUUID, timingSafeEqual } from "node:crypto";
+ import { getSupabaseAdmin } from "@/lib/server/supabase-admin";
+@@ -268,10 +268,10 @@
+       latest_run: competitorRunResult.data || null,
+     },
+     marketing_connections: {
+-      google_analytics: { measurement_installed: Boolean(process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID), read_only_reporting_connected: Boolean(process.env.GOOGLE_ANALYTICS_PROPERTY_ID && process.env.GOOGLE_MARKETING_REFRESH_TOKEN), latest_snapshot: latestMarketingSnapshot("google_analytics") },
++      google_analytics: { measurement_installed: Boolean(process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID), read_only_reporting_connected: reportingConnection({data:latestMarketingSnapshot("google_analytics"),error:marketingSnapshotsResult.error},"google_analytics",process.env.GOOGLE_ANALYTICS_PROPERTY_ID).connected, latest_snapshot: latestMarketingSnapshot("google_analytics") },
+       google_search_console: { read_only_reporting_connected: Boolean(latestMarketingSnapshot("google_search_console") && !latestMarketingSnapshot("google_search_console").error && !searchSnapshotIsStale(latestMarketingSnapshot("google_search_console").fetched_at)), latest_snapshot: latestMarketingSnapshot("google_search_console") },
+       google_ads: { measurement_installed: Boolean(process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_ID), read_only_reporting_connected: googleAdsStatus.connected, reporting_account_matches: googleAdsStatus.accountMatches, can_spend: false, can_change_campaigns: false, latest_snapshot: googleAdsSnapshot },
+-      meta_ads: { measurement_installed: Boolean(process.env.NEXT_PUBLIC_META_PIXEL_ID), read_only_reporting_connected: Boolean(process.env.META_AD_ACCOUNT_ID && process.env.META_MARKETING_ACCESS_TOKEN), can_spend: false, can_change_campaigns: false, latest_snapshot: latestMarketingSnapshot("meta_ads") },
++      meta_ads: { measurement_installed: Boolean(process.env.NEXT_PUBLIC_META_PIXEL_ID), read_only_reporting_connected: reportingConnection({data:latestMarketingSnapshot("meta_ads"),error:marketingSnapshotsResult.error},"meta_ads",process.env.META_AD_ACCOUNT_ID).connected, can_spend: false, can_change_campaigns: false, latest_snapshot: latestMarketingSnapshot("meta_ads") },
+     },
+     advertising_campaigns: adControlsResult.data || [],
+     social: socialResult.data || null,
+@@ -297,7 +297,7 @@
+   return createHash("sha256").update([
+     control.id, control.platform, control.external_campaign_id, control.external_budget_id,
+     control.status, control.daily_budget_cents, control.hard_daily_cap_cents,
+-    control.write_enabled, control.updated_at,
++    control.write_enabled, control.currency, control.time_zone, control.updated_at,
+   ].join("\n")).digest("hex");
+ }
+ 
+@@ -504,7 +504,7 @@
+     if (!controlId || !["active", "paused"].includes(desiredStatus)) throw new EddieError("action_details_missing", 409);
+     const [{ data: control, error }, { data: config, error: configError }] = await Promise.all([
+       db.from("advertising_campaign_controls").select("*").eq("id", controlId).maybeSingle(),
+-      db.from("system_config").select("advertising_master_enabled,advertising_safety_monitor_enabled,google_ads_write_enabled,meta_ads_write_enabled,google_ads_daily_cap_cents,meta_ads_daily_cap_cents").eq("id", true).maybeSingle(),
++      db.from("system_config").select("master_enabled,advertising_master_enabled,advertising_safety_monitor_enabled,google_ads_write_enabled,meta_ads_write_enabled,google_ads_daily_cap_cents,meta_ads_daily_cap_cents").eq("id", true).maybeSingle(),
+     ]);
+     if (error || !control || control.status === "archived") throw new EddieError("action_target_not_found", 409);
+     if (configError || !config) throw new EddieError("ad_control_configuration_unavailable", 503);
+@@ -514,13 +514,14 @@
+     const platformEnabled = control.platform === "google_ads" ? config.google_ads_write_enabled : config.meta_ads_write_enabled;
+     const platformCap = Number(control.platform === "google_ads" ? config.google_ads_daily_cap_cents : config.meta_ads_daily_cap_cents);
+     if (desiredStatus === "active") {
+-      if (!config.advertising_master_enabled || !config.advertising_safety_monitor_enabled || !platformEnabled || !control.write_enabled) {
++      if (!config.master_enabled || !config.advertising_master_enabled || !config.advertising_safety_monitor_enabled || !platformEnabled || !control.write_enabled) {
+         throw new EddieError("ad_activation_not_enabled", 409);
+       }
+       await requireAdvertisingSafetyReadiness(db).catch((error) => { throw new EddieError(error.code, error.status); });
+-      if (Number(control.daily_budget_cents) > platformCap || Number(control.hard_daily_cap_cents) > platformCap) {
++      if (![platformCap, control.daily_budget_cents, control.hard_daily_cap_cents].every(v => Number.isSafeInteger(v) && v > 0) || control.daily_budget_cents > control.hard_daily_cap_cents || Number(control.daily_budget_cents) > platformCap || Number(control.hard_daily_cap_cents) > platformCap) {
+         throw new EddieError("ad_budget_limit_exceeded", 409);
+       }
++      if (control.platform !== "google_ads") throw new EddieError("meta_activation_preflight_unavailable", 409);
+       const spentToday = control.spend_date === easternDate() ? Number(control.today_spend_cents || 0) : 0;
+       if (spentToday >= Number(control.hard_daily_cap_cents)) throw new EddieError("ad_daily_cap_reached", 409);
+     }
+@@ -613,6 +614,7 @@
+       ad_safety_readiness_unavailable: "I could not verify the automatic safety schedule. Advertising stays locked.",
+       ad_budget_limit_exceeded: "That campaign is above Teamtastic's fixed spending ceiling, so I will not activate it.",
+       ad_daily_cap_reached: "That campaign has already reached today's safety ceiling, so I will not activate it.",
++      meta_activation_preflight_unavailable: "Meta activation stays locked until account ownership and campaign/ad-set budgets can be verified safely.",
+       ad_campaign_mapping_invalid: "That campaign has not been safely connected to its exact advertising-platform record yet.",
+       social_media_required: "That item needs its media attached before it can be approved.",
+       social_content_changed: "The content changed since it was approved, so I will not publish it.",
+@@ -733,7 +735,7 @@
+   if (action.type === "set_ad_campaign_status") {
+     const [{ data: control, error: controlError }, { data: config, error: configError }] = await Promise.all([
+       db.from("advertising_campaign_controls").select("*").eq("id", action.campaign_control_id).maybeSingle(),
+-      db.from("system_config").select("advertising_master_enabled,advertising_safety_monitor_enabled,google_ads_write_enabled,meta_ads_write_enabled,google_ads_daily_cap_cents,meta_ads_daily_cap_cents").eq("id", true).maybeSingle(),
++      db.from("system_config").select("master_enabled,advertising_master_enabled,advertising_safety_monitor_enabled,google_ads_write_enabled,meta_ads_write_enabled,google_ads_daily_cap_cents,meta_ads_daily_cap_cents").eq("id", true).maybeSingle(),
+     ]);
+     if (controlError || !control || campaignControlFingerprint(control) !== action.expected_fingerprint) throw new EddieError("ad_campaign_changed_since_confirmation", 409);
+     if (configError || !config) throw new EddieError("ad_control_configuration_unavailable", 503);
+@@ -741,13 +743,15 @@
+     const platformEnabled = control.platform === "google_ads" ? config.google_ads_write_enabled : config.meta_ads_write_enabled;
+     const platformCap = Number(control.platform === "google_ads" ? config.google_ads_daily_cap_cents : config.meta_ads_daily_cap_cents);
+     if (action.desired_status === "active") {
+-      if (!config.advertising_master_enabled || !config.advertising_safety_monitor_enabled || !platformEnabled || !control.write_enabled) throw new EddieError("ad_activation_not_enabled", 409);
++      if (!config.master_enabled || !config.advertising_master_enabled || !config.advertising_safety_monitor_enabled || !platformEnabled || !control.write_enabled) throw new EddieError("ad_activation_not_enabled", 409);
+       await requireAdvertisingSafetyReadiness(db).catch((error) => { throw new EddieError(error.code, error.status); });
+-      if (Number(control.daily_budget_cents) > platformCap || Number(control.hard_daily_cap_cents) > platformCap) throw new EddieError("ad_budget_limit_exceeded", 409);
++      if (![platformCap, control.daily_budget_cents, control.hard_daily_cap_cents].every(v => Number.isSafeInteger(v) && v > 0) || control.daily_budget_cents > control.hard_daily_cap_cents || Number(control.daily_budget_cents) > platformCap || Number(control.hard_daily_cap_cents) > platformCap) throw new EddieError("ad_budget_limit_exceeded", 409);
++      if (control.platform !== "google_ads") throw new EddieError("meta_activation_preflight_unavailable", 409);
+       const spentToday = control.spend_date === easternDate() ? Number(control.today_spend_cents || 0) : 0;
+       if (spentToday >= Number(control.hard_daily_cap_cents)) throw new EddieError("ad_daily_cap_reached", 409);
+     }
+ 
++    if (action.desired_status === "active" && (!Number.isFinite(Date.parse(action.auto_pause_at)) || Date.parse(action.auto_pause_at) <= Date.now() || action.auto_pause_at !== nextEasternMidnight())) throw new EddieError("ad_stop_time_invalid", 409);
+     const requestRow = {
+       campaign_control_id: control.id,
+       receipt_id: receiptId,
+@@ -761,8 +765,9 @@
+     const { data: controlRequest, error: requestError } = await db.from("advertising_control_requests").insert(requestRow).select("id").single();
+     if (requestError || !controlRequest) throw new EddieError("ad_control_request_failed", 503);
+ 
++    let providerResult;
+     try {
+-      const providerResult = await changeAdvertisingCampaignStatus(control, action.desired_status, fetchImpl);
++      providerResult = await changeAdvertisingCampaignStatus(control, action.desired_status, fetchImpl);
+       const now = new Date().toISOString();
+       const { data: updated, error: updateError } = await db.from("advertising_campaign_controls").update({
+         status: action.desired_status,
+@@ -773,12 +778,10 @@
+         last_error: null,
+       }).eq("id", control.id).eq("status", control.status).select("id,name,platform,status,daily_budget_cents,hard_daily_cap_cents,auto_pause_at").maybeSingle();
+       if (updateError || !updated) {
+-        if (action.desired_status === "active") {
+-          try { await changeAdvertisingCampaignStatus(control, "paused", fetchImpl); } catch { /* The safety monitor remains the final fail-safe. */ }
+-        }
+         throw new EddieError("ad_campaign_record_update_failed", 503);
+       }
+-      await db.from("advertising_control_requests").update({ status: "completed", provider_result: providerResult, completed_at: now }).eq("id", controlRequest.id);
++      const completion = await db.from("advertising_control_requests").update({ status: "completed", provider_result: providerResult, completed_at: now }).eq("id", controlRequest.id).eq("status", "processing").select("id").single();
++      if (completion.error || !completion.data) throw new EddieError("ad_control_completion_unconfirmed", 503);
+       const platformName = control.platform === "google_ads" ? "Google Search" : "Facebook and Instagram";
+       return {
+         message: action.desired_status === "active"
+@@ -788,8 +791,17 @@
+       };
+     } catch (error) {
+       const code = error instanceof AdvertisingControlError || error instanceof EddieError ? error.code : "ad_provider_change_failed";
+-      await db.from("advertising_control_requests").update({ status: "failed", error: code, completed_at: new Date().toISOString() }).eq("id", controlRequest.id);
+-      await db.from("advertising_campaign_controls").update({ last_error: code }).eq("id", control.id);
++      let recoveryFailed = false;
++      if (providerResult && action.desired_status === "active") {
++        try {
++          await changeAdvertisingCampaignStatus(control, "paused", fetchImpl);
++          const paused = await db.from("advertising_campaign_controls").update({status:"paused",auto_pause_at:null,provider_updated_at:new Date().toISOString(),last_error:code}).eq("id",control.id).select("id").single();
++          recoveryFailed = Boolean(paused.error || !paused.data);
++        } catch { recoveryFailed = true; }
++      }
++      const failureReceipt = await db.from("advertising_control_requests").update({ status: "failed", error: recoveryFailed ? "ad_recovery_unconfirmed" : code, completed_at: new Date().toISOString() }).eq("id", controlRequest.id).select("id").single();
++      if (recoveryFailed) throw new EddieError("ad_recovery_unconfirmed",503);
++      if (failureReceipt.error || !failureReceipt.data) throw new EddieError("ad_control_failure_receipt_failed",503);
+       if (error instanceof EddieError) throw error;
+       throw new EddieError(code, error instanceof AdvertisingControlError ? error.status : 503);
+     }
+--- a/src/lib/server/office/google-ads-reporting.js
++++ b/src/lib/server/office/google-ads-reporting.js
+@@ -10,3 +10,13 @@
+     && !searchSnapshotIsStale(snapshot.fetched_at) && accountMatches);
+   return { configured, accountMatches, connected };
+ }
++
++// Credentials indicate setup; only recent successful, account-bound evidence indicates a connection.
++export function reportingConnection(result, platform, setting) {
++  const expected = String(setting || "").trim().replace(/^act_/, "");
++  const field = platform === "meta_ads" ? "account_id" : "property_id";
++  const configured = /^\d+$/.test(expected);
++  const snapshot = result?.data;
++  const accountMatches = Boolean(configured && snapshot?.metrics?.[field] === expected);
++  return { configured, accountMatches, connected: Boolean(!result?.error && snapshot && !snapshot.error && accountMatches && !searchSnapshotIsStale(snapshot.fetched_at)) };
++}
+--- a/src/lib/server/office/advertising-controls.test.js
++++ b/src/lib/server/office/advertising-controls.test.js
+@@ -25,22 +25,14 @@
+ 
+   afterEach(() => { process.env = { ...originalEnv }; });
+ 
+-  it("sets the fixed Google budget before enabling the exact mapped campaign", async () => {
+-    const fetchImpl = vi.fn((url, _options = {}) => url.includes("oauth2.googleapis.com") ? ok({ access_token: "access", scope: "https://www.googleapis.com/auth/adwords" }) : ok({ results: [{}] }));
+-    const { changeAdvertisingCampaignStatus } = await import("./advertising-controls");
+-    const result = await changeAdvertisingCampaignStatus({ platform: "google_ads", external_campaign_id: "222", external_budget_id: "333", daily_budget_cents: 1000 }, "active", fetchImpl);
+-
+-    expect(result).toMatchObject({ platform: "google_ads", campaign_id: "222", status: "active" });
+-    expect(fetchImpl).toHaveBeenCalledTimes(4);
+-    const budgetCall = fetchImpl.mock.calls[1];
+-    expect(budgetCall?.[0]).toContain("campaignBudgets:mutate");
+-    expect(JSON.parse(budgetCall?.[1]?.body).operations[0].update.amountMicros).toBe("10000000");
+-    const campaignCall = fetchImpl.mock.calls[3];
+-    expect(JSON.parse(campaignCall?.[1]?.body).operations[0].update.status).toBe("ENABLED");
++  it("blocks Meta activation until ownership and budget preflight exists", async () => {
++    const fetchImpl=vi.fn(); const {changeAdvertisingCampaignStatus}=await import("./advertising-controls");
++    await expect(changeAdvertisingCampaignStatus({platform:"meta_ads",external_campaign_id:"444"},"active",fetchImpl)).rejects.toMatchObject({code:"meta_activation_preflight_unavailable"});
++    expect(fetchImpl).not.toHaveBeenCalled();
+   });
+ 
+   it("pauses Google without changing its budget", async () => {
+-    const fetchImpl = vi.fn((url, _options = {}) => url.includes("oauth2.googleapis.com") ? ok({ access_token: "access", scope: "https://www.googleapis.com/auth/adwords" }) : ok({ results: [{}] }));
++    const fetchImpl = vi.fn((url, _options = {}) => url.includes("oauth2.googleapis.com") ? ok({ access_token: "access", scope: "https://www.googleapis.com/auth/adwords" }) : ok({ results: [{resourceName:"customers/1234567890/campaigns/222"}] }));
+     const { changeAdvertisingCampaignStatus } = await import("./advertising-controls");
+     await changeAdvertisingCampaignStatus({ platform: "google_ads", external_campaign_id: "222", external_budget_id: "333", daily_budget_cents: 1000 }, "paused", fetchImpl);
+     expect(fetchImpl).toHaveBeenCalledTimes(2);
+@@ -57,7 +49,7 @@
+   });
+ 
+   it.each(["campaign", "customer", "manager", "budget"])("rejects malformed Google %s IDs before any request", async (kind) => {
+-    const control = { platform: "google_ads", external_campaign_id: "222", external_budget_id: "333", daily_budget_cents: 1000 };
++    const control = { platform: "google_ads", external_campaign_id: "222", external_budget_id: "333", daily_budget_cents: 1000,hard_daily_cap_cents:1500,currency:"USD",time_zone:"America/New_York" };
+     if (kind === "customer") process.env.GOOGLE_ADS_CUSTOMER_ID = "bad1234567890";
+     if (kind === "manager") process.env.GOOGLE_ADS_LOGIN_CUSTOMER_ID = "bad9999999999";
+     if (kind === "campaign") control.external_campaign_id = "bad222";
+@@ -68,22 +60,11 @@
+     expect(fetchImpl).not.toHaveBeenCalled();
+   });
+ 
+-  it("sets the Meta ad-set budget before activating the campaign", async () => {
+-    const fetchImpl = vi.fn((_url, _options = {}) => ok({ success: true }));
+-    const { changeAdvertisingCampaignStatus } = await import("./advertising-controls");
+-    await changeAdvertisingCampaignStatus({ platform: "meta_ads", external_campaign_id: "444", external_budget_id: "555", daily_budget_cents: 1000 }, "active", fetchImpl);
+-    expect(fetchImpl).toHaveBeenCalledTimes(2);
+-    expect(fetchImpl.mock.calls[0]?.[0]).toContain("/555");
+-    expect(fetchImpl.mock.calls[0]?.[1]?.body.get("daily_budget")).toBe("1000");
+-    expect(fetchImpl.mock.calls[1]?.[1]?.body.get("status")).toBe("ACTIVE");
++  it("requires a confirmed Meta pause",async()=>{
++    const {changeAdvertisingCampaignStatus}=await import("./advertising-controls");
++    await expect(changeAdvertisingCampaignStatus({platform:"meta_ads",external_campaign_id:"444"},"paused",vi.fn(()=>ok({})))).rejects.toMatchObject({code:"ad_provider_receipt_unconfirmed"});
+   });
+ 
+-  it("fails closed when a Meta write version was not explicitly configured", async () => {
+-    delete process.env.META_GRAPH_API_VERSION;
+-    const { changeAdvertisingCampaignStatus } = await import("./advertising-controls");
+-    await expect(changeAdvertisingCampaignStatus({ platform: "meta_ads", external_campaign_id: "444", external_budget_id: "555", daily_budget_cents: 1000 }, "active", vi.fn()))
+-      .rejects.toMatchObject({ code: "meta_ads_write_not_configured" });
+-  });
+ });
+ 
+ describe("advertising schedule readiness gate", () => {
+--- a/src/lib/server/office/eddie.test.js
++++ b/src/lib/server/office/eddie.test.js
+@@ -350,7 +350,7 @@
+     expect(assetInserts).toHaveLength(0);
+   });
+ 
+-  it.each(["healthy", "lost_before_confirmation", "lost_after_confirmation"])("checks safety before confirming and executing the mapped Google campaign: %s", async (health) => {
++  it.each(["healthy", "completion_error", "completion_empty", "lost_before_confirmation", "lost_after_confirmation"])("checks safety before confirming and executing the mapped Google campaign: %s", async (health) => {
+     process.env.GOOGLE_MARKETING_CLIENT_ID = "client";
+     process.env.GOOGLE_MARKETING_CLIENT_SECRET = "secret";
+     process.env.GOOGLE_MARKETING_REFRESH_TOKEN = "refresh";
+@@ -364,7 +364,7 @@
+       spend_date: "2026-09-06", today_spend_cents: 0, updated_at: "2026-09-06T13:00:00Z",
+     };
+     const enabledConfig = {
+-      advertising_master_enabled: true, advertising_safety_monitor_enabled: true,
++      master_enabled:true, advertising_master_enabled: true, advertising_safety_monitor_enabled: true,
+       google_ads_write_enabled: true, meta_ads_write_enabled: false,
+       google_ads_daily_cap_cents: 1500, meta_ads_daily_cap_cents: 1000,
+     };
+@@ -384,7 +384,10 @@
+       advertising_control_requests: ({ calls }) => {
+         const insert = calls.find((call) => call.method === "insert");
+         if (insert) { requests.push(insert.args[0]); return { data: { id: "q1" }, error: null }; }
+-        return { data: null, error: null };
++        const completion=calls.find(call=>call.method==="update" && call.args[0].status==="completed");
++        if(completion && health==="completion_error")return {data:null,error:{message:"injected"}};
++        if(completion && health==="completion_empty")return {data:null,error:null};
++        return { data: {id:"q1"}, error: null };
+       },
+       eddie_action_receipts: ({ calls }) => {
+         const insert = calls.find((call) => call.method === "insert");
+@@ -395,14 +398,17 @@
+       },
+     }) });
+     getSupabaseAdmin.mockReturnValue(db);
+-    const providerFetch = vi.fn((url) => url.includes("oauth2.googleapis.com")
+-      ? Promise.resolve(new Response(JSON.stringify({ access_token: "access", scope: "https://www.googleapis.com/auth/adwords" }), { status: 200 }))
+-      : Promise.resolve(new Response(JSON.stringify({ results: [{}] }), { status: 200 })));
++    const providerFetch = vi.fn((url,options) => {
++      const body=url.includes("oauth2.googleapis.com")?{access_token:"access",scope:"https://www.googleapis.com/auth/adwords"}
++        : url.includes("googleAds:search")?{results:[{customer:{id:"1234567890",currencyCode:"USD",timeZone:"America/New_York"},campaign:{id:"222",status:"PAUSED",campaignBudget:"customers/1234567890/campaignBudgets/333"},campaignBudget:{id:"333",amountMicros:"10000000",explicitlyShared:false,referenceCount:1},metrics:{costMicros:"0"}}]}
++        :{results:[{resourceName:JSON.parse(options.body).operations[0].update.resourceName}]};
++      return Promise.resolve(Response.json(body));
++    });
+     let safetyChecks = 0;
+     db.rpc.mockImplementation(async (name) => {
+       if (name !== "website_advertising_safety_readiness") return { data: null, error: null };
+       safetyChecks++;
+-      return { data: { ready: health === "healthy" || (health === "lost_after_confirmation" && safetyChecks === 1), checked_at: new Date().toISOString() }, error: null };
++      return { data: { ready: ["healthy","completion_error","completion_empty"].includes(health) || (health === "lost_after_confirmation" && safetyChecks === 1), checked_at: new Date().toISOString() }, error: null };
+     });
+     const modelFetch = vi.fn(() => modelResponse({ answer: "I can turn that campaign on for today.", action_type: "set_ad_campaign_status", target_id: "c1", desired_status: "active" }));
+     const { askEddie, executeEddieAction } = await import("./eddie");
+@@ -426,6 +432,12 @@
+       expect(providerFetch).not.toHaveBeenCalled();
+       return;
+     }
++    if(health.startsWith("completion_")){
++      await expect(executeEddieAction({db,user:USER,token:proposed.pendingAction.token,fetchImpl:providerFetch})).rejects.toMatchObject({code:"ad_control_completion_unconfirmed"});
++      expect(controlUpdates.at(-1)).toMatchObject({status:"paused",auto_pause_at:null});
++      expect(providerFetch.mock.calls.some(([url,options])=>url.includes("campaigns:mutate") && JSON.parse(options.body).operations[0].update.status==="PAUSED")).toBe(true);
++      return;
++    }
+     const completed = await executeEddieAction({ db, user: USER, token: proposed.pendingAction.token, fetchImpl: providerFetch });
+     expect(safetyChecks).toBe(2);
+     expect(completed.message).toContain("turned on");
+--- a/src/lib/server/office/advertising-preflight.test.js
++++ b/src/lib/server/office/advertising-preflight.test.js
+@@ -0,0 +1,28 @@
++// @vitest-environment node
++import {beforeEach,afterEach,it,expect,vi} from 'vitest';
++vi.mock('server-only',()=>({}));
++import {changeAdvertisingCampaignStatus} from './advertising-controls';
++const env={...process.env};
++const control={platform:'google_ads',external_campaign_id:'222',external_budget_id:'333',daily_budget_cents:1000,hard_daily_cap_cents:1500,currency:'USD',time_zone:'America/New_York'};
++function provider(mode='ok'){
++ return vi.fn(async(url,options)=>{
++  if(url.includes('oauth2'))return Response.json({access_token:'fake',scope:'https://www.googleapis.com/auth/adwords'});
++  if(url.includes('googleAds:search'))return Response.json({results:[{customer:{id:mode==='owner'?'9999999999':'1234567890',currencyCode:mode==='currency'?'EUR':'USD',timeZone:mode==='timezone'?'UTC':'America/New_York'},campaign:{id:'222',status:'PAUSED',campaignBudget:'customers/1234567890/campaignBudgets/333'},campaignBudget:{id:'333',amountMicros:mode==='budget'?'20000000':'10000000',explicitlyShared:mode==='shared',referenceCount:mode==='refs'?2:1},metrics:{costMicros:mode==='cap'?'15000000':'0'}}]});
++  const resource=JSON.parse(options.body).operations[0].update.resourceName;
++  return Response.json(mode==='receipt'?{}:mode==='partial'?{partialFailureError:{}}:{results:[{resourceName:resource}]});
++ });
++}
++beforeEach(()=>{Object.assign(process.env,{GOOGLE_ADS_CUSTOMER_ID:'1234567890',GOOGLE_MARKETING_CLIENT_ID:'fake',GOOGLE_MARKETING_CLIENT_SECRET:'fake',GOOGLE_MARKETING_REFRESH_TOKEN:'fake'});});
++afterEach(()=>{process.env={...env};});
++it.each(['owner','currency','timezone','budget','shared','refs','cap'])('blocks unsafe Google %s before mutations',async mode=>{
++ const fetcher=provider(mode);await expect(changeAdvertisingCampaignStatus(control,'active',fetcher)).rejects.toBeDefined();expect(fetcher.mock.calls.some(([url])=>url.includes(':mutate'))).toBe(false);
++});
++it.each(['receipt','partial'])('does not accept unconfirmed Google %s',async mode=>{await expect(changeAdvertisingCampaignStatus(control,'paused',provider(mode))).rejects.toBeDefined();});
++it('verifies exact Google ownership, budget and mutation receipts',async()=>{const fetcher=provider();expect(await changeAdvertisingCampaignStatus(control,'active',fetcher)).toMatchObject({status:'active'});expect(fetcher.mock.calls.filter(([url])=>url.includes(':mutate'))).toHaveLength(2);});
++it.each([0,-1,NaN,1000.5])('blocks invalid activation budget %s without requests',async daily=>{const f=vi.fn();await expect(changeAdvertisingCampaignStatus({...control,daily_budget_cents:daily},'active',f)).rejects.toBeDefined();expect(f).not.toHaveBeenCalled();});
++it('attempts a confirmed pause after an uncertain activation response',async()=>{
++ const normal=provider();
++ const f=vi.fn(async(url,options)=>url.includes('campaigns:mutate') && JSON.parse(options.body).operations[0].update.status==='ENABLED'?Response.json({}):normal(url,options));
++ await expect(changeAdvertisingCampaignStatus(control,'active',f)).rejects.toMatchObject({code:'ad_provider_receipt_unconfirmed'});
++ expect(f.mock.calls.some(([url,options])=>url.includes('campaigns:mutate') && JSON.parse(options.body).operations[0].update.status==='PAUSED')).toBe(true);
++});
+--- a/src/lib/server/office/reporting-freshness.test.js
++++ b/src/lib/server/office/reporting-freshness.test.js
+@@ -0,0 +1,14 @@
++// @vitest-environment node
++import { describe,it,expect,vi } from 'vitest';
++vi.mock('server-only',()=>({}));
++import { reportingConnection } from './google-ads-reporting';
++describe('reporting freshness and account binding',()=>{
++ it.each(['google_analytics','meta_ads'])('requires recent successful evidence for %s',platform=>{
++  const identity=platform==='meta_ads'?{account_id:'123'}:{property_id:'456'};
++  const setting=platform==='meta_ads'?'123':'456';
++  const data={metrics:identity,fetched_at:new Date().toISOString(),error:null};
++  expect(reportingConnection({data},platform,setting).connected).toBe(true);
++  for(const row of [{...data,fetched_at:'2026-01-01'}, {...data,error:'failed'}, {...data,metrics:{}},null])expect(reportingConnection({data:row},platform,setting).connected).toBe(false);
++  expect(reportingConnection({data,error:{}},platform,setting).connected).toBe(false);
++ });
++});

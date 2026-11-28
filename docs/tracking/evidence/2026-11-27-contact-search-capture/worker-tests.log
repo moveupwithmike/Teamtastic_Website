@@ -1,0 +1,56 @@
+Check supabase/tests/contact-capture-journey-test.ts
+Check supabase/tests/apollo-workers-test.ts
+Check supabase/tests/campaign-research-test.ts
+Check supabase/tests/approved-website-enrichment-test.ts
+running 1 test from ./supabase/tests/contact-capture-journey-test.ts
+realistic search result maps into an enrichment receipt without invented contact details ... ok (11ms)
+running 31 tests from ./supabase/tests/apollo-workers-test.ts
+Apollo discovery: auth ... ok (5ms)
+Apollo discovery: off ... ok (456µs)
+Apollo discovery: normal ... ok (967µs)
+Apollo discovery: limit_one ... ok (288µs)
+Apollo discovery: busy ... ok (1ms)
+Apollo discovery: claim_error ... ok (218µs)
+Apollo discovery: http_error ... ok (598µs)
+Apollo discovery: timeout ... ok (297µs)
+Apollo discovery: malformed ... ok (211µs)
+Apollo discovery: receipt_error ... ok (222µs)
+Apollo discovery: finalize_error ... ok (202µs)
+Apollo discovery: recover_off ... ok (44µs)
+Apollo discovery: recovery_error ... ok (79µs)
+Apollo discovery: followon_error ... ok (194µs)
+Apollo enrichment: auth ... ok (142µs)
+Apollo enrichment: off ... ok (29µs)
+Apollo enrichment: normal ... ok (189µs)
+Apollo enrichment: limit_one ... ok (88µs)
+Apollo enrichment: busy ... ok (42µs)
+Apollo enrichment: claim_error ... ok (38µs)
+Apollo enrichment: http_error ... ok (144µs)
+Apollo enrichment: timeout ... ok (54µs)
+Apollo enrichment: malformed ... ok (56µs)
+Apollo enrichment: receipt_error ... ok (59µs)
+Apollo enrichment: finalize_error ... ok (51µs)
+Apollo enrichment: recover_off ... ok (22µs)
+Apollo enrichment: recovery_error ... ok (24µs)
+Apollo enrichment: followon_error ... ok (53µs)
+manual approved search: bounded ... ok (274µs)
+manual approved search: run_receipt_error ... ok (703µs)
+manual approved search: search_receipt_error ... ok (182µs)
+running 7 tests from ./supabase/tests/campaign-research-test.ts
+campaign research cannot start without owner approval and the exact active campaign ... ok (217µs)
+discovery uses the selected audience and the remaining lifetime candidate allowance ... ok (297µs)
+cold copy does not fabricate growth, remote status, prior interest, price or availability ... ok (211µs)
+campaign industry keywords reach discovery without changing the result cap ... ok (98µs)
+company exclusions match the intended domain and subdomains without suffix collisions ... ok (303µs)
+verified remote employers can be targeted by their exact domains ... ok (36µs)
+automatic search respects per-run limits including zero and fractional values ... ok (87µs)
+running 6 tests from ./supabase/tests/approved-website-enrichment-test.ts
+approved one-shot enrichment: auth ... ok (6ms)
+approved one-shot enrichment: wrong_contact ... ok (2ms)
+approved one-shot enrichment: claim_failure ... ok (301µs)
+approved one-shot enrichment: success ... ok (535µs)
+approved one-shot enrichment: uncertain ... ok (420µs)
+approved one-shot enrichment: save_failure ... ok (107µs)
+
+ok | 45 passed | 0 failed (179ms)
+

@@ -1,0 +1,9 @@
+{
+  "requested_url": "https://www.teamtastic.events/office/campaigns",
+  "observed_url": "https://www.teamtastic.events/office/login",
+  "observed_heading": "Teamtastic Office",
+  "result": "No authenticated owner session in the in-app browser",
+  "credentials_entered": false,
+  "sign_in_email_requested": false,
+  "external_provider_action_performed": false
+}

@@ -22,3 +22,12 @@ export async function approveAndSendSalesResponse(formData) {
   revalidatePath("/office");
   redirect("/office/respond?success=response_sent");
 }
+
+export async function reconcileSalesResponseSend(formData) {
+  const user = await requireOfficeUser();
+  const result = await salesResponse.reconcileSalesResponseSend(user, formData);
+  if (!result.ok) redirect(`/office/respond?error=${result.errorCode}`);
+  revalidatePath("/office/respond");
+  revalidatePath("/office");
+  redirect("/office/respond?success=response_reconciled");
+}

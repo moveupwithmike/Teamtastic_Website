@@ -7,13 +7,43 @@ import { requireOfficeUser } from "@/lib/server/office-auth";
 import { audit, clean } from "./shared";
 
 
+/** @returns {Promise<{ok:boolean,paused?:boolean,error?:string,queued?:number,skipped?:boolean}>} */
+async function queueWarmReviews(db) {
+  try {
+    const {data,error}=await db.rpc("queue_closed_lost_reactivations");
+    if(error)return {ok:false,error:error.message||"queue_failed"};
+    if(data?.reason)return {ok:false,paused:true,error:data.reason};
+    if(!Number.isInteger(data?.queued)||data.queued<0)return {ok:false,error:"queue_result_not_confirmed"};
+    return {ok:true,queued:data.queued};
+  } catch(error) {
+    return {ok:false,error:error instanceof Error?error.message:"queue_failed"};
+  }
+}
+
 export async function configureWarmRelationshipSignals(formData){
   const user=await requireOfficeUser(),db=getSupabaseAdmin(),enabled=formData.get("enabled")==="on",days=Number(formData.get("reactivation_days"));
   if(!Number.isInteger(days)||days<14||days>730)redirect("/office/warm-signals?error=invalid_settings");
-  const {error}=await db.from("system_config").update({warm_relationship_signals_enabled:enabled,closed_lost_reactivation_days:days,updated_at:new Date().toISOString(),updated_by:user.email}).eq("id",true);
-  await audit("configure_warm_relationship_signals",user,{enabled,reactivation_days:days,automatic_sending:false},null,error?"failed":"completed",error?.message);
-  if(!error&&enabled)await db.rpc("queue_closed_lost_reactivations");
-  revalidatePath("/office/warm-signals");redirect(error?"/office/warm-signals?error=settings_failed":"/office/warm-signals?success=settings_saved");
+  const {data:settings,error}=await db.from("system_config").update({warm_relationship_signals_enabled:enabled,closed_lost_reactivation_days:days,updated_at:new Date().toISOString(),updated_by:user.email}).eq("id",true).select("id").maybeSingle();
+  if(error||!settings){
+    await audit("configure_warm_relationship_signals",user,{enabled,reactivation_days:days,settings_saved:false,automatic_sending:false},null,"failed",error?.message||"settings_update_not_confirmed");
+    revalidatePath("/office/warm-signals");redirect("/office/warm-signals?error=settings_failed");
+  }
+  const queue=enabled?await queueWarmReviews(db):{ok:true,skipped:true,paused:false,error:null,queued:0};
+  await audit("configure_warm_relationship_signals",user,{enabled,reactivation_days:days,settings_saved:true,queue,automatic_sending:false},null,queue.ok?"completed":queue.paused?"blocked":"failed",queue.error||null);
+  revalidatePath("/office/warm-signals");
+  if(!queue.ok)redirect(`/office/warm-signals?error=${queue.paused?"settings_saved_queue_paused":"settings_saved_queue_failed"}`);
+  redirect("/office/warm-signals?success=settings_saved");
+}
+
+export async function retryWarmRelationshipQueue(){
+  const user=await requireOfficeUser(),db=getSupabaseAdmin();
+  const {data:settings,error}=await db.from("system_config").select("warm_relationship_signals_enabled").eq("id",true).maybeSingle();
+  /** @type {Awaited<ReturnType<typeof queueWarmReviews>>} */
+  const queue=error||!settings?{ok:false,error:"queue_settings_unavailable"}:!settings.warm_relationship_signals_enabled?{ok:false,paused:true,error:"warm_relationship_signals_disabled"}:await queueWarmReviews(db);
+  await audit("retry_warm_relationship_queue",user,{queue,settings_changed:false,automatic_sending:false},null,queue.ok?"completed":queue.paused?"blocked":"failed",queue.error||null);
+  revalidatePath("/office/warm-signals");
+  if(!queue.ok)redirect(`/office/warm-signals?error=${queue.paused?"queue_paused":queue.error==="queue_settings_unavailable"?"queue_settings_unavailable":"queue_failed"}`);
+  redirect(`/office/warm-signals?success=queue_refreshed:${queue.queued}`);
 }
 
 export async function recordWarmRelationshipSignal(formData){

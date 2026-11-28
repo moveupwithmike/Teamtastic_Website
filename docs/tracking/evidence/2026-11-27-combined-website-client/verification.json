@@ -1,0 +1,183 @@
+{
+  "date": "2026-11-27",
+  "modules": [
+    "M04",
+    "M21",
+    "M29",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M38",
+    "M39",
+    "M41",
+    "M42",
+    "M50"
+  ],
+  "scope": "Combined Website route simulation + connected real-database rollback journey + separate live ordinary-client nonfinancial fixture checks. Not one uninterrupted live browser sale; no real provider email/calendar/Zoom/Stripe, player or Host operation.",
+  "confirmed_defects": [
+    "Proposal capacity/dated-lead read errors were ignored.",
+    "Missing proposal/payment-request save data could be reported as a successfully created proposal.",
+    "Proposal expiry accepted invalid/past dates; checkout did not consistently reject malformed expiry.",
+    "Checkout session linkage did not require an acknowledged saved row."
+  ],
+  "repairs": [
+    "Fail closed when capacity or dated-lead reads fail.",
+    "Validate a real future ISO proposal expiry before inserting anything.",
+    "Require proposal/payment-request save receipts; report missing records as failed rather than usable payment links.",
+    "Reject missing/malformed checkout expiry and incomplete provider responses. Require an acknowledged checkout linkage in an eligible request status before redirecting. Stable Stripe idempotency keys retained."
+  ],
+  "website_release": {
+    "deployment_id": "dpl_Do4BwyZadzmKT1iTC7UR58Hnp4Zq",
+    "url": "teamtastic-website-hdovg5v2p-accendo.vercel.app",
+    "readyState": "READY",
+    "baseline": "dpl_6RSZmw5XgQxJ41X4MXjrXHHDrKdE",
+    "production_files": 2,
+    "test_files": 3,
+    "isolated_release": "/private/tmp/eddy-combined-client-release",
+    "source_scope": "proposals.js and proposal-checkout route only; no client-app source/deployment change"
+  },
+  "checks": {
+    "regressions_before": {
+      "failed": 8,
+      "passed": 14
+    },
+    "website_release_tests": 781,
+    "website_release_files": 98,
+    "exact_types": "pass",
+    "lint": "pass; no warnings/errors",
+    "local_build": "pass; Webpack",
+    "hosted_build": "pass; default Vercel build",
+    "connected_real_database_checks": {
+      "completed_fixture_no_gameplay": true,
+      "draft_invitation_correctly_blocked": true,
+      "feedback_submit_replay_averages_privacy": true,
+      "foreign_event_and_recap_denied": true,
+      "invitation_scheduled_then_cancelled_unsent": true,
+      "missing_recap_results_not_fabricated": true,
+      "own_attendee_preparation": true,
+      "all_links_match_one_draft": true,
+      "client_full_payment_no_balance_or_second_deposit": true,
+      "controls_unchanged": true,
+      "different_event_relink_denied": true,
+      "foreign_event_denied": true,
+      "no_host_players_or_gameplay": true,
+      "ordinary_client_finalize_denied": true,
+      "paid_contract_and_payer_attribution": true,
+      "payment_retry_no_duplicate_revenue": true,
+      "preferred_date_time_visible": true,
+      "same_event_finalize_retry_safe": true,
+      "single_client_request_and_handoff": true,
+      "stale_version_denied": true,
+      "test_mode_receipt_not_production_eligible": true
+    }
+  },
+  "website_route_journey": [
+    "Actual inquiry route saves/maps the form and deduplicates replay, retaining afternoon/Los Angeles/date preferences.",
+    "Actual appointment route uses mocked Calendar/Zoom/email; confirms once and blocks duplicate provider creation. The appointment is separate from client-event reservation.",
+    "Actual post-call/proposal actions create a token-bound quote/payment request; approved send and receipt finalization use fake delivery only.",
+    "Actual proposal checkout route creates one mocked session and reuses it; amount/metadata/payment token hash binding verified.",
+    "Actual webhook receives a simulated test-mode event and must not invoke production paid conversion.",
+    "Global fetch is replaced with a throwing guard, so unexpected provider/network calls fail the connected route test."
+  ],
+  "real_database_boundary": "The route-derived IDs and actual form preference values continue through real inquiry/CRM/payment/client RPCs inside BEGIN/ROLLBACK. A fabricated livemode=true receipt flag exercises the paid contract only in that transaction; livemode=false rejection is separately asserted. All financial, auth, client, notification queue and event changes roll back. Separate prepared communication and completed recap inputs cover client servicing without gameplay.",
+  "client_live": {
+    "release_manifest": {
+      "source_sha": "4148ace864787f11807a94e079390b4e4ccad043",
+      "runtime_fingerprint": "fa4074c86028f6814e72aaeb38b46df038d5b5a578a160d912f6276a6249d737",
+      "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+      "features": {
+        "private_chat": true,
+        "hype": true,
+        "player_identity": true,
+        "host_music": true,
+        "broadcast_holding": true
+      }
+    },
+    "client_source_changed": false,
+    "identity": "Existing ordinary client account accendollc+eddy-client-1126@gmail.com; role client, organizer in its QA tenant only",
+    "sign_in": "Admin-generated no-email QA magic link used existing verified account. Link redirect fell back to configured root; ClientPortal was then opened explicitly. Normal emailed client invitation/login delivery was not retested.",
+    "passed": [
+      "Portal own draft/completed labelled events loaded; draft labelled not confirmed.",
+      "Event dates displayed 2 PM America/Los_Angeles correctly.",
+      "One QA attendee added through normal portal UI; no invitation sent.",
+      "Draft invitation button remained disabled with explanation that date/code need confirmation.",
+      "Client recap displayed genuine zero participants and unavailable participation/accuracy/badges/standings for missing game data.",
+      "Four-star feedback submitted through UI, confirmed and independently read back.",
+      "Results dashboard showed one completed event, zero participants, points/individual average Not recorded, team average Not applicable.",
+      "Feedback aggregate showed three responses, 4/5 average and 50% recommendation, without individual answers.",
+      "Logout returned to protected login; zero remaining auth sessions."
+    ],
+    "payment_browser_limit": "Live browser fixtures had no ledger/payment data; no payment linked was the correct display. The paid $1000/zero-balance/no-repeat-deposit summary was verified in the rollback SQL journey, not in the browser.",
+    "reliability_gap": "Initial View results navigation produced a blank screen after a dynamic GameRecap module fetch failed. Reload recovered; later direct module HTTP was 200. Cause is unconfirmed and no route/loader recovery fix was made. Results action buttons also need contrast review against the saved screenshot."
+  },
+  "cleanup": {
+    "two_labelled_events_removed": true,
+    "feedback_rows_removed": 3,
+    "attendee_rows_removed": 1,
+    "QA_client_contact_account_preserved": true,
+    "temporary_auth_link_removed": true,
+    "financial_fixtures_persisted": false,
+    "final_database": {
+      "config_hash": "23b51ca78390989a6b4688d82044e10d",
+      "jobs": [
+        {
+          "active": false,
+          "name": "send-scheduled-event-email"
+        },
+        {
+          "active": false,
+          "name": "website-advertising-safety"
+        },
+        {
+          "active": true,
+          "name": "sync-marketing-performance"
+        }
+      ],
+      "off_controls": {
+        "advertising_master_enabled": false,
+        "advertising_safety_monitor_enabled": false,
+        "google_ads_write_enabled": false,
+        "meta_ads_write_enabled": false,
+        "nurture_enabled": false,
+        "organic_reddit_commercial_approval_confirmed": false,
+        "outbound_mode": "off",
+        "prospecting_enabled": false
+      },
+      "ordinary_qa_account": {
+        "client_id": "e774783d-1f4b-4205-a41a-2879faa63cfe",
+        "portal_role": "organizer",
+        "role": "client"
+      },
+      "qa_attendees": 0,
+      "qa_events": 0,
+      "qa_feedback": 0,
+      "rollback_auth_users": 0,
+      "rollback_leads": 0,
+      "rollback_payments": 0,
+      "sessions": 0
+    }
+  },
+  "remaining": [
+    "M41 moved to Partial: initial client recap module-load failure required reload; investigate client-scoped loading recovery and result-button contrast without gameplay/Host changes.",
+    "No live Stripe checkout/charge/refund, email/invitation delivery, Calendar/Zoom mutation, attendee admission, gameplay or Host execution.",
+    "No fresh normal owner-browser proposal action or emailed client sign-in test; these route actions used simulations and existing QA sign-in was prepared without email.",
+    "No real game-generated nonzero scores. Known score/average behavior retains prior client automated evidence; this fresh live fixture tests missing results only.",
+    "Rescheduling/cancellation/repeat-booking retain previous dedicated test evidence; they were not new live provider/browser steps of this journey.",
+    "This combined evidence does not certify the full autonomous acquisition-to-paid-game-delivery system."
+  ],
+  "boundaries": {
+    "Stripe": "simulated; no API calls",
+    "external_messages_sent": 0,
+    "Calendar_Zoom_provider_calls": 0,
+    "outbound_Reddit_ad_writes": "off, unchanged",
+    "gameplay_host_source_changed": false,
+    "gameplay_host_executed": false,
+    "schema_changes": false,
+    "client_app_source_changed": false
+  },
+  "health_advisors_before": 0,
+  "skill": "Stripe best practices applied; Checkout Sessions/idempotency kept, no new keys or sandbox provisioning.",
+  "evidence": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json"
+}

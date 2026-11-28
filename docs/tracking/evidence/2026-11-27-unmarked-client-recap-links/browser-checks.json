@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "scope": "Local actual App/router/client entry/guard/recovery UI with fake auth/pages/repository; attendee selection uses route marker and does not run gameplay",
+  "checks": [
+    "real browser-only guest profile gets entry choice before shared module or recap data loads",
+    "readable normal/hover choices and keyboard focus",
+    "phone choice fits viewport",
+    "keyboard Client sign-in keeps intended event and never loads shared recap",
+    "explicit attendee continuation preserves parameters and survives reload, without executing gameplay",
+    "client selection uses existing scoped download recovery and honest missing metrics"
+  ],
+  "colors": [
+    {
+      "name": "Client sign-in",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(147, 51, 234)",
+      "ratio": 5.381521681093853
+    },
+    {
+      "name": "Client sign-in hover",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(126, 34, 206)",
+      "ratio": 6.983283814899468
+    },
+    {
+      "name": "Attendee",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(30, 41, 59)",
+      "ratio": 14.628718079350337
+    },
+    {
+      "name": "Attendee hover",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(51, 65, 85)",
+      "ratio": 10.35474573184942
+    }
+  ],
+  "externalRequests": []
+}

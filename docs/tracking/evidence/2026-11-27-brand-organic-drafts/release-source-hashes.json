@@ -1,0 +1,10 @@
+{
+  "src/app/office/(private)/distribution/page.js": "fba8bb427da0616e2fed728bbd4ca5cf7b4f5725b21809d6efe7c0e0040265af",
+  "src/app/office/(private)/distribution/page.test.jsx": "e5ab1dcb88835a29020b7c9417c2e1820435c76fe69743e436ef99b8ebc5d682",
+  "src/lib/server/office/social-voice.test.js": "c48b40a6b07168ee230ac823e83e4423d96a978c9e01dd6eb8c86d32529a92fe",
+  "src/lib/server/office/social-desk.js": "c2beac7f18a9e89b0b7afe175847a22df1c774cc3c435bc6cbf75e2a9f89d65d",
+  "src/lib/server/office/social-generator.test.js": "3eaf1e0710e2c6784f36361d4600c4c9649f14d91686b2a8ea26d29bedeb4350",
+  "src/lib/server/office/brand-organic-journey.test.js": "805ca2de9712ad5181fd2e7396151380b5c69a0feca648bf710b87d7da67b094",
+  "src/lib/server/office/social-generator.js": "285601cf5e52e7a4b711c09a4365eac850f3629347ecb96c65d8e36df4973767",
+  "src/lib/server/office/social-voice.js": "17123535836b885f8559a87a6f2c914328297482636ecb80e72a586a3ffe0758"
+}

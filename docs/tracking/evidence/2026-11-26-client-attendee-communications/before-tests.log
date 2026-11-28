@@ -1,0 +1,356 @@
+
+> teamtastic-game-app@0.0.0 test
+> vitest run src/components/client/ClientCommunications.test.jsx
+
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+ ❯ src/components/client/ClientCommunications.test.jsx (12 tests | 4 failed) 4235ms
+     × never reports a cancellation when the sender already claimed the message 8ms
+     × refreshes history and reports a lost cancellation race without false success 1020ms
+     × locks the entire draft during send and restores it after failure 1215ms
+     × locks the entire draft during schedule and restores it after failure 1241ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/client/ClientCommunications.test.jsx > ClientCommunications > never reports a cancellation when the sender already claimed the message
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ src/components/client/ClientCommunications.test.jsx:144:52
+    142|   it('never reports a cancellation when the sender already claimed the…
+    143|     cancelAck.mockResolvedValueOnce({ data: null, error: null });
+    144|     await expect(cancelEventCommunication('comm-1')).rejects.toThrow('…
+       |                                                    ^
+    145|   });
+    146|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/components/client/ClientCommunications.test.jsx > ClientCommunications > refreshes history and reports a lost cancellation race without false success
+AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…} ]
+
+Number of calls: 0
+
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-6"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"rounded-xl border text-card-foreground shadow bg-slate-800 border-slate-700"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col space-y-1.5 p-6"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"font-semibold leading-none tracking-tight flex items-center gap-2 text-white"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-mail h-5 w-5 text-purple-400"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"16"[39m
+                  [33mrx[39m=[32m"2"[39m
+                  [33mwidth[39m=[32m"20"[39m
+                  [33mx[39m=[32m"2"[39m
+                  [33my[39m=[32m"4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mCompose[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"p-6 pt-0 space-y-4"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-slate-300"[39m
+              [36m>[39m
+                [0mEvent[0m
+              [36m</label>[39m
+              [36m<select[39m
+                [33maria-label[39m=[32m"Event"[39m
+                [33mclass[39m=[32m"mt-1 w-full rounded-md border border-slate-600 bg-slate-900 px-3 py-2 text-white"[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"event-1"[39m
+                [36m>[39m
+                  [0mQ1 Kickoff[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-slate-300"[39m
+            [36m>[39m
+              [0mInvitations include the event time, player join link, and join code. Attendees do not need client portal access.[0m
+            [36m</p>[39m
+            [36m<div>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-slate-300"[39m
+              [36m>[39m
+                [0mType[0m
+              [36m</label>[39m
+              [36m<select[39m
+                [33maria-label[39m=[32m"Communication type"[39m
+                [33mclass[39m=[32m"mt-1 w-full rounded-md border border-slate-600 bg-slate-900 px-3 py-2 text-white"[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"invitation"[39m
+                [36m>[39m
+                  [0mInvitation[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"reminder"[39m
+                [36m>[39m
+                  [0mReminder[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-slate-300"[39m
+              [36m>[39m
+                [0mSubject[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Subject"[39m
+                [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1 bg-slate-900 border-slate-600 text-white"[39m
+                [33mmaxlength[39m=[32m"160"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-slate-300"[39m
+              [36m>[39m
+                [0mMessage[0m
+              [36m</label>[39m
+              [36m<textarea[39m
+                [33maria-label[39m=[32m"Message"[39m
+                [33mclass[39m=[32m"flex min-h-[60px] w-full rounded-md border px-3 py-2 text-base shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1 h-28 bg-slate-900 border-slate-600 text-white"[39m
+                [33mmaxlength[39m=[32m"2000"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"mb-2 flex items-center justify-between"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-slate-300"[39m
+                [36m>[39m
+                  [0mRecipients ([0m
+                  [0m0[0m
+                  [0m of [0m
+                  [0m2[0m
+                  [0m)[0m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 rounded-md px-3 text-xs border-slate-600 text-white"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mSelect all[0m
+                [36m</button>[39m
+              [36m</div>[39m
+ ...
+ ❯ src/components/client/ClientCommunications.test.jsx:151:45
+    149|     renderComms();
+    150|     fireEvent.click(await screen.findByLabelText('Cancel Kickoff invit…
+    151|     await waitFor(() => expect(toast.error).toHaveBeenCalledWith(expec…
+       |                                             ^
+    152|     expect(toast.success).not.toHaveBeenCalled();
+    153|     await waitFor(() => expect(readHistory.mock.calls.length).toBeGrea…
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/components/client/ClientCommunications.test.jsx > ClientCommunications > locks the entire draft during send and restores it after failure
+ FAIL  src/components/client/ClientCommunications.test.jsx > ClientCommunications > locks the entire draft during schedule and restores it after failure
+Error: expect(element).toBeDisabled()
+
+Received element is not disabled:
+  <input
+  aria-label="Subject"
+  class="flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1 bg-slate-900 border-slate-600 text-white"
+  maxlength="160"
+  value="EDDY QA reminder"
+/>
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-6"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"rounded-xl border text-card-foreground shadow bg-slate-800 border-slate-700"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col space-y-1.5 p-6"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"font-semibold leading-none tracking-tight flex items-center gap-2 text-white"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-mail h-5 w-5 text-purple-400"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"16"[39m
+                  [33mrx[39m=[32m"2"[39m
+                  [33mwidth[39m=[32m"20"[39m
+                  [33mx[39m=[32m"2"[39m
+                  [33my[39m=[32m"4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mCompose[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"p-6 pt-0 space-y-4"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-slate-300"[39m
+              [36m>[39m
+                [0mEvent[0m
+              [36m</label>[39m
+              [36m<select[39m
+                [33maria-label[39m=[32m"Event"[39m
+                [33mclass[39m=[32m"mt-1 w-full rounded-md border border-slate-600 bg-slate-900 px-3 py-2 text-white"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"event-1"[39m
+                [36m>[39m
+                  [0mQ1 Kickoff[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-slate-300"[39m
+            [36m>[39m
+              [0mInvitations include the event time, player join link, and join code. Attendees do not need client portal access.[0m
+            [36m</p>[39m
+            [36m<div>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-slate-300"[39m
+              [36m>[39m
+                [0mType[0m
+              [36m</label>[39m
+              [36m<select[39m
+                [33maria-label[39m=[32m"Communication type"[39m
+                [33mclass[39m=[32m"mt-1 w-full rounded-md border border-slate-600 bg-slate-900 px-3 py-2 text-white"[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"invitation"[39m
+                [36m>[39m
+                  [0mInvitation[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"reminder"[39m
+                [36m>[39m
+                  [0mReminder[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-slate-300"[39m
+              [36m>[39m
+                [0mSubject[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Subject"[39m
+                [33mclass[39m=[32m"flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1 bg-slate-900 border-slate-600 text-white"[39m
+                [33mmaxlength[39m=[32m"160"[39m
+                [33mvalue[39m=[32m"EDDY QA reminder"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-slate-300"[39m
+              [36m>[39m
+                [0mMessage[0m
+              [36m</label>[39m
+              [36m<textarea[39m
+                [33maria-label[39m=[32m"Message"[39m
+                [33mclass[39m=[32m"flex min-h-[60px] w-full rounded-md border px-3 py-2 text-base shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1 h-28 bg-slate-900 border-slate-600 text-white"[39m
+                [33mmaxlength[39m=[32m"2000"[39m
+              [36m>[39m
+                [0mKeep this draft after failure[0m
+              [36m</textarea>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"mb-2 flex items-center justify-between"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-slate-300"[39m
+                [36m>[39m
+                  [0mRecipients ([0m
+                  [0m1[0m
+                  [0m of [0m
+                  [0m2[0m
+                  [0m)[0m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 rounded-md px-3 text-xs border-slate-600 text-white"[39m
+                  [33mtype[39m...
+ ❯ src/components/client/ClientCommunications.test.jsx:167:66
+    165|     fireEvent.change(screen.getByLabelText('Scheduled send time'), { t…
+    166|     fireEvent.click(screen.getByRole('button', { name: mode === 'send'…
+    167|     await waitFor(() => expect(screen.getByLabelText('Subject')).toBeD…
+       |                                                                  ^
+    168|     for (const label of ['Message', 'Communication type', 'Scheduled s…
+    169|     expect(screen.getByRole('button', { name: 'Select all' })).toBeDis…
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Game_App/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 8 passed (12)
+   Start at  17:38:21
+   Duration  6.41s (transform 210ms, setup 335ms, import 1.02s, tests 4.23s, environment 674ms)
+

@@ -1,0 +1,30 @@
+{
+  "status": "applied_and_live_verified",
+  "project_id": "cutcpkegxwhnafrvfbcd",
+  "migration": "supabase/migrations/20261127035533_repair_sale_client_handoff_recovery.sql",
+  "migration_sha256": "dfbdbe915a910e3e46a71cb0dc72b511c96bba826b519459109dfa5f2c3d4db8",
+  "functions": [
+    "public.process_paid_conversion_after_eligibility(uuid)",
+    "private.finalize_event_request_conversion(uuid,uuid,timestamptz)"
+  ],
+  "preserved": [
+    "payment eligibility gates",
+    "admin/client boundaries",
+    "function ownership and permissions",
+    "unconfirmed date semantics",
+    "outbound controls",
+    "Stripe simulated",
+    "gameplay and host source"
+  ],
+  "before_apply": "Approved bytes matched, original live source hashes/config verified and source guard passed. Applied only this two-function migration through Supabase.",
+  "after_apply": "Exact deployed bodies/security match; all 14 core checks plus preserved-security validation passed. Fresh ordinary-client portal verified requested date/time, simulated deposit, draft visibility and same-event retry; all functional QA/account records removed and signed out.",
+  "rollback": "Before-functions.sql contains the original two definitions; restore only after verifying no concurrent source change. Existing request preference data need not be erased.",
+  "build": "No frontend/worker code changed, so no application build or application deployment required.",
+  "owner_approved": true,
+  "prepared_migration_path": "supabase/migrations/20261127032812_repair_sale_client_handoff_recovery.sql",
+  "installed_version": "20261127035533",
+  "deployed_source_verified": true,
+  "applied_check_count": 15,
+  "live_portal_verified": true,
+  "cleanup_complete": true
+}

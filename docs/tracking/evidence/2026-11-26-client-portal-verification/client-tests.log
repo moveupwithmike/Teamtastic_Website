@@ -1,0 +1,13 @@
+
+> teamtastic-game-app@0.0.0 test
+> vitest run src/pages/ClientPortal.test.jsx src/components/client/ClientRouteGuard.test.jsx src/components/client/portalEventDetails.test.js src/components/client/ClientAttendeeManager.test.jsx src/components/client/attendeeImport.test.js src/components/client/ClientEventRecap.test.jsx src/components/client/clientRecapSummary.test.js src/components/client/ClientResultsDashboard.test.jsx src/components/client/clientResultsAnalytics.test.js src/components/client/clientResultsExport.test.js
+
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+
+ Test Files  10 passed (10)
+      Tests  74 passed (74)
+   Start at  10:02:57
+   Duration  5.38s (transform 562ms, setup 997ms, import 2.85s, tests 2.39s, environment 3.44s)
+

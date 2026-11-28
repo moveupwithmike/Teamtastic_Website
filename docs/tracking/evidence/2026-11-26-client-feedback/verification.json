@@ -1,0 +1,69 @@
+{
+  "module": "M42 Event feedback",
+  "status": "Working",
+  "date": "2026-11-26",
+  "live_source": "375c7db123c67a549c1c8e8e87a384846e00dd2a",
+  "live_passed": [
+    "ordinary client sign-in and own client recap feedback submission",
+    "repeat submission retained one receipt without duplicate or changed rating",
+    "three responses: average 4/5, recommendation 50%",
+    "below-three aggregate concealed",
+    "missing rating/recommendation displayed as dash",
+    "genuine zero recommendation displayed as 0% while missing rating stayed dash",
+    "repeated normalized word fun shown twice; singleton qa-once concealed",
+    "logout and protected portal redirect; zero remaining sessions",
+    "released corrected wording: No answers for this question",
+    "QA contact temporarily unlinked: aggregate request refused and safe failed-load message/Retry feedback shown",
+    "original QA contact restored: clicking Retry feedback restored correct summaries without reloading",
+    "approved exact two events/six feedback records removed; private receipt cascaded; portal confirmed no completed events",
+    "signed out; final database confirms zero events, feedback, receipts, auth sessions, queued emails and rebooking entries"
+  ],
+  "connected_rollback_passed": [
+    "rating and answer validation",
+    "one receipt per actor/event",
+    "recommendation excludes unanswered values",
+    "missing metrics remain null; genuine zero retained",
+    "foreign and mixed-tenant requests denied",
+    "ordinary client cannot read individual rows or directly insert feedback"
+  ],
+  "before": {
+    "failed": 6,
+    "passed": 5
+  },
+  "after": {
+    "focused_tests": 11,
+    "regression_tests": 211,
+    "files": 45,
+    "lint": "passed",
+    "boundary": "passed",
+    "build": "passed"
+  },
+  "published": true,
+  "cleanup_complete": true,
+  "stripe_calls": 0,
+  "emails_sent": 0,
+  "gameplay_host_source_changed": false,
+  "release": "proposed-release.json",
+  "cleanup": "cleanup.json",
+  "manifest": {
+    "source_sha": "375c7db123c67a549c1c8e8e87a384846e00dd2a",
+    "runtime_fingerprint": "90618040bcc8d376adde33a6d65dfd3dea015cd0b678aab4ae8e9458cb75ec7e",
+    "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+    "features": {
+      "private_chat": true,
+      "hype": true,
+      "player_identity": true,
+      "host_music": true,
+      "broadcast_holding": true
+    }
+  },
+  "owner_approved_release_and_cleanup": true,
+  "fixed_and_published": [
+    "failed-load alert and Retry feedback",
+    "null/malformed breakdown resilience and invalid count filtering",
+    "below-three malformed aggregate suppression",
+    "singleton words filtered defensively",
+    "skipped question wording: No answers for this question"
+  ],
+  "scope_limit": "Malformed provider-data branches verified by regression tests, not by altering the live provider response. Existing client recap form/shared collector and all gameplay/Host source remain unchanged."
+}

@@ -1,0 +1,32 @@
+{
+  "mailbox": [
+    {
+      "status": "healthy",
+      "has_error": false,
+      "last_synced_at": "2026-11-22T19:35:02.963+00:00"
+    }
+  ],
+  "audience": {
+    "summary": {
+      "leads": 0,
+      "converted": 0,
+      "progressed": 0,
+      "window_days": 90,
+      "conversion_rate": null,
+      "progression_rate": null
+    },
+    "period_end": "2026-11-22",
+    "period_start": "2026-08-25",
+    "snapshot_date": "2026-11-22"
+  },
+  "controls": {
+    "outbound_mode": "off",
+    "nurture_enabled": false,
+    "prospecting_enabled": false,
+    "phase4_email_enabled": false,
+    "social_master_enabled": false,
+    "advertising_master_enabled": false,
+    "sequence_followups_enabled": false
+  },
+  "checked_at": "2026-11-22T19:39:58.69224+00:00"
+}

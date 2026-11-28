@@ -1,0 +1,6 @@
+
+/private/tmp/eddy-recap-loading-fix/src/pages/ClientPortal.jsx
+  42:1  warning  Function 'ClientPortal' has a complexity of 24. Maximum allowed is 20  complexity
+
+✖ 1 problem (0 errors, 1 warning)
+

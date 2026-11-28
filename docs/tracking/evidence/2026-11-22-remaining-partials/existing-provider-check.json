@@ -1,0 +1,17 @@
+[
+  {
+    "created_at": "2026-11-22 19:35:03.55793+00",
+    "outcome": "completed",
+    "decision": {
+      "apollo": true,
+      "resend": true,
+      "stripe": true,
+      "problems": [],
+      "apollo_status": 200,
+      "resend_status": 200,
+      "stripe_status": 200,
+      "credits_consumed": 0,
+      "external_messages": 0
+    }
+  }
+]

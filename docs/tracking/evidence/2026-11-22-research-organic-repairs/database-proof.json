@@ -1,0 +1,5 @@
+[
+  {
+    "evidence": "PASS: disabled sources, service-only access, atomic failed save, retry, legacy recovery, deduplication, reviewed/rejected/dismissed preservation and unchanged controls; all fixtures rolled back"
+  }
+]

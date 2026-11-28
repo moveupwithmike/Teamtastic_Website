@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/server/supabase-admin";
 import { createCalendarEvent, deleteCalendarEvent } from "@/lib/server/google-calendar";
 import { createZoomMeeting, cancelZoomMeeting } from "@/lib/server/zoom";
+import { bookingCalendarIsFree } from "@/lib/server/booking-calendar";
 import { validTimeZone } from "@/lib/server/booking-time";
 import { verifyTurnstile } from "@/lib/server/turnstile";
 import { hashKey, rateLimited } from "@/lib/server/rate-limit";
@@ -146,7 +147,7 @@ export async function POST(request) {
   const newBookingId = holdResult.booking_id;
   const { data: newBooking, error: newBookingError } = await supabase
     .from("bookings")
-    .select("id,starts_at,ends_at")
+    .select("id,starts_at,ends_at,blocked_starts_at,blocked_ends_at")
     .eq("id", newBookingId)
     .single();
   if (newBookingError || !newBooking) {
@@ -160,6 +161,16 @@ export async function POST(request) {
   const { data: settings } = await supabase.from("booking_settings").select("owner_timezone,google_calendar_id").eq("id", true).single();
   const ownerTimezone = settings?.owner_timezone;
   const calendarId = settings?.google_calendar_id || "primary";
+  let calendarFree;
+  try { calendarFree = await bookingCalendarIsFree({ booking: newBooking, calendarId, ownerTimezone }); }
+  catch {
+    await supabase.rpc("fail_booking_hold", { p_booking_id: newBookingId, p_error: "calendar_recheck_failed" });
+    return fail(503, "availability_unavailable");
+  }
+  if (!calendarFree) {
+    await supabase.rpc("fail_booking_hold", { p_booking_id: newBookingId, p_error: "calendar_slot_busy" });
+    return fail(409, "slot_unavailable");
+  }
   let zoomMeetingId = null;
   let zoomJoinUrl = null;
   let googleEventId = null;

@@ -1,0 +1,752 @@
+
+ RUN  v4.1.12 /private/tmp/eddy-warm-queue-release
+
+ ✓ src/app/office/(private)/page.test.jsx > does not show dashboard zero totals when leads fails 11ms
+ ✓ src/app/office/(private)/page.test.jsx > does not show dashboard zero totals when messages fails 5ms
+ ✓ src/app/office/(private)/page.test.jsx > does not show dashboard zero totals when bookings fails 7ms
+ ✓ src/app/office/(private)/page.test.jsx > does not show dashboard zero totals when deal_payments fails 4ms
+ ✓ src/app/office/(private)/page.test.jsx > does not show dashboard zero totals when tasks fails 4ms
+ ✓ src/app/office/(private)/page.test.jsx > does not show an empty activity timeline after a failed query 3ms
+ ✓ src/app/office/(private)/page.test.jsx > keeps a genuine empty activity feed available 2ms
+ ✓ src/app/office/(private)/page.test.jsx > does not hide pending proposal approvals when the work query fails 44ms
+ ✓ src/app/office/(private)/page.test.jsx > does not show an empty daily queue after an RPC failure 6ms
+ ✓ src/app/office/(private)/page.test.jsx > does not report business totals when live record classification fails 20ms
+ ✓ src/app/office/(private)/page.test.jsx > keeps the real empty owner dashboard usable 25ms
+ ✓ src/app/office/(private)/page.test.jsx > keeps the real empty daily work queue usable 6ms
+ ✓ src/app/office/(private)/page.test.jsx > shows unavailable for the affected dashboard section when daily_reports fails 15ms
+ ✓ src/app/office/(private)/page.test.jsx > shows unavailable for the affected dashboard section when marketing_recommendations fails 9ms
+ ✓ src/app/office/(private)/page.test.jsx > shows unavailable for the affected dashboard section when growth_experiments fails 12ms
+ ✓ src/app/office/(private)/page.test.jsx > shows unavailable for the affected dashboard section when audience_snapshots fails 17ms
+ ✓ src/app/office/(private)/page.test.jsx > shows unavailable for the affected dashboard section when daily_growth_agendas fails 14ms
+ ✓ src/app/office/(private)/page.test.jsx > shows unavailable for the affected dashboard section when organic_opportunities fails 13ms
+ ✓ src/app/office/(private)/page.test.jsx > shows unavailable for the affected dashboard section when marketing_performance_snapshots fails 19ms
+ ✓ src/app/office/(private)/page.test.jsx > shows unavailable for the affected dashboard section when family_competitor_sources fails 15ms
+ ✓ src/app/office/(private)/page.test.jsx > shows unavailable for the affected dashboard section when family_competitor_research_runs fails 14ms
+ ✓ src/app/office/(private)/page.test.jsx > shows unavailable for the affected dashboard section when advertising_campaign_controls fails 21ms
+ ✓ src/app/office/(private)/page.test.jsx > shows unavailable for the affected dashboard section when system_config fails 21ms
+ ✓ src/app/office/(private)/page.test.jsx > shows unavailable for the affected dashboard section when eddie_action_receipts fails 16ms
+ ✓ src/app/office/(private)/page.test.jsx > shows unavailable for the affected dashboard section when marketing_asset_drafts fails 15ms
+ ✓ src/app/office/(private)/page.test.jsx > shows unavailable for the affected dashboard section when production_incidents fails 13ms
+ ✓ src/app/office/(private)/page.test.jsx > shows unavailable for the affected dashboard section when agent_log fails 19ms
+ ✓ src/app/office/(private)/page.test.jsx > keeps business totals but hides misleading campaign and family zeros after an ROI failure 14ms
+ ✓ src/app/office/(private)/page.test.jsx > handles a rejected optional query without taking down healthy dashboard sections 18ms
+ ✓ src/app/office/(private)/page.test.jsx > handles a rejected activity query without displaying an empty timeline 11ms
+ ✓ src/app/office/(private)/page.test.jsx > reports an audio signing failure while leaving the dashboard usable 16ms
+ ✓ src/app/office/(private)/page.test.jsx > does not claim there are no advertising costs when cost history fails 14ms
+ ✓ src/app/office/(private)/page.test.jsx > keeps an actual empty cost history distinct from a failed load 8ms
+ ✓ src/app/office/(private)/page.test.jsx > does not show a customer queue when its secondary prospect lookup fails 7ms
+ ✓ src/app/office/(private)/page.test.jsx > does not call an unverified configured reporting connection connected 15ms
+ ✓ src/app/office/(private)/page.test.jsx > only verifies a configured Search Console connection with a successful fresh report: error=false 24ms
+ ✓ src/app/office/(private)/page.test.jsx > only verifies a configured Search Console connection with a successful fresh report: error=true 17ms
+ ✓ src/components/FamilyTriviaStarter.test.jsx > saves native/autofilled family details and date while keeping private memory in the browser 69ms
+ ✓ src/components/FamilyTriviaStarter.test.jsx > does not unlock on a save failure and keeps the same submission ID for a retry 37ms
+ ✓ src/components/FamilyTriviaStarter.test.jsx > starts a new enquiry ID after a successful starter is replaced by a new preview 45ms
+ ✓ src/components/FamilyTriviaStarter.test.jsx > locks preview editing while an enquiry save is pending 25ms
+ ✓ src/lib/server/office/eddie.test.js > Eddie conversation > keeps verified sales counts available when an optional marketing table is missing 77ms
+ ✓ src/lib/server/office/eddie.test.js > Eddie conversation > requires verified record classifications before returning sales data 7ms
+ ✓ src/lib/server/office/eddie.test.js > Eddie conversation > answers from bounded live context without preparing a write 22ms
+ ✓ src/lib/server/office/eddie.test.js > Eddie conversation > keeps pre-baseline and non-production sales records out of Eddie's context 8ms
+ ✓ src/lib/server/office/eddie.test.js > Eddie conversation > uses Vercel's runtime OIDC request token when no static gateway key exists 10ms
+ ✓ src/lib/server/office/eddie.test.js > Eddie conversation > prepares but does not execute a task until the signed token is confirmed 10ms
+ ✓ src/lib/server/office/eddie.test.js > Eddie conversation > rejects a changed confirmation token before touching the database 5ms
+ ✓ src/lib/server/office/eddie.test.js > Eddie conversation > stops an email when the draft changed after the owner reviewed it 10ms
+ ✓ src/lib/server/office/eddie.test.js > Eddie conversation > requires confirmation and never launches an approved advertising recommendation 7ms
+ ✓ src/lib/server/office/eddie.test.js > Eddie conversation > blocks campaign preparation until the owner approves the recommendation 10ms
+ ✓ src/lib/server/office/eddie.test.js > Eddie conversation > shows exact spend controls and changes only the confirmed mapped Google campaign 9ms
+ ✓ src/lib/server/office/eddie.test.js > Eddie conversation > refuses to prepare an activation while the safety switches are locked 9ms
+ ✓ src/lib/server/office/eddie.test.js > Eddie conversation > computes the automatic stop at the next Eastern midnight 6ms
+ ✓ src/lib/server/office/coverage-actions.test.js > previously uncovered office actions > routes growth wrapper outcomes 12ms
+ ✓ src/lib/server/office/coverage-actions.test.js > previously uncovered office actions > validates capacity actions 5ms
+ ✓ src/lib/server/office/coverage-actions.test.js > previously uncovered office actions > validates warm relationship signals 4ms
+ ✓ src/lib/server/office/coverage-actions.test.js > previously uncovered office actions > refreshes incident, SLA, and intelligence data through RPC actions 7ms
+ ✓ src/lib/server/office/coverage-actions.test.js > previously uncovered office actions > updates configuration and guards deliverability resumption 4ms
+ ✓ src/lib/server/office/coverage-actions.test.js > previously uncovered office actions > reviews outreach drafts and routes sales response actions 3ms
+ ✓ src/lib/server/office/coverage-actions.test.js > previously uncovered office actions > covers certification maintenance actions and organic validation 8ms
+ ✓ src/lib/server/office/coverage-actions.test.js > previously uncovered office actions > maps known and unknown office errors 1ms
+ ✓ src/components/useAvailability.test.jsx > verifies once and browses fourteen dates without consuming more challenge attempts 42ms
+ ✓ src/components/useAvailability.test.jsx > restores a verified session without mounting another challenge 5ms
+ ✓ src/components/useAvailability.test.jsx > stops automatic retries after verification HTTP 429 and offers a deliberate retry 6ms
+ ✓ src/components/useAvailability.test.jsx > stops automatic retries after verification HTTP 503 and offers a deliberate retry 6ms
+ ✓ src/components/useAvailability.test.jsx > re-verifies an expired session, clears old slots and then reloads the date 4ms
+ ✓ src/components/useAvailability.test.jsx > ignores an old date response that resolves after a newer date 2ms
+ ✓ src/components/useAvailability.test.jsx > recovers from a network failure only after the client chooses retry 4ms
+ ✓ src/components/useAvailability.test.jsx > keeps verification mounted while the actual booking page browses all fourteen dates 75ms
+ ✓ src/components/useAvailability.test.jsx > clears a selected reschedule time when changing dates and does not hang on the same date 22ms
+stderr | src/app/api/bookings/availability/route.test.js > booking availability > returns a 503 instead of leaking a stack trace when the database errors
+Booking availability failed { code: 'db_down' }
+
+ ✓ src/app/api/bookings/availability/route.test.js > booking availability > rejects a malformed date 12ms
+ ✓ src/app/api/bookings/availability/route.test.js > booking availability > requires a valid signed access cookie 1ms
+ ✓ src/app/api/bookings/availability/route.test.js > booking availability > rate-limits repeated lookups from the same IP 52ms
+ ✓ src/app/api/bookings/availability/route.test.js > booking availability > reports native_booking_disabled when the feature flag is off 4ms
+ ✓ src/app/api/bookings/availability/route.test.js > booking availability > reports calendar_not_connected when Google Calendar isn't linked 3ms
+ ✓ src/app/api/bookings/availability/route.test.js > booking availability > 404s for an unknown or inactive booking type 1ms
+ ✓ src/app/api/bookings/availability/route.test.js > booking availability > returns no slots without hitting the calendar for a date the owner has blocked 2ms
+ ✓ src/app/api/bookings/availability/route.test.js > booking availability > computes open slots from working hours, duration, and slot interval 5ms
+ ✓ src/app/api/bookings/availability/route.test.js > booking availability > excludes a slot already covered by an active booking 5ms
+ ✓ src/app/api/bookings/availability/route.test.js > booking availability > excludes a slot the calendar itself reports as busy 3ms
+ ✓ src/app/api/bookings/availability/route.test.js > booking availability > stops honoring the daily booking cap once maximum_bookings_per_day is reached 2ms
+ ✓ src/app/api/bookings/availability/route.test.js > booking availability > returns a 503 instead of leaking a stack trace when the database errors 3ms
+ ✓ src/app/api/bookings/availability/route.test.js > booking availability > rejects impossible calendar dates instead of normalizing them 2ms
+ ✓ src/app/api/bookings/availability/route.test.js > booking availability > enforces the exact booking horizon for every slot 5ms
+ ✓ src/app/api/bookings/availability/route.test.js > booking availability > deduplicates slots in overlapping working windows 4ms
+ ✓ src/app/api/bookings/availability/route.test.js > booking availability > does not advertise nonexistent daylight-saving wall times 4ms
+stderr | src/app/api/bookings/confirm/route.test.js > booking confirm > returns 503 when hold_booking_slot itself errors
+hold_booking_slot failed { code: 'hold_failed' }
+
+stderr | src/app/api/bookings/confirm/route.test.js > booking confirm > rolls back the provider resources if the held booking disappeared before confirmation
+Booking confirmation was not saved { bookingId: 'booking_1', code: 'hold_not_updated' }
+
+stderr | src/app/api/bookings/confirm/route.test.js > booking confirm > still records an urgent task when the Zoom rollback itself fails after a Calendar failure
+Booking rollback cleanup failed {
+  bookingId: 'booking_1',
+  operation: 'cancel_zoom_after_calendar_failure',
+  message: 'zoom cancel also failed'
+}
+
+stderr | src/app/api/bookings/confirm/route.test.js > booking confirm > rolls back Zoom and Calendar when the final confirm write fails
+Booking confirmation was not saved { bookingId: 'booking_1', code: 'write_conflict' }
+
+stderr | src/app/api/bookings/confirm/route.test.js > booking confirm > continues Calendar cleanup when Zoom cleanup and its alert both fail
+Booking confirmation was not saved { bookingId: 'booking_1', code: 'write_failed' }
+
+stderr | src/app/api/bookings/confirm/route.test.js > booking confirm > continues Calendar cleanup when Zoom cleanup and its alert both fail
+Booking rollback cleanup failed {
+  bookingId: 'booking_1',
+  operation: 'cancel_zoom_after_confirm_write_failure',
+  message: 'Zoom cancel failed'
+}
+
+stderr | src/app/api/bookings/confirm/route.test.js > booking confirm > continues Calendar cleanup when Zoom cleanup and its alert both fail
+Booking recovery task could not be saved {
+  bookingId: 'booking_1',
+  operation: 'cancel_zoom_after_confirm_write_failure',
+  code: 'task_write_failed'
+}
+
+stderr | src/app/api/bookings/confirm/route.test.js > booking confirm > recovers an acknowledged-late confirmation without deleting its working meeting
+Booking confirmation was not saved { bookingId: 'booking_1', code: 'hold_not_updated' }
+
+stderr | src/app/api/bookings/confirm/route.test.js > booking confirm > preserves provider resources for review when neither confirmation nor rollback can be verified
+Booking confirmation was not saved { bookingId: 'booking_1', code: 'hold_not_updated' }
+
+stderr | src/app/api/bookings/confirm/route.test.js > booking confirm > preserves provider resources for review when neither confirmation nor rollback can be verified
+Booking rollback cleanup failed {
+  bookingId: 'booking_1',
+  operation: 'release_booking_hold',
+  message: 'offline'
+}
+
+ ✓ src/app/api/bookings/confirm/route.test.js > booking confirm > rejects an invalid request (missing name) 47ms
+ ✓ src/app/api/bookings/confirm/route.test.js > booking confirm > rejects when bot verification fails 2ms
+ ✓ src/app/api/bookings/confirm/route.test.js > booking confirm > returns 503 when hold_booking_slot itself errors 3ms
+ ✓ src/app/api/bookings/confirm/route.test.js > booking confirm > maps a rejected hold (slot already taken) to 409 without touching Zoom or Calendar 2ms
+ ✓ src/app/api/bookings/confirm/route.test.js > booking confirm > holds the slot, provisions Zoom + Calendar, and confirms the booking end to end 6ms
+ ✓ src/app/api/bookings/confirm/route.test.js > booking confirm > rolls back the provider resources if the held booking disappeared before confirmation 3ms
+ ✓ src/app/api/bookings/confirm/route.test.js > booking confirm > rolls back with an urgent task and 502 when Zoom provisioning fails 3ms
+ ✓ src/app/api/bookings/confirm/route.test.js > booking confirm > cancels the just-created Zoom meeting and rolls back when Calendar provisioning fails 2ms
+ ✓ src/app/api/bookings/confirm/route.test.js > booking confirm > still records an urgent task when the Zoom rollback itself fails after a Calendar failure 4ms
+ ✓ src/app/api/bookings/confirm/route.test.js > booking confirm > rolls back Zoom and Calendar when the final confirm write fails 3ms
+ ✓ src/app/api/bookings/confirm/route.test.js > booking confirm > continues Calendar cleanup when Zoom cleanup and its alert both fail 3ms
+ ✓ src/app/api/bookings/confirm/route.test.js > booking confirm > retains a confirmed booking and alerts the owner when confirmation email is refused 4ms
+ ✓ src/app/api/bookings/confirm/route.test.js > booking confirm > recovers an acknowledged-late confirmation without deleting its working meeting 3ms
+ ✓ src/app/api/bookings/confirm/route.test.js > booking confirm > preserves provider resources for review when neither confirmation nor rollback can be verified 3ms
+ ✓ src/app/api/bookings/confirm/route.test.js > booking confirm > rechecks Calendar after holding the slot and stops a newly busy time 3ms
+ ✓ src/app/api/bookings/confirm/route.test.js > booking confirm > fails closed and releases the hold if the final Calendar check fails 2ms
+ ✓ src/app/api/stripe/checkout/route.test.js > stripe checkout > returns 503 when Stripe is not configured 39ms
+ ✓ src/app/api/stripe/checkout/route.test.js > stripe checkout > rejects an unknown payment kind 2ms
+ ✓ src/app/api/stripe/checkout/route.test.js > stripe checkout > 404s when the submission has no matching lead 2ms
+ ✓ src/app/api/stripe/checkout/route.test.js > stripe checkout > creates a $200 corporate deposit checkout session and persists the payment_request 4ms
+ ✓ src/app/api/stripe/checkout/route.test.js > stripe checkout > prices the estimated_event checkout from the lead's stored quiz context 3ms
+ ✓ src/app/api/stripe/checkout/route.test.js > stripe checkout > reuses an existing active payment_request instead of creating a duplicate 2ms
+ ✓ src/app/api/stripe/checkout/route.test.js > stripe checkout > returns 500 when the payment request cannot be persisted 2ms
+ ✓ src/app/api/stripe/checkout/route.test.js > stripe checkout > accepts an existing reviewed hold for the requested date 2ms
+ ✓ src/app/api/stripe/checkout/route.test.js > stripe checkout > requires a reviewed slot even when a customer selected a flexible time bucket 3ms
+stderr | src/app/api/leads/route.test.js > lead capture > returns a retryable 503 when the database is unavailable
+Lead capture failed { code: 'unknown', source: 'event_quiz' }
+
+stderr | src/app/api/leads/route.test.js > lead capture > keeps a persisted lead successful when analytics fails
+Lead persistence analytics failed { code: 'DOWN', source: 'event_quiz' }
+
+ ✓ src/app/api/leads/route.test.js > lead capture > rejects a payload with a missing email 41ms
+ ✓ src/app/api/leads/route.test.js > lead capture > rejects a payload with a source not in the allowed list 1ms
+ ✓ src/app/api/leads/route.test.js > lead capture > rejects when bot verification fails 2ms
+ ✓ src/app/api/leads/route.test.js > lead capture > persists a new lead, fires the analytics event, and returns its recommendation 4ms
+ ✓ src/app/api/leads/route.test.js > lead capture > persists holiday scheduling and qualification details 2ms
+ ✓ src/app/api/leads/route.test.js > lead capture > stores a family inquiry as a private audience without inventing a company 2ms
+ ✓ src/app/api/leads/route.test.js > lead capture > stores a trivia-starter signup as a private-family lead without the submitted memory 2ms
+ ✓ src/app/api/leads/route.test.js > lead capture > persists theme-page attribution for CRM follow-up 3ms
+ ✓ src/app/api/leads/route.test.js > lead capture > treats a resubmitted submissionId as a no-op duplicate instead of erroring 2ms
+ ✓ src/app/api/leads/route.test.js > lead capture > returns a retryable 503 when the database is unavailable 2ms
+ ✓ src/app/api/leads/route.test.js > lead capture > rate-limits repeated submissions from the same IP and email 3ms
+ ✓ src/app/api/leads/route.test.js > lead capture > rejects malformed and oversized JSON payloads 1ms
+ ✓ src/app/api/leads/route.test.js > lead capture > treats a unique-conflict insert as an idempotent duplicate 1ms
+ ✓ src/app/api/leads/route.test.js > lead capture > keeps a persisted lead successful when analytics fails 2ms
+stderr | src/app/api/bookings/reschedule/route.test.js > booking reschedule > returns 503 when the managed-booking lookup errors
+Reschedule lookup failed { code: 'lookup_failed' }
+
+stderr | src/app/api/bookings/reschedule/route.test.js > booking reschedule > returns 503 when the new-slot hold query fails
+Reschedule hold failed { code: 'database_unavailable' }
+
+ ✓ src/app/api/bookings/reschedule/route.test.js > booking reschedule > rejects an invalid request (bad timezone) 40ms
+ ✓ src/app/api/bookings/reschedule/route.test.js > booking reschedule > returns 503 when the managed-booking lookup errors 3ms
+ ✓ src/app/api/bookings/reschedule/route.test.js > booking reschedule > refuses to reschedule a booking that isn't confirmed and in the future 1ms
+ ✓ src/app/api/bookings/reschedule/route.test.js > booking reschedule > maps a rejected hold on the new slot to 409 and never touches the old booking 2ms
+ ✓ src/app/api/bookings/reschedule/route.test.js > booking reschedule > returns 503 when the new-slot hold query fails 2ms
+ ✓ src/app/api/bookings/reschedule/route.test.js > booking reschedule > moves the booking to the new slot: holds it, provisions Zoom + Calendar, confirms new, retires old 4ms
+ ✓ src/app/api/bookings/reschedule/route.test.js > booking reschedule > releases the new hold and leaves the old booking untouched when Zoom provisioning fails 3ms
+ ✓ src/app/api/bookings/reschedule/route.test.js > booking reschedule > rolls back the new Zoom + Calendar resources when the confirm write on the new slot fails 2ms
+ ✓ src/app/api/bookings/reschedule/route.test.js > booking reschedule > fails the held slot when the new booking row cannot be loaded 3ms
+ ✓ src/app/api/bookings/reschedule/route.test.js > booking reschedule > rolls back new Zoom when Calendar provisioning fails 2ms
+ ✓ src/app/api/bookings/reschedule/route.test.js > booking reschedule > preserves the old booking when the new slot became busy on Calendar 2ms
+stderr | src/app/api/bookings/cancel/route.test.js > booking cancel > returns 503 when the guarded cancel update fails
+Booking cancel update failed { code: 'write_failed' }
+
+ ✓ src/app/api/bookings/cancel/route.test.js > booking cancel > rejects a request with no token 35ms
+ ✓ src/app/api/bookings/cancel/route.test.js > booking cancel > rejects when bot verification fails 2ms
+ ✓ src/app/api/bookings/cancel/route.test.js > booking cancel > returns 503 when the managed-booking lookup errors 1ms
+ ✓ src/app/api/bookings/cancel/route.test.js > booking cancel > refuses to cancel a booking that already happened or isn't confirmed 1ms
+ ✓ src/app/api/bookings/cancel/route.test.js > booking cancel > cancels a confirmed future booking and tears down its Zoom + Calendar resources 4ms
+ ✓ src/app/api/bookings/cancel/route.test.js > booking cancel > skips Zoom/Calendar teardown when the booking never had those resources 2ms
+ ✓ src/app/api/bookings/cancel/route.test.js > booking cancel > returns 409 when the confirmed-and-future guard races and the update matches nothing 1ms
+ ✓ src/app/api/bookings/cancel/route.test.js > booking cancel > rejects malformed JSON and unavailable verification 1ms
+ ✓ src/app/api/bookings/cancel/route.test.js > booking cancel > returns 503 when the guarded cancel update fails 2ms
+ ✓ src/app/api/stripe/webhook/signature.test.js > verifies a real Stripe SDK signature over the unmodified raw HTTP body 45ms
+ ✓ src/app/api/office/eddie/route.test.js > Eddie Office API > requires an authenticated allowed Office user 32ms
+ ✓ src/app/api/office/eddie/route.test.js > Eddie Office API > rejects cross-origin browser requests before authentication 1ms
+ ✓ src/app/api/office/eddie/route.test.js > Eddie Office API > passes a conversation to the read-only planning path 3ms
+ ✓ src/app/api/office/eddie/route.test.js > Eddie Office API > uses a separate confirmation request to execute a signed action 2ms
+ ✓ src/app/api/office/eddie/route.test.js > Eddie Office API > returns only a safe Eddie error code 1ms
+stderr | src/app/api/bookings/config/route.test.js > booking config route > fails closed when configuration cannot be read
+Booking configuration failed { code: 'unknown' }
+
+ ✓ src/app/api/bookings/config/route.test.js > booking config route > returns readiness and public booking types 33ms
+ ✓ src/app/api/bookings/config/route.test.js > booking config route > fails closed when configuration cannot be read 2ms
+ ✓ src/app/api/cron/autopilot/route.test.js > daily autopilot Cron > recognizes 7:10 Eastern across daylight-saving time 4ms
+ ✓ src/app/api/cron/autopilot/route.test.js > daily autopilot Cron > requires Vercel's protected bearer secret 31ms
+ ✓ src/app/api/cron/autopilot/route.test.js > daily autopilot Cron > skips the extra daylight-saving invocation 3ms
+ ✓ src/app/api/cron/autopilot/route.test.js > daily autopilot Cron > runs the review-only loop at 7:10 Eastern when the switch is on 2ms
+ ✓ src/app/api/cron/autopilot/route.test.js > reports a scheduled result honestly: {"enabled":false,"reason":"autopilot_off"} 1ms
+ ✓ src/app/api/cron/autopilot/route.test.js > reports a scheduled result honestly: {"enabled":false,"reason":"master_off"} 1ms
+ ✓ src/app/api/cron/autopilot/route.test.js > reports a scheduled result honestly: {"enabled":false,"reason":"autopilot_config_unavailable"} 1ms
+ ✓ src/app/api/cron/autopilot/route.test.js > reports a scheduled result honestly: {"enabled":true,"status":"failed","reason":"autopilot_finalize_failed"} 1ms
+ ✓ src/app/api/office/eddie/realtime/route.test.js > Eddie Realtime session > requires an authenticated Office user 35ms
+ ✓ src/app/api/office/eddie/realtime/route.test.js > Eddie Realtime session > rejects cross-origin session creation 1ms
+ ✓ src/app/api/office/eddie/realtime/route.test.js > Eddie Realtime session > does not expose or send a session when the server key is missing 2ms
+ ✓ src/app/api/office/eddie/realtime/route.test.js > Eddie Realtime session > creates a protected unified WebRTC session 2ms
+stderr | src/app/api/stripe/webhook/route.test.js > stripe webhook — refund reconciliation > returns 503 (not 200) when the reconciliation RPC itself errors, so Stripe retries
+Refund reconciliation failed { code: 'db_down', event: 'evt_refund_1', refund: 're_123' }
+
+stderr | src/app/api/stripe/webhook/route.test.js > checkout reconciliation boundary > makes persistence and lifecycle failures retryable
+Checkout reconciliation failed { code: '08006', event: 'evt_123' }
+
+stderr | src/app/api/stripe/webhook/route.test.js > checkout reconciliation boundary > makes persistence and lifecycle failures retryable
+Paid client conversion failed { stripeEventId: 'row_1', code: '08006' }
+
+ ✓ src/app/api/stripe/webhook/route.test.js > stripe webhook — refund reconciliation > reconciles a full refund via a single RPC call carrying the refund's own fields 23ms
+ ✓ src/app/api/stripe/webhook/route.test.js > stripe webhook — refund reconciliation > reconciles a partial refund the same way — the RPC/DB owns the aggregation, not the route 3ms
+ ✓ src/app/api/stripe/webhook/route.test.js > stripe webhook — refund reconciliation > handles a second partial refund on the same payment as its own independent call (multiple partial refunds) 2ms
+ ✓ src/app/api/stripe/webhook/route.test.js > stripe webhook — refund reconciliation > is idempotent under duplicate webhook delivery: the same refund event fires the RPC again and stays 200 1ms
+ ✓ src/app/api/stripe/webhook/route.test.js > stripe webhook — refund reconciliation > treats an out-of-order (stale) event as a safe no-op rather than corrupting state 1ms
+ ✓ src/app/api/stripe/webhook/route.test.js > stripe webhook — refund reconciliation > reconciles a failed refund by recording status/failure_reason, not by changing amount_refunded 1ms
+ ✓ src/app/api/stripe/webhook/route.test.js > stripe webhook — refund reconciliation > returns 503 (not 200) when the reconciliation RPC itself errors, so Stripe retries 1ms
+ ✓ src/app/api/stripe/webhook/route.test.js > stripe webhook — refund reconciliation > handles refund.updated the same way as refund.created (both drive reconciliation) 1ms
+ ✓ src/app/api/stripe/webhook/route.test.js > stripe webhook — refund reconciliation > does not fall through to checkout-session handling for refund events 1ms
+ ✓ src/app/api/stripe/webhook/route.test.js > checkout reconciliation boundary > rejects bad signatures and test/live mode mixing before any database access 1ms
+ ✓ src/app/api/stripe/webhook/route.test.js > checkout reconciliation boundary > uses the atomic receipt, then creates the Operations handoff and alerts 2ms
+ ✓ src/app/api/stripe/webhook/route.test.js > checkout reconciliation boundary > never fulfills or alerts an unpaid completed checkout 1ms
+ ✓ src/app/api/stripe/webhook/route.test.js > checkout reconciliation boundary > processes delayed payment success through the same receipt boundary 1ms
+ ✓ src/app/api/stripe/webhook/route.test.js > checkout reconciliation boundary > never retries conversion for a mismatched or fully refunded duplicate 3ms
+ ✓ src/app/api/stripe/webhook/route.test.js > checkout reconciliation boundary > makes persistence and lifecycle failures retryable 2ms
+ ✓ src/app/api/stripe/webhook/route.test.js > checkout reconciliation boundary > acknowledges fully processed retries without another alert or conversion 2ms
+ ✓ src/app/api/stripe/webhook/route.test.js > checkout reconciliation boundary > leaves Games-owned payments to the existing Games receiver 1ms
+ ✓ src/app/api/funnel-events/route.test.js > first-party funnel events > accepts allowlisted anonymous events and strips unknown properties 36ms
+ ✓ src/app/api/funnel-events/route.test.js > first-party funnel events > rejects unknown events 1ms
+ ✓ src/app/api/funnel-events/route.test.js > first-party funnel events > rejects invalid session identifiers 1ms
+ ✓ src/app/api/funnel-events/route.test.js > first-party funnel events > stores the approved family_date_check_clicked family-demand event 2ms
+ ✓ src/app/api/funnel-events/route.test.js > first-party funnel events > stores the approved family_trivia_preview_generated family-demand event 2ms
+ ✓ src/app/api/funnel-events/route.test.js > first-party funnel events > stores the approved family_trivia_starter_unlocked family-demand event 1ms
+ ✓ src/app/office/(private)/warm-signals/page.test.jsx > explains partial success and offers a retry 11ms
+ ✓ src/app/office/(private)/warm-signals/page.test.jsx > disables retry while paused 2ms
+ ✓ src/app/office/(private)/warm-signals/page.test.jsx > disables retry if settings could not be loaded 2ms
+ ✓ src/app/office/(private)/warm-signals/page.test.jsx > shows a confirmed retry count of 0 1ms
+ ✓ src/app/office/(private)/warm-signals/page.test.jsx > shows a confirmed retry count of 2 1ms
+ ✓ src/app/api/cron/social-morning/route.test.js > morning social Cron > recognizes 8:10 Eastern across daylight-saving time 3ms
+ ✓ src/app/api/cron/social-morning/route.test.js > morning social Cron > requires Vercel's protected bearer secret 31ms
+ ✓ src/app/api/cron/social-morning/route.test.js > morning social Cron > skips the extra daylight-saving invocation 3ms
+ ✓ src/app/api/cron/social-morning/route.test.js > morning social Cron > creates review-only proposals at 8:10 Eastern 2ms
+ ✓ src/app/api/cron/social-morning/route.test.js > distinguishes an off generator from a failed generator: {"enabled":false,"reason":"generator_off"} 1ms
+ ✓ src/app/api/cron/social-morning/route.test.js > distinguishes an off generator from a failed generator: {"enabled":false,"reason":"generator_config_unavailable"} 1ms
+ ✓ src/app/api/cron/social-morning/route.test.js > distinguishes an off generator from a failed generator: {"enabled":false,"reason":"generator_failed"} 0ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > creates, releases, and updates event capacity records 6ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > configures, records, and reviews warm relationship signals 2ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > resumes outbound sending after a healthy deliverability review 1ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > approves an outreach draft with reviewed content 2ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > creates a high-intent organic opportunity and deterministic response draft 2ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > approves organic content and saves bounded source configuration 2ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > resolves a production incident and records its resolution update 1ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > completes an open holiday SLA escalation 1ms
+ ✓ src/app/api/office/eddie/speech/route.test.js > Eddie speech route > requires the Office login 32ms
+ ✓ src/app/api/office/eddie/speech/route.test.js > Eddie speech route > rejects cross-origin requests 1ms
+ ✓ src/app/api/office/eddie/speech/route.test.js > Eddie speech route > streams the selected Eddie voice privately 3ms
+ ✓ src/app/api/office/eddie/speech/route.test.js > Eddie speech route > rejects oversized speech text 1ms
+ ✓ src/app/office/(private)/eddie-widget.test.jsx > EddieWidget > includes the current Office page when asking Eddie 37ms
+ ✓ src/components/BookingScheduler.test.jsx > website booking confirmation > preserves the confirmed booking and useful links when its email fails 33ms
+ ✓ src/components/BookingScheduler.test.jsx > website booking confirmation > shows normal confirmation copy when email is accepted 6ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > rpc_error is not reported as settings success 4ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > rpc_throw is not reported as settings success 1ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > missing_receipt is not reported as settings success 1ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > invalid_count is not reported as settings success 1ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > paused is not reported as settings success 1ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > confirms a valid queue receipt of 0 0ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > confirms a valid queue receipt of 2 0ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > does not run queue after an unconfirmed settings update 0ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > does not run queue after an unconfirmed settings update 1ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > saving paused settings never runs the queue 0ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm queue retry > retries after failure without rewriting settings 1ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm queue retry > does not run the queue when paused or configuration unavailable 0ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm queue retry > does not run the queue when paused or configuration unavailable 0ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm queue retry > does not run the queue when paused or configuration unavailable 0ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm queue retry > requires Office authorization before any database access 0ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm queue retry > requires Office authorization before any database access 0ms
+ ✓ src/app/office/(private)/distribution/page.test.jsx > allows recovery for a pending render 15ms
+ ✓ src/app/office/(private)/distribution/page.test.jsx > allows recovery for a rendering render 3ms
+ ✓ src/app/office/(private)/distribution/page.test.jsx > allows a new render after failed 3ms
+ ✓ src/app/office/(private)/distribution/page.test.jsx > allows a new render after canceled 4ms
+ ✓ src/app/office/(private)/distribution/page.test.jsx > allows a new render after null 3ms
+ ✓ src/app/office/(private)/distribution/page.test.jsx > does not offer duplicate rendering for a finished job 3ms
+ ✓ src/lib/server/external-services.test.js > external service adapters > creates privileged and cookie-aware Supabase clients 8ms
+ ✓ src/lib/server/external-services.test.js > external service adapters > rejects missing Supabase credentials 1ms
+ ✓ src/lib/server/external-services.test.js > external service adapters > exchanges Google credentials and maps busy ranges 4ms
+ ✓ src/lib/server/external-services.test.js > external service adapters > creates and cancels Zoom meetings 3ms
+ ✓ src/lib/server/external-services.test.js > external service adapters > scores intent, creates stable fingerprints, and drafts tracked help 3ms
+ ✓ src/lib/server/external-services.test.js > external service adapters > verifies Turnstile responses and local bypass 11ms
+ ✓ src/lib/server/external-services.test.js > external service adapters > captures PostHog server events only when configured 3ms
+ ✓ src/lib/server/office/sales-workspace.test.js > Eddy campaign extensions > defaults paid enrichment to zero and validates targeting rather than silently widening it 3ms
+ ✓ src/lib/server/office/sales-workspace.test.js > Eddy campaign extensions > excludes expired, unreviewed, seasonal and wrong-company evidence 1ms
+ ✓ src/lib/server/office/sales-workspace.test.js > Eddy campaign extensions > prepares a paused, unapproved campaign without writing or running research 1ms
+ ✓ src/lib/server/office/sales-workspace.test.js > Eddy campaign extensions > refuses changed campaign settings on confirmation without calling launch controls 2ms
+ ✓ src/lib/server/office/sales-workspace.test.js > Eddy campaign extensions > uses existing research controls without granting any sending permission 1ms
+ ✓ src/lib/server/office/sales-workspace.test.js > Eddy campaign extensions > marks missing reporting unavailable instead of reporting zero sales 0ms
+ ✓ src/lib/server/office/sales-workspace.test.js > Eddy campaign extensions > keeps the owner assistant available when optional campaign reporting throws 0ms
+ ✓ src/lib/server/office/sales-workspace.test.js > Eddy campaign extensions > does not generate a new cold draft after contact or a stop state: {"last_inbound_at":"2026-11-22T10:00:00Z"} 1ms
+ ✓ src/lib/server/office/sales-workspace.test.js > Eddy campaign extensions > does not generate a new cold draft after contact or a stop state: {"last_outbound_at":"2026-11-22T10:00:00Z"} 1ms
+ ✓ src/lib/server/office/sales-workspace.test.js > Eddy campaign extensions > does not generate a new cold draft after contact or a stop state: {"status":"replied"} 1ms
+ ✓ src/lib/server/office/sales-workspace.test.js > Eddy campaign extensions > does not generate a new cold draft after contact or a stop state: {"status":"suppressed"} 0ms
+ ✓ src/lib/server/office/sales-workspace.test.js > Eddy campaign extensions > does not generate a new cold draft after contact or a stop state: {"status":"not_interested"} 1ms
+ ✓ src/lib/server/office/sales-workspace.test.js > Eddy campaign extensions > does not generate a new cold draft after contact or a stop state: {"status":"converted"} 1ms
+ ✓ src/lib/server/office/sales-workspace.test.js > Eddy campaign extensions > generates a review-only draft using role fit when evidence is absent 15ms
+ ✓ src/lib/server/office/sales-workspace.test.js > Eddy campaign extensions > rejects invented evidence citations returned by the model 1ms
+ ✓ src/app/office/(private)/prospects/[id]/ask-eddie-actions.test.jsx > AskEddieActions > targets the exact prospect and deal instead of relying on a name 22ms
+ ✓ src/app/api/resend/webhook/route.test.js > Resend webhook > requires configuration and a valid signature 19ms
+ ✓ src/app/api/resend/webhook/route.test.js > Resend webhook > updates delivered messages 3ms
+ ✓ src/app/api/resend/webhook/route.test.js > Resend webhook > suppresses hard bounces and treats duplicate events idempotently 1ms
+ ✓ src/app/api/stripe/proposal-checkout/route.test.js > proposal checkout > rejects missing configuration and invalid tokens 20ms
+ ✓ src/app/api/stripe/proposal-checkout/route.test.js > proposal checkout > returns 404 and 410 for missing or expired requests 2ms
+ ✓ src/app/api/stripe/proposal-checkout/route.test.js > proposal checkout > creates an idempotent Checkout Session and redirects 3ms
+ ✓ src/lib/server/office/social-generator.test.js > morning generator > is disabled when the generator switch is off 3ms
+ ✓ src/lib/server/office/social-generator.test.js > morning generator > returns disabled instead of writing when the config query fails 0ms
+ ✓ src/lib/server/office/social-generator.test.js > morning generator > creates no extra drafts when today's run already exists 2ms
+ ✓ src/lib/server/office/social-generator.test.js > morning generator > proposes review-only drafts per account with tracked urls and manual flags 4ms
+ ✓ src/lib/server/office/social-generator.test.js > morning generator > records a created event for every generated draft 2ms
+ ✓ src/lib/server/office/social-generator.test.js > morning generator > records the completed daily run for Eddie's morning report 3ms
+ ✓ src/lib/server/office/social-generator.test.js > morning generator > deduplicates against items already proposed in the lookback window 4ms
+ ✓ src/lib/server/office/social-generator.test.js > morning generator > never auto-approves, auto-schedules, or touches publish gates 5ms
+ ✓ src/lib/server/office/social-generator.test.js > morning generator > caps the whole batch to a small daily plan even with many connected accounts 3ms
+ ✓ src/lib/server/office/social-generator.test.js > morning generator > caps proposals per account 2ms
+ ✓ src/lib/server/office/proposals.test.js > approveAndSendProposal > uses the shared email helper with a stable proposal idempotency key 20ms
+ ✓ src/lib/server/office/proposals.test.js > approveAndSendProposal > restores the proposal to draft when reservation is blocked 3ms
+ ✓ src/lib/server/office/proposals.test.js > approveAndSendProposal > records a successful post-call outcome 1ms
+ ✓ src/lib/server/office/proposals.test.js > approveAndSendProposal > creates a proposal and its tokenized payment request 5ms
+ ✓ src/lib/server/office/proposals.test.js > approveAndSendProposal > allows a dated holiday proposal when an active capacity hold exists 2ms
+ ✓ src/lib/server/office/proposals.test.js > approveAndSendProposal > reconciles a provider-accepted proposal send 1ms
+ ✓ src/lib/server/office/proposals.test.js > approveAndSendProposal > preserves an accepted receipt and inserts an owner recovery task when history fails 2ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > manual intake: saved 17ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > manual intake: draft_error 1ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > manual intake: unconfirmed 1ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > manual intake: duplicate 1ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > manual intake: protected 1ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > manual intake: source_error 1ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > manual intake: config_error 1ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > source settings: saved 2ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > source settings: zero_rows 1ms
+ ✓ src/lib/server/office/organic-write-recovery.test.js > organic write recovery > source settings: query_error 1ms
+ ✓ src/app/api/bookings/availability-access/route.test.js > availability access > rejects when bot verification fails 10ms
+ ✓ src/app/api/bookings/availability-access/route.test.js > availability access > rate-limits repeated attempts from the same IP 5ms
+ ✓ src/app/api/bookings/availability-access/route.test.js > availability access > issues a signed, httpOnly access cookie scoped to the availability endpoint 2ms
+ ✓ src/app/api/bookings/availability-access/route.test.js > availability access > returns 503 when bot verification is unavailable 2ms
+ ✓ src/app/api/bookings/availability-access/route.test.js > availability access > checks and reuses a valid session across 14 dates without more challenges or extending it 5ms
+ ✓ src/app/api/bookings/availability-access/route.test.js > availability access > does not grant access from a forged, expired or future session 1ms
+ ✓ src/lib/server/office/sales-response.test.js > createSalesResponseDraft > rejects an invalid response type without touching the database 8ms
+ ✓ src/lib/server/office/sales-response.test.js > createSalesResponseDraft > returns lead_missing when the lead has no email on file 2ms
+ ✓ src/lib/server/office/sales-response.test.js > createSalesResponseDraft > creates a draft and its generation revision on success 2ms
+ ✓ src/lib/server/office/sales-response.test.js > approveAndSendSalesResponse > rejects an incomplete submission before touching the database 1ms
+ ✓ src/lib/server/office/sales-response.test.js > approveAndSendSalesResponse > returns response_unavailable when the draft isn't in a sendable status 1ms
+ ✓ src/lib/server/office/sales-response.test.js > approveAndSendSalesResponse > returns email_not_configured without calling sendViaResend when Resend isn't set up 1ms
+ ✓ src/lib/server/office/sales-response.test.js > approveAndSendSalesResponse > sends via the shared helper with an idempotency key and reports success 3ms
+ ✓ src/lib/server/office/sales-response.test.js > approveAndSendSalesResponse > returns the encoded reservation reason when sending is blocked 1ms
+ ✓ src/lib/server/office/sales-response.test.js > approveAndSendSalesResponse > marks an accepted-but-failed provider send as send_failed 1ms
+ ✓ src/lib/server/office/sales-response.test.js > Website reply delivery recovery > does not report success or make an accepted email sendable when finalization fails 1ms
+ ✓ src/lib/server/office/sales-response.test.js > Website reply delivery recovery > reconciles the stored provider receipt without calling the email provider 1ms
+ ✓ src/lib/server/office/sales-response.test.js > Website reply delivery recovery > keeps failed reconciliation pending without resending 2ms
+ ✓ src/lib/server/office/sales-response.test.js > Website reply delivery recovery > does not send if approval history cannot be saved 1ms
+ ✓ src/lib/server/office/sales-response.test.js > Website reply delivery recovery > does not send after a failed draft lookup 1ms
+ ✓ src/lib/server/office/eddie-social.test.js > prepareSocialAction > prepares a create_social_post for an exact account and never writes 4ms
+ ✓ src/lib/server/office/eddie-social.test.js > prepareSocialAction > refuses a social post without exact evidence 1ms
+ ✓ src/lib/server/office/eddie-social.test.js > prepareSocialAction > blocks publish_social_item until every gate is ready 2ms
+ ✓ src/lib/server/office/eddie-social.test.js > runSocialConfirmedAction > creates a draft item and history for create_social_post 2ms
+ ✓ src/lib/server/office/eddie-social.test.js > runSocialConfirmedAction > publishes a truly approved post to the provider 16ms
+ ✓ src/lib/server/office/advertising-controls.test.js > protected advertising provider controls > sets the fixed Google budget before enabling the exact mapped campaign 18ms
+ ✓ src/lib/server/office/advertising-controls.test.js > protected advertising provider controls > pauses Google without changing its budget 1ms
+ ✓ src/lib/server/office/advertising-controls.test.js > protected advertising provider controls > sets the Meta ad-set budget before activating the campaign 1ms
+ ✓ src/lib/server/office/advertising-controls.test.js > protected advertising provider controls > fails closed when a Meta write version was not explicitly configured 1ms
+ ✓ src/lib/client-analytics.test.js > client analytics and lead capture > removes PII and sends consented analytics 13ms
+ ✓ src/lib/client-analytics.test.js > client analytics and lead capture > does not track without consent and validates lead identities 2ms
+ ✓ src/lib/client-analytics.test.js > client analytics and lead capture > captures leads with attribution and identifies successful submissions 4ms
+ ✓ src/lib/client-analytics.test.js > client analytics and lead capture > throws the API's structured lead error 1ms
+ ✓ src/lib/server/office/social-publish.test.js > attemptSocialPublish > publishes a text post end to end and returns the provider ids 17ms
+ ✓ src/lib/server/office/social-publish.test.js > attemptSocialPublish > blocks when content changed since approval 1ms
+ ✓ src/lib/server/office/social-publish.test.js > attemptSocialPublish > refuses a scheduled post before its exact time 1ms
+ ✓ src/lib/server/office/social-publish.test.js > attemptSocialPublish > recognizes an in-flight attempt instead of double-posting 1ms
+ ✓ src/lib/server/office/social-publish.test.js > attemptSocialPublish > marks the item publish_failed when the provider rejects 1ms
+ ✓ src/lib/server/office/social-publish.test.js > attemptSocialPublish > reconciles a verified prior publish instead of re-posting 1ms
+ ✓ src/lib/server/office/video-render.test.js > queueSocialVideoRender > queues a render job derived from the post's video card and never changes content 8ms
+ ✓ src/lib/server/office/video-render.test.js > queueSocialVideoRender > rejects non-video posts 3ms
+ ✓ src/lib/server/office/video-render.test.js > queueSocialVideoRender > fails safely on a missing item 1ms
+ ✓ src/lib/server/office/video-render.test.js > queueSocialVideoRender > fails safely when the job insert errors 1ms
+ ✓ src/lib/server/office/video-render.test.js > newRenderJob > derives the job script from the video card or falls back to body_text 0ms
+ ✓ src/lib/server/office/video-render.test.js > finalizeSocialVideoRender > rejects a foreign, completed or unreadable render job before changing media: {"job":{"id":"job_1","item_id":"another_item","status":"pending"},"error":null} 1ms
+ ✓ src/lib/server/office/video-render.test.js > finalizeSocialVideoRender > rejects a foreign, completed or unreadable render job before changing media: {"job":{"id":"job_1","item_id":"item_video","status":"done"},"error":null} 1ms
+ ✓ src/lib/server/office/video-render.test.js > finalizeSocialVideoRender > rejects a foreign, completed or unreadable render job before changing media: {"job":{"id":"job_1","item_id":"item_video","status":"pending"},"error":{"message":"unavailable"}} 1ms
+ ✓ src/lib/server/office/video-render.test.js > finalizeSocialVideoRender > attaches the produced file as media, marks the job done, and records a rendered event 2ms
+ ✓ src/lib/server/office/video-render.test.js > prepareSocialVideoUpload > creates one private path-scoped upload token and marks the job rendering 2ms
+ ✓ src/lib/server/office/video-render.test.js > prepareSocialVideoUpload > rejects unsupported file types and mismatched jobs 1ms
+ ✓ src/lib/server/office/video-render.test.js > finishSocialVideoRender > verifies the direct upload, finalizes the job, and returns success 3ms
+ ✓ src/lib/server/office/video-render.test.js > finishSocialVideoRender > accepts webm output from Firefox/Chrome and stores it with the right extension 4ms
+ ✓ src/lib/server/office/video-render.test.js > finishSocialVideoRender > marks the job failed when the stored upload is missing or invalid 2ms
+ ✓ src/lib/server/office/video-render.test.js > finishSocialVideoRender > rejects a job that no longer belongs to the item or is already finished 2ms
+ ✓ src/lib/server/office/campaigns.test.js > Eddy campaign drafts > passes the offer and source evidence as data and accepts only the structured assets 20ms
+ ✓ src/lib/server/office/campaigns.test.js > Eddy campaign drafts > rejects incomplete drafts and links supplied by the model or editor 1ms
+ ✓ src/lib/server/office/campaigns.test.js > Eddy campaign drafts > keeps each asset attributable to its own content key on the same offer page 1ms
+ ✓ src/lib/server/office/social-publishers.test.js > platformStatus gates > fails closed when nothing is enabled 2ms
+ ✓ src/lib/server/office/social-publishers.test.js > platformStatus gates > requires the per-platform switch, account write, and connected status 0ms
+ ✓ src/lib/server/office/social-publishers.test.js > platformStatus gates > only allows platforms with a real connector 0ms
+ ✓ src/lib/server/office/social-publishers.test.js > platformStatus gates > returns ready only for a fully enabled linkedin account 0ms
+ ✓ src/lib/server/office/social-publishers.test.js > platformStatus gates > marks reddit as manual 0ms
+ ✓ src/lib/server/office/social-publishers.test.js > publishLinkedInPost > posts text to the modern Posts API and returns the provider id 14ms
+ ✓ src/lib/server/office/social-publishers.test.js > publishLinkedInPost > throws when the token is missing 1ms
+ ✓ src/lib/server/office/social-publishers.test.js > publishLinkedInPost > surfaces provider rejections as provider errors, not range errors 0ms
+ ✓ src/lib/server/office/sales-response-actions.test.js > requires the Office owner before attempting reply recovery 15ms
+ ✓ src/lib/server/office/sales-response-actions.test.js > passes the authenticated owner to recovery and refreshes both queues 2ms
+ ✓ src/lib/server/office/sales-response-actions.test.js > leaves failed recovery as an error rather than a sent confirmation 0ms
+ ✓ src/lib/server/office/growth-experiments.test.js > growth-experiments > refreshGrowthBrief > returns ok on success and audits the outcome 7ms
+ ✓ src/lib/server/office/growth-experiments.test.js > growth-experiments > refreshGrowthBrief > returns refresh_failed when the RPC errors 1ms
+ ✓ src/lib/server/office/growth-experiments.test.js > growth-experiments > updateGrowthExperiment > returns experiment_missing without touching the database when id is absent 1ms
+ ✓ src/lib/server/office/growth-experiments.test.js > growth-experiments > updateGrowthExperiment > calls complete_growth_experiment for a terminal decision 2ms
+ ✓ src/lib/server/office/growth-experiments.test.js > growth-experiments > updateGrowthExperiment > calls record_growth_experiment_transition for a non-terminal decision 1ms
+ ✓ src/lib/server/office/growth-experiments.test.js > growth-experiments > updateGrowthExperiment > returns experiment_update_failed when the RPC errors 1ms
+ ✓ src/lib/server/office/growth-experiments.test.js > growth-experiments > reviews a growth brief 1ms
+ ✓ src/lib/server/office/growth-experiments.test.js > growth-experiments > prepares the experiment queue and reports errors 0ms
+ ✓ src/lib/server/office/authentication.test.js > requestMagicLink > does not reveal whether an unapproved address exists 7ms
+ ✓ src/lib/server/office/authentication.test.js > requestMagicLink > mints a hashed magic link and delivers it through the shared helper 3ms
+ ✓ src/lib/server/office/authentication.test.js > requestMagicLink > sends the link to whichever admin on the allow-list requested it, not a single fixed address 2ms
+ ✓ src/lib/server/office/authentication.test.js > requestMagicLink > logs link-generation failures 1ms
+ ✓ src/lib/server/office/authentication.test.js > requestMagicLink > logs blocked deliveries and rejects provider failures 1ms
+ ✓ src/lib/server/office/authentication.test.js > requestMagicLink > signs the authenticated office user out 0ms
+ ✓ src/lib/server/office/autopilot.test.js > runDailyAutopilot > gates the scheduled trigger when the desk autopilot switch is off 3ms
+ ✓ src/lib/server/office/autopilot.test.js > runDailyAutopilot > stops every trigger when the global master switch is off 1ms
+ ✓ src/lib/server/office/autopilot.test.js > runDailyAutopilot > skips when today's loop already ran 1ms
+ ✓ src/lib/server/office/autopilot.test.js > runDailyAutopilot > retries after a failed run instead of skipping the rest of the day 1ms
+ ✓ src/lib/server/office/autopilot.test.js > runDailyAutopilot > runs the generator, discovery, and measurement and records the loop 2ms
+ ✓ src/lib/server/office/autopilot.test.js > runDailyAutopilot > marks the loop failed and surfaces the step error 1ms
+ ✓ src/lib/server/office/autopilot.test.js > autopilot office actions > turns the master switch on and redirects to the distribution flash 2ms
+ ✓ src/lib/server/office/autopilot.test.js > autopilot office actions > runs all steps as the owner regardless of the switch 2ms
+ ✓ src/lib/server/office/autopilot.test.js > autopilot office actions > redirects to the autopilot failure error when the loop can't start 1ms
+ ✓ src/lib/server/office/autopilot.test.js > records returned discovery failures rather than successful gated runs: {"enabled":false,"status":"failed","reason":"discovery_failed"} 1ms
+ ✓ src/lib/server/office/autopilot.test.js > records returned discovery failures rather than successful gated runs: {"enabled":false,"reason":"discovery_config_unavailable"} 1ms
+ ✓ src/lib/server/office/autopilot.test.js > keeps an intentionally disabled discovery step gated without failure 1ms
+ ✓ src/lib/server/office/autopilot.test.js > shows the owner an error when an enabled loop finishes with a failed step 2ms
+ ✓ src/app/office/(private)/respond/page.test.jsx > shows an accepted-but-unrecorded reply with recovery instead of a send button 12ms
+ ✓ src/app/office/(private)/respond/page.test.jsx > does not disguise a failed recovery queue lookup as an empty queue 1ms
+ ✓ src/app/office/(private)/respond/page.test.jsx > keeps genuine empty queues separate from load failures 2ms
+ ✓ src/app/office/(private)/respond/page.test.jsx > describes provider acceptance without claiming inbox delivery 2ms
+ ✓ src/app/office/(private)/respond/page.test.jsx > confirms recovery without claiming another email was sent 2ms
+ ✓ src/lib/server/office-auth.test.js > office-auth > officeAllowedEmails > splits, lowercases, and trims a comma-separated OFFICE_ALLOWED_EMAILS 7ms
+ ✓ src/lib/server/office-auth.test.js > office-auth > officeAllowedEmails > falls back to OFFICE_ALLOWED_EMAIL when OFFICE_ALLOWED_EMAILS is unset 1ms
+ ✓ src/lib/server/office-auth.test.js > office-auth > officeAllowedEmails > falls back to INTERNAL_NOTIFICATION_EMAIL when neither OFFICE_ALLOWED_* var is set 1ms
+ ✓ src/lib/server/office-auth.test.js > office-auth > officeAllowedEmails > prefers OFFICE_ALLOWED_EMAILS over the singular fallbacks when set 0ms
+ ✓ src/lib/server/office-auth.test.js > office-auth > officeAllowedEmails > returns an empty array when no env var is set 0ms
+ ✓ src/lib/server/office-auth.test.js > office-auth > isOfficeAllowedEmail > matches any address in the allow-list, case-insensitively 1ms
+ ✓ src/lib/server/office-auth.test.js > office-auth > isOfficeAllowedEmail > rejects addresses not on the allow-list 1ms
+ ✓ src/lib/server/office-auth.test.js > office-auth > isOfficeAllowedEmail > rejects an empty/missing email 0ms
+ ✓ src/lib/server/office-auth.test.js > office-auth > getOfficeUser > returns null when there is no signed-in user 1ms
+ ✓ src/lib/server/office-auth.test.js > office-auth > getOfficeUser > returns null when Supabase reports an error, even if a user is present 0ms
+ ✓ src/lib/server/office-auth.test.js > office-auth > getOfficeUser > returns null when the signed-in email doesn't match the allowed email 0ms
+ ✓ src/lib/server/office-auth.test.js > office-auth > getOfficeUser > matches the allowed email case-insensitively 0ms
+ ✓ src/lib/server/office-auth.test.js > office-auth > requireOfficeUser > returns the user without redirecting when authorized 0ms
+ ✓ src/lib/server/office-auth.test.js > office-auth > requireOfficeUser > redirects to /office/login when there is no authorized user 1ms
+ ✓ src/lib/server/office-auth.test.js > office-auth > getOfficeDb > returns the admin client and user together when authorized 1ms
+ ✓ src/lib/server/office-auth.test.js > office-auth > getOfficeDb > redirects instead of ever constructing the admin client when unauthorized 1ms
+ ✓ src/app/office/(private)/morning-brief/page.test.jsx > shows database failures without pretending the report history is empty 9ms
+ ✓ src/app/office/(private)/morning-brief/page.test.jsx > shows a genuine empty history 2ms
+ ✓ src/app/office/(private)/morning-brief/page.test.jsx > keeps written report status and actions visible when voice has not run 2ms
+ ✓ src/app/office/(private)/morning-brief/page.test.jsx > does not claim a failed written report was sent or expose voice provider details 1ms
+ ✓ src/app/office/(private)/morning-brief/page.test.jsx > explains a failed audio link while preserving the written queue 1ms
+ ✓ src/app/office/(private)/morning-brief/page.test.jsx > plays ready audio using a private signed link 1ms
+ ✓ src/lib/server/office/distribution.test.js > reviewDistributionItem > requires a date before scheduling an approved item 7ms
+ ✓ src/lib/server/office/distribution.test.js > reviewDistributionItem > prepares a queue without enabling automatic publishing 2ms
+ ✓ src/lib/server/office/distribution.test.js > reviewDistributionItem > applies the approve transition 2ms
+ ✓ src/lib/server/office/distribution.test.js > reviewDistributionItem > applies the reject transition 1ms
+ ✓ src/lib/server/office/distribution.test.js > reviewDistributionItem > applies the published transition 1ms
+ ✓ src/lib/server/office/distribution.test.js > reviewDistributionItem > rejects invalid transitions and missing items 1ms
+ ✓ src/lib/lead-client.test.js > first-touch UTM attribution > direct conversion: captures UTM when the lead form is on the same landing page 9ms
+ ✓ src/lib/lead-client.test.js > first-touch UTM attribution > multi-page conversion: UTM survives browsing to a different page before the form is found 1ms
+ ✓ src/lib/lead-client.test.js > first-touch UTM attribution > no UTM: a direct visit with no campaign parameters does not fabricate attribution 1ms
+ ✓ src/lib/lead-client.test.js > first-touch UTM attribution > second internal page: plain internal navigation never replaces a captured source with Teamtastic itself 1ms
+ ✓ src/lib/lead-client.test.js > first-touch UTM attribution > captureFirstTouchAttribution is a safe no-op once a first touch is already stored 2ms
+ ✓ src/lib/lead-client.test.js > first-touch UTM attribution > consent denied: attribution capture is unaffected by analytics consent state (first-party, not gated) 0ms
+ ✓ src/lib/server/office/eddie-lead-search.test.js > protected Eddie lead searches > shows the full zero-credit Apollo search before saving anything 7ms
+ ✓ src/lib/server/office/eddie-lead-search.test.js > protected Eddie lead searches > refuses a search above the fixed contact maximum 1ms
+ ✓ src/lib/server/office/eddie-lead-search.test.js > protected Eddie lead searches > saves an approved search only after the first confirmed receipt 1ms
+ ✓ src/lib/server/office/eddie-lead-search.test.js > protected Eddie lead searches > queues only the unchanged approved search after a second confirmation 2ms
+ ✓ src/lib/server/office/eddie-lead-search.test.js > protected Eddie lead searches > exposes no Apify source until a specific source is enabled 1ms
+ ✓ src/lib/server/office/certification.test.js > certification success paths > starts a certification run with three isolated synthetic leads 9ms
+ ✓ src/lib/server/office/certification.test.js > certification success paths > records a successful compliance attestation with the acting user 1ms
+ ✓ src/app/office/(private)/health/page.test.jsx > shows a failed health-data load instead of a waiting status and zero checks 7ms
+ ✓ src/app/office/(private)/health/page.test.jsx > keeps a genuine empty health history separate from a failed load 4ms
+ ✓ src/app/office/(private)/health/page.test.jsx > supports the real Supabase thenable builder without requiring a catch method 1ms
+ ✓ src/lib/server/office/launch.test.js > transitionB2bLaunch > rejects unknown launch transitions before a database mutation 6ms
+ ✓ src/lib/server/office/launch.test.js > transitionB2bLaunch > caps the outbound daily limit before calling the transition RPC 3ms
+ ✓ src/lib/server/office/organic-discovery.test.js > discovery safety gates > stops before invoking Reddit when { master_enabled: false } 3ms
+ ✓ src/lib/server/office/organic-discovery.test.js > discovery safety gates > stops before invoking Reddit when { organic_reddit_commercial_approval_confirmed: false } 1ms
+ ✓ src/lib/server/office/organic-discovery.test.js > discovery safety gates > stops before invoking Reddit when { organic_research_enabled: false } 0ms
+ ✓ src/lib/server/office/organic-discovery.test.js > discovery safety gates > stops before invoking Reddit when { organic_scoring_enabled: false } 0ms
+ ✓ src/lib/server/office/organic-discovery.test.js > discovery safety gates > fails closed when configuration cannot be read 0ms
+ ✓ src/lib/server/office/organic-discovery.test.js > authenticated collector delegation > invokes the established Edge Function and normalizes its result 1ms
+ ✓ src/lib/server/office/organic-discovery.test.js > authenticated collector delegation > surfaces a collector failure without falling back to anonymous Reddit 0ms
+ ✓ src/lib/server/office/organic-discovery.test.js > authenticated collector delegation > preserves the Edge Function's protected skip result 0ms
+ ✓ src/lib/server/office/organic-discovery.test.js > runOrganicDiscoveryAction > explains when a safety gate is off 2ms
+ ✓ src/lib/server/office/organic-discovery.test.js > runOrganicDiscoveryAction > lands on a count after the authenticated collector completes 0ms
+ ✓ src/lib/core-utilities.test.js > core utility modules > resolves consent from storage and regional defaults 2ms
+ ✓ src/lib/core-utilities.test.js > core utility modules > formats active and expired holiday offers 3ms
+ ✓ src/lib/core-utilities.test.js > core utility modules > exports payment configuration and corporate FAQs 4ms
+ ✓ src/lib/themes.test.js > theme taxonomy > defines non-empty, valid categories 1ms
+ ✓ src/lib/themes.test.js > theme taxonomy > places every theme in a declared category 0ms
+ ✓ src/lib/themes.test.js > theme taxonomy > filters by category without dropping themes 0ms
+ ✓ src/lib/themes.test.js > theme identity and routing > exposes themeBySlug for every defined theme 0ms
+ ✓ src/lib/themes.test.js > theme identity and routing > uses unique, URL-safe slugs 0ms
+ ✓ src/lib/themes.test.js > theme identity and routing > provides the fields a dynamic route needs 1ms
+ ✓ src/lib/themes.test.js > theme SEO/AEO content > front-loads a self-contained direct answer as the intro 0ms
+ ✓ src/lib/themes.test.js > theme SEO/AEO content > writes FAQ answers that stand alone (no cross-references) 1ms
+ ✓ src/lib/themes.test.js > theme SEO/AEO content > keeps sitemap metadata honest and well-formed 1ms
+ ✓ src/lib/themes.test.js > theme internal links resolve > maps every top-game to a real game in the catalog 1ms
+ ✓ src/lib/themes.test.js > theme internal links resolve > never claims a game count in the title that doesn't match the actual games shown 0ms
+ ✓ src/lib/themes.test.js > theme internal links resolve > maps every related article to a real blog post 0ms
+ ✓ src/lib/themes.test.js > theme internal links resolve > maps every related theme to another live theme (hub cross-links) 1ms
+ ✓ src/lib/themes.test.js > theme lead capture attribution > gives every theme a unique lead source that is sanctioned elsewhere 0ms
+ ✓ src/lib/themes.test.js > theme lead capture attribution > uses a valid default occasion from the form vocabulary 0ms
+ ✓ src/lib/themes.test.js > theme lead capture attribution > assigns an inline entry point per theme 0ms
+ ✓ src/lib/server/office/marketing-recommendations.test.js > marketing recommendations > turns first-party growth evidence into a complete, recommendation-only ad proposal 8ms
+ ✓ src/lib/server/office/marketing-recommendations.test.js > marketing recommendations > does not attach an advertising budget to an organic recommendation 1ms
+stderr | src/lib/server/booking-cleanup.test.js > does not block remaining cleanup when task and audit storage fail
+Booking cleanup escalation could not be recorded {
+  bookingId: 'b1',
+  operation: 'cancel_zoom',
+  channel: 'task',
+  code: 'write_failed'
+}
+Booking cleanup escalation could not be recorded {
+  bookingId: 'b1',
+  operation: 'cancel_zoom',
+  channel: 'audit',
+  code: 'offline'
+}
+
+ ✓ src/lib/server/booking-cleanup.test.js > attemptBookingCleanup > returns true and never touches the database when cleanup succeeds 2ms
+ ✓ src/lib/server/booking-cleanup.test.js > attemptBookingCleanup > returns false and escalates via a task + agent_log entry when cleanup throws 3ms
+ ✓ src/lib/server/booking-cleanup.test.js > recordBookingCleanupFailure > defaults prospect_id to null and resource_id to 'unknown' when not provided 1ms
+ ✓ src/lib/server/booking-cleanup.test.js > recordBookingCleanupFailure > truncates an overlong error message to 500 characters 0ms
+ ✓ src/lib/server/booking-cleanup.test.js > recordBookingCleanupFailure > falls back to the raw value when the error has no .message 0ms
+ ✓ src/lib/server/booking-cleanup.test.js > recordBookingCleanupFailure > falls back to 'unknown' when no error is provided at all 0ms
+ ✓ src/lib/server/booking-cleanup.test.js > does not block remaining cleanup when task and audit storage fail 2ms
+ ✓ src/lib/server/office/search-console.test.js > does not treat missing, invalid or future Search Console timestamps as fresh 2ms
+ ✓ src/lib/server/office/search-console.test.js > Search Console imports > trims existing credentials, verifies property access, and fetches page totals separately from query rows 3ms
+ ✓ src/lib/server/office/search-console.test.js > Search Console imports > rejects unverified property access and reports invalid OAuth without leaking provider responses 1ms
+ ✓ src/lib/server/office/search-console.test.js > Search Console imports > uses a finalized 28-day Pacific date range at a UTC date boundary 0ms
+ ✓ src/lib/server/office/search-console.test.js > Search Console imports > grounds suggestions in observed demand, reuses matching articles, and deduplicates page updates 2ms
+ ✓ src/lib/server/office/configuration.test.js > configuration success paths > persists the system-wide prospecting switches and explicitly resumes sending 6ms
+ ✓ src/lib/server/office/configuration.test.js > configuration success paths > keeps Reddit research disabled until commercial approval is confirmed 2ms
+ ✓ src/app/office/(private)/campaigns/actions.test.js > approves only the reviewed settings version and does not send or start research 6ms
+ ✓ src/app/office/(private)/campaigns/actions.test.js > rejects an old review rather than showing approval after another owner changed the campaign 1ms
+ ✓ src/app/office/(private)/campaigns/actions.test.js > rejects an absent or invalid review version "" before a database write 0ms
+ ✓ src/app/office/(private)/campaigns/actions.test.js > rejects an absent or invalid review version "0" before a database write 0ms
+ ✓ src/app/office/(private)/campaigns/actions.test.js > rejects an absent or invalid review version "-1" before a database write 0ms
+ ✓ src/app/office/(private)/campaigns/actions.test.js > rejects an absent or invalid review version "1.5" before a database write 0ms
+ ✓ src/app/office/(private)/campaigns/actions.test.js > rejects an absent or invalid review version "invalid" before a database write 0ms
+ ✓ src/app/policy-pages.test.js > policy pages > serve real, canonical, placeholder-free legal content (https://teamtastic.events/privacy) 2ms
+ ✓ src/app/policy-pages.test.js > policy pages > serve real, canonical, placeholder-free legal content (https://teamtastic.events/terms) 1ms
+ ✓ src/app/policy-pages.test.js > policy pages > serve real, canonical, placeholder-free legal content (https://teamtastic.events/cancellation-policy) 0ms
+ ✓ src/app/policy-pages.test.js > policy pages > renders the shared policy shell with an explicit last-updated marker 0ms
+ ✓ src/app/policy-pages.test.js > policy pages > cancellation policy renders the refund schedule from the single source of truth 0ms
+ ✓ src/app/policy-pages.test.js > footer legal navigation > links every policy page, keeps the support mailto, and contains no dead placeholder links 0ms
+ ✓ src/app/policy-pages.test.js > footer legal navigation > links to the seasonal themes hub 0ms
+ ✓ src/app/policy-pages.test.js > footer legal navigation > never renders a non-clickable fake legal link alongside the real one (regression: duplicate stale footer block) 0ms
+ ✓ src/app/policy-pages.test.js > footer legal navigation > renders each real policy link exactly once per footer variant (no duplicate copyright rows) 1ms
+ ✓ src/app/policy-pages.test.js > lead-form embedded consent > every lead capture surface references the privacy policie(s) and offers an opt-out 2ms
+ ✓ src/lib/server/office/elevenlabs-speech.test.js > Eddie ElevenLabs speech > requires the private ElevenLabs key 2ms
+ ✓ src/lib/server/office/elevenlabs-speech.test.js > Eddie ElevenLabs speech > uses Eddie's selected voice without exposing the key 3ms
+ ✓ src/lib/server/office/elevenlabs-speech.test.js > Eddie ElevenLabs speech > uses restrained stage directions only with expressive v3 models 0ms
+ ✓ src/lib/server/office/elevenlabs-speech.test.js > Eddie ElevenLabs speech > responds to serious content without sounding falsely cheerful 0ms
+ ✓ src/lib/server/office/elevenlabs-speech.test.js > Eddie ElevenLabs speech > gives low-latency models livelier but controlled settings 0ms
+ ✓ src/lib/server/office/elevenlabs-speech.test.js > Eddie ElevenLabs speech > returns a safe provider error 0ms
+ ✓ src/lib/cancellation-policy.test.js > computeCancellationPolicy — boundary matrix > 7 days + 1 second before start: 100% (full) 2ms
+ ✓ src/lib/cancellation-policy.test.js > computeCancellationPolicy — boundary matrix > exactly 7 days before start: 100% (full — boundary is inclusive) 0ms
+ ✓ src/lib/cancellation-policy.test.js > computeCancellationPolicy — boundary matrix > 7 days - 1 second before start: 50% (crosses into the 48h-7d tier) 0ms
+ ✓ src/lib/cancellation-policy.test.js > computeCancellationPolicy — boundary matrix > 48 hours + 1 second before start: 50% 0ms
+ ✓ src/lib/cancellation-policy.test.js > computeCancellationPolicy — boundary matrix > exactly 48 hours before start: 50% (boundary is inclusive) 0ms
+ ✓ src/lib/cancellation-policy.test.js > computeCancellationPolicy — boundary matrix > 48 hours - 1 second before start: 25% (crosses into the <48h tier) 0ms
+ ✓ src/lib/cancellation-policy.test.js > computeCancellationPolicy — boundary matrix > 1 minute before start: 25% 0ms
+ ✓ src/lib/cancellation-policy.test.js > computeCancellationPolicy — boundary matrix > exactly at event start: 0% (no refund) 0ms
+ ✓ src/lib/cancellation-policy.test.js > computeCancellationPolicy — boundary matrix > after event start: 0% (no refund) 0ms
+ ✓ src/lib/cancellation-policy.test.js > computeCancellationPolicy — misc > defaults cancelledAt to now when omitted 0ms
+ ✓ src/lib/cancellation-policy.test.js > computeCancellationPolicy — misc > accepts ISO string inputs, not just Date objects 0ms
+ ✓ src/lib/cancellation-policy.test.js > computeCancellationPolicy — misc > is timezone-agnostic: absolute instants compare the same regardless of display timezone 0ms
+ ✓ src/lib/cancellation-policy.test.js > computeCancellationPolicy — misc > throws on an invalid date instead of silently misclassifying 0ms
+ ✓ src/lib/cancellation-policy.test.js > noShowPolicy > is always 0% and distinct from a time-based cancellation 0ms
+ ✓ src/lib/cancellation-policy.test.js > computeRefundAmountCents > computes the exact worked example from the audit: $1,000 paid, 50% eligible -> $500 0ms
+ ✓ src/lib/cancellation-policy.test.js > computeRefundAmountCents > rounds to the nearest cent 0ms
+ ✓ src/lib/cancellation-policy.test.js > computeRefundAmountCents > 0% and 100% are exact 0ms
+ ✓ src/lib/cancellation-policy.test.js > computeRefundAmountCents > rejects an out-of-range refund percent 0ms
+ ✓ src/lib/cancellation-policy.test.js > computeRefundAmountCents > rejects a negative amount 0ms
+ ✓ src/lib/cancellation-policy.test.js > CANCELLATION_POLICY_TABLE > carries exactly the four approved tiers in policy order 0ms
+ ✓ src/lib/cancellation-policy.test.js > CANCELLATION_POLICY_TABLE > matches the computed policy at each threshold boundary 0ms
+ ✓ src/lib/cancellation-policy.test.js > CANCELLATION_POLICY_TABLE > uses customer-facing wording for every tier 0ms
+ ✓ src/app/sitemap.test.js > sitemap > includes the themes hub and every live theme route 2ms
+ ✓ src/app/sitemap.test.js > sitemap > uses each theme's real content date rather than a shared fabricated date for theme pages 1ms
+ ✓ src/app/sitemap.test.js > sitemap > emits no duplicate routes 0ms
+ ✓ src/app/sitemap.test.js > sitemap > includes the family-demand landing pages and trivia starter 1ms
+ ✓ src/app/sitemap.test.js > sitemap > includes the legal policy pages with honest last-modified dates 0ms
+ ✓ src/app/sitemap.test.js > sitemap > derives blog lastModified from each post's own tracked date, not a fabricated shared date 1ms
+ ✓ src/app/sitemap.test.js > sitemap > omits lastModified for pages with no genuinely tracked update date, instead of fabricating today's date 0ms
+ ✓ src/app/sitemap.test.js > sitemap > never emits today's date as a fabricated lastModified for undated routes 1ms
+ ✓ src/lib/server/email.test.js > sendViaResend > does not call Resend when the reservation is denied 2ms
+ ✓ src/lib/server/email.test.js > sendViaResend > sends idempotently through Resend and records success on a 2xx response with an id 2ms
+ ✓ src/lib/server/email.test.js > sendViaResend > fails closed before reserving when the idempotency key is missing 0ms
+ ✓ src/lib/server/email.test.js > sendViaResend > records failure and returns a reason when Resend responds with an error status 0ms
+ ✓ src/lib/server/email.test.js > sendViaResend > records failure and returns a reason when the request itself throws 0ms
+ ✓ src/lib/server/email.test.js > sendViaResend > includes an html body when one is supplied, alongside text 0ms
+ ✓ src/lib/server/pricing.test.js > calculateHostedPrice > charges the core per-person rate once it clears the minimum 1ms
+ ✓ src/lib/server/pricing.test.js > calculateHostedPrice > charges the premium per-person rate once it clears the minimum 0ms
+ ✓ src/lib/server/pricing.test.js > calculateHostedPrice > floors small groups at the hosted-event minimum instead of the per-person rate 0ms
+ ✓ src/lib/server/pricing.test.js > calculateHostedPrice > adds each requested add-on on top of the base price 0ms
+ ✓ src/lib/server/pricing.test.js > calculateHostedPrice > sums all four add-ons when every one is requested 0ms
+ ✓ src/lib/server/pricing.test.js > calculateHostedPrice > deduplicates a repeated add-on instead of charging it twice 0ms
+ ✓ src/lib/server/pricing.test.js > calculateHostedPrice > silently drops unknown add-on keys instead of charging for them 0ms
+ ✓ src/lib/server/pricing.test.js > calculateHostedPrice > rejects an invalid player count (%p) 1ms
+ ✓ src/lib/server/pricing.test.js > calculateHostedPrice > rejects an invalid player count (%p) 0ms
+ ✓ src/lib/server/pricing.test.js > calculateHostedPrice > rejects an invalid player count (%p) 0ms
+ ✓ src/lib/server/pricing.test.js > calculateHostedPrice > rejects an invalid player count (%p) 0ms
+ ✓ src/lib/server/pricing.test.js > calculateHostedPrice > rejects an invalid player count (%p) 0ms
+ ✓ src/lib/server/pricing.test.js > calculateHostedPrice > rejects an invalid player count (%p) 0ms
+ ✓ src/lib/server/pricing.test.js > calculateHostedPrice > rejects an invalid package type (%p) 0ms
+ ✓ src/lib/server/pricing.test.js > calculateHostedPrice > rejects an invalid package type (%p) 0ms
+ ✓ src/lib/server/pricing.test.js > calculateHostedPrice > rejects an invalid package type (%p) 0ms
+ ✓ src/lib/server/pricing.test.js > fixedDepositPrice > returns the family event deposit 0ms
+ ✓ src/lib/server/pricing.test.js > fixedDepositPrice > returns the corporate hosted-event deposit 0ms
+ ✓ src/lib/server/pricing.test.js > fixedDepositPrice > rejects an unrecognized payment kind 0ms
+ ✓ src/lib/server/office/social-measurement.test.js > refreshSocialMeasurement > calls the rollup RPC for the current Eastern date and redirects to success 4ms
+ ✓ src/lib/server/office/social-measurement.test.js > refreshSocialMeasurement > redirects to an error and audits a failed run when the RPC fails 1ms
+ ✓ src/lib/server/office/shared.test.js > office shared helpers > cleans strings and validates non-negative money 3ms
+ ✓ src/lib/server/office/shared.test.js > office shared helpers > writes an attributed office audit record 2ms
+ ✓ src/lib/server/booking-time.test.js > validTimeZone > accepts a real IANA zone 1ms
+ ✓ src/lib/server/booking-time.test.js > validTimeZone > rejects a made-up zone 0ms
+ ✓ src/lib/server/booking-time.test.js > wallMinutes / addWallMinutes > converts HH:MM to minutes since midnight 0ms
+ ✓ src/lib/server/booking-time.test.js > wallMinutes / addWallMinutes > adds minutes to a wall-clock time 0ms
+ ✓ src/lib/server/booking-time.test.js > wallMinutes / addWallMinutes > does not wrap past 24:00 — callers own day-boundary handling 0ms
+ ✓ src/lib/server/booking-time.test.js > overlaps > is true when two ranges genuinely intersect 0ms
+ ✓ src/lib/server/booking-time.test.js > overlaps > is false when one range fully precedes the other 0ms
+ ✓ src/lib/server/booking-time.test.js > overlaps > is false when two ranges only touch at the boundary 0ms
+ ✓ src/lib/server/booking-time.test.js > overlaps > is true when one range fully contains the other 0ms
+ ✓ src/lib/server/booking-time.test.js > weekdayForDate > returns the correct weekday name for a known date 0ms
+ ✓ src/lib/server/booking-time.test.js > zonedWallTimeToUtc > passes UTC wall time through unchanged 1ms
+ ✓ src/lib/server/booking-time.test.js > zonedWallTimeToUtc > applies the EST offset in winter 0ms
+ ✓ src/lib/server/booking-time.test.js > zonedWallTimeToUtc > applies the EDT offset in summer 0ms
+ ✓ src/lib/server/booking-time.test.js > dateInTimeZone > rolls back to the previous calendar day when the local time is still 'yesterday' 0ms
+ ✓ src/lib/server/booking-time.test.js > dateInTimeZone > matches the UTC date when the zone is UTC 0ms
+ ✓ src/lib/server/booking-time.test.js > zonedDayRangeUtc > returns the UTC instants for the start and end of a local calendar day 0ms
+ ✓ src/lib/server/office/social-accounts.test.js > saves an unconnected account without optional credentials using the real database defaults 5ms
+ ✓ src/lib/server/office/social-accounts.test.js > requires owner authorisation before reading or saving an account 0ms
+ ✓ src/lib/server/google-calendar.test.js > rejects an incomplete free/busy response: {} 4ms
+ ✓ src/lib/server/google-calendar.test.js > rejects an incomplete free/busy response: {"calendars":{}} 1ms
+ ✓ src/lib/server/google-calendar.test.js > rejects an incomplete free/busy response: {"calendars":{"primary":{}}} 0ms
+ ✓ src/lib/server/google-calendar.test.js > accepts an explicitly empty calendar 1ms
+ ✓ src/lib/server/google-calendar.test.js > rejects invalid busy ranges 1ms
+ ✓ src/lib/server/booking-manage.test.js > resolveManagedBooking > returns null when the token doesn't match any booking 2ms
+ ✓ src/lib/server/booking-manage.test.js > resolveManagedBooking > propagates a lookup error without masking it 1ms
+ ✓ src/lib/server/booking-manage.test.js > resolveManagedBooking > resolves directly to the booking when it was never rescheduled 1ms
+ ✓ src/lib/server/booking-manage.test.js > resolveManagedBooking > follows a single reschedule hop to the live booking 0ms
+ ✓ src/lib/server/booking-manage.test.js > resolveManagedBooking > follows a multi-hop reschedule chain (b1 -> b2 -> b3) to the current booking 0ms
+ ✓ src/lib/server/booking-manage.test.js > resolveManagedBooking > detects a reschedule cycle instead of looping forever 0ms
+ ✓ src/lib/server/booking-manage.test.js > resolveManagedBooking > fails closed when a hop's target booking is missing 0ms
+ ✓ src/lib/server/booking-manage.test.js > resolveManagedBooking > bails out past 10 hops instead of walking an unbounded chain 1ms
+ ✓ src/lib/server/office/activity-feed.test.js > toneForOutcome / toneForRunStatus > flags failed and blocked outcomes as the most severe tone 2ms
+ ✓ src/lib/server/office/activity-feed.test.js > toneForOutcome / toneForRunStatus > falls back to a neutral tone for unrecognized outcomes/statuses 0ms
+ ✓ src/lib/server/office/activity-feed.test.js > toneForOutcome / toneForRunStatus > distinguishes failed/partial/started/completed run statuses 0ms
+ ✓ src/lib/server/office/activity-feed.test.js > describe* summary builders > builds a readable agent_log summary with underscores humanized 0ms
+ ✓ src/lib/server/office/activity-feed.test.js > describe* summary builders > falls back to safe labels when agent_log fields are missing 0ms
+ ✓ src/lib/server/office/activity-feed.test.js > describe* summary builders > builds a readable source_run summary including counts and provider 0ms
+ ✓ src/lib/server/office/activity-feed.test.js > describe* summary builders > omits the provider parenthetical when provider is missing 0ms
+ ✓ src/lib/server/office/activity-feed.test.js > describe* summary builders > includes the scoring version in the score summary when present 0ms
+ ✓ src/lib/server/office/activity-feed.test.js > mergeActivityTimeline > merges all three sources and sorts by timestamp descending 1ms
+ ✓ src/lib/server/office/activity-feed.test.js > mergeActivityTimeline > drops rows with no usable timestamp instead of throwing 0ms
+ ✓ src/lib/server/office/activity-feed.test.js > mergeActivityTimeline > prefers source_run completed_at over started_at when both are present 0ms
+ ✓ src/lib/server/office/activity-feed.test.js > mergeActivityTimeline > carries the prospect id through for agent_log and score rows, but not source_run rows 0ms
+ ✓ src/lib/server/office/activity-feed.test.js > mergeActivityTimeline > surfaces the error string as detail when present, ahead of the decision payload 0ms
+ ✓ src/lib/server/office/activity-feed.test.js > mergeActivityTimeline > omits detail entirely when there is no error and decision is empty 0ms
+ ✓ src/lib/server/booking-calendar.test.js > checks the buffered range and rejects a conflict after the call ends 4ms
+ ✓ src/lib/server/booking-calendar.test.js > permits an adjacent external appointment at the buffered boundary 0ms
+ ✓ src/lib/server/booking-calendar.test.js > does not treat an unavailable calendar as free 1ms
+ ✓ src/lib/family-demand-report.test.js > family demand reporting > combines first-party traffic with private-family inquiries and bookings 3ms
+ ✓ src/lib/server/office/social-shared.test.js > requiresManualPost > treats reddit and explicit manual channels as manual 1ms
+ ✓ src/lib/server/office/social-shared.test.js > slugify + buildTrackedUrl > slugs titles for utm_content 0ms
+ ✓ src/lib/server/office/social-shared.test.js > slugify + buildTrackedUrl > builds a tracked url with channel, campaign, and content 0ms
+ ✓ src/lib/server/office/social-shared.test.js > normalizeMedia > maps an uploaded row into a normalized media asset 1ms
+ ✓ src/lib/server/office/social-shared.test.js > normalizeMedia > refuses non-arrays and drops rows without a path 0ms
+ ✓ src/lib/server/office/social-shared.test.js > fingerprints > is content-bound and changes when the caption changes 1ms
+ ✓ src/lib/server/office/social-shared.test.js > fingerprints > binds the exact schedule time 0ms
+ ✓ src/lib/server/office/hot-lead.test.js > intent model > treats only the three high-intent labels as hot and requires a confidence floor 2ms
+ ✓ src/lib/server/office/hot-lead.test.js > intent model > never surfaces a hot alert for ambiguous or low-confidence replies 0ms
+ ✓ src/lib/server/office/hot-lead.test.js > intent model > gates every hot intent at the exact 0.75 confidence boundary, not just the JS module's own default 0ms
+ ✓ src/lib/server/office/hot-lead.test.js > intent model > never gates deterministic hard-stop suppression on confidence — a low-confidence unsubscribe must still suppress 0ms
+ ✓ src/lib/server/office/hot-lead.test.js > intent model > suppresses only hard negatives; not_now and out_of_office are NOT suppression 0ms
+ ✓ src/lib/server/office/hot-lead.test.js > intent model > the handled catalog is exhaustive and dedupes cleanly with no stray labels 1ms
+ ✓ src/lib/server/office/hot-lead.test.js > intent model > age buckets match the business thresholds and boundary edges 0ms
+ ✓ src/lib/family-voice-brief.test.js > family demand voice snapshot > summarizes real family demand and excludes marked tests 2ms
+ ✓ src/lib/family-voice-brief.test.js > family demand voice snapshot > returns an honest empty snapshot 0ms
+ ✓ src/lib/family-demand.test.js > family demand pages > defines all seven distinct family search pages 2ms
+ ✓ src/lib/family-demand.test.js > family demand pages > includes honest page essentials without unverified testimonials 1ms
+ ✓ src/app/structured-data.test.js > Organization JSON-LD — single source of truth > is declared exactly once, site-wide, in layout.js 2ms
+ ✓ src/app/structured-data.test.js > Organization JSON-LD — single source of truth > is not duplicated as a competing top-level entity on the homepage (regression: two conflicting Organization entities on /) 1ms
+ ✓ src/lib/family-trivia.test.js > family trivia starter > creates a complete, occasion-aware twelve-question starter 2ms
+ ✓ src/lib/family-trivia.test.js > family trivia starter > limits visitor-provided text before placing it in a question 0ms
+ ✓ src/lib/products.test.js > classifyStripeSession > uses valid metadata before payment-link heuristics 2ms
+ ✓ src/lib/products.test.js > classifyStripeSession > classifies payment, subscription, and unknown sessions 0ms
+ ✓ src/lib/products.test.js > classifyStripeSession > classifies string and expanded Payment Link references 0ms
+ ✓ src/lib/server/validation.test.js > clean > trims and truncates a string to the max length 1ms
+ ✓ src/lib/server/validation.test.js > clean > defaults to a 300-character max 1ms
+ ✓ src/lib/server/validation.test.js > clean > discards non-string input instead of coercing it 0ms
+ ✓ src/lib/game-handoff.test.js > buildGameHandoffUrl > builds the canonical game handoff URL 2ms
+ ✓ src/lib/game-handoff.test.js > buildGameHandoffUrl > uses an empty canonical parameter set when no context is supplied 0ms
+ ✓ src/lib/recommendations.test.js > recommendations > falls back to the competitive recommendation for an unknown vibe 1ms
+ ✓ src/lib/recommendations.test.js > recommendations > only references games that exist in the catalog 1ms
+ ✓ src/lib/server/office/live-records.test.js > createLiveRecordFilter > shows only production records created after the clean-start boundary 1ms
+ ✓ src/lib/server/office/live-records.test.js > createLiveRecordFilter > allows an older record deliberately promoted after the boundary 0ms
+ ✓ src/lib/server/office/live-records.test.js > createLiveRecordFilter > fails closed when classification data is unavailable 0ms
+ ✓ src/lib/pricing.test.js > hosted pricing > keeps the customer-facing copy aligned with the pricing constants 2ms
+ ✓ src/lib/pricing.test.js > hosted pricing > keeps the reservation deposit below the hosted-event minimum 0ms
+
+ Test Files  91 passed (91)
+      Tests  653 passed (653)
+   Start at  21:59:11
+   Duration  37.31s (transform 1.23s, setup 9.64s, import 2.78s, tests 2.95s, environment 14.05s)
+

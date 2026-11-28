@@ -1,0 +1,26 @@
+{
+  "baseline_deployment": "dpl_97DKJdmuHxqqBPbwyGhTWenE1VzQ",
+  "paths": [
+    "src/lib/server/office/advertising-controls.js",
+    "src/lib/server/office/eddie.js",
+    "supabase/functions/_shared/meta-ads-safety.js",
+    "src/lib/server/office/advertising-controls.test.js",
+    "src/lib/server/office/eddie.test.js",
+    "src/lib/server/office/meta-advertising.test.js",
+    "src/app/office/(private)/morning-brief/eddie-chat.jsx",
+    "src/app/office/(private)/morning-brief/eddie-chat-errors.test.jsx"
+  ],
+  "website_production_files": 4,
+  "website_test_files": 4,
+  "only_expected_source_changes": true,
+  "hashes": {
+    "src/lib/server/office/advertising-controls.js": "d20a1bd8c5bde9d3da5fbf26dcf1bda45e2627ebedbc1c047431734aeec543db",
+    "src/lib/server/office/eddie.js": "ad559543bdfed51780b6db2aabee3e58bc57026d23b85e8821285d65160650fa",
+    "supabase/functions/_shared/meta-ads-safety.js": "c7019ad839993504b22896553e3783124926eff40e0abdbf6334c410cbaef7ac",
+    "src/lib/server/office/advertising-controls.test.js": "bfad86db8530833115bcc87eabd93d923d40545a18262e265f37cb4bd0e7b519",
+    "src/lib/server/office/eddie.test.js": "fb8c618e51ea94129d578ef9058af63a44ada01c6b1fea327e237f78b3c0c17b",
+    "src/lib/server/office/meta-advertising.test.js": "6de901515f2747853100ef998fe8b28551ce16f6e0aa86ea6c6a60eb6836cd58",
+    "src/app/office/(private)/morning-brief/eddie-chat.jsx": "34b9fe732dbdcafc1a0af29ef595ddd959f2a54218f4d4dd5add862a204d4600",
+    "src/app/office/(private)/morning-brief/eddie-chat-errors.test.jsx": "153ed8082f4e83621342c3e89adc0418f80aac34ea901c847b394cd0beecef30"
+  }
+}

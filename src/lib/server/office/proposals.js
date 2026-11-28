@@ -45,16 +45,18 @@ export async function createProposal(formData) {
   const { data: deal } = await db.from("deals").select("id,prospect_id,prospects(email,full_name)").eq("id", dealId).single();
   const prospect = Array.isArray(deal?.prospects) ? deal.prospects[0] : deal?.prospects;
   if (!prospect?.email) redirect("/office?error=proposal_missing_recipient");
-  const [{ data: holidayLead }, { data: capacityHold }] = await Promise.all([
+  const [{ data: holidayLead, error: leadError }, { data: capacityHold, error: holdError }] = await Promise.all([
     db.from("leads").select("id,preferred_event_date").eq("prospect_id", deal.prospect_id).not("preferred_event_date", "is", null).order("created_at", { ascending: false }).limit(1).maybeSingle(),
     db.from("event_capacity_holds").select("id").eq("deal_id", dealId).in("status", ["tentative", "confirmed"]).or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`).limit(1).maybeSingle(),
   ]);
+  if (leadError || holdError) redirect("/office/capacity?error=capacity_verification_unavailable");
   if (holidayLead?.preferred_event_date && !capacityHold) redirect("/office/capacity?error=capacity_hold_required");
 
   const packageName = clean(formData.get("package_name"), 200);
   const price = money(formData.get("price"));
   const expiresOn = clean(formData.get("expires_on"), 20);
-  if (!packageName || price === null || price <= 0 || !expiresOn) redirect("/office?error=proposal_incomplete");
+  const expiresAt = /^\d{4}-\d{2}-\d{2}$/.test(expiresOn) ? new Date(`${expiresOn}T23:59:59.999Z`) : null;
+  if (!packageName || price === null || price <= 0 || !expiresAt || !Number.isFinite(expiresAt.getTime()) || expiresAt.toISOString().slice(0,10) !== expiresOn || expiresAt.getTime() <= Date.now()) redirect("/office?error=proposal_incomplete");
   const paymentToken = randomBytes(32).toString("base64url");
   const paymentTokenHash = createHash("sha256").update(paymentToken).digest("hex");
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.teamtastic.events").replace(/\/$/, "");
@@ -95,7 +97,7 @@ export async function createProposal(formData) {
   }).select("id").single();
   if (!error && proposal) {
     const amountCents = Math.round(price * 100);
-    const { error: paymentError } = await db.from("payment_requests").insert({
+    const { data: payment, error: paymentError } = await db.from("payment_requests").insert({
       deal_id: dealId,
       proposal_id: proposal.id,
       source: "office_proposal",
@@ -108,16 +110,16 @@ export async function createProposal(formData) {
       public_token_hash: paymentTokenHash,
       fingerprint: createHash("sha256").update(`proposal:${proposal.id}:${amountCents}`).digest("hex"),
       status: "active",
-      expires_at: new Date(`${expiresOn}T23:59:59.999Z`).toISOString(),
-    });
-    if (paymentError) {
+      expires_at: expiresAt.toISOString(),
+    }).select("id").single();
+    if (paymentError || !payment) {
       await db.from("proposals").delete().eq("id", proposal.id);
-      await audit("create_proposal", user, { deal_id: dealId, proposal_id: proposal.id }, deal.prospect_id, "failed", paymentError.message);
+      await audit("create_proposal", user, { deal_id: dealId, proposal_id: proposal.id }, deal.prospect_id, "failed", paymentError?.message || "Payment request was not confirmed");
       redirect("/office?error=proposal_payment_request_failed");
     }
   }
-  await audit("create_proposal", user, { deal_id: dealId, proposal_id: proposal?.id }, deal.prospect_id, error ? "failed" : "completed", error?.message);
-  if (error) redirect("/office?error=proposal_create_failed");
+  await audit("create_proposal", user, { deal_id: dealId, proposal_id: proposal?.id }, deal.prospect_id, error || !proposal ? "failed" : "completed", error?.message || (!proposal ? "Proposal save was not confirmed" : null));
+  if (error || !proposal) redirect("/office?error=proposal_create_failed");
   revalidatePath("/office");
   redirect("/office?success=proposal_drafted");
 }
@@ -197,15 +199,15 @@ export async function approveAndSendProposal(formData) {
       last_error: status === "reconcile_required" ? "CRM reconciliation required" : "Email provider request failed",
     }).eq("id", id);
     if (providerMessageId) {
-      await db.from("tasks").upsert({
+      await db.from("tasks").insert({
         prospect_id: proposal.prospect_id,
         title: "Reconcile sent proposal",
-        description: `Resend accepted proposal ${id}, but CRM finalization failed. Provider message: ${providerMessageId}.`,
+        description: `Email provider accepted proposal ${id}, but CRM finalization failed. Record the accepted email without resending. Provider message: ${providerMessageId}.`,
         priority: "urgent",
         due_at: new Date().toISOString(),
         source: "proposal_reconciliation",
         fingerprint: `proposal:reconcile:${id}`,
-      }, { onConflict: "fingerprint", ignoreDuplicates: true });
+      });
     }
     await audit("send_proposal", user, { proposal_id: id, provider_message_id: providerMessageId }, proposal.prospect_id, status, clean(error.message, 1000));
     redirect("/office?error=proposal_send_failed");

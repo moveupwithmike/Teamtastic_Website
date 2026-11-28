@@ -54,7 +54,9 @@ export async function refreshMarketingRecommendations() { return growth.refreshM
 export async function reviewMarketingRecommendation(v) { return growth.reviewMarketingRecommendation(v); }
 export async function createSalesResponseDraft(v) { return salesResponse.createSalesResponseDraft(v); }
 export async function approveAndSendSalesResponse(v) { return salesResponse.approveAndSendSalesResponse(v); }
+export async function reconcileSalesResponseSend(v) { return salesResponse.reconcileSalesResponseSend(v); }
 export async function configureWarmRelationshipSignals(v) { return signals.configureWarmRelationshipSignals(v); }
+export async function retryWarmRelationshipQueue() { return signals.retryWarmRelationshipQueue(); }
 export async function recordWarmRelationshipSignal(v) { return signals.recordWarmRelationshipSignal(v); }
 export async function reviewWarmRelationshipSignal(v) { return signals.reviewWarmRelationshipSignal(v); }
 export async function prepareDistributionQueue() { return distribution.prepareDistributionQueue(); }

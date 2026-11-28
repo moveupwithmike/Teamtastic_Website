@@ -1,0 +1,48 @@
+Check file:///private/tmp/eddy-contact-exact/supabase/tests/apollo-workers-test.ts
+Check file:///private/tmp/eddy-contact-exact/supabase/tests/campaign-research-test.ts
+Check file:///private/tmp/eddy-contact-exact/supabase/tests/contact-capture-journey-test.ts
+running 31 tests from ../../../../../private/tmp/eddy-contact-exact/supabase/tests/apollo-workers-test.ts
+Apollo discovery: auth ... ok (9ms)
+Apollo discovery: off ... ok (851µs)
+Apollo discovery: normal ... ok (999µs)
+Apollo discovery: limit_one ... ok (272µs)
+Apollo discovery: busy ... ok (1ms)
+Apollo discovery: claim_error ... ok (164µs)
+Apollo discovery: http_error ... ok (542µs)
+Apollo discovery: timeout ... ok (255µs)
+Apollo discovery: malformed ... ok (241µs)
+Apollo discovery: receipt_error ... ok (260µs)
+Apollo discovery: finalize_error ... ok (201µs)
+Apollo discovery: recover_off ... ok (56µs)
+Apollo discovery: recovery_error ... ok (140µs)
+Apollo discovery: followon_error ... ok (325µs)
+Apollo enrichment: auth ... ok (201µs)
+Apollo enrichment: off ... ok (48µs)
+Apollo enrichment: normal ... ok (297µs)
+Apollo enrichment: limit_one ... ok (161µs)
+Apollo enrichment: busy ... ok (90µs)
+Apollo enrichment: claim_error ... ok (51µs)
+Apollo enrichment: http_error ... ok (172µs)
+Apollo enrichment: timeout ... ok (64µs)
+Apollo enrichment: malformed ... ok (74µs)
+Apollo enrichment: receipt_error ... ok (153µs)
+Apollo enrichment: finalize_error ... ok (81µs)
+Apollo enrichment: recover_off ... ok (50µs)
+Apollo enrichment: recovery_error ... ok (30µs)
+Apollo enrichment: followon_error ... ok (67µs)
+manual approved search: bounded ... ok (386µs)
+manual approved search: run_receipt_error ... ok (1ms)
+manual approved search: search_receipt_error ... ok (217µs)
+running 7 tests from ../../../../../private/tmp/eddy-contact-exact/supabase/tests/campaign-research-test.ts
+campaign research cannot start without owner approval and the exact active campaign ... ok (197µs)
+discovery uses the selected audience and the remaining lifetime candidate allowance ... ok (303µs)
+cold copy does not fabricate growth, remote status, prior interest, price or availability ... ok (168µs)
+campaign industry keywords reach discovery without changing the result cap ... ok (84µs)
+company exclusions match the intended domain and subdomains without suffix collisions ... ok (316µs)
+verified remote employers can be targeted by their exact domains ... ok (41µs)
+automatic search respects per-run limits including zero and fractional values ... ok (78µs)
+running 1 test from ../../../../../private/tmp/eddy-contact-exact/supabase/tests/contact-capture-journey-test.ts
+realistic search result maps into an enrichment receipt without invented contact details ... ok (7ms)
+
+ok | 39 passed | 0 failed (134ms)
+

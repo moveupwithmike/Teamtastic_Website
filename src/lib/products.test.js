@@ -9,7 +9,7 @@ describe("classifyStripeSession", () => {
   });
 
   it("classifies payment, subscription, and unknown sessions", () => {
-    expect(classifyStripeSession({ mode: "payment" })).toBe(PRODUCT_KEYS.DEPOSIT);
+    expect(classifyStripeSession({ mode: "payment" })).toBe(PRODUCT_KEYS.UNCLASSIFIED);
     expect(classifyStripeSession({ mode: "subscription" })).toBe(PRODUCT_KEYS.PRO);
     expect(classifyStripeSession({ mode: "setup" })).toBe(PRODUCT_KEYS.UNCLASSIFIED);
   });

@@ -1,0 +1,46 @@
+
+ RUN  v4.1.12 /private/tmp/eddy-warm-queue-release
+
+ ✓ src/lib/server/office/coverage-actions.test.js > previously uncovered office actions > routes growth wrapper outcomes 17ms
+ ✓ src/lib/server/office/coverage-actions.test.js > previously uncovered office actions > validates capacity actions 13ms
+ ✓ src/lib/server/office/coverage-actions.test.js > previously uncovered office actions > validates warm relationship signals 5ms
+ ✓ src/lib/server/office/coverage-actions.test.js > previously uncovered office actions > refreshes incident, SLA, and intelligence data through RPC actions 10ms
+ ✓ src/lib/server/office/coverage-actions.test.js > previously uncovered office actions > updates configuration and guards deliverability resumption 5ms
+ ✓ src/lib/server/office/coverage-actions.test.js > previously uncovered office actions > reviews outreach drafts and routes sales response actions 4ms
+ ✓ src/lib/server/office/coverage-actions.test.js > previously uncovered office actions > covers certification maintenance actions and organic validation 11ms
+ ✓ src/lib/server/office/coverage-actions.test.js > previously uncovered office actions > maps known and unknown office errors 3ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > creates, releases, and updates event capacity records 7ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > configures, records, and reviews warm relationship signals 3ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > resumes outbound sending after a healthy deliverability review 2ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > approves an outreach draft with reviewed content 2ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > creates a high-intent organic opportunity and deterministic response draft 2ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > approves organic content and saves bounded source configuration 2ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > resolves a production incident and records its resolution update 1ms
+ ✓ src/lib/server/office/remaining-success-paths.test.js > remaining Office action success paths > completes an open holiday SLA escalation 1ms
+ ✓ src/app/office/(private)/warm-signals/page.test.jsx > explains partial success and offers a retry 12ms
+ ✓ src/app/office/(private)/warm-signals/page.test.jsx > disables retry while paused 2ms
+ ✓ src/app/office/(private)/warm-signals/page.test.jsx > disables retry if settings could not be loaded 2ms
+ ✓ src/app/office/(private)/warm-signals/page.test.jsx > shows a confirmed retry count of 0 1ms
+ ✓ src/app/office/(private)/warm-signals/page.test.jsx > shows a confirmed retry count of 2 2ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > rpc_error is not reported as settings success 5ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > rpc_throw is not reported as settings success 1ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > missing_receipt is not reported as settings success 1ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > invalid_count is not reported as settings success 1ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > paused is not reported as settings success 1ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > confirms a valid queue receipt of 0 1ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > confirms a valid queue receipt of 2 0ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > does not run queue after an unconfirmed settings update 0ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > does not run queue after an unconfirmed settings update 1ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm settings report queue outcomes > saving paused settings never runs the queue 0ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm queue retry > retries after failure without rewriting settings 1ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm queue retry > does not run the queue when paused or configuration unavailable 1ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm queue retry > does not run the queue when paused or configuration unavailable 0ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm queue retry > does not run the queue when paused or configuration unavailable 0ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm queue retry > requires Office authorization before any database access 0ms
+ ✓ src/lib/server/office/relationship-signals.test.js > warm queue retry > requires Office authorization before any database access 0ms
+
+ Test Files  4 passed (4)
+      Tests  37 passed (37)
+   Start at  22:00:37
+   Duration  1.21s (transform 132ms, setup 509ms, import 176ms, tests 126ms, environment 0ms)
+

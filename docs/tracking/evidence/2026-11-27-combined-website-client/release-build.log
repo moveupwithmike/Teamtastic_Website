@@ -1,0 +1,147 @@
+
+> temp_next_app@0.1.0 build
+> next build --webpack
+
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.mjs took 28ms
+
+  Creating an optimized production build ...
+(node:29453) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✓ Compiled successfully in 5.2s
+  Running TypeScript ...
+  Finished TypeScript in 1425ms ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/126) ...
+  Generating static pages using 7 workers (31/126) 
+  Generating static pages using 7 workers (62/126) 
+  Generating static pages using 7 workers (94/126) 
+✓ Generating static pages using 7 workers (126/126) in 692ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)                                                  Revalidate  Expire
+┌ ○ /
+├ ○ /_not-found
+├ ○ /activities
+├ ƒ /api/bookings/availability
+├ ƒ /api/bookings/availability-access
+├ ƒ /api/bookings/cancel
+├ ƒ /api/bookings/config
+├ ƒ /api/bookings/confirm
+├ ƒ /api/bookings/reschedule
+├ ƒ /api/cron/autopilot
+├ ƒ /api/cron/search-console
+├ ƒ /api/cron/social-morning
+├ ƒ /api/funnel-events
+├ ƒ /api/leads
+├ ƒ /api/office/eddie
+├ ƒ /api/office/eddie/realtime
+├ ƒ /api/office/eddie/speech
+├ ƒ /api/resend/webhook
+├ ƒ /api/stripe/checkout
+├ ƒ /api/stripe/proposal-checkout
+├ ƒ /api/stripe/webhook
+├ ƒ /auth/callback
+├ ○ /blog
+├ ○ /blog/best-virtual-holiday-party-companies
+├ ○ /blog/best-virtual-team-building-companies
+├ ○ /blog/corporate-game-show-activities
+├ ○ /blog/corporate-game-show-ideas-for-work
+├ ○ /blog/employee-engagement-activities-remote-teams
+├ ○ /blog/holiday-team-building-activities-for-remote-teams
+├ ○ /blog/how-to-plan-a-remote-office-holiday-party
+├ ○ /blog/remote-team-engagement-tips
+├ ○ /blog/team-building-for-remote-engineering-teams
+├ ○ /blog/virtual-christmas-party-ideas-for-work
+├ ○ /blog/virtual-holiday-party-games
+├ ○ /blog/virtual-holiday-party-ideas-for-large-teams
+├ ○ /blog/virtual-holiday-party-packages
+├ ○ /blog/virtual-icebreaker-games
+├ ○ /blog/virtual-team-building-ideas
+├ ○ /blog/virtual-trivia-for-work
+├ ○ /blog/zoom-team-building-games
+├ ○ /book
+├ ƒ /book/manage/[token]
+├ ○ /cancellation-policy
+├ ○ /family-trivia-starter
+├ ○ /games
+├   /games/[slug]
+│ ├ ● /games/lightning-feud
+│ ├ ● /games/survey-showdown
+│ ├ ● /games/pitch-perfect
+│ └ ● [+50 more paths]
+├ ○ /how-to-plan-a-virtual-family-reunion
+├ ○ /icon.svg
+├ ○ /long-distance-family-game-night
+├ ○ /multigenerational-family-games
+├ ƒ /office
+├ ƒ /office/activation
+├ ƒ /office/activity
+├ ƒ /office/appointments
+├ ƒ /office/audience
+├ ƒ /office/campaigns
+├ ƒ /office/capacity
+├ ƒ /office/certification
+├ ƒ /office/command-center
+├ ƒ /office/deliverability
+├ ƒ /office/distribution
+├ ƒ /office/final-certification
+├ ƒ /office/growth
+├ ƒ /office/health
+├ ƒ /office/incidents
+├ ƒ /office/launch
+├ ƒ /office/login
+├ ƒ /office/morning-brief
+├ ƒ /office/organic
+├ ƒ /office/prospects
+├ ƒ /office/prospects/[id]
+├ ƒ /office/respond
+├ ƒ /office/roadmap
+├ ƒ /office/roi
+├ ƒ /office/scoring
+├ ƒ /office/search
+├ ƒ /office/settings
+├ ƒ /office/sla
+├ ƒ /office/social-accounts
+├ ƒ /office/voice
+├ ƒ /office/warm-signals
+├ ○ /pricing
+├ ○ /privacy
+├ ○ /resources
+├ ○ /resources/event-planning-guide
+├ ○ /resources/faq
+├ ○ /resources/how-it-works
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+├ ○ /team-experiences
+├ ○ /terms
+├ ○ /themes
+├   /themes/[slug]
+│ ├ ● /themes/fall-team-building
+│ ├ ● /themes/halloween
+│ ├ ● /themes/holiday-team-building
+│ └ ● /themes/black-history-month
+├   /use-cases/[slug]
+│ ├ ● /use-cases/hr-and-people-ops
+│ ├ ● /use-cases/remote-engineering-teams
+│ ├ ● /use-cases/virtual-intern-cohorts
+│ └ ● /use-cases/private-vip-socials
+├ ○ /virtual-anniversary-party
+├ ○ /virtual-birthday-game-show
+├ ○ /virtual-family-game-night
+├ ○ /virtual-family-reunion-game-show
+├ ○ /virtual-graduation-party
+├ ƒ /virtual-holiday-party
+├ ○ /virtual-holiday-party-for-large-groups                          1h      1y
+├ ○ /virtual-team-building
+├ ○ /virtual-year-end-team-celebration                               1h      1y
+└ ○ /why-teamtastic
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -1,0 +1,21 @@
+
+ RUN  v4.1.12 /private/tmp/eddy-chrome-live-release
+
+ ✓ src/app/office/(private)/morning-brief/page.test.jsx > shows database failures without pretending the report history is empty 52ms
+ ✓ src/app/office/(private)/morning-brief/page.test.jsx > shows a genuine empty history 68ms
+ ✓ src/app/office/(private)/morning-brief/page.test.jsx > keeps written report status and actions visible when voice has not run 17ms
+ ✓ src/app/office/(private)/morning-brief/page.test.jsx > does not claim a failed written report was sent or expose voice provider details 37ms
+ ✓ src/app/office/(private)/morning-brief/page.test.jsx > explains a failed audio link while preserving the written queue 10ms
+ ✓ src/app/office/(private)/morning-brief/page.test.jsx > plays ready audio using a private signed link 24ms
+ ✓ src/app/office/(private)/distribution/page.test.jsx > allows recovery for a pending render 269ms
+ ✓ src/app/office/(private)/distribution/page.test.jsx > allows recovery for a rendering render 52ms
+ ✓ src/app/office/(private)/distribution/page.test.jsx > allows a new render after failed 96ms
+ ✓ src/app/office/(private)/distribution/page.test.jsx > allows a new render after canceled 84ms
+ ✓ src/app/office/(private)/distribution/page.test.jsx > allows a new render after null 31ms
+ ✓ src/app/office/(private)/distribution/page.test.jsx > does not offer duplicate rendering for a finished job 33ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  16:02:22
+   Duration  21.77s (transform 3.76s, setup 11.58s, import 5.45s, tests 847ms, environment 0ms)
+

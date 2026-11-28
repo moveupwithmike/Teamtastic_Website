@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /private/tmp/eddy-remaining-modules-release
+
+
+ Test Files  7 passed (7)
+      Tests  34 passed (34)
+   Start at  15:04:50
+   Duration  28.38s (transform 1.11s, setup 4.26s, import 3.11s, tests 965ms, environment 16.02s)
+

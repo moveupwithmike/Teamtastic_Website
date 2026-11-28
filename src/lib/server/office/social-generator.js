@@ -79,14 +79,15 @@ async function claimDailyRun(db, { generationDate, trigger }) {
 }
 
 async function completeDailyRun(db, runId, result) {
-  await db.from("social_generation_runs").update({
+  const { data, error } = await db.from("social_generation_runs").update({
     status: "completed",
     created_count: Number(result.created || 0),
     batch_id: result.batch_id || null,
     result,
     error: null,
     completed_at: new Date().toISOString(),
-  }).eq("id", runId);
+  }).eq("id", runId).eq("status", "running").select("id").single();
+  return !error && Boolean(data);
 }
 
 async function releaseFailedRun(db, runId) {
@@ -111,11 +112,15 @@ function containsAvoid(text, avoid) {
 export async function buildMorningProposals({ db, now = new Date(), trigger = "office" }) {
   const { data: config, error: configError } = await db.from("system_config")
     .select("social_generator_enabled").eq("id", true).maybeSingle();
-  if (configError || !config?.social_generator_enabled) return { enabled: false, reason: "generator_off" };
+  if (configError || !config) return { enabled: false, reason: "generator_config_unavailable" };
+  if (!config.social_generator_enabled) return { enabled: false, reason: "generator_off" };
 
   const generationDate = easternGenerationDate(now);
   const claimed = await claimDailyRun(db, { generationDate, trigger: trigger === "vercel_cron" ? "vercel_cron" : "office" });
   if (claimed.existing) {
+    if (claimed.existing.status !== "completed") return {
+      enabled: false, created: 0, reason: "generator_run_in_progress", generation_date: generationDate,
+    };
     return {
       enabled: true,
       created: 0,
@@ -129,15 +134,20 @@ export async function buildMorningProposals({ db, now = new Date(), trigger = "o
   const runId = claimed.run.id;
 
   const cutoff = new Date(now.getTime() - DEDUP_LOOKBACK_DAYS * 24 * 60 * 60 * 1000).toISOString();
-  const [voice, accountsResult, recentResult] = await Promise.all([
-    buildVoiceContext(db),
+  const context = await Promise.all([
+    buildVoiceContext(db, { strict: true }),
     db.from("social_accounts")
       .select("id,platform,account_name,destination,requires_manual_post,status")
       .eq("status", "connected").order("platform", { ascending: true }).limit(50),
     db.from("distribution_items")
       .select("id,channel,status,caption,body_text,source_evidence")
       .gte("created_at", cutoff).limit(200),
-  ]);
+  ]).catch(() => null);
+  if (!context || context[1].error || context[2].error) {
+    await releaseFailedRun(db, runId);
+    return { enabled: false, created: 0, reason: "generator_context_failed" };
+  }
+  const [voice, accountsResult, recentResult] = context;
 
   const accounts = (accountsResult.data || [])
     .filter((account) => account && account.platform)
@@ -148,14 +158,14 @@ export async function buildMorningProposals({ db, now = new Date(), trigger = "o
   for (const item of recent) {
     const hash = generatorHash(item.channel, item.caption || item.body_text);
     usedHashes.add(hash);
+    if (item.body_text) usedHashes.add(generatorHash(item.channel, item.body_text));
     if (item.source_evidence?.generator_hash) usedHashes.add(String(item.source_evidence.generator_hash));
   }
 
   const { signatures, openers, phrases, facts, avoid } = voice;
-  if (!signatures.length && !openers.length && !facts.length) {
-    const result = { enabled: true, created: 0, generation_date: generationDate, skipped: { no_voice: accounts.length } };
-    await completeDailyRun(db, runId, result);
-    return result;
+  if (!accounts.length || (!signatures.length && !openers.length && !facts.length)) {
+    await releaseFailedRun(db, runId);
+    return { enabled: false, created: 0, generation_date: generationDate, reason: "generator_setup_missing" };
   }
 
   const campaign = `social_${now.toISOString().slice(0, 7).replace("-", "_")}`;
@@ -181,9 +191,9 @@ export async function buildMorningProposals({ db, now = new Date(), trigger = "o
         const title = anchor.length > 60 ? `${anchor.slice(0, 57)}…` : anchor;
         const hook = opener?.body || signature?.body || fact?.body;
         const lead = PLATFORM_LEAD[account.platform] || "";
-        const caption = [lead, fact?.body, phrase?.body].filter(Boolean).join("\n\n");
         const cta = CTA_TEMPLATES[objective];
-        const fullCopy = [hook, caption, cta].join("\n");
+        const caption = [hook, lead, fact?.body, phrase?.body, cta].filter(Boolean).join("\n\n");
+        const fullCopy = caption;
         if (containsAvoid(fullCopy, avoid)) { avoided += 1; continue; }
 
         const hash = generatorHash(account.platform, caption);
@@ -204,7 +214,7 @@ export async function buildMorningProposals({ db, now = new Date(), trigger = "o
           channel: account.platform,
           audience: "",
           target_page: targetPage,
-          body_text: [hook, caption, cta].filter(Boolean).join("\n\n"),
+          body_text: caption,
           utm_source: account.platform,
           utm_medium: "organic_distribution",
           utm_campaign: campaign,
@@ -245,8 +255,7 @@ export async function buildMorningProposals({ db, now = new Date(), trigger = "o
 
   if (!proposed.length) {
     const result = { enabled: true, created: 0, batch_id: batchId, generation_date: generationDate, skipped: { no_content: true, duplicates, avoided } };
-    await completeDailyRun(db, runId, result);
-    return result;
+    return await completeDailyRun(db, runId, result) ? result : { ...result, enabled: false, reason: "generator_receipt_failed" };
   }
 
   const { data, error } = await db.from("distribution_items").insert(proposed).select("id,title,channel,status");
@@ -254,15 +263,23 @@ export async function buildMorningProposals({ db, now = new Date(), trigger = "o
     await releaseFailedRun(db, runId);
     return { enabled: false, reason: "generator_failed" };
   }
+  if (data.length !== proposed.length) return {
+    enabled: false, reason: "generator_receipt_failed", created: data.length,
+    batch_id: batchId, generation_date: generationDate,
+  };
 
   for (const row of data) {
-    await recordDistributionEvent(db, row.id, {
+    const eventError = await recordDistributionEvent(db, row.id, {
       action: "created",
       statusBefore: null,
       statusAfter: "draft",
       actor: "morning_generator",
       decision: { generated_by: "morning_generator", batch_id: batchId, automatic_publishing: false },
     });
+    if (eventError) return {
+      enabled: false, reason: "generator_receipt_failed", created: data.length,
+      batch_id: batchId, generation_date: generationDate,
+    };
   }
 
   const result = {
@@ -273,6 +290,5 @@ export async function buildMorningProposals({ db, now = new Date(), trigger = "o
     campaigns: campaign,
     skipped: { duplicates, avoided },
   };
-  await completeDailyRun(db, runId, result);
-  return result;
+  return await completeDailyRun(db, runId, result) ? result : { ...result, enabled: false, reason: "generator_receipt_failed" };
 }

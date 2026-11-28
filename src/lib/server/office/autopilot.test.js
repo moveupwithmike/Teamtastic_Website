@@ -173,3 +173,19 @@ describe("autopilot office actions", () => {
     await expect(runOfficeAutopilot()).rejects.toThrow("REDIRECT:/office/distribution?error=autopilot_failed");
   });
 });
+
+it.each([
+ {enabled:false,status:"failed",reason:"discovery_failed"},
+ {enabled:false,reason:"discovery_config_unavailable"},
+])("records returned discovery failures rather than successful gated runs: %j",async(discovery)=>{
+ buildMorningProposals.mockResolvedValue(stepResults().generator);runOrganicDiscovery.mockResolvedValue(discovery);rollSocialMeasurementSnapshot.mockResolvedValue(stepResults().measurement);
+ const {db,runUpdates}=buildAutopilotDb({enabled:true});const result=await runDailyAutopilot({db,now:new Date("2026-09-07T12:00:00Z"),trigger:"vercel_cron"});expect(result.status).toBe("failed");expect(result.steps[1].error).toBe(discovery.reason);expect(runUpdates[0].status).toBe("failed");
+});
+it("keeps an intentionally disabled discovery step gated without failure",async()=>{
+ buildMorningProposals.mockResolvedValue({enabled:false,reason:"generator_off"});runOrganicDiscovery.mockResolvedValue({enabled:false,status:"skipped",reason:"discovery_off"});rollSocialMeasurementSnapshot.mockResolvedValue(stepResults().measurement);
+ const {db}=buildAutopilotDb({enabled:true});const result=await runDailyAutopilot({db,now:new Date("2026-09-07T12:00:00Z"),trigger:"vercel_cron"});expect(result.status).toBe("completed");expect(result.gated).toEqual(["morning_generator","discovery"]);
+});
+it("shows the owner an error when an enabled loop finishes with a failed step",async()=>{
+ buildMorningProposals.mockResolvedValue(stepResults().generator);runOrganicDiscovery.mockResolvedValue({enabled:false,status:"failed",reason:"discovery_failed"});rollSocialMeasurementSnapshot.mockResolvedValue(stepResults().measurement);
+ const {db}=buildAutopilotDb({enabled:true});getSupabaseAdmin.mockReturnValue(db);await expect(runOfficeAutopilot()).rejects.toThrow("REDIRECT:/office/distribution?error=autopilot_failed");
+});

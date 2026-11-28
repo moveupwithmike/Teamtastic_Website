@@ -1,5 +1,7 @@
 # 12 — Private Sales Office (`/office`)
 
+> **November 21 certification controls:** `/office/final-certification` now has owner-only fixed mail-test and reply-check actions. They call the existing service-authorized Edge certification workflow from the server; credentials never reach the browser. Tests send only between the owner's reviewed addresses and do not activate research/outreach. Actual Safari/Firefox intake and owner inbox/reply evidence now pass. Stripe, the observation window and owner approvals remain pending; see [launch evidence](../EDDY_HOSTED_CAMPAIGN_LAUNCH.md).
+
 An internal, single-operator CRM bolted onto the storefront. Not customer-facing. Everything here reads/writes the same Postgres project as the storefront, always via the service-role client — RLS on these tables exists but only to block anon/browser access outright, not to scope rows per user (see [15](15-Database-Schema-Map.md)).
 
 ## Authorization model
@@ -45,3 +47,8 @@ Read-only page, no server actions/mutations. Queries `agent_log`, `source_runs`,
 4. **`reviewOutreachDraft` silently no-ops on an invalid `decision` value** with no user-visible error.
 5. **Single hardcoded-email authorization model, enforced once by directory placement** — not designed for more than one operator, and a future page outside `(private)/` would need to remember to add its own check.
 6. **Soft race condition in the magic-link rate limiter** — no advisory lock, so concurrent requests within the same second could both pass the "1/minute" guard.
+
+
+## November 21, 2026 — Eddie sales workspace
+
+Eddy campaigns now includes audience/limits editing while paused, company event evidence, source-backed personalized drafts, research-contact review, prospect history/next actions, and actual cost/revenue reporting. The main customer queue retains its production-only filter. `/office/roi` adds a separately labeled lifetime campaign report. See [Eddie sales workspace](25-Eddie-Sales-Workspace.md) for implementation, limitations and deployment requirements.

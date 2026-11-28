@@ -85,3 +85,7 @@ enabled = true
 verify_jwt = false
 import_map = "./functions/draft-sequence-followups/deno.json"
 entrypoint = "./functions/draft-sequence-followups/index.ts"
+[functions.check-sales-readiness]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/check-sales-readiness/index.ts"

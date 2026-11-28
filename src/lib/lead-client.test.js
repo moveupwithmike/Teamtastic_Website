@@ -80,3 +80,20 @@ describe("first-touch UTM attribution", () => {
     expect(attribution.utm.source).toBe("google");
   });
 });
+
+describe("organic entry page attribution", () => {
+  it("preserves a Google search entry across internal pages while retaining later campaign attribution", () => {
+    sessionStorage.clear();
+    Object.defineProperty(document, "referrer", { value: "https://www.google.com/", configurable: true });
+    navigateTo("/blog/virtual-icebreaker-games");
+    captureFirstTouchAttribution();
+    Object.defineProperty(document, "referrer", { value: "https://www.teamtastic.events/blog/virtual-icebreaker-games", configurable: true });
+    navigateTo("/virtual-team-building");
+    captureFirstTouchAttribution();
+    expect(getAttribution()).toMatchObject({ entryPage: "/blog/virtual-icebreaker-games", entryReferrer: "https://www.google.com/" });
+    navigateTo("/virtual-holiday-party?utm_source=linkedin&utm_medium=social");
+    captureFirstTouchAttribution();
+    expect(getAttribution()).toMatchObject({ entryPage: "/blog/virtual-icebreaker-games", utm: { source: "linkedin", medium: "social" } });
+    sessionStorage.clear();
+  });
+});

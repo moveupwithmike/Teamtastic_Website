@@ -1,0 +1,12 @@
+{
+  "source_sha": "53caf6f9c65d42c7969312dd59d0fba4b86318a1",
+  "runtime_fingerprint": "6ace5c12b282cd8c69b45607c6c585bb4b3538216a43c1834313f562d0ba5327",
+  "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+  "features": {
+    "private_chat": true,
+    "hype": true,
+    "player_identity": true,
+    "host_music": true,
+    "broadcast_holding": true
+  }
+}

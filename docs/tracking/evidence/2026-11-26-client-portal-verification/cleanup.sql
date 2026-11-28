@@ -1,0 +1,10 @@
+begin;
+select set_config('teamtastic.orchestrator_write','on',true);
+select set_config('teamtastic.orchestrator_submission','on',true);
+delete from public.deal_payments where deal_id in ('f0001126-3000-4000-8000-000000000001','f0001126-3000-4000-8000-000000000002','f0001126-3000-4000-8000-000000000003','f0001126-3000-4000-8000-000000000004');
+delete from public.proposals where deal_id in ('f0001126-3000-4000-8000-000000000001','f0001126-3000-4000-8000-000000000002','f0001126-3000-4000-8000-000000000003','f0001126-3000-4000-8000-000000000004');
+delete from public.deals where id in ('f0001126-3000-4000-8000-000000000001','f0001126-3000-4000-8000-000000000002','f0001126-3000-4000-8000-000000000003','f0001126-3000-4000-8000-000000000004') and metadata->>'qa_purpose'='client_portal_20261126';
+delete from public.stripe_events where id in ('f0001126-4000-4000-8000-000000000002','f0001126-4000-4000-8000-000000000003','f0001126-4000-4000-8000-000000000004') and livemode=false and product_key='qa_portal_simulation';
+delete from public.events where id in ('f0001126-0000-4000-8000-000000000001','f0001126-0000-4000-8000-000000000002','f0001126-0000-4000-8000-000000000003','f0001126-0000-4000-8000-000000000004','f0001126-0000-4000-8000-000000000099') and client_id='f1920b44-52ca-49e5-aa1f-8e3b608065b1' and settings->>'qa_purpose'='client_portal_20261126';
+commit;
+select 'Removed only this run’s five QA events, attendees/results and four simulated financial records; empty owner test portal retained' result;

@@ -1,0 +1,16 @@
+{
+  "qa_events": 0,
+  "qa_attendees": 0,
+  "qa_communications": 0,
+  "qa_snapshots": 0,
+  "auth_sessions": 0,
+  "contact_role": "organizer",
+  "sender_schedule_active": false,
+  "config_hash": "23b51ca78390989a6b4688d82044e10d",
+  "config_hash_unchanged": true,
+  "empty_qa_account_retained": true,
+  "approved_manual_test_emails_sent": 2,
+  "gmail_messages_retained": true,
+  "credential_saved": false,
+  "keys_changed": false
+}

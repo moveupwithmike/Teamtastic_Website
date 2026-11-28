@@ -1,0 +1,507 @@
+[
+  {
+    "evidence": {
+      "rpcs": [
+        {
+          "name": "advance_campaign_research",
+          "present": true
+        },
+        {
+          "name": "apply_post_call_outcome",
+          "present": true
+        },
+        {
+          "name": "check_event_capacity",
+          "present": true
+        },
+        {
+          "name": "check_outbound_deliverability",
+          "present": true
+        },
+        {
+          "name": "claim_campaign_enrichments",
+          "present": true
+        },
+        {
+          "name": "claim_campaign_outreach",
+          "present": true
+        },
+        {
+          "name": "collect_production_incidents",
+          "present": true
+        },
+        {
+          "name": "complete_growth_experiment",
+          "present": true
+        },
+        {
+          "name": "escalate_holiday_sla",
+          "present": true
+        },
+        {
+          "name": "fail_booking_hold",
+          "present": true
+        },
+        {
+          "name": "finalize_proposal_send",
+          "present": true
+        },
+        {
+          "name": "get_daily_action_queue",
+          "present": true
+        },
+        {
+          "name": "get_eddie_sales_workspace",
+          "present": true
+        },
+        {
+          "name": "get_lead_source_roi",
+          "present": true
+        },
+        {
+          "name": "get_live_sales_totals",
+          "present": true
+        },
+        {
+          "name": "get_search_page_outcomes",
+          "present": true
+        },
+        {
+          "name": "hold_booking_slot",
+          "present": true
+        },
+        {
+          "name": "lead_has_paid_hosted_event",
+          "present": true
+        },
+        {
+          "name": "lead_nurture_stop_reason",
+          "present": true
+        },
+        {
+          "name": "normalize_campaign_value",
+          "present": true
+        },
+        {
+          "name": "observe_final_production_certifications",
+          "present": true
+        },
+        {
+          "name": "prepare_audience_snapshot",
+          "present": true
+        },
+        {
+          "name": "prepare_daily_growth_agenda",
+          "present": true
+        },
+        {
+          "name": "prepare_distribution_queue",
+          "present": true
+        },
+        {
+          "name": "prepare_growth_brief",
+          "present": true
+        },
+        {
+          "name": "prepare_growth_experiment_queue",
+          "present": true
+        },
+        {
+          "name": "process_paid_conversion",
+          "present": true
+        },
+        {
+          "name": "process_synthetic_paid_conversion",
+          "present": true
+        },
+        {
+          "name": "queue_approved_apollo_search",
+          "present": true
+        },
+        {
+          "name": "queue_closed_lost_reactivations",
+          "present": true
+        },
+        {
+          "name": "reconcile_checkout_payment",
+          "present": true
+        },
+        {
+          "name": "reconcile_stripe_refund",
+          "present": true
+        },
+        {
+          "name": "record_email_delivery_evidence",
+          "present": true
+        },
+        {
+          "name": "record_email_send_result",
+          "present": true
+        },
+        {
+          "name": "record_final_certification_attestation",
+          "present": true
+        },
+        {
+          "name": "record_growth_experiment_transition",
+          "present": true
+        },
+        {
+          "name": "record_hosted_event_cancellation",
+          "present": true
+        },
+        {
+          "name": "record_warm_relationship_signal",
+          "present": true
+        },
+        {
+          "name": "refresh_event_lead_scores",
+          "present": true
+        },
+        {
+          "name": "refresh_social_measurement",
+          "present": true
+        },
+        {
+          "name": "reserve_email_send",
+          "present": true
+        },
+        {
+          "name": "review_campaign_outreach",
+          "present": true
+        },
+        {
+          "name": "save_eddie_campaign_settings",
+          "present": true
+        },
+        {
+          "name": "save_eddie_personalized_draft",
+          "present": true
+        },
+        {
+          "name": "score_event_lead",
+          "present": true
+        },
+        {
+          "name": "score_prospect",
+          "present": true
+        },
+        {
+          "name": "set_campaign_research",
+          "present": true
+        },
+        {
+          "name": "sign_off_final_production_certification",
+          "present": true
+        },
+        {
+          "name": "sync_inbound_lead",
+          "present": true
+        },
+        {
+          "name": "transition_b2b_launch",
+          "present": true
+        },
+        {
+          "name": "try_claim_magic_link_send",
+          "present": true
+        }
+      ],
+      "relations": [
+        {
+          "name": "advertising_campaign_controls",
+          "present": true
+        },
+        {
+          "name": "advertising_control_requests",
+          "present": true
+        },
+        {
+          "name": "agent_log",
+          "present": true
+        },
+        {
+          "name": "apify_approved_sources",
+          "present": true
+        },
+        {
+          "name": "apollo_candidates",
+          "present": true
+        },
+        {
+          "name": "autopilot_runs",
+          "present": true
+        },
+        {
+          "name": "b2b_certification_runs",
+          "present": true
+        },
+        {
+          "name": "booking_settings",
+          "present": true
+        },
+        {
+          "name": "booking_types",
+          "present": true
+        },
+        {
+          "name": "bookings",
+          "present": true
+        },
+        {
+          "name": "campaign_ad_spend",
+          "present": true
+        },
+        {
+          "name": "client_conversions",
+          "present": true
+        },
+        {
+          "name": "companies",
+          "present": true
+        },
+        {
+          "name": "conversion_health_runs",
+          "present": true
+        },
+        {
+          "name": "daily_reports",
+          "present": true
+        },
+        {
+          "name": "deal_payments",
+          "present": true
+        },
+        {
+          "name": "deals",
+          "present": true
+        },
+        {
+          "name": "distribution_item_events",
+          "present": true
+        },
+        {
+          "name": "distribution_items",
+          "present": true
+        },
+        {
+          "name": "distribution_publishing_log",
+          "present": true
+        },
+        {
+          "name": "eddie_action_receipts",
+          "present": true
+        },
+        {
+          "name": "eddie_campaigns",
+          "present": true
+        },
+        {
+          "name": "enrichment_requests",
+          "present": true
+        },
+        {
+          "name": "event_capacity_holds",
+          "present": true
+        },
+        {
+          "name": "event_capacity_hosts",
+          "present": true
+        },
+        {
+          "name": "events",
+          "present": true
+        },
+        {
+          "name": "family_competitor_research_runs",
+          "present": true
+        },
+        {
+          "name": "family_competitor_snapshots",
+          "present": true
+        },
+        {
+          "name": "family_competitor_sources",
+          "present": true
+        },
+        {
+          "name": "final_production_certifications",
+          "present": true
+        },
+        {
+          "name": "funnel_events",
+          "present": true
+        },
+        {
+          "name": "growth_briefs",
+          "present": true
+        },
+        {
+          "name": "growth_experiments",
+          "present": true
+        },
+        {
+          "name": "launch_readiness_snapshots",
+          "present": true
+        },
+        {
+          "name": "leads",
+          "present": true
+        },
+        {
+          "name": "mailbox_sync_state",
+          "present": true
+        },
+        {
+          "name": "marketing_asset_drafts",
+          "present": true
+        },
+        {
+          "name": "marketing_performance_snapshots",
+          "present": true
+        },
+        {
+          "name": "marketing_recommendations",
+          "present": true
+        },
+        {
+          "name": "messages",
+          "present": true
+        },
+        {
+          "name": "notification_deliveries",
+          "present": true
+        },
+        {
+          "name": "organic_opportunities",
+          "present": true
+        },
+        {
+          "name": "organic_response_drafts",
+          "present": true
+        },
+        {
+          "name": "organic_source_runs",
+          "present": true
+        },
+        {
+          "name": "organic_sources",
+          "present": true
+        },
+        {
+          "name": "outreach_drafts",
+          "present": true
+        },
+        {
+          "name": "payment_requests",
+          "present": true
+        },
+        {
+          "name": "production_incident_updates",
+          "present": true
+        },
+        {
+          "name": "production_incidents",
+          "present": true
+        },
+        {
+          "name": "production_record_classification_status",
+          "present": true
+        },
+        {
+          "name": "production_record_classifications",
+          "present": true
+        },
+        {
+          "name": "proposals",
+          "present": true
+        },
+        {
+          "name": "prospects",
+          "present": true
+        },
+        {
+          "name": "protected_lead_searches",
+          "present": true
+        },
+        {
+          "name": "resend_webhook_events",
+          "present": true
+        },
+        {
+          "name": "sales_response_drafts",
+          "present": true
+        },
+        {
+          "name": "sales_response_revisions",
+          "present": true
+        },
+        {
+          "name": "search_content_suggestions",
+          "present": true
+        },
+        {
+          "name": "sequence_enrollments",
+          "present": true
+        },
+        {
+          "name": "sequence_steps",
+          "present": true
+        },
+        {
+          "name": "sequences",
+          "present": true
+        },
+        {
+          "name": "signal_sources",
+          "present": true
+        },
+        {
+          "name": "signals",
+          "present": true
+        },
+        {
+          "name": "social_accounts",
+          "present": true
+        },
+        {
+          "name": "social_generation_runs",
+          "present": true
+        },
+        {
+          "name": "social_video_renders",
+          "present": true
+        },
+        {
+          "name": "social_voice_entries",
+          "present": true
+        },
+        {
+          "name": "source_runs",
+          "present": true
+        },
+        {
+          "name": "stripe_events",
+          "present": true
+        },
+        {
+          "name": "suppression_list",
+          "present": true
+        },
+        {
+          "name": "system_config",
+          "present": true
+        },
+        {
+          "name": "tasks",
+          "present": true
+        },
+        {
+          "name": "warm_relationship_signals",
+          "present": true
+        }
+      ],
+      "media_bucket": true
+    }
+  }
+]

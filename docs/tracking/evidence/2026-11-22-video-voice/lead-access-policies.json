@@ -1,0 +1,23 @@
+[
+  {
+    "policyname": "Allow admin read/write",
+    "roles": "{authenticated}",
+    "cmd": "ALL",
+    "qual": "(EXISTS ( SELECT 1\n   FROM users u\n  WHERE ((u.id = ( SELECT auth.uid() AS uid)) AND (u.role = 'admin'::text))))",
+    "with_check": "(EXISTS ( SELECT 1\n   FROM users u\n  WHERE ((u.id = ( SELECT auth.uid() AS uid)) AND (u.role = 'admin'::text))))"
+  },
+  {
+    "policyname": "Allow public submissions",
+    "roles": "{anon,authenticated}",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "((email IS NOT NULL) AND (name IS NOT NULL) AND (lead_source = ANY (ARRAY['discover_free_game'::text, 'discover_live_host'::text, 'free_games_live_host'::text, 'live_host_enquiry'::text, 'public_qr_code_maker'::text, 'website'::text, 'game_recap'::text, 'event_closing_referral'::text])))"
+  },
+  {
+    "policyname": "Allow service_role full access",
+    "roles": "{service_role}",
+    "cmd": "ALL",
+    "qual": "true",
+    "with_check": "true"
+  }
+]

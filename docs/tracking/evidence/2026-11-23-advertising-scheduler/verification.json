@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-23",
+  "scope": "Website advertising schedule readiness; no campaign activation",
+  "mappings": 0,
+  "readiness": {
+    "ready": false,
+    "reason": "schedule_inactive"
+  },
+  "dispatches": 0,
+  "job_active": false,
+  "controls_hash": "7fb3eb717da791214a08310bbf2c0229",
+  "write_requests": 0,
+  "migration": "20261123150815_guard_website_advertising_scheduler_readiness",
+  "release": "dpl_E7BdLuB4FW2k73yySER848wWhBJi",
+  "release_url": "https://teamtastic-website-i325h3roq-accendo.vercel.app",
+  "tests": {
+    "website": 683,
+    "files": 91,
+    "focused": 42,
+    "types": "passed",
+    "lint": "passed",
+    "production_build": "passed",
+    "candidate_database_rollback": "passed",
+    "applied_database_rollback": "passed"
+  },
+  "security": {
+    "before_groups": 127,
+    "after_groups": 127,
+    "added": [
+      {
+        "name": "rls_enabled_no_policy",
+        "level": "INFO",
+        "detail": "Table \\`automation.website_advertising_safety_dispatches\\` has RLS enabled, but no policies exist",
+        "metadata": {
+          "name": "website_advertising_safety_dispatches",
+          "type": "table",
+          "schema": "automation"
+        }
+      }
+    ]
+  },
+  "security_review": "One INFO added for the private dispatch table having RLS with no policies: intentional deny-by-default; all public/anon/authenticated/service_role table privileges revoked. Only the narrow service-role read RPC can report booleans; it exports no credentials.",
+  "limits": [
+    "No live scheduled positive safety cycle: job and monitor stay Off; positive fixtures rolled back.",
+    "Campaign/budget ownership and shared-budget preflight, account currency/timezone checks and durable Website action receipts remain unfinished.",
+    "No campaign/provider mutation, external email, Stripe API or Game/Host operation."
+  ],
+  "live_website_checks": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/book",
+      "status": 200
+    },
+    {
+      "path": "/api/bookings/config",
+      "status": 200,
+      "ready": true
+    },
+    {
+      "path": "/office/command-center",
+      "status": 307,
+      "location": "/office/login"
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200
+    }
+  ],
+  "staged_checks": {
+    "home": 200,
+    "office": 307,
+    "booking_config": 200,
+    "booking_ready": true
+  },
+  "changed_website_files": {
+    "src/lib/server/office/advertising-controls.js": "dc3e4c1d6b72387e6fad0daaf69810aa65f28a928ca41005f43dec65042ccd01",
+    "src/lib/server/office/advertising-controls.test.js": "ce6cd8cefa856e7ef97cdccbf986a28d584e2121a8d057ffddb4b126003e7151",
+    "src/lib/server/office/eddie.js": "52a5e4e99144b2514a01ac8a711d9e145b3c65bb33fd3bc196e5f297474c0254",
+    "src/lib/server/office/eddie.test.js": "91f0325f04843e2e257593ba44e9aa20ad6459c1629e4d8cd50d6d1e5b328df9"
+  }
+}

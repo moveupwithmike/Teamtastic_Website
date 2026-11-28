@@ -1,0 +1,14 @@
+[
+  "src/app/api/cron/autopilot/route.js",
+  "src/app/api/cron/autopilot/route.test.js",
+  "src/app/api/cron/social-morning/route.js",
+  "src/app/api/cron/social-morning/route.test.js",
+  "src/app/office/(private)/activity/page.js",
+  "src/app/office/(private)/command-center/page.js",
+  "src/app/office/(private)/page.js",
+  "src/app/office/(private)/page.test.jsx",
+  "src/app/office/(private)/roi/page.js",
+  "src/lib/server/office/autopilot.js",
+  "src/lib/server/office/autopilot.test.js",
+  "src/lib/server/office/social-generator.js"
+]

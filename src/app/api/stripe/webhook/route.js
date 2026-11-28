@@ -40,8 +40,9 @@ async function handleRefundEvent(supabase, event) {
 }
 
 async function notifyMichael(payment, lead) {
+  if (lead?.context?.synthetic_test === true || payment.livemode === false) return true;
   const product = PRODUCTS[payment.product_key] || PRODUCTS[PRODUCT_KEYS.UNCLASSIFIED];
-  const subject = lead
+  const subject = payment.review_event ? `Payment needs review: ${payment.stripe_session_id}` : lead
     ? `${product.name} received from ${lead.name}`
     : `${product.name} received — lead match needed`;
   const details = [
@@ -59,7 +60,9 @@ async function notifyMichael(payment, lead) {
     recipient: process.env.INTERNAL_NOTIFICATION_EMAIL,
     subject,
     text: details,
-    idempotencyKey: `stripe-deposit-alert/${payment.stripe_session_id}`,
+    idempotencyKey: payment.review_event
+      ? `stripe-payment-review/${payment.review_event}`
+      : `stripe-deposit-alert/${payment.stripe_session_id}`,
   });
   if (!reserved) {
     console.error("Deposit alert blocked by email policy", {
@@ -75,11 +78,12 @@ async function notifyMichael(payment, lead) {
 }
 
 async function prepareClientLifecycle(supabase, stripeEventId) {
-  const { data: current } = await supabase
+  const { data: current, error: readError } = await supabase
     .from("stripe_events")
     .select("lifecycle_attempts")
     .eq("id", stripeEventId)
     .maybeSingle();
+  if (readError) return false;
   const nextAttempt = (current?.lifecycle_attempts || 0) + 1;
   const { data, error } = await supabase.rpc("process_paid_conversion", {
     p_stripe_event_id: stripeEventId,
@@ -102,166 +106,87 @@ async function prepareClientLifecycle(supabase, stripeEventId) {
       : reason === "needs_lead_match"
         ? "needs_lead_match"
         : "skipped";
-  await supabase.from("stripe_events").update({
+  const { error: writeError } = await supabase.from("stripe_events").update({
     lifecycle_status: lifecycleStatus,
     lifecycle_attempts: nextAttempt,
     lifecycle_error: data?.converted ? null : reason || null,
     lifecycle_processed_at: new Date().toISOString(),
   }).eq("id", stripeEventId);
-  return data?.converted === true;
+  return !writeError && data?.converted === true;
 }
+
+const CHECKOUT_EVENTS = new Set(["checkout.session.completed", "checkout.session.async_payment_succeeded", "checkout.session.async_payment_failed"]);
+const uuidOrNull = (value) => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value) ? value : null;
 
 export async function POST(request) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
   const apiKey = process.env.STRIPE_SECRET_KEY;
   if (!secret || !apiKey) return new Response("Stripe webhook is not configured", { status: 503 });
-
   const stripe = new Stripe(apiKey);
-  const signature = request.headers.get("stripe-signature");
   let event;
   try {
-    event = stripe.webhooks.constructEvent(await request.text(), signature, secret);
+    event = stripe.webhooks.constructEvent(await request.text(), request.headers.get("stripe-signature"), secret);
   } catch {
     return new Response("Invalid signature", { status: 400 });
   }
+  if (event.livemode !== !apiKey.includes("_test_")) return new Response("Stripe mode mismatch", { status: 400 });
   const supabase = getSupabaseAdmin();
   if (REFUND_EVENT_TYPES.has(event.type)) return handleRefundEvent(supabase, event);
-  if (event.type !== "checkout.session.completed") return new Response("Ignored", { status: 200 });
-
-  const session = event.data.object;
+  if (!CHECKOUT_EVENTS.has(event.type)) return new Response("Ignored", { status: 200 });
+  const session = /** @type {Stripe.Checkout.Session} */ (event.data.object);
+  if (session.metadata?.payment_request_id && !uuidOrNull(session.metadata.payment_request_id)) {
+    return new Response("Invalid payment request reference", { status: 400 });
+  }
+  if (session.mode !== "payment") return new Response("Ignored", { status: 200 });
+  // These contracts belong to the Games webhook, which is registered on the
+  // same Stripe account. Do not give them a second Website lifecycle.
+  if (["host_upgrade", "hosted_event_deposit"].includes(session.metadata?.payment_kind)
+      && !session.metadata?.product_key) return new Response("Owned by Games", { status: 200 });
   const productKey = classifyStripeSession(session);
-  const product = PRODUCTS[productKey];
-  const email = session.customer_details?.email?.trim().toLowerCase() || null;
-  const submissionId = session.metadata?.submission_id || session.client_reference_id || null;
-  const paymentRequestId = session.metadata?.payment_request_id || null;
-  let paymentRequest = null;
-  if (paymentRequestId) {
-    paymentRequest = (await supabase.from("payment_requests")
-      .select("*")
-      .eq("id", paymentRequestId)
-      .maybeSingle()).data;
-  }
-  const amountMatches = !paymentRequest || (
-    paymentRequest.amount_due_now_cents === (session.amount_total || 0)
-    && paymentRequest.currency === (session.currency || "usd")
-  );
-
-  const { data: duplicate } = await supabase
-    .from("stripe_events")
-    .select("*")
-    .eq("stripe_event_id", event.id)
-    .maybeSingle();
-  if (duplicate) {
-    if (duplicate.lifecycle_status !== "converted" && duplicate.lifecycle_status !== "needs_event_details") {
-      await prepareClientLifecycle(supabase, duplicate.id);
-    }
-    if (duplicate.alert_status !== "sent") {
-      let matchedLead = null;
-      if (duplicate.lead_id) {
-        matchedLead = (await supabase.from("leads").select("*").eq("id", duplicate.lead_id).maybeSingle()).data;
-      }
-      const sent = await notifyMichael(duplicate, matchedLead);
-      await supabase.from("stripe_events").update({
-        alert_status: sent ? "sent" : "failed",
-        alert_attempts: (duplicate.alert_attempts || 0) + 1,
-        alert_error: sent ? null : "One or more alert providers failed",
-      }).eq("stripe_event_id", event.id);
-      if (!sent) return new Response("Alert delivery failed", { status: 503 });
-    }
-    return new Response("Already processed", { status: 200 });
-  }
-
-  let lead = null;
-  if (submissionId) {
-    const result = await supabase.from("leads").select("*").eq("submission_id", submissionId).maybeSingle();
-    lead = result.data;
-  }
-  if (!lead && email) {
-    const result = await supabase
-      .from("leads")
-      .select("*")
-      .eq("email_normalized", email)
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    lead = result.data;
-  }
-
-  const payment = {
-    stripe_event_id: event.id,
-    stripe_session_id: session.id,
-    lead_id: lead?.id || null,
-    submission_id: lead?.submission_id || submissionId,
-    customer_email: email,
-    amount_total: session.amount_total || 0,
-    currency: session.currency || "usd",
-    payment_status: session.payment_status || "paid",
-    checkout_mode: session.mode || null,
-    payment_link_id: typeof session.payment_link === "string" ? session.payment_link : session.payment_link?.id || null,
-    stripe_payment_intent_id: typeof session.payment_intent === "string"
-      ? session.payment_intent
-      : session.payment_intent?.id || null,
-    payment_request_id: paymentRequest?.id || null,
-    payment_kind: paymentRequest?.payment_kind || session.metadata?.payment_kind || null,
-    product_key: productKey,
-    paid_at: new Date(event.created * 1000).toISOString(),
-    matched: Boolean(lead),
-  };
-  const { data: storedPayment, error } = await supabase
-    .from("stripe_events")
-    .insert(payment)
-    .select("id")
-    .single();
-  if (error) {
-    console.error("Stripe event persistence failed", { code: error.code, event: event.id });
+  const { data: receipt, error } = await supabase.rpc("reconcile_checkout_payment", {
+    p_event_id: event.id, p_session_id: session.id,
+    p_payment_request_id: uuidOrNull(session.metadata?.payment_request_id),
+    p_payment_intent_id: typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id || null,
+    p_amount_total: session.amount_total ?? 0, p_currency: (session.currency || "").toLowerCase(),
+    p_payment_status: session.payment_status || "unpaid",
+    p_submission_id: uuidOrNull(session.metadata?.submission_id || session.client_reference_id),
+    p_customer_email: session.customer_details?.email?.trim().toLowerCase() || null,
+    p_product_key: productKey, p_paid_at: new Date(event.created * 1000).toISOString(), p_livemode: event.livemode,
+  });
+  if (error || !receipt?.payment) {
+    console.error("Checkout reconciliation failed", { code: error?.code || "missing_receipt", event: event.id });
     return new Response("Persistence failed", { status: 503 });
   }
-
-  if (paymentRequest) {
-    await supabase.from("payment_requests").update({
-      status: amountMatches ? "paid" : "mismatch",
-      stripe_payment_intent_id: typeof session.payment_intent === "string"
-        ? session.payment_intent
-        : session.payment_intent?.id || null,
-      paid_at: amountMatches ? payment.paid_at : null,
-      updated_at: new Date().toISOString(),
-    }).eq("id", paymentRequest.id);
+  const payment = receipt.payment;
+  if (payment.payment_status !== "paid") return new Response("Awaiting payment", { status: 200 });
+  let lead = null;
+  if (payment.lead_id) {
+    const result = await supabase.from("leads").select("*").eq("id", payment.lead_id).maybeSingle();
+    if (result.error) return new Response("Lead lookup failed", { status: 503 });
+    lead = result.data;
   }
-
-  const [alertResult] = await Promise.allSettled([
-    notifyMichael(payment, lead),
-    storedPayment?.id && amountMatches
-      ? prepareClientLifecycle(supabase, storedPayment.id)
-      : Promise.resolve(false),
-    captureServerEvent(product.analyticsEvent, lead?.submission_id || session.id, {
-      matched: Boolean(lead),
-      product_key: productKey,
-      amount: payment.amount_total,
-      currency: payment.currency,
-      source: lead?.lead_source,
-    }),
-  ]);
-  const alertSent = alertResult.status === "fulfilled" && alertResult.value === true;
-  await supabase.from("stripe_events").update({
-    alert_status: alertSent ? "sent" : "failed",
-    alert_attempts: 1,
-    alert_error: alertSent ? null : "One or more alert providers failed",
-  }).eq("stripe_event_id", event.id);
-  if (!amountMatches) {
-    await supabase.from("agent_log").insert({
-      agent_name: "stripe-webhook",
-      action: "reconcile_payment_request",
-      outcome: "blocked",
-      decision: {
-        payment_request_id: paymentRequest?.id,
-        expected_amount: paymentRequest?.amount_due_now_cents,
-        actual_amount: session.amount_total || 0,
-        expected_currency: paymentRequest?.currency,
-        actual_currency: session.currency || "usd",
-      },
-    });
-    return new Response("Payment amount requires review", { status: 200 });
+  if (!receipt.eligible) {
+    const alerted = await notifyMichael({ ...payment, review_event: event.id }, lead);
+    return new Response(alerted ? "Payment requires review" : "Alert delivery failed", { status: alerted ? 200 : 503 });
   }
+  const alreadyConverted = ["converted", "needs_event_details"].includes(payment.lifecycle_status);
+  const converted = alreadyConverted || await prepareClientLifecycle(supabase, payment.id);
+  const alertAlreadySent = payment.alert_status === "sent";
+  const alertSent = alertAlreadySent || await notifyMichael(payment, lead);
+  if (!alertAlreadySent) {
+    const { error: alertError } = await supabase.from("stripe_events").update({
+      alert_status: alertSent ? "sent" : "failed", alert_attempts: (payment.alert_attempts || 0) + 1,
+      alert_error: alertSent ? null : "Alert delivery failed",
+    }).eq("id", payment.id);
+    if (alertError) return new Response("Alert recording failed", { status: 503 });
+  }
+  if (!converted) return new Response("Client handoff needs reconciliation", { status: 503 });
   if (!alertSent) return new Response("Alert delivery failed", { status: 503 });
-  return new Response("Processed", { status: 200 });
+  if (!receipt.duplicate && !lead?.context?.synthetic_test) {
+    await captureServerEvent(PRODUCTS[productKey].analyticsEvent, payment.submission_id || session.id, {
+      matched: Boolean(lead), product_key: productKey, amount: payment.amount_total,
+      currency: payment.currency, payment_kind: payment.payment_kind, source: lead?.lead_source,
+    }).catch(() => {});
+  }
+  return new Response(receipt.duplicate ? "Already processed" : "Processed", { status: 200 });
 }

@@ -1,0 +1,40 @@
+
+ RUN  v4.1.12 /private/tmp/eddy-remaining-modules-release
+
+ ❯ src/lib/server/office/video-render.test.js (15 tests | 3 failed) 107ms
+     × rejects a foreign, completed or unreadable render job before changing media: {"job":{"id":"job_1","item_id":"another_item","status":"pending"},"error":null} 23ms
+     × rejects a foreign, completed or unreadable render job before changing media: {"job":{"id":"job_1","item_id":"item_video","status":"done"},"error":null} 4ms
+     × rejects a foreign, completed or unreadable render job before changing media: {"job":{"id":"job_1","item_id":"item_video","status":"pending"},"error":{"message":"unavailable"}} 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/server/office/video-render.test.js > finalizeSocialVideoRender > rejects a foreign, completed or unreadable render job before changing media: {"job":{"id":"job_1","item_id":"another_item","status":"pending"},"error":null}
+ FAIL  src/lib/server/office/video-render.test.js > finalizeSocialVideoRender > rejects a foreign, completed or unreadable render job before changing media: {"job":{"id":"job_1","item_id":"item_video","status":"done"},"error":null}
+ FAIL  src/lib/server/office/video-render.test.js > finalizeSocialVideoRender > rejects a foreign, completed or unreadable render job before changing media: {"job":{"id":"job_1","item_id":"item_video","status":"pending"},"error":{"message":"unavailable"}}
+AssertionError: expected { ok: true } to deeply equal { ok: false, error: 'missing_job' }
+
+- Expected
++ Received
+
+  {
+-   "error": "missing_job",
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ src/lib/server/office/video-render.test.js:134:148
+    132|     const db = createSupabaseAdminMock({ tables: { distribution_items:…
+    133|     getSupabaseAdmin.mockReturnValue(db);
+    134|     expect(await finalizeSocialVideoRender({ itemId: "item_video", ren…
+       |                                                                                                                                                    ^
+    135|     for (const query of db.from.mock.results) expect(query.value.updat…
+    136|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 12 passed (15)
+   Start at  15:08:02
+   Duration  1.24s (transform 221ms, setup 622ms, import 253ms, tests 107ms, environment 0ms)
+

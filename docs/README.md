@@ -21,13 +21,19 @@ docs/
 
 | Section | Document | Purpose & Scope | Status |
 | :--- | :--- | :--- | :--- |
-| **Planning** | [GROWTH_ENGINE_PLAN.md](planning/GROWTH_ENGINE_PLAN.md) | Business growth strategies and conversion optimization plans. | Active |
+| **Planning** | [EDDY_LEADS_CUSTOMER_ACQUISITION_PLAN.md](planning/EDDY_LEADS_CUSTOMER_ACQUISITION_PLAN.md) | November 21 live/repository audit and prioritized inquiry-to-payment, first-customer, and repeat-business implementation plan. Governs current customer-acquisition execution order. | Active |
+| | [GROWTH_ENGINE_PLAN.md](planning/GROWTH_ENGINE_PLAN.md) | Supporting SEO/content strategy; sequencing follows the Eddy Leads customer-acquisition plan. | Supporting |
 | | [website_strategy.md](planning/website_strategy.md) | Initial website positioning and feature roadmap. | Active |
 | | [LEAD_FUNNEL_OPERATIONS.md](planning/LEAD_FUNNEL_OPERATIONS.md) | Lead capture flow configurations, secrets, and manual checks. | Active |
 | | [ORGANIC_INTENT_RADAR_OPERATIONS.md](planning/ORGANIC_INTENT_RADAR_OPERATIONS.md) | Search intent optimization and marketing radar strategy. | Active |
 | | [AD_CREATIVE_WEEK3.md](planning/AD_CREATIVE_WEEK3.md) | Marketing ad creative review and outreach copy. | Active |
 | | [TEAMTASTIC_OUTREACH_VOICE.md](planning/TEAMTASTIC_OUTREACH_VOICE.md) | Cold outreach messaging standards and voice guidelines. | Active |
+| **Tracking** | [EDDY_GIT_SYNC_2026-11-27.md](tracking/EDDY_GIT_SYNC_2026-11-27.md) | Website/main/live source reconciliation, preserved unpublished work and regression evidence. | Active |
 | **Technical** | [ARCHITECTURE.md](technical/ARCHITECTURE.md) | Repository-wide engineering conventions and runtime boundaries. | Active |
+| | [EDDY_MODULE_INVENTORY.md](technical/EDDY_MODULE_INVENTORY.md) | Plain-English inventory of 50 business functions, assessment boundaries and source evidence. | Active |
+| | [EDDY_MODULE_MAP.json](technical/EDDY_MODULE_MAP.json) | Machine-readable module IDs, verified source anchors and Website entrypoint ownership coverage. | Active |
+| | [EDDY_INQUIRY_RECOVERY.md](technical/EDDY_INQUIRY_RECOVERY.md) | Deployed E01–E05 repair evidence, inquiry delivery, payment/handoff simulations, reply controls, remaining launch gates and rollback notes. | Active |
+| | [EDDY_HOSTED_CAMPAIGN_LAUNCH.md](technical/EDDY_HOSTED_CAMPAIGN_LAUNCH.md) | Hosted corporate pilot, deployed controls, observation window and activation steps. | Active |
 | | [design.md](technical/design.md) | Storefront system design and user experience specification. | Active |
 | | [00-Overview-v3.md](technical/architecture/00-Overview-v3.md) | **Core Subsystems Overview** - Storefront vs. CRM & Outbound Sales Engine. | Active |
 | | [01-Marketing-Site.md](technical/architecture/01-Marketing-Site.md) | Next.js routes, layouts, and public page configurations. | Active |
@@ -50,7 +56,10 @@ docs/
 | | [22-Website-and-Sales-Engine-Architecture-Assessment-v6.md](technical/architecture/22-Website-and-Sales-Engine-Architecture-Assessment-v6.md) | V6 launch assessment, ratings, blockers, AI lead-generation coverage, roadmap, and complete open-task ledger. | Active |
 | | [23-Website-and-Sales-Engine-Reassessment-v6.1.md](technical/architecture/23-Website-and-Sales-Engine-Reassessment-v6.1.md) | August 24 V6.1 production reassessment, completed work, remaining blockers, human approvals, and activation status. | Active |
 | | [24-Launch-Certification-Policy-v6.2.md](technical/architecture/24-Launch-Certification-Policy-v6.2.md) | August 25 V6.2 certification policy: pre-launch vs post-launch split, research_seed class, sales lifecycle, post-launch customer-journey milestone, controlled-scale gating. | Active |
-| **Tracking** | [TEST_COVERAGE.md](tracking/TEST_COVERAGE.md) | Unit test metrics, test runners, and script execution paths. | Active |
+| | [25-Eddie-Sales-Workspace.md](technical/architecture/25-Eddie-Sales-Workspace.md) | Five additive Eddie campaign, event evidence, personalized outreach, pipeline, and revenue/cost features; approval controls and rollout requirements. | Active |
+| **Tracking** | [EDDY_MODULE_ASSESSMENT.md](tracking/EDDY_MODULE_ASSESSMENT.md) | November 22 results for all 50 Eddy modules, prioritised live repairs, verification and remaining journey checks. | Active |
+| | [EDDY_MODULE_ASSESSMENT.json](tracking/EDDY_MODULE_ASSESSMENT.json) | Structured module outcomes, test summaries and sanitised live evidence. | Active |
+| | [TEST_COVERAGE.md](tracking/TEST_COVERAGE.md) | Unit test metrics, test runners, and script execution paths. | Active |
 | | [posthog-setup-report.md](tracking/posthog-setup-report.md) | Funnel tracking stats and analytics board link references. | Active |
 | | [CODE_REVIEW_PLAN_V2.md](tracking/reviews/CODE_REVIEW_PLAN_V2.md) | Current code review structure and audit standards. | Active |
 | | [CODE_REVIEW_PROMPT.md](tracking/reviews/CODE_REVIEW_PROMPT.md) | Standardized instruction prompt template for performing reviews. | Active |

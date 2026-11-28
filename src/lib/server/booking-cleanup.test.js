@@ -2,19 +2,21 @@ import { describe, expect, it, vi } from "vitest";
 import { attemptBookingCleanup, recordBookingCleanupFailure } from "./booking-cleanup";
 
 function makeDb() {
-  const tasksUpsert = vi.fn((..._args) => Promise.resolve({ data: null, error: null }));
-  const agentLogInsert = vi.fn((..._args) => Promise.resolve({ data: null, error: null }));
+  const tasksInsert = vi.fn((..._args) => Promise.resolve({ data: null, error: null }));
+  const agentLogInsert = vi.fn((..._args) => Promise.resolve(
+    /** @type {{ data: null, error: null | { code: string } }} */ ({ data: null, error: null }),
+  ));
   const from = vi.fn((table) => {
-    if (table === "tasks") return { upsert: tasksUpsert };
+    if (table === "tasks") return { insert: tasksInsert };
     if (table === "agent_log") return { insert: agentLogInsert };
     throw new Error(`unexpected table ${table}`);
   });
-  return { db: { from }, tasksUpsert, agentLogInsert };
+  return { db: { from }, tasksInsert, agentLogInsert };
 }
 
 describe("attemptBookingCleanup", () => {
   it("returns true and never touches the database when cleanup succeeds", async () => {
-    const { db, tasksUpsert, agentLogInsert } = makeDb();
+    const { db, tasksInsert, agentLogInsert } = makeDb();
     const cleanup = vi.fn(() => Promise.resolve());
 
     const result = await attemptBookingCleanup(db, {
@@ -27,12 +29,12 @@ describe("attemptBookingCleanup", () => {
 
     expect(result).toBe(true);
     expect(cleanup).toHaveBeenCalled();
-    expect(tasksUpsert).not.toHaveBeenCalled();
+    expect(tasksInsert).not.toHaveBeenCalled();
     expect(agentLogInsert).not.toHaveBeenCalled();
   });
 
   it("returns false and escalates via a task + agent_log entry when cleanup throws", async () => {
-    const { db, tasksUpsert, agentLogInsert } = makeDb();
+    const { db, tasksInsert, agentLogInsert } = makeDb();
     const cleanup = vi.fn(() => Promise.reject(new Error("zoom api down")));
 
     const result = await attemptBookingCleanup(db, {
@@ -44,7 +46,7 @@ describe("attemptBookingCleanup", () => {
     }, cleanup);
 
     expect(result).toBe(false);
-    expect(tasksUpsert).toHaveBeenCalledWith(
+    expect(tasksInsert).toHaveBeenCalledWith(
       expect.objectContaining({
         prospect_id: "p1",
         priority: "urgent",
@@ -52,7 +54,6 @@ describe("attemptBookingCleanup", () => {
         fingerprint: "booking:cleanup:cancel_zoom:b1:zoom",
         description: expect.stringContaining("zoom api down"),
       }),
-      { onConflict: "fingerprint", ignoreDuplicates: true },
     );
     expect(agentLogInsert).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -69,7 +70,7 @@ describe("attemptBookingCleanup", () => {
 
 describe("recordBookingCleanupFailure", () => {
   it("defaults prospect_id to null and resource_id to 'unknown' when not provided", async () => {
-    const { db, tasksUpsert, agentLogInsert } = makeDb();
+    const { db, tasksInsert, agentLogInsert } = makeDb();
 
     await recordBookingCleanupFailure(db, {
       bookingId: "b1",
@@ -80,9 +81,8 @@ describe("recordBookingCleanupFailure", () => {
       error: new Error("calendar api down"),
     });
 
-    expect(tasksUpsert).toHaveBeenCalledWith(
+    expect(tasksInsert).toHaveBeenCalledWith(
       expect.objectContaining({ prospect_id: null, description: expect.stringContaining("resource unknown") }),
-      expect.anything(),
     );
     expect(agentLogInsert).toHaveBeenCalledWith(
       expect.objectContaining({ prospect_id: null, decision: expect.objectContaining({ resource_id: null }) }),
@@ -90,7 +90,7 @@ describe("recordBookingCleanupFailure", () => {
   });
 
   it("truncates an overlong error message to 500 characters", async () => {
-    const { db, tasksUpsert } = makeDb();
+    const { db, tasksInsert } = makeDb();
     const longMessage = "x".repeat(1000);
 
     await recordBookingCleanupFailure(db, {
@@ -102,7 +102,7 @@ describe("recordBookingCleanupFailure", () => {
       error: new Error(longMessage),
     });
 
-    const [taskPayload] = tasksUpsert.mock.calls[0];
+    const [taskPayload] = tasksInsert.mock.calls[0];
     const embeddedError = taskPayload.description.split("Error: ")[1];
     expect(embeddedError.length).toBe(500);
   });
@@ -136,4 +136,13 @@ describe("recordBookingCleanupFailure", () => {
 
     expect(agentLogInsert).toHaveBeenCalledWith(expect.objectContaining({ error: "unknown" }));
   });
+});
+
+
+it("does not block remaining cleanup when task and audit storage fail", async () => {
+  const { db, tasksInsert, agentLogInsert } = makeDb();
+  tasksInsert.mockRejectedValueOnce(new Error("task transport failed"));
+  agentLogInsert.mockResolvedValueOnce({ data: null, error: { code: "offline" } });
+  await expect(attemptBookingCleanup(db, { bookingId: "b1", prospectId: null, operation: "cancel_zoom", provider: "zoom", resourceId: "zoom1" }, async () => { throw new Error("Zoom unavailable"); })).resolves.toBe(false);
+  expect(tasksInsert).toHaveBeenCalledTimes(1);expect(agentLogInsert).toHaveBeenCalledTimes(1);
 });

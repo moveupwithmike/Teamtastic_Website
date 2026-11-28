@@ -1,0 +1,174 @@
+{
+  "date": "2026-11-22",
+  "scope": "Website booking and rescheduling availability verification only",
+  "status": "fixed_tested_live",
+  "deployment_id": "dpl_x8NVLABWeGfSkRtUHNMTJnc1Rrit",
+  "live_url": "https://www.teamtastic.events/book",
+  "source": {
+    "baseline": "dpl_Haczv4ZXeYx3acVnPFSJ7mFSMvsn",
+    "baseline_files": 702,
+    "changed": [
+      "src/app/api/bookings/availability-access/route.js",
+      "src/app/api/bookings/availability-access/route.test.js",
+      "src/components/BookingManage.js",
+      "src/components/BookingScheduler.js",
+      "src/lib/server/availability-access.js"
+    ],
+    "added": [
+      "src/components/useAvailability.js",
+      "src/components/useAvailability.test.jsx",
+      "src/components/AvailabilityVerification.js"
+    ],
+    "removed": [],
+    "workspace_matches_release": true,
+    "file_hashes": {
+      "src/app/api/bookings/availability-access/route.js": "d651a3e3af0ed46cf94c23f4f2d5ce1348f86d79264e1678282f85b1dff76416",
+      "src/app/api/bookings/availability-access/route.test.js": "d99f6286f31a8e8274f5a27105e86c9e61c0aaaa604d839b1e6d989a9261fa85",
+      "src/components/BookingManage.js": "13fa044b7a9f365d02a41012134c2bcf0f854f38e984cd7b2778193a544ecbbd",
+      "src/components/BookingScheduler.js": "1d2b6036c210ccbfc06236f76813848deab9591e68d0402696c9c8a4925a13ad",
+      "src/lib/server/availability-access.js": "a5bc943aa32a6a636a0510fb1a2b9616625de5ee24348a6508d6a6ab4711a133",
+      "src/components/useAvailability.js": "990d5eb1571d849f76a3fe92bbcec007a99fce2ef4a682ec77e39689c42b146d",
+      "src/components/useAvailability.test.jsx": "148a15094c47358e702dcf93ebb7887634149d992f0b0aaeba568db23b97b031",
+      "src/components/AvailabilityVerification.js": "3a83a1bb84f86f30cd755c0594283985dff0f2c1ea1fbdbe5a681a9c8bad4549"
+    }
+  },
+  "changes": [
+    "Preserve the booking date picker across date changes",
+    "Share availability verification and loading/retry handling with rescheduling",
+    "Check existing signed access on mount; reuse valid access without extending its fixed 15-minute lifetime",
+    "Scope the HttpOnly, SameSite=Lax cookie to /api/bookings so the access endpoint can receive it; Secure remains enabled in production",
+    "Require a new challenge when access expires; reject malformed, future and expired sessions",
+    "Stop automatic verification retry loops; offer explicit retry and rate-limit feedback",
+    "Hide stale slots while a new date loads, ignore late old-date responses, clear the selected reschedule slot on a date change, and avoid a stuck spinner on same-date clicks"
+  ],
+  "checks": {
+    "tests": 506,
+    "test_files": 77,
+    "targeted_tests": 15,
+    "lint_errors": 0,
+    "preexisting_lint_warnings": 1,
+    "typecheck": "passed",
+    "production_build": "passed_on_vercel",
+    "audit_vulnerabilities": 0,
+    "full_suite_command": "npm test -- --maxWorkers=1 --testTimeout=30000 --hookTimeout=30000",
+    "notes": "Initial concurrent run encountered timeouts under host resource contention; final serial run passed all assertions. Redundant local webpack build was stopped; the deployed production build passed."
+  },
+  "candidate_http": {
+    "anonymous_access_get": 403,
+    "booking_config": 200,
+    "booking_ready": true
+  },
+  "live_browser": {
+    "normal_initial_verification": "completed automatically; no challenge-solving click performed",
+    "dates": [
+      {
+        "label": "Sun, Nov 22",
+        "slots": 0,
+        "another_verification_prompt": false,
+        "passed": true
+      },
+      {
+        "label": "Mon, Nov 23",
+        "slots": 32,
+        "another_verification_prompt": false,
+        "passed": true
+      },
+      {
+        "label": "Tue, Nov 24",
+        "slots": 32,
+        "another_verification_prompt": false,
+        "passed": true
+      },
+      {
+        "label": "Wed, Nov 25",
+        "slots": 32,
+        "another_verification_prompt": false,
+        "passed": true
+      },
+      {
+        "label": "Thu, Nov 26",
+        "slots": 32,
+        "another_verification_prompt": false,
+        "passed": true
+      },
+      {
+        "label": "Fri, Nov 27",
+        "slots": 32,
+        "another_verification_prompt": false,
+        "passed": true
+      },
+      {
+        "label": "Sat, Nov 28",
+        "slots": 0,
+        "another_verification_prompt": false,
+        "passed": true
+      },
+      {
+        "label": "Sun, Nov 29",
+        "slots": 0,
+        "another_verification_prompt": false,
+        "passed": true
+      },
+      {
+        "label": "Mon, Nov 30",
+        "slots": 32,
+        "another_verification_prompt": false,
+        "passed": true
+      },
+      {
+        "label": "Tue, Dec 1",
+        "slots": 32,
+        "another_verification_prompt": false,
+        "passed": true
+      },
+      {
+        "label": "Wed, Dec 2",
+        "slots": 32,
+        "another_verification_prompt": false,
+        "passed": true
+      },
+      {
+        "label": "Thu, Dec 3",
+        "slots": 32,
+        "another_verification_prompt": false,
+        "passed": true
+      },
+      {
+        "label": "Fri, Dec 4",
+        "slots": 32,
+        "another_verification_prompt": false,
+        "passed": true
+      },
+      {
+        "label": "Sat, Dec 5",
+        "slots": 0,
+        "another_verification_prompt": false,
+        "passed": true
+      }
+    ],
+    "date_count": 14,
+    "reload_reused_access": true,
+    "reload_result": "Availability loaded with no verification prompt",
+    "screenshot": "browsing.jpg",
+    "browser_control_note": "A browser-control deadline occurred before one date click dispatched. Selected-date inspection confirmed it had not changed; native page controls completed the remaining checks."
+  },
+  "operating_controls": {
+    "outbound_mode": "off",
+    "prospecting_enabled": false,
+    "nurture_enabled": false,
+    "sequence_followups_enabled": false,
+    "phase4_email_enabled": false
+  },
+  "game_app_changed": false,
+  "host_dashboard_changed": false,
+  "game_schema_or_data_changed": false,
+  "database_changed": false,
+  "stripe_contacted": false,
+  "new_bookings_created": false,
+  "email_sent": false,
+  "limits": [
+    "Existing challenge-attempt and read-only availability rate limits remain enabled; this verifies normal browsing of all 14 displayed dates, not unlimited API traffic.",
+    "Expiry, malformed access, verification/network failures and rescheduling selection behavior were verified in automated tests; no live provider outage or 15-minute expiry wait was injected.",
+    "No new booking, reschedule, cancellation, payment or email was submitted in this turn."
+  ]
+}

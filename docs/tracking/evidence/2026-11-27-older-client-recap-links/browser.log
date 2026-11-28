@@ -1,0 +1,17 @@
+CONSOLE Failed to load resource: net::ERR_FAILED
+PAGE ERROR Failed to fetch dynamically imported module: http://127.0.0.1:5188/qa-old-page.jsx
+PAGE ERROR Failed to fetch dynamically imported module: http://127.0.0.1:5188/qa-old-page.jsx
+CONSOLE The above error occurred in one of your React components:
+
+    at Lazy
+    at Suspense
+    at ClientRecapBoundary (http://127.0.0.1:5188/src/components/client/ClientRecapView.jsx:23:8)
+    at div
+    at div
+    at ClientRecapView (http://127.0.0.1:5188/src/components/client/ClientRecapView.jsx:55:20)
+    at Layout (http://127.0.0.1:5188/qa-old-config.jsx:26:132)
+    at LayoutWrapper (http://127.0.0.1:5188/src/App.jsx:97:26)
+    at ClientRouteGuard (http://127.0.0.1:5188/src/components/client/ClientRouteGuard.jsx:24:44)
+    at RenderedRoute (http://127.0.0.1:5188/node_modules/.vite/deps/react-router-dom.js?v=0b277a96:6669:26)
+    at Routes (http://127.0.0.1:5188/node_modules/.vite/deps/react-
+PASS: old-link redirect, module failure/reload, sign-in destination, expired link and missing ID.

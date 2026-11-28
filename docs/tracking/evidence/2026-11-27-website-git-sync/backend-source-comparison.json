@@ -1,0 +1,594 @@
+{
+  "workers": [
+    {
+      "name": "check-approved-website-enrichment",
+      "version": 5,
+      "verify_jwt": false,
+      "match": [
+        "supabase/functions/_shared/runtime.ts",
+        "supabase/functions/check-approved-website-enrichment/deno.json",
+        "supabase/functions/check-approved-website-enrichment/index.ts",
+        "supabase/functions/check-approved-website-enrichment/handler.ts"
+      ],
+      "different": [],
+      "missing": []
+    },
+    {
+      "name": "check-sales-readiness",
+      "version": 5,
+      "verify_jwt": false,
+      "match": [
+        "supabase/functions/check-sales-readiness/index.ts"
+      ],
+      "different": [
+        "supabase/functions/_shared/runtime.ts"
+      ],
+      "missing": []
+    },
+    {
+      "name": "check-website-provider-access",
+      "version": 13,
+      "verify_jwt": false,
+      "match": [
+        "supabase/functions/check-website-provider-access/deno.json",
+        "supabase/functions/check-website-provider-access/index.ts",
+        "supabase/functions/check-website-provider-access/handler.ts",
+        "supabase/functions/_shared/google-ads-read.ts",
+        "supabase/functions/_shared/news-provider.ts",
+        "supabase/functions/_shared/runtime.ts"
+      ],
+      "different": [],
+      "missing": []
+    },
+    {
+      "name": "collect-organic-opportunities",
+      "version": 32,
+      "verify_jwt": false,
+      "match": [
+        "supabase/functions/collect-organic-opportunities/deno.json",
+        "supabase/functions/collect-organic-opportunities/index.ts",
+        "supabase/functions/collect-organic-opportunities/handler.ts",
+        "supabase/functions/_shared/runtime.ts"
+      ],
+      "different": [],
+      "missing": []
+    },
+    {
+      "name": "collect-phase3-signals",
+      "version": 42,
+      "verify_jwt": false,
+      "match": [
+        "supabase/functions/_shared/news-provider.ts",
+        "supabase/functions/_shared/event-signals.ts",
+        "supabase/functions/collect-phase3-signals/deno.json",
+        "supabase/functions/collect-phase3-signals/index.ts",
+        "supabase/functions/collect-phase3-signals/handler.ts"
+      ],
+      "different": [
+        "supabase/functions/_shared/runtime.ts"
+      ],
+      "missing": []
+    },
+    {
+      "name": "discover-apollo-candidates",
+      "version": 35,
+      "verify_jwt": false,
+      "match": [
+        "supabase/functions/discover-apollo-candidates/deno.json",
+        "supabase/functions/discover-apollo-candidates/index.ts",
+        "supabase/functions/discover-apollo-candidates/handler.ts",
+        "supabase/functions/_shared/campaign.ts",
+        "supabase/functions/_shared/apollo-recovery.ts"
+      ],
+      "different": [
+        "supabase/functions/_shared/runtime.ts"
+      ],
+      "missing": []
+    },
+    {
+      "name": "draft-sequence-followups",
+      "version": 30,
+      "verify_jwt": false,
+      "match": [
+        "supabase/functions/draft-sequence-followups/deno.json",
+        "supabase/functions/draft-sequence-followups/index.ts",
+        "supabase/functions/draft-sequence-followups/handler.ts"
+      ],
+      "different": [
+        "supabase/functions/_shared/runtime.ts"
+      ],
+      "missing": []
+    },
+    {
+      "name": "enforce-advertising-safety",
+      "version": 20,
+      "verify_jwt": false,
+      "match": [
+        "supabase/functions/_shared/google-ads-read.ts",
+        "supabase/functions/_shared/runtime.ts",
+        "supabase/functions/_shared/meta-ads-safety.js",
+        "supabase/functions/enforce-advertising-safety/deno.json",
+        "supabase/functions/enforce-advertising-safety/index.ts",
+        "supabase/functions/enforce-advertising-safety/handler.ts"
+      ],
+      "different": [],
+      "missing": []
+    },
+    {
+      "name": "ingest-gmail-replies",
+      "version": 48,
+      "verify_jwt": false,
+      "match": [
+        "supabase/functions/ingest-gmail-replies/deno.json",
+        "supabase/functions/ingest-gmail-replies/index.ts",
+        "supabase/functions/ingest-gmail-replies/handler.ts",
+        "supabase/functions/_shared/runtime.ts",
+        "supabase/functions/_shared/gmail-classification.ts"
+      ],
+      "different": [],
+      "missing": []
+    },
+    {
+      "name": "notify-new-lead",
+      "version": 56,
+      "verify_jwt": false,
+      "match": [
+        "supabase/functions/notify-new-lead/deno.json",
+        "supabase/functions/notify-new-lead/index.ts",
+        "supabase/functions/notify-new-lead/handler.ts",
+        "supabase/functions/_shared/email.ts",
+        "supabase/functions/_shared/lead-notifications.ts"
+      ],
+      "different": [
+        "supabase/functions/_shared/runtime.ts"
+      ],
+      "missing": []
+    },
+    {
+      "name": "process-apollo-enrichment",
+      "version": 32,
+      "verify_jwt": false,
+      "match": [
+        "supabase/functions/process-apollo-enrichment/deno.json",
+        "supabase/functions/process-apollo-enrichment/index.ts",
+        "supabase/functions/process-apollo-enrichment/handler.ts",
+        "supabase/functions/_shared/apollo-recovery.ts"
+      ],
+      "different": [
+        "supabase/functions/_shared/runtime.ts"
+      ],
+      "missing": []
+    },
+    {
+      "name": "process-phase3-pipeline",
+      "version": 44,
+      "verify_jwt": false,
+      "match": [
+        "supabase/functions/process-phase3-pipeline/deno.json",
+        "supabase/functions/process-phase3-pipeline/index.ts"
+      ],
+      "different": [
+        "supabase/functions/_shared/campaign.ts",
+        "supabase/functions/_shared/runtime.ts"
+      ],
+      "missing": []
+    },
+    {
+      "name": "run-email-certification",
+      "version": 27,
+      "verify_jwt": false,
+      "match": [
+        "supabase/functions/run-email-certification/deno.json",
+        "supabase/functions/run-email-certification/index.ts",
+        "supabase/functions/_shared/email.ts",
+        "supabase/functions/_shared/runtime.ts"
+      ],
+      "different": [],
+      "missing": []
+    },
+    {
+      "name": "send-approved-outreach",
+      "version": 34,
+      "verify_jwt": false,
+      "match": [
+        "supabase/functions/_shared/email.ts",
+        "supabase/functions/_shared/marketing-delivery.ts",
+        "supabase/functions/_shared/outreach.ts",
+        "supabase/functions/send-approved-outreach/deno.json",
+        "supabase/functions/send-approved-outreach/index.ts",
+        "supabase/functions/send-approved-outreach/handler.ts"
+      ],
+      "different": [
+        "supabase/functions/_shared/runtime.ts"
+      ],
+      "missing": []
+    },
+    {
+      "name": "send-daily-sales-report",
+      "version": 46,
+      "verify_jwt": false,
+      "match": [
+        "supabase/functions/_shared/email.ts",
+        "supabase/functions/send-daily-sales-report/deno.json",
+        "supabase/functions/send-daily-sales-report/index.ts"
+      ],
+      "different": [
+        "supabase/functions/_shared/runtime.ts"
+      ],
+      "missing": []
+    },
+    {
+      "name": "send-nurture-emails",
+      "version": 51,
+      "verify_jwt": false,
+      "match": [
+        "supabase/functions/send-nurture-emails/deno.json",
+        "supabase/functions/send-nurture-emails/index.ts",
+        "supabase/functions/send-nurture-emails/handler.ts",
+        "supabase/functions/_shared/nurture.ts",
+        "supabase/functions/_shared/email.ts",
+        "supabase/functions/_shared/marketing-delivery.ts",
+        "supabase/functions/_shared/recommendations.json"
+      ],
+      "different": [
+        "supabase/functions/_shared/runtime.ts"
+      ],
+      "missing": []
+    },
+    {
+      "name": "sync-marketing-performance",
+      "version": 28,
+      "verify_jwt": false,
+      "match": [
+        "supabase/functions/sync-marketing-performance/deno.json",
+        "supabase/functions/sync-marketing-performance/index.ts",
+        "supabase/functions/sync-marketing-performance/handler.ts",
+        "supabase/functions/_shared/marketing-performance.ts"
+      ],
+      "different": [
+        "supabase/functions/_shared/google-ads-read.ts",
+        "supabase/functions/_shared/runtime.ts"
+      ],
+      "missing": []
+    }
+  ],
+  "variants": {
+    "supabase/functions/_shared/runtime.ts": {
+      "2e20649bf3b1e0d33be9ed707ecbeb5a425e9c993144ec288030a2b64ca8939e": [
+        "check-approved-website-enrichment",
+        "check-website-provider-access",
+        "collect-organic-opportunities",
+        "enforce-advertising-safety",
+        "ingest-gmail-replies",
+        "run-email-certification"
+      ],
+      "2e8e4e85f99b4656f876490adf5bdfc96a6ca561a995ab602dd7630a932d5ac0": [
+        "check-sales-readiness",
+        "collect-phase3-signals",
+        "discover-apollo-candidates",
+        "draft-sequence-followups",
+        "notify-new-lead",
+        "process-apollo-enrichment",
+        "process-phase3-pipeline",
+        "send-approved-outreach",
+        "send-daily-sales-report",
+        "send-nurture-emails",
+        "sync-marketing-performance"
+      ]
+    },
+    "supabase/functions/check-approved-website-enrichment/deno.json": {
+      "ba8f022b49605d495b2de6a3ba014cfb9945e23db0e7fb13a36203dbadb337bd": [
+        "check-approved-website-enrichment"
+      ]
+    },
+    "supabase/functions/check-approved-website-enrichment/index.ts": {
+      "0b02efc7db86e7e3f333fcf7a7a2735883602b5d8b4ef1c8db0c31bbbbbe1e88": [
+        "check-approved-website-enrichment"
+      ]
+    },
+    "supabase/functions/check-approved-website-enrichment/handler.ts": {
+      "552b187faf3b180fee7eec645568ec4942f8dc77778b5c915c10a6842674be65": [
+        "check-approved-website-enrichment"
+      ]
+    },
+    "supabase/functions/check-sales-readiness/index.ts": {
+      "e0516860a4aeb6be34853db9ee32b60884ddc33315db1ae5be2ea8b8ac88603f": [
+        "check-sales-readiness"
+      ]
+    },
+    "supabase/functions/check-website-provider-access/deno.json": {
+      "ba8f022b49605d495b2de6a3ba014cfb9945e23db0e7fb13a36203dbadb337bd": [
+        "check-website-provider-access"
+      ]
+    },
+    "supabase/functions/check-website-provider-access/index.ts": {
+      "54092c3d6a1e1d1fbb83ae2b21a936443e83a40d6837079e3b358ce4c4afc0ac": [
+        "check-website-provider-access"
+      ]
+    },
+    "supabase/functions/check-website-provider-access/handler.ts": {
+      "d5cb76c011a5c82449091f80215155d23fced681d2be8230e9e221744932e91b": [
+        "check-website-provider-access"
+      ]
+    },
+    "supabase/functions/_shared/google-ads-read.ts": {
+      "753e5a54f42bdb812d2414261cc61cece90e5faf62601e1671d4df0ee1683940": [
+        "check-website-provider-access",
+        "enforce-advertising-safety"
+      ],
+      "a3232c8b16b788f70b47ee271faf2fdb3653f72935d231ac15ab470672f5210f": [
+        "sync-marketing-performance"
+      ]
+    },
+    "supabase/functions/_shared/news-provider.ts": {
+      "402907db0f2166bd839a558b4eb666f84c13a7b377fcfa6de5eaf3f9d0e11549": [
+        "check-website-provider-access",
+        "collect-phase3-signals"
+      ]
+    },
+    "supabase/functions/collect-organic-opportunities/deno.json": {
+      "855e8f07bc4af5b19198b7f8aa05212dec0531a0ca690738efcd15b65ee0c826": [
+        "collect-organic-opportunities"
+      ]
+    },
+    "supabase/functions/collect-organic-opportunities/index.ts": {
+      "08f58dc8e482ff9da71dafb2d7224aec7a9424c292cf6026f8e260a79c9fff1c": [
+        "collect-organic-opportunities"
+      ]
+    },
+    "supabase/functions/collect-organic-opportunities/handler.ts": {
+      "16cb64c1f0f0219c707ba0b4f6c8cd2cef0da73d691f083fae828d2e0e03db75": [
+        "collect-organic-opportunities"
+      ]
+    },
+    "supabase/functions/_shared/event-signals.ts": {
+      "776e1125d075129714a2014a29dad00d12d3c194849f7fa8d856796cb2ebf266": [
+        "collect-phase3-signals"
+      ]
+    },
+    "supabase/functions/collect-phase3-signals/deno.json": {
+      "fc73988087bd3f748d2533640b9a9f0ab56f4d8996205fb4b344d149e8a949ce": [
+        "collect-phase3-signals"
+      ]
+    },
+    "supabase/functions/collect-phase3-signals/index.ts": {
+      "c9bb98c88413b0d816a62c1697c4b97efafe34aba4a7b71106974e585896f14e": [
+        "collect-phase3-signals"
+      ]
+    },
+    "supabase/functions/collect-phase3-signals/handler.ts": {
+      "ad8bb76750a3ff95af6a51fbf6df3b950050d44c2206fe5e6d3db5c9bc13890c": [
+        "collect-phase3-signals"
+      ]
+    },
+    "supabase/functions/discover-apollo-candidates/deno.json": {
+      "fc73988087bd3f748d2533640b9a9f0ab56f4d8996205fb4b344d149e8a949ce": [
+        "discover-apollo-candidates"
+      ]
+    },
+    "supabase/functions/discover-apollo-candidates/index.ts": {
+      "2a3287ad46ae275a422edfed94f2daacb4ba6bf92f8ba777eb06c39935cce2ea": [
+        "discover-apollo-candidates"
+      ]
+    },
+    "supabase/functions/discover-apollo-candidates/handler.ts": {
+      "f45cb8188c6a82583b3db78b30e7d8def4a54fd3a3ef3abf511bbb02d8b7bebe": [
+        "discover-apollo-candidates"
+      ]
+    },
+    "supabase/functions/_shared/campaign.ts": {
+      "795dc792db99eeb0903d05c854ead0f75b8c34558f4b21924ff4588131a63292": [
+        "discover-apollo-candidates"
+      ],
+      "1959e53ccaa5c5ac15c2be92a89ea90527b9023a3fb4be6ee615f4de60e23076": [
+        "process-phase3-pipeline"
+      ]
+    },
+    "supabase/functions/_shared/apollo-recovery.ts": {
+      "98aba42ca2c134752e6f408f054e3fbc8dd92dcf4d61360325d669e7d735825e": [
+        "discover-apollo-candidates",
+        "process-apollo-enrichment"
+      ]
+    },
+    "supabase/functions/draft-sequence-followups/deno.json": {
+      "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537": [
+        "draft-sequence-followups"
+      ]
+    },
+    "supabase/functions/draft-sequence-followups/index.ts": {
+      "f5d100ff4a48ec0ed07c44bba933cd046df17ba92f0011ba5d2330adf510a3df": [
+        "draft-sequence-followups"
+      ]
+    },
+    "supabase/functions/draft-sequence-followups/handler.ts": {
+      "1ca568ff3504849c2bdde1cddf62bedfb0ebed62ccf0f8e9cc6b8a9eb3787598": [
+        "draft-sequence-followups"
+      ]
+    },
+    "supabase/functions/_shared/meta-ads-safety.js": {
+      "c7019ad839993504b22896553e3783124926eff40e0abdbf6334c410cbaef7ac": [
+        "enforce-advertising-safety"
+      ]
+    },
+    "supabase/functions/enforce-advertising-safety/deno.json": {
+      "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537": [
+        "enforce-advertising-safety"
+      ]
+    },
+    "supabase/functions/enforce-advertising-safety/index.ts": {
+      "15ba043684a71d6b1a598d94d15b3ebf3f151c36d1f322c0d1752900264a99f9": [
+        "enforce-advertising-safety"
+      ]
+    },
+    "supabase/functions/enforce-advertising-safety/handler.ts": {
+      "4914c20013fdcce8ca31f1b3beb0df4ec570f1f2dedded139fbad18567ef6e81": [
+        "enforce-advertising-safety"
+      ]
+    },
+    "supabase/functions/ingest-gmail-replies/deno.json": {
+      "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537": [
+        "ingest-gmail-replies"
+      ]
+    },
+    "supabase/functions/ingest-gmail-replies/index.ts": {
+      "f48af624c4dd054f70b9841c92c499a5ee9f0cecb636055d8acb11f9d8fb473c": [
+        "ingest-gmail-replies"
+      ]
+    },
+    "supabase/functions/ingest-gmail-replies/handler.ts": {
+      "d8b48334962d9134524d34b595e46fb807548d4a47f45b1e7770ab15eabe38ab": [
+        "ingest-gmail-replies"
+      ]
+    },
+    "supabase/functions/_shared/gmail-classification.ts": {
+      "18ddf0bdef2e8031a9d06f1ee69dd2b1d925ac77d138c8d230288588dd60d7fd": [
+        "ingest-gmail-replies"
+      ]
+    },
+    "supabase/functions/notify-new-lead/deno.json": {
+      "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537": [
+        "notify-new-lead"
+      ]
+    },
+    "supabase/functions/notify-new-lead/index.ts": {
+      "181645e9dfda7a385b4c4b3d38fa6669c4b53e190ba23ed89d28116a73e4042d": [
+        "notify-new-lead"
+      ]
+    },
+    "supabase/functions/notify-new-lead/handler.ts": {
+      "f95e7ac1eda025fc015165f5955e4c905113c8746c829275760de0543eede075": [
+        "notify-new-lead"
+      ]
+    },
+    "supabase/functions/_shared/email.ts": {
+      "eb55732d279b06059a41c919dedd2819b979ba2707147ee97379768936ff0f1f": [
+        "notify-new-lead",
+        "run-email-certification",
+        "send-approved-outreach",
+        "send-daily-sales-report",
+        "send-nurture-emails"
+      ]
+    },
+    "supabase/functions/_shared/lead-notifications.ts": {
+      "2c09f285a83a6ea0103a4c43e2ba0d80db81e57855e02f2a9aff4afad55918cc": [
+        "notify-new-lead"
+      ]
+    },
+    "supabase/functions/process-apollo-enrichment/deno.json": {
+      "fc73988087bd3f748d2533640b9a9f0ab56f4d8996205fb4b344d149e8a949ce": [
+        "process-apollo-enrichment"
+      ]
+    },
+    "supabase/functions/process-apollo-enrichment/index.ts": {
+      "50e9fd706e87327a55da589cac8534ec6b492c30d21da60943d6f232f2ff25e0": [
+        "process-apollo-enrichment"
+      ]
+    },
+    "supabase/functions/process-apollo-enrichment/handler.ts": {
+      "1444882f32c81b4d47efa6b9b7c0603580e156fa192b257e2d56b7ac11aaebda": [
+        "process-apollo-enrichment"
+      ]
+    },
+    "supabase/functions/process-phase3-pipeline/deno.json": {
+      "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537": [
+        "process-phase3-pipeline"
+      ]
+    },
+    "supabase/functions/process-phase3-pipeline/index.ts": {
+      "dd36140060ecf8881e624da2204755e2375215b14cbd7395705f1f6d18786b67": [
+        "process-phase3-pipeline"
+      ]
+    },
+    "supabase/functions/run-email-certification/deno.json": {
+      "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537": [
+        "run-email-certification"
+      ]
+    },
+    "supabase/functions/run-email-certification/index.ts": {
+      "01a9a75061e977378c0f37cb7b59676ce5b2471f61f90923b8e125d33298ce7a": [
+        "run-email-certification"
+      ]
+    },
+    "supabase/functions/_shared/marketing-delivery.ts": {
+      "e46f8dbbcfe9aad10e72424554bb02cc92e9681e25f5899633d5cbb39a236751": [
+        "send-approved-outreach",
+        "send-nurture-emails"
+      ]
+    },
+    "supabase/functions/_shared/outreach.ts": {
+      "573e24ec441c821fc78186a4b610c5ef357ca924eb0ac9f6b8c7661571df6cf9": [
+        "send-approved-outreach"
+      ]
+    },
+    "supabase/functions/send-approved-outreach/deno.json": {
+      "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537": [
+        "send-approved-outreach"
+      ]
+    },
+    "supabase/functions/send-approved-outreach/index.ts": {
+      "c1938d42cf2684cd6105bcd1f7de7399aed2ef5c253751b90176828881eb7635": [
+        "send-approved-outreach"
+      ]
+    },
+    "supabase/functions/send-approved-outreach/handler.ts": {
+      "e23210ed64984364f819e5a8452c446ca69ba6c124e566018bd055c5244fec80": [
+        "send-approved-outreach"
+      ]
+    },
+    "supabase/functions/send-daily-sales-report/deno.json": {
+      "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537": [
+        "send-daily-sales-report"
+      ]
+    },
+    "supabase/functions/send-daily-sales-report/index.ts": {
+      "f50573c1179664ca6f82c8162b6202cd5d593459814b92d9dbaa648eddeade2e": [
+        "send-daily-sales-report"
+      ]
+    },
+    "supabase/functions/send-nurture-emails/deno.json": {
+      "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537": [
+        "send-nurture-emails"
+      ]
+    },
+    "supabase/functions/send-nurture-emails/index.ts": {
+      "7c964de65565f15503bded7617303fd097b08733d2704ef17879e70f0899609e": [
+        "send-nurture-emails"
+      ]
+    },
+    "supabase/functions/send-nurture-emails/handler.ts": {
+      "0171968f654a5e715b292c566132dd7c25f642dd35a8047c9fbf01ba219303f7": [
+        "send-nurture-emails"
+      ]
+    },
+    "supabase/functions/_shared/nurture.ts": {
+      "1561b3a86210cd8620436fd258a2725e594b5b3460adf5fe4673b8b04dd62e59": [
+        "send-nurture-emails"
+      ]
+    },
+    "supabase/functions/_shared/recommendations.json": {
+      "23a00308f066257f822246fc563bdeb11cf260e993a88859c8d1e23a16377f88": [
+        "send-nurture-emails"
+      ]
+    },
+    "supabase/functions/sync-marketing-performance/deno.json": {
+      "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537": [
+        "sync-marketing-performance"
+      ]
+    },
+    "supabase/functions/sync-marketing-performance/index.ts": {
+      "1c82b3d7023fb0084f0230c67e0bef10be1869f8346b7d5256c409a37577ecf4": [
+        "sync-marketing-performance"
+      ]
+    },
+    "supabase/functions/sync-marketing-performance/handler.ts": {
+      "d7ac98b07798728639892b02fd57d9dd81726bcc707d98edcb885a1087fc07fc": [
+        "sync-marketing-performance"
+      ]
+    },
+    "supabase/functions/_shared/marketing-performance.ts": {
+      "2bebe908ec8b984984d9675a144da189631ddcb6a50a2252803aedaf4caece53": [
+        "sync-marketing-performance"
+      ]
+    }
+  }
+}

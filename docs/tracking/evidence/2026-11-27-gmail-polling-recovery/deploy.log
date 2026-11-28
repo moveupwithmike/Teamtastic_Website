@@ -1,0 +1,8 @@
+Target: project cutcpkegxwhnafrvfbcd
+Confirmed by --yes: Deploy 1 Function on project cutcpkegxwhnafrvfbcd
+Uploading asset (ingest-gmail-replies): supabase/functions/ingest-gmail-replies/deno.json
+Uploading asset (ingest-gmail-replies): supabase/functions/ingest-gmail-replies/index.ts
+Uploading asset (ingest-gmail-replies): supabase/functions/ingest-gmail-replies/handler.ts
+Uploading asset (ingest-gmail-replies): supabase/functions/_shared/gmail-classification.ts
+Uploading asset (ingest-gmail-replies): supabase/functions/_shared/runtime.ts
+{"project_ref":"cutcpkegxwhnafrvfbcd","functions":["ingest-gmail-replies"],"dashboard_url":"https://supabase.com/dashboard/project/cutcpkegxwhnafrvfbcd/functions","message":"Deployed Functions.","target":{"kind":"linked","project_ref":"cutcpkegxwhnafrvfbcd","environment":"unverified"}}

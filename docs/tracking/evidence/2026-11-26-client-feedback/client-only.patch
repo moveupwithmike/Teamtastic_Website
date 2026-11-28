@@ -1,0 +1,151 @@
+commit 375c7db123c67a549c1c8e8e87a384846e00dd2a
+Author:     Michael Glass <accendollc@gmail.com>
+AuthorDate: Thu Nov 26 18:40:08 2026 -0500
+Commit:     Michael Glass <accendollc@gmail.com>
+CommitDate: Thu Nov 26 18:40:08 2026 -0500
+
+    Recover client feedback loads and preserve aggregate privacy
+    
+    Add feedback retry, handle absent or invalid breakdown counts without invented zeros, and retain the response/word privacy thresholds on the client display. Cover failures, zero recommendations and withheld metrics.
+    
+    Story: 24.1
+
+diff --git a/src/components/client/ClientFeedbackInsights.jsx b/src/components/client/ClientFeedbackInsights.jsx
+index 1ea8341b1..9530e1af3 100644
+--- a/src/components/client/ClientFeedbackInsights.jsx
++++ b/src/components/client/ClientFeedbackInsights.jsx
+@@ -3,21 +3,22 @@ import { useQuery } from '@tanstack/react-query';
+ import { MessageCircleHeart, Star, ThumbsUp, Users } from 'lucide-react';
+ import { Badge } from '@/components/ui/badge';
+ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+-import { feedbackBreakdownEntries, loadClientFeedbackSummaries } from './feedbackInsights';
++import { Button } from '@/components/ui/button';
++import { feedbackBreakdownEntries, feedbackSummariesByEvent, loadClientFeedbackSummaries } from './feedbackInsights';
+ 
+ export default function ClientFeedbackInsights({ events = [] }) {
+   const completed = events.filter(event => event.status === 'completed');
+   const eventIds = completed.map(event => event.id);
+-  const { data: summaries = [], isLoading, isError } = useQuery({
++  const { data: summaries = [], isLoading, isError, isFetching, refetch } = useQuery({
+     queryKey: ['clientFeedbackSummaries', eventIds],
+     queryFn: () => loadClientFeedbackSummaries({ eventIds }),
+     enabled: eventIds.length > 0,
+   });
+-  const byEvent = new Map(summaries.map(summary => [summary.event_id, summary]));
++  const byEvent = feedbackSummariesByEvent(summaries);
+ 
+   if (!completed.length) return null;
+   if (isLoading) return <p className="text-slate-400">Loading participant feedback…</p>;
+-  if (isError) return <Card className="border-red-500/30 bg-slate-800"><CardContent className="p-5 text-red-300">Participant feedback is temporarily unavailable.</CardContent></Card>;
++  if (isError) return <Card className="border-red-500/30 bg-slate-800"><CardContent className="p-5 text-red-300"><div role="alert">Participant feedback is temporarily unavailable.</div><Button disabled={isFetching} variant="outline" className="mt-3 border-slate-600 text-white" onClick={() => refetch()}>Retry feedback</Button></CardContent></Card>;
+ 
+   return <section className="space-y-4" aria-labelledby="participant-feedback-title">
+     <div><h2 id="participant-feedback-title" className="flex items-center gap-2 text-xl font-semibold text-white"><MessageCircleHeart className="text-pink-400" />Participant feedback</h2><p className="text-sm text-slate-400">Anonymous event-level trends. Individual responses are never shown.</p></div>
+@@ -26,7 +27,7 @@ export default function ClientFeedbackInsights({ events = [] }) {
+       if (!summary) return <Card key={event.id} className="border-slate-700 bg-slate-800"><CardHeader><CardTitle className="text-base text-white">{event.title || 'Teamtastic Event'}</CardTitle></CardHeader><CardContent className="text-sm text-slate-400">Feedback appears after at least three participants respond.</CardContent></Card>;
+       const favorites = feedbackBreakdownEntries(summary.favorite_breakdown);
+       const difficulty = feedbackBreakdownEntries(summary.difficulty_breakdown);
+-      const words = feedbackBreakdownEntries(summary.repeated_words);
++      const words = feedbackBreakdownEntries(summary.repeated_words).filter(word => word.count >= 2);
+       return <Card key={event.id} className="border-slate-700 bg-slate-800">
+         <CardHeader><CardTitle className="text-white">{event.title || 'Teamtastic Event'}</CardTitle></CardHeader>
+         <CardContent className="space-y-5">
+@@ -47,5 +48,5 @@ export default function ClientFeedbackInsights({ events = [] }) {
+ }
+ 
+ function Breakdown({ title, entries }) {
+-  return <div><p className="mb-2 text-sm font-medium text-slate-300">{title}</p>{entries.length ? <div className="space-y-2">{entries.map(item => <div key={item.label} className="flex justify-between rounded bg-slate-900 px-3 py-2 text-sm"><span className="text-slate-300">{item.label}</span><span className="font-semibold text-white">{item.count}</span></div>)}</div> : <p className="text-sm text-slate-500">No responses yet.</p>}</div>;
++  return <div><p className="mb-2 text-sm font-medium text-slate-300">{title}</p>{entries.length ? <div className="space-y-2">{entries.map(item => <div key={item.label} className="flex justify-between rounded bg-slate-900 px-3 py-2 text-sm"><span className="text-slate-300">{item.label}</span><span className="font-semibold text-white">{item.count}</span></div>)}</div> : <p className="text-sm text-slate-500">No answers for this question.</p>}</div>;
+ }
+diff --git a/src/components/client/ClientFeedbackInsights.test.jsx b/src/components/client/ClientFeedbackInsights.test.jsx
+index e89ed263d..bab0f1aaa 100644
+--- a/src/components/client/ClientFeedbackInsights.test.jsx
++++ b/src/components/client/ClientFeedbackInsights.test.jsx
+@@ -1,5 +1,5 @@
+ import React from 'react';
+-import { render, screen } from '@testing-library/react';
++import { render, screen, fireEvent } from '@testing-library/react';
+ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+ import { beforeEach, describe, expect, it, vi } from 'vitest';
+ import ClientFeedbackInsights from './ClientFeedbackInsights';
+@@ -43,4 +43,38 @@ describe('ClientFeedbackInsights', () => {
+     expect(container).toBeEmptyDOMElement();
+     expect(rpc).not.toHaveBeenCalled();
+   });
++
++  it('recovers a failed feedback load through Retry without exposing raw errors', async () => {
++    rpc.mockResolvedValueOnce({ data: null, error: new Error('Private database details') });
++    renderInsights(completed);
++    expect(await screen.findByRole('alert')).toHaveTextContent('temporarily unavailable');
++    expect(screen.queryByText('Private database details')).not.toBeInTheDocument();
++    fireEvent.click(screen.getByRole('button', { name: 'Retry feedback' }));
++    expect(await screen.findByText('4.5 / 5')).toBeInTheDocument();
++  });
++
++  it('handles absent breakdowns without crashing or inventing zero-count answers', async () => {
++    rpc.mockResolvedValueOnce({ data: [{ event_id: 'e1', response_count: 3, average_rating: 4, recommend_percentage: 0, favorite_breakdown: null, difficulty_breakdown: null, repeated_words: null }], error: null });
++    renderInsights([completed[0]]);
++    expect(await screen.findByText('4 / 5')).toBeInTheDocument();
++    expect(screen.getByText('0%')).toBeInTheDocument();
++    expect(screen.getAllByText('No answers for this question.')).toHaveLength(2);
++  });
++
++  it('keeps a below-threshold summary private even if returned by the API', async () => {
++    rpc.mockResolvedValueOnce({ data: [{ event_id: 'e1', response_count: 2, average_rating: 5, recommend_percentage: 100, repeated_words: { private: 2 } }], error: null });
++    renderInsights([completed[0]]);
++    expect(await screen.findByText(/at least three participants/i)).toBeInTheDocument();
++    expect(screen.queryByText('5 / 5')).not.toBeInTheDocument();
++    expect(screen.queryByText('private · 2')).not.toBeInTheDocument();
++  });
++
++  it('only shows repeated words and keeps missing rating separate from a genuine zero percent', async () => {
++    rpc.mockResolvedValueOnce({ data: [{ event_id: 'e1', response_count: 3, average_rating: null, recommend_percentage: 0, repeated_words: { fun: 2, confidential: 1 } }], error: null });
++    renderInsights([completed[0]]);
++    expect(await screen.findByText('— / 5')).toBeInTheDocument();
++    expect(screen.getByText('0%')).toBeInTheDocument();
++    expect(screen.getByText('fun · 2')).toBeInTheDocument();
++    expect(screen.queryByText('confidential · 1')).not.toBeInTheDocument();
++  });
+ });
+diff --git a/src/components/client/clientFeedbackInsights.test.js b/src/components/client/clientFeedbackInsights.test.js
+index 0460cbc6b..4630edbd3 100644
+--- a/src/components/client/clientFeedbackInsights.test.js
++++ b/src/components/client/clientFeedbackInsights.test.js
+@@ -23,8 +23,15 @@ describe('client feedback insight helpers', () => {
+ 
+   it('sorts aggregate breakdowns by count then label', () => {
+     expect(feedbackBreakdownEntries({ Competition: 2, Badges: 2, Questions: '4', Empty: null })).toEqual([
+-      { label: 'Questions', count: 4 }, { label: 'Badges', count: 2 }, { label: 'Competition', count: 2 }, { label: 'Empty', count: 0 },
++      { label: 'Questions', count: 4 }, { label: 'Badges', count: 2 }, { label: 'Competition', count: 2 },
+     ]);
+     expect(feedbackBreakdownEntries()).toEqual([]);
+   });
++
++  it('tolerates absent breakdowns and excludes malformed or non-positive counts', () => {
++    expect(feedbackBreakdownEntries(null)).toEqual([]);
++    expect(feedbackBreakdownEntries([])).toEqual([]);
++    expect(feedbackBreakdownEntries('unavailable')).toEqual([]);
++    expect(feedbackBreakdownEntries({ Missing: null, Broken: 'unknown', Negative: -1, Fraction: 1.5, ' ': 4, Good: '2' })).toEqual([{ label: 'Good', count: 2 }]);
++  });
+ });
+diff --git a/src/components/client/feedbackInsights.js b/src/components/client/feedbackInsights.js
+index 4f27f8e12..3b31f8bbc 100644
+--- a/src/components/client/feedbackInsights.js
++++ b/src/components/client/feedbackInsights.js
+@@ -6,7 +6,15 @@ export async function loadClientFeedbackSummaries({ eventIds }) {
+ }
+ 
+ export function feedbackBreakdownEntries(breakdown = {}) {
++  if (!breakdown || typeof breakdown !== 'object' || Array.isArray(breakdown)) return [];
+   return Object.entries(breakdown)
+-    .map(([label, count]) => ({ label, count: Number(count) || 0 }))
++    .map(([label, count]) => ({ label, count: ['number', 'string'].includes(typeof count) ? Number(count) : NaN }))
++    .filter(({ label, count }) => label.trim() && Number.isSafeInteger(count) && count > 0)
+     .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+ }
++
++export function feedbackSummariesByEvent(summaries = []) {
++  return new Map((Array.isArray(summaries) ? summaries : [])
++    .filter(summary => summary && Number.isSafeInteger(Number(summary.response_count)) && Number(summary.response_count) >= 3)
++    .map(summary => [summary.event_id, summary]));
++}

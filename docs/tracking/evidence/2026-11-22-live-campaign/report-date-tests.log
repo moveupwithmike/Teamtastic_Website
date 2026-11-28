@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /private/tmp/eddy-chrome-live-release
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  16:10:43
+   Duration  26.62s (transform 2.06s, setup 9.14s, import 1.15s, tests 827ms, environment 0ms)
+

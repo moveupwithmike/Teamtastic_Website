@@ -1,0 +1,52 @@
+{
+  "replyRecoveryAdvisorsBefore": {
+    "count": 127,
+    "by_level": {
+      "INFO": 1,
+      "WARN": 126
+    },
+    "by_name": {
+      "rls_enabled_no_policy": 1,
+      "extension_in_public": 1,
+      "unsupported_reg_types": 1,
+      "anon_security_definer_function_executable": 1,
+      "authenticated_security_definer_function_executable": 1,
+      "auth_allow_anonymous_sign_ins": 122
+    }
+  },
+  "replyRecoveryAdvisorsAfter": {
+    "count": 127,
+    "by_level": {
+      "INFO": 1,
+      "WARN": 126
+    },
+    "by_name": {
+      "rls_enabled_no_policy": 1,
+      "extension_in_public": 1,
+      "unsupported_reg_types": 1,
+      "anon_security_definer_function_executable": 1,
+      "authenticated_security_definer_function_executable": 1,
+      "auth_allow_anonymous_sign_ins": 122
+    }
+  },
+  "proposalFinalAdvisors_security": {
+    "count": 127,
+    "by_level": {
+      "INFO": 1,
+      "WARN": 126
+    },
+    "by_name": {
+      "rls_enabled_no_policy": 1,
+      "extension_in_public": 1,
+      "unsupported_reg_types": 1,
+      "anon_security_definer_function_executable": 1,
+      "authenticated_security_definer_function_executable": 1,
+      "auth_allow_anonymous_sign_ins": 122
+    }
+  },
+  "proposalFinalAdvisors_health": {
+    "count": 0,
+    "by_level": {},
+    "by_name": {}
+  }
+}

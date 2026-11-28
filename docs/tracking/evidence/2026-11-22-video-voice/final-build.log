@@ -1,0 +1,179 @@
+Fetching deployment "dpl_2YMXozU6iRgwcKKjswoLttRp479U" in accendo
+2026-11-22T21:58:21.497Z  Running build in Washington, D.C., USA (East) – iad1
+2026-11-22T21:58:21.498Z  Build machine configuration: 4 cores, 8 GB (Standard Build Machine)
+2026-11-22T21:58:21.511Z  Retrieving list of deployment files...
+2026-11-22T21:58:21.813Z  Concatenating deployment archive files...
+2026-11-22T21:58:21.814Z  Extracting deployment files...
+2026-11-22T21:58:22.607Z  Extracted 714 deployment files...
+2026-11-22T21:58:22.666Z  Restored build cache from previous deployment (oZ4LLJmV1Sk2SFpQYvzCYbSnzVxW)
+2026-11-22T21:58:22.960Z  Running "vercel build"
+2026-11-22T21:58:22.967Z  Vercel CLI 66.2.0
+2026-11-22T21:58:23.213Z  Installing dependencies...
+2026-11-22T21:58:23.578Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-22T21:58:23.991Z  
+2026-11-22T21:58:23.991Z  up to date in 698ms
+2026-11-22T21:58:23.991Z  
+2026-11-22T21:58:23.991Z  174 packages are looking for funding
+2026-11-22T21:58:23.991Z  run `npm fund` for details
+2026-11-22T21:58:23.992Z  npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+2026-11-22T21:58:23.992Z  npm warn install-scripts   core-js@3.49.0 (postinstall: node -e "try{require('./postinstall')}catch(e){}")
+2026-11-22T21:58:23.992Z  npm warn install-scripts   unrs-resolver@1.12.2 (postinstall: node postinstall.js)
+2026-11-22T21:58:23.992Z  npm warn install-scripts
+2026-11-22T21:58:23.992Z  npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+2026-11-22T21:58:24.017Z  Detected Next.js version: 16.4.6
+2026-11-22T21:58:24.050Z  Running "npm run build"
+2026-11-22T21:58:24.125Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-22T21:58:24.137Z  
+2026-11-22T21:58:24.137Z  > temp_next_app@0.1.0 build
+2026-11-22T21:58:24.137Z  > next build
+2026-11-22T21:58:24.137Z  
+2026-11-22T21:58:24.534Z  ▲ Next.js 16.4.6 (Turbopack)
+2026-11-22T21:58:24.582Z  Applying modifyConfig from Vercel
+2026-11-22T21:58:24.590Z  ✓ Running next.config.mjs took 56ms
+2026-11-22T21:58:24.678Z  
+2026-11-22T21:58:24.708Z  Creating an optimized production build ...
+2026-11-22T21:58:25.774Z  ✓ Compiled successfully in 1064ms
+2026-11-22T21:58:25.776Z  Running TypeScript ...
+2026-11-22T21:58:28.897Z  Finished TypeScript in 3.1s ...
+2026-11-22T21:58:28.899Z  Collecting page data using 3 workers ...
+2026-11-22T21:58:29.488Z  Generating static pages using 3 workers (0/126) ...
+2026-11-22T21:58:29.823Z  Generating static pages using 3 workers (31/126)
+2026-11-22T21:58:30.100Z  Generating static pages using 3 workers (62/126)
+2026-11-22T21:58:30.240Z  Generating static pages using 3 workers (94/126)
+2026-11-22T21:58:30.493Z  ✓ Generating static pages using 3 workers (126/126) in 1005ms
+2026-11-22T21:58:30.519Z  Finalizing page optimization ...
+2026-11-22T21:58:30.645Z  Running onBuildComplete from Vercel
+2026-11-22T21:58:30.886Z  
+2026-11-22T21:58:30.889Z  Route (app)                                                  Revalidate  Expire
+2026-11-22T21:58:30.889Z  ┌ ○ /
+2026-11-22T21:58:30.890Z  ├ ○ /_not-found
+2026-11-22T21:58:30.890Z  ├ ○ /activities
+2026-11-22T21:58:30.890Z  ├ ƒ /api/bookings/availability
+2026-11-22T21:58:30.890Z  ├ ƒ /api/bookings/availability-access
+2026-11-22T21:58:30.890Z  ├ ƒ /api/bookings/cancel
+2026-11-22T21:58:30.890Z  ├ ƒ /api/bookings/config
+2026-11-22T21:58:30.890Z  ├ ƒ /api/bookings/confirm
+2026-11-22T21:58:30.890Z  ├ ƒ /api/bookings/reschedule
+2026-11-22T21:58:30.890Z  ├ ƒ /api/cron/autopilot
+2026-11-22T21:58:30.890Z  ├ ƒ /api/cron/search-console
+2026-11-22T21:58:30.890Z  ├ ƒ /api/cron/social-morning
+2026-11-22T21:58:30.890Z  ├ ƒ /api/funnel-events
+2026-11-22T21:58:30.890Z  ├ ƒ /api/leads
+2026-11-22T21:58:30.890Z  ├ ƒ /api/office/eddie
+2026-11-22T21:58:30.890Z  ├ ƒ /api/office/eddie/realtime
+2026-11-22T21:58:30.890Z  ├ ƒ /api/office/eddie/speech
+2026-11-22T21:58:30.890Z  ├ ƒ /api/resend/webhook
+2026-11-22T21:58:30.890Z  ├ ƒ /api/stripe/checkout
+2026-11-22T21:58:30.890Z  ├ ƒ /api/stripe/proposal-checkout
+2026-11-22T21:58:30.890Z  ├ ƒ /api/stripe/webhook
+2026-11-22T21:58:30.890Z  ├ ƒ /auth/callback
+2026-11-22T21:58:30.890Z  ├ ○ /blog
+2026-11-22T21:58:30.890Z  ├ ○ /blog/best-virtual-holiday-party-companies
+2026-11-22T21:58:30.890Z  ├ ○ /blog/best-virtual-team-building-companies
+2026-11-22T21:58:30.890Z  ├ ○ /blog/corporate-game-show-activities
+2026-11-22T21:58:30.890Z  ├ ○ /blog/corporate-game-show-ideas-for-work
+2026-11-22T21:58:30.890Z  ├ ○ /blog/employee-engagement-activities-remote-teams
+2026-11-22T21:58:30.890Z  ├ ○ /blog/holiday-team-building-activities-for-remote-teams
+2026-11-22T21:58:30.890Z  ├ ○ /blog/how-to-plan-a-remote-office-holiday-party
+2026-11-22T21:58:30.890Z  ├ ○ /blog/remote-team-engagement-tips
+2026-11-22T21:58:30.890Z  ├ ○ /blog/team-building-for-remote-engineering-teams
+2026-11-22T21:58:30.890Z  ├ ○ /blog/virtual-christmas-party-ideas-for-work
+2026-11-22T21:58:30.890Z  ├ ○ /blog/virtual-holiday-party-games
+2026-11-22T21:58:30.890Z  ├ ○ /blog/virtual-holiday-party-ideas-for-large-teams
+2026-11-22T21:58:30.890Z  ├ ○ /blog/virtual-holiday-party-packages
+2026-11-22T21:58:30.890Z  ├ ○ /blog/virtual-icebreaker-games
+2026-11-22T21:58:30.890Z  ├ ○ /blog/virtual-team-building-ideas
+2026-11-22T21:58:30.890Z  ├ ○ /blog/virtual-trivia-for-work
+2026-11-22T21:58:30.890Z  ├ ○ /blog/zoom-team-building-games
+2026-11-22T21:58:30.890Z  ├ ○ /book
+2026-11-22T21:58:30.890Z  ├ ƒ /book/manage/[token]
+2026-11-22T21:58:30.890Z  ├ ○ /cancellation-policy
+2026-11-22T21:58:30.890Z  ├ ○ /family-trivia-starter
+2026-11-22T21:58:30.890Z  ├ ○ /games
+2026-11-22T21:58:30.890Z  ├   /games/[slug]
+2026-11-22T21:58:30.890Z  │ ├ ● /games/lightning-feud
+2026-11-22T21:58:30.890Z  │ ├ ● /games/survey-showdown
+2026-11-22T21:58:30.890Z  │ ├ ● /games/pitch-perfect
+2026-11-22T21:58:30.890Z  │ └ ● [+50 more paths]
+2026-11-22T21:58:30.890Z  ├ ○ /how-to-plan-a-virtual-family-reunion
+2026-11-22T21:58:30.890Z  ├ ○ /icon.svg
+2026-11-22T21:58:30.890Z  ├ ○ /long-distance-family-game-night
+2026-11-22T21:58:30.890Z  ├ ○ /multigenerational-family-games
+2026-11-22T21:58:30.890Z  ├ ƒ /office
+2026-11-22T21:58:30.890Z  ├ ƒ /office/activation
+2026-11-22T21:58:30.890Z  ├ ƒ /office/activity
+2026-11-22T21:58:30.890Z  ├ ƒ /office/appointments
+2026-11-22T21:58:30.890Z  ├ ƒ /office/audience
+2026-11-22T21:58:30.890Z  ├ ƒ /office/campaigns
+2026-11-22T21:58:30.890Z  ├ ƒ /office/capacity
+2026-11-22T21:58:30.890Z  ├ ƒ /office/certification
+2026-11-22T21:58:30.890Z  ├ ƒ /office/command-center
+2026-11-22T21:58:30.890Z  ├ ƒ /office/deliverability
+2026-11-22T21:58:30.890Z  ├ ƒ /office/distribution
+2026-11-22T21:58:30.891Z  ├ ƒ /office/final-certification
+2026-11-22T21:58:30.891Z  ├ ƒ /office/growth
+2026-11-22T21:58:30.891Z  ├ ƒ /office/health
+2026-11-22T21:58:30.891Z  ├ ƒ /office/incidents
+2026-11-22T21:58:30.891Z  ├ ƒ /office/launch
+2026-11-22T21:58:30.891Z  ├ ƒ /office/login
+2026-11-22T21:58:30.891Z  ├ ƒ /office/morning-brief
+2026-11-22T21:58:30.891Z  ├ ƒ /office/organic
+2026-11-22T21:58:30.891Z  ├ ƒ /office/prospects
+2026-11-22T21:58:30.891Z  ├ ƒ /office/prospects/[id]
+2026-11-22T21:58:30.891Z  ├ ƒ /office/respond
+2026-11-22T21:58:30.891Z  ├ ƒ /office/roadmap
+2026-11-22T21:58:30.891Z  ├ ƒ /office/roi
+2026-11-22T21:58:30.891Z  ├ ƒ /office/scoring
+2026-11-22T21:58:30.891Z  ├ ƒ /office/search
+2026-11-22T21:58:30.891Z  ├ ƒ /office/settings
+2026-11-22T21:58:30.891Z  ├ ƒ /office/sla
+2026-11-22T21:58:30.891Z  ├ ƒ /office/social-accounts
+2026-11-22T21:58:30.891Z  ├ ƒ /office/voice
+2026-11-22T21:58:30.891Z  ├ ƒ /office/warm-signals
+2026-11-22T21:58:30.891Z  ├ ○ /pricing
+2026-11-22T21:58:30.891Z  ├ ○ /privacy
+2026-11-22T21:58:30.891Z  ├ ○ /resources
+2026-11-22T21:58:30.891Z  ├ ○ /resources/event-planning-guide
+2026-11-22T21:58:30.891Z  ├ ○ /resources/faq
+2026-11-22T21:58:30.891Z  ├ ○ /resources/how-it-works
+2026-11-22T21:58:30.891Z  ├ ○ /robots.txt
+2026-11-22T21:58:30.891Z  ├ ○ /sitemap.xml
+2026-11-22T21:58:30.891Z  ├ ○ /team-experiences
+2026-11-22T21:58:30.891Z  ├ ○ /terms
+2026-11-22T21:58:30.891Z  ├ ○ /themes
+2026-11-22T21:58:30.891Z  ├   /themes/[slug]
+2026-11-22T21:58:30.891Z  │ ├ ● /themes/fall-team-building
+2026-11-22T21:58:30.891Z  │ ├ ● /themes/halloween
+2026-11-22T21:58:30.891Z  │ ├ ● /themes/holiday-team-building
+2026-11-22T21:58:30.891Z  │ └ ● /themes/black-history-month
+2026-11-22T21:58:30.891Z  ├   /use-cases/[slug]
+2026-11-22T21:58:30.891Z  │ ├ ● /use-cases/hr-and-people-ops
+2026-11-22T21:58:30.891Z  │ ├ ● /use-cases/remote-engineering-teams
+2026-11-22T21:58:30.891Z  │ ├ ● /use-cases/virtual-intern-cohorts
+2026-11-22T21:58:30.891Z  │ └ ● /use-cases/private-vip-socials
+2026-11-22T21:58:30.891Z  ├ ○ /virtual-anniversary-party
+2026-11-22T21:58:30.891Z  ├ ○ /virtual-birthday-game-show
+2026-11-22T21:58:30.891Z  ├ ○ /virtual-family-game-night
+2026-11-22T21:58:30.891Z  ├ ○ /virtual-family-reunion-game-show
+2026-11-22T21:58:30.891Z  ├ ○ /virtual-graduation-party
+2026-11-22T21:58:30.891Z  ├ ƒ /virtual-holiday-party
+2026-11-22T21:58:30.891Z  ├ ○ /virtual-holiday-party-for-large-groups                          1h      1y
+2026-11-22T21:58:30.891Z  ├ ○ /virtual-team-building
+2026-11-22T21:58:30.891Z  ├ ○ /virtual-year-end-team-celebration                               1h      1y
+2026-11-22T21:58:30.891Z  └ ○ /why-teamtastic
+2026-11-22T21:58:30.891Z  
+2026-11-22T21:58:30.891Z  
+2026-11-22T21:58:30.891Z  ƒ Proxy (Middleware)
+2026-11-22T21:58:30.891Z  
+2026-11-22T21:58:30.891Z  ○  (Static)   prerendered as static content
+2026-11-22T21:58:30.891Z  ●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+2026-11-22T21:58:30.891Z  ƒ  (Dynamic)  server-rendered on demand
+2026-11-22T21:58:30.891Z  
+2026-11-22T21:58:31.415Z  Build Completed in /vercel/output [8s]
+2026-11-22T21:58:31.436Z  Deploying outputs...
+2026-11-22T21:58:36.782Z  Deployment completed
+2026-11-22T21:58:36.786Z  Creating build cache...
+2026-11-22T21:58:42.920Z  Created build cache: 6s
+2026-11-22T21:58:42.920Z  Uploading build cache [254.91 MB]
+2026-11-22T21:58:46.205Z  Build cache uploaded: 3.285s
+status	● Ready

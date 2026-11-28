@@ -55,6 +55,7 @@ describe("requestMagicLink", () => {
     expect(db.auth.admin.generateLink).toHaveBeenCalledWith({ type: "magiclink", email: "owner@example.com" });
     expect(sendViaResend).toHaveBeenCalledWith(db, expect.objectContaining({
       idempotencyKey: "office-magic-link/hash_123",
+      messageType: "office_sign_in",
       text: expect.stringContaining("token_hash=hash_123"),
     }));
   });

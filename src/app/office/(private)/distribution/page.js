@@ -16,6 +16,13 @@ import VideoRecorder from "./render-video-recorder";
 
 const SELECT_CLASS = "mt-1 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-400";
 const STATUS_TONE = { draft: "text-slate-300", approved: "text-sky-300", scheduled: "text-amber-300", paused: "text-amber-300", publish_failed: "text-red-300", published: "text-emerald-300", rejected: "text-slate-400" };
+const GENERATOR_ERRORS = {
+  generator_context_failed: "The draft generator could not load approved brand wording, accounts or recent drafts. No new drafts were created. Try again later.",
+  generator_setup_missing: "Add approved brand wording and a connected account before generating drafts. Nothing was published.",
+  generator_run_in_progress: "Today's draft run is still open. Review its existing drafts before starting another batch.",
+  generator_receipt_failed: "Drafts may have been saved, but the run could not be confirmed. Review existing drafts before retrying.",
+  generator_run_unavailable: "The draft run could not be started. Try again later.",
+};
 
 async function signedMedia(item) {
   if (!Array.isArray(item.media) || !item.media.length) return [];
@@ -88,7 +95,7 @@ export default async function DistributionPage({ searchParams }) {
     <div className="space-y-8">
       {(params?.success || params?.error) && (
         <p className={`rounded-xl p-4 text-sm ${params.error ? "bg-red-500/10 text-red-300" : "bg-emerald-500/10 text-emerald-300"}`}>
-          {params.error ? `The action couldn't be completed (${params.error}). The item stayed where it was — review it before trying again.` : (
+          {params.error ? GENERATOR_ERRORS[params.error] || `The action couldn't be completed (${params.error}). Review the item before trying again.` : (
             typeof params.success === "string" && params.success.startsWith("proposed:")
               ? `Morning generator proposed ${params.success.split(":")[1]} review-only draft${params.success.split(":")[1] === "1" ? "" : "s"}. Nothing is approved or published until you review them.`
               : typeof params.success === "string" && params.success.startsWith("already-generated:")
@@ -134,7 +141,7 @@ export default async function DistributionPage({ searchParams }) {
           <p className="max-w-xl text-xs text-slate-500">Automated, review-only prep. While on, the 7:10 Eastern cron runs the morning generator, Reddit conversation discovery, and the measurement roll in one idempotent loop — it never approves, schedules, or publishes. Owner-triggered &ldquo;Run all steps now&rdquo; can bypass this autopilot switch, but the global master switch always stops it.</p>
           <div className="flex flex-wrap gap-2">
             <form action={toggleOfficeAutopilot}><input type="hidden" name="enabled" value={config.desk_autopilot_enabled ? "off" : "on"}/><button className={buttonClass}>{config.desk_autopilot_enabled ? "Turn autopilot off" : "Turn autopilot on"}</button></form>
-            <form action={() => runOfficeAutopilot()}><button className={`${buttonClass} bg-white/10 hover:bg-white/15`}>Run all steps now</button></form>
+            <form action={runOfficeAutopilot}><button className={`${buttonClass} bg-white/10 hover:bg-white/15`}>Run all steps now</button></form>
           </div>
         </div>
         <p className="mt-3 text-sm text-slate-300">
@@ -320,7 +327,7 @@ export default async function DistributionPage({ searchParams }) {
               </div>
 
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                {item.format === "video" && !latestRenderByItem[item.id] && (
+                {item.format === "video" && (!latestRenderByItem[item.id] || ["failed", "canceled"].includes(latestRenderByItem[item.id].status)) && (
                   <form action={queueSocialVideoRender}><input type="hidden" name="id" value={item.id} /><button className="rounded-lg border border-white/10 px-3 py-2 text-sm">Queue render</button></form>
                 )}
                 {item.status === "draft" && (
@@ -361,7 +368,7 @@ export default async function DistributionPage({ searchParams }) {
                 )}
               </div>
 
-              {item.format === "video" && latestRenderByItem[item.id]?.status === "pending" && (
+              {item.format === "video" && ["pending", "rendering"].includes(latestRenderByItem[item.id]?.status) && (
                 <VideoRecorder itemId={item.id} renderJobId={latestRenderByItem[item.id].id} title={item.title} hook={item.hook} cta={item.cta} destination={item.destination} shots={item.source_evidence?.video?.shot_list} />
               )}
 

@@ -1,0 +1,40 @@
+{
+  "status": "published_live_client_display_verified",
+  "commit": "5f60d0f70aad5664f381abf6168b1754fdd787a6",
+  "parent": "28ec9aeb6a87cf30cf21799870a71a201e6090f7",
+  "destination": "origin main / production",
+  "files": [
+    "src/components/client/ClientDayOfEventView.jsx",
+    "src/components/client/ClientDayOfEventView.test.jsx",
+    "src/components/client/dayOfEvent.js",
+    "src/components/client/dayOfEvent.test.js"
+  ],
+  "tests_passed": 220,
+  "files_tested": 46,
+  "excluded": [
+    "gameplay",
+    "host dashboard",
+    "player admission",
+    "shared repository/RPC/schema",
+    "outbound",
+    "Stripe calls"
+  ],
+  "before_publish": "Verified clean checkout, unchanged remote main/live parent 28ec9aeb6 and exact four-file diff; fast-forward pushed approved commit.",
+  "after_publish": "Live SHA/fingerprint/backend/retained features match tested build. Ordinary-client draft/scheduled/open/missing-code/player-link/copy/return checks passed; three QA fixtures and snapshot removed; signed out. Join URLs were inspected, never followed into gameplay.",
+  "build": "passed",
+  "tested_manifest": {
+    "source_sha": "5f60d0f70aad5664f381abf6168b1754fdd787a6",
+    "runtime_fingerprint": "e8ac3422b99ae0476b7a80d6372f49371ce90d23bb162b3063030c98a4a19a64",
+    "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+    "features": {
+      "private_chat": true,
+      "hype": true,
+      "player_identity": true,
+      "host_music": true,
+      "broadcast_holding": true
+    }
+  },
+  "owner_approved": true,
+  "live_manifest": "released-manifest.json",
+  "cleanup": "cleanup.json"
+}

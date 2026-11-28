@@ -17,10 +17,11 @@ const ACCOUNTS = [
   { id: "acc-reddit", platform: "reddit", account_name: "r/teambuilding", destination: "r/teambuilding", requires_manual_post: true, status: "connected" },
 ];
 
-function mockDb({ enabled = true, recent = [], voice = VOICE, accounts = ACCOUNTS, failConfig = false, existingRun = null } = {}) {
+function mockDb({ enabled = true, recent = [], voice = VOICE, accounts = ACCOUNTS, failConfig = false, existingRun = null, failVoice=false, failAccounts=false, failRecent=false, failComplete=false, missingComplete=false, missingInserted=false, eventError=false } = {}) {
   const insertBatch = [];
   let eventCount = 0;
   const runUpdates = [];
+  const runDeletes = [];
   const db = createSupabaseAdminMock({
     tables: {
       system_config: () => ({ data: { social_generator_enabled: enabled }, error: failConfig ? { message: "down" } : null }),
@@ -32,28 +33,28 @@ function mockDb({ enabled = true, recent = [], voice = VOICE, accounts = ACCOUNT
         }
         if (calls[0]?.method === "update") {
           runUpdates.push(calls[0].args[0]);
-          return { data: null, error: null };
+          return { data: missingComplete?null:{id:"run-1"}, error: failComplete?{message:"checkpoint failed"}:null };
         }
-        if (calls[0]?.method === "delete") return { data: null, error: null };
+        if (calls[0]?.method === "delete") {runDeletes.push(calls);return { data: null, error: null };}
         return { data: existingRun, error: null };
       },
-      social_accounts: () => ({ data: accounts, error: null }),
-      social_voice_entries: () => ({ data: voice, error: null }),
+      social_accounts: () => ({ data: accounts, error: failAccounts?{message:"account read failed"}:null }),
+      social_voice_entries: () => ({ data: voice, error: failVoice?{message:"voice read failed"}:null }),
       distribution_items: ({ calls }) => {
         if (calls[0]?.method === "insert") {
           const rows = calls[0].args[0] || [];
           insertBatch.push(...rows);
-          return { data: rows.map((r, index) => ({ id: `new-${index}-${r.channel}`, title: r.title, channel: r.channel, status: r.status })), error: null };
+          return { data: missingInserted?[]:rows.map((r, index) => ({ id: `new-${index}-${r.channel}`, title: r.title, channel: r.channel, status: r.status })), error: null };
         }
-        return { data: recent, error: null };
+        return { data: recent, error: failRecent?{message:"history read failed"}:null };
       },
       distribution_item_events: ({ calls }) => {
         if (calls[0]?.method === "insert") eventCount += 1;
-        return { data: null, error: null };
+        return { data: null, error: eventError?{message:"history failed"}:null };
       },
     },
   });
-  return { db, insertBatch, eventCount: () => eventCount, runUpdates };
+  return { db, insertBatch, eventCount: () => eventCount, runUpdates, runDeletes };
 }
 
 describe("morning generator", () => {
@@ -163,4 +164,24 @@ describe("morning generator", () => {
       expect(count).toBeLessThanOrEqual(2);
     }
   });
+});
+
+it.each([{failVoice:true},{failAccounts:true},{failRecent:true}])('does not generate or consume a successful date after context read failure: %j',async options=>{
+ const {db,insertBatch,runUpdates,runDeletes}=mockDb(options);const result=await buildMorningProposals({db});expect(result.enabled).toBe(false);expect(result.reason).toBe('generator_context_failed');expect(insertBatch).toHaveLength(0);expect(runUpdates).toHaveLength(0);expect(runDeletes).toHaveLength(1);
+});
+it('does not report a running daily claim as already completed',async()=>{
+ const {db,insertBatch}=mockDb({existingRun:{id:'busy',status:'running',created_count:0}});const result=await buildMorningProposals({db});expect(result.enabled).toBe(false);expect(result.reason).toBe('generator_run_in_progress');expect(result.already_generated).not.toBe(true);expect(insertBatch).toHaveLength(0);
+});
+it.each([{failComplete:true},{missingComplete:true}])('does not report success or release its lock after unconfirmed completion: %j',async options=>{
+ const {db,insertBatch,runDeletes}=mockDb(options);const result=await buildMorningProposals({db});expect(insertBatch.length).toBeGreaterThan(0);expect(result.enabled).toBe(false);expect(result.reason).toBe('generator_receipt_failed');expect(result.created).toBe(insertBatch.length);expect(runDeletes).toHaveLength(0);
+});
+it('retains approved hook and CTA in the actual platform caption',async()=>{
+ const {db,insertBatch}=mockDb();await buildMorningProposals({db});for(const draft of insertBatch){expect(draft.caption).toContain(draft.hook);expect(draft.caption).toContain(draft.cta);expect(draft.caption).toBe(draft.body_text);}
+});
+it.each([{voice:[]},{accounts:[]}])('missing setup does not permanently consume the daily generation slot: %j',async options=>{
+ const {db,insertBatch,runUpdates,runDeletes}=mockDb(options);const result=await buildMorningProposals({db});expect(insertBatch).toHaveLength(0);expect(result.enabled).toBe(false);expect(result.reason).toBe('generator_setup_missing');expect(runUpdates).toHaveLength(0);expect(runDeletes).toHaveLength(1);
+});
+
+it.each([{missingInserted:true},{eventError:true}])('keeps the date claim and reports unconfirmed saved/history rows: %j',async options=>{
+ const {db,insertBatch,runDeletes,runUpdates}=mockDb(options);const result=await buildMorningProposals({db});expect(insertBatch.length).toBeGreaterThan(0);expect(result.enabled).toBe(false);expect(result.reason).toBe('generator_receipt_failed');expect(runDeletes).toHaveLength(0);expect(runUpdates).toHaveLength(0);
 });

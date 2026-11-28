@@ -1,0 +1,1 @@
+select net.http_post(url:='https://cutcpkegxwhnafrvfbcd.supabase.co/functions/v1/sync-marketing-performance',headers:=jsonb_build_object('Content-Type','application/json','x-webhook-secret',(select decrypted_secret from vault.decrypted_secrets where name='marketing_performance_sync_webhook_secret' limit 1)),body:='{}'::jsonb,timeout_milliseconds:=60000) as reporting_request_id;

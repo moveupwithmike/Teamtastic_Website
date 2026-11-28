@@ -1,0 +1,32 @@
+{
+  "website_tests": {
+    "files": 103,
+    "passed": 796,
+    "failed": 0
+  },
+  "edge_tests": {
+    "passed": 299,
+    "failed": 0
+  },
+  "lint": {
+    "errors": 0,
+    "existing_image_warnings": 1
+  },
+  "website_typecheck": "passed",
+  "strict_typecheck": "passed",
+  "edge_typecheck": "passed",
+  "production_build": "passed (Next webpack)",
+  "dependency_audit": {
+    "vulnerabilities": 0
+  },
+  "application_source": "matches previously deployed Website export; unpublished About/comparison/FAQ/campaign edits removed and preserved separately",
+  "database": "26 local migration IDs reconciled only after normalized SQL equality; no migration applied",
+  "workers": "all 17 inspected entrypoints and handlers match live; older shared dependency bundles documented, no function deployed",
+  "controls": "read-only verification; outbound, prospecting, nurture, social publishing, Reddit approval and ad writes off; Stripe untouched and no real payment",
+  "secret_pattern_scan": {
+    "findings": 0,
+    "scope": "Git-visible pending text files; four compressed patches scanned before compression"
+  },
+  "extra_work_branch": "preserved/website-unpublished-20261127",
+  "publication": "pending Git push and live verification"
+}

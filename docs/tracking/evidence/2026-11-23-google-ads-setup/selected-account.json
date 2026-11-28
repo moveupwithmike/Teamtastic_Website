@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-23",
+  "selected_account": {
+    "name": "Teamtastic",
+    "customer_id": "6851409318",
+    "display_id": "685-140-9318",
+    "website": "teamtastic.events",
+    "basis": "Explicit owner-provided account selection; September–October activity owner-reported, not independently API-verified"
+  },
+  "configuration": {
+    "supabase_customer_id_saved": true,
+    "supabase_http": 201,
+    "vercel_project": "teamtastic-website",
+    "vercel_production_setting_saved": true,
+    "vercel_requires_next_deployment": true,
+    "website_redeployed": false,
+    "manager_id_invented": false,
+    "developer_token_changed": false,
+    "oauth_grant_changed": false
+  },
+  "controls": {
+    "ads": false,
+    "hash": "7fb3eb717da791214a08310bbf2c0229",
+    "reddit": false,
+    "meta_writes": false,
+    "prospecting": false,
+    "google_writes": false
+  },
+  "provider_check": {
+    "stripe": "not_called",
+    "results": [
+      {
+        "check": "hosted_configuration",
+        "provider": "google_ads",
+        "requests_made": 0,
+        "invalid_settings": [],
+        "missing_settings": [
+          "GOOGLE_ADS_DEVELOPER_TOKEN"
+        ],
+        "manager_id_configured": false,
+        "credentials_configured": false
+      },
+      {
+        "http": 200,
+        "check": "oauth_refresh",
+        "passed": true,
+        "provider": "google_ads",
+        "ads_scope_present": false
+      },
+      {
+        "check": "ads_authorization_scope",
+        "passed": false,
+        "reason": "adwords_scope_missing_no_permission_change",
+        "provider": "google_ads"
+      }
+    ],
+    "read_only": true,
+    "checked_at": "2026-11-23T13:11:04.262Z",
+    "external_messages": 0,
+    "enrichment_executed": false,
+    "prospect_records_saved": 0,
+    "provider_pacing_state_updated": false
+  }
+}

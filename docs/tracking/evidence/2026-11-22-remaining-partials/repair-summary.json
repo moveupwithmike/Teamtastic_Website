@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-22",
+  "reviewed_partial_modules": [
+    "M03",
+    "M06",
+    "M14",
+    "M15",
+    "M18",
+    "M20",
+    "M23",
+    "M24",
+    "M31",
+    "M32",
+    "M33",
+    "M44",
+    "M45",
+    "M46",
+    "M49",
+    "M50"
+  ],
+  "moved_to_working": [
+    "M03",
+    "M14",
+    "M15",
+    "M20",
+    "M46"
+  ],
+  "scope": "Website only; no Game App/Host dashboard changes, Stripe simulated, outbound off",
+  "deployment": {
+    "id": "dpl_7MU3eaAzMCA14FNmJpoXbBwTJVyC",
+    "url": "teamtastic-website-qt1zffnbq-accendo.vercel.app",
+    "readyState": "READY",
+    "target": "production"
+  },
+  "runtime_files": [
+    "src/app/office/(private)/health/page.js",
+    "src/app/office/(private)/campaigns/page.js",
+    "src/app/office/(private)/campaigns/actions.js",
+    "src/components/FamilyTriviaStarter.jsx",
+    "src/lib/server/office/video-render.js",
+    "src/lib/server/office/search-console.js"
+  ],
+  "migrations": [
+    "20261122201055_repair_website_experiment_evaluation",
+    "20261122201654_close_resolved_website_incident_tasks"
+  ],
+  "verification": "548 Website tests across 83 files; type checking, scoped lint and production build passed. Four connected rollback regressions passed: enquiry/CRM sync, experiment review/evaluation, incident recovery and campaign cost/refund arithmetic. After promotion, 106 public pages and seven API/access boundary checks passed.",
+  "status_counts": {
+    "Working": 17,
+    "Partial": 11,
+    "Off": 9,
+    "Setup missing": 2,
+    "Not reassessed": 10,
+    "Pending": 1
+  },
+  "remaining_partial": [
+    "M06",
+    "M18",
+    "M23",
+    "M24",
+    "M31",
+    "M32",
+    "M33",
+    "M44",
+    "M45",
+    "M49",
+    "M50"
+  ],
+  "limits": "Working means the stated Website behavior and calculations passed their tests. Provider interactions are simulated unless a specific live record/check is identified. Stripe remains simulation-only; the Game App/Host dashboard and M34\u2013M43 were not tested or changed; outbound stays off. Real business ROI is unknown without real recorded costs/results.",
+  "pre_release_correction": "Type checking caught use of catch on a Supabase thenable. Corrected using Promise.resolve; added a real-interface regression. The corrected candidate passed the final 548-test suite and type check before promotion.",
+  "evidence_directory": "docs/tracking/evidence/2026-11-22-remaining-partials",
+  "owner_session_check": {
+    "requested_url": "https://www.teamtastic.events/office/campaigns",
+    "observed_url": "https://www.teamtastic.events/office/login",
+    "observed_heading": "Teamtastic Office",
+    "result": "No authenticated owner session in the in-app browser",
+    "credentials_entered": false,
+    "sign_in_email_requested": false,
+    "external_provider_action_performed": false
+  }
+}

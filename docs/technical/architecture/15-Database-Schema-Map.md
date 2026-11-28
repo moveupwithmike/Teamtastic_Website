@@ -1,5 +1,9 @@
 # 15 — Database Schema Map
 
+> **November 21 campaign launch:** Added campaign names, targeting/limits, approval/research state, active campaign configuration, postal footer and outreach campaign lineage/`sending` state. Restored server-only action receipts/protected-search tables; added service-only campaign control, launch-check, review/claim and provider diagnostic RPCs. Added sales workspace evidence/cost/pipeline structures. All new exposed tables use RLS with browser access revoked; RPCs retain invoker rights and service-only grants. Certification observation reads cron health through read-only service grants. See [deployed runbook](../EDDY_HOSTED_CAMPAIGN_LAUNCH.md) and its migration inventory. No search, enrichment or sending flag was enabled.
+
+> **November 21 addition:** `public.lead_nurture_stop_reason(uuid)` is restored by `20261121200747_restore_nurture_stop_conditions.sql` as a stable security-invoker function with an empty search path and execution restricted to `service_role`. It returns a stop reason for disabled sending, non-production/missing CRM lineage, opt-out/suppression, engagement, booking or qualifying payment; NULL means the inquiry passed these checks. It reads existing tables/views, creates no new data model, and does not enable nurture. See [repair evidence](../EDDY_INQUIRY_RECOVERY.md) for the wider reconciliation.
+
 A cross-cutting reference: which tables exist, which migration introduced them, which subsystem(s) actually read/write them, and every `system_config` flag / cron job in the project in one place. Read this before diving into 10–14 if you want the shared-state picture first — nearly every subsystem doc references `system_config`, `agent_log`, `reserve_email_send`, or `prospects`/`deals`.
 
 Single shared Supabase Postgres project (also used by the separate `teamtastic.games` product). 26 migrations as of this snapshot. RLS is enabled on essentially every business table, but the near-universal pattern is `revoke all on <table> from anon, authenticated` plus `grant ... to service_role` — i.e. RLS here is a wall against a hypothetical browser-side call using the anon key, not a row-scoped authorization layer. Every route/action/Edge-Function in the repo uses the service-role key, so **the real authorization boundary is "does the caller have the service-role key," not any RLS policy nuance.**
@@ -88,3 +92,16 @@ Most of the "No" column above isn't a bug — these are mostly one-time/rarely-t
 - **"Did this lead convert?"** is answered two different ways by two different consumers of `stripe_events`: `send-nurture-emails` treats *any* row as conversion; `process_paid_conversion` requires a specific product key and `payment_status = 'paid'`. See [14](14-Lifecycle-Emails-and-Deliverability.md).
 - **Sequence-enrollment status vocabulary is inconsistent**: reply-stop and suppression-stop use `stopped_reply`/`stopped_suppressed`, booking-stop uses `paused`, natural completion uses `completed` — four different terminal/semi-terminal states with no unified naming, and no path ever resumes a `paused` enrollment.
 - **Suppression-list checking is inconsistent by message type**: `nurture`/`prospecting` are checked inside `reserve_email_send`; `inbound_confirmation`/`internal_notification`/`booking` are not. See [14](14-Lifecycle-Emails-and-Deliverability.md).
+
+
+## November 21, 2026 — Eddie sales workspace
+
+Migration `20261121203449_eddie_sales_workspace.sql` adds campaign goal/version fields; signal intent/event/review fields; the server-only RLS-protected `eddie_campaign_costs` table; the invoker `eddie_campaign_pipeline` view; guarded settings/evidence/draft RPCs and reporting. It preserves existing action receipt types and adds the five campaign action types. No feature flags or schedules change. See [Eddie sales workspace](25-Eddie-Sales-Workspace.md) for implementation, limitations and deployment requirements.
+
+### November 22, 2026: assessed contract restoration
+
+Applied `20261122123257_restore_eddy_cancellation_and_email_evidence.sql` and `20261122125109_restore_eddy_marketing_support_contracts.sql`; local version names match the connected migration history. Cancellation adds the fields used by the existing Office action and its service-role RPC. Email evidence is append-only, RLS-protected and unavailable to browser roles.
+
+The reviewed marketing restore adds recommendations/assets, family competitor records, social accounts/voice/generation/history/media queues, advertising controls, review-only autopilot and social measurement. It extends the existing distribution model without replacing customer/event data or narrowing the current Eddie action-type constraint. It installs no cron jobs, provider calls, advertising budgets or fabricated content approvals. New research, generator, publishing, advertising and autopilot gates default OFF. All 17 required missing names from the assessment are now present; optional legacy recap fallbacks are unchanged and the media bucket already existed.
+
+Real database rollback regressions verify cancellation/refund-review tasks, evidence replay/privacy, draft/media/account/ad defaults, measurement invocation under service_role, duplicate claims and unchanged action gates. Object existence alone is not a production integration certificate.

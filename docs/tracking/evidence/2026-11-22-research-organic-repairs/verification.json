@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-22",
+  "modules": [
+    "M09",
+    "M11"
+  ],
+  "scope": "Website research setup and organic review drafts only",
+  "migration": "20261123020037_reliable_research_sources_and_organic_drafts",
+  "website": {
+    "deployment_id": "dpl_2SqjuCvyzWLJDW8x4b5yoAottqbR",
+    "url": "https://teamtastic-website-hchwlb3kl-accendo.vercel.app",
+    "production": "https://www.teamtastic.events",
+    "isolated_source": "/private/tmp/eddy-research-release",
+    "baseline": "dpl_psZwyLj3c8bkgXsA7swHDBoogQ3K",
+    "production_files_changed": [
+      "src/lib/server/office/organic.js",
+      "src/app/office/(private)/organic/page.js"
+    ],
+    "full_tests": 632,
+    "test_files": 89,
+    "targeted_office_tests": 28,
+    "production_build_and_types": "passed",
+    "scoped_lint": "passed",
+    "public_pages": 106,
+    "access": {
+      "organic_office": 307,
+      "office": 307,
+      "office_login": 200
+    }
+  },
+  "worker_tests": {
+    "passed": 28,
+    "failed": 0,
+    "files": [
+      "research-collectors-test.ts",
+      "event-signals-test.ts",
+      "marketing-entrypoints-test.ts"
+    ],
+    "provider_io": "All mocked; Deno tests had no network permission"
+  },
+  "deployments": {
+    "collect-phase3-signals": {
+      "version": 36,
+      "status": "ACTIVE",
+      "sha": "aae50779f027392359da7fbbb173d92806bad4579fff8ab9d652d3d7484f8483",
+      "mismatch": []
+    },
+    "collect-organic-opportunities": {
+      "version": 28,
+      "status": "ACTIVE",
+      "sha": "9f4b0d9dfa947e389fa879cce28316fdb0f28a29533da64c765e0aa9da4ab9a7",
+      "mismatch": []
+    }
+  },
+  "database_tests": "Candidate and applied-migration rollback regressions passed: disabled sources, service-only function access, forced second-write failure, atomic rollback, retry, duplicate and legacy missing-draft recovery, reviewed/rejected/dismissed protection, bounded recovery and unchanged system_config.",
+  "live_unsigned_worker_calls": {
+    "both": 401
+  },
+  "security": {
+    "groups_before": 127,
+    "groups_after": 127,
+    "changed_findings": 0,
+    "health_findings": 0
+  },
+  "snapshot": {
+    "sources": [
+      {
+        "cap": 10,
+        "key": "reddit-approved-api",
+        "enabled": false
+      },
+      {
+        "cap": 25,
+        "key": "manual",
+        "enabled": false
+      },
+      {
+        "cap": 10,
+        "key": "existing-signals",
+        "enabled": false
+      }
+    ],
+    "controls": {
+      "outbound_mode": "off",
+      "nurture_enabled": false,
+      "prospecting_enabled": false,
+      "phase3_scoring_enabled": false,
+      "organic_scoring_enabled": false,
+      "phase3_drafting_enabled": false,
+      "phase3_research_enabled": false,
+      "organic_drafting_enabled": false,
+      "organic_research_enabled": false,
+      "phase3_enrichment_enabled": false,
+      "advertising_master_enabled": false,
+      "sequence_followups_enabled": false,
+      "phase3_apollo_discovery_enabled": false,
+      "warm_relationship_signals_enabled": false,
+      "organic_reddit_commercial_approval_confirmed": false
+    },
+    "qa_records": 0,
+    "news_source": {
+      "enabled": false,
+      "provider": "gdelt"
+    },
+    "drafted_without_draft": 0
+  },
+  "limits": [
+    "Actual GDELT/Reddit provider access and positive signed-in browser form submissions were not exercised.",
+    "Commercial Reddit approval remains false; no search, public reply, email or advertising operation was made.",
+    "All restored source definitions are disabled, including manual and existing-signals. Owner-driven manual intake remains available and does not launch research.",
+    "No Stripe provider call or Game/Host code, records, deployment or UI changes.",
+    "Only M09/M11 repaired in this batch; next M07/M08, then M12."
+  ]
+}

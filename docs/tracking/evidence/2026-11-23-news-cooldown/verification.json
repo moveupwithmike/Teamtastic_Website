@@ -1,0 +1,131 @@
+{
+  "date": "2026-11-23",
+  "scope": "Website news-provider pacing/cooldown repair; research and all prospecting stay Off",
+  "fixes": [
+    "Shared row-locked request reservation gives at least six seconds between Website news starts",
+    "429 stops immediately; numeric and HTTP-date Retry-After respected without a 15-second cap",
+    "Missing/invalid Retry-After uses a persistent fifteen-minute cooldown shared by collector and diagnostics",
+    "Failed lookups remain due; malformed article payloads and failed completion receipts are errors",
+    "Backend helper functions are invoker-only and executable by service_role, not public/anon/authenticated"
+  ],
+  "migration": "20261123112830_respect_news_provider_cooldowns.sql",
+  "release": {
+    "collect-phase3-signals": {
+      "version": 37,
+      "sha256": "647ce42250e9f57bc4358c3db3e2be2c3efbed5b7e02bdf9b6c1f41c191a8670",
+      "source_matches": true
+    },
+    "check-website-provider-access": {
+      "version": 6,
+      "sha256": "f053595b26986b3aa9660f421db0404aebbfeac37179e958eb2fbe4471ed0270",
+      "source_matches": true
+    }
+  },
+  "tests": {
+    "worker_regressions": 45,
+    "types": "passed",
+    "candidate_database_rollback": "passed",
+    "applied_database_rollback": "passed",
+    "live_unsigned": {
+      "collector": 401,
+      "diagnostic": 401
+    },
+    "live_cooldown": "First provider 429 saved cooldown; second live diagnostic returned same retry time without another HTTP attempt",
+    "live_research_off": "Authenticated collector skipped with zero discoveries/records"
+  },
+  "advisories": {
+    "before": 127,
+    "after": 127,
+    "new_findings": []
+  },
+  "source": {
+    "config": {
+      "mode": "artlist",
+      "format": "json",
+      "endpoint": "https://api.gdeltproject.org/api/v2/doc/doc",
+      "news_request_not_before": "2026-11-23T11:47:24.424+00:00"
+    },
+    "enabled": false
+  },
+  "controls": {
+    "hash": "7fb3eb717da791214a08310bbf2c0229",
+    "nurture": false,
+    "research": false,
+    "followups": false,
+    "enrichment": false,
+    "prospecting": false,
+    "outbound_mode": "off",
+    "reddit_approved": false
+  },
+  "responses": [
+    {
+      "id": 62698,
+      "http": 200,
+      "result": {
+        "stripe": "not_called",
+        "results": [
+          {
+            "http": 429,
+            "check": "owned_company_public_news_query",
+            "passed": false,
+            "reason": "provider_cooldown",
+            "provider": "gdelt",
+            "retry_at": "2026-11-23T11:47:24.424+00:00",
+            "signals_saved": 0
+          }
+        ],
+        "read_only": true,
+        "checked_at": "2026-11-23T11:32:24.486Z",
+        "external_messages": 0,
+        "enrichment_executed": false,
+        "prospect_records_saved": 0,
+        "provider_pacing_state_updated": true
+      },
+      "timed_out": false
+    },
+    {
+      "id": 62699,
+      "http": 200,
+      "result": {
+        "stripe": "not_called",
+        "results": [
+          {
+            "http": null,
+            "check": "owned_company_public_news_query",
+            "passed": false,
+            "reason": "provider_cooldown",
+            "provider": "gdelt",
+            "retry_at": "2026-11-23T11:47:24.424+00:00",
+            "signals_saved": 0
+          }
+        ],
+        "read_only": true,
+        "checked_at": "2026-11-23T11:32:36.022Z",
+        "external_messages": 0,
+        "enrichment_executed": false,
+        "prospect_records_saved": 0,
+        "provider_pacing_state_updated": true
+      },
+      "timed_out": false
+    },
+    {
+      "id": 62700,
+      "http": 200,
+      "result": {
+        "reason": "phase3_research_disabled",
+        "created": 0,
+        "skipped": true,
+        "discovered": 0,
+        "send_enabled": false
+      },
+      "timed_out": false
+    }
+  ],
+  "limits": [
+    "GDELT still returned 429; no successful news retrieval is claimed",
+    "This enforces pacing for Website calls; other applications/users sharing a provider egress are outside its control",
+    "Cooldown metadata is the only live source-setting change; system_config hash unchanged",
+    "No fallback source installed or commercial provider subscribed",
+    "No email, Stripe call or Game/Host operation; no Website Vercel release"
+  ]
+}

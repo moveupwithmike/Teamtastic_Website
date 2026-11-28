@@ -1,0 +1,25 @@
+Check supabase/functions/sendScheduledEventEmail/delivery.test.ts
+Check supabase/functions/sendScheduledEventEmail/provider.test.ts
+running 6 tests from ./supabase/functions/sendScheduledEventEmail/delivery.test.ts
+invite email uses saved timezone, escaped content, public code and player route ... ok (77ms)
+draft, cancelled, completed, archived and missing-code events cannot be invited ... ok (714µs)
+receipt is recorded before reporting success and provider key is stable ... ok (2ms)
+missing receipt or failed database acknowledgement holds delivery instead of reporting success ...
+------- output -------
+{"type":"email_send_failure","operation":"event_communication","provider":"resend","error_code":"EMAIL_SEND_FAILED","provider_status":null,"retryable":false,"error_class":"Error","communication_id":"request-1"}
+{"type":"email_send_failure","operation":"event_communication","provider":"resend","error_code":"EMAIL_SEND_FAILED","provider_status":null,"retryable":false,"error_class":"Error","communication_id":"request-1"}
+----- output end -----
+missing receipt or failed database acknowledgement holds delivery instead of reporting success ... ok (4ms)
+definite rejection is failed; network ambiguity is held without raw errors ...
+------- output -------
+{"type":"email_send_failure","operation":"event_communication","provider":"resend","error_code":"EMAIL_INVALID_REQUEST","provider_status":422,"retryable":false,"error_class":"EmailSendError","communication_id":"request-1"}
+{"type":"email_send_failure","operation":"event_communication","provider":"resend","error_code":"EMAIL_SEND_FAILED","provider_status":null,"retryable":false,"error_class":"Error","communication_id":"request-1"}
+----- output end -----
+definite rejection is failed; network ambiguity is held without raw errors ... ok (1ms)
+recipients are revalidated against this event at send time ... ok (563µs)
+running 2 tests from ./supabase/functions/sendScheduledEventEmail/provider.test.ts
+batches use one private recipient per envelope and a stable key for each group ... ok (9ms)
+a partial batch delivery stays ambiguous even if a later group is rejected ... ok (3ms)
+
+ok | 8 passed | 0 failed (198ms)
+

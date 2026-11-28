@@ -85,9 +85,9 @@ export async function finalizeSocialVideoRender({ itemId, renderJobId, output })
   const { data: item, error: itemError } = await db.from("distribution_items")
     .select("id,status,media,source_evidence").eq("id", itemId).maybeSingle();
   if (itemError || !item) return { ok: false, error: "missing_item" };
-  const { data: renderJob } = await db.from("social_video_renders")
-    .select("id,status").eq("id", renderJobId).maybeSingle();
-  if (!renderJob || renderJob.status === "canceled") return { ok: false, error: "missing_job" };
+  const { data: renderJob, error: jobError } = await db.from("social_video_renders")
+    .select("id,item_id,status").eq("id", renderJobId).maybeSingle();
+  if (jobError || !renderJob || renderJob.item_id !== itemId || !["pending", "rendering"].includes(renderJob.status)) return { ok: false, error: "missing_job" };
 
   const media = Array.isArray(item.media) ? item.media : [];
   const finished = { kind: "video", path: output.path, mime: output.mime || "video/mp4", width: output.width || null, height: output.height || null, duration_ms: output.duration_ms || null, render_job_id: renderJobId };

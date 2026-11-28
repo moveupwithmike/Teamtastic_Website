@@ -1,0 +1,13 @@
+
+ RUN  v4.1.12 /private/tmp/eddy-brand-drafts-release
+
+(node:17758) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:17839) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  93 passed (93)
+      Tests  701 passed (701)
+   Start at  15:32:09
+   Duration  6.41s (transform 2.97s, setup 7.98s, import 4.97s, tests 6.02s, environment 13.22s)
+

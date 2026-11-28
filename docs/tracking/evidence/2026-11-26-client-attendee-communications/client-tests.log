@@ -1,0 +1,13 @@
+
+> teamtastic-game-app@0.0.0 test
+> vitest run src/components/client src/pages/ClientPortal.test.jsx src/utils/eventCommunicationRequest.test.js
+
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+
+ Test Files  44 passed (44)
+      Tests  203 passed (203)
+   Start at  17:40:50
+   Duration  46.67s (transform 2.43s, setup 6.65s, import 27.47s, tests 19.84s, environment 31.29s)
+

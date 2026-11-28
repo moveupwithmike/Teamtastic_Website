@@ -1,0 +1,30 @@
+
+ RUN  v4.1.12 /private/tmp/eddy-remaining-modules-release
+
+ ❯ src/app/office/(private)/health/page.test.jsx (2 tests | 1 failed) 77ms
+   × shows a failed health-data load instead of a waiting status and zero checks 68ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/office/(private)/health/page.test.jsx > shows a failed health-data load instead of a waiting status and zero checks
+AssertionError: expected '<div class="space-y-8"><div><h2 class…' to contain 'role="alert"'
+
+Expected: "role="alert""
+Received: "<div class="space-y-8"><div><h2 class="text-3xl font-bold">Conversion health</h2><p class="mt-2 text-slate-400">Daily checks for holiday landing pages, required scheduling fields, availability language, and the 60-minute agenda.</p></div><div class="grid gap-4 sm:grid-cols-3"><section><h3>Current status</h3><p class="text-3xl font-bold text-amber-300">waiting</p></section><section><h3>Checks passed</h3><p class="text-3xl font-bold text-emerald-300">0</p></section><section><h3>Checks failed</h3><p class="text-3xl font-bold text-red-300">0</p></section></div><section><h3>Latest page audit</h3><div class="space-y-4"><p class="text-sm text-slate-400">The first scheduled audit has not run yet.</p></div></section><section><h3>Recent runs</h3><div class="space-y-2"></div></section><p class="text-xs text-slate-500">A failed daily audit creates one deduplicated urgent Office task. The monitor never submits forms or changes public content.</p></div>"
+
+ ❯ src/app/office/(private)/health/page.test.jsx:14:16
+     12|   getOfficeDb.mockResolvedValue({ db: createSupabaseAdminMock({ tables…
+     13|   const html = renderToStaticMarkup(await HealthPage());
+     14|   expect(html).toContain('role="alert"');
+       |                ^
+     15|   expect(html).toContain("Health data unavailable");
+     16|   expect(html).not.toContain("first scheduled audit has not run");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  15:19:17
+   Duration  1.92s (transform 302ms, setup 1.01s, import 421ms, tests 77ms, environment 0ms)
+

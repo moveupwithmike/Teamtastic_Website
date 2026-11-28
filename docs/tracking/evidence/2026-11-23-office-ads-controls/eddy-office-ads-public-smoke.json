@@ -1,0 +1,579 @@
+{
+  "summary": {
+    "base": "https://www.teamtastic.events",
+    "public_pages": 109,
+    "passed": 112,
+    "failed": [],
+    "office_access_checks": 3,
+    "html_routes": 106,
+    "metadata_routes": 3,
+    "verified_redirects": 1
+  },
+  "rows": [
+    {
+      "path": "/blog/best-virtual-holiday-party-companies",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/blog/corporate-game-show-ideas-for-work",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/blog/best-virtual-team-building-companies",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/blog",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/blog/corporate-game-show-activities",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/activities",
+      "status": 307,
+      "ok": true,
+      "verified_redirect": "/games",
+      "destination_http": 200
+    },
+    {
+      "path": "/blog/employee-engagement-activities-remote-teams",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/blog/virtual-christmas-party-ideas-for-work",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/blog/virtual-holiday-party-games",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/blog/remote-team-engagement-tips",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/blog/team-building-for-remote-engineering-teams",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/blog/virtual-holiday-party-packages",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/blog/virtual-holiday-party-ideas-for-large-teams",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/blog/holiday-team-building-activities-for-remote-teams",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/blog/how-to-plan-a-remote-office-holiday-party",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/blog/virtual-icebreaker-games",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/blog/virtual-team-building-ideas",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/blog/zoom-team-building-games",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/blog/virtual-trivia-for-work",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/family-trivia-starter",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/book",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/cancellation-policy",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/concentration",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/count-me-in",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/emoji-madness",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/awards-night",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/bingo",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/eyeconic",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/castle-clash",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/finish-the-lyric",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/fast-facts",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/focus-frenzy",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/game-masters",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/jeopardy",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/last-key-standing",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/icon-face-off",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/lightning-feud",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/match-it-up",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/message-in-a-bottle",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/masterpiece-theatre",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/line-it-up",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/mystery-box",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/checkout-challenge",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/memory-lane",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/mystery-mosaic",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/now-in-theatres",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/name-that-tune",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/online-office-games",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/pitch-perfect",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/powerpoint-roulette",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/puzzle-dash",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/quiet-on-the-set",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/ready-set-pitch",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/scavenger-hunt",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/scribbles-giggles",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/selfie-showdown",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/sound-it-out",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/spin-to-win",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/split-decision",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/star-fusion",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/superlatives",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/the-hot-seat",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/survey-says",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/survey-showdown",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/the-spotlight",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/think-fast",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/treat-yourself",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/trivia",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/unjumble",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/what-the-meme",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/wrong-answers-only",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/whats-the-link",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/word-jam",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/zoom-in",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/games/tiny-campfire",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/icon.svg",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/how-to-plan-a-virtual-family-reunion",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/long-distance-family-game-night",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/multigenerational-family-games",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/pricing",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/resources",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/resources/event-planning-guide",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/resources/how-it-works",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/resources/faq",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/team-experiences",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/themes/black-history-month",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/themes/fall-team-building",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/themes/halloween",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/themes/holiday-team-building",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/use-cases/hr-and-people-ops",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/themes",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/use-cases/remote-engineering-teams",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/use-cases/private-vip-socials",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/virtual-anniversary-party",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/virtual-birthday-game-show",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/virtual-family-game-night",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/use-cases/virtual-intern-cohorts",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/virtual-graduation-party",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/virtual-holiday-party-for-large-groups",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/virtual-team-building",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/virtual-year-end-team-celebration",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/why-teamtastic",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/virtual-family-reunion-game-show",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/office",
+      "status": 307,
+      "ok": true,
+      "access_boundary": true
+    },
+    {
+      "path": "/office/command-center",
+      "status": 307,
+      "ok": true,
+      "access_boundary": true
+    },
+    {
+      "path": "/office/roi",
+      "status": 307,
+      "ok": true,
+      "access_boundary": true
+    }
+  ]
+}

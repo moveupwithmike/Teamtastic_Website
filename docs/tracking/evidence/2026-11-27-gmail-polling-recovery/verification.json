@@ -1,0 +1,71 @@
+{
+  "modules": [
+    "M26",
+    "M46"
+  ],
+  "date": "2026-11-27",
+  "status": "Working in tested scope",
+  "scope": "Gmail inbound polling, identity checkpoint reporting and the single recovered Gmail incident; no Website UI, gameplay, Host or Stripe changes.",
+  "root_causes": {
+    "incident": "One Google OAuth HTTP 500 internal_failure on November 25 at 15:35 UTC. Next scheduled poll completed at 15:40 UTC. Live incident collector lacks the old generic agent-recovery helper, so the recovered alert required evidence-based resolution.",
+    "mailbox": "The failed pre-identity request created an unverified row; each old poll marked that placeholder syncing before resolving Google profile identity, then completed against the real mailbox and left the placeholder behind."
+  },
+  "changes": [
+    "Write mailbox checkpoints only after Google confirms identity; pre-identity failures stay visible in agent_log without inventing a mailbox.",
+    "Retry temporary OAuth HTTP 500/502/503/504 responses at most three times with 250ms/500ms backoff. Invalid credentials and throttling are not immediately retried.",
+    "Log incomplete OAuth configuration as a failure; update a configured actual mailbox only when its identity is supplied.",
+    "Guarded audited resolution of the single recovered incident and its task; archived and removed only the empty unverified placeholder after fresh healthy poll proof."
+  ],
+  "before_tests": {
+    "passed": 14,
+    "failed": 5,
+    "note": "Five targeted new regression checks failed before the repair; later safety checks were added to the final run."
+  },
+  "tests": {
+    "passed": 40,
+    "failed": 0,
+    "scope": "Gmail ingestion, parsing, pagination, idempotency, auth/disabled controls, identity mismatch, missing config, OAuth retry/failure, classification/injection/LLM fallback"
+  },
+  "typecheck": "passed on exact staged entrypoint",
+  "database_controls": "Existing rollback-only reply/opt-out SQL passed. Replies stop cold sequences/tasks/drafts, daily queue shows reply, suppression blocks prospecting/nurture and survives later replies. All fixtures/control changes rolled back; no sender called.",
+  "deployment": {
+    "function": "ingest-gmail-replies",
+    "deployed_source_matches": true,
+    "shared_dependencies_changed": false,
+    "custom_auth_preserved": true,
+    "unsigned_status": 401,
+    "authenticated_status": 200,
+    "processed": 0,
+    "inserted": 0,
+    "manual_poll_at": "2026-11-27T19:33:23.403Z",
+    "scheduled_poll_at": "2026-11-27T19:35:03.407391Z",
+    "cron": "unchanged, active every five minutes"
+  },
+  "data_repair": {
+    "rehearsal_passed": true,
+    "applied": true,
+    "incident_id": "d2a6fdc1-0b9a-4b61-976e-c17187dfe2ba",
+    "incident_status": "resolved",
+    "owner_task_completed": true,
+    "resolution_audit_count": 1,
+    "placeholder_count": 0,
+    "real_mailboxes_retained": 1
+  },
+  "final_state": {
+    "mailbox_healthy": true,
+    "open_incident_count": 0,
+    "config_hash": "23b51ca78390989a6b4688d82044e10d",
+    "controls_unchanged": true,
+    "attendee_sender_off": true,
+    "health_advisories": 0,
+    "emails_sent": 0,
+    "stripe_api_calls": 0,
+    "outbound_changed": false,
+    "gameplay_host_changed_or_executed": false
+  },
+  "limitations": [
+    "No new email was sent to create an end-to-end reply in this run; matching/stop/opt-out handling used provider mocks and real-backend rollback tests.",
+    "Google server errors were simulated; no real provider outage was induced. Network exceptions still fail visibly for the next scheduled poll.",
+    "The broader absent automatic incident-recovery helper was not installed; this one recovered Gmail incident was resolved with recorded evidence. Persistent future failures remain operator-review incidents."
+  ]
+}

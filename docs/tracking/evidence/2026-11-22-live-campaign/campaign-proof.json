@@ -1,0 +1,24 @@
+[
+  {
+    "proof": {
+      "campaign": {
+        "id": "60ac1ed7-611d-4909-a02d-c841c367dcff",
+        "name": "QA ONLY - Website campaign 2026-11-22",
+        "approved_at": null,
+        "asset_count": 9,
+        "candidate_limit": 1,
+        "research_status": "paused",
+        "enrichment_limit": 0,
+        "settings_version": 2
+      },
+      "controls": {
+        "ads": false,
+        "social": false,
+        "nurture": false,
+        "sequences": false,
+        "prospecting": false,
+        "outbound_mode": "off"
+      }
+    }
+  }
+]

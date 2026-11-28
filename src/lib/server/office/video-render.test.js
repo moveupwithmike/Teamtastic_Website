@@ -124,6 +124,17 @@ describe("newRenderJob", () => {
 describe("finalizeSocialVideoRender", () => {
   beforeEach(() => { vi.clearAllMocks(); getSupabaseAdmin.mockReset(); });
 
+  it.each([
+    { job: { id: "job_1", item_id: "another_item", status: "pending" }, error: null },
+    { job: { id: "job_1", item_id: "item_video", status: "done" }, error: null },
+    { job: { id: "job_1", item_id: "item_video", status: "pending" }, error: { message: "unavailable" } },
+  ])("rejects a foreign, completed or unreadable render job before changing media: %j", async ({ job, error }) => {
+    const db = createSupabaseAdminMock({ tables: { distribution_items: { data: VIDEO_ITEM, error: null }, social_video_renders: { data: job, error } } });
+    getSupabaseAdmin.mockReturnValue(db);
+    expect(await finalizeSocialVideoRender({ itemId: "item_video", renderJobId: "job_1", output: { path: "video/test.mp4", mime: "video/mp4" } })).toEqual({ ok: false, error: "missing_job" });
+    for (const query of db.from.mock.results) expect(query.value.update).not.toHaveBeenCalled();
+  });
+
   it("attaches the produced file as media, marks the job done, and records a rendered event", async () => {
     const eventRows = [];
     const itemUpdates = [];
@@ -138,7 +149,7 @@ describe("finalizeSocialVideoRender", () => {
         social_video_renders: ({ calls }) => {
           const update = calls.find((c) => c.method === "update");
           if (update) { jobUpdates.push(update.args[0]); return { data: { id: "job_1" }, error: null }; }
-          return { data: { id: "job_1", status: "pending" }, error: null };
+          return { data: { id: "job_1", item_id: "item_video", status: "pending" }, error: null };
         },
         distribution_item_events: ({ calls }) => {
           calls.filter((c) => c.method === "insert").forEach((c) => eventRows.push(c.args[0]));

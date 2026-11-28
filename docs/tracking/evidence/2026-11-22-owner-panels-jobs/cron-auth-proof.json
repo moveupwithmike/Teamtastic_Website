@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-11-22T23:32:14.491Z",
+  "scope": "Protected Website Cron routes outside action windows; no worker or provider action",
+  "checks": [
+    {
+      "path": "/api/cron/autopilot",
+      "mode": "invalid credential",
+      "http": 401,
+      "reason": "unauthorized",
+      "passed": true
+    },
+    {
+      "path": "/api/cron/social-morning",
+      "mode": "invalid credential",
+      "http": 401,
+      "reason": "unauthorized",
+      "passed": true
+    }
+  ]
+}

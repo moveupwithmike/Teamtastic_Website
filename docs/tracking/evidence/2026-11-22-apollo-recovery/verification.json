@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-22",
+  "modules": [
+    "M07",
+    "M08"
+  ],
+  "scope": "Website automatic search limits, manual search bounds and enrichment result recovery",
+  "migration": "20261123024300_reliable_apollo_search_and_enrichment",
+  "worker_tests": {
+    "passed": 45,
+    "failed": 0,
+    "files": [
+      "apollo-workers-test.ts",
+      "campaign-research-test.ts",
+      "marketing-entrypoints-test.ts"
+    ],
+    "network_permission": false
+  },
+  "database_verification": "Candidate and applied-migration rollback tests passed: actual SQL per-run/lifetime/page windows, Off gates, service-only functions, oversized response rejection, search replay/page commit, atomic enrichment terminal-write failure, response-only recovery, duplicate prevention, research-seed classification, suppression/exclusion/no-match receipts and uncertain paid-request holds. No system_config update was made. Missing SQL-NULL receipts are also rejected by database constraints.",
+  "deployments": {
+    "discover-apollo-candidates": {
+      "version": 31,
+      "status": "ACTIVE",
+      "sha": "3bb3415f273287a145677ca7862127d84d18565288211302e553b184cb49a28e",
+      "mismatch": []
+    },
+    "process-apollo-enrichment": {
+      "version": 28,
+      "status": "ACTIVE",
+      "sha": "1095bd1f5e1a909893e17af52bdfac765f5c6e5ccc24851708a47a06e728de4e",
+      "mismatch": []
+    }
+  },
+  "live_auth_checks": {
+    "both_unsigned_calls": 401
+  },
+  "types": "Source and exact deployed-release handler checks passed",
+  "security": {
+    "before_groups": 127,
+    "after_groups": 127,
+    "changed_findings": 0,
+    "health_findings": 0
+  },
+  "snapshot": {
+    "attempts": 0,
+    "controls": {
+      "outbound_mode": "off",
+      "nurture_enabled": false,
+      "prospecting_enabled": false,
+      "phase3_scoring_enabled": false,
+      "organic_scoring_enabled": false,
+      "phase3_drafting_enabled": false,
+      "phase3_research_enabled": false,
+      "active_sales_campaign_id": null,
+      "organic_drafting_enabled": false,
+      "organic_research_enabled": false,
+      "phase3_enrichment_enabled": false,
+      "advertising_master_enabled": false,
+      "sequence_followups_enabled": false,
+      "eddie_apollo_search_enabled": true,
+      "phase3_apollo_discovery_enabled": false,
+      "warm_relationship_signals_enabled": false,
+      "organic_reddit_commercial_approval_confirmed": false
+    },
+    "qa_candidates": 0,
+    "recovery_tasks": 0
+  },
+  "limits": [
+    "All provider success/failure responses were simulated. No Apollo lookup, paid enrichment, email or Stripe provider operation was made.",
+    "Pending or uncertain enrichment requires receipt investigation. It is never automatically resubmitted for another possible charge.",
+    "Saved results finalize without provider calls while automation is Off. Follow-on dispatch stays pending until the relevant automation is enabled for the active campaign.",
+    "Existing manual Apollo permission remains on as before; no manual search was run. It retains separate approval, receipt and contact-count checks.",
+    "No Vercel Website release, Game App, Host dashboard or provider configuration change occurred.",
+    "Next readiness repair is M12 warm-signal queue failure reporting; a full simulated acquisition journey and live provider/certification proofs still remain."
+  ],
+  "receipt_guard_migration": "20261123024755_require_saved_apollo_response_arrays"
+}

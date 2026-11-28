@@ -1,0 +1,18 @@
+{
+  "version": 28,
+  "all_six_deployed_files_match": true,
+  "changed_files": [
+    "functions/sync-marketing-performance/index.ts",
+    "functions/sync-marketing-performance/handler.ts",
+    "functions/_shared/marketing-performance.ts"
+  ],
+  "unchanged_runtime_auth": true,
+  "hashes": {
+    "functions/sync-marketing-performance/index.ts": "1c82b3d7023fb0084f0230c67e0bef10be1869f8346b7d5256c409a37577ecf4",
+    "functions/sync-marketing-performance/handler.ts": "d7ac98b07798728639892b02fd57d9dd81726bcc707d98edcb885a1087fc07fc",
+    "functions/_shared/runtime.ts": "2e8e4e85f99b4656f876490adf5bdfc96a6ca561a995ab602dd7630a932d5ac0",
+    "functions/_shared/marketing-performance.ts": "2bebe908ec8b984984d9675a144da189631ddcb6a50a2252803aedaf4caece53",
+    "functions/_shared/google-ads-read.ts": "a3232c8b16b788f70b47ee271faf2fdb3653f72935d231ac15ab470672f5210f",
+    "functions/sync-marketing-performance/deno.json": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537"
+  }
+}

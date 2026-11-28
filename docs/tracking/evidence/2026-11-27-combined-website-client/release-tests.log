@@ -1,0 +1,17 @@
+
+> temp_next_app@0.1.0 test
+> vitest run
+
+(node:29309) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /private/tmp/eddy-combined-client-release
+
+(node:29414) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  98 passed (98)
+      Tests  781 passed (781)
+   Start at  16:46:48
+   Duration  7.46s (transform 3.09s, setup 8.90s, import 5.46s, tests 6.74s, environment 17.18s)
+

@@ -1,0 +1,26 @@
+Check file:///private/tmp/eddy-reassessment-deployed-runtime/supabase/tests/runtime-test.ts
+running 7 tests from ../../../../../private/tmp/eddy-reassessment-deployed-runtime/supabase/tests/runtime-test.ts
+authorizeWebhook rejects unsupported methods before reading secrets ... ok (242ms)
+authorizeWebhook rejects missing and incorrect credentials ... ok (147ms)
+authorizeWebhook accepts the configured credential ... ok (14ms)
+runtime error helpers preserve safe error information ... ok (29ms)
+new named Supabase secret keys take precedence over the legacy key ... ok (617µs)
+service authorization accepts a modern key on apikey ... ok (10ms)
+named website authority works without admitting the retired legacy key ... FAILED (116ms)
+
+ ERRORS 
+
+named website authority works without admitting the retired legacy key => ../../../../../private/tmp/eddy-reassessment-deployed-runtime/supabase/tests/runtime-test.ts:72:6
+error: Error: named website key was rejected
+function assert(condition: unknown, message: string): asserts condition { if (!condition) throw new Error(message); }
+                                                                                                ^
+    at assert (file:///private/tmp/eddy-reassessment-deployed-runtime/supabase/tests/runtime-test.ts:9:97)
+    at file:///private/tmp/eddy-reassessment-deployed-runtime/supabase/tests/runtime-test.ts:77:5
+
+ FAILURES 
+
+named website authority works without admitting the retired legacy key => ../../../../../private/tmp/eddy-reassessment-deployed-runtime/supabase/tests/runtime-test.ts:72:6
+
+FAILED | 6 passed | 1 failed (1s)
+
+error: Test failed

@@ -1,0 +1,349 @@
+{
+  "module": "M34",
+  "date": "2026-11-27",
+  "status": "Working",
+  "scope": "Client account settings and client-contact/organization field authority only; no gameplay or Host source/behavior change.",
+  "production_applied": true,
+  "frontend_published": true,
+  "client_commit": "e18cd47ddf5971334bd85415be2c8ac4eaad4139",
+  "client_files": 4,
+  "migration": "supabase/migrations/20261127145745_guard_client_contact_profile_fields.sql",
+  "migration_sha256": "a63f70bed80e4311bccbaac352f5f593b4aae750a32fccb903f5efae27f0ce8d",
+  "confirmed_gap": "Authenticated own-contact role/email/client reassignment and subsequent synthetic foreign-client billing update succeeded in rollback baseline. Legitimate client_admin could also change plan, credit and feature fields.",
+  "database_before": {
+    "authorized_staff_authority_preserved": true,
+    "client_admin_profile_and_branding_work": true,
+    "client_credit_change_denied": false,
+    "client_feature_activation_denied": false,
+    "client_plan_change_denied": false,
+    "client_relink_denied": false,
+    "controls_unchanged": true,
+    "email_identity_change_denied": false,
+    "foreign_billing_change_denied": false,
+    "own_name_phone_save_works": true,
+    "role_change_denied": false
+  },
+  "candidate_checks": {
+    "authorized_staff_authority_preserved": true,
+    "client_admin_profile_and_branding_work": true,
+    "client_credit_change_denied": true,
+    "client_feature_activation_denied": true,
+    "client_plan_change_denied": true,
+    "client_relink_denied": true,
+    "controls_unchanged": true,
+    "email_identity_change_denied": true,
+    "foreign_billing_change_denied": true,
+    "own_name_phone_save_works": true,
+    "role_change_denied": true,
+    "table_grants_unchanged": true
+  },
+  "candidate_check_count": 12,
+  "additional_candidate_assertions": "Both guard functions are private, SECURITY INVOKER, empty search_path, owned by postgres and have no anon/authenticated/service_role EXECUTE grants. Trigger invocation works without exposing a callable RPC.",
+  "guard_scope": "No table grants/RLS widened. Ordinary contact edits only name/phone plus managed timestamp. Client admins may edit intended organization contact and branding fields. Trusted server functions and active staff retain existing authority.",
+  "before_client_tests": {
+    "failed": 11,
+    "passed": 3,
+    "files": 2
+  },
+  "focused_client_tests": {
+    "passed": 14,
+    "files": 2
+  },
+  "broader_client_run": "The full selected client run was stopped after a 30-second timeout in unchanged ClientPortal.test.jsx; an affected rerun under concurrent build also timed out. Neither is counted as clean. The subsequent four-file affected run passed all 26 tests with no timeout increases.",
+  "build": "Passed on exact published current-main release.",
+  "lint": {
+    "errors": 0,
+    "warnings": 2,
+    "notes": [
+      "ClientProfileSettings complexity 27",
+      "saveDetails complexity 28"
+    ]
+  },
+  "boundary": "Pass: zero violations",
+  "rollback": "Exact reviewed source-guarded rollback restored original policy/trigger/ACL hash 6794f45746ce593bc074b2c6031c5f61; outer transaction rolled all DDL/data back.",
+  "advisors": {
+    "security_count": 127,
+    "security_by_name": {
+      "rls_enabled_no_policy": 1,
+      "extension_in_public": 1,
+      "unsupported_reg_types": 1,
+      "anon_security_definer_function_executable": 1,
+      "authenticated_security_definer_function_executable": 1,
+      "auth_allow_anonymous_sign_ins": 122
+    },
+    "health_count": 0
+  },
+  "final_state": {
+    "config_hash": "23b51ca78390989a6b4688d82044e10d",
+    "qa_sessions": 0,
+    "guards_installed": true,
+    "attendee_sender_off": true,
+    "qa_contact_restored": true,
+    "qa_public_role_restored": true,
+    "temporary_foreign_clients": 0
+  },
+  "stripe_api_calls": 0,
+  "emails_sent": 0,
+  "outbound_changed": false,
+  "gameplay_host_source_changed": false,
+  "gameplay_host_executed": false,
+  "permanent_test_data": 0,
+  "remaining": [],
+  "affected_client_tests": {
+    "passed": 26,
+    "files": 4,
+    "runner": "One thread, sequentially after stopping concurrent build; original test time limits unchanged."
+  },
+  "staff_authority_trust": "Read-only inspection confirms authenticated cannot UPDATE public.users.role. The staff exception uses this protected server-owned role, not editable contact roles or user_metadata. Recheck this permission before applying.",
+  "database_owner_approved": true,
+  "installed_version": "20261127145745",
+  "prepared_migration_path": "supabase/migrations/20261127134456_guard_client_contact_profile_fields.sql",
+  "installed_source_checks": {
+    "guard_client_account_profile_fields_exact_body": true,
+    "guard_client_account_profile_fields_private_invoker_owner": true,
+    "guard_client_account_profile_fields_empty_search_path": true,
+    "guard_client_account_profile_fields_no_browser_or_service_execute": true,
+    "guard_client_contact_profile_fields_exact_body": true,
+    "guard_client_contact_profile_fields_private_invoker_owner": true,
+    "guard_client_contact_profile_fields_empty_search_path": true,
+    "guard_client_contact_profile_fields_no_browser_or_service_execute": true,
+    "both_guard_triggers_present": true,
+    "staff_role_protected": true
+  },
+  "applied_checks": {
+    "authorized_staff_authority_preserved": true,
+    "client_admin_profile_and_branding_work": true,
+    "client_credit_change_denied": true,
+    "client_feature_activation_denied": true,
+    "client_plan_change_denied": true,
+    "client_relink_denied": true,
+    "controls_unchanged": true,
+    "email_identity_change_denied": true,
+    "foreign_billing_change_denied": true,
+    "own_name_phone_save_works": true,
+    "role_change_denied": true,
+    "table_grants_unchanged": true
+  },
+  "advisors_after": {
+    "security_count": 127,
+    "health_count": 0
+  },
+  "proposed_client_release": {
+    "source_sha": "e18cd47ddf5971334bd85415be2c8ac4eaad4139",
+    "runtime_fingerprint": "014d5739713056e554b94423e28a99db7cf9845aabbc9e5bfe86e6e16cc34bc0",
+    "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+    "features": {
+      "private_chat": true,
+      "hype": true,
+      "player_identity": true,
+      "host_music": true,
+      "broadcast_holding": true
+    }
+  },
+  "current_remote_and_live_main": "e18cd47ddf5971334bd85415be2c8ac4eaad4139",
+  "reconciliation": {
+    "module": "M34",
+    "date": "2026-11-27",
+    "source_sha": "2c88e2b22754f7b5cd341e3fd14a3c23d1d27e33",
+    "base_main": "e5d3008f604d3cd6fa92418e9b0c8c4dae2eef68",
+    "previous_candidate": "53caf6f9c65d42c7969312dd59d0fba4b86318a1",
+    "reconciliation": "Clean one-commit rebase; same four-file patch, no gameplay or Host edits",
+    "files": [
+      "src/components/client/ClientProfileSettings.jsx",
+      "src/components/client/ClientProfileSettings.test.jsx",
+      "src/repositories/clientPortal.js",
+      "src/repositories/clientProfilePersistence.test.js"
+    ],
+    "affected_tests": {
+      "passed": 26,
+      "files": 4
+    },
+    "client_suite": {
+      "passed": 240,
+      "files": 46,
+      "original_time_limits": true
+    },
+    "lint": {
+      "errors": 0,
+      "complexity_warnings": 2
+    },
+    "boundary": "pass, zero violations",
+    "build": "Passed on exact reconciled commit; 27m 30s",
+    "published": true,
+    "publication_approved": true,
+    "live_settings_verified": true,
+    "database_change_required": false,
+    "remaining": [],
+    "stripe": "simulated; no provider calls",
+    "outbound_controls_changed": false,
+    "gameplay_host_changed_or_executed": false,
+    "release_manifest": {
+      "source_sha": "2c88e2b22754f7b5cd341e3fd14a3c23d1d27e33",
+      "runtime_fingerprint": "c02f1421f64978a630549d9b4b8f10504a2f72e530d64cb14da4825141aa7833",
+      "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+      "features": {
+        "private_chat": true,
+        "hype": true,
+        "player_identity": true,
+        "host_music": true,
+        "broadcast_holding": true
+      }
+    },
+    "same_patch_bytes_as_previous_candidate": true,
+    "patch_sha256": "74653733a43668e00cb183ff8fb857690731f124f1a4bd8115d510a297592cc6",
+    "final_main_recheck": "Remote main and live still e5d3008f604d3cd6fa92418e9b0c8c4dae2eef68; clean candidate is one commit ahead",
+    "published_followup": {
+      "owner_approved": true,
+      "approval_scope": "Same approved four-file patch; rebased unchanged onto newer main before publication.",
+      "source_sha": "e18cd47ddf5971334bd85415be2c8ac4eaad4139",
+      "base_main": "c3be8a34b5f614d7e16e0e2a45db2c34f2a21a9f",
+      "patch_sha256": "74653733a43668e00cb183ff8fb857690731f124f1a4bd8115d510a297592cc6",
+      "patch_identical_to_approved": true,
+      "files": 4,
+      "published": true,
+      "live_manifest": {
+        "source_sha": "e18cd47ddf5971334bd85415be2c8ac4eaad4139",
+        "runtime_fingerprint": "014d5739713056e554b94423e28a99db7cf9845aabbc9e5bfe86e6e16cc34bc0",
+        "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+        "features": {
+          "private_chat": true,
+          "hype": true,
+          "player_identity": true,
+          "host_music": true,
+          "broadcast_holding": true
+        }
+      },
+      "live_verified": true,
+      "client_tests": {
+        "passed": 240,
+        "files": 46,
+        "original_time_limits": true
+      },
+      "lint": {
+        "errors": 0,
+        "complexity_warnings": 2
+      },
+      "boundary": "pass; zero violations",
+      "build": "passed; exact current-main candidate, 15.73s",
+      "database_change": false,
+      "live_checks": {
+        "ordinary_client_signin": true,
+        "organizer_profile_only": true,
+        "blank_profile_name_blocked": true,
+        "profile_save_and_reload": true,
+        "profile_whitespace_trimmed": true,
+        "profile_restored_through_form": true,
+        "client_admin_organization_tab": true,
+        "blank_organization_name_blocked": true,
+        "malformed_billing_email_blocked": true,
+        "pending_save_inputs_and_tabs_disabled_observed": true,
+        "organization_save_and_reload": true,
+        "billing_email_lowercased_and_trimmed": true,
+        "plan_read_only_and_unchanged": true,
+        "organization_restored_through_form": true,
+        "organizer_role_restored": true,
+        "organization_tab_hidden_after_role_restore": true,
+        "settings_dialog_closed": true,
+        "signed_out_to_login": true,
+        "qa_sessions": 0,
+        "controls_hash_unchanged": true,
+        "attendee_sender_off": true
+      },
+      "limitations": "Provider/network failure, retry, zero-row update, stale-account response and pending-save dismissal protection have automated proof. No live outage was forced; no new external invitation email was sent. Previous invitation/sign-in and database safeguards retain their separately dated evidence.",
+      "final_state": {
+        "contact_restored": true,
+        "client_restored": true,
+        "public_role_restored": true,
+        "qa_sessions": 0,
+        "config_hash": "23b51ca78390989a6b4688d82044e10d",
+        "attendee_sender_off": true,
+        "consumed_private_link_removed": true
+      },
+      "emails_sent": 0,
+      "stripe_api_calls": 0,
+      "outbound_changed": false,
+      "gameplay_host_source_changed": false,
+      "gameplay_host_executed": false,
+      "new_persistent_qa_records": 0
+    }
+  },
+  "reconciled_client_suite": {
+    "passed": 240,
+    "files": 46,
+    "original_time_limits": true
+  },
+  "live_verification": {
+    "owner_approved": true,
+    "approval_scope": "Same approved four-file patch; rebased unchanged onto newer main before publication.",
+    "source_sha": "e18cd47ddf5971334bd85415be2c8ac4eaad4139",
+    "base_main": "c3be8a34b5f614d7e16e0e2a45db2c34f2a21a9f",
+    "patch_sha256": "74653733a43668e00cb183ff8fb857690731f124f1a4bd8115d510a297592cc6",
+    "patch_identical_to_approved": true,
+    "files": 4,
+    "published": true,
+    "live_manifest": {
+      "source_sha": "e18cd47ddf5971334bd85415be2c8ac4eaad4139",
+      "runtime_fingerprint": "014d5739713056e554b94423e28a99db7cf9845aabbc9e5bfe86e6e16cc34bc0",
+      "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+      "features": {
+        "private_chat": true,
+        "hype": true,
+        "player_identity": true,
+        "host_music": true,
+        "broadcast_holding": true
+      }
+    },
+    "live_verified": true,
+    "client_tests": {
+      "passed": 240,
+      "files": 46,
+      "original_time_limits": true
+    },
+    "lint": {
+      "errors": 0,
+      "complexity_warnings": 2
+    },
+    "boundary": "pass; zero violations",
+    "build": "passed; exact current-main candidate, 15.73s",
+    "database_change": false,
+    "live_checks": {
+      "ordinary_client_signin": true,
+      "organizer_profile_only": true,
+      "blank_profile_name_blocked": true,
+      "profile_save_and_reload": true,
+      "profile_whitespace_trimmed": true,
+      "profile_restored_through_form": true,
+      "client_admin_organization_tab": true,
+      "blank_organization_name_blocked": true,
+      "malformed_billing_email_blocked": true,
+      "pending_save_inputs_and_tabs_disabled_observed": true,
+      "organization_save_and_reload": true,
+      "billing_email_lowercased_and_trimmed": true,
+      "plan_read_only_and_unchanged": true,
+      "organization_restored_through_form": true,
+      "organizer_role_restored": true,
+      "organization_tab_hidden_after_role_restore": true,
+      "settings_dialog_closed": true,
+      "signed_out_to_login": true,
+      "qa_sessions": 0,
+      "controls_hash_unchanged": true,
+      "attendee_sender_off": true
+    },
+    "limitations": "Provider/network failure, retry, zero-row update, stale-account response and pending-save dismissal protection have automated proof. No live outage was forced; no new external invitation email was sent. Previous invitation/sign-in and database safeguards retain their separately dated evidence.",
+    "final_state": {
+      "contact_restored": true,
+      "client_restored": true,
+      "public_role_restored": true,
+      "qa_sessions": 0,
+      "config_hash": "23b51ca78390989a6b4688d82044e10d",
+      "attendee_sender_off": true,
+      "consumed_private_link_removed": true
+    },
+    "emails_sent": 0,
+    "stripe_api_calls": 0,
+    "outbound_changed": false,
+    "gameplay_host_source_changed": false,
+    "gameplay_host_executed": false,
+    "new_persistent_qa_records": 0
+  }
+}

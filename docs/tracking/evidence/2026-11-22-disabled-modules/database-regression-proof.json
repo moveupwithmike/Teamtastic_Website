@@ -1,0 +1,5 @@
+[
+  {
+    "evidence": "PASS: real backend score/history, warm/reactivation/enrichment/outreach/nurture off gates; no system_config update; all synthetic data rolled back, no provider calls"
+  }
+]

@@ -1,0 +1,15 @@
+
+> temp_next_app@0.1.0 test
+> vitest run --maxWorkers=1 --testTimeout=30000 --hookTimeout=30000 src/lib/server/office/sales-workspace.test.js src/lib/server/office/eddie.test.js
+
+
+ RUN  v4.1.12 /private/tmp/eddy-partial-website-release
+
+(node:40236) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  2 passed (2)
+      Tests  28 passed (28)
+   Start at  14:17:32
+   Duration  102.72s (transform 25.32s, setup 24.02s, import 12.88s, tests 28.77s, environment 23ms)
+

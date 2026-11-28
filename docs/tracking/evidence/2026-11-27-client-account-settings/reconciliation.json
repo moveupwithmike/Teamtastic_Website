@@ -1,0 +1,126 @@
+{
+  "module": "M34",
+  "date": "2026-11-27",
+  "source_sha": "2c88e2b22754f7b5cd341e3fd14a3c23d1d27e33",
+  "base_main": "e5d3008f604d3cd6fa92418e9b0c8c4dae2eef68",
+  "previous_candidate": "53caf6f9c65d42c7969312dd59d0fba4b86318a1",
+  "reconciliation": "Clean one-commit rebase; same four-file patch, no gameplay or Host edits",
+  "files": [
+    "src/components/client/ClientProfileSettings.jsx",
+    "src/components/client/ClientProfileSettings.test.jsx",
+    "src/repositories/clientPortal.js",
+    "src/repositories/clientProfilePersistence.test.js"
+  ],
+  "affected_tests": {
+    "passed": 26,
+    "files": 4
+  },
+  "client_suite": {
+    "passed": 240,
+    "files": 46,
+    "original_time_limits": true
+  },
+  "lint": {
+    "errors": 0,
+    "complexity_warnings": 2
+  },
+  "boundary": "pass, zero violations",
+  "build": "Passed on exact reconciled commit; 27m 30s",
+  "published": true,
+  "publication_approved": true,
+  "live_settings_verified": true,
+  "database_change_required": false,
+  "remaining": [],
+  "stripe": "simulated; no provider calls",
+  "outbound_controls_changed": false,
+  "gameplay_host_changed_or_executed": false,
+  "release_manifest": {
+    "source_sha": "2c88e2b22754f7b5cd341e3fd14a3c23d1d27e33",
+    "runtime_fingerprint": "c02f1421f64978a630549d9b4b8f10504a2f72e530d64cb14da4825141aa7833",
+    "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+    "features": {
+      "private_chat": true,
+      "hype": true,
+      "player_identity": true,
+      "host_music": true,
+      "broadcast_holding": true
+    }
+  },
+  "same_patch_bytes_as_previous_candidate": true,
+  "patch_sha256": "74653733a43668e00cb183ff8fb857690731f124f1a4bd8115d510a297592cc6",
+  "final_main_recheck": "Remote main and live still e5d3008f604d3cd6fa92418e9b0c8c4dae2eef68; clean candidate is one commit ahead",
+  "published_followup": {
+    "owner_approved": true,
+    "approval_scope": "Same approved four-file patch; rebased unchanged onto newer main before publication.",
+    "source_sha": "e18cd47ddf5971334bd85415be2c8ac4eaad4139",
+    "base_main": "c3be8a34b5f614d7e16e0e2a45db2c34f2a21a9f",
+    "patch_sha256": "74653733a43668e00cb183ff8fb857690731f124f1a4bd8115d510a297592cc6",
+    "patch_identical_to_approved": true,
+    "files": 4,
+    "published": true,
+    "live_manifest": {
+      "source_sha": "e18cd47ddf5971334bd85415be2c8ac4eaad4139",
+      "runtime_fingerprint": "014d5739713056e554b94423e28a99db7cf9845aabbc9e5bfe86e6e16cc34bc0",
+      "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+      "features": {
+        "private_chat": true,
+        "hype": true,
+        "player_identity": true,
+        "host_music": true,
+        "broadcast_holding": true
+      }
+    },
+    "live_verified": true,
+    "client_tests": {
+      "passed": 240,
+      "files": 46,
+      "original_time_limits": true
+    },
+    "lint": {
+      "errors": 0,
+      "complexity_warnings": 2
+    },
+    "boundary": "pass; zero violations",
+    "build": "passed; exact current-main candidate, 15.73s",
+    "database_change": false,
+    "live_checks": {
+      "ordinary_client_signin": true,
+      "organizer_profile_only": true,
+      "blank_profile_name_blocked": true,
+      "profile_save_and_reload": true,
+      "profile_whitespace_trimmed": true,
+      "profile_restored_through_form": true,
+      "client_admin_organization_tab": true,
+      "blank_organization_name_blocked": true,
+      "malformed_billing_email_blocked": true,
+      "pending_save_inputs_and_tabs_disabled_observed": true,
+      "organization_save_and_reload": true,
+      "billing_email_lowercased_and_trimmed": true,
+      "plan_read_only_and_unchanged": true,
+      "organization_restored_through_form": true,
+      "organizer_role_restored": true,
+      "organization_tab_hidden_after_role_restore": true,
+      "settings_dialog_closed": true,
+      "signed_out_to_login": true,
+      "qa_sessions": 0,
+      "controls_hash_unchanged": true,
+      "attendee_sender_off": true
+    },
+    "limitations": "Provider/network failure, retry, zero-row update, stale-account response and pending-save dismissal protection have automated proof. No live outage was forced; no new external invitation email was sent. Previous invitation/sign-in and database safeguards retain their separately dated evidence.",
+    "final_state": {
+      "contact_restored": true,
+      "client_restored": true,
+      "public_role_restored": true,
+      "qa_sessions": 0,
+      "config_hash": "23b51ca78390989a6b4688d82044e10d",
+      "attendee_sender_off": true,
+      "consumed_private_link_removed": true
+    },
+    "emails_sent": 0,
+    "stripe_api_calls": 0,
+    "outbound_changed": false,
+    "gameplay_host_source_changed": false,
+    "gameplay_host_executed": false,
+    "new_persistent_qa_records": 0
+  }
+}

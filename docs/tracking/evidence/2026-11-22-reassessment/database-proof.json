@@ -1,0 +1,76 @@
+[
+  {
+    "name": "inquiry-sync",
+    "passed": true,
+    "result": []
+  },
+  {
+    "name": "campaign-intake-batch",
+    "passed": true,
+    "result": []
+  },
+  {
+    "name": "eddie-sales-workspace",
+    "passed": true,
+    "result": []
+  },
+  {
+    "name": "eddy-marketing-support",
+    "passed": true,
+    "result": [
+      {
+        "evidence": "PASS: draft/research/account/media/ad/measurement contracts, concurrency, replay, privacy; all action gates off, no provider calls, fixtures rolled back"
+      }
+    ]
+  },
+  {
+    "name": "eddy-cancellation-email-evidence",
+    "passed": true,
+    "result": [
+      {
+        "evidence": "PASS: cancellation/refund-review/no-show, retry, email acceptance/delivery distinction, evidence replay, private permissions; fixtures rolled back"
+      }
+    ]
+  },
+  {
+    "name": "website-availability",
+    "passed": true,
+    "result": [
+      {
+        "evidence": "PASS: blocked dates, working hours, weekends, cadence, whole minutes, buffers, daily cap, expiry and unchanged server-only grants; all fixtures/settings rolled back"
+      }
+    ]
+  },
+  {
+    "name": "website-event-capacity",
+    "passed": true,
+    "result": [
+      {
+        "evidence": "PASS: event overlap rejected, confirmation retains seat, release and expiry free it, expired confirmation rejected, adjacent events allowed, conflicting date changes and expired reactivation rejected, outside hours rejected; fixtures rolled back"
+      }
+    ]
+  },
+  {
+    "name": "website-booking-preparation",
+    "passed": true,
+    "result": [
+      {
+        "evidence": "PASS: confirmation creates prep; reschedule/cancellation close open and in-progress prep; completed/recovery tasks preserved; repeat cleanup idempotent; server-only function; all fixtures rolled back"
+      }
+    ]
+  },
+  {
+    "name": "website-booking-confirmation",
+    "passed": true,
+    "result": [
+      {
+        "evidence": "PASS: held slot releases, late confirmation cannot revive a failed hold, confirmed bookings survive failure cleanup, released slots are reusable; all fixtures rolled back"
+      }
+    ]
+  },
+  {
+    "name": "gmail-reply-controls-outbound-off",
+    "passed": true,
+    "result": []
+  }
+]

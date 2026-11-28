@@ -1,0 +1,141 @@
+{
+  "worker_comparisons": [
+    {
+      "slug": "ingest-gmail-replies",
+      "version": 42,
+      "files": [
+        {
+          "name": "functions/ingest-gmail-replies/index.ts",
+          "matches": true
+        },
+        {
+          "name": "functions/ingest-gmail-replies/handler.ts",
+          "matches": true
+        },
+        {
+          "name": "functions/_shared/runtime.ts",
+          "matches": false
+        },
+        {
+          "name": "functions/_shared/gmail-classification.ts",
+          "matches": true
+        },
+        {
+          "name": "functions/ingest-gmail-replies/deno.json",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "slug": "notify-new-lead",
+      "version": 52,
+      "files": [
+        {
+          "name": "functions/notify-new-lead/index.ts",
+          "matches": true
+        },
+        {
+          "name": "functions/notify-new-lead/handler.ts",
+          "matches": true
+        },
+        {
+          "name": "functions/_shared/runtime.ts",
+          "matches": false
+        },
+        {
+          "name": "functions/_shared/email.ts",
+          "matches": true
+        },
+        {
+          "name": "functions/_shared/lead-notifications.ts",
+          "matches": true
+        },
+        {
+          "name": "functions/notify-new-lead/deno.json",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "slug": "send-approved-outreach",
+      "version": 28,
+      "files": [
+        {
+          "name": "send-approved-outreach/index.ts",
+          "matches": true
+        },
+        {
+          "name": "_shared/runtime.ts",
+          "matches": false
+        },
+        {
+          "name": "_shared/email.ts",
+          "matches": true
+        },
+        {
+          "name": "_shared/outreach.ts",
+          "matches": true
+        },
+        {
+          "name": "send-approved-outreach/deno.json",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "slug": "send-nurture-emails",
+      "version": 46,
+      "files": [
+        {
+          "name": "functions/send-nurture-emails/index.ts",
+          "matches": true
+        },
+        {
+          "name": "functions/send-nurture-emails/handler.ts",
+          "matches": true
+        },
+        {
+          "name": "functions/_shared/runtime.ts",
+          "matches": false
+        },
+        {
+          "name": "functions/_shared/email.ts",
+          "matches": true
+        },
+        {
+          "name": "functions/_shared/nurture.ts",
+          "matches": true
+        },
+        {
+          "name": "functions/_shared/recommendations.json",
+          "matches": true
+        },
+        {
+          "name": "functions/send-nurture-emails/deno.json",
+          "matches": true
+        }
+      ]
+    }
+  ],
+  "security_advisors": {
+    "groups": 127,
+    "levels": {
+      "INFO": 1,
+      "WARN": 126
+    },
+    "references": [
+      "extension_in_public",
+      "unsupported_reg_types",
+      "anon_security_definer_function_executable",
+      "authenticated_security_definer_function_executable",
+      "auth_allow_anonymous_sign_ins"
+    ]
+  },
+  "website_deployment": "dpl_x8NVLABWeGfSkRtUHNMTJnc1Rrit",
+  "confirmed_deployed_runtime_test": {
+    "passed": 6,
+    "failed": 1,
+    "failure": "named website key was rejected",
+    "scope": "isolated tests of retrieved deployed Website helper with fake keys; not a live production outage"
+  }
+}

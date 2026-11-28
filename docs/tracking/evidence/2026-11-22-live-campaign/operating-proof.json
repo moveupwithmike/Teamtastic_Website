@@ -1,0 +1,23 @@
+[
+  {
+    "proof": {
+      "mailbox": {
+        "status": "healthy",
+        "updated_at": "2026-11-22T21:15:06.323735+00:00"
+      },
+      "campaign": {
+        "id": "60ac1ed7-611d-4909-a02d-c841c367dcff",
+        "approved": false,
+        "candidate_limit": 1,
+        "research_status": "paused",
+        "enrichment_limit": 0
+      },
+      "checked_at": "2026-11-22T21:18:43.084221+00:00",
+      "certification": {
+        "status": "ready_for_signoff",
+        "signed_off": false,
+        "window_elapsed": true
+      }
+    }
+  }
+]

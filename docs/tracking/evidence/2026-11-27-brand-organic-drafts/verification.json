@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-27",
+  "modules": [
+    "M11",
+    "M16",
+    "M17"
+  ],
+  "readiness": "Draft code repaired and tested; real brand/account setup and public publishing remain unverified.",
+  "operating_state": "Brand generator, organic research/scoring/drafting and publishing remain Off; Reddit and outbound Off; Stripe simulated.",
+  "confirmed_defects": [
+    "Enabled but unapproved brand entries could be consumed.",
+    "Voice/account/recent-draft read failures were treated as empty setup and could falsely finish the daily run.",
+    "Publishable caption omitted the hook and call to action that existed in the draft body.",
+    "Draft insertion/history/completion receipts could fail or return incomplete data without reporting an incomplete run."
+  ],
+  "repairs": [
+    "Use only enabled, approved brand examples; strict generation context reads fail safely.",
+    "Release the running date claim on pre-save context/setup failures so setup can be corrected and retried.",
+    "Store the full approved hook/body/CTA in both caption and body; retain legacy body-hash duplicate protection.",
+    "Require acknowledged insert/history/completion receipts. Retain saved drafts and the date claim on uncertain receipts; show a review-before-retry warning."
+  ],
+  "production_change": {
+    "published": true,
+    "source_file_count_changed": 4,
+    "test_file_count_changed": 4,
+    "baseline_deployment": "dpl_E7BdLuB4FW2k73yySER848wWhBJi",
+    "deployment_id": "dpl_2HzLUBShPDtRdpMhaeWXBF2pvCbA",
+    "url": "teamtastic-website-5v0s6grug-accendo.vercel.app",
+    "readyState": "READY",
+    "production_alias": "https://www.teamtastic.events",
+    "isolated_source": "/private/tmp/eddy-brand-drafts-release",
+    "schema_changes": false,
+    "gameplay_host_changes": false
+  },
+  "tests": {
+    "unique_regressions_reproduced": 11,
+    "focused_suite_passed": 82,
+    "additional_fixture_test_passed": 1,
+    "exact_release_suite": {
+      "tests": 701,
+      "files": 93,
+      "failed": 0
+    },
+    "exact_release_types": "pass",
+    "production_build": "pass",
+    "lint": "0 errors; one pre-existing img warning"
+  },
+  "database_checks": [
+    "Existing source-setup and atomic organic-save rollback tests pass, including injected failure/retry, legacy recovery, replay, reviewed-work protection and zero-limit.",
+    "Actual generator and organic-intent code produced synthetic mapped fixtures with mocked generation controls; no provider or publisher was called.",
+    "Saved two social drafts, creation history, completed run and one organic review draft in the real Website database; read back independently after commit.",
+    "QA brand samples were disabled/unapproved in the real database; QA account was disconnected, write-disabled and had no credentials.",
+    "Removed only scoped QA data and confirmed all QA counts zero; 19 pre-existing distribution items retained."
+  ],
+  "final_database": {
+    "controls_unchanged": true,
+    "enabled_voice": 0,
+    "existing_distribution_items": 19,
+    "generation_runs": 0,
+    "organic_drafts": 0,
+    "qa_accounts": 0,
+    "qa_organic_drafts": 0,
+    "qa_organic_opportunities": 0,
+    "qa_runs": 0,
+    "qa_social_drafts": 0,
+    "qa_social_history": 0,
+    "qa_voices": 0,
+    "social_accounts": 0
+  },
+  "public_smoke": [
+    {
+      "path": "/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/office/distribution",
+      "status": 307,
+      "location": "/office/login"
+    },
+    {
+      "path": "/office/voice",
+      "status": 307,
+      "location": "/office/login"
+    },
+    {
+      "path": "/office/social-accounts",
+      "status": 307,
+      "location": "/office/login"
+    },
+    {
+      "path": "/api/cron/social-morning",
+      "status": 401,
+      "location": null
+    }
+  ],
+  "browser_verification": {
+    "passed": false,
+    "limitation": "Chrome attachment failed (timeout then debugger unavailable). No fresh authenticated visual pass claimed; error presentation has automated rendering tests."
+  },
+  "limits": [
+    "No approved real brand library: zero enabled entries.",
+    "No real connected social accounts; no public social post, provider authentication or enabled scheduled draft cycle tested.",
+    "Only LinkedIn has an automatic adapter; other automatic platform adapters remain unfinished.",
+    "Unknown/incomplete saved-run receipts intentionally require operator review; automatic reconciliation was not added.",
+    "Reddit commercial approval/credentials remain absent and Reddit stays Off.",
+    "No new email, paid provider, Stripe, gameplay or Host operation."
+  ],
+  "evidence": "docs/tracking/evidence/2026-11-27-brand-organic-drafts/verification.json"
+}

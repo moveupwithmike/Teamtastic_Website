@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-11-22T23:55:11.751Z",
+  "modules": 50,
+  "status_counts": {
+    "Working": 26,
+    "Off": 9,
+    "Setup missing": 2,
+    "Partial": 2,
+    "Not reassessed": 10,
+    "Pending": 1
+  },
+  "all_current_tables_match": true,
+  "source_files_changed": [
+    "src/app/office/(private)/command-center/page.js",
+    "src/app/office/(private)/page.test.jsx"
+  ],
+  "source_matches_tested_release": true,
+  "tests_passed": 622,
+  "test_files": 88,
+  "build_and_types": "passed",
+  "lint_exit_code": 0,
+  "full_dependency_audit_exit_code": 0,
+  "database_boundary_regression_exit_code": 0,
+  "private_page_confirmation": "Owner confirmed all four pages in chat",
+  "published_deployment": "dpl_psZwyLj3c8bkgXsA7swHDBoogQ3K"
+}

@@ -7,7 +7,7 @@ import { sendViaResend } from "./email";
  */
 function makeSupabase({ reservation = { allowed: true }, reserveError = null } = {}) {
   const rpc = vi.fn((name) => {
-    if (name === "reserve_email_send") return Promise.resolve({ data: reservation, error: reserveError });
+    if (name === "reserve_email_send" || name === "reserve_office_sign_in") return Promise.resolve({ data: reservation, error: reserveError });
     if (name === "record_email_send_result") return Promise.resolve({ data: null, error: null });
     throw new Error(`unexpected rpc: ${name}`);
   });
@@ -28,6 +28,18 @@ describe("sendViaResend", () => {
 
   afterEach(() => {
     process.env = { ...originalEnv };
+  });
+
+  it("uses the requested sign-in reservation for Office access", async () => {
+    fetchMock.mockResolvedValue({ ok: true, json: async () => ({ id: "login_message" }) });
+    const supabase = makeSupabase();
+    const result = await sendViaResend(supabase, {
+      messageType: "office_sign_in", recipient: "owner@example.com", subject: "Sign in", text: "Your requested link",
+      idempotencyKey: "office-magic-link/test-token",
+    });
+    expect(result.sent).toBe(true);
+    expect(supabase.rpc).toHaveBeenCalledWith("reserve_office_sign_in", { p_message_type: "office_sign_in", p_recipient: "owner@example.com" });
+    expect(supabase.rpc).not.toHaveBeenCalledWith("reserve_email_send", expect.anything());
   });
 
   it("does not call Resend when the reservation is denied", async () => {

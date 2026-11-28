@@ -1,0 +1,384 @@
+--- a/src/lib/server/office/advertising-controls.js
++++ b/src/lib/server/office/advertising-controls.js
+@@ -1,4 +1,5 @@
+ import "server-only";
++import { MetaSafetyError, metaSafetySettings, activateMetaCampaign, pauseMetaCampaign } from "../../../../supabase/functions/_shared/meta-ads-safety.js";
+ 
+ const GOOGLE_ADS_API_VERSION = "v25";
+ 
+@@ -8,12 +9,6 @@
+     this.code = code;
+     this.status = status;
+   }
+-}
+-
+-function digits(value) {
+-  const result = String(value || "").replaceAll(/[^0-9]/g, "");
+-  if (!/^[1-9]\d{0,19}$/.test(String(value || ""))) throw new AdvertisingControlError("ad_campaign_mapping_invalid", 409);
+-  return result;
+ }
+ 
+ function googleCustomerId(value) {
+@@ -126,34 +121,16 @@
+   return { platform: "google_ads", campaign_id: campaignId, status: desiredStatus };
+ }
+ 
+-function metaConfiguration() {
+-  const token = process.env.META_MARKETING_ACCESS_TOKEN;
+-  const version = process.env.META_GRAPH_API_VERSION;
+-  if (!token || !/^v\d+\.\d+$/.test(version || "")) throw new AdvertisingControlError("meta_ads_write_not_configured", 409);
+-  return { token, version };
+-}
+-
+-async function metaPost(objectId, values, fetchImpl) {
+-  const { token, version } = metaConfiguration();
+-  const response = await fetchImpl(`https://graph.facebook.com/${version}/${digits(objectId)}`, {
+-    method: "POST",
+-    headers: { "content-type": "application/x-www-form-urlencoded" },
+-    body: new URLSearchParams({ ...values, access_token: token }),
+-    signal: AbortSignal.timeout(20_000),
+-  });
+-  const data = await providerJson(response, "meta_ads_change_failed");
+-  if (data.success !== true) throw new AdvertisingControlError("ad_provider_receipt_unconfirmed", 503);
+-  return data;
+-}
+-
+ async function changeMeta(control, desiredStatus, fetchImpl) {
+-  if (desiredStatus === "active") {
+-    // Multiple ad sets and campaign-level budgets require a separate ownership/budget implementation.
+-    // Until that exists, no setting combination may activate Meta through this adapter.
+-    throw new AdvertisingControlError("meta_activation_preflight_unavailable", 409);
++  try {
++    const config = metaSafetySettings(name => process.env[name]);
++    const proof = desiredStatus === "active" ? await activateMetaCampaign(control,config,fetchImpl) : null;
++    if (desiredStatus === "paused") await pauseMetaCampaign(control,config,fetchImpl);
++    return {platform:"meta_ads",campaign_id:String(control.external_campaign_id),status:desiredStatus,...(proof ? {safety_proof:proof} : {})};
++  } catch (failure) {
++    const code = failure instanceof MetaSafetyError ? failure.code : "meta_ads_change_failed";
++    throw new AdvertisingControlError(code, /unconfirmed|request_failed|response_unverified/.test(code) ? 503 : 409);
+   }
+-  await metaPost(control.external_campaign_id, { status: desiredStatus === "active" ? "ACTIVE" : "PAUSED" }, fetchImpl);
+-  return { platform: "meta_ads", campaign_id: digits(control.external_campaign_id), status: desiredStatus };
+ }
+ 
+ export async function changeAdvertisingCampaignStatus(control, desiredStatus, fetchImpl = fetch) {
+--- a/src/lib/server/office/eddie.js
++++ b/src/lib/server/office/eddie.js
+@@ -521,7 +521,7 @@
+       if (![platformCap, control.daily_budget_cents, control.hard_daily_cap_cents].every(v => Number.isSafeInteger(v) && v > 0) || control.daily_budget_cents > control.hard_daily_cap_cents || Number(control.daily_budget_cents) > platformCap || Number(control.hard_daily_cap_cents) > platformCap) {
+         throw new EddieError("ad_budget_limit_exceeded", 409);
+       }
+-      if (control.platform !== "google_ads") throw new EddieError("meta_activation_preflight_unavailable", 409);
++      if (!["google_ads","meta_ads"].includes(control.platform)) throw new EddieError("ad_platform_not_supported", 409);
+       const spentToday = control.spend_date === easternDate() ? Number(control.today_spend_cents || 0) : 0;
+       if (spentToday >= Number(control.hard_daily_cap_cents)) throw new EddieError("ad_daily_cap_reached", 409);
+     }
+@@ -746,7 +746,7 @@
+       if (!config.master_enabled || !config.advertising_master_enabled || !config.advertising_safety_monitor_enabled || !platformEnabled || !control.write_enabled) throw new EddieError("ad_activation_not_enabled", 409);
+       await requireAdvertisingSafetyReadiness(db).catch((error) => { throw new EddieError(error.code, error.status); });
+       if (![platformCap, control.daily_budget_cents, control.hard_daily_cap_cents].every(v => Number.isSafeInteger(v) && v > 0) || control.daily_budget_cents > control.hard_daily_cap_cents || Number(control.daily_budget_cents) > platformCap || Number(control.hard_daily_cap_cents) > platformCap) throw new EddieError("ad_budget_limit_exceeded", 409);
+-      if (control.platform !== "google_ads") throw new EddieError("meta_activation_preflight_unavailable", 409);
++      if (!["google_ads","meta_ads"].includes(control.platform)) throw new EddieError("ad_platform_not_supported", 409);
+       const spentToday = control.spend_date === easternDate() ? Number(control.today_spend_cents || 0) : 0;
+       if (spentToday >= Number(control.hard_daily_cap_cents)) throw new EddieError("ad_daily_cap_reached", 409);
+     }
+@@ -767,7 +767,7 @@
+ 
+     let providerResult;
+     try {
+-      providerResult = await changeAdvertisingCampaignStatus(control, action.desired_status, fetchImpl);
++      providerResult = await changeAdvertisingCampaignStatus({...control,auto_pause_at:action.auto_pause_at}, action.desired_status, fetchImpl);
+       const now = new Date().toISOString();
+       const { data: updated, error: updateError } = await db.from("advertising_campaign_controls").update({
+         status: action.desired_status,
+--- a/supabase/functions/_shared/meta-ads-safety.js
++++ b/supabase/functions/_shared/meta-ads-safety.js
+@@ -0,0 +1,93 @@
++// Portable, server-side Meta safeguards shared by Website actions and the safety worker.
++// No globals or credentials are read here; callers supply their existing configuration.
++export class MetaSafetyError extends Error {
++  constructor(code) { super(code); this.code = code; }
++}
++function fail(code) { throw new MetaSafetyError(code); }
++function id(value) {
++  const raw = String(value ?? "");
++  if (!/^[1-9]\d{0,19}$/.test(raw)) fail("meta_mapping_invalid");
++  return raw;
++}
++export function metaSafetySettings(env) {
++  const token = env("META_MARKETING_ACCESS_TOKEN");
++  const version = env("META_GRAPH_API_VERSION");
++  if (!token || !/^v\d+\.\d+$/.test(version || "")) fail("meta_credentials_missing");
++  return { token, version, account: id(String(env("META_AD_ACCOUNT_ID") || "").replace(/^act_/, "")) };
++}
++async function request(config, path, params, fetcher, write = false) {
++  const query = new URLSearchParams(params);
++  const response = await fetcher(`https://graph.facebook.com/${config.version}/${path}${write ? "" : `?${query}`}`, {
++    method: write ? "POST" : "GET", redirect: "error",
++    headers: { authorization: `Bearer ${config.token}`, ...(write ? {"content-type":"application/x-www-form-urlencoded"} : {}) },
++    ...(write ? {body:query} : {}), signal: AbortSignal.timeout(20000),
++  });
++  let data;
++  try { data = await response.json(); } catch { fail("meta_response_unverified"); }
++  if (!response.ok || !data || typeof data !== "object" || data.error) fail("meta_request_failed");
++  return data;
++}
++async function ownedCampaign(control, config, fetcher) {
++  const campaign = id(control.external_campaign_id);
++  const data = await request(config,campaign,{fields:"id,account_id,status,daily_budget,lifetime_budget"},fetcher);
++  if (String(data.id) !== campaign || String(data.account_id) !== config.account) fail("meta_campaign_ownership_unverified");
++  return data;
++}
++function moneyCents(value) {
++  const raw = String(value ?? "");
++  if (!/^\d+(?:\.\d{1,2})?$/.test(raw)) fail("meta_spend_unverified");
++  const [whole, fraction = ""] = raw.split(".");
++  const result = Number(whole) * 100 + Number(fraction.padEnd(2,"0"));
++  if (!Number.isSafeInteger(result)) fail("meta_spend_unverified");
++  return result;
++}
++
++export async function verifyMetaSafety(control, config, fetcher, now = Date.now(), activation = false) {
++  const campaignId = id(control.external_campaign_id), adsetId = id(control.external_budget_id);
++  const stop = Date.parse(control.auto_pause_at);
++  if (control.currency !== "USD" || control.time_zone !== "America/New_York"
++    || !Number.isSafeInteger(control.daily_budget_cents) || control.daily_budget_cents <= 0
++    || !Number.isSafeInteger(control.hard_daily_cap_cents) || control.hard_daily_cap_cents < control.daily_budget_cents
++    || !Number.isFinite(stop) || stop <= now || stop - now > 24 * 60 * 60 * 1000) fail("meta_safety_bounds_invalid");
++  const account = await request(config,`act_${config.account}`,{fields:"id,account_id,account_status,currency,timezone_name"},fetcher);
++  if (account.id !== `act_${config.account}` || String(account.account_id) !== config.account
++    || Number(account.account_status) !== 1 || account.currency !== control.currency || account.timezone_name !== control.time_zone) fail("meta_account_settings_unverified");
++  const campaign = await ownedCampaign(control,config,fetcher);
++  if (campaign.status !== (activation ? "PAUSED" : "ACTIVE")
++    || ![undefined,null,"0",0].includes(campaign.daily_budget) || ![undefined,null,"0",0].includes(campaign.lifetime_budget)) fail("meta_campaign_budget_unsupported");
++  const sets = await request(config,`${campaignId}/adsets`,{fields:"id,account_id,campaign_id,status,daily_budget,lifetime_budget,end_time",limit:"2"},fetcher);
++  const adset = sets.data?.[0];
++  if (!Array.isArray(sets.data) || sets.data.length !== 1 || sets.paging?.next
++    || String(adset?.id) !== adsetId || String(adset.account_id) !== config.account || String(adset.campaign_id) !== campaignId
++    || adset.status !== "ACTIVE" || String(adset.daily_budget) !== String(control.daily_budget_cents)
++    || ![undefined,null,"0",0].includes(adset.lifetime_budget)
++    || !Number.isFinite(Date.parse(adset.end_time)) || Date.parse(adset.end_time) <= now || Date.parse(adset.end_time) > stop) fail("meta_adset_budget_or_stop_unverified");
++  const insights = await request(config,`${campaignId}/insights`,{date_preset:"today",fields:"spend",limit:"1"},fetcher);
++  if (!Array.isArray(insights.data) || insights.data.length > 1 || insights.paging?.next) fail("meta_spend_unverified");
++  const spend = insights.data.length ? moneyCents(insights.data[0]?.spend) : 0;
++  if (activation && spend >= control.hard_daily_cap_cents) fail("meta_daily_cap_reached");
++  return { spend_cents:spend, campaign_id:campaignId, adset_id:adsetId, native_end_time:adset.end_time };
++}
++
++async function setAndConfirm(control, config, status, fetcher) {
++  const campaign = id(control.external_campaign_id);
++  const receipt = await request(config,campaign,{status},fetcher,true);
++  if (receipt.success !== true) fail("meta_status_unconfirmed");
++  const actual = await ownedCampaign(control,config,fetcher);
++  if (actual.status !== status) fail("meta_status_unconfirmed");
++}
++export async function pauseMetaCampaign(control, config, fetcher) {
++  // Ownership is required even for a pause; unsafe currency/budget settings must not prevent stopping an owned campaign.
++  await ownedCampaign(control,config,fetcher);
++  await setAndConfirm(control,config,"PAUSED",fetcher);
++}
++export async function activateMetaCampaign(control, config, fetcher, now = Date.now()) {
++  const proof = await verifyMetaSafety(control,config,fetcher,now,true);
++  try { await setAndConfirm(control,config,"ACTIVE",fetcher); }
++  catch (failure) {
++    try { await pauseMetaCampaign(control,config,fetcher); }
++    catch { fail("meta_recovery_unconfirmed"); }
++    throw failure;
++  }
++  return proof;
++}
+--- a/src/lib/server/office/advertising-controls.test.js
++++ b/src/lib/server/office/advertising-controls.test.js
+@@ -18,6 +18,7 @@
+       GOOGLE_MARKETING_CLIENT_SECRET: "secret",
+       GOOGLE_MARKETING_REFRESH_TOKEN: "refresh",
+       GOOGLE_ADS_CUSTOMER_ID: "123-456-7890",
++      META_AD_ACCOUNT_ID: "111",
+       META_MARKETING_ACCESS_TOKEN: "meta-token",
+       META_GRAPH_API_VERSION: "v25.0",
+     };
+@@ -25,9 +26,9 @@
+ 
+   afterEach(() => { process.env = { ...originalEnv }; });
+ 
+-  it("blocks Meta activation until ownership and budget preflight exists", async () => {
++  it("blocks incomplete Meta setup before requests", async () => {
+     const fetchImpl=vi.fn(); const {changeAdvertisingCampaignStatus}=await import("./advertising-controls");
+-    await expect(changeAdvertisingCampaignStatus({platform:"meta_ads",external_campaign_id:"444"},"active",fetchImpl)).rejects.toMatchObject({code:"meta_activation_preflight_unavailable"});
++    await expect(changeAdvertisingCampaignStatus({platform:"meta_ads",external_campaign_id:"444"},"active",fetchImpl)).rejects.toMatchObject({code:"meta_mapping_invalid"});
+     expect(fetchImpl).not.toHaveBeenCalled();
+   });
+ 
+@@ -60,9 +61,10 @@
+     expect(fetchImpl).not.toHaveBeenCalled();
+   });
+ 
+-  it("requires a confirmed Meta pause",async()=>{
++  it("requires a confirmed Meta pause and readback",async()=>{
+     const {changeAdvertisingCampaignStatus}=await import("./advertising-controls");
+-    await expect(changeAdvertisingCampaignStatus({platform:"meta_ads",external_campaign_id:"444"},"paused",vi.fn(()=>ok({})))).rejects.toMatchObject({code:"ad_provider_receipt_unconfirmed"});
++    const f=vi.fn((_url,options)=>ok(options.method==='GET'?{id:'444',account_id:'111',status:'ACTIVE'}:{}));
++    await expect(changeAdvertisingCampaignStatus({platform:"meta_ads",external_campaign_id:"444"},"paused",f)).rejects.toMatchObject({code:"meta_status_unconfirmed"});
+   });
+ 
+ });
+--- a/src/lib/server/office/eddie.test.js
++++ b/src/lib/server/office/eddie.test.js
+@@ -350,14 +350,15 @@
+     expect(assetInserts).toHaveLength(0);
+   });
+ 
+-  it.each(["healthy", "completion_error", "completion_empty", "lost_before_confirmation", "lost_after_confirmation"])("checks safety before confirming and executing the mapped Google campaign: %s", async (health) => {
++  it.each(["google_ads","meta_ads"].flatMap(platform => ["healthy", "completion_error", "completion_empty", "lost_before_confirmation", "lost_after_confirmation"].map(health=>[platform,health])))("checks safety before confirming and executing the mapped campaign: %s / %s", async (platform,health) => {
+     process.env.GOOGLE_MARKETING_CLIENT_ID = "client";
+     process.env.GOOGLE_MARKETING_CLIENT_SECRET = "secret";
+     process.env.GOOGLE_MARKETING_REFRESH_TOKEN = "refresh";
+     process.env.GOOGLE_ADS_CUSTOMER_ID = "1234567890";
+     process.env.GOOGLE_ADS_DEVELOPER_TOKEN = "developer";
++    Object.assign(process.env,{META_AD_ACCOUNT_ID:"111",META_MARKETING_ACCESS_TOKEN:"qa-token",META_GRAPH_API_VERSION:"v25.0"});
+     const control = {
+-      id: "c1", platform: "google_ads", name: "Family Reunion Search",
++      id: "c1", platform, name: "Family Reunion Search",
+       external_campaign_id: "222", external_budget_id: "333", status: "paused",
+       daily_budget_cents: 1000, hard_daily_cap_cents: 1500, currency: "USD",
+       time_zone: "America/New_York", write_enabled: true, auto_pause_at: null,
+@@ -365,8 +366,8 @@
+     };
+     const enabledConfig = {
+       master_enabled:true, advertising_master_enabled: true, advertising_safety_monitor_enabled: true,
+-      google_ads_write_enabled: true, meta_ads_write_enabled: false,
+-      google_ads_daily_cap_cents: 1500, meta_ads_daily_cap_cents: 1000,
++      google_ads_write_enabled: true, meta_ads_write_enabled: true,
++      google_ads_daily_cap_cents: 1500, meta_ads_daily_cap_cents: 1500,
+     };
+     let receipt = null;
+     const requests = [];
+@@ -398,7 +399,16 @@
+       },
+     }) });
+     getSupabaseAdmin.mockReturnValue(db);
++    let metaStatus="PAUSED";
+     const providerFetch = vi.fn((url,options) => {
++      if(url.includes('facebook')){
++        if(options.method==='POST'){metaStatus=options.body.get('status');return Promise.resolve(Response.json({success:true}));}
++        const path=new URL(url).pathname;
++        if(path.endsWith('/act_111'))return Promise.resolve(Response.json({id:'act_111',account_id:'111',account_status:1,currency:'USD',timezone_name:'America/New_York'}));
++        if(path.endsWith('/222'))return Promise.resolve(Response.json({id:'222',account_id:'111',status:metaStatus}));
++        if(path.endsWith('/adsets'))return Promise.resolve(Response.json({data:[{id:'333',account_id:'111',campaign_id:'222',status:'ACTIVE',daily_budget:'1000',end_time:nextEasternMidnight()}]}));
++        return Promise.resolve(Response.json({data:[{spend:'0.00'}]}));
++      }
+       const body=url.includes("oauth2.googleapis.com")?{access_token:"access",scope:"https://www.googleapis.com/auth/adwords"}
+         : url.includes("googleAds:search")?{results:[{customer:{id:"1234567890",currencyCode:"USD",timeZone:"America/New_York"},campaign:{id:"222",status:"PAUSED",campaignBudget:"customers/1234567890/campaignBudgets/333"},campaignBudget:{id:"333",amountMicros:"10000000",explicitlyShared:false,referenceCount:1},metrics:{costMicros:"0"}}]}
+         :{results:[{resourceName:JSON.parse(options.body).operations[0].update.resourceName}]};
+@@ -411,7 +421,7 @@
+       return { data: { ready: ["healthy","completion_error","completion_empty"].includes(health) || (health === "lost_after_confirmation" && safetyChecks === 1), checked_at: new Date().toISOString() }, error: null };
+     });
+     const modelFetch = vi.fn(() => modelResponse({ answer: "I can turn that campaign on for today.", action_type: "set_ad_campaign_status", target_id: "c1", desired_status: "active" }));
+-    const { askEddie, executeEddieAction } = await import("./eddie");
++    const { askEddie, executeEddieAction, nextEasternMidnight } = await import("./eddie");
+ 
+     const proposed = await askEddie({ db, user: USER, messages: [{ role: "user", content: "Turn on Google Search for today." }], fetchImpl: modelFetch });
+     if (health === "lost_before_confirmation") {
+@@ -435,7 +445,7 @@
+     if(health.startsWith("completion_")){
+       await expect(executeEddieAction({db,user:USER,token:proposed.pendingAction.token,fetchImpl:providerFetch})).rejects.toMatchObject({code:"ad_control_completion_unconfirmed"});
+       expect(controlUpdates.at(-1)).toMatchObject({status:"paused",auto_pause_at:null});
+-      expect(providerFetch.mock.calls.some(([url,options])=>url.includes("campaigns:mutate") && JSON.parse(options.body).operations[0].update.status==="PAUSED")).toBe(true);
++      expect(providerFetch.mock.calls.some(([url,options])=>url.includes("facebook") ? options.method==="POST" && options.body.get("status")==="PAUSED" : url.includes("campaigns:mutate") && JSON.parse(options.body).operations[0].update.status==="PAUSED")).toBe(true);
+       return;
+     }
+     const completed = await executeEddieAction({ db, user: USER, token: proposed.pendingAction.token, fetchImpl: providerFetch });
+--- a/src/lib/server/office/meta-advertising.test.js
++++ b/src/lib/server/office/meta-advertising.test.js
+@@ -0,0 +1,46 @@
++// @vitest-environment node
++import { describe,it,expect,vi } from 'vitest';
++import { activateMetaCampaign,pauseMetaCampaign,verifyMetaSafety,metaSafetySettings } from '../../../../supabase/functions/_shared/meta-ads-safety.js';
++const now=Date.parse('2026-11-27T20:00:00Z');
++const control={external_campaign_id:'222',external_budget_id:'333',daily_budget_cents:1000,hard_daily_cap_cents:1500,currency:'USD',time_zone:'America/New_York',auto_pause_at:'2026-11-28T05:00:00Z'};
++const config={token:'qa-only-token',version:'v25.0',account:'111'};
++function provider(mode='ok'){
++ let status='PAUSED';
++ return vi.fn(async(url,options)=>{
++  const path=new URL(url).pathname;
++  if(options.method==='POST'){
++   const desired=options.body.get('status');
++   if(mode==='pause_failure'&&desired==='PAUSED')throw Error('private-token');
++   status=desired;
++   if(['receipt','pause_failure'].includes(mode)&&desired==='ACTIVE')return Response.json({});
++   if(mode==='readback'&&desired==='ACTIVE')status='PAUSED';
++   return Response.json({success:true});
++  }
++  if(mode==='denied')return Response.json({error:{message:'private-token'}},{status:403});
++  if(mode==='malformed')return new Response('bad json');
++  if(path.endsWith('/act_111'))return Response.json({id:'act_111',account_id:'111',account_status:mode==='disabled'?2:1,currency:mode==='currency'?'EUR':'USD',timezone_name:mode==='timezone'?'UTC':'America/New_York'});
++  if(path.endsWith('/222'))return Response.json({id:'222',account_id:mode==='owner'?'999':'111',status,daily_budget:mode==='cbo'?'1000':undefined,lifetime_budget:mode==='campaign_lifetime'?'1000':undefined});
++  if(path.endsWith('/adsets')){
++   const row={id:mode==='mapping'?'444':'333',account_id:mode==='adset_owner'?'999':'111',campaign_id:mode==='parent'?'444':'222',status:mode==='adset_paused'?'PAUSED':'ACTIVE',daily_budget:mode==='budget'?'2000':'1000',lifetime_budget:mode==='lifetime'?'1000':undefined,end_time:mode==='stop_missing'?undefined:mode==='stop_late'?'2026-11-29T05:00:00Z':mode==='stop_expired'?'2026-11-26T05:00:00Z':control.auto_pause_at};
++   return Response.json({data:mode==='multiple'?[row,row]:[row],paging:mode==='paging'?{next:'https://example.invalid'}:undefined});
++  }
++  return Response.json({data:mode==='no_spend'?[]:[{spend:mode==='cap'?'15':mode==='bad_spend'?'NaN':mode==='fraction'?'1.001':'1.25'}]});
++ });
++}
++describe('Meta campaign safety without real ad requests',()=>{
++ it.each(['owner','disabled','currency','timezone','cbo','campaign_lifetime','mapping','adset_owner','parent','adset_paused','budget','lifetime','multiple','paging','stop_missing','stop_late','stop_expired','cap','bad_spend','fraction','denied','malformed'])('blocks %s before any write',async mode=>{
++  const f=provider(mode);await expect(activateMetaCampaign(control,config,f,now)).rejects.toBeDefined();expect(f.mock.calls.some(([,o])=>o.method==='POST')).toBe(false);
++ });
++ it.each(['ok','no_spend'])('activates only the exact vetted campaign without budget/ad-set changes: %s',async mode=>{
++  const f=provider(mode);expect(await activateMetaCampaign(control,config,f,now)).toMatchObject({campaign_id:'222',adset_id:'333',spend_cents:mode==='ok'?125:0});
++  const writes=f.mock.calls.filter(([,o])=>o.method==='POST');expect(writes).toHaveLength(1);expect([...writes[0][1].body.keys()]).toEqual(['status']);expect(writes[0][0]).toBe('https://graph.facebook.com/v25.0/222');
++  expect(f.mock.calls.every(([url,o])=>!url.includes(config.token)&&o.redirect==='error')).toBe(true);
++ });
++ it.each(['receipt','readback'])('pauses after uncertain %s',async mode=>{const f=provider(mode);await expect(activateMetaCampaign(control,config,f,now)).rejects.toMatchObject({code:'meta_status_unconfirmed'});expect(f.mock.calls.filter(([,o])=>o.method==='POST').map(([,o])=>o.body.get('status'))).toEqual(['ACTIVE','PAUSED']);});
++ it('reports an unconfirmed recovery',async()=>{await expect(activateMetaCampaign(control,config,provider('pause_failure'),now)).rejects.toMatchObject({code:'meta_recovery_unconfirmed'});});
++ it('will not pause a foreign campaign',async()=>{const f=provider('owner');await expect(pauseMetaCampaign(control,config,f)).rejects.toMatchObject({code:'meta_campaign_ownership_unverified'});expect(f.mock.calls.some(([,o])=>o.method==='POST')).toBe(false);});
++ it('can stop an owned campaign despite invalid spending settings',async()=>{const f=provider('currency');await pauseMetaCampaign(control,config,f);expect(f.mock.calls.filter(([,o])=>o.method==='POST')).toHaveLength(1);});
++ it.each([0,-1,NaN,1000.5])('rejects invalid local budgets %s before requests',async budget=>{const f=vi.fn();await expect(activateMetaCampaign({...control,daily_budget_cents:budget},config,f,now)).rejects.toBeDefined();expect(f).not.toHaveBeenCalled();});
++ it('rejects bad configuration without coercing IDs',()=>{expect(()=>metaSafetySettings(k=>({META_MARKETING_ACCESS_TOKEN:'qa',META_GRAPH_API_VERSION:'v25.0',META_AD_ACCOUNT_ID:'bad111'})[k])).toThrow('meta_mapping_invalid');});
++ it('requires active provider state for ongoing monitoring',async()=>{await expect(verifyMetaSafety(control,config,provider(),now)).rejects.toThrow('meta_campaign_budget_unsupported');});
++});
+--- a/src/app/office/(private)/morning-brief/eddie-chat.jsx
++++ b/src/app/office/(private)/morning-brief/eddie-chat.jsx
+@@ -9,7 +9,7 @@
+   content: "Good morning. Ask me what needs attention, which leads are hottest, or tell me to prepare a sales task. Once an approved campaign is connected, you can also tell me to turn it on for today or turn it off. I will always ask before changing anything or spending money.",
+ };
+ 
+-function friendlyError(reason) {
++export function friendlyError(reason) {
+   const messages = {
+     office_login_required: "Your Office session expired. Refresh the page and sign in again.",
+     ai_gateway_not_configured: "Eddie's AI connection is not available yet.",
+@@ -29,6 +29,24 @@
+     google_ads_write_not_configured: "Google Ads is not authorized for protected changes yet. Nothing was activated.",
+     meta_ads_write_not_configured: "Meta is not authorized for protected changes yet. Nothing was activated.",
+     google_ads_change_failed: "Google did not accept the campaign change. Nothing was recorded as active.",
++    meta_mapping_invalid: "The Meta account, campaign or ad-set mapping is incomplete. Eddie stopped before changing it.",
++    meta_credentials_missing: "Meta authorization or the account/API version is missing. Eddie stopped before changing it.",
++    meta_account_settings_unverified: "Meta activation is blocked: the account must match the approved currency, timezone and account status.",
++    meta_campaign_ownership_unverified: "Eddie could not verify this campaign belongs to the configured Meta account. Review it in Ads Manager.",
++    meta_campaign_budget_unsupported: "This Meta campaign's budget or status is outside the supported single-ad-set setup. Eddie stopped before activating it.",
++    meta_adset_budget_or_stop_unverified: "Meta activation is blocked: verify the single mapped ad set, existing budget and native end time.",
++    meta_safety_bounds_invalid: "Meta activation is blocked: the budget, safety ceiling or end time is invalid.",
++    meta_spend_unverified: "Eddie could not verify today's Meta spending. The campaign was not activated.",
++    meta_daily_cap_reached: "That Meta campaign has reached today's safety ceiling. It was not activated.",
++    meta_request_failed: "Meta did not confirm the request. Check Meta Ads Manager before trying again.",
++    meta_response_unverified: "Meta returned an unreadable response. Check Meta Ads Manager before trying again.",
++    meta_status_unconfirmed: "Meta did not confirm the requested campaign status. Check Meta Ads Manager before trying again.",
++    meta_recovery_unconfirmed: "Eddie could not confirm the campaign was paused. Check Meta Ads Manager before trying again.",
++    ad_recovery_unconfirmed: "Eddie could not confirm the safety pause. Check Ads Manager before trying again.",
++    ad_provider_receipt_unconfirmed: "The advertising platform did not confirm the change. Check Ads Manager before trying again.",
++    ad_control_completion_unconfirmed: "The campaign change could not be recorded completely; Eddie attempted a safety pause. Check Ads Manager before trying again.",
++    ad_control_failure_receipt_failed: "The advertising outcome and error record could not both be confirmed. Check Ads Manager before trying again.",
++    ad_stop_time_invalid: "The automatic stop time expired or changed. Eddie did not activate the campaign.",
+     meta_ads_change_failed: "Meta did not accept the campaign change. Nothing was recorded as active.",
+     ad_campaign_record_update_failed: "The advertising safety record could not be confirmed, so Eddie attempted to pause the campaign.",
+     action_already_started: "That action is already being processed.",
+--- a/src/app/office/(private)/morning-brief/eddie-chat-errors.test.jsx
++++ b/src/app/office/(private)/morning-brief/eddie-chat-errors.test.jsx
+@@ -0,0 +1,6 @@
++import {it,expect} from 'vitest';
++import {friendlyError} from './eddie-chat';
++it.each(['meta_request_failed','meta_response_unverified','meta_status_unconfirmed','meta_recovery_unconfirmed','ad_recovery_unconfirmed','ad_provider_receipt_unconfirmed','ad_control_completion_unconfirmed','ad_control_failure_receipt_failed'])('uncertain outcome %s cannot claim nothing changed',code=>{
++ const text=friendlyError(code);expect(text).toContain('before trying again');expect(text).not.toContain('Nothing was changed');expect(text).toContain('Ads Manager');
++});
++it('explains the supported Meta setup without suggesting activation',()=>{expect(friendlyError('meta_adset_budget_or_stop_unverified')).toContain('activation is blocked');});

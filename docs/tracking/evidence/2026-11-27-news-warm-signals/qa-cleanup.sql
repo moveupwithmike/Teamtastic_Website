@@ -1,0 +1,14 @@
+begin;
+do $$
+declare f jsonb:='{"company": {"id": "35bc1c90-11c5-49e5-9f31-fb484215cd13", "name": "EDDY QA Signal Company", "metadata": {"synthetic_test": true}}, "sourceId": "32c59be7-2cb0-4982-8a13-e4d07a5223eb", "runId": "e2f2e66a-22a4-45b7-a962-e0f074b5cf10", "signals": [{"company_id": "35bc1c90-11c5-49e5-9f31-fb484215cd13", "signal_type": "office_expansion", "source_url": "https://news.example.invalid/office", "observed_at": "2026-11-27T20:15:15.714Z", "expires_at": "2026-12-27T20:15:15.715Z", "strength": 0.8, "evidence": "EDDY QA Signal Company opens new office", "raw_data": {"provider": "gdelt", "language": "English", "query_company": "EDDY QA Signal Company"}, "fingerprint": "b8a5cc85cf406ec8494111411c51caaa879e3ff90dfbef66a1e78faf1daf41ab"}, {"company_id": "35bc1c90-11c5-49e5-9f31-fb484215cd13", "signal_type": "event_offsite", "intent_kind": "company_activity", "event_type": "offsite", "source_url": "https://news.example.invalid/offsite", "observed_at": "2026-11-27T20:15:15.715Z", "expires_at": "2026-12-27T20:15:15.715Z", "strength": 0.4, "evidence": "EDDY QA Signal Company plans a team offsite", "raw_data": {"provider": "gdelt", "language": "English", "query_company": "EDDY QA Signal Company"}, "fingerprint": "21e8b560c368ac91fbbf05152ac0fa3676a8dc5825fcc737d3069786bd43264f"}], "companyCheckpoint": {"metadata": {"synthetic_test": true, "signal_checked_at": "2026-11-27T20:15:15.715Z"}}, "result": {"configured_company_limit": 1, "companies_attempted": 1, "companies_completed": 1, "stop_reason": "company_limit_completed", "discovered": 5, "created": 2, "duplicates": 1, "irrelevant": 2, "failed_companies": 0, "rate_limited": false, "retry_at": null, "send_enabled": false}}'::jsonb;c uuid:=(f->'company'->>'id')::uuid;
+begin
+ if not exists(select 1 from public.companies where id=c and source='phase3_validation' and name='EDDY QA Signal Company' and metadata->>'synthetic_test'='true') then raise exception 'QA company guard failed';end if;
+ if exists(select 1 from public.prospects where company_id=c) or exists(select 1 from public.deals where company_id=c) or exists(select 1 from public.warm_relationship_signals where company_id=c) then raise exception 'Unexpected linked records; cleanup stopped';end if;
+ delete from public.signals where company_id=c and fingerprint in(select value->>'fingerprint' from jsonb_array_elements(f->'signals'));
+ if (select count(*) from public.signals where company_id=c)<>0 then raise exception 'Unexpected company signal remains';end if;
+ delete from public.source_runs where id=(f->>'runId')::uuid and decision->>'synthetic_test'='true';
+ if not found then raise exception 'QA run guard failed';end if;
+ delete from public.companies where id=c;
+end $$;
+commit;
+select 'PASS: only labelled QA company, its two news signals and synthetic receipt removed' as evidence;

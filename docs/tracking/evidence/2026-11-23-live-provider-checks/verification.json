@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-23",
+  "scope": "Website-only live provider read checks; no campaign activation",
+  "source_verification": {
+    "version": 4,
+    "sha256": "754416bf4c6ccbdcff50b9b54c0fe9d90f0050426234cc373467d196b06de9a0",
+    "files": [
+      {
+        "name": "check-website-provider-access/index.ts",
+        "matched": true
+      },
+      {
+        "name": "check-website-provider-access/handler.ts",
+        "matched": true
+      },
+      {
+        "name": "check-website-provider-access/deno.json",
+        "matched": true
+      },
+      {
+        "name": "_shared/runtime.ts",
+        "matched": true
+      }
+    ]
+  },
+  "tests": {
+    "passed": 11,
+    "failed": 0,
+    "typecheck": "passed",
+    "unsigned_live_post": 401
+  },
+  "mailbox": {
+    "status": "healthy",
+    "has_error": false,
+    "last_synced_at": "2026-11-23T10:25:02.691+00:00"
+  },
+  "ad_probe": {
+    "stripe": "not_called",
+    "results": [
+      {
+        "check": "hosted_configuration",
+        "reason": "account_mapping_and_readonly_check_required",
+        "provider": "google_ads",
+        "requests_made": 0,
+        "credentials_configured": false
+      },
+      {
+        "http": 200,
+        "check": "ad_accounts_read_access",
+        "passed": true,
+        "provider": "meta_ads",
+        "error_code": null,
+        "ad_mutations": 0,
+        "accounts_returned": 1
+      }
+    ],
+    "read_only": true,
+    "checked_at": "2026-11-23T10:25:39.203Z",
+    "external_messages": 0,
+    "enrichment_executed": false,
+    "prospect_records_saved": 0
+  },
+  "controls": {
+    "ads": false,
+    "hash": "7fb3eb717da791214a08310bbf2c0229",
+    "nurture": false,
+    "organic": false,
+    "research": false,
+    "discovery": false,
+    "followups": false,
+    "enrichment": false,
+    "prospecting": false,
+    "warm_signals": false,
+    "outbound_mode": "off",
+    "meta_ad_writes": false,
+    "active_campaign": null,
+    "google_ad_writes": false,
+    "manual_apollo_permission_preserved": true
+  },
+  "ad_campaign_mappings": 0,
+  "limits": [
+    "Stripe not called; remains simulated",
+    "Initial read-only batch sent no email; subsequent explicitly approved internal QA delivery passed, cold/follow-up delivery remains unverified",
+    "Initial read-only pass executed no enrichment; later standalone owner-approved lookup matched one person. Automatic campaign/contact import remains unverified",
+    "ElevenLabs read endpoints deny missing_permissions; no new speech generation; prior owner-confirmed speech proof preserved",
+    "Google Ads OAuth fields present in Vercel names-only inventory, but developer token/customer configuration absent from that inventory; hosted worker credentials incomplete",
+    "Meta account and configured spend read passed; zero spend rows, no mapped campaign or provider pause tested",
+    "No Game App or Host dashboard changes or operations"
+  ],
+  "owned_email_followup": {
+    "approved": true,
+    "sent_once": true,
+    "provider_event": "delivered",
+    "history_saved": true,
+    "controls_unchanged": true,
+    "evidence": "owned-email-verification.json",
+    "scope": "Internal owned QA only; cold/follow-up delivery unverified"
+  },
+  "continued_checks": {
+    "evidence": "continued-provider-results.json",
+    "apollo_enrichment": "One approved match; no contact import; credit consumption not captured",
+    "meta_spend_read": "Passed, empty last-seven-day dataset",
+    "google_ads_missing": [
+      "GOOGLE_ADS_DEVELOPER_TOKEN",
+      "GOOGLE_ADS_CUSTOMER_ID"
+    ],
+    "gdelt": "429 after cooldown",
+    "reddit": "Approval/credentials still missing"
+  }
+}

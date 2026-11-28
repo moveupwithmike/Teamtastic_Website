@@ -1,0 +1,24 @@
+{
+  "mailbox": [
+    {
+      "status": "healthy",
+      "has_error": false,
+      "last_synced_at": "2026-11-22T20:20:03.512+00:00"
+    }
+  ],
+  "controls": {
+    "outbound_mode": "off",
+    "nurture_enabled": false,
+    "prospecting_enabled": false,
+    "growth_brief_enabled": false,
+    "phase4_email_enabled": false,
+    "social_master_enabled": false,
+    "advertising_master_enabled": false,
+    "sequence_followups_enabled": false
+  },
+  "checked_at": "2026-11-22T20:24:34.259281+00:00",
+  "open_incidents": 0,
+  "orphan_incident_tasks": 0,
+  "browser_experiment_access": false,
+  "browser_task_trigger_access": false
+}

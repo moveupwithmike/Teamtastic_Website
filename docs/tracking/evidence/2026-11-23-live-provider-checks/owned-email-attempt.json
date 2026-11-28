@@ -1,0 +1,15 @@
+{
+  "started_at": "2026-11-23T11:00:24.290Z",
+  "approved": true,
+  "recipient": "accendollc+eddy-intake-1121@gmail.com",
+  "idempotency_key": "eddy-owner-provider-check/2026-11-23/one",
+  "controls_before": [
+    {
+      "hash": "7fb3eb717da791214a08310bbf2c0229",
+      "prospecting_enabled": false,
+      "outbound_mode": "off",
+      "nurture_enabled": false,
+      "sequence_followups_enabled": false
+    }
+  ]
+}

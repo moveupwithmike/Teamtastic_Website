@@ -1,0 +1,57 @@
+[
+  {
+    "proof": {
+      "item": {
+        "id": "cf76170b-6e80-4bb3-8bfe-13dad5b3f57e",
+        "media": [
+          {
+            "kind": "video",
+            "mime": "video/mp4",
+            "path": "video/cf76170b-6e80-4bb3-8bfe-13dad5b3f57e/64316481-d086-4f1d-a41a-ac6f845fbd09.mp4",
+            "width": 1080,
+            "height": 1920,
+            "duration_ms": 7800,
+            "render_job_id": "64316481-d086-4f1d-a41a-ac6f845fbd09"
+          }
+        ],
+        "title": "QA ONLY - Website video 2026-11-22",
+        "video": {
+          "renderer": "none",
+          "queued_at": "2026-11-22T21:47:18.419Z",
+          "rendered_at": "2026-11-22T21:49:29.524Z",
+          "render_job_id": "64316481-d086-4f1d-a41a-ac6f845fbd09",
+          "render_status": "done"
+        },
+        "status": "draft",
+        "approved_at": null,
+        "published_at": null
+      },
+      "render": {
+        "id": "64316481-d086-4f1d-a41a-ac6f845fbd09",
+        "media": {
+          "kind": "video",
+          "mime": "video/mp4",
+          "path": "video/cf76170b-6e80-4bb3-8bfe-13dad5b3f57e/64316481-d086-4f1d-a41a-ac6f845fbd09.mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration_ms": 7800,
+          "render_job_id": "64316481-d086-4f1d-a41a-ac6f845fbd09"
+        },
+        "status": "done",
+        "completed_at": "2026-11-22T21:49:29.655+00:00"
+      },
+      "stored_file": {
+        "name": "video/cf76170b-6e80-4bb3-8bfe-13dad5b3f57e/64316481-d086-4f1d-a41a-ac6f845fbd09.mp4",
+        "metadata": {
+          "eTag": "\"c419ae1cb890108b989c0fa527d88cc6\"",
+          "size": 3028412,
+          "mimetype": "video/mp4",
+          "cacheControl": "max-age=3600",
+          "lastModified": "2026-11-22T21:49:28.000Z",
+          "contentLength": 3028412,
+          "httpStatusCode": 200
+        }
+      }
+    }
+  }
+]

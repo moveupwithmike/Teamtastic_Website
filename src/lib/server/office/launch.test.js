@@ -30,6 +30,6 @@ describe("transitionB2bLaunch", () => {
     getSupabaseAdmin.mockReturnValue(db);
     const { transitionB2bLaunch } = await import("./launch");
     await expect(transitionB2bLaunch(formData({ launch_action: "enable_outbound", daily_cap: "999" }))).rejects.toThrow("success=enable_outbound");
-    expect(db.rpc).toHaveBeenCalledWith("transition_b2b_launch", expect.objectContaining({ p_daily_cap: 10 }));
+    expect(db.rpc).toHaveBeenCalledWith("transition_b2b_launch", expect.objectContaining({ p_daily_cap: 5 }));
   });
 });

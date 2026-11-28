@@ -1,0 +1,181 @@
+{
+  "date": "2026-11-27",
+  "modules": [
+    "M19",
+    "M45",
+    "M50"
+  ],
+  "scope": "Website Meta advertising action/monitor safeguards using synthetic providers, with live authenticated Off-gate/source verification only. No actual Meta API call or campaign write.",
+  "confirmed_gaps": [
+    "Meta activation was deliberately blocked because ownership/budget preflight was absent.",
+    "Meta pause previously trusted success:true without verifying account ownership or reading the final campaign status.",
+    "Meta monitor did not verify account currency/timezone, mapped ad-set budget/end time or precise cents before trusting spend.",
+    "Office fallback could claim Nothing was changed for unconfirmed advertising outcomes."
+  ],
+  "repairs": [
+    "One portable Meta helper is shared by the Website and safety worker; exact deployed source equality verified.",
+    "Verify configured account ownership/status/USD/New York timezone; exact campaign and single mapped ad set; unchanged fixed daily ad-set budget; no campaign/lifetime/shared/multiple-ad-set budget layout.",
+    "Activation requires a paused campaign and an already-active mapped ad set with a valid native end time no later than the signed stop, within 24 hours. Only the exact campaign status is changed; no budget, ad set, schedule, targeting or creative mutation is made.",
+    "Today spending accepts precise nonnegative cents only; invalid, missing, multirow or paginated evidence is unknown. A genuine empty insights array is zero only after the full ownership/budget checks.",
+    "Every status change requires success:true plus an exact owned-campaign status readback. Uncertain activation attempts an owned-campaign pause; unconfirmed recovery is an error.",
+    "Monitor reuses the ownership/budget/timezone/stop/spend checks. Unsafe/unknown tracking attempts a confirmed pause; foreign ownership cannot cause a cross-account pause.",
+    "Signed Website action passes its reviewed stop time to the Meta helper and retains master/platform/campaign/readiness/receipt gates. Full Meta signed action and completion-failure recovery pass with mocked controls/providers.",
+    "Owner-facing error messages distinguish blocked setup from unknown results and direct manual Ads Manager checking before retrying uncertain changes."
+  ],
+  "supported_tested_scope": {
+    "account_currency": "USD",
+    "account_timezone": "America/New_York",
+    "budget_type": "single mapped ad set with existing fixed daily budget; no campaign-level/lifetime budget",
+    "campaign_state_before_activation": "PAUSED",
+    "adset_state_before_activation": "already ACTIVE under the paused campaign",
+    "native_stop_required": true,
+    "provider_mutations": "exact campaign status only",
+    "unsupported_layouts_remain_blocked": [
+      "campaign-level/shared budget",
+      "multiple or paginated ad sets",
+      "lifetime budgets",
+      "missing/expired/late native end time",
+      "paused/mismapped ad set"
+    ]
+  },
+  "website_release": {
+    "baseline": "dpl_97DKJdmuHxqqBPbwyGhTWenE1VzQ",
+    "deployment_id": "dpl_6RSZmw5XgQxJ41X4MXjrXHHDrKdE",
+    "url": "teamtastic-website-i95ib5r7h-accendo.vercel.app",
+    "readyState": "READY",
+    "production_files": 4,
+    "test_files": 4,
+    "isolated_release": "/private/tmp/eddy-meta-ads-release",
+    "shared_helper_included_in_build": true
+  },
+  "edge_release": {
+    "baseline_version": 19,
+    "deployed_version": 20,
+    "all_six_files_match": true,
+    "unchanged_auth_runtime": true,
+    "changed_files": [
+      "functions/enforce-advertising-safety/handler.ts",
+      "functions/_shared/meta-ads-safety.js"
+    ],
+    "sha256": {
+      "functions/enforce-advertising-safety/index.ts": "15ba043684a71d6b1a598d94d15b3ebf3f151c36d1f322c0d1752900264a99f9",
+      "functions/enforce-advertising-safety/handler.ts": "4914c20013fdcce8ca31f1b3beb0df4ec570f1f2dedded139fbad18567ef6e81",
+      "functions/_shared/meta-ads-safety.js": "c7019ad839993504b22896553e3783124926eff40e0abdbf6334c410cbaef7ac",
+      "functions/_shared/runtime.ts": "2e20649bf3b1e0d33be9ed707ecbeb5a425e9c993144ec288030a2b64ca8939e",
+      "functions/_shared/google-ads-read.ts": "753e5a54f42bdb812d2414261cc61cece90e5faf62601e1671d4df0ee1683940",
+      "functions/enforce-advertising-safety/deno.json": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537"
+    }
+  },
+  "schema_changes": false,
+  "credential_or_setting_changes": false,
+  "tests": {
+    "website_tests": 768,
+    "website_files": 97,
+    "worker_tests": 54,
+    "meta_worker_cases": 11,
+    "focused_website_before_UI_addition": 98,
+    "owner_error_message_cases": 9,
+    "exact_types": "pass; Website and staged worker",
+    "lint": "pass; no warnings/errors",
+    "local_production_build": "pass; supported Webpack compiler",
+    "hosted_production_build": "pass; default Vercel compiler",
+    "live_authenticated_worker": "HTTP200 checked:false safety_monitor_disabled",
+    "live_unsigned_worker": "401",
+    "public_home": "200",
+    "booking_config": "200 ready:true"
+  },
+  "final_database": {
+    "ad_controls": 0,
+    "ad_requests": 0,
+    "config_hash": "23b51ca78390989a6b4688d82044e10d",
+    "disabled_worker": {
+      "request_id": 65691,
+      "result": {
+        "checked": false,
+        "reason": "safety_monitor_disabled"
+      },
+      "status": 200,
+      "timeout": false
+    },
+    "jobs": [
+      {
+        "active": false,
+        "name": "send-scheduled-event-email",
+        "schedule": "*/15 * * * *"
+      },
+      {
+        "active": false,
+        "name": "website-advertising-safety",
+        "schedule": "*/5 * * * *"
+      },
+      {
+        "active": true,
+        "name": "sync-marketing-performance",
+        "schedule": "5 12 * * *"
+      }
+    ],
+    "operating_controls": {
+      "advertising_master_enabled": false,
+      "advertising_safety_monitor_enabled": false,
+      "google_ads_write_enabled": false,
+      "meta_ads_write_enabled": false,
+      "nurture_enabled": false,
+      "organic_reddit_commercial_approval_confirmed": false,
+      "outbound_mode": "off",
+      "prospecting_enabled": false
+    }
+  },
+  "public_smoke": [
+    {
+      "path": "/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/office/morning-brief",
+      "status": 307,
+      "location": "/office/login"
+    },
+    {
+      "path": "/api/bookings/config",
+      "status": 200,
+      "location": null,
+      "ready": true
+    },
+    {
+      "function": "enforce-advertising-safety",
+      "unsigned_status": 401
+    }
+  ],
+  "remaining": [
+    "M19 remains Partial: no mapped real campaign and no live activation/spending/stop/readback/recovery proof.",
+    "Actual Website Meta write credentials/provider permissions and real campaign native-end configuration are unverified; no broad credential extraction or permission expansion was performed.",
+    "Multiple-ad-set/campaign-level/lifetime budget layouts remain deliberately unsupported and blocked, not certified working.",
+    "An average daily budget and periodic polling cannot certify an instantaneous hard spending cap; live safeguard monitoring remains inactive.",
+    "No authenticated owner-browser visual pass was performed; new error wording has automated tests.",
+    "Read-only reporting cron remains as restored previously; its first future automatic cycle remains unobserved in this follow-up."
+  ],
+  "controls": {
+    "full_system_config_hash_unchanged": true,
+    "outbound": "off",
+    "Reddit": "off",
+    "ad_writes": "off",
+    "ad_safety_monitor": "off; cron inactive",
+    "attendee_dispatch": "inactive",
+    "Stripe": "simulated; zero API calls",
+    "gameplay_host": "untouched",
+    "real_ad_controls_added": 0,
+    "real_ad_requests_added": 0,
+    "QA_database_records_created": 0
+  },
+  "health_advisors": {
+    "groups": 0,
+    "scope": "read before changes"
+  },
+  "documentation": [
+    "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account",
+    "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign",
+    "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign-group"
+  ],
+  "evidence": "docs/tracking/evidence/2026-11-27-meta-advertising-safety/verification.json"
+}

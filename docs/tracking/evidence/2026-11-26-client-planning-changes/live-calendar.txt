@@ -1,0 +1,79 @@
+Browser tab: 19, Title: "Teamtastic – Virtual Team Building Games & Live Event Platform", URL: "https://www.teamtastic.games/ClientPortal".
+1 AXWebArea Teamtastic – Virtual Team Building Games & Live Event Platform, URL: teamtastic.games/ClientPortal
+	2 container root
+		4 container
+			5 link Description: Teamtastic, Value: teamtastic.games/Home
+			6 button
+				7 image
+		8 container
+			9 heading EDDY QA — Ordinary Client, Value: 1
+				10 image
+				11 text EDDY QA — Ordinary Client
+			12 container
+				13 text Welcome,  EDDY QA Client
+			14 button Plan another event
+				15 image
+				16 text Plan another event
+			17 button Account settings
+				18 image
+			19 pop up button (collapsed) Secondary Actions: Expand
+				20 image
+			21 text Your next steps and payment status
+			22 heading EDDY QA — Preferred date, Value: 3
+				23 text EDDY QA — Preferred date
+			24 text Your request is being reviewed. Teamtastic will confirm the date and event details. Requested date:  2030-12-17  at 14:00  · not yet confirmed
+			25 heading EDDY QA — Today request, Value: 3
+				26 text EDDY QA — Today request
+			27 text Your request is being reviewed. Teamtastic will confirm the date and event details. Requested date:  2026-11-27  at 09:00  · not yet confirmed Check your event details below.  No payment has been linked to your account yet. Contact Teamtastic if you have already paid.
+			28 tab group
+				29 tab (selectable, settable, boolean) Events, Value: 0, ID: radix-:r9:-trigger-events
+				30 tab (selectable, settable, boolean) Proposals, Value: 0, ID: radix-:r9:-trigger-proposals
+				31 tab (selected, settable, boolean) Planning calendar, Value: 1, ID: radix-:r9:-trigger-calendar
+				32 tab (selectable, settable, boolean) Saved packages, Value: 0, ID: radix-:r9:-trigger-packages
+				33 tab (selectable, settable, boolean) Milestones, Value: 0, ID: radix-:r9:-trigger-milestones
+				34 tab (selectable, settable, boolean) Attendees, Value: 0, ID: radix-:r9:-trigger-attendees
+				35 tab (selectable, settable, boolean) Communications, Value: 0, ID: radix-:r9:-trigger-communications
+				36 tab (selectable, settable, boolean) Results, Value: 0, ID: radix-:r9:-trigger-results
+				37 tab (selectable, settable, boolean) Recommendations, Value: 0, ID: radix-:r9:-trigger-recommendations
+			38 container Description: Planning calendar, ID: radix-:r9:-content-calendar
+				39 container
+					40 heading Planning calendar, Value: 2
+						41 text Planning calendar
+					42 text Confirmed events and requests awaiting Teamtastic review.
+					43 button Plan an event
+						44 image
+						45 text Plan an event
+				46 heading EDDY QA — Today request, Value: 3
+					47 text EDDY QA — Today request
+				48 text pending
+				49 image
+				50 text November 27, 2026
+				51 text  at 09:00
+				52 container
+					53 text 12  participants
+				54 heading EDDY QA — Planning scheduled, Value: 3
+					55 text EDDY QA — Planning scheduled
+				56 text Confirmed
+				57 image
+				58 text December 16, 2030 at 5:00 PM · America/Los_Angeles
+				59 heading EDDY QA — Preferred date, Value: 3
+					60 text EDDY QA — Preferred date
+				61 text pending
+				62 image
+				63 text December 17, 2030
+				64 text  at 14:00
+				65 container
+					66 text 12  participants
+				67 heading EDDY QA — Planning draft, Value: 3
+					68 text EDDY QA — Planning draft
+				69 text Draft — not confirmed
+				70 image
+				71 text December 18, 2030 at 2:00 PM · America/New_York
+				72 heading EDDY QA — Planning undated, Value: 3
+					73 text EDDY QA — Planning undated
+				74 text Date to be confirmed
+				75 image
+				76 text Date to be confirmed
+		3 container Notifications alt+T
+
+The focused UI element is 31 tab (selected, settable, boolean) Planning calendar, Value: 1, ID: radix-:r9:-trigger-calendar

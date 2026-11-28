@@ -1,0 +1,7 @@
+[
+  "src/app/office/(private)/distribution/page.js",
+  "src/app/office/(private)/distribution/page.test.jsx",
+  "src/app/office/(private)/morning-brief/page.js",
+  "src/app/office/(private)/morning-brief/page.test.jsx",
+  "supabase/migrations/20261122210255_restore_website_voice_brief_contract.sql"
+]

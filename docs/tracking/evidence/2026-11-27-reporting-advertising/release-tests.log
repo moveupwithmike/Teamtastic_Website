@@ -1,0 +1,17 @@
+
+> temp_next_app@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /private/tmp/eddy-report-ads-release
+
+(node:21289) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:21361) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  95 passed (95)
+      Tests  719 passed (719)
+   Start at  15:52:41
+   Duration  14.42s (transform 7.09s, setup 20.75s, import 11.80s, tests 12.96s, environment 33.01s)
+

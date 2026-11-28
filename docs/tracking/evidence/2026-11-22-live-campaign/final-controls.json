@@ -1,0 +1,16 @@
+[
+  {
+    "proof": {
+      "ads": false,
+      "email": false,
+      "social": false,
+      "all_off": true,
+      "nurture": false,
+      "sequences": false,
+      "checked_at": "2026-11-22T21:22:27.681621+00:00",
+      "prospecting": false,
+      "outbound_mode": "off",
+      "voice_generation": false
+    }
+  }
+]

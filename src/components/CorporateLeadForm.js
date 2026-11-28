@@ -49,10 +49,10 @@ export default function CorporateLeadForm({
   const [error, setError] = useState("");
   const handleToken = useCallback((token) => setTurnstileToken(token), []);
 
-  const update = (event) => setForm((current) => ({
-    ...current,
-    [event.target.name]: event.target.value,
-  }));
+  const update = (event) => {
+    const { name, value } = event.target;
+    setForm((current) => ({ ...current, [name]: value }));
+  };
 
   const bookingUrl = `/book?${new URLSearchParams({
     name: form.name,
@@ -63,6 +63,13 @@ export default function CorporateLeadForm({
 
   async function submit(event) {
     event.preventDefault();
+    // Native date pickers/autofill can commit a displayed value before React's
+    // change handler runs. Submit the successful form controls themselves.
+    const controls = new FormData(event.currentTarget);
+    const submitted = Object.fromEntries(Object.keys(initialForm).map((key) => [
+      key, controls.has(key) ? String(controls.get(key)) : form[key],
+    ]));
+    setForm((current) => ({ ...current, ...submitted }));
     if (!turnstileToken) {
       setError("Please complete secure verification.");
       return;
@@ -79,20 +86,20 @@ export default function CorporateLeadForm({
       await captureLead({
         submissionId,
         source,
-        ...form,
-        company: isFamily ? "" : form.company,
-        groupName: isFamily ? form.company : "",
+        ...submitted,
+        company: isFamily ? "" : submitted.company,
+        groupName: isFamily ? submitted.company : "",
         turnstileToken,
         context: {
           entry_point: entryPoint,
           audience_type: isFamily ? "family" : "corporate",
-          preferredEventDate: form.preferredEventDate || null,
-          alternateEventDate: form.alternateEventDate || null,
-          timeZone: form.timeZone || null,
-          preferredTime: form.preferredTime || null,
-          budgetRange: form.budgetRange || null,
-          packageInterest: form.packageInterest || null,
-          decisionTimeline: form.decisionTimeline || null,
+          preferredEventDate: submitted.preferredEventDate || null,
+          alternateEventDate: submitted.alternateEventDate || null,
+          timeZone: submitted.timeZone || null,
+          preferredTime: submitted.preferredTime || null,
+          budgetRange: submitted.budgetRange || null,
+          packageInterest: submitted.packageInterest || null,
+          decisionTimeline: submitted.decisionTimeline || null,
         },
       });
       setStatus("success");

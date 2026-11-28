@@ -21,6 +21,7 @@ This directory contains the authenticated server-side actions behind the interna
 | `outreach.js` | Human approval or rejection of outbound outreach drafts. |
 | `proposals.js` | Proposal creation, payment requests, idempotent delivery, call outcomes, and reconciliation. |
 | `relationship-signals.js` | Warm-signal configuration, manual capture, review, and task closure. |
+| `sales-workspace.js` | Campaign settings, reviewed event evidence, personalized outreach preparation, signed campaign actions, and optional reporting context. |
 | `sales-response-actions.js` | Thin Server Action adapters for sales-response workflows. |
 | `sales-response.js` | Sales-response draft generation, approval, idempotent delivery, and failure handling. |
 | `shared.js` | Common input cleaning, money parsing, and attributed Office audit records. |

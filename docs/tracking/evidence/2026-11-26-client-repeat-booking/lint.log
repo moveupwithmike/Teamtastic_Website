@@ -1,0 +1,11 @@
+
+/private/tmp/eddy-client-recap-main/src/components/client/DuplicateEventDialog.jsx
+  32:7  warning  A form label must be associated with a control                                      jsx-a11y/label-has-associated-control
+  32:7  warning  Form label must have ALL of the following types of associated control: nesting, id  jsx-a11y/label-has-for
+  33:7  warning  Form label must have ALL of the following types of associated control: nesting, id  jsx-a11y/label-has-for
+
+/private/tmp/eddy-client-recap-main/src/components/client/EventBookingWizard.jsx
+  19:16  warning  Function 'EventBookingWizard' has too many lines (278). Maximum allowed is 150  max-lines-per-function
+
+✖ 4 problems (0 errors, 4 warnings)
+

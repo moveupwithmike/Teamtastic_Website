@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-23",
+  "checked_at": "2026-11-23T10:18:45.228Z",
+  "scope": "Read-only existing Website credentials; no secret export, message, event, meeting or Stripe call",
+  "checks": [
+    {
+      "provider": "resend_existing_owned_QA_delivery",
+      "http": 200,
+      "passed": true,
+      "last_event": "delivered",
+      "new_email_sent": false
+    },
+    {
+      "provider": "google_calendar_actual_booking_calendar",
+      "passed": true,
+      "http": 200,
+      "calendar_error": false,
+      "event_created": false
+    },
+    {
+      "provider": "zoom_scheduling_oauth_and_required_scopes",
+      "passed": true,
+      "http": 200,
+      "create_scope_present": true,
+      "delete_scope_present": true,
+      "meeting_created": false,
+      "write_path_retested": false
+    }
+  ]
+}

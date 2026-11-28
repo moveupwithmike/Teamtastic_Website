@@ -1,0 +1,12 @@
+[
+  {
+    "slug": "collect-phase3-signals",
+    "status": 401,
+    "body": "Unauthorized"
+  },
+  {
+    "slug": "collect-organic-opportunities",
+    "status": 401,
+    "body": "Unauthorized"
+  }
+]

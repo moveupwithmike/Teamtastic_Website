@@ -1,0 +1,156 @@
+diff --git a/src/components/client/ClientBrandingSettings.jsx b/src/components/client/ClientBrandingSettings.jsx
+index aac95b6af..34a91f597 100644
+--- a/src/components/client/ClientBrandingSettings.jsx
++++ b/src/components/client/ClientBrandingSettings.jsx
+@@ -49,6 +49,7 @@ export default function ClientBrandingSettings({ client, portalRole, onUpdated }
+   const updateConfig = (key, value) => setConfig(previous => ({ ...previous, [key]: value }));
+ 
+   const uploadLogo = async event => {
++    if (saving || uploading) return;
+     const file = event.target.files?.[0];
+     if (!file) return;
+     if (!file.type.startsWith('image/')) {
+@@ -71,6 +72,7 @@ export default function ClientBrandingSettings({ client, portalRole, onUpdated }
+   };
+ 
+   const saveBranding = async () => {
++    if (saving || uploading) return;
+     const invalidColor = COLOR_FIELDS.find(([key]) => !isHexColor(config[key]));
+     if (invalidColor) {
+       toast.error(`${invalidColor[1]} color must be a six-digit hex color`);
+@@ -98,7 +100,7 @@ export default function ClientBrandingSettings({ client, portalRole, onUpdated }
+     <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+       <Card className="bg-slate-800 border-slate-700">
+         <CardHeader><CardTitle className="flex items-center gap-2 text-white"><Palette className="h-5 w-5 text-purple-400" />Brand settings</CardTitle></CardHeader>
+-        <CardContent className="space-y-5">
++        <CardContent><fieldset disabled={saving || uploading} className="space-y-5">
+           {!client.custom_branding_enabled && <p className="rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200">You can prepare and save your brand now. Activation for live games is managed by Teamtastic.</p>}
+           <div className="grid grid-cols-2 gap-3">
+             {COLOR_FIELDS.map(([key, label]) => <div key={key}><Label className="text-slate-300">{label}</Label><div className="mt-1 flex gap-2"><Input aria-label={`${label} color picker`} type="color" value={config[key]} onChange={event => updateConfig(key, event.target.value)} className="h-10 w-14 p-1" /><Input aria-label={`${label} color`} value={config[key]} onChange={event => updateConfig(key, event.target.value)} className="bg-slate-900 border-slate-600 text-white" /></div></div>)}
+@@ -109,8 +111,8 @@ export default function ClientBrandingSettings({ client, portalRole, onUpdated }
+           <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-slate-600 px-4 py-2 text-sm text-white hover:bg-slate-700"><Upload className="h-4 w-4" />{uploading ? 'Uploading…' : 'Upload logo'}<input aria-label="Upload logo file" type="file" accept="image/*" onChange={uploadLogo} className="hidden" /></label>
+           <div><Label className="text-slate-300">Logo position</Label><select aria-label="Logo position" value={config.logo_position} onChange={event => updateConfig('logo_position', event.target.value)} className="mt-1 w-full rounded-md border border-slate-600 bg-slate-900 px-3 py-2 text-white"><option value="top-left">Top left</option><option value="top-center">Top center</option><option value="top-right">Top right</option></select></div>
+           <label className="flex items-center gap-2 text-sm text-slate-300"><input type="checkbox" checked={config.show_powered_by} onChange={event => updateConfig('show_powered_by', event.target.checked)} />Show “Powered by Teamtastic”</label>
+-          <Button onClick={saveBranding} disabled={saving} className="w-full bg-purple-600 hover:bg-purple-700"><Save className="mr-2 h-4 w-4" />{saving ? 'Saving…' : 'Save branding'}</Button>
+-        </CardContent>
++          <Button onClick={saveBranding} disabled={saving || uploading} className="w-full bg-purple-600 hover:bg-purple-700"><Save className="mr-2 h-4 w-4" />{saving ? 'Saving…' : 'Save branding'}</Button>
++        </fieldset></CardContent>
+       </Card>
+ 
+       <div className="space-y-6">
+diff --git a/src/components/client/ClientBrandingSettings.test.jsx b/src/components/client/ClientBrandingSettings.test.jsx
+index dc5634c0a..d13780f46 100644
+--- a/src/components/client/ClientBrandingSettings.test.jsx
++++ b/src/components/client/ClientBrandingSettings.test.jsx
+@@ -128,4 +128,35 @@ describe('ClientBrandingSettings', () => {
+     expect(screen.getByText(/Only a client administrator/i)).toBeInTheDocument();
+     expect(screen.queryByRole('button', { name: /save branding/i })).not.toBeInTheDocument();
+   });
++
++  it('waits for a replacement logo before allowing Save and saves the new URL', async () => {
++    let finishUpload;
++    upload.mockImplementationOnce(() => new Promise(resolve => { finishUpload = resolve; }));
++    renderSettings();
++    fireEvent.change(screen.getByLabelText('Upload logo file'), {
++      target: { files: [new File(['logo'], 'replacement.png', { type: 'image/png' })] },
++    });
++    const save = screen.getByRole('button', { name: /save branding/i });
++    expect(save).toBeDisabled();
++    expect(screen.getByLabelText('Logo URL')).toBeDisabled();
++    fireEvent.click(save);
++    expect(builder.update).not.toHaveBeenCalled();
++    finishUpload({ error: null });
++    await waitFor(() => expect(save).not.toBeDisabled());
++    fireEvent.click(save);
++    await waitFor(() => expect(builder.update).toHaveBeenCalledWith(expect.objectContaining({ logo_url: 'https://cdn.example.com/logo.png' })));
++  });
++
++  it('locks edits while saving and restores them after failure', async () => {
++    let finishSave;
++    single.mockImplementationOnce(() => new Promise(resolve => { finishSave = resolve; }));
++    renderSettings();
++    fireEvent.click(screen.getByRole('button', { name: /save branding/i }));
++    expect(screen.getByLabelText('Upload logo file')).toBeDisabled();
++    expect(screen.getByLabelText('Welcome message')).toBeDisabled();
++    finishSave({ data: null, error: { message: 'Try later' } });
++    await waitFor(() => expect(screen.getByRole('button', { name: /save branding/i })).not.toBeDisabled());
++    expect(screen.getByLabelText('Upload logo file')).not.toBeDisabled();
++    expect(toast.error).toHaveBeenCalledWith('Failed to save branding: Try later');
++  });
+ });
+diff --git a/src/components/client/ClientExperienceApproval.jsx b/src/components/client/ClientExperienceApproval.jsx
+index 6e398e432..3a0a938e2 100644
+--- a/src/components/client/ClientExperienceApproval.jsx
++++ b/src/components/client/ClientExperienceApproval.jsx
+@@ -20,7 +20,7 @@ export default function ClientExperienceApproval({ event, portalRole }) {
+   const [showChanges, setShowChanges] = useState(false);
+   const [comment, setComment] = useState('');
+   const canRespond = ['client_admin', 'organizer'].includes(portalRole);
+-  const { data: proposal, isLoading } = useQuery({
++  const { data: proposal, isLoading, error, refetch } = useQuery({
+     queryKey: ['experienceProposal', event.id],
+     queryFn: () => getLatestExperienceProposal(event.id, '*'),
+   });
+@@ -37,6 +37,12 @@ export default function ClientExperienceApproval({ event, portalRole }) {
+   });
+ 
+   if (isLoading) return <p className="text-sm text-slate-400">Loading proposed experience…</p>;
++  if (error) return (
++    <div role="alert" className="mt-4 rounded-md border border-amber-500/30 bg-slate-900 p-4 text-sm text-amber-200">
++      <p>Your proposed experience could not be loaded. Please try again.</p>
++      <Button variant="outline" className="mt-3 border-slate-600 text-white" onClick={() => refetch()}>Retry proposed experience</Button>
++    </div>
++  );
+   if (!proposal) return null;
+ 
+   return (
+diff --git a/src/components/client/ClientExperienceApproval.test.jsx b/src/components/client/ClientExperienceApproval.test.jsx
+index 8b82172c1..575933a2f 100644
+--- a/src/components/client/ClientExperienceApproval.test.jsx
++++ b/src/components/client/ClientExperienceApproval.test.jsx
+@@ -6,9 +6,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
+ import ClientExperienceApproval from './ClientExperienceApproval';
+ 
+ const rpc = vi.fn();
++const load = vi.fn();
+ let proposal;
+ vi.mock('@/lib/supabase', () => ({ supabase: {
+-  from: vi.fn(() => ({ select: () => ({ eq: () => ({ order: () => ({ limit: () => ({ maybeSingle: async () => ({ data: proposal, error: null }) }) }) }) }) })),
++  from: vi.fn(() => ({ select: () => ({ eq: () => ({ order: () => ({ limit: () => ({ maybeSingle: () => load() }) }) }) }) })),
+   rpc: (...args) => rpc(...args),
+ } }));
+ vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+@@ -22,6 +23,7 @@ const renderApproval = portalRole => render(
+ describe('ClientExperienceApproval', () => {
+   beforeEach(() => {
+     proposal = { id: 'p1', version: 2, status: 'pending', admin_notes: 'A balanced mix.', lineup: [{ round_id: 'r1', order: 1, title: 'Fast Facts', type: 'fast_facts' }] };
++    load.mockReset().mockImplementation(async () => ({ data: proposal, error: null }));
+     rpc.mockReset().mockResolvedValue({ data: { ...proposal, status: 'approved' }, error: null });
+   });
+ 
+@@ -51,4 +53,25 @@ describe('ClientExperienceApproval', () => {
+     expect(await screen.findByText(/organizer or client administrator/i)).toBeInTheDocument();
+     expect(screen.queryByRole('button', { name: /approve experience/i })).not.toBeInTheDocument();
+   });
++
++  it('shows a failed load and recovers through Retry without approving anything', async () => {
++    load.mockResolvedValueOnce({ data: null, error: new Error('Unavailable') });
++    const user = userEvent.setup();
++    renderApproval('organizer');
++    expect(await screen.findByRole('alert')).toHaveTextContent('could not be loaded');
++    expect(screen.queryByRole('button', { name: /approve experience/i })).not.toBeInTheDocument();
++    await user.click(screen.getByRole('button', { name: /retry proposed experience/i }));
++    expect(await screen.findByText('Fast Facts')).toBeInTheDocument();
++    expect(rpc).not.toHaveBeenCalled();
++  });
++
++  it('reports a rejected response without claiming approval', async () => {
++    rpc.mockResolvedValueOnce({ data: null, error: new Error('This proposal is no longer awaiting a response') });
++    const user = userEvent.setup();
++    renderApproval('organizer');
++    await user.click(await screen.findByRole('button', { name: /approve experience/i }));
++    const { toast } = await import('sonner');
++    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('This proposal is no longer awaiting a response'));
++    expect(screen.getByText('Awaiting your approval')).toBeInTheDocument();
++  });
+ });

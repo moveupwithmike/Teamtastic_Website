@@ -1,0 +1,84 @@
+Check supabase/tests/research-collectors-test.ts
+Check supabase/tests/news-provider-test.ts
+Check supabase/tests/event-signals-test.ts
+running 28 tests from ./supabase/tests/research-collectors-test.ts
+organic collector: auth ... ok (6ms)
+organic collector: off ... ok (231µs)
+organic collector: approval_off ... ok (91µs)
+organic collector: source_off ... ok (70µs)
+organic collector: source_missing ... ok (79µs)
+organic collector: fresh ... ok (3ms)
+organic collector: draft_error ... ok (490µs)
+organic collector: unconfirmed_draft ... ok (258µs)
+organic collector: recover_duplicate ... ok (171µs)
+organic collector: recovery_error ... ok (115µs)
+organic collector: zero_cap ... ok (50µs)
+organic collector: count_error ... ok (50µs)
+organic collector: oauth_429 ... ok (105µs)
+organic collector: search_429 ... ok (313µs)
+organic collector: run_receipt_error ... ok (173µs)
+news collector: auth ... ok (280µs)
+news collector: off ... ok (87µs)
+news collector: source_off ... ok (30µs)
+news collector: source_missing ... ok (27µs)
+news collector: article ... ok (685µs)
+news collector: 429 ... ok (1ms)
+news collector: provider_error ... ok (134µs)
+news collector: invalid_payload ... ok (316µs)
+news collector: run_receipt_error ... ok (529µs)
+news collector: company_receipt_error ... FAILED (483µs)
+news collector: company_receipt_missing ... FAILED (190µs)
+news collector: substring_company ... FAILED (172µs)
+news collector: nonword_company ... FAILED (219µs)
+running 8 tests from ./supabase/tests/news-provider-test.ts
+news Retry-After respects seconds, dates and safe fallback ... ok (268µs)
+news request: 429 ... ok (3ms)
+news request: persist_error ... ok (5ms)
+news request: reserve_error ... ok (26µs)
+news request: cooldown ... ok (67µs)
+news request: spacing ... ok (112µs)
+news request: articles ... ok (43µs)
+news request: invalid_receipt ... ok (38µs)
+running 1 test from ./supabase/tests/event-signals-test.ts
+event evidence requires a company headline match and never assumes purchasing intent ... ok (448µs)
+
+ ERRORS 
+
+news collector: company_receipt_error => ./supabase/tests/research-collectors-test.ts:33:7
+error: Error: expected gate or collection response
+function assert(v:unknown,m:string):asserts v{if(!v)throw Error(m);}
+                                                          ^
+    at assert (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/supabase/tests/research-collectors-test.ts:3:59)
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/supabase/tests/research-collectors-test.ts:44:3
+
+news collector: company_receipt_missing => ./supabase/tests/research-collectors-test.ts:33:7
+error: Error: expected gate or collection response
+function assert(v:unknown,m:string):asserts v{if(!v)throw Error(m);}
+                                                          ^
+    at assert (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/supabase/tests/research-collectors-test.ts:3:59)
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/supabase/tests/research-collectors-test.ts:44:3
+
+news collector: substring_company => ./supabase/tests/research-collectors-test.ts:33:7
+error: Error: partial/empty normalized company identity must not create a signal
+function assert(v:unknown,m:string):asserts v{if(!v)throw Error(m);}
+                                                          ^
+    at assert (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/supabase/tests/research-collectors-test.ts:3:59)
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/supabase/tests/research-collectors-test.ts:47:65
+
+news collector: nonword_company => ./supabase/tests/research-collectors-test.ts:33:7
+error: Error: partial/empty normalized company identity must not create a signal
+function assert(v:unknown,m:string):asserts v{if(!v)throw Error(m);}
+                                                          ^
+    at assert (file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/supabase/tests/research-collectors-test.ts:3:59)
+    at file:///Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/supabase/tests/research-collectors-test.ts:47:65
+
+ FAILURES 
+
+news collector: company_receipt_error => ./supabase/tests/research-collectors-test.ts:33:7
+news collector: company_receipt_missing => ./supabase/tests/research-collectors-test.ts:33:7
+news collector: substring_company => ./supabase/tests/research-collectors-test.ts:33:7
+news collector: nonword_company => ./supabase/tests/research-collectors-test.ts:33:7
+
+FAILED | 33 passed | 4 failed (70ms)
+
+error: Test failed

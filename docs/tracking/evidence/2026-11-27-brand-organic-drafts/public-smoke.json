@@ -1,0 +1,27 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/office/distribution",
+    "status": 307,
+    "location": "/office/login"
+  },
+  {
+    "path": "/office/voice",
+    "status": 307,
+    "location": "/office/login"
+  },
+  {
+    "path": "/office/social-accounts",
+    "status": 307,
+    "location": "/office/login"
+  },
+  {
+    "path": "/api/cron/social-morning",
+    "status": 401,
+    "location": null
+  }
+]

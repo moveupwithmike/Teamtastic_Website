@@ -1,0 +1,48 @@
+import { sendViaResend, type EmailSendOptions } from "./email.ts";
+
+// The database claim survives crashes and outlives the provider's idempotency window.
+// Only a denied reservation (no provider call) is automatically retryable.
+type Db = { rpc: (name: string, args: Record<string, unknown>) => PromiseLike<{ data: any; error: any }>; from: (table: string) => any };
+export async function deliverMarketingEmail(
+  db: Db, sourceId: string, stepType: string | null, options: EmailSendOptions,
+  sendEmail: typeof sendViaResend = sendViaResend,
+) {
+  const message = { from: options.from, to: options.recipient, subject: options.subject, text: options.text, html: options.html, reply_to: options.reply_to };
+  const { data: claim, error: claimError } = await db.rpc("begin_marketing_email_attempt", {
+    p_key: options.idempotencyKey, p_kind: options.messageType,
+    p_source_id: sourceId, p_step_type: stepType, p_message: message,
+  });
+  if (claimError || !claim?.allowed) return { recorded: false, blocked: false, reason: claimError?.message || claim?.status || "claim_failed" };
+  const attemptId = claim.attempt_id;
+  let result;
+  try { result = await sendEmail(db, options); }
+  catch (error) {
+    // An exception may happen after the provider accepted the message. Never retry it.
+    await db.rpc("settle_marketing_email_attempt", { p_attempt_id: attemptId, p_provider_message_id: null, p_accepted_at: null, p_reserved: true, p_error: String(error) });
+    return { recorded: false, blocked: false, reason: "delivery_uncertain", attemptId };
+  }
+  const accepted = result.sent && !!result.providerMessageId;
+  const { error: receiptError } = await db.rpc("settle_marketing_email_attempt", {
+    p_attempt_id: attemptId, p_provider_message_id: accepted ? result.providerMessageId : null,
+    p_accepted_at: accepted ? new Date().toISOString() : null,
+    p_reserved: result.reserved, p_error: result.reason,
+  });
+  if (receiptError) return { recorded: false, blocked: false, reason: "receipt_save_failed", attemptId, providerMessageId: result.providerMessageId };
+  if (!accepted) return { recorded: false, blocked: !result.reserved, reason: result.reason || "delivery_uncertain", attemptId };
+  const { data: final, error: finalError } = await db.rpc("finalize_marketing_email_attempt", { p_attempt_id: attemptId });
+  return { recorded: !finalError && final?.finalized === true, blocked: false,
+    reason: finalError?.message || (final?.finalized ? null : "history_repair_required"), attemptId, providerMessageId: result.providerMessageId };
+}
+
+// History-only recovery runs even while sending is off. It never calls a provider.
+export async function recoverMarketingHistory(db: Db, kind: "prospecting" | "nurture") {
+  const { data: attempts, error } = await db.from("marketing_email_attempts").select("id")
+    .eq("kind", kind).eq("status", "accepted").order("created_at").limit(25);
+  if (error) return { recovered: 0, errors: 1 };
+  let recovered = 0, errors = 0;
+  for (const attempt of attempts || []) {
+    const { data, error } = await db.rpc("finalize_marketing_email_attempt", { p_attempt_id: attempt.id });
+    if (error || !data?.finalized) errors++; else recovered++;
+  }
+  return { recovered, errors };
+}

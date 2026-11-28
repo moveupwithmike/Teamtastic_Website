@@ -1,0 +1,33 @@
+{
+  "commit": "28ec9aeb6a87cf30cf21799870a71a201e6090f7",
+  "destination": "origin main / production",
+  "status": "published_and_verified",
+  "file_count": 13,
+  "files": [
+    "src/components/client/CalendarSlotPicker.jsx",
+    "src/components/client/CalendarSlotPicker.test.jsx",
+    "src/components/client/ClientRecommendations.jsx",
+    "src/components/client/ClientRecommendations.test.jsx",
+    "src/components/client/ClientSavedEventPackages.jsx",
+    "src/components/client/ClientSavedEventPackages.test.jsx",
+    "src/components/client/DuplicateEventDialog.jsx",
+    "src/components/client/EventBookingWizard.jsx",
+    "src/components/client/clientRetention.js",
+    "src/components/client/clientRetention.test.js",
+    "src/components/client/repeatBookingRecovery.test.jsx",
+    "src/components/client/savedEventPackages.js",
+    "src/components/client/savedEventPackages.test.js"
+  ],
+  "tests_passed": 215,
+  "test_files": 46,
+  "scope": "Client-facing components/helpers and tests only; no shared UI, repository, schema, worker, gameplay or Host changes.",
+  "before_publish": "Verified clean worktree, remote main 375c7db12 and live source; exact approved 13-file diff fast-forward pushed.",
+  "after_publish": "Live SHA/fingerprint/backend/retained features match tested manifest. Ordinary-client package reuse, request save failure/recovery/reset, native draft copy/date and loyalty/recommendation flows verified; disposable QA data removed and signed out.",
+  "controls": "Stripe simulated, outbound/prospecting/attendee sender Off.",
+  "build": "passed",
+  "tested_fingerprint": "9da339fc647bf4278b8cafb17d95c7e4c7c37f0620bc0ed18ed40d8bd5d75f45",
+  "owner_approved": true,
+  "live_manifest": "released-manifest.json",
+  "live_evidence": "verification.json",
+  "cleanup": "cleanup.json"
+}

@@ -1,0 +1,44 @@
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+ ❯ src/pages/ClientPortal.test.jsx (1 test | 1 failed) 35794ms
+     × shows only the linked client home with upcoming, completed, booking history and recap links 35762ms
+ ❯ src/components/client/CalendarSlotPicker.test.jsx (1 test | 1 failed) 45943ms
+     × supports fractional durations and invalidates an old time when the date changes 45903ms
+(node:55580) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/ClientPortal.test.jsx > ClientPortal > shows only the linked client home with upcoming, completed, booking history and recap links
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/pages/ClientPortal.test.jsx:34:3
+     32|
+     33| describe('ClientPortal', () => {
+     34|   it('shows only the linked client home with upcoming, completed, book…
+       |   ^
+     35|     const user = userEvent.setup();
+     36|     render(<QueryClientProvider client={new QueryClient({ defaultOptio…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/client/CalendarSlotPicker.test.jsx > preferred request times > supports fractional durations and invalidates an old time when the date changes
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/components/client/CalendarSlotPicker.test.jsx:6:2
+      4| import CalendarSlotPicker from './CalendarSlotPicker';
+      5| describe('preferred request times',()=>{
+      6|  it('supports fractional durations and invalidates an old time when th…
+       |  ^
+      7|  const onSlotSelected=vi.fn();render(<CalendarSlotPicker duration={1.5…
+      8|  fireEvent.click(screen.getAllByRole('button')[0]);fireEvent.click(scr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 44 passed (46)
+      Tests  2 failed | 226 passed (228)
+   Start at  23:38:41
+   Duration  321.36s (transform 31.74s, setup 43.54s, import 209.20s, tests 205.80s, environment 149.32s)
+

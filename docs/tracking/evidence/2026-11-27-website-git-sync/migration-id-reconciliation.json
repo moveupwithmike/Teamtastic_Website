@@ -1,0 +1,132 @@
+[
+  {
+    "prepared": "20261121161946_repair_inquiry_sync_and_notification_review.sql",
+    "applied": "20261121162300_repair_inquiry_sync_and_notification_review.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121162726_reconcile_stalled_inquiry_notifications.sql",
+    "applied": "20261121162751_reconcile_stalled_inquiry_notifications.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121192323_reconcile_checkout_and_refunds.sql",
+    "applied": "20261121192504_reconcile_checkout_and_refunds.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121193017_link_paid_handoffs_to_delivery_events.sql",
+    "applied": "20261121193043_link_paid_handoffs_to_delivery_events.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121193136_surface_unmatched_payment_reviews.sql",
+    "applied": "20261121193154_surface_unmatched_payment_reviews.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121193243_preserve_settled_checkout_contracts.sql",
+    "applied": "20261121193244_preserve_settled_checkout_contracts.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121193424_hold_reused_paid_payment_requests.sql",
+    "applied": "20261121193426_hold_reused_paid_payment_requests.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121194751_restore_gmail_reply_controls.sql",
+    "applied": "20261121194833_restore_gmail_reply_controls.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121195259_cancel_replied_cold_followup_tasks.sql",
+    "applied": "20261121195301_cancel_replied_cold_followup_tasks.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121200658_restore_hosted_delivery_setup.sql",
+    "applied": "20261121200711_restore_hosted_delivery_setup.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121200747_restore_nurture_stop_conditions.sql",
+    "applied": "20261121200922_restore_nurture_stop_conditions.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121202735_reliable_client_portal_invitations.sql",
+    "applied": "20261121203126_reliable_client_portal_invitations.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121202808_corporate_campaign_launch_controls.sql",
+    "applied": "20261121203552_corporate_campaign_launch_controls.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121203449_eddie_sales_workspace.sql",
+    "applied": "20261121205611_eddie_sales_workspace.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121203709_portal_invitation_identity_lookup.sql",
+    "applied": "20261121203729_portal_invitation_identity_lookup.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121203740_campaign_dispatch_permissions.sql",
+    "applied": "20261121203753_campaign_dispatch_permissions.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121204017_campaign_send_requirements.sql",
+    "applied": "20261121204535_campaign_send_requirements.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121204940_campaign_provider_refresh.sql",
+    "applied": "20261121205056_campaign_provider_refresh.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121205323_campaign_readiness_dispatch_fix.sql",
+    "applied": "20261121205340_campaign_readiness_dispatch_fix.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121205508_client_portal_event_summary.sql",
+    "applied": "20261121205840_client_portal_event_summary.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121205743_certification_observer_read_permissions.sql",
+    "applied": "20261121205807_certification_observer_read_permissions.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261121205929_campaign_customer_stop_conditions.sql",
+    "applied": "20261121205948_campaign_customer_stop_conditions.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261123112830_respect_news_provider_cooldowns.sql",
+    "applied": "20261123113128_respect_news_provider_cooldowns.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261123145756_prepare_disabled_advertising_safety_schedule.sql",
+    "applied": "20261123145956_prepare_disabled_advertising_safety_schedule.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261123150815_guard_website_advertising_scheduler_readiness.sql",
+    "applied": "20261123151711_guard_website_advertising_scheduler_readiness.sql",
+    "normalized_sql_matches": true
+  },
+  {
+    "prepared": "20261127204752_restore_website_marketing_reporting_schedule.sql",
+    "applied": "20261127205243_restore_website_marketing_reporting_schedule.sql",
+    "normalized_sql_matches": true
+  }
+]

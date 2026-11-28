@@ -61,3 +61,14 @@ export function wallMinutes(time) {
 export function overlaps(startA, endA, startB, endB) {
   return startA < endB && endA > startB;
 }
+
+export function validBookingDate(date) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  const parsed = new Date(`${date}T00:00:00Z`);
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date;
+}
+
+export function wallTimeInZone(date, timeZone) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone, hourCycle: 'h23', hour: '2-digit', minute: '2-digit' }).formatToParts(date).filter(p => p.type !== 'literal').map(p => [p.type, p.value]));
+  return `${parts.hour}:${parts.minute}`;
+}

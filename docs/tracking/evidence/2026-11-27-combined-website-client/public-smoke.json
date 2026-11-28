@@ -1,0 +1,27 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/book",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/api/bookings/config",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/office",
+    "status": 307,
+    "location": "/office/login"
+  },
+  {
+    "path": "/api/stripe/proposal-checkout?token=qa-short-invalid",
+    "status": 400,
+    "location": null
+  }
+]

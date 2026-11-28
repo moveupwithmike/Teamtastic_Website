@@ -1,0 +1,143 @@
+{
+  "module": "M35",
+  "status": "Working",
+  "date": "2026-11-27",
+  "scope": "Client-facing booking-change error handling and its tests only. No backend, gameplay or Host source changes.",
+  "client_commit": "12a0eeb5592ccaaa77f1c20112679e3b42b7f3ef",
+  "files": [
+    "src/components/client/bookingChangeRequests.js",
+    "src/components/client/bookingChangeRequests.test.js",
+    "src/components/client/BookingManagementDialog.test.jsx"
+  ],
+  "production_published": true,
+  "before": {
+    "failed": 7,
+    "passed": 9,
+    "files": 2
+  },
+  "focused_tests": {
+    "passed": 16,
+    "files": 2
+  },
+  "client_regressions": {
+    "passed": 231,
+    "files": 45
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 1,
+    "warning": "Existing validation helper now has complexity 22, above the configured 20 warning threshold."
+  },
+  "boundary": "Pass, zero violations",
+  "build": "Passed on the exact local review commit",
+  "messages": {
+    "cancellation_duplicate": "A cancellation request is already waiting for review. You do not need to submit it again.",
+    "reschedule_duplicate": "A reschedule request is already waiting for review. You do not need to submit it again.",
+    "unconfirmed_delivery": "We could not confirm your request. Your details have been kept. Please try again."
+  },
+  "evidence_layer": "Installed real SDK error classes with mocked repository responses, supplemented by fresh live ordinary-client browser submissions to the real cancellation/reschedule endpoints. Both duplicate messages, retained reason/date/time and unchanged server records verified.",
+  "checks": [
+    "HTTP 409 maps to the matching cancellation/reschedule pending message, even with invalid JSON response body.",
+    "Unknown server details and SDK network jargon are replaced with a safe unconfirmed-delivery message.",
+    "Successful authenticated submission and local validation retain existing tests.",
+    "Both duplicate forms preserve reason, reschedule date/time, open dialog and enabled controls.",
+    "Failure never closes dialog, calls onSuccess or shows success, and does not automatically resubmit."
+  ],
+  "stripe_api_calls": 0,
+  "emails_sent": 0,
+  "new_test_records": 0,
+  "outbound_changed": false,
+  "gameplay_host_code_changed": false,
+  "gameplay_host_executed": false,
+  "remaining": [],
+  "operating_state": {
+    "qa_events": 0,
+    "qa_changes": 0,
+    "config_hash": "23b51ca78390989a6b4688d82044e10d",
+    "qa_requests": 0,
+    "qa_sessions": 0,
+    "attendee_sender_off": true
+  },
+  "proposed_release": {
+    "source_sha": "12a0eeb5592ccaaa77f1c20112679e3b42b7f3ef",
+    "runtime_fingerprint": "b8634a7e83d41131766383986f424fe9b0a5f7abe42396b7a64f34b92dbe86ea",
+    "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+    "features": {
+      "private_chat": true,
+      "hype": true,
+      "player_identity": true,
+      "host_music": true,
+      "broadcast_holding": true
+    }
+  },
+  "build_note": "Existing unresolved noise.png warning retained. Shared build compiled unchanged gameplay/Host bundles; no gameplay/Host source was changed or executed.",
+  "owner_approved": true,
+  "released_manifest": {
+    "source_sha": "12a0eeb5592ccaaa77f1c20112679e3b42b7f3ef",
+    "runtime_fingerprint": "b8634a7e83d41131766383986f424fe9b0a5f7abe42396b7a64f34b92dbe86ea",
+    "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+    "features": {
+      "private_chat": true,
+      "hype": true,
+      "player_identity": true,
+      "host_music": true,
+      "broadcast_holding": true
+    }
+  },
+  "final_state": {
+    "qa_role": "client",
+    "qa_events": 0,
+    "qa_changes": 0,
+    "config_hash": "23b51ca78390989a6b4688d82044e10d",
+    "qa_sessions": 0,
+    "qa_snapshots": 0,
+    "qa_portal_role": "organizer",
+    "qa_client_retained": true,
+    "attendee_sender_off": true
+  },
+  "live_checks": {
+    "jobs": 0,
+    "hosts": 0,
+    "emails": 0,
+    "players": 0,
+    "attendees": 0,
+    "snapshots": 1,
+    "config_hash": "23b51ca78390989a6b4688d82044e10d",
+    "request_count": 2,
+    "communications": 0,
+    "event_unchanged": true,
+    "attendee_sender_off": true,
+    "only_original_requests": true
+  },
+  "database_change_scope": "Disposable fixture rows only: one scheduled QA event, two pending requests and one automatic snapshot created and removed. No schema, function, policy or worker changes.",
+  "live_browser": {
+    "browser": "Isolated in-app browser",
+    "client_role": "client",
+    "portal_role": "organizer",
+    "email": "accendollc+eddy-client-1126@gmail.com",
+    "cancellation_message_exact": true,
+    "reschedule_message_exact": true,
+    "cancellation_reason_retained": true,
+    "reschedule_reason_date_time_retained": true,
+    "selected_date": "2026-12-17",
+    "selected_time": "15:00",
+    "selected_timezone": "America/New_York",
+    "form_open_and_enabled_after_error": true,
+    "false_success": false,
+    "new_requests_saved": 0,
+    "event_changed": false,
+    "signout": "Protected ClientPortal returned to Login/session_expired; database sessions zero. Consumed private link removed.",
+    "network_fallback": "Covered by component/SDK tests; no live outage forced."
+  },
+  "cleanup": {
+    "complete": true,
+    "removed_events": 1,
+    "removed_booking_changes": 2,
+    "removed_snapshots": 1,
+    "remaining_events": 0,
+    "remaining_changes": 0,
+    "remaining_snapshots": 0,
+    "remaining_sessions": 0,
+    "existing_qa_client_retained": true
+  }
+}

@@ -1,0 +1,15 @@
+[
+  "src/app/office/(private)/activity/page.js",
+  "src/app/office/(private)/command-center/page.js",
+  "src/app/office/(private)/page.js",
+  "src/app/office/(private)/page.test.jsx",
+  "src/app/office/(private)/respond/page.js",
+  "src/app/office/(private)/respond/page.test.jsx",
+  "src/app/office/actions.js",
+  "src/lib/server/office/proposals.js",
+  "src/lib/server/office/proposals.test.js",
+  "src/lib/server/office/sales-response-actions.js",
+  "src/lib/server/office/sales-response-actions.test.js",
+  "src/lib/server/office/sales-response.js",
+  "src/lib/server/office/sales-response.test.js"
+]

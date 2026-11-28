@@ -1,0 +1,9 @@
+Target: project cutcpkegxwhnafrvfbcd
+Confirmed by --yes: Deploy 1 Function on project cutcpkegxwhnafrvfbcd
+Uploading asset (enforce-advertising-safety): supabase/functions/enforce-advertising-safety/deno.json
+Uploading asset (enforce-advertising-safety): supabase/functions/enforce-advertising-safety/index.ts
+Uploading asset (enforce-advertising-safety): supabase/functions/enforce-advertising-safety/handler.ts
+Uploading asset (enforce-advertising-safety): supabase/functions/_shared/google-ads-read.ts
+Uploading asset (enforce-advertising-safety): supabase/functions/_shared/runtime.ts
+Uploading asset (enforce-advertising-safety): supabase/functions/_shared/meta-ads-safety.js
+{"project_ref":"cutcpkegxwhnafrvfbcd","functions":["enforce-advertising-safety"],"dashboard_url":"https://supabase.com/dashboard/project/cutcpkegxwhnafrvfbcd/functions","message":"Deployed Functions.","target":{"kind":"linked","project_ref":"cutcpkegxwhnafrvfbcd","environment":"unverified"}}

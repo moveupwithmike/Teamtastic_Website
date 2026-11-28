@@ -40,3 +40,7 @@
 - **No tests, no CI, no TypeScript.** There is no test script in `package.json` and nothing under `.github/`. For a lead-gen site the highest-value first test is an integration test around `/api/leads` (validation, idempotency, rate limit) — it's pure logic and easy to harness.
 - `package.json` name is still `temp_next_app`.
 - `jimp` sits in production `dependencies` but is only used by the root scraping scripts.
+
+### November 22, 2026: dependency cleanup
+
+The unused `jimp` production dependency was removed after confirming no active source imports it. Vitest and its coverage package are pinned to patched 4.1.12; advisory fixes stay within existing dependency ranges. The resulting audit reports zero vulnerabilities. Next remains on the previously deployed 16.4.6. The Website-only release preserves the hash-verified live source and changes only package files and the disconnected social-account creation fix. No host/game deployment is included.

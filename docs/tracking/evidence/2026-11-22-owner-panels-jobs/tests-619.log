@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /private/tmp/eddy-owner-panels-release
+
+
+ Test Files  88 passed (88)
+      Tests  619 passed (619)
+   Start at  18:23:42
+   Duration  444.83s (transform 12.49s, setup 147.40s, import 29.62s, tests 34.73s, environment 126.01s)
+

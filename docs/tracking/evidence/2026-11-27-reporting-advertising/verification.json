@@ -1,0 +1,271 @@
+{
+  "date": "2026-11-27",
+  "modules": [
+    "M19",
+    "M20",
+    "M44",
+    "M45",
+    "M50"
+  ],
+  "scope": "Read-only Website reporting freshness and simulated advertising safeguards. No live ad mutation, outbound message, Stripe, gameplay or Host operation.",
+  "confirmed_issues": [
+    "Analytics/Google Ads/Meta snapshots were November 23; the reporting trigger and cron job were missing despite reporting being enabled.",
+    "Report upsert errors or missing returned rows were ignored, falsely reporting successful saves.",
+    "Analytics/Meta connection flags trusted configured credentials rather than recent successful account-bound snapshots.",
+    "Meta reporting used a hard-coded version; its explicit API version setting was missing.",
+    "Google activation lacked account/campaign/budget ownership, shared-budget, currency/timezone and fresh-spend preflight.",
+    "Provider mutation payloads and Website completion receipts could be unconfirmed yet reported successful.",
+    "Global master, invalid budget bounds and stale end-of-day stop details needed stronger action checks."
+  ],
+  "repairs": [
+    "Require acknowledged report saves; provider/save failures return a safe failure result and HTTP 503 while other platforms still run.",
+    "Bind Analytics/Meta reports to the configured account/property and require recent error-free snapshots for connection status.",
+    "Use explicit Meta API version; saved only non-secret META_GRAPH_API_VERSION=v25.0 and confirmed live reporting recovery.",
+    "Keep the dedicated Website Search Console collector as sole owner of its richer page/query snapshots.",
+    "Restore private security-invoker reporting trigger and daily 12:05 UTC read-only job; no ad or messaging schedule activated.",
+    "Require exact Google account/campaign/budget mapping, paused campaign, unshared budget with one reference, unchanged approved USD budget/Eastern timezone, valid limits and fresh under-cap spend before writes.",
+    "Verify exact provider mutation resource receipts. An uncertain activation attempts a confirmed pause; unconfirmed recovery remains an error.",
+    "Require acknowledged Website request completion; after a confirmed activation, failed control/completion storage triggers a pause attempt and checked paused-state receipt.",
+    "Keep Meta activation explicitly blocked until its ownership/campaign/ad-set-budget preflight is implemented."
+  ],
+  "website_release": {
+    "deployment_id": "dpl_97DKJdmuHxqqBPbwyGhTWenE1VzQ",
+    "url": "teamtastic-website-lvrr7zndc-accendo.vercel.app",
+    "state": "READY",
+    "baseline": "dpl_2HzLUBShPDtRdpMhaeWXBF2pvCbA",
+    "production_source_files": 3,
+    "test_files": 4,
+    "isolated_release": "/private/tmp/eddy-report-ads-release",
+    "only_scoped_source_changes": true
+  },
+  "edge_release": {
+    "version": 28,
+    "all_six_deployed_files_match": true,
+    "changed_files": [
+      "functions/sync-marketing-performance/index.ts",
+      "functions/sync-marketing-performance/handler.ts",
+      "functions/_shared/marketing-performance.ts"
+    ],
+    "unchanged_runtime_auth": true,
+    "hashes": {
+      "functions/sync-marketing-performance/index.ts": "1c82b3d7023fb0084f0230c67e0bef10be1869f8346b7d5256c409a37577ecf4",
+      "functions/sync-marketing-performance/handler.ts": "d7ac98b07798728639892b02fd57d9dd81726bcc707d98edcb885a1087fc07fc",
+      "functions/_shared/runtime.ts": "2e8e4e85f99b4656f876490adf5bdfc96a6ca561a995ab602dd7630a932d5ac0",
+      "functions/_shared/marketing-performance.ts": "2bebe908ec8b984984d9675a144da189631ddcb6a50a2252803aedaf4caece53",
+      "functions/_shared/google-ads-read.ts": "a3232c8b16b788f70b47ee271faf2fdb3653f72935d231ac15ab470672f5210f",
+      "functions/sync-marketing-performance/deno.json": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537"
+    }
+  },
+  "database_change": {
+    "migration": "20261127204752_restore_website_marketing_reporting_schedule.sql",
+    "applied": true,
+    "rollback_rehearsal": "pass",
+    "trigger_privileges": "public/anon/authenticated/service_role execution revoked; security invoker",
+    "schedule": "5 12 * * *",
+    "schedule_active": true,
+    "read_only_reporting_only": true
+  },
+  "checks": {
+    "website_tests": 719,
+    "website_test_files": 95,
+    "worker_tests": 43,
+    "types": "pass; exact Website and reporting worker",
+    "lint": "pass; zero warnings/errors",
+    "production_build": "local supported Webpack build passed; Vercel default Turbopack build passed. Local Turbopack attempts failed on font network/worker-port environment restrictions.",
+    "real_receipt_storage": "QA receipt insert/completion/replay passed in rollback; zero leftovers",
+    "live_reporting": "Google Ads/Analytics/Meta refreshed twice successfully; 4 Analytics channels, empty Ads/Meta campaign results; dedicated Search Console snapshot retained",
+    "manual_scheduled_wrapper": "HTTP 200, synced true; first future automatic cron cycle not yet observed",
+    "disabled_safety_worker": "HTTP 200 checked false, safety_monitor_disabled",
+    "unsigned_workers": "both reject with 401",
+    "browser": "No fresh authenticated browser visual verification; Website changes are server-side."
+  },
+  "final_database": {
+    "ad_controls_count": 0,
+    "ad_requests_count": 0,
+    "config_hash": "23b51ca78390989a6b4688d82044e10d",
+    "jobs": [
+      {
+        "active": false,
+        "name": "send-scheduled-event-email",
+        "schedule": "*/15 * * * *"
+      },
+      {
+        "active": false,
+        "name": "website-advertising-safety",
+        "schedule": "*/5 * * * *"
+      },
+      {
+        "active": true,
+        "name": "sync-marketing-performance",
+        "schedule": "5 12 * * *"
+      }
+    ],
+    "latest_reports": [
+      {
+        "account_id": null,
+        "customer_id": "6851409318",
+        "error": null,
+        "fetched_at": "2026-11-27T20:52:56.645+00:00",
+        "platform": "google_ads",
+        "property_id": null,
+        "row_count": 0,
+        "snapshot_date": "2026-11-27"
+      },
+      {
+        "account_id": null,
+        "customer_id": null,
+        "error": null,
+        "fetched_at": "2026-11-27T20:52:56.032+00:00",
+        "platform": "google_analytics",
+        "property_id": "545003539",
+        "row_count": 4,
+        "snapshot_date": "2026-11-27"
+      },
+      {
+        "account_id": null,
+        "customer_id": null,
+        "error": null,
+        "fetched_at": "2026-11-27T12:00:11.771+00:00",
+        "platform": "google_search_console",
+        "property_id": null,
+        "row_count": 6,
+        "snapshot_date": "2026-11-27"
+      },
+      {
+        "account_id": "3498943623617389",
+        "customer_id": null,
+        "error": null,
+        "fetched_at": "2026-11-27T20:52:56.96+00:00",
+        "platform": "meta_ads",
+        "property_id": null,
+        "row_count": 0,
+        "snapshot_date": "2026-11-27"
+      }
+    ],
+    "operating_controls": {
+      "advertising_master_enabled": false,
+      "advertising_safety_monitor_enabled": false,
+      "google_ads_write_enabled": false,
+      "marketing_reporting_sync_enabled": true,
+      "meta_ads_write_enabled": false,
+      "nurture_enabled": false,
+      "organic_reddit_commercial_approval_confirmed": false,
+      "outbound_mode": "off",
+      "prospecting_enabled": false
+    },
+    "qa_receipts_left": 0,
+    "refresh_receipts": [
+      {
+        "id": 65681,
+        "result": {
+          "results": {
+            "google_ads": "synced",
+            "google_analytics": "synced",
+            "google_search_console": "dedicated_collector",
+            "meta_ads": "provider_failed"
+          },
+          "snapshot_date": "2026-11-27",
+          "synced": false
+        },
+        "status": 503,
+        "timeout": false
+      },
+      {
+        "id": 65682,
+        "result": {
+          "results": {
+            "google_ads": "synced",
+            "google_analytics": "synced",
+            "google_search_console": "dedicated_collector",
+            "meta_ads": "synced"
+          },
+          "snapshot_date": "2026-11-27",
+          "synced": true
+        },
+        "status": 200,
+        "timeout": false
+      },
+      {
+        "id": 65683,
+        "result": {
+          "results": {
+            "google_ads": "synced",
+            "google_analytics": "synced",
+            "google_search_console": "dedicated_collector",
+            "meta_ads": "synced"
+          },
+          "snapshot_date": "2026-11-27",
+          "synced": true
+        },
+        "status": 200,
+        "timeout": false
+      },
+      {
+        "id": 65684,
+        "result": {
+          "checked": false,
+          "reason": "safety_monitor_disabled"
+        },
+        "status": 200,
+        "timeout": false
+      }
+    ],
+    "report_trigger_private": true
+  },
+  "public_smoke": [
+    {
+      "path": "/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/office/morning-brief",
+      "status": 307,
+      "location": "/office/login"
+    },
+    {
+      "path": "/office/roi",
+      "status": 307,
+      "location": "/office/login"
+    },
+    {
+      "path": "/api/bookings/config",
+      "status": 200,
+      "location": null,
+      "ready": true
+    },
+    {
+      "function": "sync-marketing-performance",
+      "unsigned_status": 401
+    },
+    {
+      "function": "enforce-advertising-safety",
+      "unsigned_status": 401
+    }
+  ],
+  "remaining": [
+    "M19 remains Partial: no mapped real campaigns and no live enable/spend/stop/provider-pause cycle.",
+    "Meta account/campaign/ad-set ownership and budget preflight remain unfinished; activation is blocked.",
+    "Google safety preflight and compensation are simulated; live production write credentials and positive protection are unverified.",
+    "Polling and an average daily platform budget cannot certify an instantaneous hard spending guarantee.",
+    "Automatic reporting job is restored and its wrapper passed manually; next scheduled run still needs observation.",
+    "Reports returned no Google/Meta campaign rows; successful empty reads do not prove ROI or successful advertising. Currency/cost attribution and complete business outcomes require further evidence before making ROI claims.",
+    "127 existing advisory groups remain; no full security review completed."
+  ],
+  "boundaries": {
+    "Stripe": "simulated; no API calls",
+    "outbound": "off",
+    "Reddit": "off; commercial approval false",
+    "ad_writes": "off; zero actual campaign write requests/records",
+    "ad_safety_cron": "inactive",
+    "attendee_dispatch": "inactive",
+    "config_hash_unchanged": true,
+    "gameplay_host": "untouched"
+  },
+  "documentation": [
+    "https://supabase.com/docs/guides/functions/schedule-functions",
+    "https://developers.google.com/google-ads/api/docs/campaigns/budgets/overview",
+    "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign-group"
+  ],
+  "evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json"
+}

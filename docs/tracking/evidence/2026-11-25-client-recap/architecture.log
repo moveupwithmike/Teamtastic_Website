@@ -1,0 +1,49 @@
+
+> teamtastic-game-app@0.0.0 architecture:orchestration:ci
+> node scripts/orchestration/ci-merge-gate.mjs
+
+Orchestration merge gate classification: missing — full suite (no base ref; full suite)
+--- Registry validation ---
+Registry valid: 14 contracts, 47 prototype events, 48 producers, 8 mode/surface entries.
+Open findings (0): 
+--- Static orchestration gate ---
+Orchestration architecture gate passed: no structural bypasses found (GSO-01, GSO-07).
+--- Behavioral harness mechanics ---
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+(node:75976) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  2 passed (2)
+      Tests  20 passed (20)
+   Start at  08:12:05
+   Duration  724ms (transform 83ms, setup 209ms, import 102ms, tests 46ms, environment 835ms)
+
+--- GSO-09/GSO-10 budget fixtures ---
+
+ RUN  v4.1.11 /private/tmp/eddy-client-recap-main
+
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  08:12:07
+   Duration  627ms (transform 73ms, setup 145ms, import 88ms, tests 28ms, environment 721ms)
+
+Orchestration merge gate
+classification: missing — full suite
+checks: registry, static, behavioral, traffic
+result registry: passed
+result static: passed
+result behavioral: passed
+result traffic: passed
+unsupported capability: fast-facts has no adapter and inherits no Trivia evidence
+unsupported capability: rock-paper-scissors has no adapter and inherits no Trivia evidence
+unsupported capability: escape-room has no adapter and inherits no Trivia evidence
+adapters present: trivia-prototype
+trivia-prototype evidence in this job: harness mechanics, a local unit layer. Connected server SQL/HTTP was not run. This result is not a mocked client test.
+GSO-09 scope: Story 96.1 request, byte, and visible-convergence fixtures. Story 96.7 adds the client-unit acceptance ledger in the same traffic check. A negative budget, hidden gap, or teardown regression fails this gate. The ledger is not a real-backend measurement and not server SQL. Story 92.7 owns correctness; Epic 96 owns optimization.
+GSO-10 scope: Story 96.1 heartbeat-spacing fixtures and the Story 96.5 presence and history rows in the Story 96.7 ledger. This gate does not retune ceilings.
+open findings (0) stay visible and are not conformance:
+exceptions: ADR 0023 records the procedure and remains proposed, so it approves nothing. An allowed deviation needs an accepted ADR in the same review as the contract, registry, and evidence.
+Orchestration merge gate passed.

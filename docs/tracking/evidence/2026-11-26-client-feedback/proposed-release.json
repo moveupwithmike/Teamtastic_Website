@@ -1,0 +1,29 @@
+{
+  "status": "published_and_verified",
+  "commit": "375c7db123c67a549c1c8e8e87a384846e00dd2a",
+  "destination": "origin main (production deployment)",
+  "files": [
+    "src/components/client/ClientFeedbackInsights.jsx",
+    "src/components/client/ClientFeedbackInsights.test.jsx",
+    "src/components/client/feedbackInsights.js",
+    "src/components/client/clientFeedbackInsights.test.js"
+  ],
+  "tests_passed": 211,
+  "test_files": 45,
+  "build_passed": true,
+  "fingerprint": "90618040bcc8d376adde33a6d65dfd3dea015cd0b678aab4ae8e9458cb75ec7e",
+  "before_publish": "Verified remote main 47e6859e2; clean checkout; exact four-file diff; fast-forward pushed approved commit.",
+  "after_publish": "Live source SHA, runtime fingerprint, backend and retained features match the tested build; ordinary-client summaries, corrected wording and failed-load Retry recovery verified.",
+  "excluded": [
+    "gameplay",
+    "host dashboard",
+    "schema",
+    "workers",
+    "Stripe calls",
+    "operating controls"
+  ],
+  "review_rejection": "Direct main push may deploy production and requires explicit authorization.",
+  "owner_approved": true,
+  "production_manifest": "released-manifest.json",
+  "live_retry_recovery": "passed"
+}

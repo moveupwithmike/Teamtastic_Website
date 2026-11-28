@@ -1,0 +1,59 @@
+{
+  "owner_approved": true,
+  "recipient": "accendollc+eddy-client-1126@gmail.com",
+  "event_id": "f0001126-8000-4000-8000-000000000001",
+  "profile_role": "client",
+  "portal_role": "organizer",
+  "automation_enabled": false,
+  "session_signed_out": true,
+  "requests": [
+    {
+      "id": "f0001126-8300-4000-8000-000000000001",
+      "type": "invitation",
+      "subject": "[EDDY QA] Attendee invitation delivery check",
+      "state": "accepted",
+      "started_at": "2026-11-26T23:02:04.686Z",
+      "response": {
+        "success": true,
+        "status": "sent",
+        "recipient_count": 1
+      },
+      "completed_at": "2026-11-26T23:02:06.762Z"
+    },
+    {
+      "id": "f0001126-8300-4000-8000-000000000002",
+      "type": "reminder",
+      "subject": "[EDDY QA] Attendee reminder delivery check",
+      "state": "accepted",
+      "started_at": "2026-11-26T23:02:06.781Z",
+      "response": {
+        "success": true,
+        "status": "sent",
+        "recipient_count": 1
+      },
+      "completed_at": "2026-11-26T23:02:08.748Z"
+    }
+  ],
+  "database_receipts": [
+    {
+      "id": "f0001126-8300-4000-8000-000000000001",
+      "communication_type": "invitation",
+      "status": "sent",
+      "provider_message_id": "01a21a18-3f44-7dc4-8ce6-34942e66fd31",
+      "sent_at": "2026-11-26T23:02:06.429+00:00",
+      "recipients": [
+        "accendollc+eddy-client-1126@gmail.com"
+      ]
+    },
+    {
+      "id": "f0001126-8300-4000-8000-000000000002",
+      "communication_type": "reminder",
+      "status": "sent",
+      "provider_message_id": "01a21a18-46bb-74bf-9236-633e0136e255",
+      "sent_at": "2026-11-26T23:02:08.342+00:00",
+      "recipients": [
+        "accendollc+eddy-client-1126@gmail.com"
+      ]
+    }
+  ]
+}

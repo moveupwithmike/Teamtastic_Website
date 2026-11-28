@@ -1,0 +1,443 @@
+diff --git a/src/components/client/BookingManagementDialog.jsx b/src/components/client/BookingManagementDialog.jsx
+index d0be0811b..13dfd5b69 100644
+--- a/src/components/client/BookingManagementDialog.jsx
++++ b/src/components/client/BookingManagementDialog.jsx
+@@ -1,4 +1,4 @@
+-import React, { useState } from 'react';
++import React, { useEffect, useRef, useState } from 'react';
+ import {
+   Dialog,
+   DialogContent,
+@@ -10,7 +10,8 @@ import { Button } from "@/components/ui/button";
+ import { Textarea } from "@/components/ui/textarea";
+ import { AlertTriangle, Clock } from 'lucide-react';
+ import { toast } from 'sonner';
+-import { format, parseISO } from 'date-fns';
++import { format } from 'date-fns';
++import { eventDateLabel } from './portalEventDetails';
+ import CalendarSlotPicker from './CalendarSlotPicker';
+ import { submitBookingChangeRequest } from './bookingChangeRequests';
+ 
+@@ -20,45 +21,35 @@ export default function BookingManagementDialog({ booking, action, open, onOpenC
+   const [reason, setReason] = useState('');
+   const [isSubmitting, setIsSubmitting] = useState(false);
+ 
++  const submitting = useRef(false);
++  const generation = useRef(0);
++  const closeTimer = useRef(null);
++  useEffect(() => {
++    generation.current += 1;
++    setStep(action === 'cancel' ? 'confirm' : 'selectDate');
++    setNewSlot(null);setReason('');setIsSubmitting(false);submitting.current=false;
++    return () => { generation.current += 1; clearTimeout(closeTimer.current); };
++  }, [open, booking.id, action]);
+   const handleSubmit = async () => {
+-    if (!reason.trim()) {
+-      toast.error('Please provide a reason');
+-      return;
+-    }
+-
+-    setIsSubmitting(true);
++    if (submitting.current) return;
++    if (!reason.trim()) { toast.error('Please provide a reason'); return; }
++    if (action === 'reschedule' && !newSlot) { toast.error('Please select a new date and time'); return; }
++    const current = generation.current;
++    submitting.current = true;setIsSubmitting(true);
+     try {
+-      if (action === 'cancel') {
+-        await submitBookingChangeRequest({
+-          action,
+-          eventId: booking.id,
+-          reason,
+-        });
+-        toast.success('Cancellation request submitted. Awaiting admin approval.');
+-      } else if (action === 'reschedule') {
+-        if (!newSlot) {
+-          toast.error('Please select a new date and time');
+-          return;
+-        }
+-        await submitBookingChangeRequest({
+-          action,
+-          eventId: booking.id,
+-          reason,
+-          newSlot,
+-        });
+-        toast.success('Reschedule request submitted. Awaiting admin approval.');
+-      }
+-
++      await submitBookingChangeRequest({action,eventId:booking.id,reason,newSlot});
++      if (current !== generation.current) return;
++      toast.success(action === 'cancel' ? 'Cancellation request submitted. Awaiting admin approval.' : 'Reschedule request submitted. Awaiting admin approval.');
+       setStep('submitted');
+-      setTimeout(() => {
++      closeTimer.current = setTimeout(() => {
++        if (current !== generation.current) return;
+         onOpenChange(false);
+-        onSuccess?.();
++        Promise.resolve().then(() => onSuccess?.()).catch(() => toast.error('Your request was saved, but the event list could not refresh. Reload the portal.'));
+       }, 2000);
+     } catch (error) {
+-      console.error('Error:', error);
+-      toast.error(error.message || `Failed to submit ${action} request`);
++      if (current === generation.current) toast.error(error.message || `Failed to submit ${action} request`);
+     } finally {
+-      setIsSubmitting(false);
++      if (current === generation.current) { submitting.current=false;setIsSubmitting(false); }
+     }
+   };
+ 
+@@ -68,7 +59,7 @@ export default function BookingManagementDialog({ booking, action, open, onOpenC
+     : 'Request to reschedule your event booking';
+ 
+   return (
+-    <Dialog open={open} onOpenChange={onOpenChange}>
++    <Dialog open={open} onOpenChange={nextOpen => !submitting.current && onOpenChange(nextOpen)}>
+       <DialogContent className="bg-slate-900 border-slate-700 max-w-md">
+         <DialogHeader>
+           <DialogTitle className="text-white flex items-center gap-2">
+@@ -97,7 +88,7 @@ export default function BookingManagementDialog({ booking, action, open, onOpenC
+           <div className="space-y-4">
+             <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-3">
+               <p className="text-blue-300 text-sm">
+-                Current booking: <strong>{format(parseISO(booking.scheduled_start_time), 'MMM d, yyyy h:mm a')}</strong>
++                Current booking: <strong>{eventDateLabel(booking)}</strong>
+               </p>
+             </div>
+ 
+@@ -142,7 +133,7 @@ export default function BookingManagementDialog({ booking, action, open, onOpenC
+                     {action === 'cancel' ? 'Current Booking' : 'Current Time'}
+                   </p>
+                   <p className="text-slate-300 text-sm">
+-                    {format(parseISO(booking.scheduled_start_time), 'MMM d')}
++                    {eventDateLabel(booking)}
+                   </p>
+                 </div>
+ 
+@@ -150,7 +141,7 @@ export default function BookingManagementDialog({ booking, action, open, onOpenC
+                   <div>
+                     <p className="text-xs text-slate-400 mb-1">New Time</p>
+                     <p className="text-emerald-300 text-sm font-medium">
+-                      {format(newSlot.date, 'MMM d')}
++                      {format(newSlot.date, 'PPP')} at {newSlot.time} · {Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'}
+                     </p>
+                   </div>
+                 )}
+@@ -162,6 +153,7 @@ export default function BookingManagementDialog({ booking, action, open, onOpenC
+                 Reason for {action === 'cancel' ? 'Cancellation' : 'Reschedule'}
+               </label>
+               <Textarea
++                disabled={isSubmitting}
+                 value={reason}
+                 onChange={(e) => setReason(e.target.value)}
+                 placeholder={
+@@ -178,7 +170,8 @@ export default function BookingManagementDialog({ booking, action, open, onOpenC
+             <div className="flex gap-2">
+               <Button
+                 variant="outline"
+-                onClick={() => setStep(action === 'cancel' ? 'confirm' : 'selectDate')}
++                disabled={isSubmitting}
++                onClick={() => action === 'cancel' ? onOpenChange(false) : setStep('selectDate')}
+                 className="flex-1 border-slate-600"
+               >
+                 Back
+diff --git a/src/components/client/BookingManagementDialog.test.jsx b/src/components/client/BookingManagementDialog.test.jsx
+index 1f1373940..420f12ad4 100644
+--- a/src/components/client/BookingManagementDialog.test.jsx
++++ b/src/components/client/BookingManagementDialog.test.jsx
+@@ -6,7 +6,7 @@ import BookingManagementDialog from './BookingManagementDialog';
+ const { requestBookingChange, toast, selectedSlot } = vi.hoisted(() => ({
+   requestBookingChange: vi.fn(),
+   toast: { success: vi.fn(), error: vi.fn() },
+-  selectedSlot: { date: new Date('2026-10-12T12:00:00.000Z'), time: '15:30' },
++  selectedSlot: { date: new Date(2099,9,12), time: '15:30' },
+ }));
+ 
+ vi.mock('@/repositories/clientPortal', () => ({ requestBookingChange }));
+@@ -76,7 +76,7 @@ describe('BookingManagementDialog', () => {
+     await waitFor(() => expect(requestBookingChange).toHaveBeenCalledWith(
+       'requestBookingReschedule',
+       expect.objectContaining({
+-        event_id: 'event-1', reason: 'More people can attend', new_date: '2026-10-12', new_time: '15:30',
++        event_id: 'event-1', reason: 'More people can attend', new_date: '2099-10-12', new_time: '15:30',
+       }),
+     ));
+     expect(toast.success).toHaveBeenCalledWith('Reschedule request submitted. Awaiting admin approval.');
+@@ -92,7 +92,7 @@ describe('BookingManagementDialog', () => {
+     await act(async () => Promise.resolve());
+     expect(screen.getByText('✓ Request Submitted')).toBeInTheDocument();
+     expect(onOpenChange).not.toHaveBeenCalled();
+-    act(() => vi.advanceTimersByTime(2000));
++    await act(async () => vi.advanceTimersByTime(2000));
+     expect(onOpenChange).toHaveBeenCalledWith(false);
+     expect(onSuccess).toHaveBeenCalledOnce();
+   });
+@@ -106,3 +106,22 @@ describe('BookingManagementDialog', () => {
+     expect(screen.getByRole('button', { name: 'Submit Request' })).toBeEnabled();
+   });
+ });
++
++it('locks the pending request draft and navigation',async()=>{
++ let resolve;requestBookingChange.mockImplementationOnce(()=>new Promise(r=>{resolve=r}));
++ const onOpenChange=vi.fn();render(<BookingManagementDialog booking={booking} action="cancel" open onOpenChange={onOpenChange}/>);
++ const reason=screen.getByPlaceholderText('e.g., Scheduling conflict...');fireEvent.change(reason,{target:{value:'Conflict'}});fireEvent.click(screen.getByRole('button',{name:'Submit Request'}));
++ expect(reason).toBeDisabled();expect(screen.getByRole('button',{name:'Back'})).toBeDisabled();
++ await act(async()=>resolve({success:true}));
++});
++it('resets stale submission state when the selected booking/action changes',async()=>{
++ const view=render(<BookingManagementDialog booking={booking} action="reschedule" open onOpenChange={vi.fn()}/>);
++ fireEvent.click(screen.getByRole('button',{name:'Choose slot (2h)'}));fireEvent.click(screen.getByRole('button',{name:'Continue to Confirmation'}));
++ fireEvent.change(screen.getByPlaceholderText('e.g., Need to move to a different date...'),{target:{value:'Old reason'}});
++ view.rerender(<BookingManagementDialog booking={{...booking,id:'event-2'}} action="reschedule" open onOpenChange={vi.fn()}/>);
++ expect(screen.getByRole('button',{name:'Continue to Confirmation'})).toBeDisabled();expect(screen.queryByDisplayValue('Old reason')).not.toBeInTheDocument();
++});
++it('shows the complete current date/time in the event timezone',()=>{
++ render(<BookingManagementDialog booking={{...booking,event_timezone:'America/Los_Angeles',scheduled_start_time:'2030-12-17T01:00:00Z'}} action="cancel" open onOpenChange={vi.fn()}/>);
++ expect(screen.getByText(/December 16, 2030 at 5:00 PM.*America\/Los_Angeles/)).toBeInTheDocument();
++});
+diff --git a/src/components/client/ClientPlanningCalendar.jsx b/src/components/client/ClientPlanningCalendar.jsx
+index 63c705d87..13a245e6c 100644
+--- a/src/components/client/ClientPlanningCalendar.jsx
++++ b/src/components/client/ClientPlanningCalendar.jsx
+@@ -1,25 +1,25 @@
+ import React, { useMemo } from 'react';
+ import { useQuery } from '@tanstack/react-query';
+ import { AlertTriangle, CalendarDays, Clock, Plus } from 'lucide-react';
+-import { format } from 'date-fns';
+ import { listClientBookingChanges, listClientEventRequests } from '@/repositories/clientPortal';
+ import { Badge } from '@/components/ui/badge';
+ import { Button } from '@/components/ui/button';
+ import { Card, CardContent } from '@/components/ui/card';
+ import { buildPlanningCalendar } from './planningCalendar';
+ 
+-export default function ClientPlanningCalendar({ clientId, events = [], onPlanEvent }) {
+-  const { data: requests = [], isLoading: requestsLoading } = useQuery({ queryKey: ['clientPlanningRequests', clientId], queryFn: () => listClientEventRequests(clientId), enabled: !!clientId });
+-  const { data: changes = [], isLoading: changesLoading } = useQuery({ queryKey: ['clientPlanningChanges', clientId], queryFn: () => listClientBookingChanges(clientId), enabled: !!clientId });
+-  const calendar = useMemo(() => buildPlanningCalendar(events, requests, changes), [events, requests, changes]);
++export default function ClientPlanningCalendar({ clientId, events = [], onPlanEvent, timeZone = 'UTC' }) {
++  const { data: requests = [], isLoading: requestsLoading, error: requestsError, isFetching: requestsFetching, refetch: refetchRequests } = useQuery({ queryKey: ['clientPlanningRequests', clientId], queryFn: () => listClientEventRequests(clientId), enabled: !!clientId });
++  const { data: changes = [], isLoading: changesLoading, error: changesError, isFetching: changesFetching, refetch: refetchChanges } = useQuery({ queryKey: ['clientPlanningChanges', clientId], queryFn: () => listClientBookingChanges(clientId), enabled: !!clientId });
++  const calendar = useMemo(() => buildPlanningCalendar(events, requests, changes, new Date(), timeZone), [events, requests, changes, timeZone]);
+   if (requestsLoading || changesLoading) return <p className="text-slate-400">Loading planning calendar…</p>;
+ 
++  if (requestsError || changesError) return <div role="alert" className="space-y-3 rounded-lg border border-amber-500/40 p-4 text-amber-200"><p>Planning calendar is temporarily unavailable. Please retry before making another request.</p><Button disabled={requestsFetching || changesFetching} onClick={() => { refetchRequests(); refetchChanges(); }}>Retry planning calendar</Button></div>;
+   const CalendarItem = ({ item }) => <Card className="bg-slate-800 border-slate-700"><CardContent className="flex flex-wrap items-center justify-between gap-4 p-4">
+     <div><div className="mb-1 flex items-center gap-2"><h3 className="font-semibold text-white">{item.title}</h3><Badge className={item.kind === 'confirmed' ? 'bg-emerald-600' : 'bg-amber-600'}>{item.kind === 'confirmed' ? 'Confirmed' : item.status}</Badge></div>
+-      <p className="flex items-center gap-2 text-sm text-slate-300"><CalendarDays className="h-4 w-4" />{item.date ? format(item.date, 'PPP') : 'Date to be confirmed'}{item.time ? ` at ${item.time}` : ''}</p>
++      <p className="flex items-center gap-2 text-sm text-slate-300"><CalendarDays className="h-4 w-4" />{item.dateLabel}{item.time ? ` at ${item.time}` : ''}</p>
+       {item.participantsCount && <p className="mt-1 text-xs text-slate-400">{item.participantsCount} participants</p>}
+     </div>
+-    {item.change && <Badge variant="outline" className="border-blue-500 text-blue-300"><Clock className="mr-1 h-3.5 w-3.5" />{item.change.request_type === 'reschedule' ? 'Reschedule pending' : 'Cancellation pending'}</Badge>}
++    {item.changes.map(change => <Badge key={change.id || change.request_type} variant="outline" className="border-blue-500 text-blue-300"><Clock className="mr-1 h-3.5 w-3.5" />{change.request_type === 'reschedule' ? 'Reschedule pending' : 'Cancellation pending'}</Badge>)}
+   </CardContent></Card>;
+ 
+   return <div className="space-y-6">
+diff --git a/src/components/client/ClientPlanningCalendar.test.jsx b/src/components/client/ClientPlanningCalendar.test.jsx
+index 43db19b2e..4375dc7fa 100644
+--- a/src/components/client/ClientPlanningCalendar.test.jsx
++++ b/src/components/client/ClientPlanningCalendar.test.jsx
+@@ -1,21 +1,23 @@
+ import React from 'react';
+ import { fireEvent, render, screen } from '@testing-library/react';
+ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+-import { describe, expect, it, vi } from 'vitest';
++import { beforeEach, describe, expect, it, vi } from 'vitest';
+ import ClientPlanningCalendar from './ClientPlanningCalendar';
+ 
++const errors = {};
+ const rows = {
+   event_requests: [{ id: 'r1', title: 'Autumn social', status: 'pending', preferred_date: '2099-09-15', preferred_time: '14:00', participants_count: 30 }],
+   booking_change_requests: [{ id: 'c1', event_id: 'e1', status: 'pending', request_type: 'reschedule' }],
+ };
+ vi.mock('@/lib/supabase', () => ({ supabase: { from: vi.fn(table => {
+-  const builder = { select: () => builder, eq: () => builder, order: () => Promise.resolve({ data: rows[table], error: null }) };
++  const builder = { select: () => builder, eq: () => builder, order: () => Promise.resolve({ data: rows[table], error: errors[table] || null }) };
+   return builder;
+ }) } }));
+ 
+ const renderCalendar = props => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><ClientPlanningCalendar clientId="client-1" events={[{ id: 'e1', title: 'Quarterly games', status: 'scheduled', scheduled_start_time: '2099-10-10T14:00:00Z' }]} onPlanEvent={vi.fn()} {...props} /></QueryClientProvider>);
+ 
+ describe('ClientPlanningCalendar', () => {
++  beforeEach(()=>{delete errors.event_requests;delete errors.booking_change_requests;});
+   it('shows requests, confirmed events, pending changes and planning action', async () => {
+     const onPlanEvent = vi.fn();
+     renderCalendar({ onPlanEvent });
+@@ -26,3 +28,9 @@ describe('ClientPlanningCalendar', () => {
+     expect(onPlanEvent).toHaveBeenCalledOnce();
+   });
+ });
++
++it('shows failed requests explicitly and recovers through retry',async()=>{
++ errors.event_requests={message:'Unavailable'};renderCalendar();
++ expect(await screen.findByRole('alert')).toHaveTextContent('Planning calendar is temporarily unavailable');expect(screen.queryByText('Nothing planned yet. Start a request or reuse a saved package.')).not.toBeInTheDocument();
++ delete errors.event_requests;fireEvent.click(screen.getByRole('button',{name:'Retry planning calendar'}));expect(await screen.findByText('Autumn social')).toBeInTheDocument();
++});
+diff --git a/src/components/client/bookingChangeRequests.js b/src/components/client/bookingChangeRequests.js
+index b95942d12..177999451 100644
+--- a/src/components/client/bookingChangeRequests.js
++++ b/src/components/client/bookingChangeRequests.js
+@@ -1,12 +1,22 @@
+ import { requestBookingChange } from '@/repositories/clientPortal';
+ 
+ export async function submitBookingChangeRequest({ action, eventId, reason, newSlot }) {
++  if (!['cancel','reschedule'].includes(action)) throw new Error('Choose cancellation or reschedule');
++  if (!eventId || typeof eventId !== 'string') throw new Error('Choose an event');
++  const trimmedReason = typeof reason === 'string' ? reason.trim() : '';
++  if (!trimmedReason || trimmedReason.length > 500) throw new Error('Enter a reason of 1 to 500 characters');
++  if (action === 'reschedule') {
++    if (!(newSlot?.date instanceof Date) || !Number.isFinite(newSlot.date.getTime()) || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(newSlot.time || '')) throw new Error('Choose a valid new date and time');
++    const [hour, minute] = newSlot.time.split(':').map(Number);
++    const proposed = new Date(newSlot.date.getFullYear(), newSlot.date.getMonth(), newSlot.date.getDate(), hour, minute);
++    if (proposed <= new Date()) throw new Error('Choose a future date and time');
++  }
+   const functionName = action === 'cancel'
+     ? 'requestBookingCancellation'
+     : 'requestBookingReschedule';
+   const body = {
+     event_id: eventId,
+-    reason: reason.trim(),
++    reason: trimmedReason,
+     ...(action === 'reschedule' ? {
+       new_date: [
+         newSlot.date.getFullYear(),
+diff --git a/src/components/client/bookingChangeRequests.test.js b/src/components/client/bookingChangeRequests.test.js
+index 06220c6a6..1f4cbbed4 100644
+--- a/src/components/client/bookingChangeRequests.test.js
++++ b/src/components/client/bookingChangeRequests.test.js
+@@ -21,12 +21,12 @@ describe('booking change requests', () => {
+       action: 'reschedule',
+       eventId: 'event-2',
+       reason: 'More people can attend',
+-      newSlot: { date: new Date('2026-10-12T12:00:00.000Z'), time: '15:30' },
++      newSlot: { date: new Date(2099,9,12), time: '15:30' },
+     });
+     expect(requestBookingChange).toHaveBeenCalledWith('requestBookingReschedule', {
+       event_id: 'event-2',
+       reason: 'More people can attend',
+-      new_date: '2026-10-12',
++      new_date: '2099-10-12',
+       new_time: '15:30',
+       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+     });
+@@ -39,3 +39,9 @@ describe('booking change requests', () => {
+     })).rejects.toThrow('Already pending');
+   });
+ });
++
++it('rejects invalid actions, malformed times and past slots before calling the sender',async()=>{
++ await expect(submitBookingChangeRequest({action:'unknown',eventId:'e1',reason:'QA'})).rejects.toThrow('Choose cancellation or reschedule');
++ await expect(submitBookingChangeRequest({action:'reschedule',eventId:'e1',reason:'QA',newSlot:{date:new Date(2099,9,12),time:'25:00'}})).rejects.toThrow('valid new date and time');
++ await expect(submitBookingChangeRequest({action:'reschedule',eventId:'e1',reason:'QA',newSlot:{date:new Date(2020,0,1),time:'09:00'}})).rejects.toThrow('future date and time');
++});
+diff --git a/src/components/client/planningCalendar.js b/src/components/client/planningCalendar.js
+index 4c958c5e3..c440f1d36 100644
+--- a/src/components/client/planningCalendar.js
++++ b/src/components/client/planningCalendar.js
+@@ -1,34 +1,49 @@
++import { eventDateLabel, eventStatusLabel, eventTimeZone } from './portalEventDetails';
+ const validDate = value => {
+   if (!value) return null;
+   const date = new Date(value);
+   return Number.isNaN(date.getTime()) ? null : date;
+ };
+-
+-export function buildPlanningCalendar(events = [], requests = [], changes = [], now = new Date()) {
+-  const pendingChanges = new Map(changes.filter(change => change.status === 'pending').map(change => [change.event_id, change]));
+-  const confirmed = events
+-    .filter(event => !['completed', 'cancelled'].includes(event.status))
+-    .map(event => ({
+-      id: `event-${event.id}`, sourceId: event.id, kind: 'confirmed',
+-      title: event.title || 'Teamtastic Event', date: validDate(event.scheduled_start_time || event.created_at),
+-      time: null, status: event.status || 'scheduled', change: pendingChanges.get(event.id) || null,
+-    }));
++const preferredDate = value => {
++  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return null;
++  const date = validDate(`${value}T12:00:00Z`);
++  return date?.toISOString().slice(0, 10) === value ? date : null;
++};
++const calendarDay = (date, zone) => {
++  const parts = new Intl.DateTimeFormat('en-CA', {timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
++  return ['year','month','day'].map(type => parts.find(part => part.type === type)?.value).join('-');
++};
++export function buildPlanningCalendar(events = [], requests = [], changes = [], now = new Date(), timeZone = 'UTC') {
++  const pending = changes.filter(change => change.status === 'pending');
++  const today = calendarDay(now, eventTimeZone(null, timeZone));
++  const planned = events
++    .filter(event => !event.archived_at && ['draft','scheduled','lobby','active','paused'].includes(event.status))
++    .map(event => {
++      const date = validDate(event.scheduled_start_time);
++      const eventChanges = pending.filter(change => change.event_id === event.id);
++      return {
++        id:`event-${event.id}`,sourceId:event.id,kind:event.status === 'draft' || !date ? 'draft' : 'confirmed',
++        title:event.title || 'Teamtastic Event',date,dateLabel:eventDateLabel(event,timeZone),time:null,
++        status:date ? eventStatusLabel(event.status) : 'Date to be confirmed',
++        participantsCount:event.attendee_count || null,
++        ongoing:['lobby','active','paused'].includes(event.status),
++        change:eventChanges[0] || null,changes:eventChanges,
++      };
++    });
+   const requested = requests
+-    .filter(request => ['pending', 'reviewing'].includes(request.status))
+-    .map(request => ({
+-      id: `request-${request.id}`, sourceId: request.id, kind: 'request',
+-      title: request.title || 'Event request', date: validDate(request.preferred_date),
+-      time: request.preferred_time || null, status: request.status,
+-      participantsCount: request.participants_count || null, change: null,
+-    }));
+-  const items = [...confirmed, ...requested].sort((a, b) => {
+-    if (!a.date) return 1;
+-    if (!b.date) return -1;
+-    return a.date - b.date;
+-  });
++    .filter(request => ['pending','reviewing'].includes(request.status))
++    .map(request => {
++      const date = preferredDate(request.preferred_date);
++      return {
++        id:`request-${request.id}`,sourceId:request.id,kind:'request',title:request.title || 'Event request',date,
++        dateKey:date ? request.preferred_date : null,
++        dateLabel:date ? new Intl.DateTimeFormat('en-US',{timeZone:'UTC',dateStyle:'long'}).format(date) : 'Date to be confirmed',
++        time:request.preferred_time || null,status:request.status,participantsCount:request.participants_count || null,change:null,changes:[],
++      };
++    });
++  const items = [...planned,...requested].sort((a,b) => !a.date && !b.date ? 0 : !a.date ? 1 : !b.date ? -1 : a.date-b.date);
+   return {
+-    upcoming: items.filter(item => !item.date || item.date >= now),
+-    pastDueRequests: items.filter(item => item.kind === 'request' && item.date && item.date < now),
++    upcoming:items.filter(item => item.kind === 'request' ? !item.dateKey || item.dateKey >= today : item.kind === 'draft' || item.ongoing || !item.date || item.date >= now),
++    pastDueRequests:items.filter(item => item.kind === 'request' && item.dateKey && item.dateKey < today),
+   };
+ }
+-
+diff --git a/src/components/client/planningCalendar.test.js b/src/components/client/planningCalendar.test.js
+index 41fe88b0c..85c768436 100644
+--- a/src/components/client/planningCalendar.test.js
++++ b/src/components/client/planningCalendar.test.js
+@@ -28,3 +28,16 @@ describe('buildPlanningCalendar', () => {
+   });
+ });
+ 
++
++it('does not confirm drafts or use record creation time as the event date',()=>{
++ const result=buildPlanningCalendar([{id:'draft',status:'draft',scheduled_start_time:'2099-10-10T14:00:00Z'},{id:'undated',status:'scheduled',created_at:'2099-10-11T14:00:00Z'}],[],[],new Date('2030-01-01T00:00:00Z'));
++ expect(result.upcoming.find(x=>x.sourceId==='draft').kind).toBe('draft');expect(result.upcoming.find(x=>x.sourceId==='undated').date).toBeNull();
++});
++it('keeps a preferred date today out of overdue requests using the account calendar day',()=>{
++ const result=buildPlanningCalendar([],[{id:'today',status:'pending',preferred_date:'2030-12-16'}],[],new Date('2030-12-17T02:00:00Z'),'America/New_York');
++ expect(result.pastDueRequests).toHaveLength(0);expect(result.upcoming).toHaveLength(1);
++});
++it('preserves all pending change types for the same event',()=>{
++ const r=buildPlanningCalendar([{id:'e1',status:'scheduled',scheduled_start_time:'2099-01-01T12:00:00Z'}],[],[{id:'c1',event_id:'e1',status:'pending',request_type:'cancellation'},{id:'r1',event_id:'e1',status:'pending',request_type:'reschedule'}]);
++ expect(r.upcoming[0].changes).toHaveLength(2);
++});
+diff --git a/src/pages/ClientPortal.jsx b/src/pages/ClientPortal.jsx
+index 40d3c7db3..b0ba39c91 100644
+--- a/src/pages/ClientPortal.jsx
++++ b/src/pages/ClientPortal.jsx
+@@ -117,7 +117,7 @@ export default function ClientPortal() {
+             <section aria-labelledby="booking-history"><h2 id="booking-history" className="mb-4 text-xl font-semibold">Booking history</h2><ClientBookingHistory clientId={client?.id} canManageEvents={canManageEvents} /></section>
+           </TabsContent>
+           <TabsContent value="proposals" className="mt-6"><ClientProposalCard payments={account.data?.payments || []} paymentReady={!!account.data && !account.error} /></TabsContent>
+-          <TabsContent value="calendar" className="mt-6"><ClientPlanningCalendar clientId={client?.id} events={events} onPlanEvent={() => setShowBookingWizard(true)} /></TabsContent>
++          <TabsContent value="calendar" className="mt-6"><ClientPlanningCalendar timeZone={timeZone} clientId={client?.id} events={events} onPlanEvent={() => setShowBookingWizard(true)} /></TabsContent>
+           <TabsContent value="packages" className="mt-6"><ClientSavedEventPackages clientId={client?.id} contactId={contact?.id} portalRole={contact?.portal_role} events={events} onBook={seed => { setBookingSeed(seed); setShowBookingWizard(true); }} /></TabsContent>
+           <TabsContent value="milestones" className="mt-6"><ClientLoyaltyProgress events={events} onPlanEvent={() => setShowBookingWizard(true)} /></TabsContent>
+           <TabsContent value="attendees" className="mt-6"><ClientAttendeeManager onInviteEvent={eventId => {setCommunicationEventId(eventId);setActiveTab('communications');}} events={upcoming} clientId={client?.id} contactId={contact?.id} portalRole={contact?.portal_role} /></TabsContent>

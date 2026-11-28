@@ -1,0 +1,343 @@
+diff --git a/src/components/client/ClientAttendeeManager.jsx b/src/components/client/ClientAttendeeManager.jsx
+index 867ad2121..21e32a5f8 100644
+--- a/src/components/client/ClientAttendeeManager.jsx
++++ b/src/components/client/ClientAttendeeManager.jsx
+@@ -1,4 +1,4 @@
+-import React, { useEffect, useMemo, useState } from 'react';
++import React, { useEffect, useMemo, useRef, useState } from 'react';
+ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+ import QRCode from 'qrcode';
+ import { Clipboard, Trash2, Upload, UserPlus, Users } from 'lucide-react';
+@@ -9,15 +9,51 @@ import { Badge } from '@/components/ui/badge';
+ import { Button } from '@/components/ui/button';
+ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+ import { Input } from '@/components/ui/input';
+-import { buildJoinUrl, parseAttendeeCsv, validateAttendee, invitationIssue } from './attendeeImport';
++import { buildJoinUrl, parseAttendeeCsv, validateAttendee, invitationIssue, validateAttendeeTarget } from './attendeeImport';
+ 
+ const emptyAttendee = { name: '', email: '', department: '', team_label: '', accessibility_notes: '' };
+ 
++function useAttendeeCsvImport(saveMutation, deleteMutation, context, makeTarget) {
++  const [importing, setImporting] = useState(false);
++  const importInFlight = useRef(false);
++  const importCsv = async event => {
++    const input = event.currentTarget;
++    const file = input.files?.[0];
++    if (!file || importInFlight.current || saveMutation.isPending || deleteMutation.isPending) return;
++    const target = makeTarget([]);
++    importInFlight.current = true;
++    setImporting(true);
++    let savingStarted = false;
++    try {
++      validateAttendeeTarget(target, context.current);
++      const attendeesFromFile = parseAttendeeCsv(await file.text());
++      validateAttendeeTarget(target, context.current);
++      savingStarted = true;
++      await saveMutation.mutateAsync({ ...target, rows: attendeesFromFile });
++    } catch (error) {
++      // Mutation failures use the mutation's error notification.
++      if (!savingStarted) toast.error(error.message);
++    } finally {
++      importInFlight.current = false;
++      if (context.current) setImporting(false);
++      input.value = '';
++    }
++  };
++  return { importing, importCsv };
++}
++
+ export default function ClientAttendeeManager({ events = [], clientId, contactId, portalRole, onInviteEvent }) {
+   const queryClient = useQueryClient();
+   const [selectedEventId, setSelectedEventId] = useState(events[0]?.id || '');
+   const [form, setForm] = useState(emptyAttendee);
+   const [qrImage, setQrImage] = useState('');
++  const context = useRef(null);
++  useEffect(() => {
++    context.current = { eventId: selectedEventId, clientId, contactId, portalRole, events };
++    return () => { context.current = null; };
++  }, [selectedEventId, clientId, contactId, portalRole, events]);
++  const validTarget = target => validateAttendeeTarget(target, context.current);
++  const saveTarget = rows => ({ rows, eventId: selectedEventId, clientId, contactId });
+   const canEdit = ['client_admin', 'organizer'].includes(portalRole);
+ 
+   useEffect(() => {
+@@ -50,21 +86,24 @@ export default function ClientAttendeeManager({ events = [], clientId, contactId
+   });
+ 
+   const saveMutation = useMutation({
+-    mutationFn: async rows => {
++    mutationFn: async target => {
++      validTarget(target);
++      const { rows } = target;
+       rows.forEach(validateAttendee);
+       const payload = rows.map(row => ({
+         ...row,
+         email: row.email?.trim().toLowerCase() || null,
+-        event_id: selectedEventId,
+-        client_id: clientId,
+-        created_by_contact_id: contactId,
++        event_id: target.eventId,
++        client_id: target.clientId,
++        created_by_contact_id: target.contactId,
+       }));
+       return upsertEventAttendees(payload);
+     },
+-    onSuccess: (saved, rows) => {
+-      queryClient.invalidateQueries({ queryKey: ['eventAttendees', selectedEventId] });
+-      setForm(emptyAttendee);
+-      queryClient.invalidateQueries({ queryKey: ['communicationAttendees', selectedEventId] });
++    onSuccess: (saved, target) => {
++      const { rows, eventId } = target;
++      queryClient.invalidateQueries({ queryKey: ['eventAttendees', eventId] });
++      if (context.current?.eventId === eventId && context.current?.clientId === target.clientId) setForm(emptyAttendee);
++      queryClient.invalidateQueries({ queryKey: ['communicationAttendees', eventId] });
+       const count = saved?.length ?? rows.length;
+       toast.success(`${count} attendee${count === 1 ? '' : 's'} added${count < rows.length ? '; duplicates skipped' : ''}`);
+     },
+@@ -77,18 +116,8 @@ export default function ClientAttendeeManager({ events = [], clientId, contactId
+     onError: error => toast.error(`Could not remove attendee: ${error.message}`),
+   });
+ 
+-  const importCsv = async event => {
+-    const file = event.target.files?.[0];
+-    if (!file) return;
+-    try {
+-      const attendeesFromFile = parseAttendeeCsv(await file.text());
+-      saveMutation.mutate(attendeesFromFile);
+-    } catch (error) {
+-      toast.error(error.message);
+-    } finally {
+-      event.target.value = '';
+-    }
+-  };
++  const { importing, importCsv } = useAttendeeCsvImport(saveMutation, deleteMutation, context, saveTarget);
++  const busy = importing || saveMutation.isPending || deleteMutation.isPending;
+ 
+   if (!events.length) {
+     return <Card className="bg-slate-800 border-slate-700"><CardContent className="p-8 text-center text-slate-400">Create or schedule an event before adding attendees.</CardContent></Card>;
+@@ -97,37 +126,39 @@ export default function ClientAttendeeManager({ events = [], clientId, contactId
+   return (
+     <div className="space-y-5">
+       <div>
+-        <label htmlFor="attendee-event" className="mb-2 block text-sm font-medium text-slate-300">Event</label>
++        <label htmlFor="attendee-event" className="mb-2 block text-sm font-medium text-slate-300">Event
++
+         <select
+           id="attendee-event"
+-          disabled={saveMutation.isPending || deleteMutation.isPending}
++          disabled={busy}
+           value={selectedEventId}
+           onChange={event => setSelectedEventId(event.target.value)}
+           className="w-full rounded-md border border-slate-600 bg-slate-800 px-3 py-2 text-white"
+         >
+           {events.map(event => <option key={event.id} value={event.id}>{event.title || 'Teamtastic Event'}</option>)}
+-        </select>
++        </select></label>
+       </div>
+ 
+       <div className="grid gap-5 lg:grid-cols-[1fr_260px]">
+         <Card className="bg-slate-800 border-slate-700">
+-          <CardHeader><CardTitle className="flex items-center gap-2 text-white"><Users className="text-purple-400" />Attendees ({attendees.length})</CardTitle></CardHeader>
++          <CardHeader><CardTitle className="flex items-center gap-2 text-white"><Users className="text-purple-400" />Attendees ({error ? 'unavailable' : isLoading ? 'loading…' : attendees.length})</CardTitle></CardHeader>
+           <CardContent className="space-y-4">
+             {canEdit && (
+               <>
+                 <div className="grid gap-2 md:grid-cols-2">
+-                  <Input aria-label="Attendee name" placeholder="Name *" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className="bg-slate-900 border-slate-600" />
+-                  <Input aria-label="Attendee email" type="email" placeholder="Email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} className="bg-slate-900 border-slate-600" />
+-                  <Input aria-label="Department" placeholder="Department" value={form.department} onChange={e => setForm({ ...form, department: e.target.value })} className="bg-slate-900 border-slate-600" />
+-                  <Input aria-label="Team" placeholder="Team or group" value={form.team_label} onChange={e => setForm({ ...form, team_label: e.target.value })} className="bg-slate-900 border-slate-600" />
+-                  <Input aria-label="Accessibility notes" placeholder="Accessibility notes" value={form.accessibility_notes} onChange={e => setForm({ ...form, accessibility_notes: e.target.value })} className="bg-slate-900 border-slate-600 md:col-span-2" />
++                  <Input disabled={busy} aria-label="Attendee name" placeholder="Name *" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className="bg-slate-900 border-slate-600" />
++                  <Input disabled={busy} aria-label="Attendee email" type="email" placeholder="Email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} className="bg-slate-900 border-slate-600" />
++                  <Input disabled={busy} aria-label="Department" placeholder="Department" value={form.department} onChange={e => setForm({ ...form, department: e.target.value })} className="bg-slate-900 border-slate-600" />
++                  <Input disabled={busy} aria-label="Team" placeholder="Team or group" value={form.team_label} onChange={e => setForm({ ...form, team_label: e.target.value })} className="bg-slate-900 border-slate-600" />
++                  <Input disabled={busy} aria-label="Accessibility notes" placeholder="Accessibility notes" value={form.accessibility_notes} onChange={e => setForm({ ...form, accessibility_notes: e.target.value })} className="bg-slate-900 border-slate-600 md:col-span-2" />
+                 </div>
+                 <div className="flex flex-wrap gap-2">
+-                  <Button disabled={!form.name.trim() || saveMutation.isPending} onClick={() => saveMutation.mutate([{ ...form, name: form.name.trim() }])} className="bg-purple-600 hover:bg-purple-700"><UserPlus className="mr-2 h-4 w-4" />Add attendee</Button>
++                  <Button disabled={!form.name.trim() || busy} onClick={() => saveMutation.mutate(saveTarget([{ ...form, name: form.name.trim() }]))} className="bg-purple-600 hover:bg-purple-700"><UserPlus className="mr-2 h-4 w-4" />Add attendee</Button>
+                   <Button asChild variant="outline" className="border-slate-600 text-white">
+-                    <label htmlFor="attendee-csv"><Upload className="mr-2 h-4 w-4" />Import CSV<input id="attendee-csv" aria-label="Import attendee CSV" className="sr-only" type="file" accept=".csv,text/csv" onChange={importCsv} /></label>
++                    <label htmlFor="attendee-csv"><Upload className="mr-2 h-4 w-4" />Import CSV<input id="attendee-csv" aria-label="Import attendee CSV" className="sr-only" type="file" disabled={busy} accept=".csv,text/csv" onChange={importCsv} /></label>
+                   </Button>
+                 </div>
++                {importing && <p role="status" className="text-slate-400">Importing attendees… Please wait before changing events.</p>}
+                 <p className="text-xs text-slate-500">CSV columns: name, email, department, team, accessibility notes. Adding attendees does not send an invitation.</p>
+               </>
+             )}
+@@ -143,7 +174,7 @@ export default function ClientAttendeeManager({ events = [], clientId, contactId
+                       <p className="text-sm text-slate-400">{[attendee.email, attendee.department, attendee.team_label].filter(Boolean).join(' · ')}</p>
+                       {attendee.accessibility_notes && <p className="mt-1 text-sm text-amber-300">Accessibility: {attendee.accessibility_notes}</p>}
+                     </div>
+-                    {canEdit && <Button aria-label={`Remove ${attendee.name}`} size="icon" variant="ghost" className="text-red-400" onClick={() => deleteMutation.mutate(attendee.id)}><Trash2 className="h-4 w-4" /></Button>}
++                    {canEdit && <Button disabled={busy} aria-label={`Remove ${attendee.name}`} size="icon" variant="ghost" className="text-red-400" onClick={() => deleteMutation.mutate(attendee.id)}><Trash2 className="h-4 w-4" /></Button>}
+                   </div>
+                 ))}
+               </div>
+@@ -157,7 +188,7 @@ export default function ClientAttendeeManager({ events = [], clientId, contactId
+             {accessIssue && <p className="text-sm text-amber-200">{accessIssue}</p>}
+             {qrImage ? <img src={qrImage} alt="Player join QR code" className="mx-auto rounded-lg bg-white p-2" /> : <p className="text-sm text-slate-400">Player access will appear once the event details and join code are confirmed.</p>}
+             {joinUrl && <p className="text-sm text-slate-300">Share this player link with attendees. Joining opens when the event lobby is ready; no client portal sign-in is needed.</p>}
+-            {canEdit && onInviteEvent && <Button disabled={!!accessIssue} className="w-full bg-purple-600 hover:bg-purple-700" onClick={() => onInviteEvent(selectedEventId)}>Invite attendees</Button>}
++            {canEdit && onInviteEvent && <Button disabled={!!accessIssue || busy} className="w-full bg-purple-600 hover:bg-purple-700" onClick={() => onInviteEvent(selectedEventId)}>Invite attendees</Button>}
+             {joinUrl && <Button variant="outline" className="w-full border-slate-600 text-white" onClick={async () => { try { await navigator.clipboard.writeText(joinUrl); toast.success('Join link copied'); } catch { toast.error('Could not copy the link. Please try again.'); } }}><Clipboard className="mr-2 h-4 w-4" />Copy join link</Button>}
+             {joinUrl && <p className="text-sm text-slate-400">Code: <span className="font-mono font-bold text-white">{selectedEvent.code}</span></p>}
+           </CardContent>
+diff --git a/src/components/client/ClientAttendeeManager.test.jsx b/src/components/client/ClientAttendeeManager.test.jsx
+index 37326f199..f0ac52637 100644
+--- a/src/components/client/ClientAttendeeManager.test.jsx
++++ b/src/components/client/ClientAttendeeManager.test.jsx
+@@ -1,5 +1,5 @@
+ import React from 'react';
+-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
++import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+ import { beforeEach, describe, expect, it, vi } from 'vitest';
+ import ClientAttendeeManager from './ClientAttendeeManager';
+@@ -13,17 +13,16 @@ vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+ 
+ const events = [{ id: 'event-1', title: 'Fall Social', code: 'PLAY12', status:'scheduled', scheduled_start_time:'2026-12-17T19:00:00Z' }];
+ 
+-function renderManager(portalRole = 'organizer') {
+-  return render(
+-    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+-      <ClientAttendeeManager events={events} clientId="client-1" contactId="contact-1" portalRole={portalRole} />
+-    </QueryClientProvider>
+-  );
++function renderManager(portalRole = 'organizer', overrides = {}) {
++  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
++  const props = {events, clientId:'client-1',contactId:'contact-1',portalRole,...overrides};
++  const tree = next => <QueryClientProvider client={client}><ClientAttendeeManager {...props} {...next} /></QueryClientProvider>;
++  const view = render(tree({}));
++  return {...view,rerenderManager: next=>view.rerender(tree(next)),client};
+ }
+ 
+-describe('ClientAttendeeManager', () => {
+-  beforeEach(() => {
+-    upsert.mockClear();
++beforeEach(() => {
++    vi.clearAllMocks();
+     upsert.mockReturnValue({ select: () => Promise.resolve({ data:[{id:'attendee-1'}],error:null }) });
+     from.mockImplementation(() => ({
+       select: () => ({
+@@ -34,6 +33,7 @@ describe('ClientAttendeeManager', () => {
+     }));
+   });
+ 
++describe('ClientAttendeeManager', () => {
+   it('lets an organizer add an attendee scoped to the selected event and client', async () => {
+     renderManager();
+     fireEvent.change(screen.getByLabelText('Attendee name'), { target: { value: 'Alex Rivera' } });
+@@ -66,3 +66,64 @@ describe('ClientAttendeeManager', () => {
+   });
+ 
+ });
++
++describe('attendee CSV save boundaries',()=>{
++  function deferredFile() {
++    let finish;
++    const file={name:'attendees.csv',type:'text/csv',text:vi.fn(()=>new Promise(resolve=>{finish=resolve;}))};
++    return {file,finish:()=>finish('name,email\nAlex,alex@example.com')};
++  }
++  it('locks the selected event during file reading and saves once to the original event',async()=>{
++    const fixture=deferredFile();renderManager('organizer',{events:[...events,{...events[0],id:'event-2',title:'Second event'}]});
++    const input=screen.getByLabelText('Import attendee CSV');
++    fireEvent.change(input,{target:{files:[fixture.file]}});
++    expect(screen.getByLabelText('Event')).toBeDisabled();
++    expect(input).toBeDisabled();
++    expect(screen.getByLabelText('Attendee name')).toBeDisabled();
++    expect(screen.getByRole('status')).toHaveTextContent('Importing attendees');
++    fireEvent.change(input,{target:{files:[fixture.file]}});
++    expect(fixture.file.text).toHaveBeenCalledTimes(1);
++    await act(async()=>fixture.finish());
++    await waitFor(()=>expect(upsert).toHaveBeenCalledTimes(1));
++    expect(upsert.mock.calls[0][0][0]).toMatchObject({event_id:'event-1',client_id:'client-1',created_by_contact_id:'contact-1'});
++    await waitFor(()=>expect(screen.getByLabelText('Event')).toBeEnabled());
++  });
++  it.each(['role','client','event'])('aborts before saving if %s access changes while reading the file',async change=>{
++    const fixture=deferredFile();const view=renderManager();
++    fireEvent.change(screen.getByLabelText('Import attendee CSV'),{target:{files:[fixture.file]}});
++    view.rerenderManager(change==='role'?{portalRole:'viewer'}:change==='client'?{clientId:'other-client'}:{events:[]});
++    await act(async()=>fixture.finish());
++    const {toast}=await import('sonner');
++    await waitFor(()=>expect(toast.error).toHaveBeenCalledWith(expect.stringContaining('Event or access changed')));
++    expect(upsert).not.toHaveBeenCalled();
++  });
++  it('does not silently save a partial CSV when a row has no name',async()=>{
++    const {toast}=await import('sonner');renderManager();
++    fireEvent.change(screen.getByLabelText('Import attendee CSV'),{target:{files:[{text:async()=> 'name,email\nAlex,alex@example.com\n,missing@example.com'}]}});
++    await waitFor(()=>expect(toast.error).toHaveBeenCalledWith(expect.stringContaining('CSV row 3')));
++    expect(upsert).not.toHaveBeenCalled();
++    expect(screen.getByLabelText('Event')).toBeEnabled();
++  });
++  it('reports a failed save once and unlocks the importer for retry',async()=>{
++    upsert.mockReturnValueOnce({select:async()=>({data:null,error:new Error('Save failed')})});
++    const {toast}=await import('sonner');renderManager();
++    fireEvent.change(screen.getByLabelText('Import attendee CSV'),{target:{files:[{text:async()=> 'name,email\nAlex,alex@example.com'}]}});
++    await waitFor(()=>expect(toast.error).toHaveBeenCalledWith('Could not add attendees: Save failed'));
++    expect(toast.error).toHaveBeenCalledTimes(1);
++    await waitFor(()=>expect(screen.getByLabelText('Import attendee CSV')).toBeEnabled());
++    fireEvent.change(screen.getByLabelText('Import attendee CSV'),{target:{files:[{text:async()=> 'name,email\nAlex,alex@example.com'}]}});
++    await waitFor(()=>expect(upsert).toHaveBeenCalledTimes(2));
++    await waitFor(()=>expect(toast.success).toHaveBeenCalledWith('1 attendee added'));
++  });
++});
++it('does not label a failed attendee load as zero and recovers on retry',async()=>{
++  from.mockImplementationOnce(()=>({select:()=>({eq:()=>({order:async()=>({data:null,error:new Error('private detail')})})})}));
++  renderManager();
++  expect(await screen.findByRole('alert')).toHaveTextContent('Attendees could not be loaded');
++  expect(screen.getByText('Attendees (unavailable)')).toBeInTheDocument();
++  expect(screen.queryByText('Attendees (0)')).not.toBeInTheDocument();
++  expect(screen.queryByText('private detail')).not.toBeInTheDocument();
++  fireEvent.click(screen.getByRole('button',{name:'Retry attendees'}));
++  expect(await screen.findByText('No attendees added yet.')).toBeInTheDocument();
++  expect(screen.getByText('Attendees (0)')).toBeInTheDocument();
++});
+diff --git a/src/components/client/attendeeImport.js b/src/components/client/attendeeImport.js
+index d02f51350..5ba5b392b 100644
+--- a/src/components/client/attendeeImport.js
++++ b/src/components/client/attendeeImport.js
+@@ -16,11 +16,14 @@ export function parseAttendeeCsv(csvText) {
+     department: valueFor(row, ['department', 'dept']) || null,
+     team_label: valueFor(row, ['team', 'team label', 'group']) || null,
+     accessibility_notes: valueFor(row, ['accessibility', 'accessibility notes', 'accommodations']) || null,
+-  })).filter(attendee => attendee.name);
++  }));
+ 
+-  if (!attendees.length) throw new Error('CSV must contain a name column and at least one attendee');
++  if (!attendees.length || !attendees.some(attendee => attendee.name)) throw new Error('CSV must contain a name column and at least one attendee');
+ 
+-  attendees.forEach(validateAttendee);
++  attendees.forEach((attendee, index) => {
++    if (!attendee.name) throw new Error(`CSV row ${index + 2} must include an attendee name. No attendees imported.`);
++    validateAttendee(attendee);
++  });
+   return attendees.filter(attendee => {
+     if (!attendee.email) return true;
+     if (seenEmails.has(attendee.email)) return false;
+@@ -49,3 +52,12 @@ export function invitationIssue(event) {
+   if (!event.code?.trim()) return 'A player join code must be assigned before invitations can be sent.';
+   return '';
+ }
++
++export function validateAttendeeTarget(target, current) {
++  if (!current || !target.eventId || !target.clientId || !target.contactId
++    || current.eventId !== target.eventId || current.clientId !== target.clientId
++    || current.contactId !== target.contactId || !['client_admin', 'organizer'].includes(current.portalRole)
++    || !current.events.some(event => event.id === target.eventId && (!event.client_id || event.client_id === target.clientId))) {
++    throw new Error('Event or access changed. Select the event again before adding attendees.');
++  }
++}
+diff --git a/src/components/client/attendeeImport.test.js b/src/components/client/attendeeImport.test.js
+index 66398431a..7247ad8fd 100644
+--- a/src/components/client/attendeeImport.test.js
++++ b/src/components/client/attendeeImport.test.js
+@@ -35,3 +35,7 @@ describe('attendee import', () => {
+ it('rejects invalid attendee addresses before any import is saved', () => {
+   expect(() => parseAttendeeCsv('name,email\nQA,not-an-email')).toThrow('valid email');
+ });
++
++it('rejects a nameless row instead of silently importing only the other attendees',()=>{
++  expect(()=>parseAttendeeCsv('name,email\nValid,valid@example.com\n,missing@example.com')).toThrow('CSV row 3 must include an attendee name. No attendees imported.');
++});

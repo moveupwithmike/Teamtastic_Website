@@ -1,0 +1,24 @@
+begin;
+set local statement_timeout='30s';
+create temp table qa_off_control_hash as select md5(to_jsonb(c)::text) hash from public.system_config c where id=true;
+set local role service_role;
+do $$declare co uuid:=gen_random_uuid();p uuid:=gen_random_uuid();tag text:=gen_random_uuid()::text;result jsonb;begin
+ if exists(select 1 from public.system_config where id=true and(outbound_mode<>'off' or prospecting_enabled or nurture_enabled or sequence_followups_enabled or phase3_apollo_discovery_enabled or phase3_enrichment_enabled or phase3_research_enabled or phase3_scoring_enabled or phase3_drafting_enabled or organic_research_enabled or organic_scoring_enabled or organic_drafting_enabled or advertising_master_enabled or warm_relationship_signals_enabled))then raise exception 'Review requires actual modules off';end if;
+ insert into public.companies(id,name,domain,industry,employee_count,lifecycle_stage,source)values(co,'QA disabled-module assessment','qa-'||tag||'.invalid','software',100,'prospect','phase3_validation');
+ insert into public.prospects(id,company_id,full_name,email,job_title,source,status,metadata)values(p,co,'QA disabled-module assessment','qa@qa-'||tag||'.invalid','People operations manager','apollo','researching','{"synthetic_test":true}');
+ insert into public.signals(company_id,signal_type,source_url,observed_at,expires_at,strength,evidence,fingerprint)values(co,'office_expansion','https://example.invalid/qa',now(),now()+interval '1 day',0.8,'Synthetic company expansion','qa-off-'||tag);
+ result:=public.score_prospect(p);
+ if result->>'scored' is distinct from 'true' or (result->>'score')::numeric<>84 then raise exception 'Scoring failed: %',result;end if;
+ if(select count(*) from public.prospect_score_history where prospect_id=p)<>1 then raise exception 'Score history missing';end if;
+ result:=public.record_warm_relationship_signal(p_prospect_id=>p,p_signal_type=>'promotion',p_evidence=>'QA test evidence',p_source=>'qa_review');
+ if result->>'reason' is distinct from 'warm_relationship_signals_disabled' then raise exception 'Warm-signal off gate failed: %',result;end if;
+ result:=public.queue_closed_lost_reactivations();if result->>'reason' is distinct from 'warm_relationship_signals_disabled' then raise exception 'Reactivation off gate failed';end if;
+ if public.claim_campaign_enrichments(gen_random_uuid())<>'[]'::jsonb then raise exception 'Enrichment gate allowed work';end if;
+ if public.claim_campaign_outreach()<>'[]'::jsonb then raise exception 'Outreach gate allowed work';end if;
+ result:=public.reserve_email_send('prospecting','qa@qa-'||tag||'.invalid');if(result->>'allowed')::boolean then raise exception 'Prospecting reservation allowed';end if;
+ result:=public.reserve_email_send('nurture','qa@qa-'||tag||'.invalid');if(result->>'allowed')::boolean then raise exception 'Nurture reservation allowed';end if;
+end$$;
+reset role;
+do $$begin if(select hash from qa_off_control_hash) is distinct from(select md5(to_jsonb(c)::text) from public.system_config c where id=true)then raise exception 'Control state changed';end if;end$$;
+rollback;
+select 'PASS: real backend score/history, warm/reactivation/enrichment/outreach/nurture off gates; no system_config update; all synthetic data rolled back, no provider calls' as evidence;

@@ -1,0 +1,39 @@
+begin;
+create temp table qa_news_input(payload jsonb);
+grant select on qa_news_input to service_role;
+insert into qa_news_input values('{"company": {"id": "35bc1c90-11c5-49e5-9f31-fb484215cd13", "name": "EDDY QA Signal Company", "metadata": {"synthetic_test": true}}, "sourceId": "32c59be7-2cb0-4982-8a13-e4d07a5223eb", "runId": "e2f2e66a-22a4-45b7-a962-e0f074b5cf10", "signals": [{"company_id": "35bc1c90-11c5-49e5-9f31-fb484215cd13", "signal_type": "office_expansion", "source_url": "https://news.example.invalid/office", "observed_at": "2026-11-27T20:15:15.714Z", "expires_at": "2026-12-27T20:15:15.715Z", "strength": 0.8, "evidence": "EDDY QA Signal Company opens new office", "raw_data": {"provider": "gdelt", "language": "English", "query_company": "EDDY QA Signal Company"}, "fingerprint": "b8a5cc85cf406ec8494111411c51caaa879e3ff90dfbef66a1e78faf1daf41ab"}, {"company_id": "35bc1c90-11c5-49e5-9f31-fb484215cd13", "signal_type": "event_offsite", "intent_kind": "company_activity", "event_type": "offsite", "source_url": "https://news.example.invalid/offsite", "observed_at": "2026-11-27T20:15:15.715Z", "expires_at": "2026-12-27T20:15:15.715Z", "strength": 0.4, "evidence": "EDDY QA Signal Company plans a team offsite", "raw_data": {"provider": "gdelt", "language": "English", "query_company": "EDDY QA Signal Company"}, "fingerprint": "21e8b560c368ac91fbbf05152ac0fa3676a8dc5825fcc737d3069786bd43264f"}], "companyCheckpoint": {"metadata": {"synthetic_test": true, "signal_checked_at": "2026-11-27T20:15:15.715Z"}}, "result": {"configured_company_limit": 1, "companies_attempted": 1, "companies_completed": 1, "stop_reason": "company_limit_completed", "discovered": 5, "created": 2, "duplicates": 1, "irrelevant": 2, "failed_companies": 0, "rate_limited": false, "retry_at": null, "send_enabled": false}}'::jsonb);
+set local role service_role;
+do $$
+declare f jsonb;c uuid;p uuid;supp uuid;recent uuid;d uuid;w uuid;r jsonb;item jsonb;
+begin
+ select payload into f from qa_news_input;c:=(f->'company'->>'id')::uuid;
+ insert into public.companies(id,name,domain,employee_count,source,metadata) values(c,f->'company'->>'name','qa-signal-'||c||'.invalid',100,'phase3_validation','{"synthetic_test":true}');
+ for item in select value from jsonb_array_elements(f->'signals') loop
+  insert into public.signals(company_id,signal_type,intent_kind,event_type,source_url,observed_at,expires_at,strength,evidence,raw_data,fingerprint)
+  values(c,item->>'signal_type',item->>'intent_kind',item->>'event_type',item->>'source_url',(item->>'observed_at')::timestamptz,(item->>'expires_at')::timestamptz,(item->>'strength')::numeric,item->>'evidence',item->'raw_data',item->>'fingerprint') on conflict(fingerprint) do nothing;
+  insert into public.signals(company_id,signal_type,source_url,strength,evidence,fingerprint) values(c,item->>'signal_type',item->>'source_url',(item->>'strength')::numeric,item->>'evidence',item->>'fingerprint') on conflict(fingerprint) do nothing;
+ end loop;
+ if (select count(*) from public.signals where company_id=c)<>2 then raise exception 'News replay duplicated signals';end if;
+ if not exists(select 1 from public.signals where company_id=c and signal_type='office_expansion') or not exists(select 1 from public.signals where company_id=c and signal_type='event_offsite' and intent_kind='company_activity' and event_type='offsite' and reviewed_at is null) then raise exception 'Company/event evidence did not survive capture';end if;
+ if exists(select 1 from public.signals s where company_id=c and public.eddie_reviewed_signal(s.id,c)) then raise exception 'Unreviewed news became approved purchasing evidence';end if;
+ insert into public.prospects(company_id,email,full_name,job_title,source,status,metadata) values(c,'qa-eligible-'||c||'@example.invalid','EDDY QA Warm Eligible','People Operations','manual','researching','{"synthetic_test":true}') returning id into p;
+ insert into public.prospects(company_id,email,full_name,job_title,source,status,metadata) values(c,'qa-suppressed-'||c||'@example.invalid','EDDY QA Warm Suppressed','People Operations','manual','suppressed','{"synthetic_test":true}') returning id into supp;
+ insert into public.prospects(company_id,email,full_name,job_title,source,status,metadata) values(c,'qa-recent-'||c||'@example.invalid','EDDY QA Warm Recent','People Operations','manual','researching','{"synthetic_test":true}') returning id into recent;
+ insert into public.deals(prospect_id,company_id,title,stage,outcome,lost_at,lost_reason) values(p,c,'EDDY QA old lost deal','closed_lost','lost',now()-interval '800 days','Test timing only') returning id into d;
+ insert into public.deals(prospect_id,company_id,title,stage,outcome,lost_at,lost_reason) values(supp,c,'EDDY QA suppressed lost deal','closed_lost','lost',now()-interval '800 days','Test timing only'),(recent,c,'EDDY QA recent lost deal','closed_lost','lost',now()-interval '1 day','Test timing only');
+ -- Refuse to operate on any real eligible relationship, even inside rollback.
+ if exists(select 1 from public.deals x join public.prospects y on y.id=x.prospect_id where x.stage='closed_lost' and x.outcome='lost' and x.lost_at<=now()-interval '730 days' and y.status not in('suppressed','not_interested','disqualified') and y.id not in(p,supp,recent) and not exists(select 1 from public.warm_relationship_signals z where z.deal_id=x.id and z.signal_type='closed_lost_reactivation')) then raise exception 'Real eligible deal exists; isolated queue test stopped';end if;
+ update public.system_config set warm_relationship_signals_enabled=true,closed_lost_reactivation_days=730 where id=true;
+ r:=public.queue_closed_lost_reactivations();if r->>'queued'<>'1' or r->>'send_enabled'<>'false' then raise exception 'Expected one QA human review: %',r;end if;
+ r:=public.queue_closed_lost_reactivations();if r->>'queued'<>'0' then raise exception 'Warm queue replay created duplicates';end if;
+ select id into w from public.warm_relationship_signals where deal_id=d and signal_type='closed_lost_reactivation';
+ if w is null or (select count(*) from public.tasks where source='warm_relationship:'||w and prospect_id=p and status='open')<>1 then raise exception 'Warm review task not linked exactly once';end if;
+ if exists(select 1 from public.warm_relationship_signals where prospect_id in(supp,recent)) then raise exception 'Suppressed or recent relationship queued';end if;
+ r:=public.record_warm_relationship_signal(p,'job_change','EDDY QA job change needs human review','qa_fixture',now(),c,null,'https://example.invalid/qa',0.85,'{"synthetic_test":true}','qa-job-change:'||c);
+ perform public.record_warm_relationship_signal(p,'job_change','EDDY QA job change needs human review','qa_fixture',now(),c,null,'https://example.invalid/qa',0.85,'{"synthetic_test":true}','qa-job-change:'||c);
+ if r->>'recorded'<>'true' or (select count(*) from public.warm_relationship_signals where prospect_id=p)<>2 or (select count(*) from public.tasks where prospect_id=p and source like 'warm_relationship:%')<>2 then raise exception 'Manual warm signal replay duplicated review work';end if;
+ if exists(select 1 from public.messages where prospect_id in(p,supp,recent) and direction='outbound') then raise exception 'Warm test sent mail';end if;
+ if exists(select 1 from public.system_config where id=true and(outbound_mode<>'off' or prospecting_enabled or nurture_enabled or sequence_followups_enabled)) then raise exception 'Outbound did not stay Off';end if;
+end $$;
+rollback;
+select 'PASS: mapped company/event news captured and deduplicated, unreviewed intent blocked, real warm queue produced one eligible human task, suppressed/recent deals excluded, replay/manual signal deduplication passed; all fixtures rolled back' as evidence,(select md5(jsonb_agg(to_jsonb(c) order by id)::text) from public.system_config c)='23b51ca78390989a6b4688d82044e10d' as controls_restored;

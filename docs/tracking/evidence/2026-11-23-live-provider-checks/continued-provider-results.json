@@ -1,0 +1,182 @@
+{
+  "controls": {
+    "hash": "7fb3eb717da791214a08310bbf2c0229",
+    "nurture": false,
+    "research": false,
+    "ad_writes": false,
+    "discovery": false,
+    "followups": false,
+    "enrichment": false,
+    "ads_enabled": false,
+    "prospecting": false,
+    "outbound_mode": "off",
+    "reddit_approved": false
+  },
+  "responses": [
+    {
+      "id": 62682,
+      "http": 200,
+      "error": null,
+      "result": {
+        "stripe": "not_called",
+        "results": [
+          {
+            "http": 429,
+            "check": "owned_company_public_news_query",
+            "passed": false,
+            "provider": "gdelt",
+            "signals_saved": 0,
+            "returned_count": null
+          },
+          {
+            "check": "commercial_access_gate",
+            "passed": false,
+            "reason": "commercial_approval_not_confirmed",
+            "provider": "reddit",
+            "requests_made": 0,
+            "credentials_configured": false
+          }
+        ],
+        "read_only": true,
+        "checked_at": "2026-11-23T11:09:01.013Z",
+        "external_messages": 0,
+        "enrichment_executed": false,
+        "prospect_records_saved": 0
+      },
+      "timed_out": false
+    },
+    {
+      "id": 62685,
+      "http": 200,
+      "error": null,
+      "result": {
+        "stripe": "not_called",
+        "results": [
+          {
+            "check": "hosted_configuration",
+            "reason": "account_mapping_and_readonly_check_required",
+            "provider": "google_ads",
+            "requests_made": 0,
+            "missing_settings": [
+              "GOOGLE_ADS_DEVELOPER_TOKEN",
+              "GOOGLE_ADS_CUSTOMER_ID"
+            ],
+            "credentials_configured": false
+          },
+          {
+            "http": 200,
+            "check": "ad_accounts_read_access",
+            "passed": true,
+            "provider": "meta_ads",
+            "error_code": null,
+            "ad_mutations": 0,
+            "accounts_returned": 1
+          },
+          {
+            "http": 200,
+            "check": "configured_account_spend_read",
+            "passed": true,
+            "provider": "meta_ads",
+            "error_code": null,
+            "ad_mutations": 0,
+            "rows_returned": 0,
+            "nonempty_spend_data": false,
+            "numeric_metrics_valid": true
+          }
+        ],
+        "read_only": true,
+        "checked_at": "2026-11-23T11:11:29.591Z",
+        "external_messages": 0,
+        "enrichment_executed": false,
+        "prospect_records_saved": 0
+      },
+      "timed_out": false
+    },
+    {
+      "id": 62686,
+      "http": 200,
+      "error": null,
+      "result": {
+        "qa": true,
+        "http": 200,
+        "run_id": "64965fde-64ac-4ed6-a341-9833e83dfd89",
+        "uncertain": false,
+        "email_sent": 0,
+        "match_count": 1,
+        "provider_only": true,
+        "contacts_saved": 0,
+        "owner_approved": true,
+        "endpoint_passed": true,
+        "provider_attempted": true,
+        "requested_contacts": 1,
+        "matching_email_returned": true,
+        "automatic_enrichment_enabled": false,
+        "phone_or_personal_reveal_requested": false
+      },
+      "timed_out": false
+    }
+  ],
+  "ad_mappings": 0,
+  "enrichment_receipt": {
+    "id": "64965fde-64ac-4ed6-a341-9833e83dfd89",
+    "status": "completed",
+    "decision": {
+      "qa": true,
+      "http": 200,
+      "run_id": "64965fde-64ac-4ed6-a341-9833e83dfd89",
+      "uncertain": false,
+      "email_sent": 0,
+      "match_count": 1,
+      "provider_only": true,
+      "contacts_saved": 0,
+      "owner_approved": true,
+      "endpoint_passed": true,
+      "provider_attempted": true,
+      "requested_contacts": 1,
+      "matching_email_returned": true,
+      "automatic_enrichment_enabled": false,
+      "phone_or_personal_reveal_requested": false
+    },
+    "records_created": 0,
+    "records_updated": 0
+  },
+  "source_verification": [
+    {
+      "slug": "check-website-provider-access",
+      "version": 5,
+      "sha256": "8e7a7aaf69e7cbc662101d1733b9b95225991388ea4897cc9938e6d35bd09cbf",
+      "all_source_matches": true
+    },
+    {
+      "slug": "check-approved-website-enrichment",
+      "version": 1,
+      "sha256": "cfb477bc256698c2a32643313abddd06d61a83222c79bb2ae51297f945f8c2da",
+      "all_source_matches": true
+    }
+  ],
+  "tests": {
+    "passed": 18,
+    "failed": 0,
+    "types": "passed",
+    "unsigned_live_rejection": {
+      "read_check": 401,
+      "enrichment": 401
+    }
+  },
+  "limits": [
+    "One owner-approved lookup using the supplied email; no contact creation/import or marketing activation",
+    "Provider returned one match; exact credits consumed were not captured, so no billing amount is asserted",
+    "Meta spend endpoint returned an empty array; access passed but positive spend calculations/real pause were not tested",
+    "GDELT remains throttled after cooldown; Reddit still lacks approval/credentials",
+    "No Stripe call or Game/Host operation; no additional email sent"
+  ],
+  "live_duplicate_guard": {
+    "request_id": 62687,
+    "http": 409,
+    "result": {
+      "error": "claim_unavailable_or_already_attempted",
+      "resubmitted": false
+    },
+    "meaning": "A second authenticated diagnostic call was rejected at the durable primary-key claim; no second provider lookup."
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "date": "2026-11-26",
+  "scope": "Client event approval and preparation/storage/preview of client branding only. No gameplay, Host dashboard or live-brand activation test.",
+  "test_client": "e774783d-1f4b-4205-a41a-2879faa63cfe",
+  "test_user": "d4bfd73d-7a6a-47d6-a450-0733844e5965",
+  "test_contact": "612b8972-6e4f-4d15-8b71-459c91b9a389",
+  "profile_role": "client",
+  "portal_role": "Organizer for approval, temporarily client_admin only on labelled QA tenant for branding; restored to organizer",
+  "browser": "Separate in-app browser, normal received passwordless sign-in link; no owner/admin session and no injected auth state",
+  "approval": {
+    "live_change_request": "Saved exact request and contact/time receipt; change request persisted in database",
+    "live_revised_approval": "Version 2 revised lineup loaded, approval saved, experience_lineup_locked became true, event remained draft",
+    "rollback_assertions": [
+      "Own proposal read",
+      "Blank change details rejected",
+      "Invalid decisions rejected",
+      "Response attribution and whitespace trim",
+      "Change request leaves lineup unlocked",
+      "Repeat response rejected",
+      "New version approval locks lineup",
+      "Viewer response denied",
+      "Outsider read/response denied"
+    ],
+    "fix": "Failed proposal loads now display an explicit unavailable message and Retry instead of silently disappearing",
+    "failure_recovery_evidence": "Actual component in isolated browser with simulated repository failure/retry; focused component regression tests. Not a forced production network outage."
+  },
+  "branding": {
+    "live_save_reload": "Primary #112233, EDDY QA Welcome and footer saved and survived a portal reload",
+    "live_logo_upload": "68-byte PNG uploaded under own client folder through actual portal file chooser; preview decoded 1x1 image",
+    "live_logo_replacement": "Second upload created a different UUID asset, saved as logo_url and survived reload",
+    "test_objects": [
+      "e774783d-1f4b-4205-a41a-2879faa63cfe/421745e0-a663-4049-8419-65a6c2bb626d.png",
+      "e774783d-1f4b-4205-a41a-2879faa63cfe/4ce52d1f-1052-4a43-bb49-09a7d3addb29.png"
+    ],
+    "activation": false,
+    "rollback_assertions": [
+      "Client admin saves and replaces own branding",
+      "Viewer branding updates denied",
+      "Foreign-client updates denied",
+      "Own folder storage INSERT allowed",
+      "Viewer and foreign folder storage INSERT denied"
+    ],
+    "storage_boundary": "Connected rollback checks exercise storage metadata RLS. Actual uploaded bytes separately verified in live client browser. Branding bucket is public for asset delivery; foreign writes, not public image reads, are denied.",
+    "fix": "Branding edits and Save are disabled during upload/save. Handler guards also reject overlapping actions. A pending replacement can no longer save the previous logo URL.",
+    "regressions": [
+      "Pending upload blocks Save then saves returned logo URL",
+      "Pending save locks edits and unlocks on failure",
+      "Invalid colours and files rejected",
+      "Upload/save failures surfaced",
+      "Organizer has no branding edit controls"
+    ]
+  },
+  "checks": "See checks-summary.json and client-tests.log; 196 client tests across 43 files passed on final source. Full suite has 32 unrelated failures reproduced on untouched main.",
+  "release": {
+    "source_sha": "55328e80bcabb5f9355fbce15b0fda935c440b1a",
+    "published": true,
+    "status": "Live verified; newer main release includes unchanged client fixes",
+    "live": {
+      "source_sha": "b3f24c9af50af17d78595bcbb120771232d3f4fe",
+      "runtime_fingerprint": "9429af8f9d4c9365d518944039c8c6e5b6758ec3b870c2679eb67bbcdc70929e",
+      "backend_host": "cutcpkegxwhnafrvfbcd.supabase.co",
+      "features": {
+        "private_chat": true,
+        "hype": true,
+        "player_identity": true,
+        "host_music": true,
+        "broadcast_holding": true
+      }
+    },
+    "latest_verified_main": "0920cee63",
+    "client_fix_files_unchanged_in_newer_release": true,
+    "latest_main_runtime_fingerprint_matches_live": true,
+    "committed_build": "Passed; 5072 modules, 5m25s"
+  },
+  "config_hash_before": "23b51ca78390989a6b4688d82044e10d",
+  "controls": {
+    "prospecting": false,
+    "outbound": "off",
+    "nurture": false,
+    "followups": false,
+    "reddit": false,
+    "ads": false,
+    "google_write": false,
+    "meta_write": false,
+    "social": false,
+    "autopilot": false,
+    "phase4_email": false
+  },
+  "stripe_api_calls": 0,
+  "backend_schema_changes": false,
+  "gameplay_host_source_changes": false,
+  "emails": {
+    "delivered_signin_message": "1a218f19e90ee248",
+    "recipient": "accendollc+eddy-client-1126@gmail.com",
+    "marketing_sent": 0,
+    "rate_limit": "Public auth attempts returned 429; later retry delivered owned test-client email. No credential or email limit changed. Additional API-test login attempt was rate-limited; actual logo upload then succeeded via browser instead."
+  },
+  "recovery": "Initial combined browser chooser call stalled. Recovered with a fresh kernel and separate bounded wait-for-chooser / choose-file calls; live upload and replacement succeeded.",
+  "cleanup": {
+    "status": "Complete: owner approved deletion; exact QA event/two proposals removed and both logos deleted via Storage API",
+    "event_count": 0,
+    "proposal_count": 0,
+    "logo_object_count": 0,
+    "client_branding_config": {},
+    "client_logo_url": null,
+    "branding_activation": false,
+    "test_contact_role": "organizer",
+    "auth_sessions": 0,
+    "browser_signed_out": true,
+    "config_hash_after": "23b51ca78390989a6b4688d82044e10d",
+    "config_hash_unchanged": true,
+    "owner_role": "admin unchanged",
+    "older_qa_role": "host unchanged",
+    "retained_empty_test_account": true,
+    "owner_approved": true,
+    "storage_api_removed_count": 2,
+    "credential_saved": false,
+    "keys_changed": false,
+    "cleanup_access": "Existing authenticated CLI and existing named server key used only in memory for two exact Storage objects; no keys created, changed, printed or saved."
+  },
+  "status": "Approval and client-branding verification passed; disposable fixture cleanup complete",
+  "final_newer_main_checks": {
+    "previously_failing_files": 3,
+    "tests_passed": 37,
+    "reason": "Concurrent main repair fixed documentation paths. No such source changes were authored as part of this client-only task. Full 13k test suite was not repeated."
+  }
+}
