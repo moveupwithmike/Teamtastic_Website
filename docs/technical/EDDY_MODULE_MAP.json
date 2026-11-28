@@ -1107,7 +1107,7 @@
         },
         {
           "repository": "website",
-          "path": "supabase/migrations/20261121193017_link_paid_handoffs_to_delivery_events.sql"
+          "path": "supabase/migrations/20261121193043_link_paid_handoffs_to_delivery_events.sql"
         }
       ],
       "assessment_date": "2026-11-26",

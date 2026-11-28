@@ -28,6 +28,14 @@ Archived QA fixture copies are excluded from active ESLint scanning. Two unused 
 
 ## Publication
 
-Pending the reviewed commit, Git push and production metadata/read-only smoke verification. No email, payment, ad write, prospecting activation or schema/function deployment is part of this operation.
+Published source commit `354f22383926235a4a86c536c0feb2ed453a0a8f` produced READY production deployment `dpl_9K1PwUeDRTgSottZGRLWaw1GLfLT`, confirmed on the live alias. Public pages, booking page, sitemap and robots returned 200. Booking configuration is ready with a connected calendar. Three private Office routes redirect to login. The preserved unpublished About/comparison pages return 404 as expected.
+
+GitHub's first fresh-checkout run exposed two build-check differences hidden by the existing local build: Next-generated declarations were missing before `tsc`, and Deno attempted to use the storefront's Node dependency directory. Type commands now run `next typegen` first, as required by the installed Next guide. Edge CI checks use Deno's independent dependency cache and do not write lockfiles. Both type commands were verified in an isolated fresh fixture with no `.next`, `next-env.d.ts` or environment files; individual worker checks also passed. The database regression job passed in GitHub. These are build/test configuration changes; Website application source and source fingerprint are unchanged.
+
+GitHub accepted the direct main push using existing repository privileges before remote checks had finished. No protection settings were changed and no force push was used. Remote check results remain visible in the [Website Actions history](https://github.com/moveupwithmike/Teamtastic_Website/actions).
+
+The original extra files are preserved byte-for-byte at local branch commit `09ad582c4b947a4a02ad3957b3697fd61acd97c9`. That branch has not been pushed or deployed. Canonical module/migration references now point to the corrected applied filenames; historical evidence and the rename map retain the prepared filenames.
+
+Full operating configuration hash stayed `4617c509402c783d6e8874929f128cfb`. No email, payment, ad write, prospecting activation or schema/function deployment occurred.
 
 Module readiness counts are unchanged: source synchronization does not turn a partially verified business workflow into a fully verified module. Stripe remains simulated; outbound, Reddit and ad writes remain off.

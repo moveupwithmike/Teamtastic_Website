@@ -1,0 +1,25 @@
+{
+  "unchanged_config_hash": true,
+  "before_hash": "4617c509402c783d6e8874929f128cfb",
+  "after": [
+    {
+      "config_hash": "4617c509402c783d6e8874929f128cfb",
+      "outbound_mode": "off",
+      "prospecting_enabled": false,
+      "nurture_enabled": false,
+      "sequence_followups_enabled": false,
+      "phase4_email_enabled": false,
+      "proposal_email_enabled": false,
+      "advertising_master_enabled": false,
+      "advertising_safety_monitor_enabled": false,
+      "google_ads_write_enabled": false,
+      "meta_ads_write_enabled": false,
+      "organic_reddit_commercial_approval_confirmed": false,
+      "social_master_enabled": false,
+      "linkedin_write_enabled": false,
+      "facebook_write_enabled": false,
+      "instagram_write_enabled": false,
+      "x_write_enabled": false
+    }
+  ]
+}

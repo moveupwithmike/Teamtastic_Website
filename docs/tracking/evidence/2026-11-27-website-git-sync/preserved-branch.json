@@ -1,0 +1,21 @@
+{
+  "branch": "refs/heads/preserved/website-unpublished-20261127",
+  "commit": "09ad582c4b947a4a02ad3957b3697fd61acd97c9",
+  "base": "354f22383926235a4a86c536c0feb2ed453a0a8f",
+  "files": [
+    "src/app/layout.js",
+    "src/app/page.js",
+    "src/app/sitemap.js",
+    "src/components/Navbar.js",
+    "src/components/Footer.js",
+    "src/app/office/(private)/campaigns/sales-actions.js",
+    "src/app/office/(private)/campaigns/sales-workspace.jsx",
+    "src/app/about/page.js",
+    "src/app/vs/hooray-teams/page.js",
+    "supabase/functions/authorize-website-reporting/deno.json",
+    "supabase/functions/authorize-website-reporting/index.ts",
+    "supabase/functions/authorize-website-reporting/handler.ts",
+    "supabase/tests/reporting-authorization-test.ts"
+  ],
+  "verified_exact_original_bytes": true
+}

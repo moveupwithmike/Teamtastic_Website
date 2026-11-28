@@ -28,5 +28,13 @@
     "scope": "Git-visible pending text files; four compressed patches scanned before compression"
   },
   "extra_work_branch": "preserved/website-unpublished-20261127",
-  "publication": "pending Git push and live verification"
+  "publication": {
+    "source_commit": "354f22383926235a4a86c536c0feb2ed453a0a8f",
+    "deployment": "dpl_9K1PwUeDRTgSottZGRLWaw1GLfLT",
+    "state": "READY",
+    "live_smoke": "passed; booking ready, Office protected, unpublished pages absent",
+    "github_initial_check": "Fresh-checkout type declarations and Deno/npm dependency isolation failed; corrected in follow-up build configuration. Isolated database regression passed.",
+    "followup_checks": "Both type commands pass in fresh fixture without .next, next-env.d.ts or env files; individual Deno worker checks pass with independent cache resolution."
+  },
+  "controls_config_hash_unchanged": "4617c509402c783d6e8874929f128cfb"
 }

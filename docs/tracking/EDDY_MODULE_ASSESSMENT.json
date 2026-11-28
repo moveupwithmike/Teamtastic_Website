@@ -4924,7 +4924,7 @@
   },
   "advertising_safety_followup_2026_11_23": {
     "evidence": "docs/tracking/evidence/2026-11-23-advertising-safety/verification.json",
-    "migration": "supabase/migrations/20261123145756_prepare_disabled_advertising_safety_schedule.sql",
+    "migration": "supabase/migrations/20261123145956_prepare_disabled_advertising_safety_schedule.sql",
     "status": "Off",
     "tests_passed": 60,
     "schedule_active": false,
@@ -8071,7 +8071,7 @@
             },
             {
               "repository": "website",
-              "path": "supabase/migrations/20261121193017_link_paid_handoffs_to_delivery_events.sql",
+              "path": "supabase/migrations/20261121193043_link_paid_handoffs_to_delivery_events.sql",
               "present": true
             }
           ]
@@ -9086,7 +9086,7 @@
         }
       },
       "database_change": {
-        "migration": "20261127204752_restore_website_marketing_reporting_schedule.sql",
+        "migration": "20261127205243_restore_website_marketing_reporting_schedule.sql",
         "applied": true,
         "rollback_rehearsal": "pass",
         "trigger_privileges": "public/anon/authenticated/service_role execution revoked; security invoker",
@@ -10069,7 +10069,7 @@
       }
     },
     "database_change": {
-      "migration": "20261127204752_restore_website_marketing_reporting_schedule.sql",
+      "migration": "20261127205243_restore_website_marketing_reporting_schedule.sql",
       "applied": true,
       "rollback_rehearsal": "pass",
       "trigger_privileges": "public/anon/authenticated/service_role execution revoked; security invoker",
@@ -10671,8 +10671,9 @@
   },
   "source_sync": {
     "report": "docs/tracking/EDDY_GIT_SYNC_2026-11-27.md",
-    "state": "validated; publication pending",
+    "state": "Published Website source reconciled with GitHub main; follow-up fresh-checkout build configuration verified",
     "preserved_extra_branch": "preserved/website-unpublished-20261127",
-    "module_ratings_changed": false
+    "module_ratings_changed": false,
+    "source_commit": "354f22383926235a4a86c536c0feb2ed453a0a8f"
   }
 }

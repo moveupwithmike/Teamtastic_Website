@@ -1,0 +1,60 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/virtual-team-building",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/book",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/office",
+    "status": 307,
+    "location": "/office/login"
+  },
+  {
+    "path": "/office/campaigns",
+    "status": 307,
+    "location": "/office/login"
+  },
+  {
+    "path": "/office/roi",
+    "status": 307,
+    "location": "/office/login"
+  },
+  {
+    "path": "/about",
+    "status": 404,
+    "location": null
+  },
+  {
+    "path": "/vs/hooray-teams",
+    "status": 404,
+    "location": null
+  },
+  {
+    "path": "/api/bookings/config",
+    "status": 200,
+    "location": null,
+    "ready": true,
+    "calendarConnected": true,
+    "bookingTypes": 1
+  },
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/robots.txt",
+    "status": 200,
+    "location": null
+  }
+]

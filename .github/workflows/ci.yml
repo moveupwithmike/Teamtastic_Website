@@ -63,7 +63,9 @@ jobs:
             [ "$name" = "_shared" ] && continue
             [ -f "$dir/index.ts" ] || continue
             echo "::group::$name"
-            (cd "$dir" && deno check index.ts)
+            # Resolve Edge dependencies in Deno's cache, independently of the
+            # storefront's npm node_modules installed above.
+            (cd "$dir" && deno check --no-lock --node-modules-dir=none index.ts)
             echo "::endgroup::"
           done
       - name: Test Supabase Edge Functions

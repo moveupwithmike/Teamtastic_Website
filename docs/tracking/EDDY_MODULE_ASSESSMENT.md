@@ -2,7 +2,7 @@
 
 ## Website source synchronization — November 27, 2026
 
-The deployed Website fixes, tests and dated evidence are being reconciled into main. Unpublished public-page and campaign edits are preserved separately. Readiness ratings are unchanged; this is source reconciliation, not a new end-to-end acceptance test. [Sync report](EDDY_GIT_SYNC_2026-11-27.md).
+The deployed Website fixes, tests and dated evidence are now recorded on GitHub main; the matching production deployment is READY. Unpublished public-page and campaign edits are preserved separately. Readiness ratings are unchanged; this is source reconciliation, not a new end-to-end acceptance test. [Sync report](EDDY_GIT_SYNC_2026-11-27.md).
 
 ## Current consolidated assessment — November 27, 2026
 

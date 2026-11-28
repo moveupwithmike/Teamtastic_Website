@@ -1,6 +1,6 @@
 # Eddie sales workspace
 
-Implemented November 21, 2026 as additive extensions to the existing campaign packs and corporate campaign launch controls. Deployment requires `20261121203449_eddie_sales_workspace.sql` after the corporate campaign migrations, followed by the application and affected Edge Function releases. Production release and verification are recorded below.
+Implemented November 21, 2026 as additive extensions to the existing campaign packs and corporate campaign launch controls. Deployment requires `20261121205611_eddie_sales_workspace.sql` after the corporate campaign migrations, followed by the application and affected Edge Function releases. Production release and verification are recorded below.
 
 ## Existing workflows retained
 
