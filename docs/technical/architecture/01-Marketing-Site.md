@@ -55,3 +55,12 @@ The owner-approved scoped release excludes the separate About/FAQ/navigation wor
 
 
 November 28 publication follow-up: the scoped fixes are live on deployment `dpl_A8scXp9BoTekAHb2EcADLQFWtkJW`. Public comparison and owner QA rejection/history proof passed; history-error branches retain automated proof and the warning rendering was checked separately. All QA rows were removed and operating controls stayed unchanged. The retired OAuth helper and other preserved edits were excluded. See the November 28 live evidence in the Git reconciliation report.
+
+
+### November 28, 2026: unpublished About, FAQ and navigation draft
+
+Local branch `draft/about-faq-navigation-20261128` adds `/about`, its sitemap entry and header/footer links, while keeping the already published comparison link. Founder hosting is a request subject to availability; the free Arcade remains self-hosted. The quote CTA opens the inquiry quiz. A clearly labelled testimonial excerpt preserves existing wording/attribution. About has page-specific canonical/Open Graph/Twitter metadata; the unverified company LinkedIn `sameAs` edit remains excluded.
+
+The homepage renders six native FAQ disclosures and the same answers in FAQPage data. Hosted FAQ/Offer prices use `src/lib/pricing.js`; capacity is confirmed with the quote instead of guaranteeing a particular crowd size. The FAQ has a named section/anchor and decorative plus signs are hidden from assistive technology. The test transform now covers root `src/app/page.js` as well as nested pages.
+
+Navigation uses the expanded desktop layout from the XL breakpoint, tighter nonwrapping link spacing, a compact mobile brand/CTA, accurate drawer state/target, Escape-to-close/focus return and a scrollable short-screen drawer. Existing booking-page, focused landing-page and family conversation behavior is preserved. Local browser checks found no horizontal overflow or header collisions in seven About and six family viewport cases; disclosure, keyboard, image and link tests passed. No live release occurred. See the Git reconciliation report and local evidence for the exact limits.

@@ -41,7 +41,7 @@ export default function Footer() {
                 { href: "/virtual-holiday-party", label: "Holiday Parties" },
                 { href: "/resources/how-it-works", label: "How It Works" },
                 { href: "/#use-cases", label: "Solutions" },
-                { href: "/why-teamtastic", label: "About Michael" },
+                { href: "/about", label: "About Michael" },
                 { href: "/resources", label: "Resources" },
                 { href: "/pricing", label: "Pricing" }
               ].map((link) => (
@@ -108,6 +108,9 @@ export default function Footer() {
             <p className="text-sm text-zinc-400 max-w-xs">
               The high-octane corporate virtual game show your remote teams actually look forward to. Zero installations, infinite laughs.
             </p>
+            <Link href="/about" className="inline-block text-sm font-medium text-purple-300 hover:text-white transition-colors">
+              Meet Michael, Teamtastic&apos;s founder →
+            </Link>
             <Link href="/vs/hooray-teams" className="block text-sm font-medium text-zinc-400 hover:text-white transition-colors">
               Compare: Teamtastic vs Hooray Teams →
             </Link>

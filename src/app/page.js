@@ -4,12 +4,15 @@ import SoloDemo from "@/components/SoloDemo";
 import Pricing from "@/components/Pricing";
 import { Gamepad2, Sparkles, Users, ArrowRight, Zap, Target, Music } from "lucide-react";
 import Link from "next/link";
+import { HOSTED_PRICING, hostedStartingPriceCopy } from "@/lib/pricing";
 
 const homeFaqs = [
   { question: "Do players need to download anything?", answer: "No. Teamtastic runs in a web browser and works alongside Zoom, Microsoft Teams, Google Meet, or Webex." },
-  { question: "How many people can participate?", answer: "Live-hosted events support groups from small teams to 300 or more participants." },
-  { question: "Can Teamtastic customize an event?", answer: "Yes. Events can include company trivia, inside jokes, branded visuals, team names, music, and custom awards." },
-  { question: "How much does a live-hosted event cost?", answer: "Live-hosted events start at $35 per person, with a $350 minimum for groups up to 10." },
+  { question: "How many people can participate?", answer: "Tell us your expected group size when requesting a quote so we can confirm a suitable event format and capacity." },
+  { question: "Can Teamtastic customize an event?", answer: "Yes. Hosted packages can include company trivia, inside jokes, branded visuals and custom awards. Your quote confirms which options are included." },
+  { question: "How much does a live-hosted event cost?", answer: hostedStartingPriceCopy() },
+  { question: "Is there a free way to try it first?", answer: "Yes. The Self-Service Arcade is a free option for up to 10 players, with you running the session. Request a hosted package if you want a professional emcee." },
+  { question: "Can I book a professional live host?", answer: "You can request a Professional Host package with a live emcee, personalization and pre-event coordination. Your quote confirms the package, price and availability." },
 ];
 
 const games = [
@@ -121,7 +124,7 @@ export default function Home() {
       serviceType: "Live-hosted virtual team building events",
       provider: { "@type": "Organization", name: "Teamtastic", url: "https://teamtastic.events" },
       areaServed: "Worldwide",
-      offers: { "@type": "Offer", price: "35", priceCurrency: "USD", description: "$35 per person with a $350 minimum" },
+      offers: { "@type": "Offer", price: String(HOSTED_PRICING.corePerPerson), priceCurrency: "USD", description: hostedStartingPriceCopy() },
       review: {
         "@type": "Review",
         author: { "@type": "Person", name: "Leah McCord" },
@@ -329,6 +332,31 @@ export default function Home() {
 
         {/* SaaS & VIP Hosted Monetization Pricing */}
         <Pricing />
+
+        {/* FAQ — mirrors the FAQPage schema above; keep both in sync */}
+        <section id="faq" aria-labelledby="home-faq-title" className="py-20 md:py-28 border-t border-white/5 scroll-mt-28">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center space-y-4 mb-12">
+              <h2 id="home-faq-title" className="text-3xl font-extrabold tracking-tight sm:text-5xl text-white">
+                Frequently Asked Questions
+              </h2>
+            </div>
+            <div className="space-y-3">
+              {homeFaqs.map(({ question, answer }) => (
+                <details
+                  key={question}
+                  className="group glassmorphism rounded-2xl border border-white/5 px-6 py-4 open:border-purple-500/30 transition-colors"
+                >
+                  <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-bold text-white">
+                    {question}
+                    <span aria-hidden="true" className="shrink-0 text-purple-400 transition-transform group-open:rotate-45 text-xl leading-none">+</span>
+                  </summary>
+                  <p className="mt-3 text-sm text-zinc-400 leading-relaxed">{answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   );

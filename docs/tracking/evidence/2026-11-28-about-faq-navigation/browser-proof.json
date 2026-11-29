@@ -1,0 +1,108 @@
+{
+  "aboutResponsiveResults": [
+    {
+      "documentWidth": 312,
+      "headerOverlap": false,
+      "height": 844,
+      "portraitLoaded": true,
+      "width": 320
+    },
+    {
+      "documentWidth": 367,
+      "headerOverlap": false,
+      "height": 844,
+      "portraitLoaded": true,
+      "width": 375
+    },
+    {
+      "documentWidth": 760,
+      "headerOverlap": false,
+      "height": 1024,
+      "portraitLoaded": true,
+      "width": 768
+    },
+    {
+      "documentWidth": 1016,
+      "headerOverlap": false,
+      "height": 768,
+      "portraitLoaded": true,
+      "width": 1024
+    },
+    {
+      "documentWidth": 1272,
+      "headerOverlap": false,
+      "height": 900,
+      "portraitLoaded": true,
+      "width": 1280
+    },
+    {
+      "documentWidth": 1432,
+      "headerOverlap": false,
+      "height": 900,
+      "portraitLoaded": true,
+      "width": 1440
+    },
+    {
+      "documentWidth": 632,
+      "headerOverlap": false,
+      "height": 375,
+      "portraitLoaded": true,
+      "width": 640
+    }
+  ],
+  "familyResponsiveResults": [
+    {
+      "documentWidth": 312,
+      "headerOverlap": false,
+      "width": 320
+    },
+    {
+      "documentWidth": 367,
+      "headerOverlap": false,
+      "width": 375
+    },
+    {
+      "documentWidth": 632,
+      "headerOverlap": false,
+      "width": 640
+    },
+    {
+      "documentWidth": 760,
+      "headerOverlap": false,
+      "width": 768
+    },
+    {
+      "documentWidth": 1272,
+      "headerOverlap": false,
+      "width": 1280
+    },
+    {
+      "documentWidth": 1432,
+      "headerOverlap": false,
+      "width": 1440
+    }
+  ],
+  "faqProof": {
+    "documentWidth": 367,
+    "hash": "#faq",
+    "keyboardOpened": true,
+    "questions": 6,
+    "schemaMatches": true,
+    "viewportWidth": 375,
+    "visiblePrice": "Live-hosted Teamtastic events start at $35 per person, with a $350 minimum for groups up to 10."
+  },
+  "landscapeProof": {
+    "bottom": 340,
+    "contentHeight": 505,
+    "drawerHeight": 261,
+    "scrollable": "auto",
+    "viewportHeight": 375
+  },
+  "aboutUrl": "http://127.0.0.1:3276/about",
+  "mobileCurrentPage": "page",
+  "escapeRestoredFocus": true,
+  "menuClosedOnSelection": true,
+  "quoteLinkReachedLocalQuiz": true,
+  "footerAboutLinkPassed": true,
+  "noFormsSubmitted": true
+}

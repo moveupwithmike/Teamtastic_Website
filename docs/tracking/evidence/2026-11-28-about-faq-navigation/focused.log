@@ -1,0 +1,11 @@
+(node:98406) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /private/tmp/eddy-about-faq-nav-20261128
+
+
+ Test Files  4 passed (4)
+      Tests  16 passed (16)
+   Start at  22:47:09
+   Duration  3.59s (transform 690ms, setup 1.14s, import 2.41s, tests 3.68s, environment 4.86s)
+

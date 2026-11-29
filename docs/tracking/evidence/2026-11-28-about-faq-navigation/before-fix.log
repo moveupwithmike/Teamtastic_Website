@@ -1,0 +1,2577 @@
+
+ RUN  v4.1.12 /private/tmp/eddy-about-faq-before-20261128
+
+ ❯ src/app/about/page.test.jsx (5 tests | 3 failed) 295ms
+     × offers a quote request with explicit host availability instead of a blanket hosting promise 188ms
+     × uses an unchanged, attributed excerpt from the existing testimonial 68ms
+     × sets page-specific share information and adds one canonical sitemap entry 7ms
+ ❯ src/components/Navbar.test.jsx (6 tests | 5 failed) 426ms
+     × connects the menu control to an existing drawer and announces its state 153ms
+     × opens About Michael and closes the drawer on selection 102ms
+     × closes with Escape and restores keyboard focus to the menu control 83ms
+     × identifies About as the current page in both navigation variants 45ms
+     × retains the family-page sections and conversation action 10ms
+ ❯ src/app/page.test.jsx (3 tests | 3 failed) 438ms
+     × shows the same questions and answers in the visible accordion and FAQ schema 285ms
+     × uses the central hosted price for both customer answers and the offer schema 27ms
+     × asks for capacity confirmation and distinguishes self-hosted games from requested professional hosting 125ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/page.test.jsx > homepage FAQ content and structured data > shows the same questions and answers in the visible accordion and FAQ schema
+TestingLibraryElementError: Unable to find an accessible element with the role "region" and name "Frequently Asked Questions"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"flex-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs font-bold text-zinc-500 uppercase tracking-widest"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs font-bold text-zinc-500 uppercase tracking-widest"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs font-bold text-zinc-500 uppercase tracking-widest"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs font-bold text-zinc-500 uppercase tracking-widest"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs font-black uppercase tracking-[0.2em] text-amber-300"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-3 max-w-2xl text-sm leading-relaxed text-zinc-300"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-zinc-400 max-w-lg mx-auto text-base"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed min-h-[64px]"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed min-h-[64px]"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed min-h-[64px]"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed min-h-[64px]"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed min-h-[64px]"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed min-h-[64px]"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-zinc-400 max-w-lg mx-auto text-base"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm font-semibold text-purple-300 italic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm font-semibold text-purple-300 italic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm font-semibold text-purple-300 italic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm font-semibold text-purple-300 italic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-zinc-400 max-w-lg mx-auto text-base"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-3 text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-3 text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-3 text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-3 text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-3 text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-3 text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "December dates book fast. Lock your virtual holiday party early.":
+  [36m<h2[39m
+    [33mclass[39m=[32m"mt-3 text-3xl font-extrabold text-white sm:text-4xl"[39m
+  [36m/>[39m
+
+  Name "Our Game Catalog":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-3xl font-extrabold tracking-tight sm:text-5xl text-white"[39m
+  [36m/>[39m
+
+  Name "Lightning Feud":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white group-hover:text-purple-300 transition-colors"[39m
+  [36m/>[39m
+
+  Name "Survey Showdown":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white group-hover:text-purple-300 transition-colors"[39m
+  [36m/>[39m
+
+  Name "Pitch Perfect":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white group-hover:text-purple-300 transition-colors"[39m
+  [36m/>[39m
+
+  Name "The Spotlight":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white group-hover:text-purple-300 transition-colors"[39m
+  [36m/>[39m
+
+  Name "Online Office Games":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white group-hover:text-purple-300 transition-colors"[39m
+  [36m/>[39m
+
+  Name "Tiny Campfire":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white group-hover:text-purple-300 transition-colors"[39m
+  [36m/>[39m
+
+  Name "Tailored B2B Experiences":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-3xl font-extrabold tracking-tight sm:text-5xl text-white"[39m
+  [36m/>[39m
+
+  Name "HR & People Operations":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white"[39m
+  [36m/>[39m
+
+  Name "Remote Engineering Teams":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white"[39m
+  [36m/>[39m
+
+  Name "Virtual Intern Cohorts":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white"[39m
+  [36m/>[39m
+
+  Name "Private VIP Socials":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white"[39m
+  [36m/>[39m
+
+  Name "Experience the Gameplay":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-3xl font-extrabold tracking-tight sm:text-5xl text-white"[39m
+  [36m/>[39m
+
+  Name "Frequently Asked Questions":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-3xl font-extrabold tracking-tight sm:text-5xl text-white"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Plan a holiday party":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[#D81B60] px-7 text-sm font-bold text-white shadow-[0_0_24px_rgba(216,27,96,0.25)] transition hover:bg-pink-600"[39m
+    [33mhref[39m=[32m"/virtual-holiday-party"[39m
+  [36m/>[39m
+
+  Name "Learn More":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-bold text-purple-400 hover:text-white transition-colors group/link"[39m
+    [33mhref[39m=[32m"/games/lightning-feud"[39m
+  [36m/>[39m
+
+  Name "Learn More":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-bold text-purple-400 hover:text-white transition-colors group/link"[39m
+    [33mhref[39m=[32m"/games/survey-showdown"[39m
+  [36m/>[39m
+
+  Name "Learn More":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-bold text-purple-400 hover:text-white transition-colors group/link"[39m
+    [33mhref[39m=[32m"/games/pitch-perfect"[39m
+  [36m/>[39m
+
+  Name "Learn More":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-bold text-purple-400 hover:text-white transition-colors group/link"[39m
+    [33mhref[39m=[32m"/games/the-spotlight"[39m
+  [36m/>[39m
+
+  Name "Learn More":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-bold text-purple-400 hover:text-white transition-colors group/link"[39m
+    [33mhref[39m=[32m"/games/online-office-games"[39m
+  [36m/>[39m
+
+  Name "Learn More":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-bold text-purple-400 hover:text-white transition-colors group/link"[39m
+    [33mhref[39m=[32m"/games/tiny-campfire"[39m
+  [36m/>[39m
+
+  Name "View All 50+ Games":
+  [36m<a[39m
+    [33mclass[39m=[32m"relative inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_30px_rgba(236,72,153,0.6)] hover:scale-[1.03] active:scale-95 transition-all duration-300 group"[39m
+    [33mhref[39m=[32m"/games"[39m
+  [36m/>[39m
+
+  Name "See Custom Offerings":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-purple-300 transition-colors"[39m
+    [33mhref[39m=[32m"/use-cases/hr-and-people-ops"[39m
+  [36m/>[39m
+
+  Name "See Custom Offerings":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-purple-300 transition-colors"[39m
+    [33mhref[39m=[32m"/use-cases/remote-engineering-teams"[39m
+  [36m/>[39m
+
+  Name "See Custom Offerings":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-purple-300 transition-colors"[39m
+    [33mhref[39m=[32m"/use-cases/virtual-intern-cohorts"[39m
+  [36m/>[39m
+
+  Name "See Custom Offerings":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-purple-300 transition-colors"[39m
+    [33mhref[39m=[32m"/use-cases/private-vip-socials"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  [36m<details[39m
+    [33mclass[39m=[32m"group glassmorphism rounded-2xl border border-white/5 px-6 py-4 open:border-purple-500/30 transition-colors"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<details[39m
+    [33mclass[39m=[32m"group glassmorphism rounded-2xl border border-white/5 px-6 py-4 open:border-purple-500/30 transition-colors"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<details[39m
+    [33mclass[39m=[32m"group glassmorphism rounded-2xl border border-white/5 px-6 py-4 open:border-purple-500/30 transition-colors"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<details[39m
+    [33mclass[39m=[32m"group glassmorphism rounded-2xl border border-white/5 px-6 py-4 open:border-purple-500/30 transition-colors"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<details[39m
+    [33mclass[39m=[32m"group glassmorphism rounded-2xl border border-white/5 px-6 py-4 open:border-purple-500/30 transition-colors"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<details[39m
+    [33mclass[39m=[32m"group glassmorphism rounded-2xl border border-white/5 px-6 py-4 open:border-purple-500/30 transition-colors"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"flex flex-col min-h-screen"[39m
+  [36m>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"flex-1"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"py-8 bg-zinc-950/60 border-y border-white/5 backdrop-blur-md"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid grid-cols-2 md:grid-cols-4 gap-6 text-center"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"space-y-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-3xl font-extrabold text-white"[39m
+              [36m>[39m
+                [0m40k+[0m
+              [36m</span>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs font-bold text-zinc-500 uppercase tracking-widest"[39m
+              [36m>[39m
+                [0mActive Players[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"space-y-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-3xl font-extrabold text-purple-400"[39m
+              [36m>[39m
+                [0m98%[0m
+              [36m</span>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs font-bold text-zinc-500 uppercase tracking-widest"[39m
+              [36m>[39m
+                [0mEngagement Score[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"space-y-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-3xl font-extrabold text-pink-400"[39m
+              [36m>[39m
+                [0m1,200+[0m
+              [36m</span>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs font-bold text-zinc-500 uppercase tracking-widest"[39m
+              [36m>[39m
+                [0mLobbies Launched[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"space-y-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-3xl font-extrabold text-amber-400"[39m
+              [36m>[39m
+                [0m0[0m
+              [36m</span>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs font-bold text-zinc-500 uppercase tracking-widest"[39m
+              [36m>[39m
+                [0mDownloads Required[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"border-b border-white/5 bg-gradient-to-r from-rose-950/40 via-zinc-950 to-amber-950/30 py-12"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-[1fr_auto] lg:px-8"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs font-black uppercase tracking-[0.2em] text-amber-300"[39m
+            [36m>[39m
+              [0mQ4 holiday parties[0m
+            [36m</p>[39m
+            [36m<h2[39m
+              [33mclass[39m=[32m"mt-3 text-3xl font-extrabold text-white sm:text-4xl"[39m
+            [36m>[39m
+              [0mDecember dates book fast. Lock your virtual holiday party early.[0m
+            [36m</h2>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-3 max-w-2xl text-sm leading-relaxed text-zinc-300"[39m
+            [36m>[39m
+              [0mLive-hosted holiday trivia, Name That Holiday Tune, Survey Showdown, and custom company year-in-review rounds. Book by September 30 for a free custom company-trivia round.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[#D81B60] px-7 text-sm font-bold text-white shadow-[0_0_24px_rgba(216,27,96,0.25)] transition hover:bg-pink-600"[39m
+            [33mhref[39m=[32m"/virtual-holiday-party"[39m
+          [36m>[39m
+            [0mPlan a holiday party [0m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-arrow-right h-4 w-4"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m12 5 7 7-7 7"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</a>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"py-20 md:py-28 relative"[39m
+        [33mid[39m=[32m"games"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"text-center space-y-4 mb-16"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mclass[39m=[32m"text-3xl font-extrabold tracking-tight sm:text-5xl text-white"[39m
+            [36m>[39m
+              [0mOur Game Catalog[0m
+            [36m</h2>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-zinc-400 max-w-lg mx-auto text-base"[39m
+            [36m>[39m
+              [0mDiscover our high-energy virtual social formats. Built for corporate scaling, true team scoring, and massive laughter.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"glassmorphism rounded-3xl p-8 flex flex-col justify-between border hover:border-purple-500/30 transition-all duration-300 hover:-translate-y-1 group bg-gradient-to-br from-purple-500/20 to-purple-600/10 border-purple-500/30 hover:border-purple-500/40 hover:shadow-[0_0_30px_rgba(124,58,237,0.15)]"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"...
+ ❯ Object.getElementError ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/app/page.test.jsx:15:24
+     13| describe("homepage FAQ content and structured data", () => {
+     14|   it("shows the same questions and answers in the visible accordion an…
+     15|     const faq = screen.getByRole("region", { name: "Frequently Asked Q…
+       |                        ^
+     16|     const data = JSON.parse(document.querySelector('script[type="appli…
+     17|     const schema = data.find(item => item["@type"] === "FAQPage");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  src/app/page.test.jsx > homepage FAQ content and structured data > uses the central hosted price for both customer answers and the offer schema
+TypeError: Cannot read properties of null (reading 'textContent')
+ ❯ src/app/page.test.jsx:30:16
+     28|   it("uses the central hosted price for both customer answers and the …
+     29|     const faq = document.getElementById("faq");
+     30|     expect(faq.textContent).toContain(hostedStartingPriceCopy());
+       |                ^
+     31|     const data = JSON.parse(document.querySelector('script[type="appli…
+     32|     expect(data.find(item => item["@type"] === "Service").offers).toMa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  src/app/page.test.jsx > homepage FAQ content and structured data > asks for capacity confirmation and distinguishes self-hosted games from requested professional hosting
+TestingLibraryElementError: Unable to find an accessible element with the role "region" and name "Frequently Asked Questions"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"flex-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs font-bold text-zinc-500 uppercase tracking-widest"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs font-bold text-zinc-500 uppercase tracking-widest"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs font-bold text-zinc-500 uppercase tracking-widest"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs font-bold text-zinc-500 uppercase tracking-widest"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs font-black uppercase tracking-[0.2em] text-amber-300"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-3 max-w-2xl text-sm leading-relaxed text-zinc-300"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-zinc-400 max-w-lg mx-auto text-base"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed min-h-[64px]"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed min-h-[64px]"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed min-h-[64px]"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed min-h-[64px]"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed min-h-[64px]"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed min-h-[64px]"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-zinc-400 max-w-lg mx-auto text-base"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm font-semibold text-purple-300 italic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm font-semibold text-purple-300 italic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm font-semibold text-purple-300 italic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm font-semibold text-purple-300 italic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-zinc-400 max-w-lg mx-auto text-base"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-3 text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-3 text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-3 text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-3 text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-3 text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-3 text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "December dates book fast. Lock your virtual holiday party early.":
+  [36m<h2[39m
+    [33mclass[39m=[32m"mt-3 text-3xl font-extrabold text-white sm:text-4xl"[39m
+  [36m/>[39m
+
+  Name "Our Game Catalog":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-3xl font-extrabold tracking-tight sm:text-5xl text-white"[39m
+  [36m/>[39m
+
+  Name "Lightning Feud":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white group-hover:text-purple-300 transition-colors"[39m
+  [36m/>[39m
+
+  Name "Survey Showdown":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white group-hover:text-purple-300 transition-colors"[39m
+  [36m/>[39m
+
+  Name "Pitch Perfect":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white group-hover:text-purple-300 transition-colors"[39m
+  [36m/>[39m
+
+  Name "The Spotlight":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white group-hover:text-purple-300 transition-colors"[39m
+  [36m/>[39m
+
+  Name "Online Office Games":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white group-hover:text-purple-300 transition-colors"[39m
+  [36m/>[39m
+
+  Name "Tiny Campfire":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white group-hover:text-purple-300 transition-colors"[39m
+  [36m/>[39m
+
+  Name "Tailored B2B Experiences":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-3xl font-extrabold tracking-tight sm:text-5xl text-white"[39m
+  [36m/>[39m
+
+  Name "HR & People Operations":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white"[39m
+  [36m/>[39m
+
+  Name "Remote Engineering Teams":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white"[39m
+  [36m/>[39m
+
+  Name "Virtual Intern Cohorts":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white"[39m
+  [36m/>[39m
+
+  Name "Private VIP Socials":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-white"[39m
+  [36m/>[39m
+
+  Name "Experience the Gameplay":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-3xl font-extrabold tracking-tight sm:text-5xl text-white"[39m
+  [36m/>[39m
+
+  Name "Frequently Asked Questions":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-3xl font-extrabold tracking-tight sm:text-5xl text-white"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Plan a holiday party":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[#D81B60] px-7 text-sm font-bold text-white shadow-[0_0_24px_rgba(216,27,96,0.25)] transition hover:bg-pink-600"[39m
+    [33mhref[39m=[32m"/virtual-holiday-party"[39m
+  [36m/>[39m
+
+  Name "Learn More":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-bold text-purple-400 hover:text-white transition-colors group/link"[39m
+    [33mhref[39m=[32m"/games/lightning-feud"[39m
+  [36m/>[39m
+
+  Name "Learn More":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-bold text-purple-400 hover:text-white transition-colors group/link"[39m
+    [33mhref[39m=[32m"/games/survey-showdown"[39m
+  [36m/>[39m
+
+  Name "Learn More":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-bold text-purple-400 hover:text-white transition-colors group/link"[39m
+    [33mhref[39m=[32m"/games/pitch-perfect"[39m
+  [36m/>[39m
+
+  Name "Learn More":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-bold text-purple-400 hover:text-white transition-colors group/link"[39m
+    [33mhref[39m=[32m"/games/the-spotlight"[39m
+  [36m/>[39m
+
+  Name "Learn More":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-bold text-purple-400 hover:text-white transition-colors group/link"[39m
+    [33mhref[39m=[32m"/games/online-office-games"[39m
+  [36m/>[39m
+
+  Name "Learn More":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-bold text-purple-400 hover:text-white transition-colors group/link"[39m
+    [33mhref[39m=[32m"/games/tiny-campfire"[39m
+  [36m/>[39m
+
+  Name "View All 50+ Games":
+  [36m<a[39m
+    [33mclass[39m=[32m"relative inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_30px_rgba(236,72,153,0.6)] hover:scale-[1.03] active:scale-95 transition-all duration-300 group"[39m
+    [33mhref[39m=[32m"/games"[39m
+  [36m/>[39m
+
+  Name "See Custom Offerings":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-purple-300 transition-colors"[39m
+    [33mhref[39m=[32m"/use-cases/hr-and-people-ops"[39m
+  [36m/>[39m
+
+  Name "See Custom Offerings":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-purple-300 transition-colors"[39m
+    [33mhref[39m=[32m"/use-cases/remote-engineering-teams"[39m
+  [36m/>[39m
+
+  Name "See Custom Offerings":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-purple-300 transition-colors"[39m
+    [33mhref[39m=[32m"/use-cases/virtual-intern-cohorts"[39m
+  [36m/>[39m
+
+  Name "See Custom Offerings":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-purple-300 transition-colors"[39m
+    [33mhref[39m=[32m"/use-cases/private-vip-socials"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  [36m<details[39m
+    [33mclass[39m=[32m"group glassmorphism rounded-2xl border border-white/5 px-6 py-4 open:border-purple-500/30 transition-colors"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<details[39m
+    [33mclass[39m=[32m"group glassmorphism rounded-2xl border border-white/5 px-6 py-4 open:border-purple-500/30 transition-colors"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<details[39m
+    [33mclass[39m=[32m"group glassmorphism rounded-2xl border border-white/5 px-6 py-4 open:border-purple-500/30 transition-colors"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<details[39m
+    [33mclass[39m=[32m"group glassmorphism rounded-2xl border border-white/5 px-6 py-4 open:border-purple-500/30 transition-colors"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<details[39m
+    [33mclass[39m=[32m"group glassmorphism rounded-2xl border border-white/5 px-6 py-4 open:border-purple-500/30 transition-colors"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<details[39m
+    [33mclass[39m=[32m"group glassmorphism rounded-2xl border border-white/5 px-6 py-4 open:border-purple-500/30 transition-colors"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"flex flex-col min-h-screen"[39m
+  [36m>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"flex-1"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"py-8 bg-zinc-950/60 border-y border-white/5 backdrop-blur-md"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid grid-cols-2 md:grid-cols-4 gap-6 text-center"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"space-y-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-3xl font-extrabold text-white"[39m
+              [36m>[39m
+                [0m40k+[0m
+              [36m</span>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs font-bold text-zinc-500 uppercase tracking-widest"[39m
+              [36m>[39m
+                [0mActive Players[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"space-y-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-3xl font-extrabold text-purple-400"[39m
+              [36m>[39m
+                [0m98%[0m
+              [36m</span>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs font-bold text-zinc-500 uppercase tracking-widest"[39m
+              [36m>[39m
+                [0mEngagement Score[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"space-y-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-3xl font-extrabold text-pink-400"[39m
+              [36m>[39m
+                [0m1,200+[0m
+              [36m</span>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs font-bold text-zinc-500 uppercase tracking-widest"[39m
+              [36m>[39m
+                [0mLobbies Launched[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"space-y-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-3xl font-extrabold text-amber-400"[39m
+              [36m>[39m
+                [0m0[0m
+              [36m</span>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs font-bold text-zinc-500 uppercase tracking-widest"[39m
+              [36m>[39m
+                [0mDownloads Required[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"border-b border-white/5 bg-gradient-to-r from-rose-950/40 via-zinc-950 to-amber-950/30 py-12"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-[1fr_auto] lg:px-8"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs font-black uppercase tracking-[0.2em] text-amber-300"[39m
+            [36m>[39m
+              [0mQ4 holiday parties[0m
+            [36m</p>[39m
+            [36m<h2[39m
+              [33mclass[39m=[32m"mt-3 text-3xl font-extrabold text-white sm:text-4xl"[39m
+            [36m>[39m
+              [0mDecember dates book fast. Lock your virtual holiday party early.[0m
+            [36m</h2>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-3 max-w-2xl text-sm leading-relaxed text-zinc-300"[39m
+            [36m>[39m
+              [0mLive-hosted holiday trivia, Name That Holiday Tune, Survey Showdown, and custom company year-in-review rounds. Book by September 30 for a free custom company-trivia round.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[#D81B60] px-7 text-sm font-bold text-white shadow-[0_0_24px_rgba(216,27,96,0.25)] transition hover:bg-pink-600"[39m
+            [33mhref[39m=[32m"/virtual-holiday-party"[39m
+          [36m>[39m
+            [0mPlan a holiday party [0m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-arrow-right h-4 w-4"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m12 5 7 7-7 7"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</a>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"py-20 md:py-28 relative"[39m
+        [33mid[39m=[32m"games"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"text-center space-y-4 mb-16"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mclass[39m=[32m"text-3xl font-extrabold tracking-tight sm:text-5xl text-white"[39m
+            [36m>[39m
+              [0mOur Game Catalog[0m
+            [36m</h2>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-zinc-400 max-w-lg mx-auto text-base"[39m
+            [36m>[39m
+              [0mDiscover our high-energy virtual social formats. Built for corporate scaling, true team scoring, and massive laughter.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"glassmorphism rounded-3xl p-8 flex flex-col justify-between border hover:border-purple-500/30 transition-all duration-300 hover:-translate-y-1 group bg-gradient-to-br from-purple-500/20 to-purple-600/10 border-purple-500/30 hover:border-purple-500/40 hover:shadow-[0_0_30px_rgba(124,58,237,0.15)]"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"...
+ ❯ Object.getElementError ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/app/page.test.jsx:36:24
+     34|
+     35|   it("asks for capacity confirmation and distinguishes self-hosted gam…
+     36|     const faq = screen.getByRole("region", { name: "Frequently Asked Q…
+       |                        ^
+     37|     expect(faq).toHaveTextContent("confirm a suitable event format and…
+     38|     expect(faq).toHaveTextContent("with you running the session");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  src/components/Navbar.test.jsx > public Website navigation > connects the menu control to an existing drawer and announces its state
+Error: expect(element).toHaveAttribute("aria-expanded", "false") // element.getAttribute("aria-expanded") === "false"
+
+Expected the element to have attribute:
+  aria-expanded="false"
+Received:
+  null
+ ❯ src/components/Navbar.test.jsx:25:20
+     23|     const button = screen.getByRole("button", { name: "Toggle Menu" });
+     24|     const drawer = document.getElementById(button.getAttribute("aria-c…
+     25|     expect(button).toHaveAttribute("aria-expanded", "false");
+       |                    ^
+     26|     expect(drawer).toHaveAttribute("hidden");
+     27|     await click(button);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  src/components/Navbar.test.jsx > public Website navigation > opens About Michael and closes the drawer on selection
+TestingLibraryElementError: Unable to find an accessible element with the role "navigation" and name "Mobile navigation"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"sticky top-0 z-50 w-full transition-all duration-300 bg-transparent border-b border-transparent py-5"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Teamtastic LogoTeamtastic":
+  [36m<a[39m
+    [33mclass[39m=[32m"flex items-center gap-3 group"[39m
+    [33mhref[39m=[32m"/"[39m
+  [36m/>[39m
+
+  Name "Virtual Team Building":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"/virtual-team-building"[39m
+  [36m/>[39m
+
+  Name "Games":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"/#games"[39m
+  [36m/>[39m
+
+  Name "Why Teamtastic":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"/why-teamtastic"[39m
+  [36m/>[39m
+
+  Name "About Michael":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"/about"[39m
+  [36m/>[39m
+
+  Name "Resources":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"/resources"[39m
+  [36m/>[39m
+
+  Name "Blog":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"/blog"[39m
+  [36m/>[39m
+
+  Name "Pricing":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"/pricing"[39m
+  [36m/>[39m
+
+  Name "Host Login":
+  [36m<a[39m
+    [33mclass[39m=[32m"hidden lg:flex text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-white/5"[39m
+    [33mhref[39m=[32m"https://teamtastic.games"[39m
+  [36m/>[39m
+
+  Name "Book an Event":
+  [36m<a[39m
+    [33mclass[39m=[32m"relative inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-[0_0_15px_rgba(139,92,246,0.3)] hover:shadow-[0_0_20px_rgba(236,72,153,0.5)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"[39m
+    [33mhref[39m=[32m"/#quiz"[39m
+  [36m/>[39m
+
+  Name "Virtual Team Building":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-base font-medium text-zinc-300 hover:text-white transition-colors py-2.5 px-2 rounded-lg hover:bg-white/5 flex items-center gap-2"[39m
+    [33mhref[39m=[32m"/virtual-team-building"[39m
+  [36m/>[39m
+
+  Name "Games":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-base font-medium text-zinc-300 hover:text-white transition-colors py-2.5 px-2 rounded-lg hover:bg-white/5 flex items-center gap-2"[39m
+    [33mhref[39m=[32m"/#games"[39m
+  [36m/>[39m
+
+  Name "Why Teamtastic":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-base font-medium text-zinc-300 hover:text-white transition-colors py-2.5 px-2 rounded-lg hover:bg-white/5 flex items-center gap-2"[39m
+    [33mhref[39m=[32m"/why-teamtastic"[39m
+  [36m/>[39m
+
+  Name "About Michael":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-base font-medium text-zinc-300 hover:text-white transition-colors py-2.5 px-2 rounded-lg hover:bg-white/5 flex items-center gap-2"[39m
+    [33mhref[39m=[32m"/about"[39m
+  [36m/>[39m
+
+  Name "Resources":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-base font-medium text-zinc-300 hover:text-white transition-colors py-2.5 px-2 rounded-lg hover:bg-white/5 flex items-center gap-2"[39m
+    [33mhref[39m=[32m"/resources"[39m
+  [36m/>[39m
+
+  Name "Blog":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-base font-medium text-zinc-300 hover:text-white transition-colors py-2.5 px-2 rounded-lg hover:bg-white/5 flex items-center gap-2"[39m
+    [33mhref[39m=[32m"/blog"[39m
+  [36m/>[39m
+
+  Name "Pricing":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-base font-medium text-zinc-300 hover:text-white transition-colors py-2.5 px-2 rounded-lg hover:bg-white/5 flex items-center gap-2"[39m
+    [33mhref[39m=[32m"/pricing"[39m
+  [36m/>[39m
+
+  Name "Host Login":
+  [36m<a[39m
+    [33mclass[39m=[32m"w-full flex h-11 items-center justify-center gap-2 rounded-xl border border-white/10 text-zinc-300 hover:text-white hover:bg-white/5 text-sm font-medium transition-colors"[39m
+    [33mhref[39m=[32m"https://teamtastic.games"[39m
+  [36m/>[39m
+
+  Name "Book an Event":
+  [36m<a[39m
+    [33mclass[39m=[32m"w-full flex h-11 items-center justify-center gap-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 transition-colors"[39m
+    [33mhref[39m=[32m"/#quiz"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  img:
+
+  Name "Teamtastic Logo":
+  [36m<img[39m
+    [33malt[39m=[32m"Teamtastic Logo"[39m
+    [33mclass[39m=[32m"h-[60px] w-auto opacity-95 group-hover:opacity-100 transition-all hover:scale-105"[39m
+    [33mdata-nimg[39m=[32m"1"[39m
+    [33mdecoding[39m=[32m"async"[39m
+    [33mheight[39m=[32m"120"[39m
+    [33mloading[39m=[32m"lazy"[39m
+    [33msrc[39m=[32m"/_next/image?url=%2Flogo-highfive-transparent.png&w=256&q=75"[39m
+    [33msrcset[39m=[32m"/_next/image?url=%2Flogo-highfive-transparent.png&w=128&q=75 1x, /_next/image?url=%2Flogo-highfive-transparent.png&w=256&q=75 2x"[39m
+    [33mstyle[39m=[32m"color: transparent;"[39m
+    [33mwidth[39m=[32m"120"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  navigation:
+
+  Name "":
+  [36m<nav[39m
+    [33mclass[39m=[32m"hidden lg:flex items-center gap-6"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<nav[39m
+    [33mclass[39m=[32m"flex flex-col gap-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Toggle Menu":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Toggle Menu"[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 focus:outline-none"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  separator:
+
+  Name "":
+  [36m<hr[39m
+    [33mclass[39m=[32m"border-white/5"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<header[39m
+      [33mclass[39m=[32m"sticky top-0 z-50 w-full transition-all duration-300 bg-transparent border-b border-transparent py-5"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex h-16 items-center justify-between"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"flex items-center gap-3 group"[39m
+              [33mhref[39m=[32m"/"[39m
+            [36m>[39m
+              [36m<img[39m
+                [33malt[39m=[32m"Teamtastic Logo"[39m
+                [33mclass[39m=[32m"h-[60px] w-auto opacity-95 group-hover:opacity-100 transition-all hover:scale-105"[39m
+                [33mdata-nimg[39m=[32m"1"[39m
+                [33mdecoding[39m=[32m"async"[39m
+                [33mheight[39m=[32m"120"[39m
+                [33mloading[39m=[32m"lazy"[39m
+                [33msrc[39m=[32m"/_next/image?url=%2Flogo-highfive-transparent.png&w=256&q=75"[39m
+                [33msrcset[39m=[32m"/_next/image?url=%2Flogo-highfive-transparent.png&w=128&q=75 1x, /_next/image?url=%2Flogo-highfive-transparent.png&w=256&q=75 2x"[39m
+                [33mstyle[39m=[32m"color: transparent;"[39m
+                [33mwidth[39m=[32m"120"[39m
+              [36m/>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-xl font-extrabold tracking-tight text-white group-hover:text-brand-pink transition-colors font-sans"[39m
+              [36m>[39m
+                [0mTeamtastic[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<nav[39m
+            [33mclass[39m=[32m"hidden lg:flex items-center gap-6"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+              [33mhref[39m=[32m"/virtual-team-building"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-users h-3.5 w-3.5 text-emerald-400"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 3.128a4 4 0 0 1 0 7.744"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M22 21v-2a4 4 0 0 0-3-3.87"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"9"[39m
+                  [33mcy[39m=[32m"7"[39m
+                  [33mr[39m=[32m"4"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mVirtual Team Building[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+              [33mhref[39m=[32m"/#games"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-gamepad2 lucide-gamepad-2 h-3.5 w-3.5 text-purple-400"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<line[39m
+                  [33mx1[39m=[32m"6"[39m
+                  [33mx2[39m=[32m"10"[39m
+                  [33my1[39m=[32m"11"[39m
+                  [33my2[39m=[32m"11"[39m
+                [36m/>[39m
+                [36m<line[39m
+                  [33mx1[39m=[32m"8"[39m
+                  [33mx2[39m=[32m"8"[39m
+                  [33my1[39m=[32m"9"[39m
+                  [33my2[39m=[32m"13"[39m
+                [36m/>[39m
+                [36m<line[39m
+                  [33mx1[39m=[32m"15"[39m
+                  [33mx2[39m=[32m"15.01"[39m
+                  [33my1[39m=[32m"12"[39m
+                  [33my2[39m=[32m"12"[39m
+                [36m/>[39m
+                [36m<line[39m
+                  [33mx1[39m=[32m"18"[39m
+                  [33mx2[39m=[32m"18.01"[39m
+                  [33my1[39m=[32m"10"[39m
+                  [33my2[39m=[32m"10"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mGames[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+              [33mhref[39m=[32m"/why-teamtastic"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-star h-3.5 w-3.5 text-amber-400"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39...
+ ❯ Object.getElementError ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/Navbar.test.jsx:35:33
+     33|   it("opens About Michael and closes the drawer on selection", async (…
+     34|     await render(); await click(screen.getByRole("button", { name: "To…
+     35|     const about = within(screen.getByRole("navigation", { name: "Mobil…
+       |                                 ^
+     36|     expect(about).toHaveAttribute("href", "/about");
+     37|     await click(about);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  src/components/Navbar.test.jsx > public Website navigation > closes with Escape and restores keyboard focus to the menu control
+TestingLibraryElementError: Unable to find an accessible element with the role "navigation" and name "Mobile navigation"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"sticky top-0 z-50 w-full transition-all duration-300 bg-transparent border-b border-transparent py-5"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Teamtastic LogoTeamtastic":
+  [36m<a[39m
+    [33mclass[39m=[32m"flex items-center gap-3 group"[39m
+    [33mhref[39m=[32m"/"[39m
+  [36m/>[39m
+
+  Name "Virtual Team Building":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"/virtual-team-building"[39m
+  [36m/>[39m
+
+  Name "Games":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"/#games"[39m
+  [36m/>[39m
+
+  Name "Why Teamtastic":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"/why-teamtastic"[39m
+  [36m/>[39m
+
+  Name "About Michael":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"/about"[39m
+  [36m/>[39m
+
+  Name "Resources":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"/resources"[39m
+  [36m/>[39m
+
+  Name "Blog":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"/blog"[39m
+  [36m/>[39m
+
+  Name "Pricing":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"/pricing"[39m
+  [36m/>[39m
+
+  Name "Host Login":
+  [36m<a[39m
+    [33mclass[39m=[32m"hidden lg:flex text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-white/5"[39m
+    [33mhref[39m=[32m"https://teamtastic.games"[39m
+  [36m/>[39m
+
+  Name "Book an Event":
+  [36m<a[39m
+    [33mclass[39m=[32m"relative inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-[0_0_15px_rgba(139,92,246,0.3)] hover:shadow-[0_0_20px_rgba(236,72,153,0.5)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"[39m
+    [33mhref[39m=[32m"/#quiz"[39m
+  [36m/>[39m
+
+  Name "Virtual Team Building":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-base font-medium text-zinc-300 hover:text-white transition-colors py-2.5 px-2 rounded-lg hover:bg-white/5 flex items-center gap-2"[39m
+    [33mhref[39m=[32m"/virtual-team-building"[39m
+  [36m/>[39m
+
+  Name "Games":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-base font-medium text-zinc-300 hover:text-white transition-colors py-2.5 px-2 rounded-lg hover:bg-white/5 flex items-center gap-2"[39m
+    [33mhref[39m=[32m"/#games"[39m
+  [36m/>[39m
+
+  Name "Why Teamtastic":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-base font-medium text-zinc-300 hover:text-white transition-colors py-2.5 px-2 rounded-lg hover:bg-white/5 flex items-center gap-2"[39m
+    [33mhref[39m=[32m"/why-teamtastic"[39m
+  [36m/>[39m
+
+  Name "About Michael":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-base font-medium text-zinc-300 hover:text-white transition-colors py-2.5 px-2 rounded-lg hover:bg-white/5 flex items-center gap-2"[39m
+    [33mhref[39m=[32m"/about"[39m
+  [36m/>[39m
+
+  Name "Resources":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-base font-medium text-zinc-300 hover:text-white transition-colors py-2.5 px-2 rounded-lg hover:bg-white/5 flex items-center gap-2"[39m
+    [33mhref[39m=[32m"/resources"[39m
+  [36m/>[39m
+
+  Name "Blog":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-base font-medium text-zinc-300 hover:text-white transition-colors py-2.5 px-2 rounded-lg hover:bg-white/5 flex items-center gap-2"[39m
+    [33mhref[39m=[32m"/blog"[39m
+  [36m/>[39m
+
+  Name "Pricing":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-base font-medium text-zinc-300 hover:text-white transition-colors py-2.5 px-2 rounded-lg hover:bg-white/5 flex items-center gap-2"[39m
+    [33mhref[39m=[32m"/pricing"[39m
+  [36m/>[39m
+
+  Name "Host Login":
+  [36m<a[39m
+    [33mclass[39m=[32m"w-full flex h-11 items-center justify-center gap-2 rounded-xl border border-white/10 text-zinc-300 hover:text-white hover:bg-white/5 text-sm font-medium transition-colors"[39m
+    [33mhref[39m=[32m"https://teamtastic.games"[39m
+  [36m/>[39m
+
+  Name "Book an Event":
+  [36m<a[39m
+    [33mclass[39m=[32m"w-full flex h-11 items-center justify-center gap-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 transition-colors"[39m
+    [33mhref[39m=[32m"/#quiz"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  img:
+
+  Name "Teamtastic Logo":
+  [36m<img[39m
+    [33malt[39m=[32m"Teamtastic Logo"[39m
+    [33mclass[39m=[32m"h-[60px] w-auto opacity-95 group-hover:opacity-100 transition-all hover:scale-105"[39m
+    [33mdata-nimg[39m=[32m"1"[39m
+    [33mdecoding[39m=[32m"async"[39m
+    [33mheight[39m=[32m"120"[39m
+    [33mloading[39m=[32m"lazy"[39m
+    [33msrc[39m=[32m"/_next/image?url=%2Flogo-highfive-transparent.png&w=256&q=75"[39m
+    [33msrcset[39m=[32m"/_next/image?url=%2Flogo-highfive-transparent.png&w=128&q=75 1x, /_next/image?url=%2Flogo-highfive-transparent.png&w=256&q=75 2x"[39m
+    [33mstyle[39m=[32m"color: transparent;"[39m
+    [33mwidth[39m=[32m"120"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  navigation:
+
+  Name "":
+  [36m<nav[39m
+    [33mclass[39m=[32m"hidden lg:flex items-center gap-6"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<nav[39m
+    [33mclass[39m=[32m"flex flex-col gap-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Toggle Menu":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Toggle Menu"[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 focus:outline-none"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  separator:
+
+  Name "":
+  [36m<hr[39m
+    [33mclass[39m=[32m"border-white/5"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<header[39m
+      [33mclass[39m=[32m"sticky top-0 z-50 w-full transition-all duration-300 bg-transparent border-b border-transparent py-5"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex h-16 items-center justify-between"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"flex items-center gap-3 group"[39m
+              [33mhref[39m=[32m"/"[39m
+            [36m>[39m
+              [36m<img[39m
+                [33malt[39m=[32m"Teamtastic Logo"[39m
+                [33mclass[39m=[32m"h-[60px] w-auto opacity-95 group-hover:opacity-100 transition-all hover:scale-105"[39m
+                [33mdata-nimg[39m=[32m"1"[39m
+                [33mdecoding[39m=[32m"async"[39m
+                [33mheight[39m=[32m"120"[39m
+                [33mloading[39m=[32m"lazy"[39m
+                [33msrc[39m=[32m"/_next/image?url=%2Flogo-highfive-transparent.png&w=256&q=75"[39m
+                [33msrcset[39m=[32m"/_next/image?url=%2Flogo-highfive-transparent.png&w=128&q=75 1x, /_next/image?url=%2Flogo-highfive-transparent.png&w=256&q=75 2x"[39m
+                [33mstyle[39m=[32m"color: transparent;"[39m
+                [33mwidth[39m=[32m"120"[39m
+              [36m/>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-xl font-extrabold tracking-tight text-white group-hover:text-brand-pink transition-colors font-sans"[39m
+              [36m>[39m
+                [0mTeamtastic[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<nav[39m
+            [33mclass[39m=[32m"hidden lg:flex items-center gap-6"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+              [33mhref[39m=[32m"/virtual-team-building"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-users h-3.5 w-3.5 text-emerald-400"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 3.128a4 4 0 0 1 0 7.744"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M22 21v-2a4 4 0 0 0-3-3.87"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"9"[39m
+                  [33mcy[39m=[32m"7"[39m
+                  [33mr[39m=[32m"4"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mVirtual Team Building[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+              [33mhref[39m=[32m"/#games"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-gamepad2 lucide-gamepad-2 h-3.5 w-3.5 text-purple-400"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<line[39m
+                  [33mx1[39m=[32m"6"[39m
+                  [33mx2[39m=[32m"10"[39m
+                  [33my1[39m=[32m"11"[39m
+                  [33my2[39m=[32m"11"[39m
+                [36m/>[39m
+                [36m<line[39m
+                  [33mx1[39m=[32m"8"[39m
+                  [33mx2[39m=[32m"8"[39m
+                  [33my1[39m=[32m"9"[39m
+                  [33my2[39m=[32m"13"[39m
+                [36m/>[39m
+                [36m<line[39m
+                  [33mx1[39m=[32m"15"[39m
+                  [33mx2[39m=[32m"15.01"[39m
+                  [33my1[39m=[32m"12"[39m
+                  [33my2[39m=[32m"12"[39m
+                [36m/>[39m
+                [36m<line[39m
+                  [33mx1[39m=[32m"18"[39m
+                  [33mx2[39m=[32m"18.01"[39m
+                  [33my1[39m=[32m"10"[39m
+                  [33my2[39m=[32m"10"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mGames[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+              [33mhref[39m=[32m"/why-teamtastic"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-star h-3.5 w-3.5 text-amber-400"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39...
+ ❯ Object.getElementError ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/Navbar.test.jsx:44:33
+     42|   it("closes with Escape and restores keyboard focus to the menu contr…
+     43|     await render(); const button = screen.getByRole("button", { name: …
+     44|     const about = within(screen.getByRole("navigation", { name: "Mobil…
+       |                                 ^
+     45|     about.focus();
+     46|     await act(async () => about.dispatchEvent(new KeyboardEvent("keydo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  src/components/Navbar.test.jsx > public Website navigation > identifies About as the current page in both navigation variants
+Error: expect(element).toHaveAttribute("aria-current", "page") // element.getAttribute("aria-current") === "page"
+
+Expected the element to have attribute:
+  aria-current="page"
+Received:
+  null
+ ❯ src/components/Navbar.test.jsx:53:93
+     51|   it("identifies About as the current page in both navigation variants…
+     52|     await render("/about"); await click(screen.getByRole("button", { n…
+     53|     for (const link of screen.getAllByRole("link", { name: "About Mich…
+       |                                                                                             ^
+     54|   });
+     55|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  src/components/Navbar.test.jsx > public Website navigation > retains the family-page sections and conversation action
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name `/Plan your event/`
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"sticky top-0 z-50 w-full transition-all duration-300 bg-zinc-950/95 border-b border-white/5 py-3 shadow-md"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Teamtastic LogoTeamtastic":
+  [36m<a[39m
+    [33mclass[39m=[32m"flex items-center gap-3 group"[39m
+    [33mhref[39m=[32m"/"[39m
+  [36m/>[39m
+
+  Name "Game Nights":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"#games"[39m
+  [36m/>[39m
+
+  Name "How It Works":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"#how-it-works"[39m
+  [36m/>[39m
+
+  Name "Occasions":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"#occasions"[39m
+  [36m/>[39m
+
+  Name "About Us":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"#about"[39m
+  [36m/>[39m
+
+  Name "Reviews":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"#reviews"[39m
+  [36m/>[39m
+
+  Name "FAQ":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+    [33mhref[39m=[32m"#faq"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  img:
+
+  Name "Teamtastic Logo":
+  [36m<img[39m
+    [33malt[39m=[32m"Teamtastic Logo"[39m
+    [33mclass[39m=[32m"h-[60px] w-auto opacity-95 group-hover:opacity-100 transition-all hover:scale-105"[39m
+    [33mdata-nimg[39m=[32m"1"[39m
+    [33mdecoding[39m=[32m"async"[39m
+    [33mheight[39m=[32m"120"[39m
+    [33mloading[39m=[32m"lazy"[39m
+    [33msrc[39m=[32m"/_next/image?url=%2Flogo-highfive-transparent.png&w=256&q=75"[39m
+    [33msrcset[39m=[32m"/_next/image?url=%2Flogo-highfive-transparent.png&w=128&q=75 1x, /_next/image?url=%2Flogo-highfive-transparent.png&w=256&q=75 2x"[39m
+    [33mstyle[39m=[32m"color: transparent;"[39m
+    [33mwidth[39m=[32m"120"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  navigation:
+
+  Name "":
+  [36m<nav[39m
+    [33mclass[39m=[32m"hidden lg:flex items-center gap-6"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Start Your Conversation with Michael":
+  [36m<button[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-emerald-600 hover:bg-emerald-500 hover:scale-[1.02] shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all duration-300 cursor-pointer"[39m
+  [36m/>[39m
+
+  Name "Toggle Menu":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Toggle Menu"[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 focus:outline-none"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<header[39m
+      [33mclass[39m=[32m"sticky top-0 z-50 w-full transition-all duration-300 bg-zinc-950/95 border-b border-white/5 py-3 shadow-md"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex h-16 items-center justify-between"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"flex items-center gap-3 group"[39m
+              [33mhref[39m=[32m"/"[39m
+            [36m>[39m
+              [36m<img[39m
+                [33malt[39m=[32m"Teamtastic Logo"[39m
+                [33mclass[39m=[32m"h-[60px] w-auto opacity-95 group-hover:opacity-100 transition-all hover:scale-105"[39m
+                [33mdata-nimg[39m=[32m"1"[39m
+                [33mdecoding[39m=[32m"async"[39m
+                [33mheight[39m=[32m"120"[39m
+                [33mloading[39m=[32m"lazy"[39m
+                [33msrc[39m=[32m"/_next/image?url=%2Flogo-highfive-transparent.png&w=256&q=75"[39m
+                [33msrcset[39m=[32m"/_next/image?url=%2Flogo-highfive-transparent.png&w=128&q=75 1x, /_next/image?url=%2Flogo-highfive-transparent.png&w=256&q=75 2x"[39m
+                [33mstyle[39m=[32m"color: transparent;"[39m
+                [33mwidth[39m=[32m"120"[39m
+              [36m/>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-xl font-extrabold tracking-tight text-white group-hover:text-brand-pink transition-colors font-sans"[39m
+              [36m>[39m
+                [0mTeamtastic[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<nav[39m
+            [33mclass[39m=[32m"hidden lg:flex items-center gap-6"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+              [33mhref[39m=[32m"#games"[39m
+            [36m>[39m
+              [0mGame Nights[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+              [33mhref[39m=[32m"#how-it-works"[39m
+            [36m>[39m
+              [0mHow It Works[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+              [33mhref[39m=[32m"#occasions"[39m
+            [36m>[39m
+              [0mOccasions[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+              [33mhref[39m=[32m"#about"[39m
+            [36m>[39m
+              [0mAbout Us[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+              [33mhref[39m=[32m"#reviews"[39m
+            [36m>[39m
+              [0mReviews[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"text-sm font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5"[39m
+              [33mhref[39m=[32m"#faq"[39m
+            [36m>[39m
+              [0mFAQ[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-4"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-emerald-600 hover:bg-emerald-500 hover:scale-[1.02] shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all duration-300 cursor-pointer"[39m
+            [36m>[39m
+              [0mStart Your Conversation with Michael[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"lg:hidden"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Toggle Menu"[39m
+              [33mclass[39m=[32m"inline-flex items-center justify-center p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 focus:outline-none"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-menu h-6 w-6"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M4 5h16"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M4 12h16"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M4 19h16"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</header>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/Navbar.test.jsx:69:26
+     67|     const open = vi.fn(); window.addEventListener("open-family-concier…
+     68|     try {
+     69|       await click(screen.getByRole("button", { name: /Plan your event/…
+       |                          ^
+     70|       expect(open).toHaveBeenCalledOnce();
+     71|       await click(screen.getByRole("button", { name: "Toggle Menu" }));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  src/app/about/page.test.jsx > Michael's public profile > offers a quote request with explicit host availability instead of a blanket hosting promise
+TestingLibraryElementError: Unable to find an accessible element with the role "link" and name "Request a Hosted Event Quote"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"flex flex-col min-h-screen bg-brand-dark"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  img:
+
+  Name "Michael, founder and Master Emcee at Teamtastic":
+  [36m<img[39m
+    [33malt[39m=[32m"Michael, founder and Master Emcee at Teamtastic"[39m
+    [33mclass[39m=[32m"object-cover"[39m
+    [33mdata-nimg[39m=[32m"fill"[39m
+    [33mdecoding[39m=[32m"async"[39m
+    [33mloading[39m=[32m"lazy"[39m
+    [33msizes[39m=[32m"(min-width: 768px) 288px, 256px"[39m
+    [33msrc[39m=[32m"/_next/image?url=%2Fmichael-host-emcee.png&w=3840&q=75"[39m
+    [33msrcset[39m=[32m"/_next/image?url=%2Fmichael-host-emcee.png&w=32&q=75 32w, /_next/image?url=%2Fmichael-host-emcee.png&w=48&q=75 48w, /_next/image?url=%2Fmichael-host-emcee.png&w=64&q=75 64w, /_next/image?url=%2Fmichael-host-emcee.png&w=96&q=75 96w, /_next/image?url=%2Fmichael-host-emcee.png&w=128&q=75 128w, /_next/image?url=%2Fmichael-host-emcee.png&w=256&q=75 256w, /_next/image?url=%2Fmichael-host-emcee.png&w=384&q=75 384w, /_next/image?url=%2Fmichael-host-emcee.png&w=640&q=75 640w, /_next/image?url=%2Fmichael-host-emcee.png&w=750&q=75 750w, /_next/image?url=%2Fmichael-host-emcee.png&w=828&q=75 828w, /_next/image?url=%2Fmichael-host-emcee.png&w=1080&q=75 1080w, /_next/image?url=%2Fmichael-host-emcee.png&w=1200&q=75 1200w, /_next/image?url=%2Fmichael-host-emcee.png&w=1920&q=75 1920w, /_next/image?url=%2Fmichael-host-emcee.png&w=2048&q=75 2048w, /_next/image?url=%2Fmichael-host-emcee.png&w=3840&q=75 3840w"[39m
+    [33mstyle[39m=[32m"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;object-position:center 30%;color:transparent"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Hi, I'm Michael.":
+  [36m<h1[39m
+    [33mclass[39m=[32m"text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight"[39m
+  [36m/>[39m
+
+  Name "Why I built Teamtastic":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-2xl sm:text-3xl font-extrabold text-white"[39m
+  [36m/>[39m
+
+  Name "What it's like to book me":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-2xl sm:text-3xl font-extrabold text-white text-center mb-12"[39m
+  [36m/>[39m
+
+  Name "A real conversation first":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-base font-bold text-white mb-2"[39m
+  [36m/>[39m
+
+  Name "I'm the one hosting":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-base font-bold text-white mb-2"[39m
+  [36m/>[39m
+
+  Name "No script-reading":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-base font-bold text-white mb-2"[39m
+  [36m/>[39m
+
+  Name "Let's put together your event":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-3xl font-extrabold text-white"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-lg text-zinc-300 leading-relaxed max-w-xl mx-auto md:mx-0"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-lg sm:text-xl text-zinc-100 font-medium italic leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm font-bold text-white"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs text-zinc-500"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-zinc-400"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Book an Event":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-[0_0_25px_rgba(139,92,246,0.4)] transition-all duration-300 hover:-translate-y-1"[39m
+    [33mhref[39m=[32m"/#quiz"[39m
+  [36m/>[39m
+
+  Name "Connect on LinkedIn":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-bold text-zinc-200 border border-white/10 bg-white/5 hover:bg-white/10 hover:text-white transition-all duration-300 hover:-translate-y-1"[39m
+    [33mhref[39m=[32m"https://www.linkedin.com/in/moveupwithmike"[39m
+    [33mrel[39m=[32m"noopener noreferrer"[39m
+    [33mtarget[39m=[32m"_blank"[39m
+  [36m/>[39m
+
+  Name "Get a Custom Quote":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-[0_0_25px_rgba(139,92,246,0.4)] transition-all duration-300 hover:-translate-y-1"[39m
+    [33mhref[39m=[32m"/#quiz"[39m
+  [36m/>[39m
+
+  Name "Try a Free Game First":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-zinc-200 border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1"[39m
+    [33mhref[39m=[32m"https://teamtastic.games"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<main[39m
+    [33mclass[39m=[32m"flex flex-col min-h-screen bg-brand-dark"[39m
+  [36m>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"relative pt-24 pb-16 overflow-hidden"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/20 via-zinc-950 to-zinc-950"[39m
+      [36m/>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mx-auto max-w-5xl px-4 sm:px-6 lg:px-8"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid md:grid-cols-12 gap-10 items-center"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"md:col-span-5 flex justify-center md:justify-start"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"relative w-64 h-64 sm:w-72 sm:h-72 rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_40px_rgba(139,92,246,0.25)]"[39m
+            [36m>[39m
+              [36m<img[39m
+                [33malt[39m=[32m"Michael, founder and Master Emcee at Teamtastic"[39m
+                [33mclass[39m=[32m"object-cover"[39m
+                [33mdata-nimg[39m=[32m"fill"[39m
+                [33mdecoding[39m=[32m"async"[39m
+                [33mloading[39m=[32m"lazy"[39m
+                [33msizes[39m=[32m"(min-width: 768px) 288px, 256px"[39m
+                [33msrc[39m=[32m"/_next/image?url=%2Fmichael-host-emcee.png&w=3840&q=75"[39m
+                [33msrcset[39m=[32m"/_next/image?url=%2Fmichael-host-emcee.png&w=32&q=75 32w, /_next/image?url=%2Fmichael-host-emcee.png&w=48&q=75 48w, /_next/image?url=%2Fmichael-host-emcee.png&w=64&q=75 64w, /_next/image?url=%2Fmichael-host-emcee.png&w=96&q=75 96w, /_next/image?url=%2Fmichael-host-emcee.png&w=128&q=75 128w, /_next/image?url=%2Fmichael-host-emcee.png&w=256&q=75 256w, /_next/image?url=%2Fmichael-host-emcee.png&w=384&q=75 384w, /_next/image?url=%2Fmichael-host-emcee.png&w=640&q=75 640w, /_next/image?url=%2Fmichael-host-emcee.png&w=750&q=75 750w, /_next/image?url=%2Fmichael-host-emcee.png&w=828&q=75 828w, /_next/image?url=%2Fmichael-host-emcee.png&w=1080&q=75 1080w, /_next/image?url=%2Fmichael-host-emcee.png&w=1200&q=75 1200w, /_next/image?url=%2Fmichael-host-emcee.png&w=1920&q=75 1920w, /_next/image?url=%2Fmichael-host-emcee.png&w=2048&q=75 2048w, /_next/image?url=%2Fmichael-host-emcee.png&w=3840&q=75 3840w"[39m
+                [33mstyle[39m=[32m"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;object-position:center 30%;color:transparent"[39m
+              [36m/>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"md:col-span-7 text-center md:text-left space-y-5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline-flex items-center gap-2 rounded-full border border-purple-400/40 bg-purple-950/60 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-purple-200"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-mic h-3.5 w-3.5 text-amber-300"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 19v3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M19 10v2a7 7 0 0 1-14 0v-2"[39m
+                [36m/>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"13"[39m
+                  [33mrx[39m=[32m"3"[39m
+                  [33mwidth[39m=[32m"6"[39m
+                  [33mx[39m=[32m"9"[39m
+                  [33my[39m=[32m"2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mFounder & Master Emcee[0m
+            [36m</div>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight"[39m
+            [36m>[39m
+              [0mHi, I'm Michael.[0m
+            [36m</h1>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-lg text-zinc-300 leading-relaxed max-w-xl mx-auto md:mx-0"[39m
+            [36m>[39m
+              [0mI host every Teamtastic event personally — no rotating roster of random contractors, no script I read cold. If you book a Live Host event, I'm the one on the call.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2"[39m
+            [36m>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-[0_0_25px_rgba(139,92,246,0.4)] transition-all duration-300 hover:-translate-y-1"[39m
+                [33mhref[39m=[32m"/#quiz"[39m
+              [36m>[39m
+                [0mBook an Event [0m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-arrow-right h-4 w-4"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M5 12h14"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m12 5 7 7-7 7"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-bold text-zinc-200 border border-white/10 bg-white/5 hover:bg-white/10 hover:text-white transition-all duration-300 hover:-translate-y-1"[39m
+            ...
+ ❯ Object.getElementError ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/app/about/page.test.jsx:14:19
+     12| describe("Michael's public profile", () => {
+     13|   it("offers a quote request with explicit host availability instead o…
+     14|     expect(screen.getByRole("link", { name: "Request a Hosted Event Qu…
+       |                   ^
+     15|     expect(screen.getByRole("link", { name: "Get a Custom Quote" })).t…
+     16|     expect(document.body.textContent).toContain("confirm availability …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  src/app/about/page.test.jsx > Michael's public profile > uses an unchanged, attributed excerpt from the existing testimonial
+TestingLibraryElementError: Unable to find an accessible element with the role "blockquote"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"flex flex-col min-h-screen bg-brand-dark"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  img:
+
+  Name "Michael, founder and Master Emcee at Teamtastic":
+  [36m<img[39m
+    [33malt[39m=[32m"Michael, founder and Master Emcee at Teamtastic"[39m
+    [33mclass[39m=[32m"object-cover"[39m
+    [33mdata-nimg[39m=[32m"fill"[39m
+    [33mdecoding[39m=[32m"async"[39m
+    [33mloading[39m=[32m"lazy"[39m
+    [33msizes[39m=[32m"(min-width: 768px) 288px, 256px"[39m
+    [33msrc[39m=[32m"/_next/image?url=%2Fmichael-host-emcee.png&w=3840&q=75"[39m
+    [33msrcset[39m=[32m"/_next/image?url=%2Fmichael-host-emcee.png&w=32&q=75 32w, /_next/image?url=%2Fmichael-host-emcee.png&w=48&q=75 48w, /_next/image?url=%2Fmichael-host-emcee.png&w=64&q=75 64w, /_next/image?url=%2Fmichael-host-emcee.png&w=96&q=75 96w, /_next/image?url=%2Fmichael-host-emcee.png&w=128&q=75 128w, /_next/image?url=%2Fmichael-host-emcee.png&w=256&q=75 256w, /_next/image?url=%2Fmichael-host-emcee.png&w=384&q=75 384w, /_next/image?url=%2Fmichael-host-emcee.png&w=640&q=75 640w, /_next/image?url=%2Fmichael-host-emcee.png&w=750&q=75 750w, /_next/image?url=%2Fmichael-host-emcee.png&w=828&q=75 828w, /_next/image?url=%2Fmichael-host-emcee.png&w=1080&q=75 1080w, /_next/image?url=%2Fmichael-host-emcee.png&w=1200&q=75 1200w, /_next/image?url=%2Fmichael-host-emcee.png&w=1920&q=75 1920w, /_next/image?url=%2Fmichael-host-emcee.png&w=2048&q=75 2048w, /_next/image?url=%2Fmichael-host-emcee.png&w=3840&q=75 3840w"[39m
+    [33mstyle[39m=[32m"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;object-position:center 30%;color:transparent"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Hi, I'm Michael.":
+  [36m<h1[39m
+    [33mclass[39m=[32m"text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight"[39m
+  [36m/>[39m
+
+  Name "Why I built Teamtastic":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-2xl sm:text-3xl font-extrabold text-white"[39m
+  [36m/>[39m
+
+  Name "What it's like to book me":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-2xl sm:text-3xl font-extrabold text-white text-center mb-12"[39m
+  [36m/>[39m
+
+  Name "A real conversation first":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-base font-bold text-white mb-2"[39m
+  [36m/>[39m
+
+  Name "I'm the one hosting":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-base font-bold text-white mb-2"[39m
+  [36m/>[39m
+
+  Name "No script-reading":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-base font-bold text-white mb-2"[39m
+  [36m/>[39m
+
+  Name "Let's put together your event":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-3xl font-extrabold text-white"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-lg text-zinc-300 leading-relaxed max-w-xl mx-auto md:mx-0"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-lg sm:text-xl text-zinc-100 font-medium italic leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm font-bold text-white"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs text-zinc-500"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-zinc-400"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Book an Event":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-[0_0_25px_rgba(139,92,246,0.4)] transition-all duration-300 hover:-translate-y-1"[39m
+    [33mhref[39m=[32m"/#quiz"[39m
+  [36m/>[39m
+
+  Name "Connect on LinkedIn":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-bold text-zinc-200 border border-white/10 bg-white/5 hover:bg-white/10 hover:text-white transition-all duration-300 hover:-translate-y-1"[39m
+    [33mhref[39m=[32m"https://www.linkedin.com/in/moveupwithmike"[39m
+    [33mrel[39m=[32m"noopener noreferrer"[39m
+    [33mtarget[39m=[32m"_blank"[39m
+  [36m/>[39m
+
+  Name "Get a Custom Quote":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-[0_0_25px_rgba(139,92,246,0.4)] transition-all duration-300 hover:-translate-y-1"[39m
+    [33mhref[39m=[32m"/#quiz"[39m
+  [36m/>[39m
+
+  Name "Try a Free Game First":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-zinc-200 border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1"[39m
+    [33mhref[39m=[32m"https://teamtastic.games"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<main[39m
+    [33mclass[39m=[32m"flex flex-col min-h-screen bg-brand-dark"[39m
+  [36m>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"relative pt-24 pb-16 overflow-hidden"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/20 via-zinc-950 to-zinc-950"[39m
+      [36m/>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mx-auto max-w-5xl px-4 sm:px-6 lg:px-8"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid md:grid-cols-12 gap-10 items-center"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"md:col-span-5 flex justify-center md:justify-start"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"relative w-64 h-64 sm:w-72 sm:h-72 rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_40px_rgba(139,92,246,0.25)]"[39m
+            [36m>[39m
+              [36m<img[39m
+                [33malt[39m=[32m"Michael, founder and Master Emcee at Teamtastic"[39m
+                [33mclass[39m=[32m"object-cover"[39m
+                [33mdata-nimg[39m=[32m"fill"[39m
+                [33mdecoding[39m=[32m"async"[39m
+                [33mloading[39m=[32m"lazy"[39m
+                [33msizes[39m=[32m"(min-width: 768px) 288px, 256px"[39m
+                [33msrc[39m=[32m"/_next/image?url=%2Fmichael-host-emcee.png&w=3840&q=75"[39m
+                [33msrcset[39m=[32m"/_next/image?url=%2Fmichael-host-emcee.png&w=32&q=75 32w, /_next/image?url=%2Fmichael-host-emcee.png&w=48&q=75 48w, /_next/image?url=%2Fmichael-host-emcee.png&w=64&q=75 64w, /_next/image?url=%2Fmichael-host-emcee.png&w=96&q=75 96w, /_next/image?url=%2Fmichael-host-emcee.png&w=128&q=75 128w, /_next/image?url=%2Fmichael-host-emcee.png&w=256&q=75 256w, /_next/image?url=%2Fmichael-host-emcee.png&w=384&q=75 384w, /_next/image?url=%2Fmichael-host-emcee.png&w=640&q=75 640w, /_next/image?url=%2Fmichael-host-emcee.png&w=750&q=75 750w, /_next/image?url=%2Fmichael-host-emcee.png&w=828&q=75 828w, /_next/image?url=%2Fmichael-host-emcee.png&w=1080&q=75 1080w, /_next/image?url=%2Fmichael-host-emcee.png&w=1200&q=75 1200w, /_next/image?url=%2Fmichael-host-emcee.png&w=1920&q=75 1920w, /_next/image?url=%2Fmichael-host-emcee.png&w=2048&q=75 2048w, /_next/image?url=%2Fmichael-host-emcee.png&w=3840&q=75 3840w"[39m
+                [33mstyle[39m=[32m"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;object-position:center 30%;color:transparent"[39m
+              [36m/>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"md:col-span-7 text-center md:text-left space-y-5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline-flex items-center gap-2 rounded-full border border-purple-400/40 bg-purple-950/60 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-purple-200"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-mic h-3.5 w-3.5 text-amber-300"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 19v3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M19 10v2a7 7 0 0 1-14 0v-2"[39m
+                [36m/>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"13"[39m
+                  [33mrx[39m=[32m"3"[39m
+                  [33mwidth[39m=[32m"6"[39m
+                  [33mx[39m=[32m"9"[39m
+                  [33my[39m=[32m"2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mFounder & Master Emcee[0m
+            [36m</div>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight"[39m
+            [36m>[39m
+              [0mHi, I'm Michael.[0m
+            [36m</h1>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-lg text-zinc-300 leading-relaxed max-w-xl mx-auto md:mx-0"[39m
+            [36m>[39m
+              [0mI host every Teamtastic event personally — no rotating roster of random contractors, no script I read cold. If you book a Live Host event, I'm the one on the call.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2"[39m
+            [36m>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-[0_0_25px_rgba(139,92,246,0.4)] transition-all duration-300 hover:-translate-y-1"[39m
+                [33mhref[39m=[32m"/#quiz"[39m
+              [36m>[39m
+                [0mBook an Event [0m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-arrow-right h-4 w-4"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M5 12h14"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m12 5 7 7-7 7"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-bold text-zinc-200 border border-white/10 bg-white/5 hover:bg-white/10 hover:text-white transition-all duration-300 hover:-translate-y-1"[39m
+            ...
+ ❯ Object.getElementError ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/app/about/page.test.jsx:23:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  src/app/about/page.test.jsx > Michael's public profile > sets page-specific share information and adds one canonical sitemap entry
+TypeError: Cannot read properties of undefined (reading 'title')
+ ❯ src/app/about/page.test.jsx:37:29
+     35|     expect(metadata.alternates.canonical).toBe("https://teamtastic.eve…
+     36|     expect(metadata.openGraph.url).toBe(metadata.alternates.canonical);
+     37|     expect(metadata.twitter.title).toContain("Meet Michael");
+       |                             ^
+     38|     expect(metadata.openGraph.images[0].url).toBe("/teamtastic-og.png"…
+     39|     const entries = sitemap();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  11 failed | 5 passed (16)
+   Start at  22:48:38
+   Duration  1.61s (transform 498ms, setup 694ms, import 1.00s, tests 1.30s, environment 2.53s)
+
