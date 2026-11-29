@@ -17,7 +17,7 @@ vi.mock("./command-center/command-center-controls",()=>({default:()=>null}));
 vi.mock("./campaigns/sales-roi",()=>({SalesCampaignRoi:()=>null}));
 vi.mock("./campaigns/outreach-evidence",()=>({default:()=>null}));
 vi.mock("../office-ui",()=>({Card:({title,children})=><section><h3>{title}</h3>{children}</section>,KpiTile:({label,value})=><p>{label}: {value}</p>,Empty:({children})=><p>{children}</p>,ProspectLink:()=>null,formatDate:x=>x,formatMoney:x=>String(x),buttonClass:"button",inputClass:"input"}));
-function database(failedTable=null,queueError=null){const tables=new Proxy({}, {get:(_,name)=>name===failedTable?{data:null,error:{message:"Private database failure"}}:{data:name==="system_config"?{}:name==="daily_reports"?null:[],error:null}});getOfficeDb.mockResolvedValue({db:createSupabaseAdminMock({tables,rpc:{get_daily_action_queue:{data:queueError?null:[],error:queueError},get_live_sales_totals:{data:{},error:null}}})});}
+function database(failedTable=null,queueError=null){const tables=new Proxy({}, {get:(_,name)=>name===failedTable?{data:null,error:{message:"Private database failure"}}:{data:name==="system_config"?{}:name==="daily_reports"?null:[],error:null}});getOfficeDb.mockResolvedValue({db:officeDb({tables,rpc:{get_lead_source_roi:{data:emptyRoi,error:null},get_daily_action_queue:{data:queueError?null:[],error:queueError},get_live_sales_totals:{data:{},error:null}}})});}
 const params={searchParams:Promise.resolve({})};
 beforeEach(()=>{registry.ready=true;database();});
 it.each(["leads","messages","bookings","deal_payments","tasks"])("does not show dashboard zero totals when %s fails",async table=>{database(table);const html=renderToStaticMarkup(await Dashboard(params));expect(html).toContain("Business dashboard data unavailable");expect(html).not.toContain("The business at a glance");expect(html).not.toContain("Private database failure");});
@@ -51,20 +51,20 @@ it.each([
  expect(html).toContain("Leads, bookings and revenue");expect(html).not.toContain("Private database failure");
 });
 it("keeps business totals but hides misleading campaign and family zeros after an ROI failure",async()=>{
- const db=createSupabaseAdminMock({rpc:{get_lead_source_roi:{data:null,error:{message:"Private failure"}},get_live_sales_totals:{data:{},error:null}}});
+ const db=officeDb({rpc:{get_lead_source_roi:{data:null,error:{message:"Private failure"}},get_live_sales_totals:{data:{},error:null}}});
  getOfficeDb.mockResolvedValue({db});const html=renderToStaticMarkup(await Dashboard(params));
  expect(html).toContain("Sales funnel unavailable");expect(html).toContain("Family demand unavailable");expect(html).toContain("Marketing performance unavailable");expect(html).not.toContain("Every private inquiry in this window");expect(html).not.toContain("Private failure");
 });
 it("handles a rejected optional query without taking down healthy dashboard sections",async()=>{
- const db=createSupabaseAdminMock({tables:{production_incidents:()=>Promise.reject(Error("Private network failure"))},rpc:{get_live_sales_totals:{data:{},error:null}}});
+ const db=officeDb({tables:{production_incidents:()=>Promise.reject(Error("Private network failure"))},rpc:{get_live_sales_totals:{data:{},error:null}}});
  getOfficeDb.mockResolvedValue({db});const html=renderToStaticMarkup(await Dashboard(params));expect(html).toContain("Eddie’s work history unavailable");expect(html).toContain("Leads, bookings and revenue");expect(html).not.toContain("Private network failure");
 });
 it("handles a rejected activity query without displaying an empty timeline",async()=>{
- const db=createSupabaseAdminMock({tables:{agent_log:()=>Promise.reject(Error("Private network failure"))}});getOfficeDb.mockResolvedValue({db});
+ const db=officeDb({tables:{agent_log:()=>Promise.reject(Error("Private network failure"))}});getOfficeDb.mockResolvedValue({db});
  const html=renderToStaticMarkup(await Activity());expect(html).toContain("Activity could not be loaded");expect(html).not.toContain("No agent or pipeline activity");
 });
 it("reports an audio signing failure while leaving the dashboard usable",async()=>{
- const db=createSupabaseAdminMock({tables:{daily_reports:{data:{voice_brief_status:"ready",audio_url:"private.mp3"},error:null}},storage:{"daily-report-audio":{createSignedUrl:()=>Promise.reject(Error("Private storage error"))}},rpc:{get_live_sales_totals:{data:{},error:null}}});getOfficeDb.mockResolvedValue({db});
+ const db=officeDb({tables:{daily_reports:{data:{voice_brief_status:"ready",audio_url:"private.mp3"},error:null}},storage:{"daily-report-audio":{createSignedUrl:()=>Promise.reject(Error("Private storage error"))}},rpc:{get_live_sales_totals:{data:{},error:null}}});getOfficeDb.mockResolvedValue({db});
  const html=renderToStaticMarkup(await Dashboard(params));expect(html).toContain("Daily briefing audio unavailable");expect(html).toContain("The business at a glance");expect(html).not.toContain("Private storage error");
 });
 it("does not claim there are no advertising costs when cost history fails",async()=>{
@@ -74,7 +74,7 @@ it("keeps an actual empty cost history distinct from a failed load",async()=>{
  const html=renderToStaticMarkup(await Roi(params));expect(html).toContain("No advertising costs recorded yet");expect(html).not.toContain("Cost history could not be loaded");
 });
 it("does not show a customer queue when its secondary prospect lookup fails",async()=>{
- const db=createSupabaseAdminMock({tables:{messages:{data:[{prospect_id:"live_1",received_at:"2026-11-22T12:00:00Z"}],error:null},prospects:{data:null,error:{message:"Private lookup failure"}}},rpc:{get_daily_action_queue:{data:[],error:null}}});getOfficeDb.mockResolvedValue({db});
+ const db=officeDb({tables:{messages:{data:[{prospect_id:"live_1",received_at:"2026-11-22T12:00:00Z"}],error:null},prospects:{data:null,error:{message:"Private lookup failure"}}},rpc:{get_daily_action_queue:{data:[],error:null}}});getOfficeDb.mockResolvedValue({db});
  const html=renderToStaticMarkup(await WorkPage(params));expect(html).toContain("Customer details cannot be verified");expect(html).not.toContain("Private lookup failure");
 });
 
@@ -84,14 +84,14 @@ it("does not call an unverified configured reporting connection connected",async
 });
 it.each([false,true])("only verifies a configured Search Console connection with a successful fresh report: error=%s",async(failed)=>{
  vi.stubEnv("GOOGLE_SEARCH_CONSOLE_SITE_URL","https://www.teamtastic.events/");vi.stubEnv("GOOGLE_MARKETING_REFRESH_TOKEN","qa-secret-do-not-render");
- try{const db=createSupabaseAdminMock({tables:{marketing_performance_snapshots:{data:{fetched_at:new Date().toISOString(),error:failed?"provider rejected":null},error:null}},rpc:{get_live_sales_totals:{data:{},error:null}}});getOfficeDb.mockResolvedValue({db});const html=renderToStaticMarkup(await Dashboard(params));if(failed)expect(html).not.toContain("Read-only verified");else expect(html).toContain("Read-only verified");expect(html).not.toContain("qa-secret-do-not-render");}finally{vi.unstubAllEnvs()}
+ try{const db=officeDb({tables:{marketing_performance_snapshots:{data:{fetched_at:new Date().toISOString(),error:failed?"provider rejected":null},error:null}},rpc:{get_live_sales_totals:{data:{},error:null}}});getOfficeDb.mockResolvedValue({db});const html=renderToStaticMarkup(await Dashboard(params));if(failed)expect(html).not.toContain("Read-only verified");else expect(html).toContain("Read-only verified");expect(html).not.toContain("qa-secret-do-not-render");}finally{vi.unstubAllEnvs()}
 });
 it.each(["fresh","stale","wrong_account","provider_error","query_error"])("shows the Google Ads card from matching fresh report evidence: %s",async(mode)=>{
  vi.stubEnv("GOOGLE_ADS_CUSTOMER_ID","685-140-9318");
  vi.stubEnv("GOOGLE_ADS_DEVELOPER_TOKEN","");
  try{
   const snapshot={fetched_at:new Date(Date.now()-(mode==="stale"?72*3600000:0)).toISOString(),error:mode==="provider_error"?"private provider detail":null,metrics:{customer_id:mode==="wrong_account"?"9999999999":"6851409318",campaigns:[]}};
-  const db=createSupabaseAdminMock({tables:{marketing_performance_snapshots:({calls})=>calls.some(c=>c.method==="eq"&&c.args[1]==="google_ads")?{data:snapshot,error:mode==="query_error"?{message:"private database detail"}:null}:{data:null,error:null}},rpc:{get_live_sales_totals:{data:{},error:null}}});
+  const db=officeDb({tables:{marketing_performance_snapshots:({calls})=>calls.some(c=>c.method==="eq"&&c.args[1]==="google_ads")?{data:snapshot,error:mode==="query_error"?{message:"private database detail"}:null}:{data:null,error:null}},rpc:{get_live_sales_totals:{data:{},error:null}}});
   getOfficeDb.mockResolvedValue({db});
   const html=renderToStaticMarkup(await Dashboard(params));
   const card=html.split('Google Ads</p>')[1]?.split('</div>')[0]||'';
@@ -99,3 +99,29 @@ it.each(["fresh","stale","wrong_account","provider_error","query_error"])("shows
   expect(html).not.toContain("private provider detail");expect(html).not.toContain("private database detail");
  }finally{vi.unstubAllEnvs();}
 });
+
+const emptyRoi={summary:{visitors:0,leads:0,qualified_leads:0,discovery_calls:0,proposals_sent:0,deposits:0,revenue:0,spend_cents:0,roas:null},campaigns:[]};
+it.each([null,{}, {summary:{},campaigns:[]},{...emptyRoi,campaigns:null}])("does not display missing ROI evidence as zero activity: %j",async(data)=>{
+ getOfficeDb.mockResolvedValue({db:officeDb({rpc:{get_lead_source_roi:{data,error:null},get_live_sales_totals:{data:{},error:null}}})});
+ const roi=renderToStaticMarkup(await Roi(params));expect(roi).toContain("Reporting unavailable");expect(roi).not.toContain("No campaign activity");expect(roi).not.toContain("Visitors</h3>");
+ const dashboard=renderToStaticMarkup(await Dashboard(params));expect(dashboard).toContain("Marketing performance unavailable");expect(dashboard).toContain("Sales funnel unavailable");
+});
+it("preserves verified empty ROI results",async()=>{
+ getOfficeDb.mockResolvedValue({db:officeDb({rpc:{get_lead_source_roi:{data:emptyRoi,error:null},get_live_sales_totals:{data:{},error:null}}})});
+ const html=renderToStaticMarkup(await Roi(params));expect(html).toContain("No campaign activity");expect(html).not.toContain("Reporting unavailable");
+});
+it.each(["google_analytics","meta_ads"])("verifies the %s card only with matching fresh successful evidence",async(platform)=>{
+ const name=platform==="meta_ads"?"Meta Ads":"Google Analytics",env=platform==="meta_ads"?"META_AD_ACCOUNT_ID":"GOOGLE_ANALYTICS_PROPERTY_ID",field=platform==="meta_ads"?"account_id":"property_id";
+ vi.stubEnv(env,platform==="meta_ads"?"act_123":"123");
+ vi.stubEnv("GOOGLE_MARKETING_REFRESH_TOKEN","qa-secret-do-not-render");vi.stubEnv("META_MARKETING_ACCESS_TOKEN","qa-secret-do-not-render");
+ try{for(const mode of ["fresh","stale","wrong_account","provider_error","query_error","missing"]){
+  const row={fetched_at:new Date(Date.now()-(mode==="stale"?72*3600000:0)).toISOString(),error:mode==="provider_error"?"private provider detail":null,metrics:{[field]:mode==="wrong_account"?"999":"123"}};
+  const db=officeDb({tables:{marketing_performance_snapshots:({calls})=>calls.some(c=>c.method==="eq"&&c.args[1]===platform)?{data:mode==="missing"?null:row,error:mode==="query_error"?{message:"private query detail"}:null}:{data:null,error:null}},rpc:{get_live_sales_totals:{data:{},error:null}}});getOfficeDb.mockResolvedValue({db});
+  const html=renderToStaticMarkup(await Dashboard(params)),card=html.split(name+'</p>')[1]?.split('</div>')[0]||'';
+  if(mode==="fresh")expect(card).toContain("Read-only verified");else expect(card).not.toContain("Read-only verified");
+  expect(html).not.toContain("qa-secret-do-not-render");expect(html).not.toContain("private provider detail");expect(html).not.toContain("private query detail");
+ }}finally{vi.unstubAllEnvs();}
+});
+
+/** @param {Parameters<typeof createSupabaseAdminMock>[0]} options */
+function officeDb(options={}) { const {rpc={},...rest}=options; return createSupabaseAdminMock({...rest,rpc:{get_lead_source_roi:{data:emptyRoi,error:null},...rpc}}); }

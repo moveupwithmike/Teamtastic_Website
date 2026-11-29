@@ -1,0 +1,118 @@
+{
+  "date": "2026-11-29",
+  "state": "Fixed and tested locally; not published",
+  "branch": "fix/reporting-daily-ops-20261129",
+  "base_main": "b20bbc766c0765452f42c033c3055b4117363716",
+  "source_and_test_files": [
+    "src/app/office/(private)/command-center/page.js",
+    "src/app/office/(private)/roi/page.js",
+    "src/app/office/(private)/morning-brief/page.js",
+    "src/lib/server/office/roi-report.js",
+    "src/app/office/(private)/page.test.jsx",
+    "src/app/office/(private)/morning-brief/page.test.jsx"
+  ],
+  "source_hashes": {
+    "src/app/office/(private)/command-center/page.js": "ad2ea8c6165e5ad919adaefe614c148b9629c3748a4b48ba357a12cadddb8fed",
+    "src/app/office/(private)/roi/page.js": "edb3c351731399c71695fb5917270b9446888dc63bc9421dc432e1dfa2b8056d",
+    "src/app/office/(private)/morning-brief/page.js": "a8c5e2a7e44e2500c9b3023275b229c53a7f81068ac7ddfa59bf2ca1e89acce6",
+    "src/lib/server/office/roi-report.js": "0dffd110bf260aaf69c9a698a6dec4e6b0a65b6b5c9abd751c8f777898e19712",
+    "src/app/office/(private)/page.test.jsx": "9a9b4b3571b41633ba320604157d328d19b15a4a85434d043d417e250633b615",
+    "src/app/office/(private)/morning-brief/page.test.jsx": "faa2d82f4c2a2448a874ac0e3a71558a4befd9f797e88b5b957f3090a01b0d60"
+  },
+  "changes": [
+    "Analytics and Meta cards use actual latest successful fresh account-bound snapshot evidence. Missing/stale/wrong-account/provider/query errors cannot verify a connection.",
+    "Missing or malformed ROI report/summary/campaign-list data produces unavailable sections, preserving genuine complete zero reports and independent cost history.",
+    "Written report copy distinguishes provider acceptance from inbox arrival."
+  ],
+  "tests": {
+    "before_fix": {
+      "failed": 7,
+      "passed": 49
+    },
+    "focused": {
+      "passed": 56,
+      "failed": 0
+    },
+    "frontend": {
+      "passed": 841,
+      "files": 110
+    },
+    "edge": {
+      "passed": 299,
+      "failed": 0
+    },
+    "edge_types": "passed",
+    "lint": {
+      "errors": 0,
+      "existing_image_warning": 1
+    },
+    "typecheck": "passed",
+    "production_build": "passed",
+    "audit_vulnerabilities": 0,
+    "network_note": "npm run check completed lint/types/tests, then its audit hit sandbox DNS; separate network-enabled audit passed. Initial build could not fetch existing Google Fonts; network-enabled final build passed. First test-helper type declaration was corrected before final checks."
+  },
+  "live_checks": {
+    "owner_pages": [
+      "/office/command-center",
+      "/office",
+      "/office/roi",
+      "/office/morning-brief"
+    ],
+    "all_loaded": true,
+    "load_alerts": 0,
+    "queue_actions": 24,
+    "report_dates_provider_delivered": [
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29"
+    ],
+    "provider_delivery_not_inbox_confirmation": true,
+    "gmail_connector_report_search": "No matching message in connected inbox; this does not establish absence from the separate report recipient inbox.",
+    "owner_inbox_confirmation": "pending",
+    "reporting_runs_observed": [
+      "2026-11-28",
+      "2026-11-29"
+    ],
+    "scheduled_results": "Four November 29 error-free provider snapshots; daily report with provider_delivered evidence; stronger evidence than cron enqueue success alone."
+  },
+  "queue_test": {
+    "method": "Live installed function inside transaction, rolled back",
+    "passed": [
+      "open task inclusion",
+      "inbound before urgent priority",
+      "in-progress visibility",
+      "completed/cancelled excluded",
+      "control hash unchanged"
+    ],
+    "qa_rows_remaining": 0,
+    "real_customer_tasks_changed": false,
+    "operator_browser_completion": "not tested"
+  },
+  "controls": {
+    "config_hash_before": "4617c509402c783d6e8874929f128cfb",
+    "config_hash_after": "4617c509402c783d6e8874929f128cfb",
+    "stripe": "simulated; no Stripe call",
+    "outbound": "off",
+    "reddit": "off",
+    "ad_writes": "off",
+    "ad_monitor": "off",
+    "new_messages_sent": 0,
+    "schedule_or_settings_changes": 0,
+    "gameplay_host_changes": false
+  },
+  "limitations": [
+    "Six source/test files are unpublished; owner publication approval and changed-screen live verification remain.",
+    "Actual campaign ROI/currency/cost attribution is not certified.",
+    "No general operator task-completion UI was exercised; controlled backend completion was rolled back.",
+    "Provider-delivered evidence is not inbox placement confirmation.",
+    "No real payment, game execution, cold outreach or ad-write/monitor activation."
+  ],
+  "health_advisories": 0,
+  "status_changes": {
+    "M20": "Partial pending reporting UI release/live verification",
+    "M44": "Partial pending reporting UI release/live verification",
+    "M22": "Working in tested queue/backend scope",
+    "M45": "Working; next automatic reporting runs now observed",
+    "M50": "Working; previously pending recap recovery instruction superseded by published fix"
+  }
+}

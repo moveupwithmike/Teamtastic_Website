@@ -47,6 +47,7 @@ export default async function MorningBriefPage() {
               )}
               <p className="mt-3 text-sm text-slate-300">{row.subject || "Daily action queue"}</p>
               <p className="mt-1 text-sm text-slate-400">Written report: {row.status === "sent" ? "sent" : "not confirmed sent"}.</p>
+              {row.status === "sent" && <p className="mt-1 text-xs text-slate-400">Email provider accepted the report. A sent status alone does not confirm inbox arrival.</p>}
               {Number.isFinite(row.summary?.open_actions) && <p className="mt-1 text-sm text-slate-300">Open actions: {row.summary.open_actions}</p>}
               <a href="/office" className="mt-2 inline-block text-sm text-purple-300">Open your action queue</a>
               {row.voice_brief_status === "unavailable" && <p className="mt-3 text-sm text-amber-300">Voice brief unavailable for this date.</p>}

@@ -1,3 +1,4 @@
+import {roiReportAvailable} from "@/lib/server/office/roi-report";
 import Link from "next/link";
 import { SalesCampaignRoi } from "../campaigns/sales-roi";
 import { getOfficeDb } from "@/lib/server/office-auth";
@@ -10,8 +11,9 @@ const ratio=value=>value===null||value===undefined?"—":`${Number(value).toFixe
 
 export default async function RoiPage({searchParams}){
   const params=await searchParams,days=[7,30,90,365].includes(Number(params?.days))?Number(params.days):30,db=(await getOfficeDb()).db;
-  const [{data:report,error},{data:spend,error:spendError}]=await Promise.all([db.rpc("get_lead_source_roi",{p_days:days}),db.from("campaign_ad_spend").select("*").order("spend_date",{ascending:false}).limit(50)].map(query=>Promise.resolve(query).catch(()=>({data:null,error:true}))));
-  const summary=report?.summary||{},campaigns=report?.campaigns||[],flagged=campaigns.filter(x=>x.traffic_without_qualified_leads);
+  const [{data:report,error:reportError},{data:spend,error:spendError}]=await Promise.all([db.rpc("get_lead_source_roi",{p_days:days}),db.from("campaign_ad_spend").select("*").order("spend_date",{ascending:false}).limit(50)].map(query=>Promise.resolve(query).catch(()=>({data:null,error:true}))));
+  const error=reportError || !roiReportAvailable({data:report});
+  const summary=error?{}:report.summary,campaigns=error?[]:report.campaigns,flagged=campaigns.filter(x=>x.traffic_without_qualified_leads);
   return <div className="space-y-8">
     {(params?.success||params?.error)&&<p className={`rounded-xl p-4 text-sm ${params.error?"bg-red-500/10 text-red-200":"bg-emerald-500/10 text-emerald-200"}`}>{params.error?"The advertising cost could not be saved.":"Advertising cost saved and ROI recalculated."}</p>}
     <div className="flex flex-wrap items-end justify-between gap-4"><div><h2 className="text-3xl font-bold">Lead-source ROI</h2><p className="mt-2 text-slate-400">Every campaign from first-party visit through qualified lead, discovery call, proposal, deposit, and revenue.</p></div><div className="flex gap-2">{[7,30,90,365].map(value=><Link key={value} href={`/office/roi?days=${value}`} className={`rounded-lg px-3 py-2 text-sm ${days===value?"bg-purple-600":"bg-white/5 hover:bg-white/10"}`}>{value===365?"1 year":`${value} days`}</Link>)}</div></div>

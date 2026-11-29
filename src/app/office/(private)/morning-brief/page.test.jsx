@@ -41,3 +41,8 @@ it("plays ready audio using a private signed link", async () => {
  const html=await render({data:[{report_date:"2026-11-22",status:"sent",voice_brief_status:"ready",audio_url:"private.mp3",transcript:"Brief transcript"}],error:null});
  expect(html).toContain("https://cdn.example/signed"); expect(html).toContain("Brief transcript");
 });
+
+it("distinguishes provider acceptance from confirmed inbox arrival", async()=>{
+ const html=await render({data:[{report_date:"2026-11-29",status:"sent"}],error:null});
+ expect(html).toContain("Email provider accepted the report");expect(html).toContain("A sent status alone does not confirm inbox arrival");
+});

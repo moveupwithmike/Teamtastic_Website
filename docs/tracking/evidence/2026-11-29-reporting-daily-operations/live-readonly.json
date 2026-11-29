@@ -1,0 +1,58 @@
+{
+  "jobs": [
+    {
+      "name": "teamtastic-daily-report",
+      "active": true,
+      "schedule": "30 12 * * *",
+      "latest_status": "succeeded"
+    },
+    {
+      "name": "website-advertising-safety",
+      "active": false,
+      "schedule": "*/5 * * * *",
+      "latest_status": null
+    },
+    {
+      "name": "sync-marketing-performance",
+      "active": true,
+      "schedule": "5 12 * * *",
+      "latest_status": "succeeded"
+    }
+  ],
+  "report": {
+    "date": "2026-11-29",
+    "status": "sent",
+    "actions": "24",
+    "sent_at": "2026-11-29T12:30:06.724+00:00",
+    "recipient": "info@teamtastic.events",
+    "delivery_stages": [
+      "provider_delivered"
+    ]
+  },
+  "qa_tasks": 0,
+  "snapshots": [
+    {
+      "error": null,
+      "platform": "google_search_console",
+      "fetched_at": "2026-11-29T12:00:11.31+00:00"
+    },
+    {
+      "error": null,
+      "platform": "google_analytics",
+      "fetched_at": "2026-11-29T12:05:03.626+00:00"
+    },
+    {
+      "error": null,
+      "platform": "google_ads",
+      "fetched_at": "2026-11-29T12:05:04.532+00:00"
+    },
+    {
+      "error": null,
+      "platform": "meta_ads",
+      "fetched_at": "2026-11-29T12:05:05.87+00:00"
+    }
+  ],
+  "checked_at": "2026-11-29T14:36:35.846074+00:00",
+  "config_hash": "4617c509402c783d6e8874929f128cfb",
+  "action_count": 24
+}
