@@ -664,10 +664,10 @@
       "name": "Owner dashboards and daily summaries",
       "plain_english": "Shows the business\u2019s current position, recent activity and daily sales briefing.",
       "status": "Partial",
-      "current_findings": "Live owner dashboard, My work, ROI and briefing history load. The 24-action November 29 report was accepted at 07:30 Eastern with provider_delivered evidence. Analytics/Meta cards now verify fresh account-bound evidence in the local fix; briefing wording distinguishes send acceptance from inbox placement. Remaining: Reporting cards and delivery wording remain unpublished. Owner inbox confirmation is pending; Gmail connector search did not find the report in its connected inbox.",
+      "current_findings": "Live owner dashboard, My work, ROI and briefing history load. The 24-action November 29 report was accepted at 07:30 Eastern with provider_delivered evidence. Analytics/Meta cards now verify fresh account-bound evidence in the local fix; briefing wording distinguishes send acceptance from inbox placement. Remaining: Reporting cards and delivery wording remain unpublished. Owner confirmed November 29 inbox arrival; the separate Gmail connector search is not evidence of failed delivery.",
       "readiness_class": "Partial",
       "operating_state": "Office and daily report live; display fix unpublished",
-      "next_action": "Publish the tested display changes after approval; confirm inbox placement without sending another email.",
+      "next_action": "Publish the tested display changes after approval; retain owner-confirmed inbox arrival without sending another email.",
       "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
@@ -7111,8 +7111,8 @@
         "readiness": "Partial",
         "mode": "Office and daily report live; display fix unpublished",
         "works": "Live owner dashboard, My work, ROI and briefing history load. The 24-action November 29 report was accepted at 07:30 Eastern with provider_delivered evidence. Analytics/Meta cards now verify fresh account-bound evidence in the local fix; briefing wording distinguishes send acceptance from inbox placement.",
-        "remaining": "Reporting cards and delivery wording remain unpublished. Owner inbox confirmation is pending; Gmail connector search did not find the report in its connected inbox.",
-        "next": "Publish the tested display changes after approval; confirm inbox placement without sending another email."
+        "remaining": "Reporting cards and delivery wording remain unpublished. Owner confirmed November 29 inbox arrival; the separate Gmail connector search is not evidence of failed delivery.",
+        "next": "Publish the tested display changes after approval; retain owner-confirmed inbox arrival without sending another email."
       },
       {
         "id": "M45",
@@ -8576,7 +8576,7 @@
     "next_steps": [
       {
         "order": 1,
-        "action": "Publish the tested reporting/daily-brief display fixes after owner approval and verify them live; confirm daily-report inbox placement without a new send. Prior client recap recovery/link repairs are published and supersede the old pending recap step.",
+        "action": "Publish the tested reporting/daily-brief display fixes after owner approval and verify them live; retain the owner-confirmed November 29 report-delivery evidence. Prior client recap recovery/link repairs are published and supersede the old pending recap step.",
         "modules": [
           "M20",
           "M22",
@@ -10738,6 +10738,7 @@
     ],
     "controls_unchanged": true,
     "qa_tasks_remaining": 0,
-    "publication_approval_pending": true
+    "publication_approval_pending": true,
+    "owner_report_arrival_confirmed": true
   }
 }

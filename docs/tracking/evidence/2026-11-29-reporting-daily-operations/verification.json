@@ -68,7 +68,13 @@
     ],
     "provider_delivery_not_inbox_confirmation": true,
     "gmail_connector_report_search": "No matching message in connected inbox; this does not establish absence from the separate report recipient inbox.",
-    "owner_inbox_confirmation": "pending",
+    "owner_inbox_confirmation": {
+      "confirmed": true,
+      "report_date": "2026-11-29",
+      "recipient": "info@teamtastic.events",
+      "evidence": "Owner answered: Yes, it arrived",
+      "resend_performed": false
+    },
     "reporting_runs_observed": [
       "2026-11-28",
       "2026-11-29"
@@ -104,7 +110,7 @@
     "Six source/test files are unpublished; owner publication approval and changed-screen live verification remain.",
     "Actual campaign ROI/currency/cost attribution is not certified.",
     "No general operator task-completion UI was exercised; controlled backend completion was rolled back.",
-    "Provider-delivered evidence is not inbox placement confirmation.",
+    "Owner confirmed inbox arrival for the November 29 report only; this does not certify every future report.",
     "No real payment, game execution, cold outreach or ad-write/monitor activation."
   ],
   "health_advisories": 0,
