@@ -1,0 +1,65 @@
+
+> temp_next_app@0.1.0 check
+> npm run lint && npm run typecheck && npm test && npm run audit
+
+
+> temp_next_app@0.1.0 lint
+> eslint
+
+
+/private/tmp/eddy-brand-draft-20261129/src/app/office/(private)/distribution/page.js
+  315:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+✖ 1 problem (0 errors, 1 warning)
+
+
+> temp_next_app@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+> temp_next_app@0.1.0 test
+> vitest run
+
+(node:25908) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /private/tmp/eddy-brand-draft-20261129
+
+ ❯ src/app/api/bookings/availability/route.test.js (16 tests | 1 failed) 7026ms
+     × requires a valid signed access cookie 5278ms
+ ❯ src/lib/server/office/eddie.test.js (31 tests | 1 failed) 13814ms
+     × uses verified Google Ads report evidence for connection status: fresh 7915ms
+(node:26196) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/api/bookings/availability/route.test.js > booking availability > requires a valid signed access cookie
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/app/api/bookings/availability/route.test.js:81:3
+     79|   });
+     80|
+     81|   it("requires a valid signed access cookie", async () => {
+       |   ^
+     82|     const response = await getAvailability({ withAccessCookie: false, …
+     83|     expect(response.status).toBe(403);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/server/office/eddie.test.js > Eddie conversation > uses verified Google Ads report evidence for connection status: fresh
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/lib/server/office/eddie.test.js:72:131
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 110 passed (112)
+      Tests  2 failed | 857 passed (859)
+   Start at  12:14:47
+   Duration  105.84s (transform 91.60s, setup 114.00s, import 159.21s, tests 86.33s, environment 240.95s)
+

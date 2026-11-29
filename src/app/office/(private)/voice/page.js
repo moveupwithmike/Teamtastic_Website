@@ -10,11 +10,12 @@ const KIND_NAMES = {
 export default async function VoicePage({ searchParams }) {
   const params = await searchParams;
   const { db } = await getOfficeDb();
-  const { data: entries } = await db
+  const { data: entries, error } = await Promise.resolve(db
     .from("social_voice_entries")
     .select("*")
     .order("kind", { ascending: true })
-    .order("sort_order", { ascending: true });
+    .order("sort_order", { ascending: true })).catch(() => ({data:null,error:true}));
+  if (error || !Array.isArray(entries)) return <div role="alert"><h2 className="text-3xl font-bold">Voice library unavailable</h2><p className="mt-2 text-slate-400">Refresh to try again. Saved wording and approvals could not be verified.</p></div>;
 
   const rows = entries || [];
   const grouped = Object.keys(KIND_NAMES).map((kind) => ({ kind, entries: rows.filter((e) => e.kind === kind) }));
@@ -33,7 +34,7 @@ export default async function VoicePage({ searchParams }) {
         <h2 className="text-3xl font-bold">Voice library</h2>
         <p className="mt-2 max-w-2xl text-slate-400">
           The approved copy Eddie and the morning generator draw from. New or changed copy stays review-only unless you
-          toggle it on here; approving voice is not the same as approving a post to publish.
+          explicitly approve it here; approving voice is not the same as approving a post to publish.
         </p>
       </div>
 
@@ -59,10 +60,10 @@ export default async function VoicePage({ searchParams }) {
           <label className="block text-xs text-slate-400 sm:col-span-2">Examples <span className="text-slate-500">(one per line)</span>
             <textarea name="examples" rows={2} className={inputClass} placeholder="Where it works / notes" />
           </label>
-          <label className="block text-xs text-slate-400">Enable now
-            <select name="enabled" className={inputClass} defaultValue="on">
-              <option value="on">On</option>
-              <option value="off">Off (review only)</option>
+          <label className="block text-xs text-slate-400">Approve for draft generation
+            <select name="enabled" className={inputClass} defaultValue="off">
+              <option value="on">Approve for draft generation</option>
+              <option value="off">Review only (not used in drafts)</option>
             </select>
           </label>
           <div className="sm:col-span-2"><button className={buttonClass}>Add entry</button></div>
@@ -76,7 +77,7 @@ export default async function VoicePage({ searchParams }) {
             {entries.map((entry) => (
               <div key={entry.id} className="rounded-xl border border-white/10 bg-white/5 p-4">
                 <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
-                  <span className={`rounded-full border px-2 py-0.5 ${entry.enabled ? "border-emerald-400/40 text-emerald-300" : "border-white/10 text-slate-400"}`}>{entry.enabled ? "enabled" : "review"}</span>
+                  <span className={`rounded-full border px-2 py-0.5 ${entry.enabled ? "border-emerald-400/40 text-emerald-300" : "border-white/10 text-slate-400"}`}>{entry.enabled && entry.approved_at && entry.approved_by ? "approved for drafts" : "review only"}</span>
                   {entry.label && <span className="text-slate-300">{entry.label}</span>}
                   {entry.source && <span className="text-slate-500">· {entry.source}</span>}
                 </div>
@@ -91,13 +92,14 @@ export default async function VoicePage({ searchParams }) {
                   <label className="block text-xs text-slate-400">Body
                     <input name="body" defaultValue={entry.body} maxLength={2000} className={inputClass + " !w-96"} />
                   </label>
-                  <label className="flex items-center gap-2 text-xs text-slate-400">Enable
-                    <select name="enabled" defaultValue={entry.enabled ? "on" : "off"} className={inputClass + " !mt-0 !w-20"}>
+                  <label className="flex items-center gap-2 text-xs text-slate-400">Approve for drafts
+                    <select name="enabled" defaultValue="off" className={inputClass + " !mt-0 !w-20"}>
                       <option value="on">On</option><option value="off">Off</option>
                     </select>
                   </label>
                   <button className={buttonClass}>Save</button>
                 </form>
+                <p className="mt-2 text-xs text-slate-400">Saving defaults to review only. Choose On above to approve this revision for draft generation.</p>
                 <form action={deleteVoiceEntry} className="mt-2">
                   <input type="hidden" name="id" value={entry.id} />
                   <button className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-red-300 hover:bg-red-500/10">Delete</button>

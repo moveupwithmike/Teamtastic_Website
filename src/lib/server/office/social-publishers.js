@@ -38,7 +38,7 @@ export function platformWriteKey(platform) {
 // per-platform switch, connected account with write permission, and a real
 // connector implementation.
 export function platformStatus({ platform, account, config }) {
-  if (requiresManualPost(platform)) {
+  if (requiresManualPost(platform) || account?.requires_manual_post) {
     return { ready: false, automated: false, provider: null, reason: "social_manual_post" };
   }
   if (!config?.social_master_enabled) {
@@ -201,6 +201,7 @@ export async function publishLinkedInPost({ item, account, fetchImpl = fetch }) 
 // Dispatches an item to its provider after the platformStatus gate. Manual
 // platforms must go through the Office copy-and-post flow and never call here.
 export async function publishToPlatform({ item, account, config, fetchImpl = fetch }) {
+  if (item.requires_manual_post) throw new SocialPublisherError("social_manual_post", 409);
   const status = platformStatus({ platform: item.channel || item.platform, account, config });
   if (!status.ready) throw new SocialPublisherError(status.reason, 409);
   if (status.provider === "linkedin") return publishLinkedInPost({ item, account, fetchImpl });

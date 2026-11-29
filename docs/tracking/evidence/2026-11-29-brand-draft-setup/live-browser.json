@@ -1,0 +1,90 @@
+{
+  "voice": {
+    "alerts": [],
+    "headings": [
+      "Voice library",
+      "Add a voice entry",
+      "Signature (0)",
+      "Opener (0)",
+      "Phrase (0)",
+      "Rule (0)",
+      "Avoid (0)",
+      "Fact (0)",
+      "Needs evidence (0)"
+    ],
+    "selects": [
+      {
+        "name": "enabled",
+        "options": [
+          "on",
+          "off"
+        ],
+        "value": "on"
+      }
+    ],
+    "switches": []
+  },
+  "social-accounts": {
+    "alerts": [],
+    "headings": [
+      "Social accounts",
+      "Publish gates",
+      "Connected accounts",
+      "Add account"
+    ],
+    "selects": [
+      {
+        "name": "account_type",
+        "options": [
+          "organization",
+          "person"
+        ],
+        "value": "organization"
+      }
+    ],
+    "switches": [
+      {
+        "checked": false,
+        "name": "social_master_enabled"
+      },
+      {
+        "checked": false,
+        "name": "social_generator_enabled"
+      },
+      {
+        "checked": false,
+        "name": "linkedin_write_enabled"
+      },
+      {
+        "checked": false,
+        "name": "instagram_write_enabled"
+      },
+      {
+        "checked": false,
+        "name": "facebook_write_enabled"
+      },
+      {
+        "checked": false,
+        "name": "x_write_enabled"
+      },
+      {
+        "checked": true,
+        "name": "requires_manual_post"
+      }
+    ]
+  },
+  "distribution": {
+    "alerts": [],
+    "headings": [
+      "Social desk",
+      "Drafts",
+      "Approved / scheduled",
+      "Published",
+      "Failed publishes",
+      "Daily autopilot",
+      "Measurement"
+    ],
+    "selects": [],
+    "switches": []
+  }
+}

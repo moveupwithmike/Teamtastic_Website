@@ -1,0 +1,5 @@
+
+> temp_next_app@0.1.0 audit
+> npm audit --audit-level=high
+
+found 0 vulnerabilities

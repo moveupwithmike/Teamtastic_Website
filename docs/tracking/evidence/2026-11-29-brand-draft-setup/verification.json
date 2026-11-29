@@ -1,0 +1,117 @@
+{
+  "date": "2026-11-29",
+  "modules": [
+    "M16",
+    "M17"
+  ],
+  "state": "Fixed and tested locally; not published",
+  "branch": "fix/brand-draft-setup-20261129",
+  "base_main": "32004230e0ff2b5de74267d4d8d83086814ea143",
+  "source_and_test_files": [
+    "src/app/office/(private)/social-accounts/page.js",
+    "src/app/office/(private)/voice/page.js",
+    "src/lib/server/office/social-accounts.js",
+    "src/lib/server/office/voice-actions.js",
+    "src/lib/server/office/social-publishers.js",
+    "src/lib/server/office/social-accounts.test.js",
+    "src/lib/server/office/brand-setup-actions.test.js",
+    "src/app/office/(private)/brand-setup.test.jsx"
+  ],
+  "source_hashes": {
+    "src/app/office/(private)/social-accounts/page.js": "cad4fd8e61806d5e5d66761f352277cf00fcd845a90b9f38c99fc545041c4608",
+    "src/app/office/(private)/voice/page.js": "ad8dc0c4529e4f8d8ab45bd31fecabfb52021e73b7600d57a68b7a03e335cb0a",
+    "src/lib/server/office/social-accounts.js": "451953ec29ab5ae853e9067317573c8307cd57f9c0ee40260d4f4c03582f25a5",
+    "src/lib/server/office/voice-actions.js": "30d0d707606f2c0327ed6a3874651345ec433f95cd5a003e72a579dd9709e6d1",
+    "src/lib/server/office/social-publishers.js": "a365a2fedbc17b9d1c2cedc929c0bb0648e353f6e60364852e9f374aa4b2441a",
+    "src/lib/server/office/social-accounts.test.js": "fc8720c238d0f4a29a4057274ee9910d2b4f661553013c2439b5d6a782889646",
+    "src/lib/server/office/brand-setup-actions.test.js": "ea64c35450530253415b8c57d509cc790c6b7abc81fbc50fb00c4c880c4bce2f",
+    "src/app/office/(private)/brand-setup.test.jsx": "aa2a8a783c2f0d831c9f50b597822e9b3103bc19bd0b626891326cd7e6036e98"
+  },
+  "repairs": [
+    "Schema-compatible company_page/personal_profile form types; compatibility mapping for old organization/person forms.",
+    "Per-checkbox presence markers persist Off without changing unspecified flags. New accounts explicitly write-disabled.",
+    "Review-only wording has no approval evidence. Body/label/example edits lose approval unless explicitly approved again; both new and edit forms default to review-only. Blank body edits rejected.",
+    "Voice/account/config query failures show unavailable and hide mutation forms instead of showing false empty/off setup.",
+    "Manual account and item flags block the provider boundary even if other switches are on in synthetic tests."
+  ],
+  "tests": {
+    "old_code": {
+      "failed": 14,
+      "passed": 2,
+      "cases": 16,
+      "note": "Corrected render harness; later added disconnected-draft and repeated-approval checks."
+    },
+    "focused_passed": 30,
+    "frontend_passed": 859,
+    "frontend_files": 112,
+    "edge_passed": 299,
+    "edge_failed": 0,
+    "edge_types": "passed",
+    "typecheck": "passed",
+    "lint_errors": 0,
+    "existing_image_warning": 1,
+    "audit_vulnerabilities": 0,
+    "production_build": "Exact final eight-file source/test version passed",
+    "notes": [
+      "Initial JSX harness needed an Office UI mock; corrected before old-code comparison.",
+      "First SQL fixture omitted required audience/UTM data. Replaced with the exact payload captured from the server action; final rollback check passed.",
+      "Final default-worker suite passed 857 tests but timed out in two unchanged booking/reporting tests under host load. Full suite then passed all 859 with --maxWorkers=2; no unrelated production code or test timeout changed.",
+      "npm check lint/types passed; advisory DNS needed separate network-enabled audit. Initial build needed existing Google Fonts network access."
+    ],
+    "frontend_command": "npm test -- --maxWorkers=2"
+  },
+  "connected_proof": {
+    "method": "Installed production database within rollback transaction; no data committed",
+    "exact_tested_server_action_payload": true,
+    "draft_destination": "disconnected, manual-only, write-disabled, no credentials",
+    "voice": "disabled and unapproved",
+    "draft": "unapproved draft; no scheduled/public post",
+    "publishing_attempts_added": 0,
+    "after": {
+      "accounts": 0,
+      "voice_entries": 0,
+      "distribution_items": 19
+    },
+    "evidence": [
+      "connected-rollback.sql",
+      "connected-rollback.json"
+    ]
+  },
+  "live_browser": {
+    "voice_page_loaded": true,
+    "account_page_loaded": true,
+    "social_desk_loaded": true,
+    "all_load_alerts": 0,
+    "observed_original_defects": true,
+    "changed_forms_live_verified": false,
+    "screenshot": "Ignored local output/live-switches-off.jpg only; no private Office screenshot committed"
+  },
+  "setup_plan": {
+    "file": "review-only-brand-plan.json",
+    "starter_entries": 5,
+    "saved_or_approved": false,
+    "account_connected": false
+  },
+  "controls": {
+    "hash_before": "4617c509402c783d6e8874929f128cfb",
+    "hash_after": "4617c509402c783d6e8874929f128cfb",
+    "social_generator": false,
+    "social_master": false,
+    "outbound": "off",
+    "reddit": "off",
+    "ad_writes": "off",
+    "stripe": "simulated; no Stripe calls",
+    "external_messages_or_posts": 0,
+    "credentials_added": 0,
+    "schedule_or_permission_changes": 0,
+    "gameplay_host_changes": false
+  },
+  "limits": [
+    "Eight source/test files await owner publication approval and changed-form live verification.",
+    "No real wording is approved and no real social destination/account is confirmed or connected. Proposed starter wording is for review only.",
+    "Automatic generation remains Off; manual draft-save proof does not certify a live automatic generation cycle.",
+    "Only the existing LinkedIn automatic adapter exists; other automatic adapters and real public delivery remain unfinished/unverified.",
+    "No persistent QA data or provider authentication was created; connected proof was rollback-only."
+  ],
+  "readiness": "M16/M17 remain Setup/approval missing; overall module counts unchanged."
+}
