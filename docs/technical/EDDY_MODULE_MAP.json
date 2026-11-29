@@ -27,12 +27,12 @@
         }
       ],
       "assessment_date": "2026-11-22",
-      "assessment_details": "Public pages, offers and prices passed the earlier website checks; homepage responds today. Remaining limit: Some local page changes remain unpublished.",
+      "assessment_details": "Public pages and offers remain working in the tested scope. November 28: corrected comparison is published and verified in Chrome and by HTTP, with dated sources, readable labels and existing-page links. Separate About/FAQ/navigation/metadata edits remain unpublished.",
       "readiness_class": "Working in tested scope",
       "operating_state": "Live website",
       "next_action": "Keep public-page checks with each website release.",
-      "assessment_as_of": "2026-11-27",
-      "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json"
+      "assessment_as_of": "2026-11-28",
+      "reassessment_evidence": "docs/tracking/evidence/2026-11-28-comparison-history-publication/verification.json"
     },
     {
       "id": "M02",
@@ -183,12 +183,12 @@
         }
       ],
       "assessment_date": "2026-11-22",
-      "assessment_details": "Owner generated and saved campaign drafts; approval-version checks work. Remaining limit: An approved running acquisition campaign has not been proven.",
+      "assessment_details": "Owner campaign drafting/version guards retain their earlier evidence. November 28: live QA rejection saved once with exactly one attributed history record and no email. Saved-review/history-failure branches pass automated tests; the warning display was checked live without inducing a failure. A running acquisition campaign remains unproven and sending remains off.",
       "readiness_class": "Working in tested scope",
       "operating_state": "Owner review; campaign paused",
       "next_action": "Keep campaigns unapproved/off until controlled readiness checks pass.",
-      "assessment_as_of": "2026-11-27",
-      "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json"
+      "assessment_as_of": "2026-11-28",
+      "reassessment_evidence": "docs/tracking/evidence/2026-11-28-comparison-history-publication/verification.json"
     },
     {
       "id": "M07",

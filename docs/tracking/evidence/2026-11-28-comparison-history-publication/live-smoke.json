@@ -1,0 +1,51 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/vs/hooray-teams",
+    "status": 200,
+    "location": null,
+    "dated_sources": true,
+    "readable_unknown": true,
+    "unpublished_about_link": false
+  },
+  {
+    "path": "/pricing",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/why-teamtastic",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/about",
+    "status": 404,
+    "location": null
+  },
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "location": null,
+    "comparison_listed": true
+  },
+  {
+    "path": "/office/campaigns",
+    "status": 307,
+    "location": "/office/login"
+  },
+  {
+    "path": "/api/bookings/config",
+    "status": 200,
+    "location": null,
+    "ready": true
+  },
+  {
+    "path": "retired authorization helper",
+    "status": 404
+  }
+]

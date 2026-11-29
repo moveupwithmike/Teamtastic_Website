@@ -1,5 +1,5 @@
 {
-  "state": "Prepared for approved publication; live verification pending",
+  "state": "Published and live verified",
   "preserved_fix_commit": "ed8c5667eddfe7f09dd2c3ced3545e67a7508dc9",
   "release_branch": "release/website-comparison-history-20261128",
   "website_tests": 817,
@@ -19,5 +19,30 @@
   ],
   "live_controls_before_hash": "4617c509402c783d6e8874929f128cfb",
   "stripe": "No Stripe operation; simulations only",
-  "gameplay_host": "unchanged"
+  "gameplay_host": "unchanged",
+  "production_commit": "d250bc689ac0952992140727e21bef69bf413a32",
+  "deployment": "dpl_A8scXp9BoTekAHb2EcADLQFWtkJW",
+  "deployment_state": "READY",
+  "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/7",
+  "required_checks": "All three passed before merge",
+  "live_comparison": "Browser and HTTP proof: dated sources, readable text, unknowns explicit, working existing links, no horizontal page overflow at checked desktop width",
+  "live_review": "Signed-in owner rejected one suppressed QA draft; one completed audit record and no message",
+  "live_warning": "Warning displayed using a test result URL; no real audit failure or production outage induced",
+  "failure_logic": "23 release-targeted regressions and the full automated suite cover database/transport history failures",
+  "qa_cleanup": "Complete: zero QA campaign, prospect, draft, task, audit or message rows remain",
+  "operating_config_hash_unchanged": "4617c509402c783d6e8874929f128cfb",
+  "private_office_screenshot": "Kept outside Git; available in local publication audit folder",
+  "limits": [
+    "Live save proof uses rejection only; approval and failure mechanics retain mocked regression evidence",
+    "No real sending, acquisition cycle, Stripe transaction, gameplay or host verification",
+    "Other biography/FAQ/navigation/metadata/evidence-default edits remain preserved and unpublished"
+  ],
+  "source_hashes": {
+    "src/app/office/(private)/campaigns/page.js": "4e66d3d94f127054e16929945ad6d5cb56ead8d3d02888cba66199585c180ecd",
+    "src/app/office/(private)/campaigns/sales-actions.js": "5824d97084d97be29c83b506f66ce7dbccba8ae3ac676bbd1fa87e0accf05c0b",
+    "src/app/vs/hooray-teams/page.js": "4c519ef5d33bd58d31f332595edb38e221ce64146416e1ec6ac805266f0aa3ce",
+    "src/app/sitemap.js": "45bbc796724d5f93d2a6665d92406fc1077e08de6255d3b9dac8599a3c8f3604",
+    "src/components/Footer.js": "8dc681f85b1b36b451375d6d40005164ab91b3bf5f6ba70bd51d2e9cae587237",
+    "src/lib/server/office/shared.js": "608975158750d0b585bbdfb184f43975166cfcf2b4bebe015405009864622732"
+  }
 }

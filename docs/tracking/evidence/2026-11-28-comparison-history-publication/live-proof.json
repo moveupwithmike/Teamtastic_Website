@@ -1,0 +1,70 @@
+{
+  "controls_before": {
+    "config_hash": "4617c509402c783d6e8874929f128cfb",
+    "outbound_mode": "off",
+    "prospecting_enabled": false,
+    "nurture_enabled": false,
+    "sequence_followups_enabled": false,
+    "phase4_email_enabled": false,
+    "proposal_email_enabled": false,
+    "advertising_master_enabled": false,
+    "advertising_safety_monitor_enabled": false,
+    "google_ads_write_enabled": false,
+    "meta_ads_write_enabled": false,
+    "organic_reddit_commercial_approval_confirmed": false,
+    "social_master_enabled": false,
+    "linkedin_write_enabled": false,
+    "facebook_write_enabled": false,
+    "instagram_write_enabled": false,
+    "x_write_enabled": false
+  },
+  "controls_after": {
+    "config_hash": "4617c509402c783d6e8874929f128cfb",
+    "outbound_mode": "off",
+    "prospecting_enabled": false,
+    "nurture_enabled": false,
+    "sequence_followups_enabled": false,
+    "phase4_email_enabled": false,
+    "proposal_email_enabled": false,
+    "advertising_master_enabled": false,
+    "advertising_safety_monitor_enabled": false,
+    "google_ads_write_enabled": false,
+    "meta_ads_write_enabled": false,
+    "organic_reddit_commercial_approval_confirmed": false,
+    "social_master_enabled": false,
+    "linkedin_write_enabled": false,
+    "facebook_write_enabled": false,
+    "instagram_write_enabled": false,
+    "x_write_enabled": false
+  },
+  "qa_setup": {
+    "qa_fixture": {
+      "draft": "e3024495-fe35-423c-b56b-2aa2898c0686",
+      "campaign": "58dfcdb2-7d9c-42e6-81f8-f9e6fff6a17d",
+      "messages": 0,
+      "prospect": "deda374c-467f-4f1e-bf08-b5436383d92e",
+      "draft_status": "review",
+      "campaign_paused": true,
+      "prospect_suppressed": true
+    }
+  },
+  "qa_proof": {
+    "live_qa_review_proof": {
+      "messages": 0,
+      "suppressed": true,
+      "draft_status": "rejected",
+      "campaign_paused": true,
+      "history_entries": 1
+    }
+  },
+  "qa_cleanup": {
+    "qa_cleanup": {
+      "audit": 0,
+      "tasks": 0,
+      "drafts": 0,
+      "messages": 0,
+      "campaigns": 0,
+      "prospects": 0
+    }
+  }
+}

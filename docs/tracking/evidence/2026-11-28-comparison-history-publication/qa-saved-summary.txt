@@ -1,0 +1,5 @@
+		264 text Your outreach review was saved. This action did not send an email.
+		78 heading EDDY QA publication 58dfcdb2-7d9c-42e6-81f8-f9e6fff6a17d · Off, Value: 2
+			79 text EDDY QA publication 58dfcdb2-7d9c-42e6-81f8-f9e6fff6a17d · Off
+			120 text field (settable) Campaign name, Value: EDDY QA publication 58dfcdb2-7d9c-42e6-81f8-f9e6fff6a17d
+			246 text ·  Stopped: suppressed Next action:  No open task No current, reviewed buying or company-activity evidence. Personalization will use company and role fit only. Created  Nov 28, 2026, 10:18 PM  · last contact  —  · last reply  — [EDDY QA] Internal review only  ·  rejected  ·  Nov 28, 2026, 10:18 PM
