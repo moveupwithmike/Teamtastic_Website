@@ -1,0 +1,48 @@
+{
+  "about": {
+    "activeAbout": "About Michael",
+    "canonical": "https://teamtastic.events/about",
+    "portrait": [
+      {
+        "loaded": true
+      }
+    ],
+    "title": "Meet Michael, Founder & Master Emcee | Teamtastic"
+  },
+  "sizes": [
+    {
+      "height": 844,
+      "overflow": false,
+      "width": 320
+    },
+    {
+      "height": 1024,
+      "overflow": false,
+      "width": 768
+    },
+    {
+      "height": 900,
+      "overflow": false,
+      "width": 1280
+    },
+    {
+      "height": 375,
+      "overflow": false,
+      "width": 640
+    }
+  ],
+  "escape": {
+    "collapsed": true,
+    "focus": "Toggle Menu"
+  },
+  "quote": {
+    "quizHeading": "Find Your Perfect Event\n\nTake our 60-second virtual social planner quiz to receive a customized game",
+    "url": "https://www.teamtastic.events/#quiz"
+  },
+  "faq": {
+    "count": 6,
+    "keyboardOpen": true,
+    "matches": true
+  },
+  "selectionClosesMenu": true
+}

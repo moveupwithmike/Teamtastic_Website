@@ -32,12 +32,12 @@
       "name": "Public website and offers",
       "plain_english": "Explains Teamtastic, shows packages and prices, and helps visitors decide what to book.",
       "status": "Working",
-      "current_findings": "Public pages and offers remain working in the tested scope. November 28: corrected comparison is published and verified in Chrome and by HTTP, with dated sources, readable labels and existing-page links. Separate About/FAQ/navigation/metadata edits remain unpublished.",
+      "current_findings": "Public pages and offers remain working in tested scope. November 28: corrected comparison, About Michael, six visible FAQs and responsive navigation are published and live verified. Portrait, canonical metadata, quote/footer links, keyboard FAQ/menu behavior, four responsive viewports and sitemap discovery passed. Unverified company LinkedIn Organization.sameAs metadata remains excluded; pre-existing marketing claims outside the selected edits are not re-audited.",
       "readiness_class": "Working in tested scope",
       "operating_state": "Live website",
       "next_action": "Keep public-page checks with each website release.",
       "assessment_as_of": "2026-11-28",
-      "reassessment_evidence": "docs/tracking/evidence/2026-11-28-comparison-history-publication/verification.json"
+      "reassessment_evidence": "docs/tracking/evidence/2026-11-28-about-faq-navigation/verification.json"
     },
     {
       "id": "M02",
@@ -6761,8 +6761,8 @@
         "id": "M01",
         "readiness": "Working in tested scope",
         "mode": "Live website",
-        "works": "Public pages, offers and prices passed the earlier website checks; homepage responds today.",
-        "remaining": "Some local page changes remain unpublished.",
+        "works": "Published comparison, About Michael, visible FAQs and responsive Website navigation passed recorded live browser and HTTP checks.",
+        "remaining": "Unverified company LinkedIn Organization.sameAs edit remains held. No new end-to-end acquisition, real payment or gameplay certification.",
         "next": "Keep public-page checks with each website release."
       },
       {
@@ -10686,12 +10686,36 @@
   },
   "unpublished_about_faq_navigation": {
     "date": "2026-11-28",
-    "state": "Fixed and tested locally; not published",
+    "state": "Published and verified live; historical key retained",
     "branch": "draft/about-faq-navigation-20261128",
     "affected_modules": [
       "M01"
     ],
     "evidence": "docs/tracking/evidence/2026-11-28-about-faq-navigation/verification.json",
-    "live_readiness_ratings_changed": false
+    "live_readiness_ratings_changed": false,
+    "publication": {
+      "state": "Published and verified live",
+      "owner_approval": "Publish tested About Michael, FAQ and navigation edits",
+      "source_commit": "bd4cd28d81b55dbcaa14d90cae903e0687894cfb",
+      "merge_commit": "bc684de0495a63bc14cf018368d502402af8b05f",
+      "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/9",
+      "deployment": "dpl_Arugi7Je9AXhmaK9bj7bGMpAC6qS",
+      "deployment_state": "READY",
+      "live_alias_verified": true,
+      "verified_at": "2026-11-29T04:21:19.752219+00:00",
+      "required_checks": [
+        "check",
+        "database-regression",
+        "edge-functions-typecheck"
+      ],
+      "config_hash_before": "4617c509402c783d6e8874929f128cfb",
+      "config_hash_after": "4617c509402c783d6e8874929f128cfb",
+      "live_http": "live-http.json",
+      "live_browser": "live-browser.json",
+      "stripe": "Simulated; no provider/payment call",
+      "outbound_reddit_ad_writes": "Off; no controls changed",
+      "scope": "Public Website only; no gameplay or Host changes",
+      "remaining": "Unverified company LinkedIn Organization.sameAs edit remains excluded. Other pre-existing marketing claims outside this release were not re-audited."
+    }
   }
 }

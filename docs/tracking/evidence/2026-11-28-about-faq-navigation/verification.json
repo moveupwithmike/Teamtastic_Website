@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "branch": "draft/about-faq-navigation-20261128",
   "base_commit": "f2328dd007bf003611b2ae7e72fcecd0ccb4f462",
-  "state": "Fixed and tested locally; not published",
+  "state": "Published and verified live",
   "frontend_tests": {
     "passed": 833,
     "files": 110
@@ -56,10 +56,10 @@
   ],
   "operating_controls": "No live controls changed. No form submitted, email sent, payment, Reddit request or advertising write. Stripe route tests use their existing simulations. No live credentials were copied into the preview worktree.",
   "limits": [
-    "Biography teaching/DJ story is retained from the preserved draft; owner wording review remains before publication",
-    "Personal LinkedIn link attributes tested; external profile availability not independently verified",
-    "No gameplay/free-tier capacity or live-host availability certification",
-    "No push, PR, merge to main or deployment performed"
+    "Owner approved retained teaching/DJ biography wording for publication.",
+    "Personal LinkedIn availability and all pre-existing marketing claims outside this release are not certified.",
+    "No gameplay/free-tier capacity or live-host availability certification.",
+    "No inquiry submission, email, payment, Reddit or advertising write occurred during live verification."
   ],
   "source_hashes": {
     "src/app/about/page.js": "fc3da6278cf0abefd948fc7b3999d20538acf1eed177044016c741d8bf59411b",
@@ -68,5 +68,29 @@
     "src/components/Navbar.js": "2c3de61a4385ee867a6434a8b77324913db1c39156b07be68d0feb3ca7f41154",
     "src/components/Footer.js": "9866d995f173971e012d174505d9f22f92be3f13a15c857fe7eb75c4ad432fad",
     "vitest.config.mjs": "46aa4a6eb93cb84cd017fec7bfff59020684cd555a53f58f8d61b0ee388e320a"
+  },
+  "publication": {
+    "state": "Published and verified live",
+    "owner_approval": "Publish tested About Michael, FAQ and navigation edits",
+    "source_commit": "bd4cd28d81b55dbcaa14d90cae903e0687894cfb",
+    "merge_commit": "bc684de0495a63bc14cf018368d502402af8b05f",
+    "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/9",
+    "deployment": "dpl_Arugi7Je9AXhmaK9bj7bGMpAC6qS",
+    "deployment_state": "READY",
+    "live_alias_verified": true,
+    "verified_at": "2026-11-29T04:21:19.752219+00:00",
+    "required_checks": [
+      "check",
+      "database-regression",
+      "edge-functions-typecheck"
+    ],
+    "config_hash_before": "4617c509402c783d6e8874929f128cfb",
+    "config_hash_after": "4617c509402c783d6e8874929f128cfb",
+    "live_http": "live-http.json",
+    "live_browser": "live-browser.json",
+    "stripe": "Simulated; no provider/payment call",
+    "outbound_reddit_ad_writes": "Off; no controls changed",
+    "scope": "Public Website only; no gameplay or Host changes",
+    "remaining": "Unverified company LinkedIn Organization.sameAs edit remains excluded. Other pre-existing marketing claims outside this release were not re-audited."
   }
 }

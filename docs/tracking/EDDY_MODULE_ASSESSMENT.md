@@ -1,8 +1,8 @@
 # Eddy module assessment
 
-## About, FAQ and navigation draft — November 28, 2026
+## About, FAQ and navigation publication — November 28, 2026
 
-These remaining public-page edits are fixed and tested on a local branch, with 833 Website tests, 16 focused cases and responsive browser proof. They are not published. Live M01 ratings and all operating controls remain unchanged; the biography remains for owner wording review. [Draft proof and limitations](evidence/2026-11-28-about-faq-navigation/verification.json).
+The approved About Michael, FAQ and navigation edits are published through PR #9, with production READY and live browser/HTTP verification passed. The portrait, quote/footer links, six FAQ/schema answers, keyboard menu/disclosure and four responsive sizes work. All required CI passed; the tested source has 833 Website tests and 299 backend tests. M01 remains Working in tested scope; overall readiness totals are unchanged. Unverified company LinkedIn metadata remains held. Stripe simulated; outbound, Reddit and ad writes off; gameplay/Host untouched. [Publication proof and limitations](evidence/2026-11-28-about-faq-navigation/verification.json).
 
 ## Comparison and campaign-history publication — November 28, 2026
 
@@ -124,7 +124,7 @@ This reassessment combines the recorded tests with fresh read-only code-inventor
 
 | Module / plain-English purpose | Readiness | Operating state | What works; remaining limit |
 |---|---|---|---|
-| M01 Public website and offers — Explains Teamtastic, shows offers and helps visitors decide what to book. | Working in tested scope | Live website | Corrected comparison published and verified November 28: dated sources, readable labels and existing-page links. **Remaining:** Other preserved About/FAQ/navigation/metadata edits are unpublished. |
+| M01 Public website and offers — Explains Teamtastic, shows offers and helps visitors decide what to book. | Working in tested scope | Live website | Corrected comparison published and verified November 28: dated sources, readable labels and existing-page links. About Michael, FAQ and responsive navigation also published/live verified. **Remaining:** Unverified company LinkedIn metadata is held; other pre-existing claims outside this release are not re-audited. |
 | M02 Game catalogue, quiz and demo — Shows available games and helps visitors choose an experience. | Working in tested scope | Live website | Catalogue, quiz and recommendations work in recorded tests. **Remaining:** Playing the separate games is outside this assessment. |
 | M03 Family and private events — Provides the separate enquiry journey for birthdays, family gatherings and private celebrations. | Working in tested scope | Live enquiries | Family/private-event capture, autofill, dates and safe retries were repaired and tested. **Remaining:** Optional competitor research remains off. |
 | M04 Inquiry capture and notifications — Saves a visitor’s enquiry, checks the information, sends the initial response, and alerts the business. | Working in tested scope | Inbound replies/notices enabled | Actual inquiry route mapping/deduplication passed in connected simulation. Real rollback inquiry-to-CRM/outbox path retained QA isolation; preferences flowed to client request. **Remaining:** No new live public submission or notification delivery; external sending remained off. |
