@@ -1,0 +1,11 @@
+(node:88281) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /private/tmp/eddy-preserved-fixes-20261128
+
+
+ Test Files  4 passed (4)
+      Tests  22 passed (22)
+   Start at  21:04:06
+   Duration  1.36s (transform 339ms, setup 820ms, import 412ms, tests 238ms, environment 801ms)
+

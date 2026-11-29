@@ -44,3 +44,11 @@
 ### November 22, 2026: dependency cleanup
 
 The unused `jimp` production dependency was removed after confirming no active source imports it. Vitest and its coverage package are pinned to patched 4.1.12; advisory fixes stay within existing dependency ranges. The resulting audit reports zero vulnerabilities. Next remains on the previously deployed 16.4.6. The Website-only release preserves the hash-verified live source and changes only package files and the disconnected social-account creation fix. No host/game deployment is included.
+
+
+### November 28, 2026: unpublished comparison correction
+
+The preserved branch's `/vs/hooray-teams` page now uses dated, linked pricing evidence and labels unverified competitor features “Check with provider.” It no longer asserts absent public prices, a mandatory callback wait, absent previews or verified gameplay capacity. Every feature cell has readable text and table headers have explicit scope. This correction is tested locally and remains unpublished; see the Website Git reconciliation report.
+
+
+The owner-approved scoped release excludes the separate About/FAQ/navigation work. Comparison links use the existing `/why-teamtastic` route, the unpublished named-host row is omitted, and only comparison discovery is added to the footer/sitemap. See the November 28 publication section of the Git reconciliation report for final live verification.

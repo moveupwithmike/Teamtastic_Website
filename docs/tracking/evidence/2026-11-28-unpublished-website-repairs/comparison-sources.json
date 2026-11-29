@@ -1,0 +1,39 @@
+{
+  "checked_on": "2026-11-28",
+  "provider_source": "https://www.hoorayteams.com/pricing/",
+  "teamtastic_sources": [
+    "src/lib/pricing.js",
+    "src/components/Pricing.js",
+    "src/app/about/page.js"
+  ],
+  "facts": [
+    {
+      "claim": "Both providers publish starting prices",
+      "evidence": "Provider pricing page and Teamtastic pricing source"
+    },
+    {
+      "claim": "Hooray Teams group pricing starts at USD 249 for 1\u201320 attendees; per-person options start at USD 25",
+      "evidence": "Provider pricing page"
+    },
+    {
+      "claim": "Hooray Teams describes an instant online quote process and event personalization",
+      "evidence": "Provider pricing page, Pricing Made Easy"
+    },
+    {
+      "claim": "Teamtastic hosted tier uses a quote request; free self-service tier is advertised for up to ten players",
+      "evidence": "Website pricing source; gameplay behavior not tested"
+    }
+  ],
+  "unknown": [
+    "Hooray Teams free tier or previews",
+    "Hooray Teams guarantee of a particular host"
+  ],
+  "removed_claims": [
+    "No upfront Hooray Teams pricing",
+    "Mandatory 24-hour wait",
+    "No competitor free preview",
+    "Same named host every time",
+    "Tested capacity above 200 players"
+  ],
+  "capacity_scope": "No gameplay or capacity verification; no such claim remains in the comparison"
+}

@@ -2,6 +2,7 @@
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { audit } from "@/lib/server/office/shared";
 import { getOfficeDb } from "@/lib/server/office-auth";
 import { zonedWallTimeToUtc } from "@/lib/server/booking-time";
 import { hashKey, rateLimited } from "@/lib/server/rate-limit";
@@ -15,11 +16,12 @@ function easternInput(value) {
   return zonedWallTimeToUtc(parts[0], parts[1], "America/New_York").toISOString();
 }
 
-function finish(id, ok) {
+function finish(id, ok, { review = false, historyRecorded = true } = {}) {
   revalidatePath("/office/campaigns");
   revalidatePath("/office/roi");
   revalidatePath("/office");
-  const query = new URLSearchParams({ id: isCampaignId(id) ? id : "", [ok ? "result" : "error"]: ok ? "workspace_saved" : "workspace_blocked" });
+  const query = new URLSearchParams({ id: isCampaignId(id) ? id : "", [ok ? "result" : "error"]: ok ? (review ? "outreach_review_saved" : "workspace_saved") : "workspace_blocked" });
+  if (!historyRecorded) query.set("warning", "review_history_unavailable");
   redirect(`/office/campaigns?${query}`);
 }
 
@@ -114,14 +116,23 @@ export async function reviewSalesCampaignOutreach(form) {
   const draftId = form.get("draft_id");
   const decision = String(form.get("decision"));
   let ok = false;
+  let historyRecorded = true;
   if (isCampaignId(id) && isCampaignId(draftId) && ["approve", "reject"].includes(decision)) {
-    const { data: draft, error } = await db.from("outreach_drafts").select("id").eq("id", draftId).eq("campaign_id", id).in("status", ["review", "draft"]).maybeSingle();
+    const { data: draft, error } = await db.from("outreach_drafts").select("id,prospect_id").eq("id", draftId).eq("campaign_id", id).in("status", ["review", "draft"]).maybeSingle();
     if (!error && draft) {
       const result = await db.rpc("review_campaign_outreach", { p_id: draftId, p_decision: decision, p_subject: String(form.get("subject") || "").trim().slice(0, 300),
         p_body: String(form.get("body_text") || "").trim().slice(0, 10000), p_notes: String(form.get("notes") || "").slice(0, 1000), p_actor: user.email });
       ok = !result.error && result.data?.reviewed === true;
+      // The review RPC is already settled. A separate history failure must
+      // not turn a saved approval/rejection into a generic save failure.
+      try {
+        const receipt = await audit("review_outreach_draft", user, { draft_id: draftId, campaign_id: id, decision }, draft.prospect_id, ok ? "completed" : "failed", ok ? null : "campaign_review_blocked");
+        historyRecorded = receipt?.recorded === true;
+      } catch {
+        historyRecorded = false;
+      }
     }
   }
   revalidatePath("/office");
-  finish(id, ok);
+  finish(id, ok, { review: true, historyRecorded });
 }

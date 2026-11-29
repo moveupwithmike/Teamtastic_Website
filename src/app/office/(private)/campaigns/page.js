@@ -103,6 +103,8 @@ export default async function CampaignsPage({ searchParams }) {
       {error && <p role="alert" className="rounded-lg border border-amber-400/40 p-3 text-amber-200">{error}</p>}
       {query.result === "connections_queued" && <p role="status" className="text-slate-200">Connection checks started. Refresh this campaign in about a minute for the results.</p>}
       {query.result === "workspace_saved" && <p role="status" className="text-emerald-200">Saved. Outreach drafts still require review before sending.</p>}
+      {query.result === "outreach_review_saved" && <p role="status" className="text-emerald-200">Your outreach review was saved. This action did not send an email.</p>}
+      {query.warning === "review_history_unavailable" && <p role="alert" className="rounded-lg border border-amber-400/40 p-3 text-amber-200">{query.result === "outreach_review_saved" ? "The review history entry could not be recorded. Your review remains saved; do not submit it again just to repair history." : "The review history entry could not be recorded either. Check the current draft before trying again."}</p>}
       {query.result === "drafted" && <p role="status" className="text-emerald-200">Campaign drafted. Review and edit the assets below.</p>}
       {query.result === "approved" && <p role="status" className="text-emerald-200">Campaign approved. The assets and tracked links are ready to use.</p>}
       {query.result === "already_reviewed" && <p role="status" className="text-amber-200">This campaign was already reviewed. The saved version is shown below.</p>}

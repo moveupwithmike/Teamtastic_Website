@@ -1,0 +1,23 @@
+{
+  "state": "Prepared for approved publication; live verification pending",
+  "preserved_fix_commit": "ed8c5667eddfe7f09dd2c3ced3545e67a7508dc9",
+  "release_branch": "release/website-comparison-history-20261128",
+  "website_tests": 817,
+  "website_test_files": 106,
+  "active_edge_tests": 299,
+  "lint": "0 errors; 1 existing image warning",
+  "typecheck": "passed",
+  "build": "passed local webpack",
+  "audit_vulnerabilities": 0,
+  "excluded": [
+    "retired authorization helper and test",
+    "About biography",
+    "homepage FAQs",
+    "LinkedIn metadata",
+    "About navigation",
+    "campaign evidence default"
+  ],
+  "live_controls_before_hash": "4617c509402c783d6e8874929f128cfb",
+  "stripe": "No Stripe operation; simulations only",
+  "gameplay_host": "unchanged"
+}
