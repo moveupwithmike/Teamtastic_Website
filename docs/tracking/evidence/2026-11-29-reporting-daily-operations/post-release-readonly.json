@@ -1,0 +1,32 @@
+{
+  "controls": {
+    "reddit": false,
+    "social": false,
+    "nurture": false,
+    "outbound": "off",
+    "ad_master": false,
+    "followups": false,
+    "ad_monitor": false,
+    "meta_writes": false,
+    "prospecting": false,
+    "reply_sender": false,
+    "google_writes": false,
+    "proposal_sender": false
+  },
+  "qa_tasks": 0,
+  "checked_at": "2026-11-29T16:48:28.650999+00:00",
+  "config_hash": "4617c509402c783d6e8874929f128cfb",
+  "roi_summary": {
+    "roas": null,
+    "leads": 4,
+    "revenue": 0,
+    "deposits": 0,
+    "visitors": 1073,
+    "spend_cents": 0,
+    "waste_flags": 31,
+    "proposals_sent": 0,
+    "discovery_calls": 0,
+    "qualified_leads": 2
+  },
+  "queue_actions": 24
+}

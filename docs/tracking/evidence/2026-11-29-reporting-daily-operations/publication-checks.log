@@ -1,0 +1,5 @@
+Vercel	pass	0	https://vercel.com/accendo/teamtastic-website/9QFq3SrFHmfem49LurCMqREC85iv	Deployment has completed
+Vercel Preview Comments	pass	0	https://vercel.com/github	
+check	pass	2m1s	https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/46285611899/job/141417431623	
+database-regression	pass	52s	https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/46285611899/job/141417431829	
+edge-functions-typecheck	pass	57s	https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/46285611899/job/141417431807	

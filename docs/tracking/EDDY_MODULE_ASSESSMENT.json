@@ -301,11 +301,11 @@
       "id": "M20",
       "name": "Marketing costs and return",
       "plain_english": "Combines campaign activity, costs and revenue to show what marketing produces.",
-      "status": "Partial",
-      "current_findings": "November 29 scheduled Search Console, Analytics, Google Ads and Meta snapshots are error-free. Live ROI page loaded. Missing/malformed ROI responses reproduced misleading zeros; shared validation and explicit unavailable states are repaired locally. Remaining: Six source/test files await publication approval and live verification; actual advertising ROI still needs business evidence.",
-      "readiness_class": "Partial",
-      "operating_state": "ROI/report imports live; display fix unpublished",
-      "next_action": "Publish the tested reporting display fixes after approval, then verify valid/empty/error report states live.",
+      "status": "Working",
+      "current_findings": "Published missing/malformed ROI protection and Analytics/Meta account-bound freshness labels. All four cards show Read-only verified live; ROI values matched the concurrent database summary. Valid zero revenue and unknown ROAS are retained. Remaining: Actual campaign costs, currency/outcome attribution and business ROI remain unverified. Error branches passed controlled tests; no live outage was induced.",
+      "readiness_class": "Working in tested scope",
+      "operating_state": "Reporting/calculations live",
+      "next_action": "Retain freshness/error checks and verify real cost/outcome attribution before claiming ROI.",
       "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
@@ -663,11 +663,11 @@
       "id": "M44",
       "name": "Owner dashboards and daily summaries",
       "plain_english": "Shows the business\u2019s current position, recent activity and daily sales briefing.",
-      "status": "Partial",
-      "current_findings": "Live owner dashboard, My work, ROI and briefing history load. The 24-action November 29 report was accepted at 07:30 Eastern with provider_delivered evidence. Analytics/Meta cards now verify fresh account-bound evidence in the local fix; briefing wording distinguishes send acceptance from inbox placement. Remaining: Reporting cards and delivery wording remain unpublished. Owner confirmed November 29 inbox arrival; the separate Gmail connector search is not evidence of failed delivery.",
-      "readiness_class": "Partial",
-      "operating_state": "Office and daily report live; display fix unpublished",
-      "next_action": "Publish the tested display changes after approval; retain owner-confirmed inbox arrival without sending another email.",
+      "status": "Working",
+      "current_findings": "Approved reporting/daily-brief release is live. Owner Dashboard, My work, ROI and briefing history load without alerts. November 29 briefing includes 24 actions and provider-acceptance wording. Owner confirmed the scheduled report arrived; provider delivery evidence corroborates it. Remaining: This proves the recorded report and display scope; future email delivery and broader operator workflows remain separate checks.",
+      "readiness_class": "Working in tested scope",
+      "operating_state": "Office/reporting live; report receipt owner-confirmed",
+      "next_action": "Monitor permitted reporting and queue operations; retain recorded inbox confirmation without resending.",
       "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
@@ -6916,11 +6916,11 @@
       },
       {
         "id": "M20",
-        "readiness": "Partial",
-        "mode": "ROI/report imports live; display fix unpublished",
-        "works": "November 29 scheduled Search Console, Analytics, Google Ads and Meta snapshots are error-free. Live ROI page loaded. Missing/malformed ROI responses reproduced misleading zeros; shared validation and explicit unavailable states are repaired locally.",
-        "remaining": "Six source/test files await publication approval and live verification; actual advertising ROI still needs business evidence.",
-        "next": "Publish the tested reporting display fixes after approval, then verify valid/empty/error report states live."
+        "readiness": "Working in tested scope",
+        "mode": "Reporting/calculations live",
+        "works": "Published missing/malformed ROI protection and Analytics/Meta account-bound freshness labels. All four cards show Read-only verified live; ROI values matched the concurrent database summary. Valid zero revenue and unknown ROAS are retained.",
+        "remaining": "Actual campaign costs, currency/outcome attribution and business ROI remain unverified. Error branches passed controlled tests; no live outage was induced.",
+        "next": "Retain freshness/error checks and verify real cost/outcome attribution before claiming ROI."
       },
       {
         "id": "M21",
@@ -7108,11 +7108,11 @@
       },
       {
         "id": "M44",
-        "readiness": "Partial",
-        "mode": "Office and daily report live; display fix unpublished",
-        "works": "Live owner dashboard, My work, ROI and briefing history load. The 24-action November 29 report was accepted at 07:30 Eastern with provider_delivered evidence. Analytics/Meta cards now verify fresh account-bound evidence in the local fix; briefing wording distinguishes send acceptance from inbox placement.",
-        "remaining": "Reporting cards and delivery wording remain unpublished. Owner confirmed November 29 inbox arrival; the separate Gmail connector search is not evidence of failed delivery.",
-        "next": "Publish the tested display changes after approval; retain owner-confirmed inbox arrival without sending another email."
+        "readiness": "Working in tested scope",
+        "mode": "Office/reporting live; report receipt owner-confirmed",
+        "works": "Approved reporting/daily-brief release is live. Owner Dashboard, My work, ROI and briefing history load without alerts. November 29 briefing includes 24 actions and provider-acceptance wording. Owner confirmed the scheduled report arrived; provider delivery evidence corroborates it.",
+        "remaining": "This proves the recorded report and display scope; future email delivery and broader operator workflows remain separate checks.",
+        "next": "Monitor permitted reporting and queue operations; retain recorded inbox confirmation without resending."
       },
       {
         "id": "M45",
@@ -7164,10 +7164,10 @@
       }
     ],
     "readiness_counts": {
-      "Working in tested scope": 34,
+      "Working in tested scope": 36,
       "Tested; live cycle unverified": 6,
       "Setup/approval missing": 3,
-      "Partial": 6,
+      "Partial": 4,
       "Pending sign-off": 1
     },
     "checked_at": "2026-11-27T15:10:55.802301+00:00",
@@ -8576,17 +8576,6 @@
     "next_steps": [
       {
         "order": 1,
-        "action": "Publish the tested reporting/daily-brief display fixes after owner approval and verify them live; retain the owner-confirmed November 29 report-delivery evidence. Prior client recap recovery/link repairs are published and supersede the old pending recap step.",
-        "modules": [
-          "M20",
-          "M22",
-          "M44",
-          "M45"
-        ],
-        "boundary": "No outbound/ad/Reddit activation, real Stripe or gameplay/Host operation."
-      },
-      {
-        "order": 2,
         "action": "Draft repairs and test-data saving are complete. Owner must supply/approve real brand examples and securely configure the intended account; finish the required adapter before any public delivery.",
         "modules": [
           "M16",
@@ -8596,7 +8585,7 @@
         "boundary": "Keep public publishing off. Reddit stays off until commercial approval exists."
       },
       {
-        "order": 3,
+        "order": 2,
         "action": "Google and supported single-ad-set Meta safeguards now pass simulations. Review intended existing campaign mappings read-only; live permissions/spend-stop proof and unsupported budget layouts remain unverified. Observe the read-only reporting schedule; no ad-write activation.",
         "modules": [
           "M19",
@@ -8606,7 +8595,7 @@
         "boundary": "No advertising write/monitor activation under the present instruction."
       },
       {
-        "order": 4,
+        "order": 3,
         "action": "Run one documented combined website-to-client servicing journey after the remaining website/client fixes, using simulated payment and labelled completed-event/result fixtures.",
         "modules": [
           "M04",
@@ -8626,7 +8615,7 @@
         "boundary": "Only separately approved owned-inbox messages; no real Stripe, gameplay or Host activity."
       },
       {
-        "order": 5,
+        "order": 4,
         "action": "Refresh final evidence against the selected release, triage existing security advisories and obtain owner sign-off with explicit remaining limits.",
         "modules": [
           "M47",
@@ -10726,7 +10715,7 @@
     }
   },
   "reporting_daily_operations_2026_11_29": {
-    "status": "Live operations checked; display fixes tested locally, unpublished",
+    "status": "Published and verified live in recorded reporting/daily-operations scope",
     "branch": "fix/reporting-daily-ops-20261129",
     "evidence": "docs/tracking/evidence/2026-11-29-reporting-daily-operations/verification.json",
     "affected_modules": [
@@ -10738,7 +10727,34 @@
     ],
     "controls_unchanged": true,
     "qa_tasks_remaining": 0,
-    "publication_approval_pending": true,
-    "owner_report_arrival_confirmed": true
+    "publication_approval_pending": false,
+    "owner_report_arrival_confirmed": true,
+    "publication": {
+      "approved": true,
+      "source_commit": "14a0457167fea89c61e3a716dd7ca4ef1ded5d3c",
+      "merge_commit": "d6a2853d280b0d113d933185a043e45547db9b21",
+      "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/11",
+      "deployment": "dpl_CkTnaP6LPXeNL5RiwZMeq6pLRvNb",
+      "state": "READY",
+      "live_alias_matches": true,
+      "tested_source_hashes_match": true,
+      "required_checks": [
+        "check",
+        "database-regression",
+        "edge-functions-typecheck"
+      ],
+      "browser_evidence": "post-release-browser.json",
+      "database_evidence": "post-release-readonly.json",
+      "verified": [
+        "Analytics and Meta show Read-only verified from actual fresh matching reports",
+        "All four provider cards verified; ad controls locked",
+        "Live ROI values match concurrent database summary: 1073 visitors, 4 leads, 2 qualified, zero revenue/deposits and unknown ROAS",
+        "Work queue remains 24 with no load alerts",
+        "Briefing shows November 29 report and new acceptance/inbox wording"
+      ],
+      "failure_state_limit": "Malformed/missing/stale/wrong-account/provider/query error branches were tested in controlled rendering; no live database/provider outage or fake successful report was injected.",
+      "private_screenshot": "Ignored local output only; no Office screenshot committed to public repository",
+      "business_record_mutations": 0
+    }
   }
 }
