@@ -1,7 +1,7 @@
 {
   "date": "2026-11-29",
   "scope": "Step 3 read-only advertising setup and reporting review",
-  "state": "Read-only service fixes deployed/live verified; Website wording tested, publication pending",
+  "state": "Published; Website wording and read-only reports verified live",
   "source_hashes": {
     "src/app/office/(private)/command-center/page.js": "04c4d398649aab8042ffa4cb5b616deeb06af2a80626b03192ebbb65966b9e58",
     "src/app/office/(private)/roi/page.js": "8e50ee4dde67df23713503eedc394f9e2a7bf0cbf3ba97a1c31a6c91aaf137b4",
@@ -79,5 +79,38 @@
     "No positive provider cost or business ROI evidence; manual cost ledger is empty.",
     "Nonempty currency/invalid-metric/pagination/error branches retain controlled test proof; no production failure was induced."
   ],
-  "readiness": "M19 stays Partial; M20/M50 retain Working in tested scope with explicit provider/spend limits. Overall module counts unchanged."
+  "readiness": "M19 stays Partial; M20/M50 retain Working in tested scope with explicit provider/spend limits. Overall module counts unchanged.",
+  "publication": {
+    "pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/17",
+    "source_commit": "73486620ecc28ced855969b15bbc9331bec3a5a0",
+    "merge_commit": "8bb191575527969a349a9b65551d3f4cd878dc25",
+    "deployment": "dpl_HrDVJPvnaFZg3NiTzX3mFu8DKneq",
+    "state": "READY",
+    "live_alias_verified": true,
+    "required_pr_checks": "passed",
+    "all_source_hashes_match": true
+  },
+  "live_browser": {
+    "dashboard_loaded": true,
+    "new_safety_wording": true,
+    "advertising_locked": true,
+    "roi_loaded": true,
+    "ledger_provider_separation": true,
+    "empty_cost_ledger": true,
+    "roi_unavailable": false,
+    "actions": "Read-only page navigation only; no forms submitted or controls changed"
+  },
+  "post_publication": {
+    "config_hash": "4617c509402c783d6e8874929f128cfb",
+    "controls": 0,
+    "requests": 0,
+    "manual_cost_records": 0,
+    "readiness": "schedule_inactive",
+    "provider_reports": "Google and Meta reports successful, zero campaign rows, explicit activity-window coverage",
+    "service_versions_verified": {
+      "sync_marketing_performance": 29,
+      "check_website_provider_access": 14
+    },
+    "all_operating_controls_unchanged": true
+  }
 }
