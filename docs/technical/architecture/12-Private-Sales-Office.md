@@ -62,3 +62,11 @@ Live pre-release reads confirmed the November 29 reporting schedule and internal
 ### November 29 approved publication and live verification
 
 The six-file follow-up above is now published via PR #11, merge `d6a2853d280b0d113d933185a043e45547db9b21`, READY production `dpl_CkTnaP6LPXeNL5RiwZMeq6pLRvNb`. All four provider cards verify live; ROI totals agree with database results; My work retains 24 actions and briefing history shows the acceptance/inbox distinction. The owner confirmed November 29 inbox arrival. Missing/malformed/error paths retain controlled rendering tests; no provider/database failure was injected live. Operating configuration hash remains identical. No schedule, backend, gameplay/Host or restricted control change. See the November 29 module evidence for proof and limits.
+
+## November 29, 2026 — brand and draft-only setup (unpublished)
+
+The isolated eight-file source/test repair aligns Social account form values with installed account-type constraints while mapping old organization/person submissions for compatibility. Per-control presence markers let unchecked controls save false without altering unspecified controls. New destinations explicitly start write-disabled. Account/item manual flags block the provider dispatcher even if other flags are enabled in a test fixture.
+
+New and edited Voice wording defaults to review-only. Review-only writes clear approval evidence; edited copy requires a fresh explicit approval, and blank edits are rejected. Voice/account/config read failures show a generic unavailable message and hide mutation forms. No database, dependency, credential or schedule change is required.
+
+Actual manual draft saving works with a disconnected destination, without a token or enabled generator. Connected storage checks used the exact tested server-action payload inside a rolled-back transaction. Real brand entries/accounts remain absent; five starter entries and a proposed destination are review artifacts only. Automatic generation/public publishing remain unverified and Off; non-LinkedIn automatic adapters remain unfinished. See the module assessment and November 29 brand-draft evidence for tests, live observations, cleanup and explicit limits.

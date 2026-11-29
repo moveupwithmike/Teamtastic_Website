@@ -10,10 +10,11 @@ export default async function SocialAccountsPage({ searchParams }) {
   const params = await searchParams;
   const { db } = await getOfficeDb();
   const [accountsResult, configResult] = await Promise.all([
-    db.from("social_accounts").select("*").order("platform", { ascending: true }).order("created_at", { ascending: true }),
-    db.from("system_config").select("social_master_enabled,social_generator_enabled,linkedin_write_enabled,instagram_write_enabled,facebook_write_enabled,x_write_enabled").eq("id", true).maybeSingle(),
+    Promise.resolve(db.from("social_accounts").select("*").order("platform", { ascending: true }).order("created_at", { ascending: true })).catch(() => ({data:null,error:true})),
+    Promise.resolve(db.from("system_config").select("social_master_enabled,social_generator_enabled,linkedin_write_enabled,instagram_write_enabled,facebook_write_enabled,x_write_enabled").eq("id", true).maybeSingle()).catch(() => ({data:null,error:true})),
   ]);
-  const accounts = accountsResult.data || [];
+  if (accountsResult.error || configResult.error || !Array.isArray(accountsResult.data) || !configResult.data) return <div role="alert"><h2 className="text-3xl font-bold">Social setup unavailable</h2><p className="mt-2 text-slate-400">Refresh to try again. Accounts and publishing switches could not be verified; no settings have changed.</p></div>;
+  const accounts = accountsResult.data;
   const config = configResult.data || {};
 
   const switches = [
@@ -35,7 +36,7 @@ export default async function SocialAccountsPage({ searchParams }) {
 
       <div>
         <h2 className="text-3xl font-bold">Social accounts</h2>
-        <p className="mt-2 text-slate-400">Connectors, write permissions, and brand destinations. Publishing stays off until every gate here is explicitly enabled.</p>
+        <p className="mt-2 text-slate-400">Prepare a manual draft destination without a token. This does not connect or publish to a social platform. Publishing stays off until every required gate is explicitly enabled.</p>
       </div>
 
       <Card title="Publish gates">
@@ -43,7 +44,7 @@ export default async function SocialAccountsPage({ searchParams }) {
           {switches.map(([flag, label]) => (
             <label key={flag} className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm">
               <span className="text-slate-300">{label}</span>
-              <input type="checkbox" name={flag} defaultChecked={Boolean(config[flag])} className="h-4 w-4 accent-purple-500" />
+              <input type="hidden" name={`${flag}_present`} value="1" /><input type="checkbox" name={flag} defaultChecked={Boolean(config[flag])} className="h-4 w-4 accent-purple-500" />
             </label>
           ))}
           <button className={buttonClass}>Save gates</button>
@@ -51,7 +52,7 @@ export default async function SocialAccountsPage({ searchParams }) {
       </Card>
 
       <Card title="Connected accounts">
-        {!accounts.length && <p className="text-sm text-slate-400">No accounts yet. Add your first below.</p>}
+        {!accounts.length && <p className="text-sm text-slate-400">No destinations saved yet. You can prepare a manual draft destination below without credentials or publishing permission.</p>}
         <div className="space-y-4">
           {accounts.map((account) => {
             const status = platformStatus({ platform: account.platform, account, config });
@@ -71,10 +72,10 @@ export default async function SocialAccountsPage({ searchParams }) {
                 </div>
                 <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
                   <label className="flex items-center gap-2 text-xs text-slate-300">
-                    <input type="checkbox" name="write_enabled" defaultChecked={Boolean(account.write_enabled)} className="h-4 w-4 accent-purple-500" /> Write enabled
+                    <input type="hidden" name="write_enabled_present" value="1" /><input type="checkbox" name="write_enabled" defaultChecked={Boolean(account.write_enabled)} className="h-4 w-4 accent-purple-500" /> Write enabled
                   </label>
                   <label className="flex items-center gap-2 text-xs text-slate-300">
-                    <input type="checkbox" name="requires_manual_post" defaultChecked={Boolean(account.requires_manual_post)} className="h-4 w-4 accent-purple-500" /> Manual copy-and-post
+                    <input type="hidden" name="requires_manual_post_present" value="1" /><input type="checkbox" name="requires_manual_post" defaultChecked={Boolean(account.requires_manual_post)} className="h-4 w-4 accent-purple-500" /> Manual copy-and-post
                   </label>
                   <select name="status" defaultValue={account.status} className={SELECT_CLASS + " !w-40"}>
                     <option value="connected">connected</option>
@@ -89,11 +90,11 @@ export default async function SocialAccountsPage({ searchParams }) {
         </div>
       </Card>
 
-      <Card title="Add account">
+      <Card title="Prepare a draft destination">
         <form action={createSocialAccount} className="grid gap-4 sm:grid-cols-2">
           <label className="block text-xs text-slate-400">Platform
             <select name="platform" className={SELECT_CLASS} defaultValue="linkedin">
-              {SOCIAL_PLATFORMS.map((p) => <option key={p} value={p}>{p}</option>)}
+              {SOCIAL_PLATFORMS.filter(p => p !== "reddit").map((p) => <option key={p} value={p}>{p}</option>)}
             </select>
           </label>
           <label className="block text-xs text-slate-400">Account name
@@ -101,8 +102,8 @@ export default async function SocialAccountsPage({ searchParams }) {
           </label>
           <label className="block text-xs text-slate-400">Account type
             <select name="account_type" className={SELECT_CLASS}>
-              <option value="organization">Organization / company page</option>
-              <option value="person">Person</option>
+              <option value="company_page">Organization / company page</option>
+              <option value="personal_profile">Person</option>
             </select>
           </label>
           <label className="block text-xs text-slate-400">Provider ID (page URN number or handle)
@@ -122,7 +123,7 @@ export default async function SocialAccountsPage({ searchParams }) {
               <input type="checkbox" name="requires_manual_post" defaultChecked className="h-4 w-4 accent-purple-500" /> Manual copy-and-post only (no connector calls)
             </label>
           </div>
-          <div className="sm:col-span-2"><button className={buttonClass}>Add account</button></div>
+          <div className="sm:col-span-2"><button className={buttonClass}>Save draft destination</button></div>
         </form>
         <div className="mt-4 rounded-xl border border-white/10 bg-slate-950/60 p-4 text-xs text-slate-400">
           <p className="mb-1 font-semibold text-slate-300">How publishing gates work</p>

@@ -1,0 +1,261 @@
+
+> temp_next_app@0.1.0 test
+> vitest run src/lib/server/office/brand-setup-actions.test.js src/app/office/(private)/brand-setup.test.jsx
+
+
+ RUN  v4.1.12 /private/tmp/eddy-brand-draft-20261129
+
+(node:24621) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ src/app/office/(private)/brand-setup.test.jsx (5 tests | 5 failed) 35ms
+   × new wording defaults to review only 21ms
+   × offers a schema-compatible company draft destination 5ms
+   × shows a voice load error instead of empty/off setup controls 2ms
+   × shows a accounts load error instead of empty/off setup controls 2ms
+   × shows a config load error instead of empty/off setup controls 3ms
+ ❯ src/lib/server/office/brand-setup-actions.test.js (11 tests | 9 failed) 66ms
+   × maps the old organization form type to the installed schema 34ms
+   × maps the old person form type to the installed schema 3ms
+   × saves unchecked published gate controls as off 1ms
+   × can turn off both account checkboxes without changing other accounts 1ms
+   × stores review-only wording without approval evidence 4ms
+   × invalidates approval after a body-only wording change 8ms
+   × rejects empty edited wording before writing 4ms
+   × a manual draft destination blocks provider publishing even if all other switches are on 2ms
+   × an explicitly manual item cannot use an automatic account 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/office/(private)/brand-setup.test.jsx > new wording defaults to review only
+AssertionError: expected '<div class="space-y-8"><div><h2 class…' to contain 'value="off" selected=""'
+
+Expected: "value="off" selected="""
+Received: "<div class="space-y-8"><div><h2 class="text-3xl font-bold">Voice library</h2><p class="mt-2 max-w-2xl text-slate-400">The approved copy Eddie and the morning generator draw from. New or changed copy stays review-only unless you toggle it on here; approving voice is not the same as approving a post to publish.</p></div><section><h2>Add a voice entry</h2><form class="grid gap-4 sm:grid-cols-2" action="javascript:throw new Error(&#x27;React form unexpectedly submitted.&#x27;)"><label class="block text-xs text-slate-400">Kind<select name="kind" class="input"><option value="signature" selected="">Signature</option><option value="opener">Opener</option><option value="phrase">Phrase</option><option value="rule">Rule</option><option value="avoid">Avoid</option><option value="fact">Fact</option><option value="needs_evidence">Needs evidence</option></select></label><label class="block text-xs text-slate-400">Label <span class="text-slate-500">(short name shown in the generator)</span><input class="input" maxLength="120" placeholder="e.g. Direct opener" name="label"/></label><label class="block text-xs text-slate-400 sm:col-span-2">Body<textarea name="body" required="" rows="3" class="input" placeholder="The exact copy to use."></textarea></label><label class="block text-xs text-slate-400">Source <span class="text-slate-500">(where this copy came from)</span><input class="input" maxLength="200" placeholder="e.g. TEAMTASTIC_OUTREACH_VOICE.md" name="source"/></label><label class="block text-xs text-slate-400">Sort order<input type="number" class="input" name="sort_order" value="0"/></label><label class="block text-xs text-slate-400 sm:col-span-2">Examples <span class="text-slate-500">(one per line)</span><textarea name="examples" rows="2" class="input" placeholder="Where it works / notes"></textarea></label><label class="block text-xs text-slate-400">Enable now<select name="enabled" class="input"><option value="on" selected="">On</option><option value="off">Off (review only)</option></select></label><div class="sm:col-span-2"><button class="button">Add entry</button></div></form></section><section><h2>Signature (0)</h2><p>No signature entries yet.</p><div class="space-y-3"></div></section><section><h2>Opener (0)</h2><p>No opener entries yet.</p><div class="space-y-3"></div></section><section><h2>Phrase (0)</h2><p>No phrase entries yet.</p><div class="space-y-3"></div></section><section><h2>Rule (0)</h2><p>No rule entries yet.</p><div class="space-y-3"></div></section><section><h2>Avoid (0)</h2><p>No avoid entries yet.</p><div class="space-y-3"></div></section><section><h2>Fact (0)</h2><p>No fact entries yet.</p><div class="space-y-3"></div></section><section><h2>Needs evidence (0)</h2><p>No needs_evidence entries yet.</p><div class="space-y-3"></div></section></div><script>addEventListener("submit",function(a){if(!a.defaultPrevented){var c=a.target,d=a.submitter,e=c.action,b=d;if(d){var f=d.getAttribute("formAction");null!=f&&(e=f,b=null)}"javascript:throw new Error('React form unexpectedly submitted.')"===e&&(a.preventDefault(),b?(a=document.createElement("input"),a.name=b.name,a.value=b.value,b.parentNode.insertBefore(a,b),b=new FormData(c),a.parentNode.removeChild(a)):b=new FormData(c),a=c.ownerDocument||c,(a.$$reactFormReplay=a.$$reactFormReplay||[]).push(c,d,b))}});</script>"
+
+ ❯ src/app/office/(private)/brand-setup.test.jsx:14:118
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  src/app/office/(private)/brand-setup.test.jsx > offers a schema-compatible company draft destination
+AssertionError: expected '<div class="space-y-8"><div><h2 class…' to contain 'value="company_page"'
+
+Expected: "value="company_page""
+Received: "<div class="space-y-8"><div><h2 class="text-3xl font-bold">Social accounts</h2><p class="mt-2 text-slate-400">Connectors, write permissions, and brand destinations. Publishing stays off until every gate here is explicitly enabled.</p></div><section><h2>Publish gates</h2><form class="space-y-3" action="javascript:throw new Error(&#x27;React form unexpectedly submitted.&#x27;)"><label class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm"><span class="text-slate-300">Social desk master switch — gate for every automated Social Desk action</span><input type="checkbox" class="h-4 w-4 accent-purple-500" name="social_master_enabled"/></label><label class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm"><span class="text-slate-300">Morning generator — proposes the day&#x27;s social drafts for review (never publishes)</span><input type="checkbox" class="h-4 w-4 accent-purple-500" name="social_generator_enabled"/></label><label class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm"><span class="text-slate-300">LinkedIn write permission</span><input type="checkbox" class="h-4 w-4 accent-purple-500" name="linkedin_write_enabled"/></label><label class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm"><span class="text-slate-300">Instagram write permission</span><input type="checkbox" class="h-4 w-4 accent-purple-500" name="instagram_write_enabled"/></label><label class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm"><span class="text-slate-300">Facebook write permission</span><input type="checkbox" class="h-4 w-4 accent-purple-500" name="facebook_write_enabled"/></label><label class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm"><span class="text-slate-300">X write permission</span><input type="checkbox" class="h-4 w-4 accent-purple-500" name="x_write_enabled"/></label><button class="button">Save gates</button></form></section><section><h2>Connected accounts</h2><p class="text-sm text-slate-400">No accounts yet. Add your first below.</p><div class="space-y-4"></div></section><section><h2>Add account</h2><form class="grid gap-4 sm:grid-cols-2" action="javascript:throw new Error(&#x27;React form unexpectedly submitted.&#x27;)"><label class="block text-xs text-slate-400">Platform<select name="platform" class="mt-1 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-400"><option value="linkedin" selected="">linkedin</option><option value="instagram">instagram</option><option value="facebook">facebook</option><option value="x">x</option><option value="reddit">reddit</option></select></label><label class="block text-xs text-slate-400">Account name<input required="" maxLength="120" class="input" placeholder="Teamtastic LinkedIn company page" name="account_name"/></label><label class="block text-xs text-slate-400">Account type<select name="account_type" class="mt-1 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-400"><option value="organization">Organization / company page</option><option value="person">Person</option></select></label><label class="block text-xs text-slate-400">Provider ID (page URN number or handle)<input class="input" placeholder="e.g. 1234567 for urn:li:organization:1234567" name="provider_id"/></label><label class="block text-xs text-slate-400">Destination (brand name used as the link destination)<input class="input" placeholder="Teamtastic" name="destination"/></label><label class="block text-xs text-slate-400">OAuth access token (only for automated connectors)<input class="input" placeholder="Paste LinkedIn access token…" name="access_token"/></label><label class="block text-xs text-slate-400">Org URN (for company pages, optional — overrides provider ID)<input class="input" placeholder="urn:li:organization:1234567" name="org_urn"/></label><div class="flex items-end"><label class="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" class="h-4 w-4 accent-purple-500" name="requires_manual_post" checked=""/> Manual copy-and-post only (no connector calls)</label></div><div class="sm:col-span-2"><button class="button">Add account</button></div></form><div class="mt-4 rounded-xl border border-white/10 bg-slate-950/60 p-4 text-xs text-slate-400"><p class="mb-1 font-semibold text-slate-300">How publishing gates work</p><p>An automated publish only runs when: the master switch is on, this platform&#x27;s write permission is on, the account is connected with write enabled, and the platform has a real connector (LinkedIn today). Reddit and any account without a token go through the manual copy-and-post flow in Social desk.</p></div></section></div><script>addEventListener("submit",function(a){if(!a.defaultPrevented){var c=a.target,d=a.submitter,e=c.action,b=d;if(d){var f=d.getAttribute("formAction");null!=f&&(e=f,b=null)}"javascript:throw new Error('React form unexpectedly submitted.')"===e&&(a.preventDefault(),b?(a=document.createElement("input"),a.name=b.name,a.value=b.value,b.parentNode.insertBefore(a,b),b=new FormData(c),a.parentNode.removeChild(a)):b=new FormData(c),a=c.ownerDocument||c,(a.$$reactFormReplay=a.$$reactFormReplay||[]).push(c,d,b))}});</script>"
+
+ ❯ src/app/office/(private)/brand-setup.test.jsx:15:138
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  src/app/office/(private)/brand-setup.test.jsx > shows a voice load error instead of empty/off setup controls
+AssertionError: expected '<div class="space-y-8"><div><h2 class…' to contain 'role="alert"'
+
+Expected: "role="alert""
+Received: "<div class="space-y-8"><div><h2 class="text-3xl font-bold">Voice library</h2><p class="mt-2 max-w-2xl text-slate-400">The approved copy Eddie and the morning generator draw from. New or changed copy stays review-only unless you toggle it on here; approving voice is not the same as approving a post to publish.</p></div><section><h2>Add a voice entry</h2><form class="grid gap-4 sm:grid-cols-2" action="javascript:throw new Error(&#x27;React form unexpectedly submitted.&#x27;)"><label class="block text-xs text-slate-400">Kind<select name="kind" class="input"><option value="signature" selected="">Signature</option><option value="opener">Opener</option><option value="phrase">Phrase</option><option value="rule">Rule</option><option value="avoid">Avoid</option><option value="fact">Fact</option><option value="needs_evidence">Needs evidence</option></select></label><label class="block text-xs text-slate-400">Label <span class="text-slate-500">(short name shown in the generator)</span><input class="input" maxLength="120" placeholder="e.g. Direct opener" name="label"/></label><label class="block text-xs text-slate-400 sm:col-span-2">Body<textarea name="body" required="" rows="3" class="input" placeholder="The exact copy to use."></textarea></label><label class="block text-xs text-slate-400">Source <span class="text-slate-500">(where this copy came from)</span><input class="input" maxLength="200" placeholder="e.g. TEAMTASTIC_OUTREACH_VOICE.md" name="source"/></label><label class="block text-xs text-slate-400">Sort order<input type="number" class="input" name="sort_order" value="0"/></label><label class="block text-xs text-slate-400 sm:col-span-2">Examples <span class="text-slate-500">(one per line)</span><textarea name="examples" rows="2" class="input" placeholder="Where it works / notes"></textarea></label><label class="block text-xs text-slate-400">Enable now<select name="enabled" class="input"><option value="on" selected="">On</option><option value="off">Off (review only)</option></select></label><div class="sm:col-span-2"><button class="button">Add entry</button></div></form></section><section><h2>Signature (0)</h2><p>No signature entries yet.</p><div class="space-y-3"></div></section><section><h2>Opener (0)</h2><p>No opener entries yet.</p><div class="space-y-3"></div></section><section><h2>Phrase (0)</h2><p>No phrase entries yet.</p><div class="space-y-3"></div></section><section><h2>Rule (0)</h2><p>No rule entries yet.</p><div class="space-y-3"></div></section><section><h2>Avoid (0)</h2><p>No avoid entries yet.</p><div class="space-y-3"></div></section><section><h2>Fact (0)</h2><p>No fact entries yet.</p><div class="space-y-3"></div></section><section><h2>Needs evidence (0)</h2><p>No needs_evidence entries yet.</p><div class="space-y-3"></div></section></div><script>addEventListener("submit",function(a){if(!a.defaultPrevented){var c=a.target,d=a.submitter,e=c.action,b=d;if(d){var f=d.getAttribute("formAction");null!=f&&(e=f,b=null)}"javascript:throw new Error('React form unexpectedly submitted.')"===e&&(a.preventDefault(),b?(a=document.createElement("input"),a.name=b.name,a.value=b.value,b.parentNode.insertBefore(a,b),b=new FormData(c),a.parentNode.removeChild(a)):b=new FormData(c),a=c.ownerDocument||c,(a.$$reactFormReplay=a.$$reactFormReplay||[]).push(c,d,b))}});</script>"
+
+ ❯ src/app/office/(private)/brand-setup.test.jsx:16:461
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  src/app/office/(private)/brand-setup.test.jsx > shows a accounts load error instead of empty/off setup controls
+ FAIL  src/app/office/(private)/brand-setup.test.jsx > shows a config load error instead of empty/off setup controls
+AssertionError: expected '<div class="space-y-8"><div><h2 class…' to contain 'role="alert"'
+
+Expected: "role="alert""
+Received: "<div class="space-y-8"><div><h2 class="text-3xl font-bold">Social accounts</h2><p class="mt-2 text-slate-400">Connectors, write permissions, and brand destinations. Publishing stays off until every gate here is explicitly enabled.</p></div><section><h2>Publish gates</h2><form class="space-y-3" action="javascript:throw new Error(&#x27;React form unexpectedly submitted.&#x27;)"><label class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm"><span class="text-slate-300">Social desk master switch — gate for every automated Social Desk action</span><input type="checkbox" class="h-4 w-4 accent-purple-500" name="social_master_enabled"/></label><label class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm"><span class="text-slate-300">Morning generator — proposes the day&#x27;s social drafts for review (never publishes)</span><input type="checkbox" class="h-4 w-4 accent-purple-500" name="social_generator_enabled"/></label><label class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm"><span class="text-slate-300">LinkedIn write permission</span><input type="checkbox" class="h-4 w-4 accent-purple-500" name="linkedin_write_enabled"/></label><label class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm"><span class="text-slate-300">Instagram write permission</span><input type="checkbox" class="h-4 w-4 accent-purple-500" name="instagram_write_enabled"/></label><label class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm"><span class="text-slate-300">Facebook write permission</span><input type="checkbox" class="h-4 w-4 accent-purple-500" name="facebook_write_enabled"/></label><label class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm"><span class="text-slate-300">X write permission</span><input type="checkbox" class="h-4 w-4 accent-purple-500" name="x_write_enabled"/></label><button class="button">Save gates</button></form></section><section><h2>Connected accounts</h2><p class="text-sm text-slate-400">No accounts yet. Add your first below.</p><div class="space-y-4"></div></section><section><h2>Add account</h2><form class="grid gap-4 sm:grid-cols-2" action="javascript:throw new Error(&#x27;React form unexpectedly submitted.&#x27;)"><label class="block text-xs text-slate-400">Platform<select name="platform" class="mt-1 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-400"><option value="linkedin" selected="">linkedin</option><option value="instagram">instagram</option><option value="facebook">facebook</option><option value="x">x</option><option value="reddit">reddit</option></select></label><label class="block text-xs text-slate-400">Account name<input required="" maxLength="120" class="input" placeholder="Teamtastic LinkedIn company page" name="account_name"/></label><label class="block text-xs text-slate-400">Account type<select name="account_type" class="mt-1 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-400"><option value="organization">Organization / company page</option><option value="person">Person</option></select></label><label class="block text-xs text-slate-400">Provider ID (page URN number or handle)<input class="input" placeholder="e.g. 1234567 for urn:li:organization:1234567" name="provider_id"/></label><label class="block text-xs text-slate-400">Destination (brand name used as the link destination)<input class="input" placeholder="Teamtastic" name="destination"/></label><label class="block text-xs text-slate-400">OAuth access token (only for automated connectors)<input class="input" placeholder="Paste LinkedIn access token…" name="access_token"/></label><label class="block text-xs text-slate-400">Org URN (for company pages, optional — overrides provider ID)<input class="input" placeholder="urn:li:organization:1234567" name="org_urn"/></label><div class="flex items-end"><label class="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" class="h-4 w-4 accent-purple-500" name="requires_manual_post" checked=""/> Manual copy-and-post only (no connector calls)</label></div><div class="sm:col-span-2"><button class="button">Add account</button></div></form><div class="mt-4 rounded-xl border border-white/10 bg-slate-950/60 p-4 text-xs text-slate-400"><p class="mb-1 font-semibold text-slate-300">How publishing gates work</p><p>An automated publish only runs when: the master switch is on, this platform&#x27;s write permission is on, the account is connected with write enabled, and the platform has a real connector (LinkedIn today). Reddit and any account without a token go through the manual copy-and-post flow in Social desk.</p></div></section></div><script>addEventListener("submit",function(a){if(!a.defaultPrevented){var c=a.target,d=a.submitter,e=c.action,b=d;if(d){var f=d.getAttribute("formAction");null!=f&&(e=f,b=null)}"javascript:throw new Error('React form unexpectedly submitted.')"===e&&(a.preventDefault(),b?(a=document.createElement("input"),a.name=b.name,a.value=b.value,b.parentNode.insertBefore(a,b),b=new FormData(c),a.parentNode.removeChild(a)):b=new FormData(c),a=c.ownerDocument||c,(a.$$reactFormReplay=a.$$reactFormReplay||[]).push(c,d,b))}});</script>"
+
+ ❯ src/app/office/(private)/brand-setup.test.jsx:16:461
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  src/lib/server/office/brand-setup-actions.test.js > maps the old organization form type to the installed schema
+AssertionError: expected { platform: 'linkedin', …(7) } to match object { account_type: 'company_page', …(4) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "account_type": "company_page",
++   "account_type": "organization",
+    "credentials": {},
+    "requires_manual_post": true,
+    "status": "disconnected",
+-   "write_enabled": false,
+  }
+
+ ❯ src/lib/server/office/brand-setup-actions.test.js:18:34
+     16| it.each([['organization','company_page'],['person','personal_profile']…
+     17|  await expect(createSocialAccount(form({platform:'linkedin',account_na…
+     18|  expect(state.writes[0].payload).toMatchObject({account_type:expected,…
+       |                                  ^
+     19| });
+     20| it('saves unchecked published gate controls as off',async()=>{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  src/lib/server/office/brand-setup-actions.test.js > maps the old person form type to the installed schema
+AssertionError: expected { platform: 'linkedin', …(7) } to match object { …(5) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "account_type": "personal_profile",
++   "account_type": "person",
+    "credentials": {},
+    "requires_manual_post": true,
+    "status": "disconnected",
+-   "write_enabled": false,
+  }
+
+ ❯ src/lib/server/office/brand-setup-actions.test.js:18:34
+     16| it.each([['organization','company_page'],['person','personal_profile']…
+     17|  await expect(createSocialAccount(form({platform:'linkedin',account_na…
+     18|  expect(state.writes[0].payload).toMatchObject({account_type:expected,…
+       |                                  ^
+     19| });
+     20| it('saves unchecked published gate controls as off',async()=>{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  src/lib/server/office/brand-setup-actions.test.js > saves unchecked published gate controls as off
+TypeError: Cannot read properties of undefined (reading 'payload')
+ ❯ src/lib/server/office/brand-setup-actions.test.js:22:25
+     20| it('saves unchecked published gate controls as off',async()=>{
+     21|  await expect(updateSocialConfig(form({linkedin_write_enabled_present:…
+     22|  expect(state.writes[0].payload).toEqual({linkedin_write_enabled:false…
+       |                         ^
+     23| });
+     24| it('can turn off both account checkboxes without changing other accoun…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  src/lib/server/office/brand-setup-actions.test.js > can turn off both account checkboxes without changing other accounts
+TypeError: Cannot read properties of undefined (reading 'payload')
+ ❯ src/lib/server/office/brand-setup-actions.test.js:26:25
+     24| it('can turn off both account checkboxes without changing other accoun…
+     25|  await expect(updateSocialAccount(form({id:'qa',write_enabled_present:…
+     26|  expect(state.writes[0].payload).toEqual({write_enabled:false,requires…
+       |                         ^
+     27| });
+     28| it('stores review-only wording without approval evidence',async()=>{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  src/lib/server/office/brand-setup-actions.test.js > stores review-only wording without approval evidence
+AssertionError: expected { kind: 'fact', …(9) } to match object { enabled: false, …(2) }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "approved_at": null,
+-   "approved_by": null,
++   "approved_at": "2026-11-29T17:05:37.407Z",
++   "approved_by": "owner@example.invalid",
+    "enabled": false,
+  }
+
+ ❯ src/lib/server/office/brand-setup-actions.test.js:30:34
+     28| it('stores review-only wording without approval evidence',async()=>{
+     29|  await expect(createVoiceEntry(form({kind:'fact',body:'EDDY QA review …
+     30|  expect(state.writes[0].payload).toMatchObject({enabled:false,approved…
+       |                                  ^
+     31| });
+     32| it('invalidates approval after a body-only wording change',async()=>{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  src/lib/server/office/brand-setup-actions.test.js > invalidates approval after a body-only wording change
+AssertionError: expected { body: 'EDDY QA changed wording' } to match object { enabled: false, …(2) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "approved_at": null,
+-   "approved_by": null,
+-   "enabled": false,
++   "body": "EDDY QA changed wording",
+  }
+
+ ❯ src/lib/server/office/brand-setup-actions.test.js:34:34
+     32| it('invalidates approval after a body-only wording change',async()=>{
+     33|  await expect(updateVoiceEntry(form({id:'qa',body:'EDDY QA changed wor…
+     34|  expect(state.writes[0].payload).toMatchObject({enabled:false,approved…
+       |                                  ^
+     35| });
+     36| it('allows explicit approval for draft generation',async()=>{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  src/lib/server/office/brand-setup-actions.test.js > rejects empty edited wording before writing
+AssertionError: expected [Function] to throw error including 'error=incomplete' but got 'redirect:/office/voice?success=updated'
+
+Expected: "error=incomplete"
+Received: "redirect:/office/voice?success=updated"
+
+ ❯ src/lib/server/office/brand-setup-actions.test.js:41:59
+     39| });
+     40| it('rejects empty edited wording before writing',async()=>{
+     41|  await expect(updateVoiceEntry(form({id:'qa',body:'  '}))).rejects.toT…
+       |                                                           ^
+     42| });
+     43| it('a manual draft destination blocks provider publishing even if all …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  src/lib/server/office/brand-setup-actions.test.js > a manual draft destination blocks provider publishing even if all other switches are on
+AssertionError: expected { ready: true, automated: true, …(1) } to match object { ready: false, …(1) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ready": false,
+-   "reason": "social_manual_post",
++   "ready": true,
+  }
+
+ ❯ src/lib/server/office/brand-setup-actions.test.js:46:63
+     44|  const account={platform:'linkedin',requires_manual_post:true,write_en…
+     45|  const config={social_master_enabled:true,linkedin_write_enabled:true}…
+     46|  expect(platformStatus({platform:'linkedin',account,config})).toMatchO…
+       |                                                               ^
+     47|  await expect(publishToPlatform({item:{channel:'linkedin'},account,con…
+     48| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  src/lib/server/office/brand-setup-actions.test.js > an explicitly manual item cannot use an automatic account
+AssertionError: expected Error: social_credential_missing { …(2) } to match object { code: 'social_manual_post' }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "social_manual_post",
++ SocialPublisherError {
++   "code": "social_credential_missing",
+  }
+
+ ❯ src/lib/server/office/brand-setup-actions.test.js:50:234
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  14 failed | 2 passed (16)
+   Start at  12:05:36
+   Duration  682ms (transform 291ms, setup 459ms, import 391ms, tests 101ms, environment 0ms)
+

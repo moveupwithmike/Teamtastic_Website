@@ -1,0 +1,72 @@
+{
+  "state": "Proposed only: not saved, approved, enabled or connected",
+  "source_basis": "Previously owner-approved Website wording; each excerpt still requires specific brand-library review. No marketing outcomes or capacity claims added.",
+  "voice_entries": [
+    {
+      "kind": "opener",
+      "label": "Shared experience",
+      "body": "A team that plays together stays together.",
+      "source": "src/app/about/page.js (existing quotation)",
+      "enabled": false,
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "kind": "fact",
+      "label": "Quote confirmation",
+      "body": "Your quote confirms the package, price and availability.",
+      "source": "src/app/page.js, professional live host FAQ excerpt",
+      "enabled": false,
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "kind": "fact",
+      "label": "Personalization confirmed by quote",
+      "body": "Hosted packages can include company trivia, inside jokes, branded visuals and custom awards. Your quote confirms which options are included.",
+      "source": "src/app/page.js, customization FAQ",
+      "enabled": false,
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "kind": "rule",
+      "label": "Host availability",
+      "body": "Confirm Michael’s availability before naming him as the event host.",
+      "source": "Proposed rule derived from src/app/about/page.js; not an automatic policy engine",
+      "enabled": false,
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "kind": "avoid",
+      "label": "No guaranteed outcomes",
+      "body": "guaranteed results",
+      "source": "Proposed avoid phrase for owner review",
+      "enabled": false,
+      "approved_by": null,
+      "approved_at": null
+    }
+  ],
+  "draft_destination": {
+    "platform": "linkedin",
+    "account_type": "company_page",
+    "account_name": "Teamtastic — proposed draft destination, exact account unconfirmed",
+    "provider_id": null,
+    "credentials": {},
+    "requires_manual_post": true,
+    "write_enabled": false,
+    "status": "disconnected"
+  },
+  "next_steps": [
+    "Publish the tested setup repairs after owner approval and verify the changed forms live.",
+    "Owner reviews exact wording; keep entries review-only until explicitly approved for drafts.",
+    "Owner identifies the actual social destination; a draft-only destination requires no token.",
+    "Prepare and review drafts manually with generator/publishing switches off."
+  ],
+  "limits": [
+    "This plan creates no account, grants no access and sends or publishes nothing.",
+    "The automatic generator remains Off and still requires its own configured prerequisites.",
+    "No Reddit setup, advertising writes, real Stripe, gameplay or Host activity."
+  ]
+}

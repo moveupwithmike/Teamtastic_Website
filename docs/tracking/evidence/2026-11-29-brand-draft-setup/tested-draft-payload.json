@@ -1,0 +1,35 @@
+{
+  "title": "EDDY QA draft",
+  "channel": "linkedin",
+  "audience": "",
+  "target_page": "/about",
+  "body_text": "EDDY QA hook\nEDDY QA sample caption\nRequest an event quote.",
+  "utm_source": "linkedin",
+  "utm_medium": "organic_distribution",
+  "utm_campaign": "social_2026_11",
+  "utm_content": "eddy-qa-draft",
+  "tracked_url": "https://www.teamtastic.events/about?utm_source=linkedin&utm_medium=organic_distribution&utm_campaign=social_2026_11&utm_content=eddy-qa-draft",
+  "status": "draft",
+  "format": "text",
+  "content_objective": null,
+  "funnel_stage": null,
+  "hook": "EDDY QA hook",
+  "caption": "EDDY QA sample caption",
+  "cta": "Request an event quote.",
+  "media": [],
+  "destination": "https://example.invalid/qa",
+  "platform_account_id": "00000000-0000-4000-8000-000000001129",
+  "publish_mode": "now",
+  "scheduled_for": null,
+  "requires_manual_post": true,
+  "source_evidence": {
+    "generated_by": "office",
+    "created_by": "owner@example.invalid"
+  },
+  "voice_sources": [],
+  "fingerprint": "social:6acf4b50-f5d7-4917-9d6f-ef85347c5296",
+  "decision": {
+    "generated_by": "office",
+    "automatic_publishing": false
+  }
+}

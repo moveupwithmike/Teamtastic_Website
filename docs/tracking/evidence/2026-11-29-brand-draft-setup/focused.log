@@ -1,0 +1,15 @@
+
+> temp_next_app@0.1.0 test
+> vitest run src/lib/server/office/brand-setup-actions.test.js src/app/office/(private)/brand-setup.test.jsx src/lib/server/office/social-accounts.test.js src/lib/server/office/social-publishers.test.js src/lib/server/office/social-voice.test.js
+
+(node:25501) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /private/tmp/eddy-brand-draft-20261129
+
+
+ Test Files  5 passed (5)
+      Tests  30 passed (30)
+   Start at  12:11:44
+   Duration  53.39s (transform 23.42s, setup 55.95s, import 18.43s, tests 1.03s, environment 23.66s)
+

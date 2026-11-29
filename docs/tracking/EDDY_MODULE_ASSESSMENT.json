@@ -247,26 +247,28 @@
       "name": "Brand wording and social drafts",
       "plain_english": "Keeps approved language and tone, and prepares social posts for review.",
       "status": "Setup missing",
-      "current_findings": "Published approved-voice filtering, complete captions, safe read/setup retries and honest save/history/completion failure reporting. Two QA social drafts saved/read back/removed; 701 release tests pass. Remaining limit: Zero enabled real brand examples and no real connected account; no enabled live generation cycle or final authenticated browser visual pass.",
+      "current_findings": "Live voice/account/Social Desk pages load. New local repair defaults new and edited copy to review-only, removes approval evidence from unapproved copy, rejects blank edits and hides setup controls on failed reads. Controlled action/form tests pass; disconnected manual draft saving and real rollback storage passed. Five proposed starter entries are prepared for owner review only, not saved or approved. Remaining: Zero real approved voice entries remain. Eight source/test files are unpublished; exact wording approval and post-release form verification remain. The automatic generator stays Off.",
       "readiness_class": "Setup/approval missing",
-      "operating_state": "Draft generator OFF",
-      "next_action": "Owner supplies and approves real brand wording; configure a draft-only account and verify that wording before any activation.",
-      "assessment_as_of": "2026-11-27",
+      "operating_state": "Draft preparation tested; generator OFF",
+      "next_action": "Publish the tested setup fixes after owner approval, then review the proposed wording and save review-only entries before explicitly approving anything for drafts.",
+      "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
-      "brand_organic_evidence": "docs/tracking/evidence/2026-11-27-brand-organic-drafts/verification.json"
+      "brand_organic_evidence": "docs/tracking/evidence/2026-11-27-brand-organic-drafts/verification.json",
+      "brand_draft_setup_evidence": "docs/tracking/evidence/2026-11-29-brand-draft-setup/verification.json"
     },
     {
       "id": "M17",
       "name": "Social accounts and publishing",
       "plain_english": "Connects social accounts and manages approved posts and publishing outcomes.",
       "status": "Setup missing",
-      "current_findings": "Publishing stays gated off. Full caption now preserves hook/CTA; disconnected write-disabled QA account and zero publishing attempts verified. Remaining limit: Zero connected accounts; public delivery untested and non-LinkedIn automatic adapters unfinished.",
+      "current_findings": "Local fixes use schema-compatible account types, save unchecked controls as Off and enforce manual-only account/item boundaries before provider calls. A disconnected/no-token destination held an unapproved draft in the rollback check; zero provider calls or publication attempts. Existing 19 distribution items unchanged. Remaining: No real social account/destination is confirmed or connected. Eight source/test files await publication; non-LinkedIn automatic adapters and public delivery remain unfinished/unverified.",
       "readiness_class": "Setup/approval missing",
-      "operating_state": "Publishing OFF; no accounts",
-      "next_action": "Connect only the intended account securely and finish/test its adapter; retain publishing Off.",
-      "assessment_as_of": "2026-11-27",
+      "operating_state": "Draft preparation tested; publishing OFF",
+      "next_action": "Publish the tested fixes after owner approval, identify the exact destination and prepare a disconnected manual draft account without credentials. Keep publishing and all writes Off.",
+      "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
-      "brand_organic_evidence": "docs/tracking/evidence/2026-11-27-brand-organic-drafts/verification.json"
+      "brand_organic_evidence": "docs/tracking/evidence/2026-11-27-brand-organic-drafts/verification.json",
+      "brand_draft_setup_evidence": "docs/tracking/evidence/2026-11-29-brand-draft-setup/verification.json"
     },
     {
       "id": "M18",
@@ -6885,18 +6887,18 @@
       {
         "id": "M16",
         "readiness": "Setup/approval missing",
-        "mode": "Draft generator OFF",
-        "works": "Published approved-voice filtering, complete captions, safe read/setup retries and honest save/history/completion failure reporting. Two QA social drafts saved/read back/removed; 701 release tests pass.",
-        "remaining": "Zero enabled real brand examples and no real connected account; no enabled live generation cycle or final authenticated browser visual pass.",
-        "next": "Owner supplies and approves real brand wording; configure a draft-only account and verify that wording before any activation."
+        "mode": "Draft preparation tested; generator OFF",
+        "works": "Live voice/account/Social Desk pages load. New local repair defaults new and edited copy to review-only, removes approval evidence from unapproved copy, rejects blank edits and hides setup controls on failed reads. Controlled action/form tests pass; disconnected manual draft saving and real rollback storage passed. Five proposed starter entries are prepared for owner review only, not saved or approved.",
+        "remaining": "Zero real approved voice entries remain. Eight source/test files are unpublished; exact wording approval and post-release form verification remain. The automatic generator stays Off.",
+        "next": "Publish the tested setup fixes after owner approval, then review the proposed wording and save review-only entries before explicitly approving anything for drafts."
       },
       {
         "id": "M17",
         "readiness": "Setup/approval missing",
-        "mode": "Publishing OFF; no accounts",
-        "works": "Publishing stays gated off. Full caption now preserves hook/CTA; disconnected write-disabled QA account and zero publishing attempts verified.",
-        "remaining": "Zero connected accounts; public delivery untested and non-LinkedIn automatic adapters unfinished.",
-        "next": "Connect only the intended account securely and finish/test its adapter; retain publishing Off."
+        "mode": "Draft preparation tested; publishing OFF",
+        "works": "Local fixes use schema-compatible account types, save unchecked controls as Off and enforce manual-only account/item boundaries before provider calls. A disconnected/no-token destination held an unapproved draft in the rollback check; zero provider calls or publication attempts. Existing 19 distribution items unchanged.",
+        "remaining": "No real social account/destination is confirmed or connected. Eight source/test files await publication; non-LinkedIn automatic adapters and public delivery remain unfinished/unverified.",
+        "next": "Publish the tested fixes after owner approval, identify the exact destination and prepare a disconnected manual draft account without credentials. Keep publishing and all writes Off."
       },
       {
         "id": "M18",
@@ -8576,13 +8578,13 @@
     "next_steps": [
       {
         "order": 1,
-        "action": "Draft repairs and test-data saving are complete. Owner must supply/approve real brand examples and securely configure the intended account; finish the required adapter before any public delivery.",
+        "action": "Brand/draft-only setup repairs are tested locally but unpublished. Publish the eight source/test files after owner approval and verify the changed forms; then review proposed wording and identify the real draft destination. No generator or publishing activation.",
         "modules": [
           "M16",
           "M17",
           "M18"
         ],
-        "boundary": "Keep public publishing off. Reddit stays off until commercial approval exists."
+        "boundary": "Keep all entries unapproved/review-only until owner choice; destination disconnected/no-token/write-disabled. Outbound, Reddit and ad writes Off; Stripe simulated; gameplay/Host untouched."
       },
       {
         "order": 2,
@@ -10756,5 +10758,17 @@
       "private_screenshot": "Ignored local output only; no Office screenshot committed to public repository",
       "business_record_mutations": 0
     }
+  },
+  "brand_draft_setup_2026_11_29": {
+    "state": "Fixed and tested locally; not published",
+    "branch": "fix/brand-draft-setup-20261129",
+    "source_test_file_count": 8,
+    "evidence": "docs/tracking/evidence/2026-11-29-brand-draft-setup/verification.json",
+    "real_voice_entries": 0,
+    "real_social_accounts": 0,
+    "existing_distribution_items": 19,
+    "operating_controls_unchanged": true,
+    "owner_wording_approval_missing": true,
+    "publication_approval_pending": true
   }
 }

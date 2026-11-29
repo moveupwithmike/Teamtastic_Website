@@ -1,0 +1,9 @@
+[
+  {
+    "evidence": "PASS: schema-compatible disconnected/no-token destination, review-only voice, draft with no approval/publish, no publish attempt or flag change; rolled back",
+    "accounts_after": 0,
+    "voice_after": 0,
+    "items_after": 19,
+    "config_hash": "4617c509402c783d6e8874929f128cfb"
+  }
+]

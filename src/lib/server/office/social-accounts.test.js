@@ -16,7 +16,7 @@ it("saves an unconnected account without optional credentials using the real dat
   const form = new FormData(); form.set("platform", "linkedin"); form.set("account_name", "QA page");
   await expect(createSocialAccount(form)).rejects.toThrow("success=created");
   expect(insert).toHaveBeenCalledWith(expect.objectContaining({ account_type: "company_page", credentials: {}, status: "disconnected" }));
-  expect(insert.mock.calls[0][0]).not.toHaveProperty("write_enabled");
+  expect(insert.mock.calls[0][0]).toHaveProperty("write_enabled", false);
 });
 it("requires owner authorisation before reading or saving an account", async () => {
   requireOfficeUser.mockRejectedValueOnce(new Error("unauthorised"));

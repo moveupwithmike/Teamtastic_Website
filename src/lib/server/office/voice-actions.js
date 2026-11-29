@@ -36,8 +36,8 @@ export async function createVoiceEntry(formData) {
     examples: parseExamples(formData.get("examples")),
     sort_order: Number.parseInt(formData.get("sort_order") || "0", 10) || 0,
     enabled: formData.get("enabled") === "on",
-    approved_by: user.email,
-    approved_at: new Date().toISOString(),
+    approved_by: formData.get("enabled") === "on" ? user.email : null,
+    approved_at: formData.get("enabled") === "on" ? new Date().toISOString() : null,
   };
   const { data, error } = await db.from("social_voice_entries").insert(payload).select("id,kind,label,enabled").single();
   if (error || !data) fail("voice_entry_failed");
@@ -55,9 +55,18 @@ export async function updateVoiceEntry(formData) {
   if (!entry) fail("voice_entry_missing");
 
   const changes = {};
-  if (formData.has("body")) changes.body = clean(formData.get("body"), 2000);
+  if (formData.has("body")) {
+    changes.body = clean(formData.get("body"), 2000);
+    if (!changes.body) fail("incomplete");
+  }
   if (formData.has("label")) changes.label = clean(formData.get("label"), 120) || null;
   if (formData.has("examples")) changes.examples = parseExamples(formData.get("examples"));
+  // Edited copy needs a fresh explicit approval before generators may use it.
+  if (["body", "label", "examples", "enabled"].some(key => formData.has(key))) {
+    changes.enabled = false;
+    changes.approved_by = null;
+    changes.approved_at = null;
+  }
   if (formData.has("enabled")) changes.enabled = formData.get("enabled") === "on";
   if (formData.has("enabled") && changes.enabled) {
     changes.approved_by = user.email;
