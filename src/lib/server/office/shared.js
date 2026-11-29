@@ -11,7 +11,7 @@ export function money(value) {
 
 export async function audit(action, user, decision = {}, prospectId = null, outcome = "completed", error = null) {
   const db = getSupabaseAdmin();
-  await db.from("agent_log").insert({
+  const { error: writeError } = await db.from("agent_log").insert({
     agent_name: "office",
     action,
     outcome,
@@ -19,4 +19,7 @@ export async function audit(action, user, decision = {}, prospectId = null, outc
     decision: { ...decision, actor: user.email },
     error,
   });
+  // Existing callers may ignore the receipt. Callers that need to report a
+  // separately saved action can distinguish it from a failed history write.
+  return { recorded: !writeError };
 }

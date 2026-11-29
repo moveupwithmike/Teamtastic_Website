@@ -1,0 +1,1284 @@
+
+ RUN  v4.1.12 /private/tmp/eddy-preserved-before-fix-20261128
+
+ ❯ src/lib/server/office/shared.test.js (3 tests | 2 failed) 17ms
+     × writes an attributed office audit record 4ms
+     × does not report a database-rejected history write as recorded 0ms
+ ❯ src/app/office/(private)/campaigns/sales-actions.test.js (11 tests | 8 failed) 12ms
+     × confirms a saved approve and records one attributed history entry 5ms
+     × preserves a saved approve when history has a database failure 1ms
+     × preserves a saved approve when history has a transport failure 1ms
+     × confirms a saved reject and records one attributed history entry 0ms
+     × preserves a saved reject when history has a database failure 0ms
+     × preserves a saved reject when history has a transport failure 0ms
+     × does not claim a failed review saved, even when its history also fails 0ms
+     × marks an unconfirmed review receipt as failed in history 2ms
+ ❯ src/app/office/(private)/campaigns/page.test.jsx (4 tests | 3 failed) 17ms
+   × shows a confirmed review save separately from email delivery 12ms
+   × warns about missing history without telling the owner to repeat a saved review 1ms
+   × does not claim success when both review and history failed 2ms
+ ❯ src/app/vs/hooray-teams/page.test.jsx (4 tests | 4 failed) 221ms
+     × credits both providers with published prices and online quote requests 139ms
+     × does not turn unknown provider details into negative claims 53ms
+     × provides readable cell labels and hides decorative icons from assistive technology 17ms
+     × dates the evidence and links to the provider source and Teamtastic pricing 12ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/vs/hooray-teams/page.test.jsx > sourced provider comparison > credits both providers with published prices and online quote requests
+TestingLibraryElementError: Unable to find an accessible element with the role "row" and name "Starting prices published Yes Yes"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"flex flex-col min-h-screen bg-brand-dark"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Teamtastic vs Hooray Teams":
+  [36m<h1[39m
+    [33mclass[39m=[32m"text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight"[39m
+  [36m/>[39m
+
+  Name "What you actually pay":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-2xl sm:text-3xl font-extrabold text-white text-center mb-4"[39m
+  [36m/>[39m
+
+  Name "Teamtastic":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-lg font-bold text-white mb-2"[39m
+  [36m/>[39m
+
+  Name "Hooray Teams":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-lg font-bold text-white mb-2"[39m
+  [36m/>[39m
+
+  Name "Side by side":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-2xl sm:text-3xl font-extrabold text-white text-center mb-12"[39m
+  [36m/>[39m
+
+  Name "Who actually hosts your event":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-2xl sm:text-3xl font-extrabold text-white text-center mb-12"[39m
+  [36m/>[39m
+
+  Name "One consistent host":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-base font-bold text-white mb-2"[39m
+  [36m/>[39m
+
+  Name "No 24-hour wait":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-base font-bold text-white mb-2"[39m
+  [36m/>[39m
+
+  Name "Play before you book":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-base font-bold text-white mb-2"[39m
+  [36m/>[39m
+
+  Name "See it before you book it":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-3xl font-extrabold text-white"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-lg text-zinc-400 max-w-2xl mx-auto"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-zinc-400 text-center max-w-2xl mx-auto mb-12"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-300 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 mt-2"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-300 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 mt-2"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs text-zinc-500 mt-6 text-center max-w-2xl mx-auto"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-zinc-400"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Get a Custom Quote":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-[0_0_25px_rgba(139,92,246,0.4)] transition-all duration-300 hover:-translate-y-1"[39m
+    [33mhref[39m=[32m"/#quiz"[39m
+  [36m/>[39m
+
+  Name "Michael hosts personally":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-purple-300 hover:text-white underline"[39m
+    [33mhref[39m=[32m"/about"[39m
+  [36m/>[39m
+
+  Name "Get a Custom Quote":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-[0_0_25px_rgba(139,92,246,0.4)] transition-all duration-300 hover:-translate-y-1"[39m
+    [33mhref[39m=[32m"/#quiz"[39m
+  [36m/>[39m
+
+  Name "Try a Free Game First":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-zinc-200 border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1"[39m
+    [33mhref[39m=[32m"https://teamtastic.games"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  table:
+
+  Name "":
+  [36m<table[39m
+    [33mclass[39m=[32m"w-full text-sm"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody[39m
+    [33mclass[39m=[32m"divide-y divide-white/5"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  row:
+
+  Name "Feature Teamtastic Hooray Teams":
+  [36m<tr[39m
+    [33mclass[39m=[32m"border-b border-white/10"[39m
+  [36m/>[39m
+
+  Name "Try the actual game before booking":
+  [36m<tr[39m
+    [33mclass[39m=[32m"hover:bg-white/[0.02] transition-colors"[39m
+  [36m/>[39m
+
+  Name "Real price shown before you talk to anyone":
+  [36m<tr[39m
+    [33mclass[39m=[32m"hover:bg-white/[0.02] transition-colors"[39m
+  [36m/>[39m
+
+  Name "Book without waiting on a callback":
+  [36m<tr[39m
+    [33mclass[39m=[32m"hover:bg-white/[0.02] transition-colors"[39m
+  [36m/>[39m
+
+  Name "Same named host every time":
+  [36m<tr[39m
+    [33mclass[39m=[32m"hover:bg-white/[0.02] transition-colors"[39m
+  [36m/>[39m
+
+  Name "Free self-serve tier (no card required)":
+  [36m<tr[39m
+    [33mclass[39m=[32m"hover:bg-white/[0.02] transition-colors"[39m
+  [36m/>[39m
+
+  Name "Custom questions, branding & inside jokes":
+  [36m<tr[39m
+    [33mclass[39m=[32m"hover:bg-white/[0.02] transition-colors"[39m
+  [36m/>[39m
+
+  Name "Scales past 200 players":
+  [36m<tr[39m
+    [33mclass[39m=[32m"hover:bg-white/[0.02] transition-colors"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  columnheader:
+
+  Name "Feature":
+  [36m<th[39m
+    [33mclass[39m=[32m"text-left py-4 px-4 text-zinc-400 font-semibold w-1/2"[39m
+  [36m/>[39m
+
+  Name "Teamtastic":
+  [36m<th[39m
+    [33mclass[39m=[32m"py-4 px-3 text-white font-bold text-center"[39m
+  [36m/>[39m
+
+  Name "Hooray Teams":
+  [36m<th[39m
+    [33mclass[39m=[32m"py-4 px-3 text-zinc-500 font-medium text-center text-xs"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  cell:
+
+  Name "Try the actual game before booking":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-4 text-zinc-300"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "Real price shown before you talk to anyone":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-4 text-zinc-300"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "Book without waiting on a callback":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-4 text-zinc-300"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "Same named host every time":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-4 text-zinc-300"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "Free self-serve tier (no card required)":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-4 text-zinc-300"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "Custom questions, branding & inside jokes":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-4 text-zinc-300"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "Scales past 200 players":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-4 text-zinc-300"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<main[39m
+    [33mclass[39m=[32m"flex flex-col min-h-screen bg-brand-dark"[39m
+  [36m>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"relative pt-24 pb-16 overflow-hidden"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/20 via-zinc-950 to-zinc-950"[39m
+      [36m/>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center space-y-6"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"inline-flex items-center gap-2 rounded-full border border-purple-400/40 bg-purple-950/60 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-purple-200"[39m
+        [36m>[39m
+          [0mComparison[0m
+        [36m</div>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight"[39m
+        [36m>[39m
+          [0mTeamtastic vs [0m
+          [36m<span[39m
+            [33mclass[39m=[32m"text-brand-purple"[39m
+          [36m>[39m
+            [0mHooray Teams[0m
+          [36m</span>[39m
+        [36m</h1>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-lg text-zinc-400 max-w-2xl mx-auto"[39m
+        [36m>[39m
+          [0mBoth run live-hosted virtual team building. Here's where they actually differ — pricing transparency, how fast you can book, and who shows up to host.[0m
+        [36m</p>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-[0_0_25px_rgba(139,92,246,0.4)] transition-all duration-300 hover:-translate-y-1"[39m
+          [33mhref[39m=[32m"/#quiz"[39m
+        [36m>[39m
+          [0mGet a Custom Quote [0m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-arrow-right h-5 w-5"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M5 12h14"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m12 5 7 7-7 7"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</a>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"py-16 md:py-20 bg-zinc-950/40 border-y border-white/5"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mx-auto max-w-5xl px-4 sm:px-6 lg:px-8"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-2xl sm:text-3xl font-extrabold text-white text-center mb-4"[39m
+        [36m>[39m
+          [0mWhat you actually pay[0m
+        [36m</h2>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-zinc-400 text-center max-w-2xl mx-auto mb-12"[39m
+        [36m>[39m
+          [0mHooray Teams headlines “fun starts at $12/person,” but their bookable events are priced per group, not per person — listings we checked run $149–$249 per group for a 60-minute session, and pricing is only confirmed after they contact you within 24 hours. Teamtastic shows you a real number up front.[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid grid-cols-1 md:grid-cols-2 gap-6"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"glassmorphism rounded-2xl p-6 border border-purple-500/20 bg-purple-500/5"[39m
+          [36m>[39m
+            [36m<h3[39m
+              [33mclass[39m=[32m"text-lg font-bold text-white mb-2"[39m
+            [36m>[39m
+              [0mTeamtastic[0m
+            [36m</h3>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-zinc-300 leading-relaxed"[39m
+            [36m>[39m
+              [0mLive-hosted Teamtastic events start at $35 per person, with a $350 minimum for groups up to 10.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-zinc-400 mt-2"[39m
+            [36m>[39m
+              [0mPrice shown instantly. No callback required.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"glassmorphism rounded-2xl p-6 border border-white/5"[39m
+          [36m>[39m
+            [36m<h3[39m
+              [33mclass[39m=[32m"text-lg font-bold text-white mb-2"[39m
+            [36m>[39m
+              [0mHooray Teams[0m
+            [36m</h3>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-zinc-300 leading-relaxed"[39m
+            [36m>[39m
+              [0mHeadline: “$12/person.” Actual listed events: $149–$249 per group (60 min).[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-zinc-400 mt-2"[39m
+            [36m>[39m
+              [0mFinal price confirmed after they reach out — typically within 24 hours.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"py-16 md:py-20"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mx-auto max-w-4xl px-4 sm:px-6 lg:px-8"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-2xl sm:text-3xl font-extrabold text-white text-center mb-12"[39m
+        [36m>[39m
+          [0mSide by side[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"overflow-x-auto"[39m
+        [36m>[39m
+          [36m<table[39m
+            [33mclass[39m=[32m"w-full text-sm"[39m
+          [36m>[39m
+            [36m<thead>[39m
+              [36m<tr[39m
+                [33mclass[39m=[32m"border-b border-white/10"[39m
+              [36m>[39m
+                [36m<th[39m
+                  [33mclass[39m=[32m"text-left py-4 px-4 text-zinc-400 font-semibold w-1/2"[39m
+                [36m>[39m
+                  [0mFeature[0m
+                [36m</th>[39m
+                [36m<th[39m
+                  [33mclass[39m=[32m"py-4 px-3 text-white font-bold text-center"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"inline-block px-3 py-1 bg-purple-600 round...
+ ❯ Object.getElementError ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/app/vs/hooray-teams/page.test.jsx:11:26
+      9|   it("credits both providers with published prices and online quote re…
+     10|     for (const feature of ["Starting prices published", "Online quote …
+     11|       const row = screen.getByRole("row", { name: `${feature} Yes Yes`…
+       |                          ^
+     12|       expect(within(row).getAllByRole("cell").map(cell => cell.textCon…
+     13|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  src/app/vs/hooray-teams/page.test.jsx > sourced provider comparison > does not turn unknown provider details into negative claims
+TestingLibraryElementError: Unable to find an accessible element with the role "row" and name "Free self-service tier advertised Yes Check with provider"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"flex flex-col min-h-screen bg-brand-dark"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Teamtastic vs Hooray Teams":
+  [36m<h1[39m
+    [33mclass[39m=[32m"text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight"[39m
+  [36m/>[39m
+
+  Name "What you actually pay":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-2xl sm:text-3xl font-extrabold text-white text-center mb-4"[39m
+  [36m/>[39m
+
+  Name "Teamtastic":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-lg font-bold text-white mb-2"[39m
+  [36m/>[39m
+
+  Name "Hooray Teams":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-lg font-bold text-white mb-2"[39m
+  [36m/>[39m
+
+  Name "Side by side":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-2xl sm:text-3xl font-extrabold text-white text-center mb-12"[39m
+  [36m/>[39m
+
+  Name "Who actually hosts your event":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-2xl sm:text-3xl font-extrabold text-white text-center mb-12"[39m
+  [36m/>[39m
+
+  Name "One consistent host":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-base font-bold text-white mb-2"[39m
+  [36m/>[39m
+
+  Name "No 24-hour wait":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-base font-bold text-white mb-2"[39m
+  [36m/>[39m
+
+  Name "Play before you book":
+  [36m<h3[39m
+    [33mclass[39m=[32m"text-base font-bold text-white mb-2"[39m
+  [36m/>[39m
+
+  Name "See it before you book it":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-3xl font-extrabold text-white"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-lg text-zinc-400 max-w-2xl mx-auto"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-zinc-400 text-center max-w-2xl mx-auto mb-12"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-300 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 mt-2"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-300 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 mt-2"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xs text-zinc-500 mt-6 text-center max-w-2xl mx-auto"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-400 leading-relaxed"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-zinc-400"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Get a Custom Quote":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-[0_0_25px_rgba(139,92,246,0.4)] transition-all duration-300 hover:-translate-y-1"[39m
+    [33mhref[39m=[32m"/#quiz"[39m
+  [36m/>[39m
+
+  Name "Michael hosts personally":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-purple-300 hover:text-white underline"[39m
+    [33mhref[39m=[32m"/about"[39m
+  [36m/>[39m
+
+  Name "Get a Custom Quote":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-[0_0_25px_rgba(139,92,246,0.4)] transition-all duration-300 hover:-translate-y-1"[39m
+    [33mhref[39m=[32m"/#quiz"[39m
+  [36m/>[39m
+
+  Name "Try a Free Game First":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-zinc-200 border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1"[39m
+    [33mhref[39m=[32m"https://teamtastic.games"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  table:
+
+  Name "":
+  [36m<table[39m
+    [33mclass[39m=[32m"w-full text-sm"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody[39m
+    [33mclass[39m=[32m"divide-y divide-white/5"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  row:
+
+  Name "Feature Teamtastic Hooray Teams":
+  [36m<tr[39m
+    [33mclass[39m=[32m"border-b border-white/10"[39m
+  [36m/>[39m
+
+  Name "Try the actual game before booking":
+  [36m<tr[39m
+    [33mclass[39m=[32m"hover:bg-white/[0.02] transition-colors"[39m
+  [36m/>[39m
+
+  Name "Real price shown before you talk to anyone":
+  [36m<tr[39m
+    [33mclass[39m=[32m"hover:bg-white/[0.02] transition-colors"[39m
+  [36m/>[39m
+
+  Name "Book without waiting on a callback":
+  [36m<tr[39m
+    [33mclass[39m=[32m"hover:bg-white/[0.02] transition-colors"[39m
+  [36m/>[39m
+
+  Name "Same named host every time":
+  [36m<tr[39m
+    [33mclass[39m=[32m"hover:bg-white/[0.02] transition-colors"[39m
+  [36m/>[39m
+
+  Name "Free self-serve tier (no card required)":
+  [36m<tr[39m
+    [33mclass[39m=[32m"hover:bg-white/[0.02] transition-colors"[39m
+  [36m/>[39m
+
+  Name "Custom questions, branding & inside jokes":
+  [36m<tr[39m
+    [33mclass[39m=[32m"hover:bg-white/[0.02] transition-colors"[39m
+  [36m/>[39m
+
+  Name "Scales past 200 players":
+  [36m<tr[39m
+    [33mclass[39m=[32m"hover:bg-white/[0.02] transition-colors"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  columnheader:
+
+  Name "Feature":
+  [36m<th[39m
+    [33mclass[39m=[32m"text-left py-4 px-4 text-zinc-400 font-semibold w-1/2"[39m
+  [36m/>[39m
+
+  Name "Teamtastic":
+  [36m<th[39m
+    [33mclass[39m=[32m"py-4 px-3 text-white font-bold text-center"[39m
+  [36m/>[39m
+
+  Name "Hooray Teams":
+  [36m<th[39m
+    [33mclass[39m=[32m"py-4 px-3 text-zinc-500 font-medium text-center text-xs"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  cell:
+
+  Name "Try the actual game before booking":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-4 text-zinc-300"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "Real price shown before you talk to anyone":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-4 text-zinc-300"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "Book without waiting on a callback":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-4 text-zinc-300"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "Same named host every time":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-4 text-zinc-300"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "Free self-serve tier (no card required)":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-4 text-zinc-300"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "Custom questions, branding & inside jokes":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-4 text-zinc-300"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "Scales past 200 players":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-4 text-zinc-300"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<td[39m
+    [33mclass[39m=[32m"py-3.5 px-3 text-center"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<main[39m
+    [33mclass[39m=[32m"flex flex-col min-h-screen bg-brand-dark"[39m
+  [36m>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"relative pt-24 pb-16 overflow-hidden"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/20 via-zinc-950 to-zinc-950"[39m
+      [36m/>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center space-y-6"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"inline-flex items-center gap-2 rounded-full border border-purple-400/40 bg-purple-950/60 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-purple-200"[39m
+        [36m>[39m
+          [0mComparison[0m
+        [36m</div>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight"[39m
+        [36m>[39m
+          [0mTeamtastic vs [0m
+          [36m<span[39m
+            [33mclass[39m=[32m"text-brand-purple"[39m
+          [36m>[39m
+            [0mHooray Teams[0m
+          [36m</span>[39m
+        [36m</h1>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-lg text-zinc-400 max-w-2xl mx-auto"[39m
+        [36m>[39m
+          [0mBoth run live-hosted virtual team building. Here's where they actually differ — pricing transparency, how fast you can book, and who shows up to host.[0m
+        [36m</p>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-[0_0_25px_rgba(139,92,246,0.4)] transition-all duration-300 hover:-translate-y-1"[39m
+          [33mhref[39m=[32m"/#quiz"[39m
+        [36m>[39m
+          [0mGet a Custom Quote [0m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-arrow-right h-5 w-5"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M5 12h14"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m12 5 7 7-7 7"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</a>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"py-16 md:py-20 bg-zinc-950/40 border-y border-white/5"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mx-auto max-w-5xl px-4 sm:px-6 lg:px-8"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-2xl sm:text-3xl font-extrabold text-white text-center mb-4"[39m
+        [36m>[39m
+          [0mWhat you actually pay[0m
+        [36m</h2>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-zinc-400 text-center max-w-2xl mx-auto mb-12"[39m
+        [36m>[39m
+          [0mHooray Teams headlines “fun starts at $12/person,” but their bookable events are priced per group, not per person — listings we checked run $149–$249 per group for a 60-minute session, and pricing is only confirmed after they contact you within 24 hours. Teamtastic shows you a real number up front.[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid grid-cols-1 md:grid-cols-2 gap-6"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"glassmorphism rounded-2xl p-6 border border-purple-500/20 bg-purple-500/5"[39m
+          [36m>[39m
+            [36m<h3[39m
+              [33mclass[39m=[32m"text-lg font-bold text-white mb-2"[39m
+            [36m>[39m
+              [0mTeamtastic[0m
+            [36m</h3>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-zinc-300 leading-relaxed"[39m
+            [36m>[39m
+              [0mLive-hosted Teamtastic events start at $35 per person, with a $350 minimum for groups up to 10.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-zinc-400 mt-2"[39m
+            [36m>[39m
+              [0mPrice shown instantly. No callback required.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"glassmorphism rounded-2xl p-6 border border-white/5"[39m
+          [36m>[39m
+            [36m<h3[39m
+              [33mclass[39m=[32m"text-lg font-bold text-white mb-2"[39m
+            [36m>[39m
+              [0mHooray Teams[0m
+            [36m</h3>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-zinc-300 leading-relaxed"[39m
+            [36m>[39m
+              [0mHeadline: “$12/person.” Actual listed events: $149–$249 per group (60 min).[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-zinc-400 mt-2"[39m
+            [36m>[39m
+              [0mFinal price confirmed after they reach out — typically within 24 hours.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"py-16 md:py-20"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mx-auto max-w-4xl px-4 sm:px-6 lg:px-8"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-2xl sm:text-3xl font-extrabold text-white text-center mb-12"[39m
+        [36m>[39m
+          [0mSide by side[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"overflow-x-auto"[39m
+        [36m>[39m
+          [36m<table[39m
+            [33mclass[39m=[32m"w-full text-sm"[39m
+          [36m>[39m
+            [36m<thead>[39m
+              [36m<tr[39m
+                [33mclass[39m=[32m"border-b border-white/10"[39m
+              [36m>[39m
+                [36m<th[39m
+                  [33mclass[39m=[32m"text-left py-4 px-4 text-zinc-400 font-semibold w-1/2"[39m
+                [36m>[39m
+                  [0mFeature[0m
+                [36m</th>[39m
+                [36m<th[39m
+                  [33mclass[39m=[32m"py-4 px-3 text-white font-bold text-center"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"inline-block px-3 py-1 bg-purple-600 round...
+ ❯ Object.getElementError ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/app/vs/hooray-teams/page.test.jsx:21:26
+     19|   it("does not turn unknown provider details into negative claims", ()…
+     20|     for (const feature of ["Free self-service tier advertised", "Named…
+     21|       const row = screen.getByRole("row", { name: `${feature} Yes Chec…
+       |                          ^
+     22|       expect(within(row).getAllByRole("cell")[1]).toHaveTextContent("C…
+     23|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  src/app/vs/hooray-teams/page.test.jsx > sourced provider comparison > provides readable cell labels and hides decorative icons from assistive technology
+AssertionError: expected 'Try the actual game before booking' to match /^(Yes|No|Check with provider)$/
+
+- Expected:
+/^(Yes|No|Check with provider)$/
+
++ Received:
+"Try the actual game before booking"
+
+ ❯ src/app/vs/hooray-teams/page.test.jsx:32:40
+     30|   it("provides readable cell labels and hides decorative icons from as…
+     31|     for (const cell of screen.getAllByRole("cell")) {
+     32|       expect(cell.textContent?.trim()).toMatch(/^(Yes|No|Check with pr…
+       |                                        ^
+     33|       for (const icon of cell.querySelectorAll("svg")) expect(icon).to…
+     34|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  src/app/vs/hooray-teams/page.test.jsx > sourced provider comparison > dates the evidence and links to the provider source and Teamtastic pricing
+AssertionError: expected 'ComparisonTeamtastic vs Hooray TeamsB…' to contain 'Sources checked November 28, 2026'
+
+Expected: "Sources checked November 28, 2026"
+Received: "ComparisonTeamtastic vs Hooray TeamsBoth run live-hosted virtual team building. Here's where they actually differ — pricing transparency, how fast you can book, and who shows up to host.Get a Custom Quote What you actually payHooray Teams headlines “fun starts at $12/person,” but their bookable events are priced per group, not per person — listings we checked run $149–$249 per group for a 60-minute session, and pricing is only confirmed after they contact you within 24 hours. Teamtastic shows you a real number up front.TeamtasticLive-hosted Teamtastic events start at $35 per person, with a $350 minimum for groups up to 10.Price shown instantly. No callback required.Hooray TeamsHeadline: “$12/person.” Actual listed events: $149–$249 per group (60 min).Final price confirmed after they reach out — typically within 24 hours.Side by sideFeatureTeamtasticHooray TeamsTry the actual game before bookingReal price shown before you talk to anyoneBook without waiting on a callbackSame named host every timeFree self-serve tier (no card required)Custom questions, branding & inside jokesScales past 200 playersBased on Hooray Teams' public site as of this writing. Their catalog and pricing may change — always confirm current details directly with them.Who actually hosts your eventOne consistent hostBook Teamtastic and you know who's running the show — Michael hosts personally. Hooray Teams draws from a roster of different hosts per booking.No 24-hour waitHooray Teams' own booking flow states they'll reach out within 24 hours to confirm pricing. Teamtastic shows you a price and lets you try a free game the same minute.Play before you bookHooray Teams has no free preview of any listed event. Teamtastic's Self-Service Arcade tier is free, no card required.See it before you book itLive-hosted Teamtastic events start at $35 per person, with a $350 minimum for groups up to 10.Get a Custom Quote Try a Free Game First"
+
+ ❯ src/app/vs/hooray-teams/page.test.jsx:40:39
+     38|
+     39|   it("dates the evidence and links to the provider source and Teamtast…
+     40|     expect(document.body.textContent).toContain("Sources checked Novem…
+       |                                       ^
+     41|     expect(screen.getByRole("link", { name: "Hooray Teams pricing" }))…
+     42|     expect(screen.getByRole("link", { name: "Teamtastic pricing" })).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  src/app/office/(private)/campaigns/page.test.jsx > shows a confirmed review save separately from email delivery
+AssertionError: expected '<div class="space-y-6"><header><h1 cl…' to contain 'Your outreach review was saved'
+
+Expected: "Your outreach review was saved"
+Received: "<div class="space-y-6"><header><h1 class="text-3xl font-bold text-white">Eddy campaigns</h1><p class="mt-2 text-slate-300">Create and review a campaign for one Teamtastic offer.</p></header><section><h2>New campaign</h2><form class="space-y-3" action="javascript:throw new Error(&#x27;React form unexpectedly submitted.&#x27;)"><input type="hidden" name="request_id" value="02876143-426d-4226-ae85-dba5dfcaaddf"/><label class="block">Teamtastic offer<textarea required="" name="offer" minLength="10" maxLength="1200" rows="3" class="input mt-1 w-full" placeholder="What can a buyer book, and what is included?"></textarea></label><label class="block">Buyer signal<select name="signal_id" class="input mt-1 w-full"><option value="" selected="">Use my offer without an external buyer signal</option></select></label><label class="block">Landing page<select name="landing_path" class="input mt-1 w-full"><option value="/virtual-team-building">Virtual team building</option><option value="/virtual-holiday-party">Virtual holiday party</option><option value="/virtual-year-end-team-celebration">Year-end team celebration</option></select></label><button>Generate campaign</button></form></section><section><h2>Recent campaigns</h2><p class="text-slate-400">Your drafts and approved campaigns will appear here.</p></section></div><script>addEventListener("submit",function(a){if(!a.defaultPrevented){var c=a.target,d=a.submitter,e=c.action,b=d;if(d){var f=d.getAttribute("formAction");null!=f&&(e=f,b=null)}"javascript:throw new Error('React form unexpectedly submitted.')"===e&&(a.preventDefault(),b?(a=document.createElement("input"),a.name=b.name,a.value=b.value,b.parentNode.insertBefore(a,b),b=new FormData(c),a.parentNode.removeChild(a)):b=new FormData(c),a=c.ownerDocument||c,(a.$$reactFormReplay=a.$$reactFormReplay||[]).push(c,d,b))}});</script>"
+
+ ❯ src/app/office/(private)/campaigns/page.test.jsx:22:16
+     20| it("shows a confirmed review save separately from email delivery", asy…
+     21|   const html = await render({ result: "outreach_review_saved" });
+     22|   expect(html).toContain("Your outreach review was saved");
+       |                ^
+     23|   expect(html).toContain("This action did not send an email");
+     24|   expect(html).not.toContain("could not be recorded");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  src/app/office/(private)/campaigns/page.test.jsx > warns about missing history without telling the owner to repeat a saved review
+AssertionError: expected '<div class="space-y-6"><header><h1 cl…' to contain 'role="status"'
+
+Expected: "role="status""
+Received: "<div class="space-y-6"><header><h1 class="text-3xl font-bold text-white">Eddy campaigns</h1><p class="mt-2 text-slate-300">Create and review a campaign for one Teamtastic offer.</p></header><section><h2>New campaign</h2><form class="space-y-3" action="javascript:throw new Error(&#x27;React form unexpectedly submitted.&#x27;)"><input type="hidden" name="request_id" value="317f4858-56fb-4a4d-b80f-665d43bcb124"/><label class="block">Teamtastic offer<textarea required="" name="offer" minLength="10" maxLength="1200" rows="3" class="input mt-1 w-full" placeholder="What can a buyer book, and what is included?"></textarea></label><label class="block">Buyer signal<select name="signal_id" class="input mt-1 w-full"><option value="" selected="">Use my offer without an external buyer signal</option></select></label><label class="block">Landing page<select name="landing_path" class="input mt-1 w-full"><option value="/virtual-team-building">Virtual team building</option><option value="/virtual-holiday-party">Virtual holiday party</option><option value="/virtual-year-end-team-celebration">Year-end team celebration</option></select></label><button>Generate campaign</button></form></section><section><h2>Recent campaigns</h2><p class="text-slate-400">Your drafts and approved campaigns will appear here.</p></section></div><script>addEventListener("submit",function(a){if(!a.defaultPrevented){var c=a.target,d=a.submitter,e=c.action,b=d;if(d){var f=d.getAttribute("formAction");null!=f&&(e=f,b=null)}"javascript:throw new Error('React form unexpectedly submitted.')"===e&&(a.preventDefault(),b?(a=document.createElement("input"),a.name=b.name,a.value=b.value,b.parentNode.insertBefore(a,b),b=new FormData(c),a.parentNode.removeChild(a)):b=new FormData(c),a=c.ownerDocument||c,(a.$$reactFormReplay=a.$$reactFormReplay||[]).push(c,d,b))}});</script>"
+
+ ❯ src/app/office/(private)/campaigns/page.test.jsx:29:16
+     27| it("warns about missing history without telling the owner to repeat a …
+     28|   const html = await render({ result: "outreach_review_saved", warning…
+     29|   expect(html).toContain('role="status"');
+       |                ^
+     30|   expect(html).toContain('role="alert"');
+     31|   expect(html).toContain("Your review remains saved; do not submit it …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  src/app/office/(private)/campaigns/page.test.jsx > does not claim success when both review and history failed
+AssertionError: expected '<div class="space-y-6"><header><h1 cl…' to contain 'history entry could not be recorded e…'
+
+Expected: "history entry could not be recorded either"
+Received: "<div class="space-y-6"><header><h1 class="text-3xl font-bold text-white">Eddy campaigns</h1><p class="mt-2 text-slate-300">Create and review a campaign for one Teamtastic offer.</p></header><p role="alert" class="rounded-lg border border-amber-400/40 p-3 text-amber-200">The change could not be saved. Refresh the campaign, check its paused state, evidence dates, and provider connection, then try again.</p><section><h2>New campaign</h2><form class="space-y-3" action="javascript:throw new Error(&#x27;React form unexpectedly submitted.&#x27;)"><input type="hidden" name="request_id" value="4eb074fd-c439-4810-9bc7-a66d0df73200"/><label class="block">Teamtastic offer<textarea required="" name="offer" minLength="10" maxLength="1200" rows="3" class="input mt-1 w-full" placeholder="What can a buyer book, and what is included?"></textarea></label><label class="block">Buyer signal<select name="signal_id" class="input mt-1 w-full"><option value="" selected="">Use my offer without an external buyer signal</option></select></label><label class="block">Landing page<select name="landing_path" class="input mt-1 w-full"><option value="/virtual-team-building">Virtual team building</option><option value="/virtual-holiday-party">Virtual holiday party</option><option value="/virtual-year-end-team-celebration">Year-end team celebration</option></select></label><button>Generate campaign</button></form></section><section><h2>Recent campaigns</h2><p class="text-slate-400">Your drafts and approved campaigns will appear here.</p></section></div><script>addEventListener("submit",function(a){if(!a.defaultPrevented){var c=a.target,d=a.submitter,e=c.action,b=d;if(d){var f=d.getAttribute("formAction");null!=f&&(e=f,b=null)}"javascript:throw new Error('React form unexpectedly submitted.')"===e&&(a.preventDefault(),b?(a=document.createElement("input"),a.name=b.name,a.value=b.value,b.parentNode.insertBefore(a,b),b=new FormData(c),a.parentNode.removeChild(a)):b=new FormData(c),a=c.ownerDocument||c,(a.$$reactFormReplay=a.$$reactFormReplay||[]).push(c,d,b))}});</script>"
+
+ ❯ src/app/office/(private)/campaigns/page.test.jsx:38:16
+     36|   const html = await render({ error: "workspace_blocked", warning: "re…
+     37|   expect(html).toContain("The change could not be saved");
+     38|   expect(html).toContain("history entry could not be recorded either");
+       |                ^
+     39|   expect(html).toContain("Check the current draft before trying again"…
+     40|   expect(html).not.toContain("Your outreach review was saved");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  src/app/office/(private)/campaigns/sales-actions.test.js > campaign review and separate history receipts > confirms a saved approve and records one attributed history entry
+ FAIL  src/app/office/(private)/campaigns/sales-actions.test.js > campaign review and separate history receipts > confirms a saved reject and records one attributed history entry
+AssertionError: expected 'workspace_saved' to be 'outreach_review_saved' // Object.is equality
+
+Expected: "outreach_review_saved"
+Received: "workspace_saved"
+
+ ❯ src/app/office/(private)/campaigns/sales-actions.test.js:45:35
+     43|     it(`confirms a saved ${decision} and records one attributed histor…
+     44|       const query = await result(form(decision));
+     45|       expect(query.get("result")).toBe("outreach_review_saved");
+       |                                   ^
+     46|       expect(query.has("error")).toBe(false);
+     47|       expect(query.has("warning")).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  src/app/office/(private)/campaigns/sales-actions.test.js > campaign review and separate history receipts > preserves a saved approve when history has a database failure
+ FAIL  src/app/office/(private)/campaigns/sales-actions.test.js > campaign review and separate history receipts > preserves a saved reject when history has a database failure
+AssertionError: expected 'workspace_saved' to be 'outreach_review_saved' // Object.is equality
+
+Expected: "outreach_review_saved"
+Received: "workspace_saved"
+
+ ❯ src/app/office/(private)/campaigns/sales-actions.test.js:56:37
+     54|         else m.insert.mockRejectedValue(new Error("PRIVATE_TRANSPORT_D…
+     55|         const query = await result(form(decision));
+     56|         expect(query.get("result")).toBe("outreach_review_saved");
+       |                                     ^
+     57|         expect(query.get("warning")).toBe("review_history_unavailable"…
+     58|         expect(query.has("error")).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  src/app/office/(private)/campaigns/sales-actions.test.js > campaign review and separate history receipts > preserves a saved approve when history has a transport failure
+ FAIL  src/app/office/(private)/campaigns/sales-actions.test.js > campaign review and separate history receipts > preserves a saved reject when history has a transport failure
+AssertionError: expected 'PRIVATE_TRANSPORT_DETAIL' to match /^REDIRECT:/
+
+- Expected:
+/^REDIRECT:/
+
++ Received:
+"PRIVATE_TRANSPORT_DETAIL"
+
+ ❯ result src/app/office/(private)/campaigns/sales-actions.test.js:22:27
+     20| async function result(data = form()) {
+     21|   try { await reviewSalesCampaignOutreach(data); } catch (error) {
+     22|     expect(error.message).toMatch(/^REDIRECT:/);
+       |                           ^
+     23|     return new URL(error.message.slice("REDIRECT:".length), "https://e…
+     24|   }
+ ❯ src/app/office/(private)/campaigns/sales-actions.test.js:55:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  src/app/office/(private)/campaigns/sales-actions.test.js > campaign review and separate history receipts > does not claim a failed review saved, even when its history also fails
+AssertionError: expected null to be 'review_history_unavailable' // Object.is equality
+
+- Expected:
+"review_history_unavailable"
+
++ Received:
+null
+
+ ❯ src/app/office/(private)/campaigns/sales-actions.test.js:73:34
+     71|     expect(query.get("error")).toBe("workspace_blocked");
+     72|     expect(query.has("result")).toBe(false);
+     73|     expect(query.get("warning")).toBe("review_history_unavailable");
+       |                                  ^
+     74|     expect(query.toString()).not.toContain("PRIVATE");
+     75|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  src/app/office/(private)/campaigns/sales-actions.test.js > campaign review and separate history receipts > marks an unconfirmed review receipt as failed in history
+AssertionError: expected "vi.fn()" to be called with arguments: [ ObjectContaining{…} ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   ObjectContaining {
+-     "error": "campaign_review_blocked",
++   {
++     "action": "review_outreach_draft",
++     "agent_name": "office",
++     "decision": {
++       "actor": "qa@example.invalid",
++       "campaign_id": "11111111-1111-4111-8111-111111111111",
++       "decision": "approve",
++       "draft_id": "22222222-2222-4222-8222-222222222222",
++     },
++     "error": null,
+      "outcome": "failed",
++     "prospect_id": "33333333-3333-4333-8333-333333333333",
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/app/office/(private)/campaigns/sales-actions.test.js:81:22
+     79|     const query = await result();
+     80|     expect(query.get("error")).toBe("workspace_blocked");
+     81|     expect(m.insert).toHaveBeenCalledWith(expect.objectContaining({ ou…
+       |                      ^
+     82|   });
+     83|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  src/lib/server/office/shared.test.js > office shared helpers > writes an attributed office audit record
+AssertionError: expected undefined to deeply equal { recorded: true }
+
+- Expected:
+{
+  "recorded": true,
+}
+
++ Received:
+undefined
+
+ ❯ src/lib/server/office/shared.test.js:19:113
+     17|     getSupabaseAdmin.mockReturnValue({ from: vi.fn(() => ({ insert }))…
+     18|     const { audit } = await import("./shared");
+     19|     expect(await audit("review", { email: "owner@example.com" }, { id:…
+       |                                                                                                                 ^
+     20|     expect(insert).toHaveBeenCalledWith(expect.objectContaining({ acti…
+     21|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  src/lib/server/office/shared.test.js > office shared helpers > does not report a database-rejected history write as recorded
+AssertionError: expected undefined to deeply equal { recorded: false }
+
+- Expected:
+{
+  "recorded": false,
+}
+
++ Received:
+undefined
+
+ ❯ src/lib/server/office/shared.test.js:26:67
+     24|     getSupabaseAdmin.mockReturnValue({ from: () => ({ insert: async ()…
+     25|     const { audit } = await import("./shared");
+     26|     expect(await audit("review", { email: "owner@example.com" })).toEq…
+       |                                                                   ^
+     27|   });
+     28| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  17 failed | 5 passed (22)
+   Start at  21:05:29
+   Duration  2.03s (transform 223ms, setup 2.98s, import 424ms, tests 267ms, environment 1.49s)
+

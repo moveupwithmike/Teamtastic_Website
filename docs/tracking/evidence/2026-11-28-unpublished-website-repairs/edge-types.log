@@ -1,0 +1,27 @@
+
+> temp_next_app@0.1.0 typecheck:edge
+> deno check --no-lock --node-modules-dir=none supabase/functions/*/index.ts
+
+Check supabase/functions/audit-conversion-pages/index.ts
+Check supabase/functions/authorize-website-reporting/index.ts
+Check supabase/functions/check-approved-website-enrichment/index.ts
+Check supabase/functions/check-sales-readiness/index.ts
+Check supabase/functions/check-website-provider-access/index.ts
+Check supabase/functions/collect-family-competitors/index.ts
+Check supabase/functions/collect-organic-opportunities/index.ts
+Check supabase/functions/collect-phase3-signals/index.ts
+Check supabase/functions/discover-apollo-candidates/index.ts
+Check supabase/functions/draft-sequence-followups/index.ts
+Check supabase/functions/enforce-advertising-safety/index.ts
+Check supabase/functions/generate-daily-voice-brief/index.ts
+Check supabase/functions/ingest-gmail-replies/index.ts
+Check supabase/functions/notify-new-lead/index.ts
+Check supabase/functions/process-apollo-enrichment/index.ts
+Check supabase/functions/process-phase3-pipeline/index.ts
+Check supabase/functions/run-email-certification/index.ts
+Check supabase/functions/send-approved-outreach/index.ts
+Check supabase/functions/send-booking-reminders/index.ts
+Check supabase/functions/send-daily-sales-report/index.ts
+Check supabase/functions/send-nurture-emails/index.ts
+Check supabase/functions/sync-marketing-performance/index.ts
+Check supabase/functions/test-apollo-connection/index.ts

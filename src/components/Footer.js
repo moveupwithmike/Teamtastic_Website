@@ -108,6 +108,9 @@ export default function Footer() {
             <p className="text-sm text-zinc-400 max-w-xs">
               The high-octane corporate virtual game show your remote teams actually look forward to. Zero installations, infinite laughs.
             </p>
+            <Link href="/vs/hooray-teams" className="block text-sm font-medium text-zinc-400 hover:text-white transition-colors">
+              Compare: Teamtastic vs Hooray Teams →
+            </Link>
             {/* Compatibility Badge List */}
             <div className="pt-2">
               <span className="text-xs uppercase font-semibold tracking-wider text-zinc-500 block mb-2">

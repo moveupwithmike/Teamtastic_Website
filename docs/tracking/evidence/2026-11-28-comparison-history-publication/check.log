@@ -1,0 +1,46 @@
+
+> temp_next_app@0.1.0 check
+> npm run lint && npm run typecheck && npm test && npm run audit
+
+
+> temp_next_app@0.1.0 lint
+> eslint
+
+
+/private/tmp/eddy-website-publish-20261128/src/app/office/(private)/distribution/page.js
+  315:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+✖ 1 problem (0 errors, 1 warning)
+
+
+> temp_next_app@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+> temp_next_app@0.1.0 test
+> vitest run
+
+(node:92792) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /private/tmp/eddy-website-publish-20261128
+
+(node:92896) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  106 passed (106)
+      Tests  817 passed (817)
+   Start at  22:15:04
+   Duration  8.04s (transform 3.40s, setup 10.36s, import 6.38s, tests 8.28s, environment 16.62s)
+
+
+> temp_next_app@0.1.0 audit
+> npm audit --audit-level=high
+
+npm warn audit request to https://registry.npmjs.org/-/npm/v1/security/advisories/bulk failed, reason: getaddrinfo ENOTFOUND registry.npmjs.org
+undefined
+npm error audit endpoint returned an error
+npm error Log files were not written due to an error writing to the directory: /Users/moveupwithmike/.npm/_logs
+npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal

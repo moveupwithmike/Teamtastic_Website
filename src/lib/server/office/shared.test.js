@@ -16,7 +16,13 @@ describe("office shared helpers", () => {
     const insert = vi.fn(() => Promise.resolve({ error: null }));
     getSupabaseAdmin.mockReturnValue({ from: vi.fn(() => ({ insert })) });
     const { audit } = await import("./shared");
-    await audit("review", { email: "owner@example.com" }, { id: 1 }, "prospect_1", "failed", "problem");
+    expect(await audit("review", { email: "owner@example.com" }, { id: 1 }, "prospect_1", "failed", "problem")).toEqual({ recorded: true });
     expect(insert).toHaveBeenCalledWith(expect.objectContaining({ action: "review", prospect_id: "prospect_1", decision: { id: 1, actor: "owner@example.com" }, error: "problem" }));
+  });
+
+  it("does not report a database-rejected history write as recorded", async () => {
+    getSupabaseAdmin.mockReturnValue({ from: () => ({ insert: async () => ({ error: { code: "offline" } }) }) });
+    const { audit } = await import("./shared");
+    expect(await audit("review", { email: "owner@example.com" })).toEqual({ recorded: false });
   });
 });
