@@ -1,6 +1,6 @@
 {
   "date": "2026-11-29",
-  "state": "Fixed and tested locally; not published",
+  "state": "Published and verified live in recorded reporting/daily-operations scope",
   "branch": "fix/reporting-daily-ops-20261129",
   "base_main": "b20bbc766c0765452f42c033c3055b4117363716",
   "source_and_test_files": [
@@ -107,18 +107,45 @@
     "gameplay_host_changes": false
   },
   "limitations": [
-    "Six source/test files are unpublished; owner publication approval and changed-screen live verification remain.",
     "Actual campaign ROI/currency/cost attribution is not certified.",
     "No general operator task-completion UI was exercised; controlled backend completion was rolled back.",
     "Owner confirmed inbox arrival for the November 29 report only; this does not certify every future report.",
-    "No real payment, game execution, cold outreach or ad-write/monitor activation."
+    "No real payment, game execution, cold outreach or ad-write/monitor activation.",
+    "Live success paths verified; unavailable/error branches retain controlled automated proof without inducing a production outage."
   ],
   "health_advisories": 0,
   "status_changes": {
-    "M20": "Partial pending reporting UI release/live verification",
-    "M44": "Partial pending reporting UI release/live verification",
+    "M20": "Working in tested reporting scope; real ROI attribution not certified",
+    "M44": "Working in tested Office/reporting/delivery scope; future delivery not guaranteed",
     "M22": "Working in tested queue/backend scope",
     "M45": "Working; next automatic reporting runs now observed",
     "M50": "Working; previously pending recap recovery instruction superseded by published fix"
+  },
+  "publication": {
+    "approved": true,
+    "source_commit": "14a0457167fea89c61e3a716dd7ca4ef1ded5d3c",
+    "merge_commit": "d6a2853d280b0d113d933185a043e45547db9b21",
+    "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/11",
+    "deployment": "dpl_CkTnaP6LPXeNL5RiwZMeq6pLRvNb",
+    "state": "READY",
+    "live_alias_matches": true,
+    "tested_source_hashes_match": true,
+    "required_checks": [
+      "check",
+      "database-regression",
+      "edge-functions-typecheck"
+    ],
+    "browser_evidence": "post-release-browser.json",
+    "database_evidence": "post-release-readonly.json",
+    "verified": [
+      "Analytics and Meta show Read-only verified from actual fresh matching reports",
+      "All four provider cards verified; ad controls locked",
+      "Live ROI values match concurrent database summary: 1073 visitors, 4 leads, 2 qualified, zero revenue/deposits and unknown ROAS",
+      "Work queue remains 24 with no load alerts",
+      "Briefing shows November 29 report and new acceptance/inbox wording"
+    ],
+    "failure_state_limit": "Malformed/missing/stale/wrong-account/provider/query error branches were tested in controlled rendering; no live database/provider outage or fake successful report was injected.",
+    "private_screenshot": "Ignored local output only; no Office screenshot committed to public repository",
+    "business_record_mutations": 0
   }
 }

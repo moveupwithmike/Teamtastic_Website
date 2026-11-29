@@ -1,0 +1,78 @@
+{
+  "brief": {
+    "alerts": [],
+    "newWording": true,
+    "queue": "24",
+    "url": "https://www.teamtastic.events/office/morning-brief",
+    "reportDatePresent": true
+  },
+  "dashboard": {
+    "adLocked": true,
+    "alerts": [],
+    "cards": [
+      {
+        "name": "Google Analytics",
+        "text": "Google Analytics\n\nREAD-ONLY VERIFIED\n\nA recent report for the selected Analytics property was imported successfully."
+      },
+      {
+        "name": "Google Search Console",
+        "text": "Google Search Console\n\nREAD-ONLY VERIFIED\n\nRead-only Search Console access is configured. Recent report status is shown in Search opportunities."
+      },
+      {
+        "name": "Google Ads",
+        "text": "Google Ads\n\nREAD-ONLY VERIFIED\n\nA recent report for the selected Google Ads account was imported successfully. Reporting access does not enable campaign changes or spending."
+      },
+      {
+        "name": "Meta Ads",
+        "text": "Meta Ads\n\nREAD-ONLY VERIFIED\n\nA recent report for the selected Meta account was imported successfully. Spending remains blocked."
+      }
+    ],
+    "url": "https://www.teamtastic.events/office/command-center"
+  },
+  "roi": {
+    "alerts": [],
+    "hasCampaignReport": true,
+    "unavailable": false,
+    "url": "https://www.teamtastic.events/office/roi",
+    "values": [
+      {
+        "label": "Visitors",
+        "value": "1073"
+      },
+      {
+        "label": "Leads",
+        "value": "4"
+      },
+      {
+        "label": "Qualified",
+        "value": "2"
+      },
+      {
+        "label": "Calls",
+        "value": "0"
+      },
+      {
+        "label": "Proposals",
+        "value": "0"
+      },
+      {
+        "label": "Deposits",
+        "value": "0"
+      },
+      {
+        "label": "Revenue",
+        "value": "$0.00"
+      },
+      {
+        "label": "ROAS",
+        "value": "—"
+      }
+    ]
+  },
+  "work": {
+    "alerts": [],
+    "hasQueue": true,
+    "queue": "24",
+    "url": "https://www.teamtastic.events/office"
+  }
+}
