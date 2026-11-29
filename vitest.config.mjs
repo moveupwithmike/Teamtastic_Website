@@ -10,7 +10,7 @@ export default defineConfig({
     name: "component-jsx",
     enforce: "pre",
     transform(code, id) {
-      if (/\/src\/(?:components\/.*|app\/.*\/page)\.js$/.test(id)) {
+      if (/\/src\/(?:components\/.*|app\/(?:.*\/)?page)\.js$/.test(id)) {
         return transformWithOxc(code, id, { lang: "jsx", jsx: { runtime: "automatic" } });
       }
     },

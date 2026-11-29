@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-28",
+  "branch": "draft/about-faq-navigation-20261128",
+  "base_commit": "f2328dd007bf003611b2ae7e72fcecd0ccb4f462",
+  "state": "Fixed and tested locally; not published",
+  "frontend_tests": {
+    "passed": 833,
+    "files": 110
+  },
+  "targeted_tests": {
+    "original_draft_failed": 11,
+    "original_draft_passed": 5,
+    "fixed_passed": 16,
+    "fixed_failed": 0
+  },
+  "edge_tests": {
+    "passed": 299,
+    "failed": 0
+  },
+  "lint": {
+    "errors": 0,
+    "existing_image_warnings": 1
+  },
+  "typecheck": "passed in npm check and final production build",
+  "build": "Final local production build passed; existing font downloads needed network on the first build",
+  "audit_vulnerabilities": 0,
+  "audit_note": "Advisory service retried with network after sandbox DNS failure",
+  "browser_checks": {
+    "about_responsive_sizes": 7,
+    "family_responsive_sizes": 6,
+    "horizontal_overflow": false,
+    "header_collisions": false,
+    "portrait_loaded": true,
+    "keyboard_faq": true,
+    "matching_faq_schema": true,
+    "escape_and_focus": true,
+    "menu_closes_on_selection": true,
+    "quote_reaches_local_quiz": true,
+    "footer_about_links": true,
+    "landscape_drawer_scrolls_within_viewport": true
+  },
+  "local_preview": "http://127.0.0.1:3276/about",
+  "scope": [
+    "About Michael page and page-specific share metadata",
+    "Visible homepage FAQ and shared pricing/schema wording",
+    "About navigation/footer/sitemap links",
+    "Responsive menu and keyboard accessibility",
+    "Homepage JSX test coverage configuration"
+  ],
+  "exclusions": [
+    "Retired authorization helper and its test",
+    "Campaign workspace edits",
+    "Unverified Organization.sameAs LinkedIn company URL",
+    "Game and host source",
+    "Any live operating control or database change"
+  ],
+  "operating_controls": "No live controls changed. No form submitted, email sent, payment, Reddit request or advertising write. Stripe route tests use their existing simulations. No live credentials were copied into the preview worktree.",
+  "limits": [
+    "Biography teaching/DJ story is retained from the preserved draft; owner wording review remains before publication",
+    "Personal LinkedIn link attributes tested; external profile availability not independently verified",
+    "No gameplay/free-tier capacity or live-host availability certification",
+    "No push, PR, merge to main or deployment performed"
+  ],
+  "source_hashes": {
+    "src/app/about/page.js": "fc3da6278cf0abefd948fc7b3999d20538acf1eed177044016c741d8bf59411b",
+    "src/app/page.js": "bacc4e6c0bc61579808df3f2371efed8f0abc4180320bca8ec309c708e629c70",
+    "src/app/sitemap.js": "93529b7b6c7457510747093bca7245938eff45cd24f1f29dacbbe44ff836da53",
+    "src/components/Navbar.js": "2c3de61a4385ee867a6434a8b77324913db1c39156b07be68d0feb3ca7f41154",
+    "src/components/Footer.js": "9866d995f173971e012d174505d9f22f92be3f13a15c857fe7eb75c4ad432fad",
+    "vitest.config.mjs": "46aa4a6eb93cb84cd017fec7bfff59020684cd555a53f58f8d61b0ee388e320a"
+  }
+}

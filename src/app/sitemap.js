@@ -40,6 +40,7 @@ export default function sitemap() {
     url("/how-to-plan-a-virtual-family-reunion", 0.85, "monthly"),
     url("/family-trivia-starter",            0.82, "monthly"),
     url("/why-teamtastic",                   0.85, "monthly"),
+    url("/about",                            0.7,  "monthly"),
     url("/vs/hooray-teams",                  0.75, "monthly"),
     url("/resources",                        0.8,  "weekly"),
     url("/resources/faq",                    0.75),

@@ -10683,5 +10683,15 @@
     "deployment": "dpl_A8scXp9BoTekAHb2EcADLQFWtkJW",
     "evidence": "docs/tracking/evidence/2026-11-28-comparison-history-publication/verification.json",
     "readiness_counts_changed": false
+  },
+  "unpublished_about_faq_navigation": {
+    "date": "2026-11-28",
+    "state": "Fixed and tested locally; not published",
+    "branch": "draft/about-faq-navigation-20261128",
+    "affected_modules": [
+      "M01"
+    ],
+    "evidence": "docs/tracking/evidence/2026-11-28-about-faq-navigation/verification.json",
+    "live_readiness_ratings_changed": false
   }
 }

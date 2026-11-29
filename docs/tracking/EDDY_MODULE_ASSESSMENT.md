@@ -1,5 +1,9 @@
 # Eddy module assessment
 
+## About, FAQ and navigation draft — November 28, 2026
+
+These remaining public-page edits are fixed and tested on a local branch, with 833 Website tests, 16 focused cases and responsive browser proof. They are not published. Live M01 ratings and all operating controls remain unchanged; the biography remains for owner wording review. [Draft proof and limitations](evidence/2026-11-28-about-faq-navigation/verification.json).
+
 ## Comparison and campaign-history publication — November 28, 2026
 
 Both approved Website fixes are published and live verified. M01 now has a sourced, readable comparison page. M06 has a real saved QA rejection, exactly one history entry and zero emails; automated failures and live warning rendering were checked separately. All disposable QA rows were removed. The retired authorization helper is absent and returns 404. The release passed 817 Website tests, 299 active backend tests and all required GitHub checks. Readiness totals stay unchanged: this does not certify a running acquisition cycle. Stripe simulated; outbound, Reddit and ad writes off; gameplay/Host untouched. [Proof and limits](evidence/2026-11-28-comparison-history-publication/verification.json).
