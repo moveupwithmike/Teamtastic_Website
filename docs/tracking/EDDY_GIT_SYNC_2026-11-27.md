@@ -77,3 +77,11 @@ Publication and live verification completed: pull request #7 passed all required
 Local preview: `http://127.0.0.1:3276/about` (the localhost-only server remains available for review). Screenshot is in ignored local output, not published. Main/live readiness ratings are unchanged. No push, PR, main merge, deployment, database/control change, Stripe transaction, outbound activity, Reddit/ad write, gameplay or Host action occurred.
 
 [Draft verification and limits](evidence/2026-11-28-about-faq-navigation/verification.json) · [Browser proof](evidence/2026-11-28-about-faq-navigation/browser-proof.json).
+
+## November 28: approved About, FAQ and navigation published
+
+Owner-approved source `bd4cd28d81b55dbcaa14d90cae903e0687894cfb` passed all three required checks and merged via PR #9 as `bc684de0495a63bc14cf018368d502402af8b05f`. Production `dpl_Arugi7Je9AXhmaK9bj7bGMpAC6qS` is READY and serves the live alias. This supersedes the unpublished status of the selected About/FAQ/navigation draft above.
+
+Live browser checks passed portrait/metadata, About footer/menu selection, quote-to-inquiry navigation without submission, Escape/focus, six matching FAQ/schema answers, keyboard price disclosure and no horizontal overflow at 320, 640, 768 and 1280px. HTTP checks passed About/home/book/comparison/portrait/sitemap; About appears once using the existing apex canonical URL. Private Office redirects to login and retired helper remains 404. A first smoke assertion assumed a www sitemap URL; it was corrected to the existing apex convention. Initial browser selectors did not match the native summary; the exact summary keyboard check then passed. Collapsed answers were compared using textContent, not hidden innerText. No application change was needed for these test-harness corrections.
+
+M01 status and the module map are updated; overall readiness totals stay unchanged. Full operating configuration hash before/after is identical (`4617c509402c783d6e8874929f128cfb`). No database writes, messages or payment/provider calls. Stripe simulated; outbound, Reddit and ad writes off; gameplay/Host untouched. The retired helper, campaign extras and unverified company LinkedIn metadata remain excluded. [Live evidence](evidence/2026-11-28-about-faq-navigation/verification.json).

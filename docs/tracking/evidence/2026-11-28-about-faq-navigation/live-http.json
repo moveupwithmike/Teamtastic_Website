@@ -1,0 +1,42 @@
+{
+  "paths": {
+    "/about": {
+      "status": 200,
+      "final_url": "https://www.teamtastic.events/about",
+      "bytes": 56430
+    },
+    "/": {
+      "status": 200,
+      "final_url": "https://www.teamtastic.events/",
+      "bytes": 192816
+    },
+    "/sitemap.xml": {
+      "status": 200,
+      "final_url": "https://www.teamtastic.events/sitemap.xml",
+      "bytes": 15073
+    },
+    "/book": {
+      "status": 200,
+      "final_url": "https://www.teamtastic.events/book",
+      "bytes": 33066
+    },
+    "/vs/hooray-teams": {
+      "status": 200,
+      "final_url": "https://www.teamtastic.events/vs/hooray-teams",
+      "bytes": 59134
+    },
+    "/michael-host-emcee.png": {
+      "status": 200,
+      "final_url": "https://www.teamtastic.events/michael-host-emcee.png",
+      "bytes": 1853127
+    },
+    "/office/activity": {
+      "status": 200,
+      "final_url": "https://www.teamtastic.events/office/login",
+      "bytes": 35425
+    }
+  },
+  "about_sitemap_once": true,
+  "comparison_sitemap_retained": true,
+  "retired_helper": 404
+}
