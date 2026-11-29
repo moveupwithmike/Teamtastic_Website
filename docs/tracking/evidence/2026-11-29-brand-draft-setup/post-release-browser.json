@@ -1,0 +1,23 @@
+{
+  "accounts": {
+    "url": "https://www.teamtastic.events/office/social-accounts",
+    "gateCheckboxes": [
+      "79 checkbox Social desk master switch — gate for every automated Social Desk action, Value: 0",
+      "81 checkbox Morning generator — proposes the day's social drafts for review (never publishes), Value: 0",
+      "83 checkbox LinkedIn write permission, Value: 0",
+      "85 checkbox Instagram write permission, Value: 0",
+      "87 checkbox Facebook write permission, Value: 0",
+      "89 checkbox X write permission, Value: 0"
+    ],
+    "manualDefault": true,
+    "newDraftDestinationForm": true,
+    "noDestinations": true,
+    "unavailable": false
+  },
+  "voice": {
+    "url": "https://www.teamtastic.events/office/voice",
+    "reviewOnlyDefault": true,
+    "emptyLibrary": true,
+    "unavailable": false
+  }
+}

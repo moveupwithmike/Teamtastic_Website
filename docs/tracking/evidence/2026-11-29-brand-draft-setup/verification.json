@@ -4,7 +4,7 @@
     "M16",
     "M17"
   ],
-  "state": "Fixed and tested locally; not published",
+  "state": "Published; live forms verified read-only",
   "branch": "fix/brand-draft-setup-20261129",
   "base_main": "32004230e0ff2b5de74267d4d8d83086814ea143",
   "source_and_test_files": [
@@ -83,8 +83,16 @@
     "social_desk_loaded": true,
     "all_load_alerts": 0,
     "observed_original_defects": true,
-    "changed_forms_live_verified": false,
-    "screenshot": "Ignored local output/live-switches-off.jpg only; no private Office screenshot committed"
+    "changed_forms_live_verified": true,
+    "screenshot": "Ignored local output/brand-draft-setup-20261129/brand-live.jpg; no private Office screenshot committed",
+    "method": "Signed-in native Chrome after browser extension attachment timed out",
+    "observations": [
+      "Draft destination form present; manual mode selected; six social/generator/write controls Off.",
+      "Company page/person choices available; no destination rows.",
+      "Voice form defaults to Review only (not used in drafts); empty library."
+    ],
+    "mutation_forms_submitted": false,
+    "limits": "Saving, editing, failure branches and provider blocking retain automated and rollback proof; no fresh live browser mutations or public publishing attempted."
   },
   "setup_plan": {
     "file": "review-only-brand-plan.json",
@@ -107,11 +115,21 @@
     "gameplay_host_changes": false
   },
   "limits": [
-    "Eight source/test files await owner publication approval and changed-form live verification.",
+    "Published forms verified read-only. Live browser save/edit and induced failure paths were not exercised; those retain automated and rollback proof.",
     "No real wording is approved and no real social destination/account is confirmed or connected. Proposed starter wording is for review only.",
     "Automatic generation remains Off; manual draft-save proof does not certify a live automatic generation cycle.",
     "Only the existing LinkedIn automatic adapter exists; other automatic adapters and real public delivery remain unfinished/unverified.",
     "No persistent QA data or provider authentication was created; connected proof was rollback-only."
   ],
-  "readiness": "M16/M17 remain Setup/approval missing; overall module counts unchanged."
+  "readiness": "M16/M17 remain Setup/approval missing; overall module counts unchanged.",
+  "publication": {
+    "pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/13",
+    "source_commit": "612910d99d909fc423a50a5f62e06f3356dae731",
+    "merge_commit": "d4bffd009764ab979a36c92c1fc9fa05a9907784",
+    "deployment": "dpl_Dt3bETHJPZuHoAsbQtXMonKBejDJ",
+    "deployment_state": "READY",
+    "production_alias_verified": true,
+    "required_pr_checks": "passed; database setup retried after GitHub API rate limit",
+    "source_hashes_match": true
+  }
 }
