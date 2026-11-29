@@ -1,0 +1,16 @@
+{
+  "corporate_variants": 3,
+  "corporate_hooks_verified": true,
+  "remote_hook_verified": true,
+  "consideration_qualifier_verified": true,
+  "social_gates": [
+    "83 checkbox Social desk master switch — gate for every automated Social Desk action, Value: 0",
+    "85 checkbox Morning generator — proposes the day's social drafts for review (never publishes), Value: 0",
+    "87 checkbox LinkedIn write permission, Value: 0",
+    "89 checkbox Instagram write permission, Value: 0",
+    "91 checkbox Facebook write permission, Value: 0",
+    "93 checkbox X write permission, Value: 0"
+  ],
+  "forms_submitted": "Read-only GET preview only; no saved entry/post or switch mutation",
+  "other_paths": "Save/edit/failure/provider blocking retain automated and rollback proof"
+}

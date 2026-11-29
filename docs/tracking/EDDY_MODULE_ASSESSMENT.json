@@ -10790,6 +10790,25 @@
     "destination": "disconnected/manual-only/no-token/write-disabled",
     "operating_controls_hash": "4617c509402c783d6e8874929f128cfb",
     "new_stored_posts": 0,
-    "restrictions": "Generator/publishing/outbound/Reddit/ad writes Off; Stripe simulated; gameplay/game server/Host untouched."
+    "restrictions": "Generator/publishing/outbound/Reddit/ad writes Off; Stripe simulated; gameplay/game server/Host untouched.",
+    "publication": {
+      "pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/15",
+      "source_commit": "16eb4a435ee5cded0dfe43d47499dc77f3f38900",
+      "merge_commit": "3057958ac41574189b348162a51b55a7782028d4",
+      "deployment": "dpl_AzXZT9yZovHrA56UaRhEiPToCyyZ",
+      "state": "READY",
+      "required_pr_checks": "all passed",
+      "post_merge_ci_note": "Database setup initially hit GitHub release API rate limit; failed setup job retried without code/workflow changes.",
+      "post_merge_checks": "passed after retry of rate-limited setup job"
+    },
+    "live_browser": {
+      "corporate_awareness": "Clicked Preview drafts; three distinct approved openings displayed, all labelled Draft \u2014 human approval required.",
+      "remote_awareness": "Remote-team hook selected with explicit audience/objective/channel reason.",
+      "consideration": "Customization wording retained Available customization options will be outlined in your event quote.",
+      "central_management": "Matching tags editable; new/edited wording defaults review-only; no live edit performed.",
+      "destination": "Manual and disconnected; six social/generator/write gates visibly Off.",
+      "side_effects": "Read-only GET previews only; no saved post, approval, message or switch change.",
+      "screenshot": "No private browser state or screenshot committed."
+    }
   }
 }

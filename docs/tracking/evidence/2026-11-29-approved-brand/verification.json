@@ -1,6 +1,6 @@
 {
   "date": "2026-11-29",
-  "state": "Approved configuration saved; Website preview tested locally; live preview publication pending",
+  "state": "Owner-approved configuration saved; Website draft preview published and verified live",
   "approval": "Exact user Step 2 revisions in this chat; draft use only",
   "entries": 26,
   "hooks": 10,
@@ -27,7 +27,7 @@
     "types": "passed",
     "lint": "0 errors; one existing Distribution image warning",
     "production_build": "passed; existing fonts download retried socket disconnects",
-    "audit": "separate network-enabled retry after sandbox DNS failure"
+    "audit": "0 vulnerabilities on network-enabled retry"
   },
   "saved_live": {
     "entries": 26,
@@ -45,5 +45,24 @@
     "Scheduled generator, publishing, outbound, Reddit and ad writes remain Off; no live automatic generation cycle/public delivery tested.",
     "Public LinkedIn URL pending from owner; no guessed URL or connection.",
     "Stripe simulated; no Stripe calls; gameplay/game server/Host untouched."
-  ]
+  ],
+  "publication": {
+    "pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/15",
+    "source_commit": "16eb4a435ee5cded0dfe43d47499dc77f3f38900",
+    "merge_commit": "3057958ac41574189b348162a51b55a7782028d4",
+    "deployment": "dpl_AzXZT9yZovHrA56UaRhEiPToCyyZ",
+    "state": "READY",
+    "required_pr_checks": "all passed",
+    "post_merge_ci_note": "Database setup initially hit GitHub release API rate limit; failed setup job retried without code/workflow changes.",
+    "post_merge_checks": "passed after retry of rate-limited setup job"
+  },
+  "live_browser": {
+    "corporate_awareness": "Clicked Preview drafts; three distinct approved openings displayed, all labelled Draft \u2014 human approval required.",
+    "remote_awareness": "Remote-team hook selected with explicit audience/objective/channel reason.",
+    "consideration": "Customization wording retained Available customization options will be outlined in your event quote.",
+    "central_management": "Matching tags editable; new/edited wording defaults review-only; no live edit performed.",
+    "destination": "Manual and disconnected; six social/generator/write gates visibly Off.",
+    "side_effects": "Read-only GET previews only; no saved post, approval, message or switch change.",
+    "screenshot": "No private browser state or screenshot committed."
+  }
 }
