@@ -19,8 +19,8 @@
     "off_module_review": "Eight disabled acquisition/email/warm modules now have connected simulation and backend replay evidence. The journey found and repaired drafting-worker failure/zero-limit checks. Operating states stay Off. Advertising remains a separate setup/provider requirement, and no simulation is a live acquisition certificate.",
     "readiness_counts": {
       "Working in tested scope": 36,
-      "Tested; live cycle unverified": 6,
-      "Setup/approval missing": 3,
+      "Tested; live cycle unverified": 7,
+      "Setup/approval missing": 2,
       "Partial": 4,
       "Pending sign-off": 1
     },
@@ -246,11 +246,11 @@
       "id": "M16",
       "name": "Brand wording and social drafts",
       "plain_english": "Keeps approved language and tone, and prepares social posts for review.",
-      "status": "Setup missing",
-      "current_findings": "Live voice/account/Social Desk pages load. Published repair defaults new and edited copy to review-only, removes approval evidence from unapproved copy, rejects blank edits and hides setup controls on failed reads. Controlled action/form tests pass; disconnected manual draft saving and real rollback storage passed. Five proposed starter entries are prepared for owner review only, not saved or approved. Remaining: Zero real approved voice entries remain. Published forms passed read-only live checks; save/edit/failure paths retain controlled test proof. Exact wording approval remains. The automatic generator stays Off.",
-      "readiness_class": "Setup/approval missing",
-      "operating_state": "Published; read-only live forms verified; generator OFF",
-      "next_action": "Owner review of exact proposed wording; save review-only entries before explicit draft-use approval. Generator and publishing stay Off.",
+      "status": "Tested; live cycle unverified",
+      "current_findings": "Owner-approved wording, voice, hooks and guardrails saved as 26 centrally managed entries. Draft preview matches audience/objective/channel and offers alternative hooks; generated samples use verified live approved records, remain unapproved and create no database posts. Controlled tag-reapproval, forbidden wording and no-guideline checks pass. Remaining: scheduled generation and live public delivery are Off and unverified; every completed post still needs human review.",
+      "readiness_class": "Tested; live cycle unverified",
+      "operating_state": "Approved library; automatic generator OFF",
+      "next_action": "Review sample drafts; no automatic generation/publication activation.",
       "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "brand_organic_evidence": "docs/tracking/evidence/2026-11-27-brand-organic-drafts/verification.json",
@@ -261,10 +261,10 @@
       "name": "Social accounts and publishing",
       "plain_english": "Connects social accounts and manages approved posts and publishing outcomes.",
       "status": "Setup missing",
-      "current_findings": "Published fixes use schema-compatible account types, save unchecked controls as Off and enforce manual-only account/item boundaries before provider calls. A disconnected/no-token destination held an unapproved draft in the rollback check; zero provider calls or publication attempts. Existing 19 distribution items unchanged. Remaining: No real social account/destination is confirmed or connected. The live manual-default form and Off controls passed read-only checks; non-LinkedIn automatic adapters and public delivery remain unfinished/unverified.",
+      "current_findings": "One approved Teamtastic LinkedIn company-page destination saved disconnected, manual-only, write-disabled and credential-free. The public URL/provider identity remain unconfirmed. No publishing attempted and all writes remain Off. Remaining: owner supplies exact public page URL; provider authentication/public delivery and non-LinkedIn automatic adapters remain deferred.",
       "readiness_class": "Setup/approval missing",
-      "operating_state": "Published; read-only live forms verified; publishing OFF",
-      "next_action": "Identify exact destination; prepare a disconnected manual draft account without credentials after owner choice. Keep publishing and all writes Off.",
+      "operating_state": "Disconnected manual-only destination; publishing OFF",
+      "next_action": "Owner supplies public LinkedIn company-page URL. Keep disconnected/no-token/manual-only/write-disabled.",
       "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "brand_organic_evidence": "docs/tracking/evidence/2026-11-27-brand-organic-drafts/verification.json",
@@ -6886,19 +6886,19 @@
       },
       {
         "id": "M16",
-        "readiness": "Setup/approval missing",
-        "mode": "Published; read-only live forms verified; generator OFF",
-        "works": "Published eight-file setup repair; read-only live form defaults and Off controls verified. Automated save/edit/error/provider-boundary tests and transaction rollback passed.",
-        "remaining": "Exact owner wording approval and real destination choice remain; generator/publishing Off. No live public-delivery claim; non-LinkedIn automatic adapters unfinished.",
-        "next": "Owner review of exact proposed wording; save review-only entries before explicit draft-use approval. Generator and publishing stay Off."
+        "readiness": "Tested; live cycle unverified",
+        "mode": "Approved library; automatic generator OFF",
+        "works": "Owner-approved wording, voice, hooks and guardrails saved as 26 centrally managed entries. Draft preview matches audience/objective/channel and offers alternative hooks; generated samples use verified live approved records, remain unapproved and create no database posts. Controlled tag-reapproval, forbidden wording and no-guideline checks pass. Remaining: scheduled generation and live public delivery are Off and unverified; every completed post still needs human review.",
+        "remaining": "Review sample drafts; no automatic generation/publication activation.",
+        "next": "Review sample drafts; no automatic generation/publication activation."
       },
       {
         "id": "M17",
         "readiness": "Setup/approval missing",
-        "mode": "Published; read-only live forms verified; publishing OFF",
-        "works": "Published eight-file setup repair; read-only live form defaults and Off controls verified. Automated save/edit/error/provider-boundary tests and transaction rollback passed.",
-        "remaining": "Exact owner wording approval and real destination choice remain; generator/publishing Off. No live public-delivery claim; non-LinkedIn automatic adapters unfinished.",
-        "next": "Identify exact destination; prepare a disconnected manual draft account without credentials after owner choice. Keep publishing and all writes Off."
+        "mode": "Disconnected manual-only destination; publishing OFF",
+        "works": "One approved Teamtastic LinkedIn company-page destination saved disconnected, manual-only, write-disabled and credential-free. The public URL/provider identity remain unconfirmed. No publishing attempted and all writes remain Off. Remaining: owner supplies exact public page URL; provider authentication/public delivery and non-LinkedIn automatic adapters remain deferred.",
+        "remaining": "Owner supplies public LinkedIn company-page URL. Keep disconnected/no-token/manual-only/write-disabled.",
+        "next": "Owner supplies public LinkedIn company-page URL. Keep disconnected/no-token/manual-only/write-disabled."
       },
       {
         "id": "M18",
@@ -7167,8 +7167,8 @@
     ],
     "readiness_counts": {
       "Working in tested scope": 36,
-      "Tested; live cycle unverified": 6,
-      "Setup/approval missing": 3,
+      "Tested; live cycle unverified": 7,
+      "Setup/approval missing": 2,
       "Partial": 4,
       "Pending sign-off": 1
     },
@@ -8578,7 +8578,7 @@
     "next_steps": [
       {
         "order": 1,
-        "action": "Published brand/draft setup forms passed read-only live verification. Owner review of proposed wording and identification of the real draft destination remain. No generator or publishing activation.",
+        "action": "Owner-approved wording and a disconnected manual LinkedIn destination are saved. Review the sample drafts and supply the public company-page URL. Generator/publishing activation remains excluded.",
         "modules": [
           "M16",
           "M17",
@@ -10781,5 +10781,15 @@
       "source_hashes_match": true
     },
     "live_verification": "Read-only forms; no data saved or activation"
+  },
+  "approved_brand_configuration_2026_11_29": {
+    "entries": 26,
+    "approval": "Owner chat, exact revised Step 2 wording",
+    "evidence": "docs/tracking/evidence/2026-11-29-approved-brand/verification.json",
+    "public_page_url_pending": true,
+    "destination": "disconnected/manual-only/no-token/write-disabled",
+    "operating_controls_hash": "4617c509402c783d6e8874929f128cfb",
+    "new_stored_posts": 0,
+    "restrictions": "Generator/publishing/outbound/Reddit/ad writes Off; Stripe simulated; gameplay/game server/Host untouched."
   }
 }

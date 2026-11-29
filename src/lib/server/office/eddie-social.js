@@ -61,7 +61,8 @@ export async function socialContextSlice(db) {
       .select("id,title,excerpt,community,intent_score,recommended_page,tracking_token,status")
       .in("status", ["review", "drafted"]).order("intent_score", { ascending: false }).limit(10),
     db.from("social_voice_entries")
-      .select("id,kind,body").eq("enabled", true).order("kind").limit(80),
+      .select("id,kind,label,body,tags,examples").eq("enabled", true)
+      .not("approved_at", "is", null).not("approved_by", "is", null).order("kind").limit(80),
   ]);
 
   const failures = [accountsResult, itemsResult, opportunitiesResult, voiceResult].filter((result) => result.error);
@@ -80,7 +81,9 @@ export async function socialContextSlice(db) {
         status: opportunity.status,
       })),
       voice: {
+        entries: voiceResult.data || [],
         signatures: voiceGroups("signature"),
+        openers: voiceGroups("opener"),
         phrases: voiceGroups("phrase"),
         avoid: voiceGroups("avoid"),
         rules: voiceGroups("rule"),

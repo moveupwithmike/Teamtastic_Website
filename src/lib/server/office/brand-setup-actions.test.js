@@ -33,6 +33,10 @@ it('invalidates approval after a body-only wording change',async()=>{
  await expect(updateVoiceEntry(form({id:'qa',body:'EDDY QA changed wording'}))).rejects.toThrow('success=updated');
  expect(state.writes[0].payload).toMatchObject({enabled:false,approved_by:null,approved_at:null});
 });
+it('changing matching tags invalidates approval and normalizes the central rules',async()=>{
+ await expect(updateVoiceEntry(form({id:'qa',tags:'Audience:REMOTE, channel:linkedin, audience:remote'}))).rejects.toThrow('success=updated');
+ expect(state.writes[0].payload).toMatchObject({tags:['audience:remote','channel:linkedin'],enabled:false,approved_by:null,approved_at:null});
+});
 it('allows explicit approval for draft generation',async()=>{
  await expect(updateVoiceEntry(form({id:'qa',body:'EDDY QA reviewed wording',enabled:'on'}))).rejects.toThrow('success=updated');
  expect(state.writes[0].payload).toMatchObject({enabled:true,approved_by:'owner@example.invalid'});

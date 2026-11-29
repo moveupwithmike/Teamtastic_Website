@@ -3,6 +3,7 @@ import { describe, it, expect, vi } from "vitest";
 import { createSupabaseAdminMock } from "@/test/supabase-admin-mock";
 vi.mock("server-only", () => ({}));
 import { buildMorningProposals, MAX_DAILY_PROPOSALS } from "./social-generator";
+import { readFileSync } from 'node:fs';
 
 const VOICE = [
   { id: "v-sig", kind: "signature", label: "Tagline", body: "Play. Connect. Celebrate.", source: "voice", sort_order: 1 },
@@ -58,6 +59,16 @@ function mockDb({ enabled = true, recent = [], voice = VOICE, accounts = ACCOUNT
 }
 
 describe("morning generator", () => {
+  it('uses configured channel/audience guidance and keeps brand drafts manual and unapproved',async()=>{
+    const voice=JSON.parse(readFileSync('docs/tracking/evidence/2026-11-29-approved-brand/approved-configuration.json','utf8')).entries;
+    const {db,insertBatch}=mockDb({voice}); await buildMorningProposals({db});
+    expect(insertBatch.length).toBeGreaterThan(0);
+    for(const draft of insertBatch){expect(draft.channel).toBe('linkedin');expect(draft.audience).toBe('corporate');expect(draft.requires_manual_post).toBe(true);expect(draft.status).toBe('draft');expect(draft.caption).toContain('Play. Connect. Celebrate!');expect(draft.source_evidence.reason).toContain('Human review required');expect(draft.caption).not.toContain('A quick thought for your feed');}
+  });
+  it('does not fall back to generic generation after branded policy approval is removed',async()=>{
+    const voice=JSON.parse(readFileSync('docs/tracking/evidence/2026-11-29-approved-brand/approved-configuration.json','utf8')).entries.filter(entry=>!entry.tags.includes('role:brand-policy'));
+    const {db,insertBatch}=mockDb({voice});await buildMorningProposals({db});expect(insertBatch).toHaveLength(0);
+  });
   it("is disabled when the generator switch is off", async () => {
     const { db, insertBatch } = mockDb({ enabled: false });
     const result = await buildMorningProposals({ db });
