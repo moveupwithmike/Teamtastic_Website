@@ -8,6 +8,8 @@ import { verifyTurnstile } from "@/lib/server/turnstile";
 import { clean } from "@/lib/server/validation";
 
 const SOURCES = new Set([
+  "discover_free_game", "discover_live_host", "free_games_live_host", "live_host_enquiry",
+  "public_qr_code_maker", "website", "game_recap", "event_closing_referral",
   "event_quiz",
   "playable_demo",
   "michael_event_concierge",

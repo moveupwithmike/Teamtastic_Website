@@ -87,6 +87,63 @@ describe("lead capture", () => {
     expect(body.code).toBe("BOT_VERIFICATION_FAILED");
   });
 
+  it("never permits a development token without a production verification secret", async () => {
+    process.env = { ...process.env, NODE_ENV: "production" };
+    const response = await postLead(leadPayload());
+    expect(response.status).toBe(400);
+    expect((await response.json()).code).toBe("BOT_VERIFICATION_FAILED");
+    expect(getSupabaseAdmin).not.toHaveBeenCalled();
+  });
+
+  it("verifies production intake before server persistence and ignores forged authority", async () => {
+    process.env = { ...process.env, NODE_ENV: "production" };
+    process.env.TURNSTILE_SECRET_KEY = "qa-provider-secret";
+    const provider = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(JSON.stringify({ success: true })));
+    const db = createSupabaseAdminMock({ tables: { leads: { data: null, error: null } } });
+    getSupabaseAdmin.mockImplementation(() => {
+      expect(provider).toHaveBeenCalledOnce();
+      return db;
+    });
+    try {
+      const response = await postLead(leadPayload({ turnstileToken: "qa-verified-token", status: "converted", prospect_id: "forged", context: { synthetic_test: true, external_send: true } }));
+      expect(response.status).toBe(200);
+      const [url, request] = provider.mock.calls[0];
+      expect(url).toBe("https://challenges.cloudflare.com/turnstile/v0/siteverify");
+      if (!(request.body instanceof FormData)) throw new Error("Expected verification form");
+      expect(request.body.get("response")).toBe("qa-verified-token");
+      const insert = db.from.mock.results.map(result => result.value).find(query => query.insert.mock.calls.length);
+      const row = insert.insert.mock.calls[0][0];
+      expect(row.status).toBe("new");
+      expect(row).not.toHaveProperty("prospect_id");
+      expect(row.context).not.toHaveProperty("synthetic_test");
+      expect(row.context).not.toHaveProperty("external_send");
+    } finally {
+      provider.mockRestore();
+    }
+  });
+
+  it.each(["discover_free_game", "discover_live_host", "free_games_live_host", "live_host_enquiry", "public_qr_code_maker", "website", "game_recap", "event_closing_referral"])("validates legacy source %s before server saving", async source => {
+    const db = createSupabaseAdminMock({ tables: { leads: { data: null, error: null } } });
+    getSupabaseAdmin.mockReturnValue(db);
+    expect((await postLead(leadPayload({source}))).status).toBe(200);
+    expect(db.from).toHaveBeenCalledWith("leads");
+  });
+
+  it("routes a legacy app enquiry through real Website validation and a matching receipt", async () => {
+    const db = createSupabaseAdminMock({ tables: { leads: { data: null, error: null } } });
+    getSupabaseAdmin.mockReturnValue(db);
+    const { POST: legacyPost } = await import("../marketing-intake/route.js");
+    const response = await legacyPost(new Request("https://www.teamtastic.events/api/marketing-intake", {
+      method:"POST", headers:{"content-type":"application/json",origin:"https://www.teamtastic.games"},
+      body:JSON.stringify(leadPayload({source:"event_closing_referral",preferredEventDate:"2030-12-17"})),
+    }));
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Access-Control-Allow-Origin")).toBe("https://www.teamtastic.games");
+    expect(await response.json()).toMatchObject({success:true,submissionId:VALID_SUBMISSION_ID});
+    const inserted=db.from.mock.results.map(result=>result.value).find(query=>query.insert.mock.calls.length).insert.mock.calls[0][0];
+    expect(inserted).toMatchObject({lead_source:"event_closing_referral",preferred_event_date:"2030-12-17",status:"new"});
+  });
+
   it("persists a new lead, fires the analytics event, and returns its recommendation", async () => {
     const supabase = createSupabaseAdminMock({
       tables: {
