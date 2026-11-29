@@ -1,0 +1,15 @@
+
+> temp_next_app@0.1.0 test
+> vitest run --maxWorkers=2 src/app/api/intake-verification/route.test.js
+
+
+ RUN  v4.1.12 /Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website
+
+(node:76089) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:43:27
+   Duration  4.69s (transform 332ms, setup 3.22s, import 352ms, tests 127ms, environment 0ms)
+

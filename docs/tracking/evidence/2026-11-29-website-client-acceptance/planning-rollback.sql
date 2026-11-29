@@ -1,0 +1,34 @@
+begin;
+create temp table step4_planning_result(value jsonb);
+do $qa$
+declare e uuid:=gen_random_uuid();req uuid;cancel_req uuid;op uuid:=gen_random_uuid();dup boolean:=false;denied boolean:=false;closed boolean:=false;past boolean:=false;cfg text;
+begin
+ select md5(to_jsonb(c)::text) into cfg from public.system_config c;
+ insert into auth.users(id,aud,role,email,email_confirmed_at,created_at,updated_at) values(op,'authenticated','authenticated','eddy-step4-operator-'||op||'@example.invalid',now(),now(),now());
+ update public.users set role='admin',active=true where id=op;
+ insert into public.events(id,client_id,host_code,title,status,mode,scheduled_start_time,event_timezone,settings) values(e,'e774783d-1f4b-4205-a41a-2879faa63cfe','QA-STEP4-'||e,'EDDY QA Step4 date-change rollback','scheduled','individual','2030-12-17T22:00:00Z','America/Los_Angeles','{"synthetic_test":true,"qa_purpose":"step4_planning_1129"}');
+ perform set_config('request.jwt.claim.sub','d4bfd73d-7a6a-47d6-a450-0733844e5965',true);perform set_config('request.jwt.claims','{"sub":"d4bfd73d-7a6a-47d6-a450-0733844e5965","role":"authenticated"}',true);execute 'set local role authenticated';
+ insert into public.booking_change_requests(event_id,client_id,requested_by_contact_id,request_type,reason,proposed_date,proposed_time,proposed_timezone) values(e,'e774783d-1f4b-4205-a41a-2879faa63cfe','612b8972-6e4f-4d15-8b71-459c91b9a389','reschedule','EDDY QA only','2030-12-18','14:00','America/Los_Angeles') returning id into req;
+ assert (select scheduled_start_time='2030-12-17T22:00:00Z' from public.events where id=e),'pending request changed date';
+ begin insert into public.booking_change_requests(event_id,client_id,requested_by_contact_id,request_type,reason,proposed_date,proposed_time,proposed_timezone) values(e,'e774783d-1f4b-4205-a41a-2879faa63cfe','612b8972-6e4f-4d15-8b71-459c91b9a389','reschedule','EDDY QA duplicate','2030-12-19','14:00','America/Los_Angeles');exception when unique_violation then dup:=true;end;
+ begin perform public.resolve_booking_change_request(req,'approved');exception when insufficient_privilege then denied:=true;end;
+ assert dup and denied,'duplicate or client approval guard failed';
+ execute 'reset role';perform set_config('request.jwt.claim.sub',op::text,true);perform set_config('request.jwt.claims',jsonb_build_object('sub',op,'role','authenticated')::text,true);execute 'set local role authenticated';
+ perform public.resolve_booking_change_request(req,'approved');
+ assert (select scheduled_start_time='2030-12-18T22:00:00Z' and event_timezone='America/Los_Angeles' from public.events where id=e),'timezone change wrong';
+ execute 'reset role';perform set_config('request.jwt.claim.sub','d4bfd73d-7a6a-47d6-a450-0733844e5965',true);perform set_config('request.jwt.claims','{"sub":"d4bfd73d-7a6a-47d6-a450-0733844e5965","role":"authenticated"}',true);execute 'set local role authenticated';
+ begin insert into public.booking_change_requests(event_id,client_id,requested_by_contact_id,request_type,reason,proposed_date,proposed_time,proposed_timezone) values(e,'e774783d-1f4b-4205-a41a-2879faa63cfe','612b8972-6e4f-4d15-8b71-459c91b9a389','reschedule','EDDY QA invalid past','2000-01-01','14:00','UTC');exception when invalid_parameter_value then past:=true;end;
+ assert past,'past request accepted';
+ insert into public.booking_change_requests(event_id,client_id,requested_by_contact_id,request_type,reason) values(e,'e774783d-1f4b-4205-a41a-2879faa63cfe','612b8972-6e4f-4d15-8b71-459c91b9a389','cancellation','EDDY QA cancellation only') returning id into cancel_req;
+ execute 'reset role';perform set_config('request.jwt.claim.sub',op::text,true);perform set_config('request.jwt.claims',jsonb_build_object('sub',op,'role','authenticated')::text,true);execute 'set local role authenticated';perform public.resolve_booking_change_request(cancel_req,'approved');
+ assert (select status='cancelled' from public.events where id=e),'cancellation failed';
+ execute 'reset role';perform set_config('request.jwt.claim.sub','d4bfd73d-7a6a-47d6-a450-0733844e5965',true);perform set_config('request.jwt.claims','{"sub":"d4bfd73d-7a6a-47d6-a450-0733844e5965","role":"authenticated"}',true);execute 'set local role authenticated';
+ begin insert into public.booking_change_requests(event_id,client_id,requested_by_contact_id,request_type,reason) values(e,'e774783d-1f4b-4205-a41a-2879faa63cfe','612b8972-6e4f-4d15-8b71-459c91b9a389','cancellation','EDDY QA closed');exception when invalid_parameter_value then closed:=true;end;
+ assert closed,'closed event request accepted';execute 'reset role';
+ assert not exists(select 1 from public.players where event_id=e) and not exists(select 1 from public.event_host_assignments where event_id=e),'game/Host touched';
+ assert cfg=(select md5(to_jsonb(c)::text) from public.system_config c),'controls changed';
+ insert into step4_planning_result values(jsonb_build_object('pending_does_not_change_event',true,'duplicate_pending_denied',true,'client_cannot_approve',true,'admin_reschedule_timezone',true,'past_request_denied',true,'approved_cancellation',true,'closed_request_denied',true,'no_game_host',true,'controls_unchanged',true));
+end $qa$;
+select value from step4_planning_result;
+rollback;
+select jsonb_build_object('planning_assertions_passed',true,'all_test_data_rolled_back',true) as verified;

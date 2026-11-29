@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-29",
+  "state": "Coordinated Website/app candidate prepared; not published; live bypass still open",
+  "website_source": "b55e96a3c2254e8711ff995f83cd908912f04ad1",
+  "app_checkout": "/private/tmp/eddy-legacy-intake-20261129",
+  "app_branch": "fix/protected-marketing-intake-20261129",
+  "app_source": "f193ec9758a8518ebffe80e4e69dbd45348a8ba5",
+  "scope": "Only marketing capture adapters/forms and the recap marketing card; no gameplay logic, game server, Host dashboard or client recap/results calculation changes.",
+  "sources": {
+    "src/repositories/leads.js": "d023145b8228fc8407b5c6bfc4ecbb9e2c1a6259b087199ccb884794ec9907c7",
+    "src/repositories/publicGames.js": "b9a4539bf4c2f0694d33de3f1234661130ffe2d2647007d9a83f1b97f093769a",
+    "src/components/marketing/LeadVerification.jsx": "e1290cbf8b3034627616f4815352b553fc99460b4a101a46c8cb02ad53b24dc6",
+    "src/components/freegames/FreeGameLeadCaptureDialog.jsx": "712c518fc6a0a71f7e0f8d744b081ac4de70a59c3149cb0611a148965f60aec8",
+    "src/components/freegames/PublicQrCodeMaker.jsx": "28aaaca871c81aaab70160572cc76d1a0550a66fb47c39a223b51b36ad25b056",
+    "src/components/modals/HostEnquiryModal.jsx": "d668f5bd6217af8aa96766b52e61c9ff570915c76e65313f0f681cd564f2a66c",
+    "src/components/postgame/PostGameReferralScreen.jsx": "fcd98fe4def98e491c3f411e071bc517d9ed3c0a6895ff2f1e8729a0f4da02a4",
+    "src/pages/GameRecap.jsx": "3bb1a5c7b09dc3997f7490fc390ba90340e36f9249571b8f5b164d2f8cbb7581",
+    "Website/src/app/api/leads/route.js": "871ca6c3b9797eb44886b69089c28f55fc1993d162ad877d1c49ec1c04f0ce44",
+    "Website/src/app/api/marketing-intake/route.js": "68a13e066bfead75515c12cb684c83bc92151626534e737b7d263d6af22cf484",
+    "Website/src/app/api/intake-verification/route.js": "f0ef55c74b1127bd9e31636835fc756651eea437bb816505b191491878ef4e4d",
+    "Website/src/lib/marketing-intake-origins.js": "075f3cb37d124868d5d0b72d83bcccfa846cbab026990c761e6e6c47d39505c8"
+  },
+  "behavior": [
+    "All five legacy capture forms save through Website validation; eight legacy source labels accepted",
+    "No browser Supabase leads insert or fallback; no cookies, server key, bearer token or QR target transmitted",
+    "Verification is hosted on Website domain with origin/CSP/window/instance checks; empty/expired proof prevents capture; retry clears proof",
+    "Shared handler still verifies tokens server-side, applies rate/field/source validation and prevents forged authority",
+    "Stable submission identity survives uncertain save retries; successful receipts must match that identity; later enquiries receive a fresh ID",
+    "Host preferences include a real preferred event date rather than just occasion text",
+    "All actual caller source props inventoried; no direct leads table references remain in app source"
+  ],
+  "brand": {
+    "retained": "Existing free demo and QR utility positioning where factual; no mandatory identical opener.",
+    "removed": [
+      "Instant credentials",
+      "Unapproved free15-minute starter lobby",
+      "Guaranteed24-hour response",
+      "World-class entertainer superiority wording",
+      "Automatic marketing signup implication"
+    ],
+    "examples": [
+      "Bring your team together for an experience they'll be talking about long after the game is over.",
+      "The meeting may end, but the memories don't have to. Plan another shared experience.",
+      "Your personalized event quote outlines your experience, pricing, included features and availability."
+    ],
+    "host_rule": "Professional Teamtastic game show host; pricing, availability and host assignment confirmed separately."
+  },
+  "tests": {
+    "website_full": 913,
+    "website_full_files": 117,
+    "website_types": "passed",
+    "website_audit": "zero vulnerabilities",
+    "website_focused_final": 35,
+    "app_focused": 21,
+    "app_boundary": "passed; no unauthorized table/RPC imports",
+    "app_lint": "zero errors;2 existing warnings (long enquiry function and unchanged recap poll label)",
+    "docs": "Story24.3 in_review, not completed;249 governed files conform and940 active Markdown link checks pass",
+    "database": "Prior candidate17 denied inserts and exact rollback proof retained; not applied",
+    "website_build": "passed with Webpack; final output includes compact verification route",
+    "app_build": "passed; retained-feature markers verified; built latest retry/error adapter; no gameplay executed",
+    "website_focused_scope": "35 focused tests include a new actual marketing-route -> shared capture -> acknowledged receipt integration;3 compact-frame checks rerun after layout adjustment.913-test full suite is separately recorded."
+  },
+  "browser": {
+    "mode": "Isolated localhost preview, simulated verification and saves; no real API/message/payment",
+    "observed": [
+      "Approved enquiry copy and synthetic values",
+      "Referral submit acknowledged and showed saved status"
+    ],
+    "limit": "Native date field entry did not complete host-enquiry submit; controlled component tests cover save/failure. No actual game page or Host dashboard opened.",
+    "screenshots": [
+      "output/legacy-marketing-intake/enquiry-preview.jpg",
+      "output/legacy-marketing-intake/referral-preview.jpg"
+    ]
+  },
+  "publication_order": [
+    "Publish Website protected intake/verification endpoint after approval; no database restriction yet",
+    "Publish tested app marketing/form adapters on reconciled main after approval",
+    "Verify actual iframe/CORS/Cloudflare flow and an approved controlled enquiry; CAPTCHA interaction belongs to user if required",
+    "Apply separately approved exact database restriction, then verify anonymous/client denial and approved caller success",
+    "Keep rollback available; never restore broad browser access silently after a validation outage"
+  ],
+  "remaining": [
+    "Live Cloudflare iframe and cross-origin provider interaction unverified; no live enquiry/inbox delivery attempted",
+    "Database permission restriction remains unapplied; M04 stays Partial until coordinated release/live verification"
+  ],
+  "controls": "Stripe simulated; publishing, outbound, Reddit, ad writes/monitor Off; no control change made.",
+  "controls_after": {
+    "hash": "4617c509402c783d6e8874929f128cfb",
+    "restriction_unpublished": true,
+    "remaining_qa_leads": 0,
+    "method": "Fresh read-only SQL after local tests; no live request was submitted."
+  },
+  "build_environment_notes": [
+    "Initial Turbopack failed to resolve symlinked isolated dependencies; supported Webpack build passed.",
+    "Public font request timeouts retried successfully during first Webpack build. Final cached build passed.",
+    "Old app build/QA server were stopped before final accessibility corrections; final app build passed.",
+    "Existing missing noise.png warning remains; no new runtime image change.",
+    "Generated Epic Markdown retains its canonical two-space line break; source-file diff whitespace checks pass."
+  ],
+  "provider_reference": "https://developers.cloudflare.com/turnstile/get-started/server-side-validation/",
+  "app_story": "docs/governance/backlog/epic-24-commercial-growth/stories/STORY-0d60a2-0024.0003-PROTECTED-MARKETING-INTAKE.md",
+  "app_story_status": "in_review; owner completion absent",
+  "historical_preparation_record": true,
+  "current_publication_evidence": "docs/tracking/evidence/2026-11-29-legacy-protected-intake/publication.json",
+  "release_hold_superseded": "Approved Website/app release and exact restriction are now live; use publication evidence for current limits."
+}

@@ -1,4 +1,5 @@
 # Teamtastic Documentation Index
+- [Protected intake publication and exact QA limits](tracking/evidence/2026-11-29-legacy-protected-intake/publication.json) — Website/app releases, direct-write restriction, suppression and scoped cleanup.
 
 Welcome to the central documentation repository for the Teamtastic storefront and sales engine. This directory is organized to facilitate project planning, status tracking, technical architecture audits, and AI agent alignment.
 
@@ -29,6 +30,7 @@ docs/
 | | [AD_CREATIVE_WEEK3.md](planning/AD_CREATIVE_WEEK3.md) | Marketing ad creative review and outreach copy. | Active |
 | | [TEAMTASTIC_OUTREACH_VOICE.md](planning/TEAMTASTIC_OUTREACH_VOICE.md) | Cold outreach messaging standards and voice guidelines. | Active |
 | | [TEAMTASTIC_BRAND_CONFIGURATION.md](planning/TEAMTASTIC_BRAND_CONFIGURATION.md) | Owner-approved brand wording, contextual hooks, centrally editable channel guidance and draft-only operating boundaries. | Active |
+| **Tracking** | [EDDY_CURRENT_READINESS_2026-11-29.md](tracking/EDDY_CURRENT_READINESS_2026-11-29.md) | Current Step1–5 evidence, security triage, remaining limits and sign-off scope. | Active |
 | **Tracking** | [EDDY_GIT_SYNC_2026-11-27.md](tracking/EDDY_GIT_SYNC_2026-11-27.md) | Website/main/live source reconciliation, preserved unpublished work and regression evidence. | Active |
 | **Technical** | [ARCHITECTURE.md](technical/ARCHITECTURE.md) | Repository-wide engineering conventions and runtime boundaries. | Active |
 | | [EDDY_MODULE_INVENTORY.md](technical/EDDY_MODULE_INVENTORY.md) | Plain-English inventory of 50 business functions, assessment boundaries and source evidence. | Active |

@@ -1,0 +1,11 @@
+
+ RUN  v4.1.12 /private/tmp/eddy-step4-client-math
+
+(node:56852) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  13 passed (13)
+      Tests  79 passed (79)
+   Start at  14:44:25
+   Duration  27.70s (transform 1.80s, setup 0ms, import 2.92s, tests 858ms, environment 42.49s)
+

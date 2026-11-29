@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-29",
+  "scope": "Step 4: Website-to-client acceptance with simulated providers and labelled client-only fixtures",
+  "website_commit": "b55e96a3c2254e8711ff995f83cd908912f04ad1",
+  "runtime_changes": [],
+  "published": false,
+  "result": "Passed within tested boundaries; real payment, external delivery and actual gameplay are not certified.",
+  "website_tests": {
+    "passed": 79,
+    "files": 7,
+    "providers": "Stripe, email, Calendar and Zoom mocked; inquiry through proposal/checkouts; confirmation/availability/reschedule/cancel; global fetch blocked in connected journey"
+  },
+  "client_helper_tests": {
+    "passed": 79,
+    "files": 13,
+    "scope": "Client-only pure calculations/validation copied to an isolated test harness; source hashes recorded. No Game App repository mutation.",
+    "harness_note": "Initial Website dependency harness lacked papaparse; resolved the existing installed dependency by alias. Final full repeat: all 79 tests/13 files pass."
+  },
+  "database_rollback": {
+    "sale": "sale-client-result.json",
+    "planning": "planning-result.json",
+    "repeat": "repeat-result.json",
+    "scope": "Real RPCs; fabricated payment reconciliation only inside rollback; retry/foreign access/past-date/approval/feedback/queue/cancellation/repeat checks. No provider payment call."
+  },
+  "live_client_browser": {
+    "account": "Existing ordinary QA client, organizer role; isolated IAB session; existing owner browser session unchanged",
+    "passed": [
+      "Signed-out ClientPortal required login; no-email provider callback established ordinary-client session; explicit ClientPortal navigation loaded own records",
+      "Draft and completed event dates displayed December 17 2030 and November 28 2026 at 2 PM America/Los_Angeles",
+      "No payment linked was displayed accurately for nonfinancial browser fixtures",
+      "One labelled attendee saved without sending; draft invitation and schedule controls disabled",
+      "Completed recap showed genuine zero participants, unavailable metrics and unavailable standings",
+      "Four-star client feedback saved; three-response average4/5 and recommendation50% matched seeded5+3 and submitted4",
+      "Results separated individual Not recorded and team Not applicable; no individual answers exposed",
+      "Four-step repeat-planning request saved pending for December7 2026 13:00 local/NewYork,24people; request visible in planning calendar",
+      "Logout returned to protected Login; auth.sessions for QA user zero"
+    ],
+    "limits": [
+      "No email request/send or real money transaction",
+      "Fresh no-email callback landed at Home; explicit ClientPortal navigation used. This pass does not certify preservation of an arbitrary deep link; earlier dated evidence remains separate.",
+      "Duplicate dialog opened and missing-date validation passed. Native datetime automation initially did not commit its value; later snapshot showed a value but the dialog was closed without creating a copy. Fresh live duplicate save is unverified; actual duplicate RPC passed rollback.",
+      "Approval/branding retain prior dated live proof; no new live branding upload or staff approval performed",
+      "No attendee game admission, game execution, game server or Host dashboard operation; no nonzero live game score fixture"
+    ],
+    "screenshot": "Local ignored output/step4-acceptance-20261129/client-results.jpg"
+  },
+  "cleanup": {
+    "removed": "Two labelled client-view events, three feedback records, one attendee, one pending event request and associated QA rebooking eligibility. Existing QA client/account/contact retained.",
+    "verification": "cleanup-result.json",
+    "qa_sessions": 0,
+    "remaining_qa_events": 0,
+    "remaining_qa_requests": 0,
+    "final_read_check": {
+      "queued_to_test_address": 0,
+      "remaining_labelled_events": 0,
+      "remaining_labelled_requests": 0,
+      "original_qa_contact_retained": 1
+    }
+  },
+  "controls": {
+    "before_hash": "4617c509402c783d6e8874929f128cfb",
+    "after_hash": "4617c509402c783d6e8874929f128cfb",
+    "unchanged": true,
+    "stripe": "simulated; no API call",
+    "publishing": "OFF",
+    "outbound": "OFF",
+    "reddit": "OFF",
+    "ad_writes": "OFF",
+    "ad_monitor": "OFF",
+    "gameplay_game_server_host": "Untouched"
+  },
+  "next": "Step5: consolidate current status/evidence and security-advisory triage; owner sign-off must retain real payment/provider/gameplay limits. No activation authorized."
+}

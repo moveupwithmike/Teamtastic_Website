@@ -1,0 +1,10 @@
+[
+  {
+    "verified": {
+      "config_hash": "4617c509402c783d6e8874929f128cfb",
+      "all_test_data_rolled_back": true,
+      "remaining_synthetic_leads": 0,
+      "all_journey_assertions_passed": true
+    }
+  }
+]

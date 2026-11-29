@@ -1,0 +1,1 @@
+PASS:50 modules and current table rows; all evidence paths/hash records;35 working/5 partial/7 tested/2 setup/1 pending;127 grouped advisories/790 object findings;22 auth tests and guest-read checks pass;no runtime changes/publication.

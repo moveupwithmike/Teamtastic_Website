@@ -1,0 +1,535 @@
+diff --git a/src/components/freegames/FreeGameLeadCaptureDialog.jsx b/src/components/freegames/FreeGameLeadCaptureDialog.jsx
+index 3b32ac52c..76117f712 100644
+--- a/src/components/freegames/FreeGameLeadCaptureDialog.jsx
++++ b/src/components/freegames/FreeGameLeadCaptureDialog.jsx
+@@ -1,3 +1,4 @@
++import { useLeadVerification } from '@/components/marketing/LeadVerification';
+ import React, { useEffect, useState } from 'react';
+ import { ArrowRight, Gamepad2, Loader2 } from 'lucide-react';
+ import { toast } from 'sonner';
+@@ -20,6 +21,7 @@ export default function FreeGameLeadCaptureDialog({
+   onCaptured,
+   landingPage = '/Discover',
+ }) {
++  const {token, submissionId, resetVerification, verification, completeSubmission} = useLeadVerification();
+   const [name, setName] = useState('');
+   const [email, setEmail] = useState('');
+   const [company, setCompany] = useState('');
+@@ -39,14 +41,16 @@ export default function FreeGameLeadCaptureDialog({
+ 
+     setSubmitting(true);
+     try {
+-      await captureFreeGameLead({ name, email, company, game, landingPage });
++      await captureFreeGameLead({ name, email, company, game, landingPage, turnstileToken:token, submissionId });
+       window.sessionStorage.setItem('teamtastic_free_game_email', email.trim().toLowerCase());
++      completeSubmission();
+       onCaptured(game);
+     } catch (error) {
+       console.error('[FreeGameLeadCapture] Lead insert failed:', error);
+       toast.error('We could not start the game. Please try again.');
+     } finally {
+       setSubmitting(false);
++      resetVerification();
+     }
+   };
+ 
+@@ -60,7 +64,7 @@ export default function FreeGameLeadCaptureDialog({
+             </div>
+             <DialogTitle className="text-2xl">Your free game is ready</DialogTitle>
+             <DialogDescription className="text-slate-400">
+-              Tell us where to send more free games, then jump straight into {game?.title || 'the demo'}.
++              Save your demo request, then try {game?.title || 'the demo'}.
+             </DialogDescription>
+           </DialogHeader>
+ 
+@@ -91,10 +95,11 @@ export default function FreeGameLeadCaptureDialog({
+               className="border-slate-700 bg-slate-900 text-white"
+             />
+             <p className="text-xs text-slate-500">
+-              No account or credit card required. You can unsubscribe from game ideas anytime.
++              No payment is requested. Saving this form does not subscribe you to automatic marketing.
+             </p>
+           </div>
+ 
++          {verification}
+           <DialogFooter>
+             <Button
+               type="submit"
+diff --git a/src/components/freegames/PublicQrCodeMaker.jsx b/src/components/freegames/PublicQrCodeMaker.jsx
+index f8a550d6d..f953f06f3 100644
+--- a/src/components/freegames/PublicQrCodeMaker.jsx
++++ b/src/components/freegames/PublicQrCodeMaker.jsx
+@@ -1,3 +1,4 @@
++import { useLeadVerification } from '@/components/marketing/LeadVerification';
+ import React, { useState } from 'react';
+ import { Download, Loader2, QrCode, Sparkles } from 'lucide-react';
+ import QRCode from 'qrcode';
+@@ -8,6 +9,7 @@ import { Input } from '@/components/ui/input';
+ import { captureQrMakerLead } from '@/repositories/publicGames';
+ 
+ export default function PublicQrCodeMaker() {
++  const {token, submissionId, resetVerification, verification, completeSubmission} = useLeadVerification();
+   const [value, setValue] = useState('');
+   const [name, setName] = useState('');
+   const [email, setEmail] = useState('');
+@@ -33,6 +35,7 @@ export default function PublicQrCodeMaker() {
+         email,
+         company,
+         landingPage: window.location.pathname,
++        turnstileToken:token, submissionId,
+       });
+       const dataUrl = await QRCode.toDataURL(content, {
+         width: 720,
+@@ -41,11 +44,13 @@ export default function PublicQrCodeMaker() {
+         color: { dark: '#111827', light: '#ffffff' },
+       });
+       setQrCode(dataUrl);
++      completeSubmission();
+     } catch (error) {
+       console.error('[PublicQrCodeMaker] QR generation failed:', error);
+       toast.error('Could not generate that QR code.');
+     } finally {
+       setGenerating(false);
++      resetVerification();
+     }
+   };
+ 
+@@ -98,6 +103,7 @@ export default function PublicQrCodeMaker() {
+               placeholder="Paste a game link or enter text"
+               className="h-14 border-slate-700 bg-slate-950 text-lg text-white"
+             />
++            {verification}
+             <Button
+               onClick={generate}
+               disabled={generating}
+diff --git a/src/components/modals/HostEnquiryModal.jsx b/src/components/modals/HostEnquiryModal.jsx
+index 2081a4b9c..c1cc9a2f8 100644
+--- a/src/components/modals/HostEnquiryModal.jsx
++++ b/src/components/modals/HostEnquiryModal.jsx
+@@ -1,4 +1,5 @@
+ // @ts-nocheck
++import { useLeadVerification } from '@/components/marketing/LeadVerification';
+ import { logger } from "@/utils/logger";
+ import React, { useState } from 'react';
+ import {
+@@ -23,6 +24,7 @@ import { toast } from 'sonner';
+ import { insertLead } from '@/repositories/leads';
+ 
+ export default function HostEnquiryModal({ isOpen, onClose, leadSource = 'live_host_enquiry' }) {
++    const {token, submissionId, resetVerification, verification, completeSubmission} = useLeadVerification();
+     const [isSubmitting, setIsSubmitting] = useState(false);
+     const [isSuccess, setIsSuccess] = useState(false);
+     const [formData, setFormData] = useState({
+@@ -41,7 +43,9 @@ export default function HostEnquiryModal({ isOpen, onClose, leadSource = 'live_h
+         try {
+             const normalizedEmail = formData.email.trim().toLowerCase();
+             await insertLead({
+-                submission_id: crypto.randomUUID(),
++                submission_id: submissionId,
++                turnstileToken:token,
++                preferred_event_date:formData.eventDate || null,
+                 name: formData.name.trim(),
+                 email: normalizedEmail,
+                 email_normalized: normalizedEmail,
+@@ -59,6 +63,7 @@ export default function HostEnquiryModal({ isOpen, onClose, leadSource = 'live_h
+             });
+             logger.log('HostEnquiryModal: Lead captured', { leadSource });
+ 
++            completeSubmission();
+             setIsSuccess(true);
+             toast.success('Enquiry sent successfully!');
+ 
+@@ -76,10 +81,11 @@ export default function HostEnquiryModal({ isOpen, onClose, leadSource = 'live_h
+                 });
+             }, 3000);
+ 
+-        } catch (error) {
++        } catch {
+             toast.error('Failed to send enquiry. Please try again.');
+         } finally {
+             setIsSubmitting(false);
++            resetVerification();
+         }
+     };
+ 
+@@ -93,7 +99,7 @@ export default function HostEnquiryModal({ isOpen, onClose, leadSource = 'live_h
+                         </div>
+                         <h2 className="text-2xl font-bold mb-2">Enquiry Received!</h2>
+                         <p className="text-slate-400">
+-                            One of our event experts will be in touch within 24 hours to help you plan the perfect Teamtastic event.
++                            Your event enquiry is saved. Teamtastic will review your preferences before confirming pricing, availability and your professional game show host.
+                         </p>
+                     </div>
+                 ) : (
+@@ -107,7 +113,7 @@ export default function HostEnquiryModal({ isOpen, onClose, leadSource = 'live_h
+                             </div>
+                             <DialogTitle className="text-2xl font-bold text-white">Hire a Professional Host</DialogTitle>
+                             <DialogDescription className="text-slate-400">
+-                                Tell us a bit about your event, and we'll match you with a world-class entertainer.
++                                Bring your team together for an experience they&apos;ll be talking about long after the game is over.
+                             </DialogDescription>
+                         </DialogHeader>
+ 
+@@ -180,6 +186,7 @@ export default function HostEnquiryModal({ isOpen, onClose, leadSource = 'live_h
+                                 />
+                             </div>
+ 
++                            {verification}
+                             <DialogFooter>
+                                 <Button
+                                     type="submit"
+diff --git a/src/components/postgame/PostGameReferralScreen.jsx b/src/components/postgame/PostGameReferralScreen.jsx
+index 2260a37f3..5f1f37f1b 100644
+--- a/src/components/postgame/PostGameReferralScreen.jsx
++++ b/src/components/postgame/PostGameReferralScreen.jsx
+@@ -1,4 +1,5 @@
+ // @ts-nocheck
++import { useLeadVerification } from '@/components/marketing/LeadVerification';
+ /**
+  * PostGameReferralScreen
+  * Full-screen "bring your team back / invite a friend" screen shown on the
+@@ -15,6 +16,7 @@ import { toast } from 'sonner';
+ const SHARE_URL_BASE = 'https://teamtastic.games/free-games';
+ 
+ export default function PostGameReferralScreen({ eventId, playerEmoji = '👤', onComplete }) {
++  const {token, submissionId, resetVerification, verification, completeSubmission} = useLeadVerification();
+   const [name, setName] = useState('');
+   const [email, setEmail] = useState('');
+   const [company, setCompany] = useState('');
+@@ -32,6 +34,7 @@ export default function PostGameReferralScreen({ eventId, playerEmoji = '👤',
+     setSaving(true);
+     try {
+       await insertLead({
++        turnstileToken:token, submission_id:submissionId,
+         name: name.trim(),
+         email: email.trim(),
+         company: company.trim() || null,
+@@ -39,15 +42,17 @@ export default function PostGameReferralScreen({ eventId, playerEmoji = '👤',
+         landing_page: shareUrl,
+         context: { event_id: eventId },
+       });
++      completeSubmission();
+       setSubmitted(true);
+-      toast.success("We'll be in touch to plan your next game!");
++      toast.success("Your next experience enquiry is saved!");
+     } catch (err) {
+       logger.event({ name: 'postgame_referral_save_failed', severity: 'error', subsystem: 'postgame', operation: 'insert_lead', eventId, errorCode: err?.code, metadata: { message: err?.message } });
+       toast.error('Could not save your request — please try again');
+     } finally {
+       setSaving(false);
++      resetVerification();
+     }
+-  }, [name, email, company, eventId, shareUrl]);
++  }, [name, email, company, eventId, shareUrl, token, submissionId, resetVerification, completeSubmission]);
+ 
+   const handleShare = useCallback(async () => {
+     if (navigator.share) {
+@@ -77,8 +82,8 @@ export default function PostGameReferralScreen({ eventId, playerEmoji = '👤',
+         {submitted ? (
+           <>
+             <div className="text-6xl">{playerEmoji}</div>
+-            <h2 className="text-3xl font-black text-white">You're all set!</h2>
+-            <p className="text-slate-400">We'll reach out to help plan your next event.</p>
++            <h2 className="text-3xl font-black text-white">You&apos;re all set!</h2>
++            <p className="text-slate-400">We&apos;ll reach out to help plan your next event.</p>
+           </>
+         ) : (
+           <>
+@@ -87,11 +92,12 @@ export default function PostGameReferralScreen({ eventId, playerEmoji = '👤',
+               Bring your team back!
+             </h2>
+             <p className="text-slate-400 text-sm">
+-              Loved it? Let's book your next game while it's fresh.
++              The meeting may end, but the memories don&apos;t have to. Plan another shared experience.
+             </p>
+             <form onSubmit={handleSubmit} className="space-y-3 text-left">
+               <input
+                 type="text"
++                aria-label="Your name"
+                 placeholder="Your name"
+                 value={name}
+                 onChange={e => setName(e.target.value)}
+@@ -100,6 +106,7 @@ export default function PostGameReferralScreen({ eventId, playerEmoji = '👤',
+               />
+               <input
+                 type="email"
++                aria-label="Work email"
+                 placeholder="Work email"
+                 value={email}
+                 onChange={e => setEmail(e.target.value)}
+@@ -108,12 +115,14 @@ export default function PostGameReferralScreen({ eventId, playerEmoji = '👤',
+               />
+               <input
+                 type="text"
++                aria-label="Company (optional)"
+                 placeholder="Company (optional)"
+                 value={company}
+                 onChange={e => setCompany(e.target.value)}
+                 disabled={saving}
+                 className="w-full bg-slate-800/80 border-2 border-slate-700 focus:border-purple-500 rounded-2xl py-3 px-5 text-white placeholder:text-slate-500 outline-none transition-colors"
+               />
++              {verification}
+               <motion.button
+                 type="submit"
+                 whileHover={{ scale: 1.02 }}
+@@ -121,7 +130,7 @@ export default function PostGameReferralScreen({ eventId, playerEmoji = '👤',
+                 disabled={saving}
+                 className="w-full py-4 rounded-2xl bg-purple-600 hover:bg-purple-500 disabled:opacity-40 font-black text-white text-lg transition-all border-b-4 border-purple-800 active:border-b-0 active:translate-y-1"
+               >
+-                {saving ? '…Saving' : "Let's Play Again 🚀"}
++                {saving ? '…Saving' : "Plan another experience"}
+               </motion.button>
+             </form>
+           </>
+diff --git a/src/pages/GameRecap.jsx b/src/pages/GameRecap.jsx
+index 3098adf00..0a9d2dc65 100644
+--- a/src/pages/GameRecap.jsx
++++ b/src/pages/GameRecap.jsx
+@@ -1,3 +1,4 @@
++import { useLeadVerification } from '@/components/marketing/LeadVerification';
+ import { useAuth } from '@/lib/AuthContext';
+ import ClientEventRecap from '@/components/client/ClientEventRecap';
+ import React, { useId, useState } from 'react';
+@@ -110,6 +111,7 @@ function RecapAudience({ gameId }) {
+ }
+ 
+ function EventRecap({ gameId }) {
++  const {token, submissionId, resetVerification, verification, completeSubmission} = useLeadVerification();
+   const enablePlgLoop = import.meta.env.VITE_ENABLE_PLG_LOOP === 'true';
+   const [npsSubmitted, setNpsSubmitted] = useState(false);
+   const qc = useQueryClient();
+@@ -128,6 +130,7 @@ function EventRecap({ gameId }) {
+     setPlgSubmitting(true);
+     try {
+       await leadsRepo.insertLead({
++        turnstileToken: token, submission_id: submissionId,
+         name: plgName,
+         email: plgEmail,
+         lead_source: 'game_recap',
+@@ -137,13 +140,15 @@ function EventRecap({ gameId }) {
+         status: 'new'
+       });
+ 
++      completeSubmission();
+       setPlgSubmitted(true);
+-      toast.success('Instant host credentials queued! Check your inbox.');
++      toast.success('Your event enquiry is saved.');
+     } catch (err) {
+       logger.event({ name: 'recap_lead_capture_failed', severity: 'error', subsystem: 'postgame', operation: 'insert_lead', eventId: gameId, errorCode: err?.code, metadata: { message: err?.message } });
+-      toast.error('Failed to claim free lobby: ' + err.message);
++      toast.error('We could not save your enquiry. Please verify again and retry.');
+     } finally {
+       setPlgSubmitting(false);
++      resetVerification();
+     }
+   };
+ 
+@@ -257,21 +262,21 @@ function EventRecap({ gameId }) {
+   };
+ 
+   return (
+-    renderEventRecapView({ game, stats, badges, winner, npsSubmitted, npsMutation, gameId, memoryImages, enablePlgLoop, plgSubmitted, handlePlgSubmit, plgName, setPlgName, plgSubmitting, plgEmail, setPlgEmail, players, badgesByPlayer, finalResult, teams, answers, questions })
++    renderEventRecapView({ game, stats, badges, winner, npsSubmitted, npsMutation, gameId, memoryImages, enablePlgLoop, plgSubmitted, handlePlgSubmit, plgName, setPlgName, plgSubmitting, plgEmail, setPlgEmail, verification, players, badgesByPlayer, finalResult, teams, answers, questions })
+   );
+ }
+ 
+-function renderEventRecapBeTheHeroOfNextWeekSMeeting({ plgSubmitted, handlePlgSubmit, plgName, setPlgName, plgSubmitting, plgEmail, setPlgEmail }) {
++function renderEventRecapBeTheHeroOfNextWeekSMeeting({ plgSubmitted, handlePlgSubmit, plgName, setPlgName, plgSubmitting, plgEmail, setPlgEmail, verification }) {
+   return (<div className="max-w-xl mx-auto bg-gradient-to-br from-purple-900/40 to-slate-900 border border-purple-500/30 rounded-3xl p-8 text-center space-y-6 shadow-[0_0_30px_rgba(168,85,247,0.15)] relative overflow-hidden">
+             <div className="absolute top-0 right-0 w-24 h-24 bg-purple-500/10 blur-2xl rounded-full" />
+             <div className="absolute bottom-0 left-0 w-24 h-24 bg-cyan-500/10 blur-2xl rounded-full" />
+ 
+             <div className="space-y-2">
+               <h2 className="text-2xl font-black text-white flex items-center justify-center gap-2">
+-                🦸 Be the Hero of Next Week's Meeting!
++                Your team. Our stage. Let the games begin!
+               </h2>
+               <p className="text-slate-300 text-sm max-w-md mx-auto leading-relaxed">
+-                Remote teams love Teamtastic. Claim your free <strong className="text-purple-300">15-minute icebreaker lobby</strong> to host your next team event in style! We'll email your credentials instantly.
++                Bring your team together for an experience they&apos;ll be talking about long after the game is over. Your personalized event quote outlines your experience, pricing, included features and availability.
+               </p>
+             </div>
+ 
+@@ -281,6 +286,7 @@ function renderEventRecapBeTheHeroOfNextWeekSMeeting({ plgSubmitted, handlePlgSu
+                   <input
+                     type="text"
+                     required
++                    aria-label="Your Name"
+                     placeholder="Your Name"
+                     value={plgName}
+                     onChange={(e) => setPlgName(e.target.value)}
+@@ -290,6 +296,7 @@ function renderEventRecapBeTheHeroOfNextWeekSMeeting({ plgSubmitted, handlePlgSu
+                   <input
+                     type="email"
+                     required
++                    aria-label="Work Email Address"
+                     placeholder="Work Email Address"
+                     value={plgEmail}
+                     onChange={(e) => setPlgEmail(e.target.value)}
+@@ -297,12 +304,13 @@ function renderEventRecapBeTheHeroOfNextWeekSMeeting({ plgSubmitted, handlePlgSu
+                     className="w-full bg-slate-950/60 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500"
+                   />
+                 </div>
++                {verification}
+                 <Button
+                   type="submit"
+                   disabled={plgSubmitting}
+                   className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold py-2.5 rounded-xl transition-all shadow-[0_4px_12px_rgba(147,51,234,0.3)] flex items-center justify-center gap-2"
+                 >
+-                  {plgSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Claim My Free Starter Lobby 🚀'}
++                  {plgSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Plan another experience'}
+                 </Button>
+               </form>
+             ) : (
+@@ -312,13 +320,13 @@ function renderEventRecapBeTheHeroOfNextWeekSMeeting({ plgSubmitted, handlePlgSu
+                 className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 text-emerald-400 font-semibold max-w-md mx-auto flex items-center justify-center gap-2"
+               >
+                 <ThumbsUp className="w-5 h-5 shrink-0" />
+-                <span>Success! Check your inbox for host instructions and credentials.</span>
++                <span>Your enquiry is saved. Pricing, availability and your host will be confirmed separately.</span>
+               </motion.div>
+             )}
+           </div>);
+ }
+ 
+-function renderEventRecapView({ game, stats, badges, winner, npsSubmitted, npsMutation, gameId, memoryImages, enablePlgLoop, plgSubmitted, handlePlgSubmit, plgName, setPlgName, plgSubmitting, plgEmail, setPlgEmail, players, badgesByPlayer, finalResult, teams, answers, questions }) {
++function renderEventRecapView({ game, stats, badges, winner, npsSubmitted, npsMutation, gameId, memoryImages, enablePlgLoop, plgSubmitted, handlePlgSubmit, plgName, setPlgName, plgSubmitting, plgEmail, setPlgEmail, verification, players, badgesByPlayer, finalResult, teams, answers, questions }) {
+   return (<div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900 py-12 px-4">
+       <div className="max-w-6xl mx-auto space-y-12">
+ 
+@@ -401,7 +409,7 @@ function renderEventRecapView({ game, stats, badges, winner, npsSubmitted, npsMu
+ 
+         {/* PLG loop: Hero of Next Week's Meeting */}
+         {enablePlgLoop && (
+-          renderEventRecapBeTheHeroOfNextWeekSMeeting({ plgSubmitted, handlePlgSubmit, plgName, setPlgName, plgSubmitting, plgEmail, setPlgEmail })
++          renderEventRecapBeTheHeroOfNextWeekSMeeting({ plgSubmitted, handlePlgSubmit, plgName, setPlgName, plgSubmitting, plgEmail, setPlgEmail, verification })
+         )}
+ 
+         {/* Badge Hall of Fame */}
+diff --git a/src/repositories/leads.js b/src/repositories/leads.js
+index 35a094a52..be90c7559 100644
+--- a/src/repositories/leads.js
++++ b/src/repositories/leads.js
+@@ -1,6 +1,31 @@
+-import { supabase } from '@/lib/supabase';
+-
++const INTAKE_URL = 'https://www.teamtastic.events/api/marketing-intake';
++// No Supabase browser write, fallback, auth token or server key on this path.
+ export async function insertLead(payload) {
+-  const { error } = await supabase.from('leads').insert(payload);
+-  if (error) throw error;
++  if (!payload.submission_id) throw new Error('Please reopen the form and retry.');
++  if (!payload.turnstileToken) throw new Error('Please complete secure verification.');
++  const body = {
++    submissionId: payload.submission_id, source: payload.lead_source,
++    name: payload.name, email: payload.email, company: payload.company,
++    teamSize: payload.team_size, occasion: payload.occasion, vibe: payload.vibe,
++    landingPage: payload.landing_page, preferredEventDate: payload.preferred_event_date,
++    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
++    turnstileToken: payload.turnstileToken,
++    context: {
++      intent: payload.context?.intent, event_id: payload.context?.event_id,
++      public_game_id: payload.context?.public_game_id, public_game_title: payload.context?.public_game_title,
++      game_type: payload.context?.game_type, request_notes: payload.message,
++    },
++  };
++  let response;
++  try {
++    response = await fetch(INTAKE_URL, {
++      method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' },
++      body: JSON.stringify(body), signal: AbortSignal.timeout(15000),
++    });
++    const result = await response.json();
++    if (!response.ok || result.success !== true || result.submissionId !== body.submissionId) throw new Error('Intake was not acknowledged');
++    return result;
++  } catch {
++    throw new Error('We could not confirm your request. Please verify again and retry.');
++  }
+ }
+diff --git a/src/repositories/publicGames.js b/src/repositories/publicGames.js
+index 42e39414f..a17032752 100644
+--- a/src/repositories/publicGames.js
++++ b/src/repositories/publicGames.js
+@@ -1,4 +1,5 @@
+ import { supabase } from '@/lib/supabase';
++import { insertLead } from './leads';
+ 
+ export async function listActivePublicGames(limit = 12) {
+   const { data, error } = await supabase
+@@ -25,10 +26,11 @@ export async function createPublicGame(payload) {
+   return data;
+ }
+ 
+-export async function captureFreeGameLead({ name, email, company, game, landingPage }) {
++export async function captureFreeGameLead({ name, email, company, game, landingPage, turnstileToken, submissionId }) {
+   const normalizedEmail = email.trim().toLowerCase();
+-  const { error } = await supabase.from('leads').insert({
+-    submission_id: crypto.randomUUID(),
++  await insertLead({
++    submission_id: submissionId,
++    turnstileToken,
+     name: name.trim(),
+     email: normalizedEmail,
+     email_normalized: normalizedEmail,
+@@ -44,13 +46,13 @@ export async function captureFreeGameLead({ name, email, company, game, landingP
+     },
+   });
+ 
+-  if (error) throw error;
+ }
+ 
+-export async function captureQrMakerLead({ name, email, company, landingPage }) {
++export async function captureQrMakerLead({ name, email, company, landingPage, turnstileToken, submissionId }) {
+   const normalizedEmail = email.trim().toLowerCase();
+-  const { error } = await supabase.from('leads').insert({
+-    submission_id: crypto.randomUUID(),
++  await insertLead({
++    submission_id: submissionId,
++    turnstileToken,
+     name: name.trim(),
+     email: normalizedEmail,
+     email_normalized: normalizedEmail,
+@@ -64,5 +66,4 @@ export async function captureQrMakerLead({ name, email, company, landingPage })
+     },
+   });
+ 
+-  if (error) throw error;
+ }
+--- /dev/null
++++ b/src/components/marketing/LeadVerification.jsx
+@@ -0,0 +1,35 @@
++import React, { useEffect, useRef, useState } from 'react';
++const WEBSITE = 'https://www.teamtastic.events';
++
++export function LeadVerification({ onToken }) {
++  const frame = useRef(null);
++  const [id, setId] = useState(() => crypto.randomUUID());
++  const [status, setStatus] = useState('Complete secure verification below.');
++  useEffect(() => {
++    const receive = event => {
++      if (event.origin !== WEBSITE || event.source !== frame.current?.contentWindow
++        || event.data?.type !== 'teamtastic:intake-verification' || event.data.id !== id
++        || typeof event.data.token !== 'string' || event.data.token.length > 2048) return;
++      onToken(event.data.token);
++      setStatus(event.data.token ? 'Verification complete.' : 'Verification expired or unavailable. Please retry.');
++    };
++    const element=frame.current;
++    const failed=()=>{onToken('');setStatus('Verification unavailable. Please retry.');};
++    element?.addEventListener('error',failed);
++    window.addEventListener('message', receive);
++    return () => { element?.removeEventListener('error',failed);window.removeEventListener('message', receive); onToken(''); };
++  }, [id, onToken]);
++  return <div className="space-y-2"><p role="status" className="text-sm text-slate-300">{status}</p>
++    <button type="button" className="text-sm text-purple-300 underline" onClick={()=>{onToken('');setStatus('Complete secure verification below.');setId(crypto.randomUUID());}}>Retry verification</button>
++    <iframe ref={frame} title="Teamtastic secure verification" className="h-36 w-full rounded-lg border border-slate-700"
++      src={`${WEBSITE}/api/intake-verification?${new URLSearchParams({parent:window.location.origin,id})}`}
++      referrerPolicy="no-referrer" />
++  </div>;
++}
++export function useLeadVerification() {
++  const [token, setToken] = useState('');
++  const [generation, setGeneration] = useState(0);
++  const [submissionId, setSubmissionId] = useState(() => crypto.randomUUID());
++  return {token, submissionId, completeSubmission:()=>setSubmissionId(crypto.randomUUID()), resetVerification:()=>{setToken('');setGeneration(n=>n+1);},
++    verification:<LeadVerification key={generation} onToken={setToken} />};
++}
