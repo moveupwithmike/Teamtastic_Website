@@ -19,6 +19,10 @@ function parseExamples(raw) {
     : [];
 }
 
+function parseTags(raw) {
+  return [...new Set(String(raw || '').split(',').map(tag => tag.trim().toLowerCase()).filter(Boolean))].slice(0, 30);
+}
+
 export async function createVoiceEntry(formData) {
   const user = await requireOfficeUser();
   const db = getSupabaseAdmin();
@@ -34,6 +38,7 @@ export async function createVoiceEntry(formData) {
     source: clean(formData.get("source"), 200) || "Office voice page",
     source_ref: clean(formData.get("source_ref"), 200) || null,
     examples: parseExamples(formData.get("examples")),
+    tags: parseTags(formData.get("tags")),
     sort_order: Number.parseInt(formData.get("sort_order") || "0", 10) || 0,
     enabled: formData.get("enabled") === "on",
     approved_by: formData.get("enabled") === "on" ? user.email : null,
@@ -61,8 +66,9 @@ export async function updateVoiceEntry(formData) {
   }
   if (formData.has("label")) changes.label = clean(formData.get("label"), 120) || null;
   if (formData.has("examples")) changes.examples = parseExamples(formData.get("examples"));
+  if (formData.has("tags")) changes.tags = parseTags(formData.get("tags"));
   // Edited copy needs a fresh explicit approval before generators may use it.
-  if (["body", "label", "examples", "enabled"].some(key => formData.has(key))) {
+  if (["body", "label", "examples", "tags", "enabled"].some(key => formData.has(key))) {
     changes.enabled = false;
     changes.approved_by = null;
     changes.approved_at = null;

@@ -1,6 +1,8 @@
 import { getOfficeDb } from "@/lib/server/office-auth";
 import { Card, buttonClass, inputClass, Empty } from "../../office-ui";
 import { createVoiceEntry, updateVoiceEntry, deleteVoiceEntry } from "../../actions";
+import { groupVoiceEntries } from "@/lib/server/office/social-voice";
+import { buildBrandDraft } from "@/lib/server/office/social-brand-drafts";
 
 const KIND_NAMES = {
   signature: "Signature", opener: "Opener", phrase: "Phrase", rule: "Rule",
@@ -18,6 +20,17 @@ export default async function VoicePage({ searchParams }) {
   if (error || !Array.isArray(entries)) return <div role="alert"><h2 className="text-3xl font-bold">Voice library unavailable</h2><p className="mt-2 text-slate-400">Refresh to try again. Saved wording and approvals could not be verified.</p></div>;
 
   const rows = entries || [];
+  const approved = rows.filter(entry => entry.enabled && entry.approved_by && entry.approved_at);
+  const choices = (prefix, fallback) => [...new Set(approved.flatMap(entry => (Array.isArray(entry.tags) ? entry.tags : [])
+    .filter(tag => tag.startsWith(`${prefix}:`)).map(tag => tag.slice(prefix.length + 1))))].sort().concat(fallback).filter((value, index, values) => values.indexOf(value) === index);
+  const channels = choices('channel', []);
+  const audiences = choices('audience', ['corporate']);
+  const objectives = choices('objective', ['awareness', 'consideration', 'conversion']);
+  const channel = channels.includes(params?.channel) ? params.channel : channels[0];
+  const audience = audiences.includes(params?.audience) ? params.audience : audiences[0];
+  const objective = objectives.includes(params?.objective) ? params.objective : objectives[0];
+  const voice = groupVoiceEntries(approved);
+  const previews = params?.preview === '1' ? [0, 1, 2].map(variation => buildBrandDraft({voice, channel, audience, objective, variation})) : [];
   const grouped = Object.keys(KIND_NAMES).map((kind) => ({ kind, entries: rows.filter((e) => e.kind === kind) }));
 
   return (
@@ -38,12 +51,36 @@ export default async function VoicePage({ searchParams }) {
         </p>
       </div>
 
+      <Card title="Preview brand drafts">
+        <p className="mb-4 text-sm text-slate-300">Uses approved wording and channel guidance only. Previews are not saved, approved, scheduled or sent. Review each complete message before publication.</p>
+        <form method="get" action="/office/voice" className="grid gap-4 sm:grid-cols-3">
+          <input type="hidden" name="preview" value="1" />
+          {[{name:'channel', options:channels, selected:channel}, {name:'audience', options:audiences, selected:audience}, {name:'objective', options:objectives, selected:objective}].map(({name, options, selected}) => (
+            <label key={name} className="text-sm capitalize">{name}<select name={name} defaultValue={selected} className={inputClass}>
+              {options.map(option => <option key={option} value={option}>{option.replaceAll('_', ' ')}</option>)}
+            </select></label>
+          ))}
+          <div><button className={buttonClass} disabled={!channels.length}>Preview drafts</button></div>
+        </form>
+        {!channels.length && <p className="mt-3 text-sm text-slate-300">Approve a channel guideline before previewing.</p>}
+        {previews.filter((draft, index, drafts) => !draft.ok || drafts.findIndex(other => other.caption === draft.caption) === index).map((draft, index) => (
+          <div key={index} className="mt-4 rounded-xl border border-white/10 p-4">
+            {draft.ok ? <><p className="font-semibold text-amber-200">Draft — human approval required</p><p className="mt-3 whitespace-pre-wrap">{draft.caption}</p><p className="mt-3 text-xs text-slate-400">{draft.reason}</p>
+              <details className="mt-3 text-sm"><summary>Guidance to check during review</summary><ul className="list-disc space-y-2 pl-5">{draft.guidance.map((rule, ruleIndex) => <li key={ruleIndex}>{rule.body}</li>)}</ul></details>
+            </> : <p role="status">Draft unavailable: {draft.reason}. Check approved hooks, channel guidance and prohibited wording.</p>}
+          </div>
+        ))}
+      </Card>
+
       <Card title="Add a voice entry">
         <form action={createVoiceEntry} className="grid gap-4 sm:grid-cols-2">
           <label className="block text-xs text-slate-400">Kind
             <select name="kind" className={inputClass} defaultValue="signature">
               {Object.keys(KIND_NAMES).map((k) => <option key={k} value={k}>{KIND_NAMES[k]}</option>)}
             </select>
+          </label>
+          <label className="block text-xs text-slate-400 sm:col-span-2">Matching tags (comma separated)
+            <input name="tags" className={inputClass} placeholder="audience:corporate, objective:awareness, channel:linkedin" />
           </label>
           <label className="block text-xs text-slate-400">Label <span className="text-slate-500">(short name shown in the generator)</span>
             <input name="label" className={inputClass} maxLength={120} placeholder="e.g. Direct opener" />
@@ -89,9 +126,12 @@ export default async function VoicePage({ searchParams }) {
                 )}
                 <form action={updateVoiceEntry} className="mt-3 flex flex-wrap items-end gap-2">
                   <input type="hidden" name="id" value={entry.id} />
+                  <label className="block text-xs text-slate-400">Label<input name="label" defaultValue={entry.label || ''} maxLength={120} className={inputClass} /></label>
                   <label className="block text-xs text-slate-400">Body
                     <input name="body" defaultValue={entry.body} maxLength={2000} className={inputClass + " !w-96"} />
                   </label>
+                  <label className="block text-xs text-slate-400">Matching tags<input name="tags" defaultValue={(Array.isArray(entry.tags) ? entry.tags : []).join(', ')} className={inputClass + " !w-96"} /></label>
+                  <label className="block text-xs text-slate-400">Examples<textarea name="examples" defaultValue={(Array.isArray(entry.examples) ? entry.examples : []).join('\n')} className={inputClass} /></label>
                   <label className="flex items-center gap-2 text-xs text-slate-400">Approve for drafts
                     <select name="enabled" defaultValue="off" className={inputClass + " !mt-0 !w-20"}>
                       <option value="on">On</option><option value="off">Off</option>

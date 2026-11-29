@@ -1,0 +1,408 @@
+{
+  "items": 19,
+  "entries": [
+    {
+      "id": "c19b49b6-a87c-4fa4-9e1c-fd520ff6dbed",
+      "body": "More than games. An experience.",
+      "kind": "phrase",
+      "tags": [
+        "brand:teamtastic",
+        "role:positioning"
+      ],
+      "label": "Primary positioning",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 0,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "143878c0-9d94-489e-9d29-c3b0726558ef",
+      "body": "Play. Connect. Celebrate!",
+      "kind": "signature",
+      "tags": [
+        "brand:teamtastic"
+      ],
+      "label": "Official tagline",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 1,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "a37956e2-79b9-4971-84e2-a31ce368dc20",
+      "body": "Bring your team together for an experience they'll be talking about long after the game is over.",
+      "kind": "opener",
+      "tags": [
+        "brand:teamtastic",
+        "audience:corporate",
+        "channel:linkedin",
+        "objective:awareness"
+      ],
+      "label": "Primary opening line",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 2,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "4d1e81b5-90fd-4043-9f30-d60ce3ffd2c5",
+      "body": "Your personalized event quote outlines your experience, pricing, included features and availability.",
+      "kind": "fact",
+      "tags": [
+        "brand:teamtastic",
+        "objective:conversion"
+      ],
+      "label": "Personalized quote",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 3,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "548d5dd5-9a25-47f8-9287-a1cc48411ca2",
+      "body": "Make it your own! Teamtastic experiences can be personalized with company trivia, inside jokes, branded visuals and custom awards. Available customization options will be outlined in your event quote.",
+      "kind": "fact",
+      "tags": [
+        "brand:teamtastic",
+        "objective:consideration"
+      ],
+      "label": "Personalization",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 4,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "bae31f98-c6f2-42c1-a718-ad29475662dd",
+      "body": "Confirm Michael's availability before identifying him as the event host. Otherwise, refer to a professional Teamtastic game show host.",
+      "kind": "rule",
+      "tags": [
+        "brand:teamtastic"
+      ],
+      "label": "Host confirmation",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 5,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "92019324-5b96-45dc-8921-f1e47fc157f0",
+      "body": "Energetic, playful, professional, inclusive, conversational, confident, experiential and benefit-driven.",
+      "kind": "rule",
+      "tags": [
+        "brand:teamtastic"
+      ],
+      "label": "Brand voice",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 6,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "66923333-b292-4d34-8a16-4131a7f79157",
+      "body": "The brand personality should reflect a professional game show host who understands corporate culture. Our marketing should sell memorable experiences, friendly competition, laughter and meaningful team connections rather than simply selling access to games or software.",
+      "kind": "rule",
+      "tags": [
+        "brand:teamtastic"
+      ],
+      "label": "Experience-led personality",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 7,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "4cb6b1c0-0649-4ff4-83b4-1ddb066b29fc",
+      "body": "More than games. An experience.",
+      "kind": "opener",
+      "tags": [
+        "brand:teamtastic",
+        "channel:linkedin"
+      ],
+      "label": "Rotating hook 1",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 8,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "48cf0f21-c667-4c68-9894-b031bc0b5965",
+      "body": "Less awkward team building. More unforgettable moments.",
+      "kind": "opener",
+      "tags": [
+        "brand:teamtastic",
+        "channel:linkedin",
+        "objective:consideration"
+      ],
+      "label": "Rotating hook 2",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 9,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "d2352fb6-92ea-48ac-bdbe-c08deb3e6218",
+      "body": "Different locations. One incredible shared experience.",
+      "kind": "opener",
+      "tags": [
+        "brand:teamtastic",
+        "channel:linkedin",
+        "audience:remote"
+      ],
+      "label": "Rotating hook 3",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 10,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "ac0a0375-2558-42bf-a665-4be667dc8ab5",
+      "body": "Bring out your team's competitive side—and their biggest smiles.",
+      "kind": "opener",
+      "tags": [
+        "brand:teamtastic",
+        "channel:linkedin",
+        "objective:engagement"
+      ],
+      "label": "Rotating hook 4",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 11,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "9045eca6-8601-43e9-a1eb-a5ecee040856",
+      "body": "Turn your next team event into the highlight of the workweek.",
+      "kind": "opener",
+      "tags": [
+        "brand:teamtastic",
+        "channel:linkedin",
+        "objective:awareness"
+      ],
+      "label": "Rotating hook 5",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 12,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "ffd3177b-3657-4840-9f37-20ec77083a13",
+      "body": "Your team. Our stage. Let the games begin!",
+      "kind": "opener",
+      "tags": [
+        "brand:teamtastic",
+        "channel:linkedin",
+        "objective:awareness"
+      ],
+      "label": "Rotating hook 6",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 13,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "ddd38046-2599-4d7f-aa78-47f021f860db",
+      "body": "Building connections, one game at a time.",
+      "kind": "opener",
+      "tags": [
+        "brand:teamtastic",
+        "channel:linkedin",
+        "objective:consideration"
+      ],
+      "label": "Rotating hook 7",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 14,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "ee485d5b-8377-450d-acc1-58f68d8fc20a",
+      "body": "Who says team building has to feel like work?",
+      "kind": "opener",
+      "tags": [
+        "brand:teamtastic",
+        "channel:linkedin",
+        "objective:engagement"
+      ],
+      "label": "Rotating hook 8",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 15,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "9bfc0e45-f5cc-498c-bdcd-3760d80defc7",
+      "body": "The meeting may end, but the memories don't have to.",
+      "kind": "opener",
+      "tags": [
+        "brand:teamtastic",
+        "channel:linkedin",
+        "objective:follow_up"
+      ],
+      "label": "Rotating hook 9",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 16,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "e15a40f6-e184-4d6e-aa36-83febdeaa157",
+      "body": "A team that plays together stays together.",
+      "kind": "opener",
+      "tags": [
+        "brand:teamtastic",
+        "channel:linkedin"
+      ],
+      "label": "Rotating hook 10",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 17,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "336ae3a8-9156-4320-a327-fa1efaad885e",
+      "body": "Do not require every generated message to use the same opening line. Select appropriate hooks based on the audience, campaign objective and marketing channel.",
+      "kind": "rule",
+      "tags": [
+        "brand:teamtastic"
+      ],
+      "label": "Contextual hook selection",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 18,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "dbf6c869-f3c0-4817-a4f3-b68b1cdabd2f",
+      "body": "Do not generate unsupported guarantees, superiority claims, fabricated testimonials, customer names, statistics, artificial scarcity, unapproved discounts, unverified availability or unconfirmed host assignments.",
+      "kind": "rule",
+      "tags": [
+        "brand:teamtastic",
+        "role:brand-policy"
+      ],
+      "label": "Marketing guardrails",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 19,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "99a59ce6-471d-4a9f-9591-2951d651d45a",
+      "body": "cheap team building",
+      "kind": "avoid",
+      "tags": [
+        "brand:teamtastic"
+      ],
+      "label": "Prohibited phrase",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 20,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "fb2710e7-f63a-4d6b-a6da-f5102f9a557f",
+      "body": "just a game",
+      "kind": "avoid",
+      "tags": [
+        "brand:teamtastic"
+      ],
+      "label": "Prohibited phrase",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 21,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "4f8875f0-bd97-493b-a74a-f1d702f8ecf4",
+      "body": "mandatory fun",
+      "kind": "avoid",
+      "tags": [
+        "brand:teamtastic"
+      ],
+      "label": "Prohibited phrase",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 22,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "25c80322-9bd3-496f-a81b-c2de9b90c838",
+      "body": "Unsupported guarantees, superiority claims, fabricated testimonials, customer names, statistics, artificial scarcity, unapproved discounts, unverified availability and unconfirmed host assignments are prohibited. Confirm supporting evidence and owner approval before including any such claim.",
+      "kind": "needs_evidence",
+      "tags": [
+        "brand:teamtastic"
+      ],
+      "label": "Claims requiring evidence",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 23,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "b70f8fd5-2228-4ece-9ddb-9903883f1833",
+      "body": "All generated content must remain subject to human review and approval before publication. Brand-library approval is not post-publication approval.",
+      "kind": "rule",
+      "tags": [
+        "brand:teamtastic"
+      ],
+      "label": "Human approval",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 24,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    },
+    {
+      "id": "577e5a3f-fd03-4acc-a440-9f83c55035fb",
+      "body": "Use the approved energetic, playful, professional, inclusive and conversational voice for the Teamtastic LinkedIn company page. Focus on corporate culture, memorable experiences, friendly competition, laughter and meaningful team connections. Select a relevant approved hook; do not force one opening onto every message. Follow all marketing and host guardrails. Draft only; human review and approval required.",
+      "kind": "rule",
+      "tags": [
+        "brand:teamtastic",
+        "role:channel-guideline",
+        "channel:linkedin",
+        "max-length:3000"
+      ],
+      "label": "LinkedIn company-page guidance",
+      "source": "Owner-approved Step 2 instructions, 2026-11-29",
+      "enabled": true,
+      "sort_order": 25,
+      "approved_at": "2026-11-29T18:18:18.046168+00:00",
+      "approved_by": "Owner approval in Codex chat, 2026-11-29"
+    }
+  ],
+  "config_hash": "4617c509402c783d6e8874929f128cfb",
+  "destination": {
+    "manual": true,
+    "status": "disconnected",
+    "platform": "linkedin",
+    "destination": null,
+    "provider_id": null,
+    "account_type": "company_page",
+    "write_enabled": false,
+    "has_credentials": false
+  }
+}

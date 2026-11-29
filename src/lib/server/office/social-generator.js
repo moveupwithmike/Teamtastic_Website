@@ -4,6 +4,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { buildTrackedUrl, slugify } from "./social-shared";
 import { buildVoiceContext } from "./social-voice";
 import { recordDistributionEvent } from "./social-events";
+import { buildBrandDraft, hasVoiceTag } from "./social-brand-drafts";
 
 export const MAX_PROPOSALS_PER_ACCOUNT = 2;
 // The plan calls for "a deliberately small daily plan — normally two or three
@@ -163,6 +164,8 @@ export async function buildMorningProposals({ db, now = new Date(), trigger = "o
   }
 
   const { signatures, openers, phrases, facts, avoid } = voice;
+  const hasBrandConfiguration = [...signatures, ...openers, ...phrases, ...facts, ...voice.rules]
+    .some(entry => hasVoiceTag(entry, 'brand:teamtastic'));
   if (!accounts.length || (!signatures.length && !openers.length && !facts.length)) {
     await releaseFailedRun(db, runId);
     return { enabled: false, created: 0, generation_date: generationDate, reason: "generator_setup_missing" };
@@ -181,18 +184,20 @@ export async function buildMorningProposals({ db, now = new Date(), trigger = "o
       let row = null;
 
       for (let attempt = 0; attempt < 3 && !row; attempt += 1) {
+        const brand = hasBrandConfiguration ? buildBrandDraft({voice, channel: account.platform, audience: 'corporate', objective, variation: slot + attempt}) : null;
+        if (brand && !brand.ok) { avoided += 1; continue; }
         const signature = signatures[signatureCursor % signatures.length]; signatureCursor += 1;
         const opener = openers[openerCursor % openers.length]; openerCursor += 1;
         const phrase = phrases[phraseCursor % phrases.length]; phraseCursor += 1;
         const fact = facts[factCursor % facts.length]; factCursor += 1;
         if (!signature && !opener && !fact) break;
 
-        const anchor = fact?.body || signature?.body || opener?.body || account.account_name;
+        const anchor = brand?.hook || fact?.body || signature?.body || opener?.body || account.account_name;
         const title = anchor.length > 60 ? `${anchor.slice(0, 57)}…` : anchor;
-        const hook = opener?.body || signature?.body || fact?.body;
+        const hook = brand?.hook || opener?.body || signature?.body || fact?.body;
         const lead = PLATFORM_LEAD[account.platform] || "";
-        const cta = CTA_TEMPLATES[objective];
-        const caption = [hook, lead, fact?.body, phrase?.body, cta].filter(Boolean).join("\n\n");
+        const cta = brand ? brand.cta : CTA_TEMPLATES[objective];
+        const caption = brand?.caption || [hook, lead, fact?.body, phrase?.body, cta].filter(Boolean).join("\n\n");
         const fullCopy = caption;
         if (containsAvoid(fullCopy, avoid)) { avoided += 1; continue; }
 
@@ -200,7 +205,7 @@ export async function buildMorningProposals({ db, now = new Date(), trigger = "o
         if (usedHashes.has(hash)) { duplicates += 1; continue; }
         usedHashes.add(hash);
 
-        const targetPage = TARGET_PAGES[targetCursor % TARGET_PAGES.length]; targetCursor += 1;
+        const targetPage = brand ? '/team-building/corporate' : TARGET_PAGES[targetCursor % TARGET_PAGES.length]; targetCursor += 1;
         const trackedUrl = buildTrackedUrl({ channel: account.platform, targetPage, campaign, content: slugify(title) });
         const voiceUsed = [
           signature && { kind: "signature", id: signature.id },
@@ -212,7 +217,7 @@ export async function buildMorningProposals({ db, now = new Date(), trigger = "o
         row = {
           title,
           channel: account.platform,
-          audience: "",
+          audience: brand ? brand.audience : "",
           target_page: targetPage,
           body_text: caption,
           utm_source: account.platform,
@@ -231,19 +236,19 @@ export async function buildMorningProposals({ db, now = new Date(), trigger = "o
           destination: account.destination || account.account_name,
           platform_account_id: account.id,
           publish_mode: "now",
-          requires_manual_post: Boolean(account.requires_manual_post || account.platform === "reddit"),
+          requires_manual_post: Boolean(brand || account.requires_manual_post || account.platform === "reddit"),
           source_evidence: {
             generated_by: "morning_generator",
             batch_id: batchId,
             generator_hash: hash,
-            generator_voice: voiceUsed,
+            generator_voice: brand?.voice_sources || voiceUsed,
             // These two are honest about today's method: rotation through
             // approved voice copy, not yet a signal-driven pick (no lead,
             // SEO, or engagement data is read). Revisit once that lands.
-            reason: `Rotates approved ${objective.replace("_", " ")} voice copy for ${account.platform}; no live lead, SEO, or engagement signal was used to choose this topic.`,
+            reason: brand?.reason || `Rotates approved ${objective.replace("_", " ")} voice copy for ${account.platform}; no live lead, SEO, or engagement signal was used to choose this topic.`,
             measurement: `Track via ${account.platform} post engagement and tracked-link clicks/leads under utm_campaign "${campaign}".`,
           },
-          voice_sources: voiceUsed,
+          voice_sources: brand?.voice_sources || voiceUsed,
           fingerprint: `generator:${batchId}:${randomUUID()}`,
           decision: { generated_by: "morning_generator", batch_id: batchId, automatic_publishing: false },
         };

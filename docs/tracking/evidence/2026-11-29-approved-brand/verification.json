@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-29",
+  "state": "Approved configuration saved; Website preview tested locally; live preview publication pending",
+  "approval": "Exact user Step 2 revisions in this chat; draft use only",
+  "entries": 26,
+  "hooks": 10,
+  "destination": "LinkedIn company page; disconnected/manual-only/write-disabled; no URL/provider ID/credentials",
+  "schema_changes": false,
+  "source_hashes": {
+    "src/app/office/(private)/voice/page.js": "ec3945ff77109b7636f4ba4684c028b3a1361c0170722d4b26fc32807fb5381c",
+    "src/lib/server/office/voice-actions.js": "147fdcc0ba3826d993c313fe61f9a77ab901457a50a09f23dcf81f13e3496af7",
+    "src/lib/server/office/social-voice.js": "504fb92190def44dc97fe657abe3c36b343819e832eea82d29dd76ab1a9b388f",
+    "src/lib/server/office/social-generator.js": "fe9c68e24447803b6ba8d1ec5d7fe1a09b440da5d1558c6f5465a99db5a65a21",
+    "src/lib/server/office/eddie-social.js": "52179734a7bdde25b13d9dbc67519f376fe0ea9f7706b2e6853cf6d865d570c9",
+    "src/lib/server/office/social-brand-drafts.js": "0e17f9c6b2af434a8dda584f2abfafc8132957825dbd2ba520a0f5e61587376a",
+    "src/app/office/(private)/brand-setup.test.jsx": "84e490713406b3a93acb0e2548c8c7dbcf162ac2cc8bb7b13192008c8e05a88d",
+    "src/lib/server/office/brand-setup-actions.test.js": "a8f3e977731ad3830388e66df41dfc0b9297df0472c9e66168bf8b4b19cc218d",
+    "src/lib/server/office/social-generator.test.js": "8e3a639f7d860bbf7d86f83824d9e352081bf430dd4d47515f036934a2cfd7f2",
+    "src/lib/server/office/social-brand-drafts.test.js": "72e397cd1a2583c683591a7d4eedc9c79a8f2692ab7cd9ad0e16d9670b0e887e"
+  },
+  "tests": {
+    "focused_passed": 62,
+    "frontend_passed": 877,
+    "frontend_files": 113,
+    "edge_passed": 299,
+    "edge_types": "passed",
+    "types": "passed",
+    "lint": "0 errors; one existing Distribution image warning",
+    "production_build": "passed; existing fonts download retried socket disconnects",
+    "audit": "separate network-enabled retry after sandbox DNS failure"
+  },
+  "saved_live": {
+    "entries": 26,
+    "accounts": 1,
+    "items": 19,
+    "config_hash_before": "4617c509402c783d6e8874929f128cfb",
+    "config_hash_after": "4617c509402c783d6e8874929f128cfb",
+    "rollback_passed": true,
+    "no_new_posts": true
+  },
+  "preview": "Deterministic local draft previews generated from verified live approved records; no provider calls or stored post writes",
+  "limits": [
+    "Human approval of every complete post remains required. Brand approval is not post approval.",
+    "Exact approved paragraphs only; no semantic fact-checking engine. Freeform/manual Eddie drafts need human review.",
+    "Scheduled generator, publishing, outbound, Reddit and ad writes remain Off; no live automatic generation cycle/public delivery tested.",
+    "Public LinkedIn URL pending from owner; no guessed URL or connection.",
+    "Stripe simulated; no Stripe calls; gameplay/game server/Host untouched."
+  ]
+}
