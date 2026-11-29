@@ -1,0 +1,9 @@
+// @vitest-environment node
+import {expect,it,vi} from 'vitest';
+import {readMetaAdsInventory} from '../../../../supabase/functions/_shared/meta-ads-read';
+const env=name=>({META_AD_ACCOUNT_ID:'act_123',META_GRAPH_API_VERSION:'v25.0',META_MARKETING_ACCESS_TOKEN:'fake-token'}[name]);
+function provider(mode='ok') {return vi.fn(async(url,options)=>{expect(options.method).toBe('GET');expect(url).not.toContain('fake-token');return Response.json(url.includes('/campaigns?')?{data:[{id:'42',account_id:mode==='foreign-campaign'?'999':'123',status:'PAUSED',daily_budget:'1000'}],...(mode==='paging'?{paging:{next:'https://provider.invalid/next'}}:{})}:{account_id:mode==='foreign-account'?'999':'123',currency:'USD',timezone_name:'America/New_York',account_status:1});});}
+it('reads the exact Meta account and bounded campaigns without mutations or mapping creation',async()=>{const fetcher=provider();const result=await readMetaAdsInventory(fetcher,env);expect(result).toMatchObject({passed:true,currency:'USD',time_zone:'America/New_York',mappings_saved:0,ad_mutations:0});expect(fetcher).toHaveBeenCalledTimes(2);expect(result.budget_review).toContain('still require verification');});
+it.each(['foreign-account','foreign-campaign'])('rejects mismatched %s evidence',async mode=>{expect(await readMetaAdsInventory(provider(mode),env)).toMatchObject({passed:false});});
+it('marks pagination and never follows an arbitrary provider link',async()=>{const fetcher=provider('paging');expect(await readMetaAdsInventory(fetcher,env)).toMatchObject({more_results:true});expect(fetcher).toHaveBeenCalledTimes(2);});
+it('does not call a provider if setup is incomplete',async()=>{const fetcher=vi.fn();expect(await readMetaAdsInventory(fetcher,()=>undefined)).toMatchObject({passed:false});expect(fetcher).not.toHaveBeenCalled();});

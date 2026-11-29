@@ -200,7 +200,7 @@ Deno.test("syncGoogleAds omits retired developer token, pins version and shapes 
           capturedUrl = String(input);
           capturedHeaders = init?.headers;
           return Promise.resolve(new Response(JSON.stringify({
-            results: [{ campaign: { name: "Holiday Push" }, metrics: { costMicros: "5000000", clicks: "12", conversions: 2, impressions: "300" } }],
+            results: [{ customer:{id:'1234567890',currencyCode:'USD'},campaign: { id:'42',name: "Holiday Push" }, metrics: { costMicros: "5000000", clicks: "12", conversions: 2, impressions: "300" } }],
           }), { status: 200 }));
         };
       })(),
@@ -293,16 +293,16 @@ Deno.test("syncMetaAds returns shaped campaign metrics on a well-formed response
       (_input, init) => {
         capturedMethod = init?.method || "GET";
         return Promise.resolve(new Response(JSON.stringify({
-          data: [{ campaign_name: "Fall Family Reunion", spend: "25.50", clicks: "8", impressions: "150", actions: [{ action_type: "lead", value: "3" }] }],
+          data: [{ account_id:'111222333',account_currency:'USD',campaign_id:'42',campaign_name: "Fall Family Reunion", spend: "25.50", clicks: "8", impressions: "150", actions: [{ action_type: "lead", value: "3" }] }],
         }), { status: 200 }));
       },
       async () => {
         const result = await syncMetaAds();
         assert(result !== null, "expected metrics, got null");
         assert(capturedMethod === "GET", `expected a read-only GET request, got ${capturedMethod}`);
-        const campaigns = result!.campaigns as { campaign: string; spend_usd: number; results: number }[];
+        const campaigns = result!.campaigns as { campaign: string; spend_usd: number; results: null; actions: {action_type:string;value:number}[] }[];
         assert(campaigns[0].campaign === "Fall Family Reunion", `unexpected campaign: ${JSON.stringify(campaigns[0])}`);
-        assert(campaigns[0].results === 3, `expected actions summed to 3, got ${campaigns[0].results}`);
+        assert(campaigns[0].results === null && campaigns[0].actions[0].value === 3, 'keep action types separate; never invent a combined results total');
       },
     );
   });

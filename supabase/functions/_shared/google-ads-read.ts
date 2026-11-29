@@ -38,7 +38,7 @@ export async function checkGoogleAdsReadAccess(fetcher:typeof fetch,env:Env){
  try{
   const r=await fetcher(`https://googleads.googleapis.com/${GOOGLE_ADS_API_VERSION}/customers/${customer}/googleAds:search`,{method:'POST',headers:googleAdsReadHeaders(env,oauth.token),body:JSON.stringify({query:'SELECT customer.id, customer.currency_code, customer.time_zone FROM customer LIMIT 1'}),redirect:'error',signal:AbortSignal.timeout(20000)});
   const b=await r.json().catch(()=>null);const rows=b?.results;
-  results.push({provider:'google_ads',check:'selected_account_read',http:r.status,passed:r.ok&&Array.isArray(rows)&&rows.length===1&&String(rows[0]?.customer?.id)===customer,account_currency:r.ok&&/^[A-Z]{3}$/.test(rows?.[0]?.customer?.currencyCode||'')?rows[0].customer.currencyCode:null,ad_mutations:0});
+  results.push({provider:'google_ads',check:'selected_account_read',http:r.status,passed:r.ok&&Array.isArray(rows)&&rows.length===1&&String(rows[0]?.customer?.id)===customer,account_currency:r.ok&&/^[A-Z]{3}$/.test(rows?.[0]?.customer?.currencyCode||'')?rows[0].customer.currencyCode:null,account_time_zone:r.ok&&typeof rows?.[0]?.customer?.timeZone==='string'?rows[0].customer.timeZone:null,ad_mutations:0});
  }catch{results.push({provider:'google_ads',check:'selected_account_read',passed:false,reason:'account_read_failed_or_timed_out',ad_mutations:0});}
  return results;
 }
@@ -52,5 +52,5 @@ export async function readGoogleAdsCampaignInventory(fetcher:typeof fetch,env:En
  if(!r.ok||!b||typeof b!=='object'||(b.results!=null&&!Array.isArray(b.results)))return{passed:false,http:r.status,reason:'campaign_inventory_read_failed',mappings_saved:0};
  const rows=b.results||[];
  if(rows.length>10||rows.some((v:any)=>String(v.customer?.id)!==customer))return{passed:false,reason:'unexpected_inventory_account_or_bound',mappings_saved:0};
- return{passed:true,http:r.status,requires_owner_review:true,mappings_saved:0,more_results:Boolean(b.nextPageToken),campaigns:rows.map((v:any)=>({campaign_id:String(v.campaign?.id||''),name:String(v.campaign?.name||'').slice(0,250),status:v.campaign?.status||null,budget_id:v.campaignBudget?.id?String(v.campaignBudget.id):null,daily_budget_micros:v.campaignBudget?.amountMicros??null,shared_budget:typeof v.campaignBudget?.explicitlyShared==='boolean'?v.campaignBudget.explicitlyShared:null,budget_reference_count:v.campaignBudget?.referenceCount??null,currency:v.customer?.currencyCode||null,time_zone:v.customer?.timeZone||null}))};
+ return{passed:true,http:r.status,requires_owner_review:true,mappings_saved:0,more_results:Boolean(b.nextPageToken)||rows.length===10,campaigns:rows.map((v:any)=>({campaign_id:String(v.campaign?.id||''),name:String(v.campaign?.name||'').slice(0,250),status:v.campaign?.status||null,budget_id:v.campaignBudget?.id?String(v.campaignBudget.id):null,daily_budget_micros:v.campaignBudget?.amountMicros??null,shared_budget:typeof v.campaignBudget?.explicitlyShared==='boolean'?v.campaignBudget.explicitlyShared:null,budget_reference_count:v.campaignBudget?.referenceCount??null,currency:v.customer?.currencyCode||null,time_zone:v.customer?.timeZone||null}))};
 }

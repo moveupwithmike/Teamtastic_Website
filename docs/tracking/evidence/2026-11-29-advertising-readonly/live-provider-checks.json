@@ -1,0 +1,101 @@
+[
+  {
+    "id": 66817,
+    "status_code": 200,
+    "timed_out": false,
+    "error_msg": null,
+    "sanitized_report": {
+      "results": [
+        {
+          "check": "hosted_configuration",
+          "provider": "google_ads",
+          "requests_made": 0,
+          "invalid_settings": [],
+          "missing_settings": [],
+          "manager_id_configured": false,
+          "credentials_configured": true
+        },
+        {
+          "http": 200,
+          "check": "oauth_refresh",
+          "passed": true,
+          "provider": "google_ads",
+          "ads_scope_present": true
+        },
+        {
+          "http": 200,
+          "check": "selected_account_read",
+          "passed": true,
+          "provider": "google_ads",
+          "ad_mutations": 0,
+          "account_currency": "USD",
+          "account_time_zone": "America/New_York"
+        },
+        {
+          "http": 200,
+          "check": "ad_accounts_read_access",
+          "passed": true,
+          "provider": "meta_ads",
+          "error_code": null,
+          "ad_mutations": 0,
+          "accounts_returned": 1
+        },
+        {
+          "http": 200,
+          "check": "configured_account_spend_read",
+          "passed": true,
+          "provider": "meta_ads",
+          "error_code": null,
+          "ad_mutations": 0,
+          "rows_returned": 0,
+          "nonempty_spend_data": false,
+          "numeric_metrics_valid": true
+        },
+        {
+          "http": 200,
+          "check": "campaign_inventory",
+          "passed": true,
+          "provider": "google_ads",
+          "more_results": false,
+          "campaign_count": 0,
+          "mappings_saved": 0,
+          "campaign_statuses": null,
+          "requires_owner_review": true
+        },
+        {
+          "check": "configured_account_inventory",
+          "passed": true,
+          "currency": "USD",
+          "provider": "meta_ads",
+          "time_zone": "America/New_York",
+          "ad_mutations": 0,
+          "more_results": false,
+          "budget_review": "No owner mapping selected; ad-set layout, fixed budget, native stop and recovery still require verification.",
+          "account_status": 1,
+          "campaign_count": 0,
+          "mappings_saved": 0,
+          "campaign_statuses": null
+        }
+      ],
+      "read_only": true,
+      "checked_at": "2026-11-29T19:04:30.171Z",
+      "external_messages": 0
+    }
+  },
+  {
+    "id": 66818,
+    "status_code": 200,
+    "timed_out": false,
+    "error_msg": null,
+    "sanitized_report": {
+      "synced": true,
+      "results": {
+        "meta_ads": "synced",
+        "google_ads": "synced",
+        "google_analytics": "synced",
+        "google_search_console": "dedicated_collector"
+      },
+      "snapshot_date": "2026-11-29"
+    }
+  }
+]

@@ -287,7 +287,7 @@
       "name": "Advertising and spending controls",
       "plain_english": "Applies approval and spending limits to advertising activity.",
       "status": "Off",
-      "current_findings": "Google safeguards retained. Meta ownership, USD/timezone, single-ad-set fixed budget/native stop, exact cents, status readback and pause recovery now pass simulated Website/monitor tests and are published. Unknown outcomes no longer claim nothing changed. Remaining limit: No mapped real campaign or live spend/stop/recovery proof. Multiple-ad-set, campaign-level/shared and lifetime budgets remain blocked. Monitor and ad writes Off.",
+      "current_findings": "Read-only Google/Meta account access, USD/New York settings and fresh activity imports verified. Both bounded campaign inventories returned zero campaigns; no mappings/change requests exist. Supported Google unshared daily and Meta single-ad-set daily safety checks pass simulations. Remaining: owner-selected real campaign/budget, positive spend/stop/recovery and monitor execution remain unverified. Advertising writes and monitor Off.",
       "operating_state": "Advertising writes/monitor OFF",
       "readiness": "Google and supported single-ad-set Meta safeguards tested and published; live mapped-campaign protection unverified, all writes/monitor Off.",
       "next_action": "Review an intended existing campaign read-only against the supported setup; retain writes Off. Real activation/positive protection needs separate authorization and evidence.",
@@ -297,21 +297,23 @@
       "assessment_as_of": "2026-11-27",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
-      "meta_advertising_evidence": "docs/tracking/evidence/2026-11-27-meta-advertising-safety/verification.json"
+      "meta_advertising_evidence": "docs/tracking/evidence/2026-11-27-meta-advertising-safety/verification.json",
+      "advertising_readonly_evidence": "docs/tracking/evidence/2026-11-29-advertising-readonly/verification.json"
     },
     {
       "id": "M20",
       "name": "Marketing costs and return",
       "plain_english": "Combines campaign activity, costs and revenue to show what marketing produces.",
       "status": "Working",
-      "current_findings": "Published missing/malformed ROI protection and Analytics/Meta account-bound freshness labels. All four cards show Read-only verified live; ROI values matched the concurrent database summary. Valid zero revenue and unknown ROAS are retained. Remaining: Actual campaign costs, currency/outcome attribution and business ROI remain unverified. Error branches passed controlled tests; no live outage was induced.",
+      "current_findings": "Provider reports now retain account currency/identity, reject invalid or missing metrics, keep Meta action types separate and label bounded activity coverage; deployed and fresh imports passed. Manual USD ROI cost ledger remains separate and contains zero records. Remaining: no positive provider cost, actual business ROI or outcome attribution proof. Website clarity wording tested, publication pending.",
       "readiness_class": "Working in tested scope",
       "operating_state": "Reporting/calculations live",
       "next_action": "Retain freshness/error checks and verify real cost/outcome attribution before claiming ROI.",
       "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
-      "reporting_daily_operations_evidence": "docs/tracking/evidence/2026-11-29-reporting-daily-operations/verification.json"
+      "reporting_daily_operations_evidence": "docs/tracking/evidence/2026-11-29-reporting-daily-operations/verification.json",
+      "advertising_readonly_evidence": "docs/tracking/evidence/2026-11-29-advertising-readonly/verification.json"
     },
     {
       "id": "M21",
@@ -746,7 +748,7 @@
       "name": "Hosting and service connections",
       "plain_english": "Provides the running website and worker configuration and connections to services such as email, payments, calendar and the database.",
       "status": "Working",
-      "current_findings": "Website release remains published; current live owner screens load. Client recap loading recovery and older/unmarked links were subsequently published and tested; the old next-step instruction to repair those is superseded. Remaining: Original transient client asset-download cause remains unconfirmed; recovery is verified. Real provider/payment/gameplay limits remain.",
+      "current_findings": "Read-only Google and exact configured Meta account/inventory checks passed. Reporting v29 and provider probe v14 deployed with original authentication preserved and exact candidate source verified. Unsigned requests reject with 401; signed reads return 200. Remaining: real provider writes/payment/gameplay remain outside tested scope.",
       "readiness": "Tested Website service reads passed with explicit provider limits",
       "next_action": "Monitor published recovery and retained service connections; do not repeat completed recap repairs without new evidence.",
       "readiness_review_date": "2026-11-23",
@@ -758,7 +760,8 @@
       "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
       "meta_advertising_evidence": "docs/tracking/evidence/2026-11-27-meta-advertising-safety/verification.json",
       "combined_client_journey_evidence": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
-      "reporting_daily_operations_evidence": "docs/tracking/evidence/2026-11-29-reporting-daily-operations/verification.json"
+      "reporting_daily_operations_evidence": "docs/tracking/evidence/2026-11-29-reporting-daily-operations/verification.json",
+      "advertising_readonly_evidence": "docs/tracking/evidence/2026-11-29-advertising-readonly/verification.json"
     }
   ],
   "evidence": {
@@ -6912,7 +6915,7 @@
         "id": "M19",
         "readiness": "Partial",
         "mode": "Advertising writes/monitor OFF",
-        "works": "Google safeguards retained. Meta ownership, USD/timezone, single-ad-set fixed budget/native stop, exact cents, status readback and pause recovery now pass simulated Website/monitor tests and are published. Unknown outcomes no longer claim nothing changed.",
+        "works": "Read-only Google/Meta account access, USD/New York settings and fresh activity imports verified. Both bounded campaign inventories returned zero campaigns; no mappings/change requests exist. Supported Google unshared daily and Meta single-ad-set daily safety checks pass simulations. Remaining: owner-selected real campaign/budget, positive spend/stop/recovery and monitor execution remain unverified. Advertising writes and monitor Off.",
         "remaining": "No mapped real campaign or live spend/stop/recovery proof. Multiple-ad-set, campaign-level/shared and lifetime budgets remain blocked. Monitor and ad writes Off.",
         "next": "Review an intended existing campaign read-only against the supported setup; retain writes Off. Real activation/positive protection needs separate authorization and evidence."
       },
@@ -6920,7 +6923,7 @@
         "id": "M20",
         "readiness": "Working in tested scope",
         "mode": "Reporting/calculations live",
-        "works": "Published missing/malformed ROI protection and Analytics/Meta account-bound freshness labels. All four cards show Read-only verified live; ROI values matched the concurrent database summary. Valid zero revenue and unknown ROAS are retained.",
+        "works": "Provider reports now retain account currency/identity, reject invalid or missing metrics, keep Meta action types separate and label bounded activity coverage; deployed and fresh imports passed. Manual USD ROI cost ledger remains separate and contains zero records. Remaining: no positive provider cost, actual business ROI or outcome attribution proof. Website clarity wording tested, publication pending.",
         "remaining": "Actual campaign costs, currency/outcome attribution and business ROI remain unverified. Error branches passed controlled tests; no live outage was induced.",
         "next": "Retain freshness/error checks and verify real cost/outcome attribution before claiming ROI."
       },
@@ -7160,7 +7163,7 @@
         "id": "M50",
         "readiness": "Working in tested scope",
         "mode": "Hosting/connections available",
-        "works": "Website release remains published; current live owner screens load. Client recap loading recovery and older/unmarked links were subsequently published and tested; the old next-step instruction to repair those is superseded.",
+        "works": "Read-only Google and exact configured Meta account/inventory checks passed. Reporting v29 and provider probe v14 deployed with original authentication preserved and exact candidate source verified. Unsigned requests reject with 401; signed reads return 200. Remaining: real provider writes/payment/gameplay remain outside tested scope.",
         "remaining": "Original transient client asset-download cause remains unconfirmed; recovery is verified. Real provider/payment/gameplay limits remain.",
         "next": "Monitor published recovery and retained service connections; do not repeat completed recap repairs without new evidence."
       }
@@ -8588,7 +8591,7 @@
       },
       {
         "order": 2,
-        "action": "Google and supported single-ad-set Meta safeguards now pass simulations. Review intended existing campaign mappings read-only; live permissions/spend-stop proof and unsupported budget layouts remain unverified. Observe the read-only reporting schedule; no ad-write activation.",
+        "action": "Read-only advertising setup reviewed and reporting fixes verified. No campaign returned for mapping; owner campaign/budget selection and separately scoped live safety proof remain prerequisites. Next planned execution is the combined Website-to-client acceptance test; all ad writes/monitor stay Off.",
         "modules": [
           "M19",
           "M20",
@@ -10810,5 +10813,18 @@
       "side_effects": "Read-only GET previews only; no saved post, approval, message or switch change.",
       "screenshot": "No private browser state or screenshot committed."
     }
+  },
+  "advertising_readonly_review_2026_11_29": {
+    "evidence": "docs/tracking/evidence/2026-11-29-advertising-readonly/verification.json",
+    "read_only_live_passed": true,
+    "m19": "Partial",
+    "campaigns_returned": {
+      "google": 0,
+      "meta": 0
+    },
+    "mappings": 0,
+    "cost_records": 0,
+    "website_publication_pending": true,
+    "controls_unchanged": true
   }
 }

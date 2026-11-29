@@ -1,7 +1,8 @@
 import {checkGoogleAdsReadAccess,readGoogleAdsCampaignInventory} from "../_shared/google-ads-read.ts";
+import {readMetaAdsInventory} from "../_shared/meta-ads-read.js";
 import {fetchWebsiteNews,NewsCooldown} from "../_shared/news-provider.ts";
 import {authorizeWebhook,serviceClient} from "../_shared/runtime.ts";
-const ALLOWED=["apollo","resend","gdelt","reddit","gmail","ai","ads","google_ads","google_ads_campaigns"];
+const ALLOWED=["apollo","resend","gdelt","reddit","gmail","ai","ads","google_ads","google_ads_campaigns","meta_ads_campaigns"];
 type Result={provider:string;check:string;http?:number|null;passed?:boolean;reason?:string;[key:string]:unknown};
 export async function handleProviderAccess(request:Request,deps={authorize:authorizeWebhook,createClient:serviceClient,fetcher:fetch,env:(name:string)=>Deno.env.get(name)}) {
  const denied=await deps.authorize(request,"APOLLO_DISCOVERY_WEBHOOK_SECRET");if(denied)return denied;
@@ -42,6 +43,8 @@ export async function handleProviderAccess(request:Request,deps={authorize:autho
    }
    const voiceKey=deps.env("ELEVENLABS_API_KEY");
    if(voiceKey)await check("elevenlabs","model_read_access",async()=>{const r=await api("https://api.elevenlabs.io/v1/models",{headers:{"xi-api-key":voiceKey}});return{http:r.http,passed:r.ok&&Array.isArray(r.body),reason:r.ok?undefined:errorCode(r.body,"models_read_denied"),generation_performed:false};});
+  } else if(provider==="meta_ads_campaigns"){
+   await check('meta_ads','configured_account_inventory',()=>readMetaAdsInventory(deps.fetcher,deps.env));
   } else if(provider==="google_ads_campaigns"){
    await check('google_ads','campaign_inventory',()=>readGoogleAdsCampaignInventory(deps.fetcher,deps.env));
   } else if(provider==="google_ads"){
