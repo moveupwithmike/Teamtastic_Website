@@ -52,3 +52,6 @@ The preserved branch's `/vs/hooray-teams` page now uses dated, linked pricing ev
 
 
 The owner-approved scoped release excludes the separate About/FAQ/navigation work. Comparison links use the existing `/why-teamtastic` route, the unpublished named-host row is omitted, and only comparison discovery is added to the footer/sitemap. See the November 28 publication section of the Git reconciliation report for final live verification.
+
+
+November 28 publication follow-up: the scoped fixes are live on deployment `dpl_A8scXp9BoTekAHb2EcADLQFWtkJW`. Public comparison and owner QA rejection/history proof passed; history-error branches retain automated proof and the warning rendering was checked separately. All QA rows were removed and operating controls stayed unchanged. The retired OAuth helper and other preserved edits were excluded. See the November 28 live evidence in the Git reconciliation report.
