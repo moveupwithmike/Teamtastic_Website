@@ -1,0 +1,74 @@
+
+> temp_next_app@0.1.0 test
+> vitest run src/app/office/(private)/page.test.jsx src/app/office/(private)/morning-brief/page.test.jsx
+
+
+ RUN  v4.1.12 /private/tmp/eddy-reporting-ops-20261129
+
+(node:19081) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ src/app/office/(private)/morning-brief/page.test.jsx (7 tests | 1 failed) 44ms
+   × distinguishes provider acceptance from confirmed inbox arrival 8ms
+ ❯ src/app/office/(private)/page.test.jsx (49 tests | 6 failed) 1142ms
+   × does not display missing ROI evidence as zero activity: null 22ms
+   × does not display missing ROI evidence as zero activity: {} 19ms
+   × does not display missing ROI evidence as zero activity: {"summary":{},"campaigns":[]} 18ms
+   × does not display missing ROI evidence as zero activity: {"summary":{"visitors":0,"leads":0,"qualified_leads":0,"discovery_calls":0,"proposals_sent":0,"deposits":0,"revenue":0,"spend_cents":0,"roas":null},"campaigns":null} 19ms
+   × verifies the google_analytics card only with matching fresh successful evidence 28ms
+   × verifies the meta_ads card only with matching fresh successful evidence 32ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/office/(private)/page.test.jsx > does not display missing ROI evidence as zero activity: null
+ FAIL  src/app/office/(private)/page.test.jsx > does not display missing ROI evidence as zero activity: {}
+ FAIL  src/app/office/(private)/page.test.jsx > does not display missing ROI evidence as zero activity: {"summary":{},"campaigns":[]}
+ FAIL  src/app/office/(private)/page.test.jsx > does not display missing ROI evidence as zero activity: {"summary":{"visitors":0,"leads":0,"qualified_leads":0,"discovery_calls":0,"proposals_sent":0,"deposits":0,"revenue":0,"spend_cents":0,"roas":null},"campaigns":null}
+AssertionError: expected '<div class="space-y-8"><div class="fl…' to contain 'Reporting unavailable'
+
+Expected: "Reporting unavailable"
+Received: "<div class="space-y-8"><div class="flex flex-wrap items-end justify-between gap-4"><div><h2 class="text-3xl font-bold">Lead-source ROI</h2><p class="mt-2 text-slate-400">Every campaign from first-party visit through qualified lead, discovery call, proposal, deposit, and revenue.</p></div><div class="flex gap-2"><a class="rounded-lg px-3 py-2 text-sm bg-white/5 hover:bg-white/10" href="/office/roi?days=7">7 days</a><a class="rounded-lg px-3 py-2 text-sm bg-purple-600" href="/office/roi?days=30">30 days</a><a class="rounded-lg px-3 py-2 text-sm bg-white/5 hover:bg-white/10" href="/office/roi?days=90">90 days</a><a class="rounded-lg px-3 py-2 text-sm bg-white/5 hover:bg-white/10" href="/office/roi?days=365">1 year</a></div></div><div class="grid gap-4 sm:grid-cols-4 lg:grid-cols-8"><section><h3>Visitors</h3><p class="text-2xl font-bold ">0</p></section><section><h3>Leads</h3><p class="text-2xl font-bold ">0</p></section><section><h3>Qualified</h3><p class="text-2xl font-bold ">0</p></section><section><h3>Calls</h3><p class="text-2xl font-bold ">0</p></section><section><h3>Proposals</h3><p class="text-2xl font-bold ">0</p></section><section><h3>Deposits</h3><p class="text-2xl font-bold ">0</p></section><section><h3>Revenue</h3><p class="text-2xl font-bold ">$0.00</p></section><section><h3>ROAS</h3><p class="text-2xl font-bold text-emerald-300">—</p></section></div><section><h3>Campaign performance · 30 days</h3><div class="overflow-x-auto"><p>No campaign activity in this reporting window.</p></div></section><div class="grid gap-6 lg:grid-cols-2"><section><h3>Record advertising cost</h3><form class="grid gap-3 sm:grid-cols-2" action="javascript:throw new Error(&#x27;React form unexpectedly submitted.&#x27;)"><label class="text-sm">Date<input required="" type="date" class="input" name="spend_date" value="2026-11-29"/></label><label class="text-sm">Amount (USD)<input required="" type="number" min="0" step="0.01" class="input" name="amount"/></label><label class="text-sm">Source<input required="" placeholder="linkedin, google, meta" class="input" name="utm_source"/></label><label class="text-sm">Medium<input class="input" name="utm_medium" value="paid"/></label><label class="text-sm">Campaign<input class="input" name="utm_campaign" value="unattributed"/></label><label class="text-sm">Landing page<input class="input" name="landing_page" value="all"/></label><label class="text-sm sm:col-span-2">Notes<input placeholder="Optional invoice or campaign note" class="input" name="notes"/></label><button class="button sm:col-span-2 sm:justify-self-start">Save cost and recalculate</button></form><p class="mt-3 text-xs text-slate-500">Saving the same date and campaign updates that day’s amount instead of duplicating it.</p></section><section><h3>Recent cost records</h3><div class="max-h-[30rem] space-y-2 overflow-auto"><p>No advertising costs recorded yet.</p></div></section></div><p class="text-xs text-slate-500">Attribution uses first-party UTM and submission identifiers. Source aliases such as Facebook/Instagram, Google Ads/AdWords, and LinkedIn variants are normalized automatically. Revenue comes from reconciled deal payments.</p></div><script>addEventListener("submit",function(a){if(!a.defaultPrevented){var c=a.target,d=a.submitter,e=c.action,b=d;if(d){var f=d.getAttribute("formAction");null!=f&&(e=f,b=null)}"javascript:throw new Error('React form unexpectedly submitted.')"===e&&(a.preventDefault(),b?(a=document.createElement("input"),a.name=b.name,a.value=b.value,b.parentNode.insertBefore(a,b),b=new FormData(c),a.parentNode.removeChild(a)):b=new FormData(c),a=c.ownerDocument||c,(a.$$reactFormReplay=a.$$reactFormReplay||[]).push(c,d,b))}});</script>"
+
+ ❯ src/app/office/(private)/page.test.jsx:106:64
+    104| it.each([null,{}, {summary:{},campaigns:[]},{...emptyRoi,campaigns:nul…
+    105|  getOfficeDb.mockResolvedValue({db:createSupabaseAdminMock({rpc:{get_l…
+    106|  const roi=renderToStaticMarkup(await Roi(params));expect(roi).toConta…
+       |                                                                ^
+    107|  const dashboard=renderToStaticMarkup(await Dashboard(params));expect(…
+    108| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/app/office/(private)/page.test.jsx > verifies the google_analytics card only with matching fresh successful evidence
+ FAIL  src/app/office/(private)/page.test.jsx > verifies the meta_ads card only with matching fresh successful evidence
+AssertionError: expected '<span class="rounded-full px-2.5 py-1…' to contain 'Read-only verified'
+
+Expected: "Read-only verified"
+Received: "<span class="rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide bg-amber-500/15 text-amber-200">Read-only configured</span>"
+
+ ❯ src/app/office/(private)/page.test.jsx:121:34
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/app/office/(private)/morning-brief/page.test.jsx > distinguishes provider acceptance from confirmed inbox arrival
+AssertionError: expected '<div class="space-y-8"><div><h2 class…' to contain 'Email provider accepted the report'
+
+Expected: "Email provider accepted the report"
+Received: "<div class="space-y-8"><div><h2 class="text-3xl font-bold">Eddie&#x27;s morning brief</h2><p class="mt-2 text-slate-400">Listen to your daily briefing, then ask follow-up questions or give Eddie a task.</p></div><section><h3>Recent briefs from Eddie</h3><div class="space-y-4"><div class="rounded-2xl border border-white/10 bg-white/5 p-5"><p class="text-xs font-bold uppercase tracking-wider text-slate-400"><time dateTime="2026-11-29">Nov 29, 2026</time></p><p class="mt-3 text-sm text-slate-300">Daily action queue</p><p class="mt-1 text-sm text-slate-400">Written report: sent.</p><a href="/office" class="mt-2 inline-block text-sm text-purple-300">Open your action queue</a><p class="mt-3 text-sm text-slate-500">No voice brief generated for this date.</p></div></div></section></div>"
+
+ ❯ src/app/office/(private)/morning-brief/page.test.jsx:47:15
+     45| it("distinguishes provider acceptance from confirmed inbox arrival", a…
+     46|  const html=await render({data:[{report_date:"2026-11-29",status:"sent…
+     47|  expect(html).toContain("Email provider accepted the report");expect(h…
+       |               ^
+     48| });
+     49|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  7 failed | 49 passed (56)
+   Start at  09:33:58
+   Duration  1.83s (transform 376ms, setup 471ms, import 548ms, tests 1.19s, environment 0ms)
+

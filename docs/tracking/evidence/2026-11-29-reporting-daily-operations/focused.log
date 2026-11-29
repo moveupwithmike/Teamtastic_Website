@@ -1,0 +1,15 @@
+
+> temp_next_app@0.1.0 test
+> vitest run src/app/office/(private)/page.test.jsx src/app/office/(private)/morning-brief/page.test.jsx
+
+
+ RUN  v4.1.12 /private/tmp/eddy-reporting-ops-20261129
+
+(node:19364) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  2 passed (2)
+      Tests  56 passed (56)
+   Start at  09:35:10
+   Duration  2.51s (transform 256ms, setup 438ms, import 373ms, tests 1.70s, environment 0ms)
+

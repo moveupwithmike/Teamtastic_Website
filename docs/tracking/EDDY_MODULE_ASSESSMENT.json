@@ -301,14 +301,15 @@
       "id": "M20",
       "name": "Marketing costs and return",
       "plain_english": "Combines campaign activity, costs and revenue to show what marketing produces.",
-      "status": "Working",
-      "current_findings": "Google Ads, Analytics and Meta refreshed successfully today; Search Console detailed snapshot retained. Report-save failures are explicit; account-bound freshness checks repaired. Earlier controlled ROI/net-refund tests retained. Remaining limit: Ads/Meta return no campaign rows; no real ROI established. Currency/cost/outcome attribution still needs business evidence.",
-      "readiness_class": "Working in tested scope",
-      "operating_state": "Reporting/calculation available",
-      "next_action": "Verify cost/outcome attribution with controlled data before claiming ROI; no ad spend needed.",
-      "assessment_as_of": "2026-11-27",
+      "status": "Partial",
+      "current_findings": "November 29 scheduled Search Console, Analytics, Google Ads and Meta snapshots are error-free. Live ROI page loaded. Missing/malformed ROI responses reproduced misleading zeros; shared validation and explicit unavailable states are repaired locally. Remaining: Six source/test files await publication approval and live verification; actual advertising ROI still needs business evidence.",
+      "readiness_class": "Partial",
+      "operating_state": "ROI/report imports live; display fix unpublished",
+      "next_action": "Publish the tested reporting display fixes after approval, then verify valid/empty/error report states live.",
+      "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
-      "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json"
+      "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
+      "reporting_daily_operations_evidence": "docs/tracking/evidence/2026-11-29-reporting-daily-operations/verification.json"
     },
     {
       "id": "M21",
@@ -328,12 +329,13 @@
       "name": "Daily work list and overdue actions",
       "plain_english": "Shows what needs attention next and flags leads or tasks that have waited too long.",
       "status": "Working",
-      "current_findings": "Daily tasks, overdue queries and obsolete booking-task cleanup passed. Remaining limit: Fresh task completion by an operator was not retested today.",
+      "current_findings": "Live My work page shows the current 24-action queue without load alerts. Real rollback-only tasks proved queue ordering, in-progress inclusion and removal after completion/cancellation; zero QA rows remain. Remaining: Rollback backend completion is verified; no real customer action was marked complete and no human operator workflow was certified.",
       "readiness_class": "Working in tested scope",
-      "operating_state": "Work queue available",
-      "next_action": "Review the queue alongside the outstanding inbox incident.",
-      "assessment_as_of": "2026-11-27",
-      "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json"
+      "operating_state": "Work queue live",
+      "next_action": "Continue normal owner queue review; do not complete real customer tasks as QA.",
+      "assessment_as_of": "2026-11-29",
+      "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+      "reporting_daily_operations_evidence": "docs/tracking/evidence/2026-11-29-reporting-daily-operations/verification.json"
     },
     {
       "id": "M23",
@@ -661,28 +663,30 @@
       "id": "M44",
       "name": "Owner dashboards and daily summaries",
       "plain_english": "Shows the business\u2019s current position, recent activity and daily sales briefing.",
-      "status": "Working",
-      "current_findings": "Office/daily-report evidence retained. Marketing context now uses fresh successful account-bound reporting; stale/error Analytics/Meta cannot appear connected. Remaining limit: Daily email inbox arrival and owner browser reporting display were not freshly checked in this follow-up.",
-      "readiness_class": "Working in tested scope",
-      "operating_state": "Office/reporting available",
-      "next_action": "Verify the refreshed reporting display during the next authorized owner-browser review.",
-      "assessment_as_of": "2026-11-27",
+      "status": "Partial",
+      "current_findings": "Live owner dashboard, My work, ROI and briefing history load. The 24-action November 29 report was accepted at 07:30 Eastern with provider_delivered evidence. Analytics/Meta cards now verify fresh account-bound evidence in the local fix; briefing wording distinguishes send acceptance from inbox placement. Remaining: Reporting cards and delivery wording remain unpublished. Owner confirmed November 29 inbox arrival; the separate Gmail connector search is not evidence of failed delivery.",
+      "readiness_class": "Partial",
+      "operating_state": "Office and daily report live; display fix unpublished",
+      "next_action": "Publish the tested display changes after approval; retain owner-confirmed inbox arrival without sending another email.",
+      "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
-      "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json"
+      "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
+      "reporting_daily_operations_evidence": "docs/tracking/evidence/2026-11-29-reporting-daily-operations/verification.json"
     },
     {
       "id": "M45",
       "name": "Scheduled jobs and background work",
       "plain_english": "Runs timed work and queued jobs, applying the controls for what is allowed to run.",
       "status": "Working",
-      "current_findings": "Published worker shares exact Meta guard logic with Website actions. Authenticated live worker returns safety_monitor_disabled; unsigned calls return 401. Reporting-only schedule remains active; ad/attendee schedules inactive. Remaining limit: Positive automatic safety execution and the next automatic reporting run remain unobserved; no ad schedule was enabled.",
+      "current_findings": "Automatic reporting runs observed November 28 and 29. November 29 Search Console refreshed at 07:00 Eastern; Analytics/Google Ads/Meta at 07:05; daily report at 07:30. Stored snapshots and delivery evidence confirm results beyond cron enqueue success. Remaining: No advertising monitor or outbound schedule was enabled; positive ad-stop execution remains unverified.",
       "readiness_class": "Working in tested scope",
-      "operating_state": "Gated schedules active",
-      "next_action": "Observe the permitted read-only reporting schedule; keep ad/outbound automation Off.",
-      "assessment_as_of": "2026-11-27",
+      "operating_state": "Permitted schedules observed; ad writes off",
+      "next_action": "Retain permitted read-only reporting and internal daily report schedules; keep ad/outbound activation off.",
+      "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
-      "meta_advertising_evidence": "docs/tracking/evidence/2026-11-27-meta-advertising-safety/verification.json"
+      "meta_advertising_evidence": "docs/tracking/evidence/2026-11-27-meta-advertising-safety/verification.json",
+      "reporting_daily_operations_evidence": "docs/tracking/evidence/2026-11-29-reporting-daily-operations/verification.json"
     },
     {
       "id": "M46",
@@ -740,18 +744,19 @@
       "name": "Hosting and service connections",
       "plain_english": "Provides the running website and worker configuration and connections to services such as email, payments, calendar and the database.",
       "status": "Working",
-      "current_findings": "Published scoped two-file Website fix; public Website/booking readiness and invalid-token rejection pass. Client app source untouched; current manifest recorded. Remaining limit: One client recap module-download failure recovered after refresh; cause unconfirmed. Normal load recovery needs further client-only investigation.",
+      "current_findings": "Website release remains published; current live owner screens load. Client recap loading recovery and older/unmarked links were subsequently published and tested; the old next-step instruction to repair those is superseded. Remaining: Original transient client asset-download cause remains unconfirmed; recovery is verified. Real provider/payment/gameplay limits remain.",
       "readiness": "Tested Website service reads passed with explicit provider limits",
-      "next_action": "Investigate recap loading reliability without changing gameplay/Host; retain all off controls.",
+      "next_action": "Monitor published recovery and retained service connections; do not repeat completed recap repairs without new evidence.",
       "readiness_review_date": "2026-11-23",
       "live_provider_evidence": "docs/tracking/evidence/2026-11-23-live-provider-checks/verification.json",
       "readiness_class": "Working in tested scope",
       "operating_state": "Hosting/connections available",
-      "assessment_as_of": "2026-11-27",
+      "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
       "meta_advertising_evidence": "docs/tracking/evidence/2026-11-27-meta-advertising-safety/verification.json",
-      "combined_client_journey_evidence": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json"
+      "combined_client_journey_evidence": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
+      "reporting_daily_operations_evidence": "docs/tracking/evidence/2026-11-29-reporting-daily-operations/verification.json"
     }
   ],
   "evidence": {
@@ -6911,11 +6916,11 @@
       },
       {
         "id": "M20",
-        "readiness": "Working in tested scope",
-        "mode": "Reporting/calculation available",
-        "works": "Google Ads, Analytics and Meta refreshed successfully today; Search Console detailed snapshot retained. Report-save failures are explicit; account-bound freshness checks repaired. Earlier controlled ROI/net-refund tests retained.",
-        "remaining": "Ads/Meta return no campaign rows; no real ROI established. Currency/cost/outcome attribution still needs business evidence.",
-        "next": "Verify cost/outcome attribution with controlled data before claiming ROI; no ad spend needed."
+        "readiness": "Partial",
+        "mode": "ROI/report imports live; display fix unpublished",
+        "works": "November 29 scheduled Search Console, Analytics, Google Ads and Meta snapshots are error-free. Live ROI page loaded. Missing/malformed ROI responses reproduced misleading zeros; shared validation and explicit unavailable states are repaired locally.",
+        "remaining": "Six source/test files await publication approval and live verification; actual advertising ROI still needs business evidence.",
+        "next": "Publish the tested reporting display fixes after approval, then verify valid/empty/error report states live."
       },
       {
         "id": "M21",
@@ -6928,10 +6933,10 @@
       {
         "id": "M22",
         "readiness": "Working in tested scope",
-        "mode": "Work queue available",
-        "works": "Daily tasks, overdue queries and obsolete booking-task cleanup passed.",
-        "remaining": "Fresh task completion by an operator was not retested today.",
-        "next": "Review the queue alongside the outstanding inbox incident."
+        "mode": "Work queue live",
+        "works": "Live My work page shows the current 24-action queue without load alerts. Real rollback-only tasks proved queue ordering, in-progress inclusion and removal after completion/cancellation; zero QA rows remain.",
+        "remaining": "Rollback backend completion is verified; no real customer action was marked complete and no human operator workflow was certified.",
+        "next": "Continue normal owner queue review; do not complete real customer tasks as QA."
       },
       {
         "id": "M23",
@@ -7103,19 +7108,19 @@
       },
       {
         "id": "M44",
-        "readiness": "Working in tested scope",
-        "mode": "Office/reporting available",
-        "works": "Office/daily-report evidence retained. Marketing context now uses fresh successful account-bound reporting; stale/error Analytics/Meta cannot appear connected.",
-        "remaining": "Daily email inbox arrival and owner browser reporting display were not freshly checked in this follow-up.",
-        "next": "Verify the refreshed reporting display during the next authorized owner-browser review."
+        "readiness": "Partial",
+        "mode": "Office and daily report live; display fix unpublished",
+        "works": "Live owner dashboard, My work, ROI and briefing history load. The 24-action November 29 report was accepted at 07:30 Eastern with provider_delivered evidence. Analytics/Meta cards now verify fresh account-bound evidence in the local fix; briefing wording distinguishes send acceptance from inbox placement.",
+        "remaining": "Reporting cards and delivery wording remain unpublished. Owner confirmed November 29 inbox arrival; the separate Gmail connector search is not evidence of failed delivery.",
+        "next": "Publish the tested display changes after approval; retain owner-confirmed inbox arrival without sending another email."
       },
       {
         "id": "M45",
         "readiness": "Working in tested scope",
-        "mode": "Gated schedules active",
-        "works": "Published worker shares exact Meta guard logic with Website actions. Authenticated live worker returns safety_monitor_disabled; unsigned calls return 401. Reporting-only schedule remains active; ad/attendee schedules inactive.",
-        "remaining": "Positive automatic safety execution and the next automatic reporting run remain unobserved; no ad schedule was enabled.",
-        "next": "Observe the permitted read-only reporting schedule; keep ad/outbound automation Off."
+        "mode": "Permitted schedules observed; ad writes off",
+        "works": "Automatic reporting runs observed November 28 and 29. November 29 Search Console refreshed at 07:00 Eastern; Analytics/Google Ads/Meta at 07:05; daily report at 07:30. Stored snapshots and delivery evidence confirm results beyond cron enqueue success.",
+        "remaining": "No advertising monitor or outbound schedule was enabled; positive ad-stop execution remains unverified.",
+        "next": "Retain permitted read-only reporting and internal daily report schedules; keep ad/outbound activation off."
       },
       {
         "id": "M46",
@@ -7153,16 +7158,16 @@
         "id": "M50",
         "readiness": "Working in tested scope",
         "mode": "Hosting/connections available",
-        "works": "Published scoped two-file Website fix; public Website/booking readiness and invalid-token rejection pass. Client app source untouched; current manifest recorded.",
-        "remaining": "One client recap module-download failure recovered after refresh; cause unconfirmed. Normal load recovery needs further client-only investigation.",
-        "next": "Investigate recap loading reliability without changing gameplay/Host; retain all off controls."
+        "works": "Website release remains published; current live owner screens load. Client recap loading recovery and older/unmarked links were subsequently published and tested; the old next-step instruction to repair those is superseded.",
+        "remaining": "Original transient client asset-download cause remains unconfirmed; recovery is verified. Real provider/payment/gameplay limits remain.",
+        "next": "Monitor published recovery and retained service connections; do not repeat completed recap repairs without new evidence."
       }
     ],
     "readiness_counts": {
-      "Working in tested scope": 36,
+      "Working in tested scope": 34,
       "Tested; live cycle unverified": 6,
       "Setup/approval missing": 3,
-      "Partial": 4,
+      "Partial": 6,
       "Pending sign-off": 1
     },
     "checked_at": "2026-11-27T15:10:55.802301+00:00",
@@ -8571,12 +8576,14 @@
     "next_steps": [
       {
         "order": 1,
-        "action": "Investigate client-only recap module-load recovery and result-button contrast first; leave gameplay/Host unchanged.",
+        "action": "Publish the tested reporting/daily-brief display fixes after owner approval and verify them live; retain the owner-confirmed November 29 report-delivery evidence. Prior client recap recovery/link repairs are published and supersede the old pending recap step.",
         "modules": [
-          "M41",
-          "M50"
+          "M20",
+          "M22",
+          "M44",
+          "M45"
         ],
-        "boundary": "Client-facing loading/contrast only; no gameplay/Host or outbound activation."
+        "boundary": "No outbound/ad/Reddit activation, real Stripe or gameplay/Host operation."
       },
       {
         "order": 2,
@@ -10717,5 +10724,21 @@
       "scope": "Public Website only; no gameplay or Host changes",
       "remaining": "Unverified company LinkedIn Organization.sameAs edit remains excluded. Other pre-existing marketing claims outside this release were not re-audited."
     }
+  },
+  "reporting_daily_operations_2026_11_29": {
+    "status": "Live operations checked; display fixes tested locally, unpublished",
+    "branch": "fix/reporting-daily-ops-20261129",
+    "evidence": "docs/tracking/evidence/2026-11-29-reporting-daily-operations/verification.json",
+    "affected_modules": [
+      "M20",
+      "M44",
+      "M22",
+      "M45",
+      "M50"
+    ],
+    "controls_unchanged": true,
+    "qa_tasks_remaining": 0,
+    "publication_approval_pending": true,
+    "owner_report_arrival_confirmed": true
   }
 }

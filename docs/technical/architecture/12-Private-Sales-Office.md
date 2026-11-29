@@ -52,3 +52,9 @@ Read-only page, no server actions/mutations. Queries `agent_log`, `source_runs`,
 ## November 21, 2026 — Eddie sales workspace
 
 Eddy campaigns now includes audience/limits editing while paused, company event evidence, source-backed personalized drafts, research-contact review, prospect history/next actions, and actual cost/revenue reporting. The main customer queue retains its production-only filter. `/office/roi` adds a separately labeled lifetime campaign report. See [Eddie sales workspace](25-Eddie-Sales-Workspace.md) for implementation, limitations and deployment requirements.
+
+## November 29, 2026 — reporting and daily operations follow-up (unpublished)
+
+The local six-file source/test repair adds one shared ROI response validator to the Command Center and Lead-source ROI page. Transport success with missing or malformed report data now produces unavailable sections rather than zero business activity; genuine complete zero reports remain valid. Analytics and Meta connection cards reuse the existing freshness/account-binding helper and query the latest saved report. Provider failures or wrong/stale accounts cannot appear verified. Morning brief history explains that a sent status alone does not establish inbox arrival. No backend, schedule, credential, permission or provider write path changes.
+
+Live pre-release reads confirmed the November 29 reporting schedule and internal daily report, 24 queued actions, and provider-delivered report evidence. Transaction-only test tasks proved completion/cancellation filtering and were rolled back. Normal owner task completion and inbox placement remain separate limits. Source is not published; see the module assessment and November 29 evidence for checks, readiness and approval state.
