@@ -1,0 +1,39 @@
+{
+  "reports": [
+    {
+      "error": null,
+      "coverage": {
+        "scope": "campaign activity in reporting window; not campaign inventory",
+        "complete": true,
+        "has_more": false,
+        "row_limit": 20
+      },
+      "platform": "google_ads",
+      "fetched_at": "2026-11-29T19:04:29.858+00:00",
+      "campaign_rows": 0,
+      "currency_conversion": "none"
+    },
+    {
+      "error": null,
+      "coverage": {
+        "scope": "campaign activity in reporting window; not campaign inventory",
+        "complete": true,
+        "has_more": false,
+        "row_limit": 20
+      },
+      "platform": "meta_ads",
+      "fetched_at": "2026-11-29T19:04:30.423+00:00",
+      "campaign_rows": 0,
+      "currency_conversion": "none"
+    }
+  ],
+  "controls": 0,
+  "requests": 0,
+  "readiness": {
+    "ready": false,
+    "reason": "schedule_inactive"
+  },
+  "checked_at": "2026-11-29T19:05:29.23981+00:00",
+  "config_hash": "4617c509402c783d6e8874929f128cfb",
+  "manual_cost_records": 0
+}

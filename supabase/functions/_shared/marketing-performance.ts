@@ -1,4 +1,5 @@
 import { GOOGLE_ADS_API_VERSION, googleAdsCustomerId, googleAdsReadHeaders } from "./google-ads-read.ts";
+import { googleCampaignReport, metaCampaignReport } from "./advertising-report.js";
 export {GOOGLE_ADS_API_VERSION} from "./google-ads-read.ts";
 // Extracted from sync-marketing-performance/index.ts (pure move, no behavior
 // change) so tests can exercise each platform's sync path -- including
@@ -126,7 +127,7 @@ export async function syncGoogleAds(): Promise<Record<string, unknown> | null> {
       method: "POST",
       headers,
       body: JSON.stringify({
-        query: `SELECT campaign.name, metrics.cost_micros, metrics.clicks, metrics.conversions, metrics.impressions
+        query: `SELECT customer.id, customer.currency_code, campaign.id, campaign.name, metrics.cost_micros, metrics.clicks, metrics.conversions, metrics.impressions
                  FROM campaign
                  WHERE segments.date DURING LAST_${LOOKBACK_DAYS}_DAYS
                  ORDER BY metrics.cost_micros DESC
@@ -137,14 +138,7 @@ export async function syncGoogleAds(): Promise<Record<string, unknown> | null> {
   );
   if (!response.ok) throw new Error(`google_ads_search_${response.status}`);
   const data = await response.json();
-  const campaigns = (data.results || []).map((result: { campaign?: { name?: string }; metrics?: { costMicros?: string; clicks?: string; conversions?: number; impressions?: string } }) => ({
-    campaign: result.campaign?.name || "unknown",
-    cost_usd: Number(result.metrics?.costMicros || 0) / 1_000_000,
-    clicks: Number(result.metrics?.clicks || 0),
-    conversions: Number(result.metrics?.conversions || 0),
-    impressions: Number(result.metrics?.impressions || 0),
-  }));
-  return { lookback_days: LOOKBACK_DAYS, customer_id: customerId, campaigns };
+  return { lookback_days: LOOKBACK_DAYS, customer_id: customerId, ...googleCampaignReport(data, customerId) };
 }
 
 export async function syncMetaAds(): Promise<Record<string, unknown> | null> {
@@ -160,7 +154,7 @@ export async function syncMetaAds(): Promise<Record<string, unknown> | null> {
     access_token: accessToken,
     level: "campaign",
     date_preset: `last_${LOOKBACK_DAYS}d`,
-    fields: "campaign_name,spend,clicks,impressions,actions",
+    fields: "account_id,account_currency,campaign_id,campaign_name,spend,clicks,impressions,actions",
     limit: "20",
   });
   const response = await fetch(
@@ -169,14 +163,7 @@ export async function syncMetaAds(): Promise<Record<string, unknown> | null> {
   );
   if (!response.ok) throw new Error(`meta_insights_${response.status}: ${(await response.text()).slice(0, 400)}`);
   const data = await response.json();
-  const campaigns = (data.data || []).map((row: { campaign_name?: string; spend?: string; clicks?: string; impressions?: string; actions?: { action_type?: string; value?: string }[] }) => ({
-    campaign: row.campaign_name || "unknown",
-    spend_usd: Number(row.spend || 0),
-    clicks: Number(row.clicks || 0),
-    impressions: Number(row.impressions || 0),
-    results: (row.actions || []).reduce((sum, action) => sum + Number(action.value || 0), 0),
-  }));
-  return { lookback_days: LOOKBACK_DAYS, account_id: adAccountId, campaigns };
+  return { lookback_days: LOOKBACK_DAYS, account_id: adAccountId, ...metaCampaignReport(data, adAccountId) };
 }
 
 export const PLATFORM_SYNCERS: { platform: string; sync: () => Promise<Record<string, unknown> | null> }[] = [

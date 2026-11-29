@@ -125,3 +125,5 @@ it.each(["google_analytics","meta_ads"])("verifies the %s card only with matchin
 
 /** @param {Parameters<typeof createSupabaseAdminMock>[0]} options */
 function officeDb(options={}) { const {rpc={},...rest}=options; return createSupabaseAdminMock({...rest,rpc:{get_lead_source_roi:{data:emptyRoi,error:null},...rpc}}); }
+
+it("distinguishes manual USD costs from provider spending and avoids unproven stop promises",async()=>{expect(renderToStaticMarkup(await Roi(params))).toContain("Zero recorded cost does not establish zero provider spending");const html=renderToStaticMarkup(await Dashboard(params));expect(html).toContain("Live automatic stop and recovery are not yet certified");expect(html).not.toContain("receives an automatic end-of-day stop");});

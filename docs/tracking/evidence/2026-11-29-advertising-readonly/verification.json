@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-29",
+  "scope": "Step 3 read-only advertising setup and reporting review",
+  "state": "Read-only service fixes deployed/live verified; Website wording tested, publication pending",
+  "source_hashes": {
+    "src/app/office/(private)/command-center/page.js": "04c4d398649aab8042ffa4cb5b616deeb06af2a80626b03192ebbb65966b9e58",
+    "src/app/office/(private)/roi/page.js": "8e50ee4dde67df23713503eedc394f9e2a7bf0cbf3ba97a1c31a6c91aaf137b4",
+    "src/app/office/(private)/page.test.jsx": "d4c9f857717f633211b4cd81026224ff4541e9ba33afd3c6e4b32ed961537449",
+    "src/lib/server/office/advertising-report.test.js": "8a676e4dc36b07921e0233aa2cba872269fa142a8f95da809ab64da6fa6675aa",
+    "src/lib/server/office/meta-ads-read.test.js": "cb843c650ae715669e06697da08bb89e94cb06831ff782dd04781e67736f5bb4",
+    "supabase/functions/_shared/advertising-report.js": "98b23092932259ed172b5799a99a0a1290f7053c23c5bf7acdf638f481e77ab3",
+    "supabase/functions/_shared/meta-ads-read.js": "7a55bf64d110bc5c0a260401910c9fd61be84ca4931871f34ebc84084d342a35",
+    "supabase/functions/_shared/google-ads-read.ts": "b9dc65fc6ba15c84f8746ed4f1de62ba7e3c59a2a3f237926863740c3083b57d",
+    "supabase/functions/_shared/marketing-performance.ts": "d8a48794fedbbb101a63e12f546a066d883cd9bebde8970406cb8761b0940d4d",
+    "supabase/functions/check-website-provider-access/handler.ts": "051bb8e3d6ba3cff12fe25ca0481cb7c547f86166dc08ede68f5ef36eb65e64e",
+    "supabase/tests/marketing-performance-sync-test.ts": "4ec8ac80fae4c8f6bd49ee9e48db002bfb3285731bc714d15d31c14b62286686",
+    "supabase/tests/website-provider-access-test.ts": "d1e0049cddd193f10a119b8bfc53747063aa43b0e3bf846b781fecd054e4bb54"
+  },
+  "findings": [
+    "Both configured accounts readable, USD and America/New_York. Google non-removed inventory and Meta bounded inventory returned zero campaigns.",
+    "Zero campaign controls/mappings, change requests and manual cost records. Empty seven-day activity is separate from campaign inventory and historical spend.",
+    "Provider reporting labelled money USD without currency proof, defaulted invalid/missing metrics to zero, combined overlapping Meta action types and did not label bounded samples.",
+    "Owner wording promised automatic end-of-day stopping without live stop/recovery proof."
+  ],
+  "repairs": [
+    "Read-only rows retain campaign/account identity and actual currency. Foreign currency is not relabelled USD; missing/malformed metrics fail rather than become zero.",
+    "Meta actions retain their separate types; combined results is unknown, not their sum.",
+    "Explicit row limits, pagination/coverage and activity-window scope; no automatic import into manual USD ROI ledger.",
+    "New exact-account Meta inventory read uses bounded GET requests only; Google diagnostic exposes returned timezone and conservatively marks full-size bounded inventory.",
+    "Website wording distinguishes manual costs from provider spend and avoids an unverified automatic-stop promise."
+  ],
+  "live_services": {
+    "sync_marketing_performance": 29,
+    "check_website_provider_access": 14,
+    "all_deployed_files_match_reviewed_candidates": true,
+    "authentication_preserved": true,
+    "existing_live_reporting_runtime_preserved": true,
+    "unsigned_requests": [
+      401,
+      401
+    ],
+    "signed_checks": [
+      200,
+      200
+    ]
+  },
+  "tests": {
+    "website": 896,
+    "website_files": 115,
+    "edge": 300,
+    "focused": 118,
+    "types": "passed, including exact staged service packages",
+    "lint": "zero errors, one existing Distribution image warning",
+    "production_build": "passed",
+    "audit_vulnerabilities": 0,
+    "notes": [
+      "An invalid-data test fixture initially violated static types; fixture construction was corrected and final types/build passed.",
+      "npm check components passed; sandbox audit DNS failed, and separate network-enabled audit passed."
+    ]
+  },
+  "controls": {
+    "hash_before": "4617c509402c783d6e8874929f128cfb",
+    "hash_after": "4617c509402c783d6e8874929f128cfb",
+    "ad_mutations": 0,
+    "mappings_saved": 0,
+    "external_messages": 0,
+    "operating_switch_changes": 0,
+    "schema_or_permissions_changes": false,
+    "stripe": "simulated; not called",
+    "gameplay_game_server_host": "untouched"
+  },
+  "supported_simulated_budgets": {
+    "google": "owned campaign; existing unshared fixed daily budget; USD/New York; exact unchanged amount and current spend checks",
+    "meta": "owned campaign with one mapped ad set and fixed daily budget; USD/New York; existing native stop; no campaign/lifetime/shared/multiple-ad-set budget"
+  },
+  "remaining": [
+    "No campaign/budget exists to map or verify positively. Owner must select the intended campaign, fixed budget, caps and stop time before any future mapping.",
+    "Actual positive spend, ad-set layout/native stop, activation/pause/recovery and safety-monitor cycle remain unverified. Monitor/writes stay Off.",
+    "No positive provider cost or business ROI evidence; manual cost ledger is empty.",
+    "Nonempty currency/invalid-metric/pagination/error branches retain controlled test proof; no production failure was induced."
+  ],
+  "readiness": "M19 stays Partial; M20/M50 retain Working in tested scope with explicit provider/spend limits. Overall module counts unchanged."
+}
