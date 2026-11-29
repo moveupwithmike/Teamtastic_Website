@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-11-29T19:14:03.273382+00:00",
+  "config_hash": "4617c509402c783d6e8874929f128cfb",
+  "controls": 0,
+  "requests": 0,
+  "manual_cost_records": 0,
+  "ad_master": false,
+  "ad_monitor": false,
+  "google_writes": false,
+  "meta_writes": false,
+  "social_master": false,
+  "social_generator": false,
+  "outbound": "off",
+  "reddit": false,
+  "readiness": {
+    "ready": false,
+    "reason": "schedule_inactive"
+  }
+}

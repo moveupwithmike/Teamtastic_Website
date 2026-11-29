@@ -1,0 +1,10 @@
+{
+  "dashboard_loaded": true,
+  "new_safety_wording": true,
+  "advertising_locked": true,
+  "roi_loaded": true,
+  "ledger_provider_separation": true,
+  "empty_cost_ledger": true,
+  "roi_unavailable": false,
+  "actions": "Read-only page navigation only; no forms submitted or controls changed"
+}

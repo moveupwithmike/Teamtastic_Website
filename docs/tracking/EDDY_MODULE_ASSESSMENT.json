@@ -305,7 +305,7 @@
       "name": "Marketing costs and return",
       "plain_english": "Combines campaign activity, costs and revenue to show what marketing produces.",
       "status": "Working",
-      "current_findings": "Provider reports now retain account currency/identity, reject invalid or missing metrics, keep Meta action types separate and label bounded activity coverage; deployed and fresh imports passed. Manual USD ROI cost ledger remains separate and contains zero records. Remaining: no positive provider cost, actual business ROI or outcome attribution proof. Website clarity wording tested, publication pending.",
+      "current_findings": "Provider reports now retain account currency/identity, reject invalid or missing metrics, keep Meta action types separate and label bounded activity coverage; deployed and fresh imports passed. Manual USD ROI cost ledger remains separate and contains zero records. Remaining: no positive provider cost, actual business ROI or outcome attribution proof. Website clarity wording published and verified live.",
       "readiness_class": "Working in tested scope",
       "operating_state": "Reporting/calculations live",
       "next_action": "Retain freshness/error checks and verify real cost/outcome attribution before claiming ROI.",
@@ -6923,7 +6923,7 @@
         "id": "M20",
         "readiness": "Working in tested scope",
         "mode": "Reporting/calculations live",
-        "works": "Provider reports now retain account currency/identity, reject invalid or missing metrics, keep Meta action types separate and label bounded activity coverage; deployed and fresh imports passed. Manual USD ROI cost ledger remains separate and contains zero records. Remaining: no positive provider cost, actual business ROI or outcome attribution proof. Website clarity wording tested, publication pending.",
+        "works": "Provider reports now retain account currency/identity, reject invalid or missing metrics, keep Meta action types separate and label bounded activity coverage; deployed and fresh imports passed. Manual USD ROI cost ledger remains separate and contains zero records. Remaining: no positive provider cost, actual business ROI or outcome attribution proof. Website clarity wording published and verified live.",
         "remaining": "Actual campaign costs, currency/outcome attribution and business ROI remain unverified. Error branches passed controlled tests; no live outage was induced.",
         "next": "Retain freshness/error checks and verify real cost/outcome attribution before claiming ROI."
       },
@@ -10824,7 +10824,27 @@
     },
     "mappings": 0,
     "cost_records": 0,
-    "website_publication_pending": true,
-    "controls_unchanged": true
+    "website_publication_pending": false,
+    "controls_unchanged": true,
+    "publication": {
+      "pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/17",
+      "source_commit": "73486620ecc28ced855969b15bbc9331bec3a5a0",
+      "merge_commit": "8bb191575527969a349a9b65551d3f4cd878dc25",
+      "deployment": "dpl_HrDVJPvnaFZg3NiTzX3mFu8DKneq",
+      "state": "READY",
+      "live_alias_verified": true,
+      "required_pr_checks": "passed",
+      "all_source_hashes_match": true
+    },
+    "live_browser": {
+      "dashboard_loaded": true,
+      "new_safety_wording": true,
+      "advertising_locked": true,
+      "roi_loaded": true,
+      "ledger_provider_separation": true,
+      "empty_cost_ledger": true,
+      "roi_unavailable": false,
+      "actions": "Read-only page navigation only; no forms submitted or controls changed"
+    }
   }
 }
