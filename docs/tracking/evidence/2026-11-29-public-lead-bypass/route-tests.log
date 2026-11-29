@@ -1,0 +1,15 @@
+
+> temp_next_app@0.1.0 test
+> vitest run --maxWorkers=2 src/app/api/leads/route.test.js src/test/website-client-journey.test.js
+
+
+ RUN  v4.1.12 /Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website
+
+(node:64408) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  2 passed (2)
+      Tests  20 passed (20)
+   Start at  15:00:45
+   Duration  1.06s (transform 446ms, setup 539ms, import 185ms, tests 886ms, environment 0ms)
+

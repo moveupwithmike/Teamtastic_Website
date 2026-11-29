@@ -1,0 +1,9 @@
+
+/private/tmp/eddy-legacy-intake-20261129/src/components/modals/HostEnquiryModal.jsx
+  26:16  warning  Function 'HostEnquiryModal' has too many lines (169). Maximum allowed is 150  max-lines-per-function
+
+/private/tmp/eddy-legacy-intake-20261129/src/pages/GameRecap.jsx
+  80:11  warning  A control must be associated with a text label  jsx-a11y/control-has-associated-label
+
+✖ 2 problems (0 errors, 2 warnings)
+

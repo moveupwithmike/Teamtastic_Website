@@ -1,0 +1,1252 @@
+[
+  {
+    "id": "M01",
+    "name": "Public website and offers",
+    "readiness": "Working in tested scope",
+    "operating_state": "Live website",
+    "assessment_as_of": "2026-11-28",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-28-about-faq-navigation/verification.json",
+        "exists": true,
+        "sha256": "6d44cfd1a55d4eaf38026b93fc2279585c8bbb9b642615bb787d4c56656eb69d"
+      }
+    ],
+    "next": "Keep public-page checks with each website release."
+  },
+  {
+    "id": "M02",
+    "name": "Game catalogue, quiz and demo",
+    "readiness": "Working in tested scope",
+    "operating_state": "Live website",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      }
+    ],
+    "next": "Retain website tests; keep gameplay separate."
+  },
+  {
+    "id": "M03",
+    "name": "Family and private events",
+    "readiness": "Working in tested scope",
+    "operating_state": "Live enquiries",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      }
+    ],
+    "next": "Retain the enquiry regression tests."
+  },
+  {
+    "id": "M04",
+    "name": "Inquiry capture and notifications",
+    "readiness": "Partial",
+    "operating_state": "Inbound replies/notices enabled",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
+        "exists": true,
+        "sha256": "0a04be78224fcb5f9d2647dd8bc4193a9214848facc76147bb59c7ee3b5c9b5f"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-evidence-security-review/verification.json",
+        "exists": true,
+        "sha256": "a5844dfd01d0594365e1970d5b96afff748b3835f82da4775249958c06a6f7c5"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-public-lead-bypass/verification.json",
+        "exists": true,
+        "sha256": "3b9ada8a9388843240d32fc9050286fa0ccf4afc5dc420c7999cc904e50c2506"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-legacy-protected-intake/verification.json",
+        "exists": true,
+        "sha256": "6ae8a22f00c38239c579d0aadef16f413aad1a14ade80f7feb3c4a25948f3233"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-legacy-protected-intake/publication.json",
+        "exists": true,
+        "sha256": "b1a33d5db384471b3fe3c9e2475b8ae5f0f80da9180d15f013e9f32973451140"
+      }
+    ],
+    "next": "Obtain separate approval for the prepared additional native-date QA enquiry, verify its exact structured date after the restriction, and remove only its new records. Preserve QA notification suppression; no fresh inbox-delivery claim."
+  },
+  {
+    "id": "M05",
+    "name": "Website tracking and consent",
+    "readiness": "Working in tested scope",
+    "operating_state": "Tracking/consent available",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      }
+    ],
+    "next": "Check attribution before using it to control ad spend."
+  },
+  {
+    "id": "M06",
+    "name": "Campaign planning and approval",
+    "readiness": "Working in tested scope",
+    "operating_state": "Owner review; campaign paused",
+    "assessment_as_of": "2026-11-28",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-28-comparison-history-publication/verification.json",
+        "exists": true,
+        "sha256": "9adacc96b96c52d9a015707d24c0370157266e90049afc2e0bc67fe4901e171a"
+      }
+    ],
+    "next": "Keep campaigns unapproved/off until controlled readiness checks pass."
+  },
+  {
+    "id": "M07",
+    "name": "Finding companies and contacts",
+    "readiness": "Tested; live cycle unverified",
+    "operating_state": "Automatic discovery OFF; manual lookup allowed",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
+        "exists": true,
+        "sha256": "27683f58e23c909d0dbb6ca48ec3b4caeed928c8b4be23f06d9f319a1a6dd433"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-23-live-provider-checks/verification.json",
+        "exists": true,
+        "sha256": "e235225d3f2ae65c17e0839de30d57b05a6a617d370e5d3e4e388760b8ec62a5"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-contact-search-capture/verification.json",
+        "exists": true,
+        "sha256": "741a390a99a419741c5dd395ea91e6f5c08e832b321b058c37127a15be542143"
+      }
+    ],
+    "next": "Keep automatic discovery Off. A separately authorized positive live provider-to-CRM run remains deferred; QA capture/claim/save checks passed."
+  },
+  {
+    "id": "M08",
+    "name": "Filling in contact details",
+    "readiness": "Tested; live cycle unverified",
+    "operating_state": "Automatic enrichment OFF",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
+        "exists": true,
+        "sha256": "27683f58e23c909d0dbb6ca48ec3b4caeed928c8b4be23f06d9f319a1a6dd433"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-23-live-provider-checks/continued-provider-results.json",
+        "exists": true,
+        "sha256": "f11b99c3fdbb9d0adb38a2c0148e44b058192db97a0e21ee77fc61481edd591e"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-contact-search-capture/verification.json",
+        "exists": true,
+        "sha256": "741a390a99a419741c5dd395ea91e6f5c08e832b321b058c37127a15be542143"
+      }
+    ],
+    "next": "Keep automatic enrichment Off. Do not repeat paid lookups without a defined need/approval; QA enrichment, durability and recovery checks passed."
+  },
+  {
+    "id": "M09",
+    "name": "Researching customer needs",
+    "readiness": "Tested; live cycle unverified",
+    "operating_state": "Research OFF",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
+        "exists": true,
+        "sha256": "27683f58e23c909d0dbb6ca48ec3b4caeed928c8b4be23f06d9f319a1a6dd433"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-23-news-cooldown/verification.json",
+        "exists": true,
+        "sha256": "efac806da81521ffa8ff1471d68131563d5ff5d8c4c03f30736239d922e28335"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-news-warm-signals/verification.json",
+        "exists": true,
+        "sha256": "cc559cc1bd2694fb9e4b5064fb302488249972d7b11c7744c37ea8028ded810c"
+      }
+    ],
+    "next": "Keep research Off. A bounded successful live news-provider retrieval remains deferred; tested capture/receipt repairs are deployed."
+  },
+  {
+    "id": "M10",
+    "name": "Lead scoring and qualification",
+    "readiness": "Tested; live cycle unverified",
+    "operating_state": "Scoring/drafting OFF",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
+        "exists": true,
+        "sha256": "27683f58e23c909d0dbb6ca48ec3b4caeed928c8b4be23f06d9f319a1a6dd433"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-news-warm-signals/verification.json",
+        "exists": true,
+        "sha256": "cc559cc1bd2694fb9e4b5064fb302488249972d7b11c7744c37ea8028ded810c"
+      }
+    ],
+    "next": "Keep scoring/drafting Off; fresh real-provider active-campaign qualification remains unverified."
+  },
+  {
+    "id": "M11",
+    "name": "Finding public buying signals",
+    "readiness": "Setup/approval missing",
+    "operating_state": "Reddit OFF by instruction",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
+        "exists": true,
+        "sha256": "27683f58e23c909d0dbb6ca48ec3b4caeed928c8b4be23f06d9f319a1a6dd433"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-23-live-provider-checks/continued-provider-results.json",
+        "exists": true,
+        "sha256": "f11b99c3fdbb9d0adb38a2c0148e44b058192db97a0e21ee77fc61481edd591e"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-brand-organic-drafts/verification.json",
+        "exists": true,
+        "sha256": "f2b90a2b585cd1a5394a997f27aeae560fa575c0d6b321147b7f29d831d7d112"
+      }
+    ],
+    "next": "Keep Reddit off until commercial approval exists; organic QA saving needs no further fix."
+  },
+  {
+    "id": "M12",
+    "name": "Warm contacts and reactivation",
+    "readiness": "Tested; live cycle unverified",
+    "operating_state": "Warm intake/reactivation OFF",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
+        "exists": true,
+        "sha256": "27683f58e23c909d0dbb6ca48ec3b4caeed928c8b4be23f06d9f319a1a6dd433"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-news-warm-signals/verification.json",
+        "exists": true,
+        "sha256": "cc559cc1bd2694fb9e4b5064fb302488249972d7b11c7744c37ea8028ded810c"
+      }
+    ],
+    "next": "Keep warm automation Off. Enabled live CRM operation remains deferred; QA queue/replay/error tests pass."
+  },
+  {
+    "id": "M13",
+    "name": "Understanding the audience",
+    "readiness": "Working in tested scope",
+    "operating_state": "Backend reporting",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      }
+    ],
+    "next": "Verify the normal owner view when consolidating reporting checks."
+  },
+  {
+    "id": "M14",
+    "name": "Growth ideas and experiments",
+    "readiness": "Working in tested scope",
+    "operating_state": "Controlled review workflow",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      }
+    ],
+    "next": "Use real, consented production samples before claiming uplift."
+  },
+  {
+    "id": "M15",
+    "name": "Search visibility and page checks",
+    "readiness": "Working in tested scope",
+    "operating_state": "Search reporting enabled",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      }
+    ],
+    "next": "Retain freshness checks and review the search suggestions."
+  },
+  {
+    "id": "M16",
+    "name": "Brand wording and social drafts",
+    "readiness": "Tested; live cycle unverified",
+    "operating_state": "Approved library; automatic generator OFF",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-brand-organic-drafts/verification.json",
+        "exists": true,
+        "sha256": "f2b90a2b585cd1a5394a997f27aeae560fa575c0d6b321147b7f29d831d7d112"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-brand-draft-setup/verification.json",
+        "exists": true,
+        "sha256": "16f83587e093fdc5d437952e5d772a27a644925b905708cd4dd260e2ddc09f61"
+      }
+    ],
+    "next": "Review sample drafts; no automatic generation/publication activation."
+  },
+  {
+    "id": "M17",
+    "name": "Social accounts and publishing",
+    "readiness": "Setup/approval missing",
+    "operating_state": "Disconnected manual-only destination; publishing OFF",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-brand-organic-drafts/verification.json",
+        "exists": true,
+        "sha256": "f2b90a2b585cd1a5394a997f27aeae560fa575c0d6b321147b7f29d831d7d112"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-brand-draft-setup/verification.json",
+        "exists": true,
+        "sha256": "16f83587e093fdc5d437952e5d772a27a644925b905708cd4dd260e2ddc09f61"
+      }
+    ],
+    "next": "Owner supplies public LinkedIn company-page URL. Keep disconnected/no-token/manual-only/write-disabled."
+  },
+  {
+    "id": "M18",
+    "name": "Marketing video and media",
+    "readiness": "Working in tested scope",
+    "operating_state": "Manual browser-video workflow",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      }
+    ],
+    "next": "Keep browser-render proof separate from automatic rendering/publishing readiness."
+  },
+  {
+    "id": "M19",
+    "name": "Advertising and spending controls",
+    "readiness": "Partial",
+    "operating_state": "Advertising writes/monitor OFF",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-23-advertising-scheduler/verification.json",
+        "exists": true,
+        "sha256": "ab1ac137ded73f1feb32707711d56ef430cb3ed87b7346b40836a56a13fd16d5"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-meta-advertising-safety/verification.json",
+        "exists": true,
+        "sha256": "348370c0717cb5868f628ff080a0f827edf24a01439a3ca4d4284b0e94c2616b"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
+        "exists": true,
+        "sha256": "dccb424fb3dd4322e2e8e11b77df20eab4ff4224097c46dc42997f64e4fccb63"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-advertising-readonly/verification.json",
+        "exists": true,
+        "sha256": "fd898910d3f0ce1656d2a18676b1837708a16ec97b63ae392e5c049a78e8397a"
+      }
+    ],
+    "next": "Review an intended existing campaign read-only against the supported setup; retain writes Off. Real activation/positive protection needs separate authorization and evidence."
+  },
+  {
+    "id": "M20",
+    "name": "Marketing costs and return",
+    "readiness": "Working in tested scope",
+    "operating_state": "Reporting/calculations live",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
+        "exists": true,
+        "sha256": "dccb424fb3dd4322e2e8e11b77df20eab4ff4224097c46dc42997f64e4fccb63"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-advertising-readonly/verification.json",
+        "exists": true,
+        "sha256": "fd898910d3f0ce1656d2a18676b1837708a16ec97b63ae392e5c049a78e8397a"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-reporting-daily-operations/verification.json",
+        "exists": true,
+        "sha256": "9161bac32f04b7b19a4e769f1d68e3b71d92d9a5f3fe8bbf6bfb5ff3b9274b2e"
+      }
+    ],
+    "next": "Retain freshness/error checks and verify real cost/outcome attribution before claiming ROI."
+  },
+  {
+    "id": "M21",
+    "name": "Customer records and sales pipeline",
+    "readiness": "Working in tested scope",
+    "operating_state": "CRM available",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
+        "exists": true,
+        "sha256": "0a04be78224fcb5f9d2647dd8bc4193a9214848facc76147bb59c7ee3b5c9b5f"
+      }
+    ],
+    "next": "Retain linked-identity and replay guards."
+  },
+  {
+    "id": "M22",
+    "name": "Daily work list and overdue actions",
+    "readiness": "Working in tested scope",
+    "operating_state": "Work queue live",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-reporting-daily-operations/verification.json",
+        "exists": true,
+        "sha256": "9161bac32f04b7b19a4e769f1d68e3b71d92d9a5f3fe8bbf6bfb5ff3b9274b2e"
+      }
+    ],
+    "next": "Continue normal owner queue review; do not complete real customer tasks as QA."
+  },
+  {
+    "id": "M23",
+    "name": "Talk to Eddy",
+    "readiness": "Working in tested scope",
+    "operating_state": "Manual voice; scheduled briefs OFF",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-23-live-provider-checks/verification.json",
+        "exists": true,
+        "sha256": "e235225d3f2ae65c17e0839de30d57b05a6a617d370e5d3e4e388760b8ec62a5"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      }
+    ],
+    "next": "Retest the actual speech path when needed; do not broaden keys just for account reads."
+  },
+  {
+    "id": "M24",
+    "name": "Sales reply drafts and approval",
+    "readiness": "Working in tested scope",
+    "operating_state": "Reply sender currently OFF",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      }
+    ],
+    "next": "Keep the sender off unless separately authorized."
+  },
+  {
+    "id": "M25",
+    "name": "Approved prospecting emails",
+    "readiness": "Partial",
+    "operating_state": "Prospecting sender OFF",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
+        "exists": true,
+        "sha256": "27683f58e23c909d0dbb6ca48ec3b4caeed928c8b4be23f06d9f319a1a6dd433"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-23-live-provider-checks/verification.json",
+        "exists": true,
+        "sha256": "e235225d3f2ae65c17e0839de30d57b05a6a617d370e5d3e4e388760b8ec62a5"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      }
+    ],
+    "next": "Complete a separately approved controlled cold-path test before activation."
+  },
+  {
+    "id": "M26",
+    "name": "Incoming Gmail replies",
+    "readiness": "Working in tested scope",
+    "operating_state": "Gmail polling enabled",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
+        "exists": true,
+        "sha256": "27683f58e23c909d0dbb6ca48ec3b4caeed928c8b4be23f06d9f319a1a6dd433"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-23-live-provider-checks/verification.json",
+        "exists": true,
+        "sha256": "e235225d3f2ae65c17e0839de30d57b05a6a617d370e5d3e4e388760b8ec62a5"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-gmail-polling-recovery/verification.json",
+        "exists": true,
+        "sha256": "58c697b2c307497759fe7358b3459c298a7224f8a1268496bfceed9b4d8e0ef5"
+      }
+    ],
+    "next": "Keep the existing inbound poll schedule; persistent provider/authorization errors remain visible for operator review. No outbound activation."
+  },
+  {
+    "id": "M27",
+    "name": "Opt-outs and email delivery protection",
+    "readiness": "Working in tested scope",
+    "operating_state": "Protection logic available",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
+        "exists": true,
+        "sha256": "27683f58e23c909d0dbb6ca48ec3b4caeed928c8b4be23f06d9f319a1a6dd433"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      }
+    ],
+    "next": "Keep these gates mandatory on every marketing send path."
+  },
+  {
+    "id": "M28",
+    "name": "Follow-ups and nurture emails",
+    "readiness": "Tested; live cycle unverified",
+    "operating_state": "Follow-ups/nurture OFF",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
+        "exists": true,
+        "sha256": "27683f58e23c909d0dbb6ca48ec3b4caeed928c8b4be23f06d9f319a1a6dd433"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-23-live-provider-checks/verification.json",
+        "exists": true,
+        "sha256": "e235225d3f2ae65c17e0839de30d57b05a6a617d370e5d3e4e388760b8ec62a5"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      }
+    ],
+    "next": "Use a separately approved owned-inbox sequence test before enabling marketing."
+  },
+  {
+    "id": "M29",
+    "name": "Sales appointment booking",
+    "readiness": "Working in tested scope",
+    "operating_state": "Native booking/confirmation enabled",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-23-live-provider-checks/verification.json",
+        "exists": true,
+        "sha256": "e235225d3f2ae65c17e0839de30d57b05a6a617d370e5d3e4e388760b8ec62a5"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
+        "exists": true,
+        "sha256": "0a04be78224fcb5f9d2647dd8bc4193a9214848facc76147bb59c7ee3b5c9b5f"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
+        "exists": true,
+        "sha256": "84bc170c17d50620cfc6b1608b5eb7250d97de67cc983ac728c28f2c50b5c12d"
+      }
+    ],
+    "next": "Keep sales appointments distinct from client-event reservations; preserve provider boundaries."
+  },
+  {
+    "id": "M30",
+    "name": "Event availability and capacity",
+    "readiness": "Working in tested scope",
+    "operating_state": "Availability rules active",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      }
+    ],
+    "next": "Retain collision and expired-hold checks."
+  },
+  {
+    "id": "M31",
+    "name": "Quotes and proposals",
+    "readiness": "Working in tested scope",
+    "operating_state": "Proposal delivery currently OFF",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
+        "exists": true,
+        "sha256": "0a04be78224fcb5f9d2647dd8bc4193a9214848facc76147bb59c7ee3b5c9b5f"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
+        "exists": true,
+        "sha256": "84bc170c17d50620cfc6b1608b5eb7250d97de67cc983ac728c28f2c50b5c12d"
+      }
+    ],
+    "next": "Keep proposal delivery off; retain the new failure/connected tests."
+  },
+  {
+    "id": "M32",
+    "name": "Payments, refunds and payment status",
+    "readiness": "Partial",
+    "operating_state": "Assessment payments SIMULATED",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
+        "exists": true,
+        "sha256": "0a04be78224fcb5f9d2647dd8bc4193a9214848facc76147bb59c7ee3b5c9b5f"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
+        "exists": true,
+        "sha256": "84bc170c17d50620cfc6b1608b5eb7250d97de67cc983ac728c28f2c50b5c12d"
+      }
+    ],
+    "next": "Keep Stripe simulated; real provider proof needs separate authorization."
+  },
+  {
+    "id": "M33",
+    "name": "Turning a sale into a client event",
+    "readiness": "Working in tested scope",
+    "operating_state": "Simulated sale handoff proved",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-26-simulated-sale-handoff/verification.json",
+        "exists": true,
+        "sha256": "9d5ec8dcb7788388a81da024d9b7e4ac90862080f89f2245b2ca03303133839c"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
+        "exists": true,
+        "sha256": "0a04be78224fcb5f9d2647dd8bc4193a9214848facc76147bb59c7ee3b5c9b5f"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
+        "exists": true,
+        "sha256": "84bc170c17d50620cfc6b1608b5eb7250d97de67cc983ac728c28f2c50b5c12d"
+      }
+    ],
+    "next": "Retain simulated commercial/client handoff and explicit staff confirmation."
+  },
+  {
+    "id": "M34",
+    "name": "Client invitations, sign-in and access",
+    "readiness": "Working in tested scope",
+    "operating_state": "Client portal LIVE; original QA role/details restored",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-26-ordinary-client-signin/verification.json",
+        "exists": true,
+        "sha256": "8ec4d63a98def4e26475dcee8aa4d86736de4c937b9b3fbc150c89b88a4bbf77"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-client-account-settings/live-verification.json",
+        "exists": true,
+        "sha256": "e7db5b4e8cf3ba2ce560c99c9a65466e33669629962d328af5710961c6050d97"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-client-account-settings/verification.json",
+        "exists": true,
+        "sha256": "d9764e07a5a519c52d78dfb193316c3a52e1de44c3aca2e45a4131dd157a7d95"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
+        "exists": true,
+        "sha256": "0a04be78224fcb5f9d2647dd8bc4193a9214848facc76147bb59c7ee3b5c9b5f"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-older-client-recap-links/verification.json",
+        "exists": true,
+        "sha256": "4a59a0bfd5c9a00d25769fca60d72f92f207dcbb3a42484658f561cae8a68734"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-unmarked-client-recap-links/verification.json",
+        "exists": true,
+        "sha256": "0629b7cdc9dc22b6a52822b46b068bf82597e656c4d1521b7227f56c05cec3ab"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
+        "exists": true,
+        "sha256": "84bc170c17d50620cfc6b1608b5eb7250d97de67cc983ac728c28f2c50b5c12d"
+      }
+    ],
+    "next": "Retain tenant/session safeguards; mailbox delivery remains outside the no-email QA test and marketing stays off."
+  },
+  {
+    "id": "M35",
+    "name": "Client event details and planning",
+    "readiness": "Working in tested scope",
+    "operating_state": "Client portal live",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-26-client-planning-changes/verification.json",
+        "exists": true,
+        "sha256": "1739cf0c599722ac5e427ecda2fb785b3636c51a5ebfef707a3fb157839b6b01"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-26-client-portal-verification/verification.json",
+        "exists": true,
+        "sha256": "3c9721e6e4bba06c2370f3aa5906ed39e811e5cbf273eaa719926b182a27c722"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-client-booking-errors/verification.json",
+        "exists": true,
+        "sha256": "7dde2a8e6f1046619bca46f69583c41e5b522f33fae3d413f441e360f0e07353"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
+        "exists": true,
+        "sha256": "0a04be78224fcb5f9d2647dd8bc4193a9214848facc76147bb59c7ee3b5c9b5f"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
+        "exists": true,
+        "sha256": "84bc170c17d50620cfc6b1608b5eb7250d97de67cc983ac728c28f2c50b5c12d"
+      }
+    ],
+    "next": "Retain date/status/payment boundary checks."
+  },
+  {
+    "id": "M36",
+    "name": "Client approval of the experience",
+    "readiness": "Working in tested scope",
+    "operating_state": "Client approval live",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-26-client-approval-branding/verification.json",
+        "exists": true,
+        "sha256": "8ab72cc3c27d3b5df385bdcbf18a5ad80446aa48dbdae8cf3174483a4c4baf71"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      }
+    ],
+    "next": "Retain client approval/access/recovery checks."
+  },
+  {
+    "id": "M37",
+    "name": "Client branding",
+    "readiness": "Working in tested scope",
+    "operating_state": "Branding preparation live",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-26-client-approval-branding/verification.json",
+        "exists": true,
+        "sha256": "8ab72cc3c27d3b5df385bdcbf18a5ad80446aa48dbdae8cf3174483a4c4baf71"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      }
+    ],
+    "next": "Keep game activation/application separate from client preparation."
+  },
+  {
+    "id": "M38",
+    "name": "Attendee lists and access details",
+    "readiness": "Working in tested scope",
+    "operating_state": "Attendee management live",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-26-client-portal-verification/verification.json",
+        "exists": true,
+        "sha256": "3c9721e6e4bba06c2370f3aa5906ed39e811e5cbf273eaa719926b182a27c722"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
+        "exists": true,
+        "sha256": "0a04be78224fcb5f9d2647dd8bc4193a9214848facc76147bb59c7ee3b5c9b5f"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
+        "exists": true,
+        "sha256": "84bc170c17d50620cfc6b1608b5eb7250d97de67cc983ac728c28f2c50b5c12d"
+      }
+    ],
+    "next": "Keep admission/game testing separate and deferred."
+  },
+  {
+    "id": "M39",
+    "name": "Attendee invitations and reminders",
+    "readiness": "Working in tested scope",
+    "operating_state": "Scheduled attendee sender OFF",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-26-client-attendee-communications/verification.json",
+        "exists": true,
+        "sha256": "dc5bce533d818da56417d39c6a00f5fb9dd69b4537ab7d82d7ce9e5696330e21"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
+        "exists": true,
+        "sha256": "0a04be78224fcb5f9d2647dd8bc4193a9214848facc76147bb59c7ee3b5c9b5f"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
+        "exists": true,
+        "sha256": "84bc170c17d50620cfc6b1608b5eb7250d97de67cc983ac728c28f2c50b5c12d"
+      }
+    ],
+    "next": "Keep sender off; use separately authorized owned-inbox testing for delivery."
+  },
+  {
+    "id": "M40",
+    "name": "Joining the event and game handoff",
+    "readiness": "Partial",
+    "operating_state": "Client links live; gameplay excluded",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-26-client-event-day/verification.json",
+        "exists": true,
+        "sha256": "f4c9d0b4128c83b4838ed136609c4488e1eb560871d6d623598eb98e8f104fcf"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      }
+    ],
+    "next": "Keep Partial until separately authorized admission/game delivery testing."
+  },
+  {
+    "id": "M41",
+    "name": "Post-event results and recaps",
+    "readiness": "Working in tested scope",
+    "operating_state": "Client recap and fresh unmarked entry live",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-26-client-portal-verification/verification.json",
+        "exists": true,
+        "sha256": "3c9721e6e4bba06c2370f3aa5906ed39e811e5cbf273eaa719926b182a27c722"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-client-recap-loading/verification.json",
+        "exists": true,
+        "sha256": "2e7ade67d3a0726c33f459c5e962e7e64f520ac8eb5b2747aba8669f72453b8c"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
+        "exists": true,
+        "sha256": "0a04be78224fcb5f9d2647dd8bc4193a9214848facc76147bb59c7ee3b5c9b5f"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-older-client-recap-links/verification.json",
+        "exists": true,
+        "sha256": "4a59a0bfd5c9a00d25769fca60d72f92f207dcbb3a42484658f561cae8a68734"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-unmarked-client-recap-links/verification.json",
+        "exists": true,
+        "sha256": "0629b7cdc9dc22b6a52822b46b068bf82597e656c4d1521b7227f56c05cec3ab"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
+        "exists": true,
+        "sha256": "84bc170c17d50620cfc6b1608b5eb7250d97de67cc983ac728c28f2c50b5c12d"
+      }
+    ],
+    "next": "Observe the published client entry/recap; retain explicit session/audience, provider-delivery, payment and gameplay limits. No further defect was demonstrated in the tested fresh browser-guest client path."
+  },
+  {
+    "id": "M42",
+    "name": "Event feedback",
+    "readiness": "Working in tested scope",
+    "operating_state": "Client feedback live",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
+        "exists": true,
+        "sha256": "0a04be78224fcb5f9d2647dd8bc4193a9214848facc76147bb59c7ee3b5c9b5f"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
+        "exists": true,
+        "sha256": "84bc170c17d50620cfc6b1608b5eb7250d97de67cc983ac728c28f2c50b5c12d"
+      }
+    ],
+    "next": "Retain feedback replay/privacy checks."
+  },
+  {
+    "id": "M43",
+    "name": "Repeat bookings and loyalty",
+    "readiness": "Working in tested scope",
+    "operating_state": "Repeat-booking/recognition live",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
+        "exists": true,
+        "sha256": "84bc170c17d50620cfc6b1608b5eb7250d97de67cc983ac728c28f2c50b5c12d"
+      }
+    ],
+    "next": "Retain the controlled repeat-booking path."
+  },
+  {
+    "id": "M44",
+    "name": "Owner dashboards and daily summaries",
+    "readiness": "Working in tested scope",
+    "operating_state": "Office/reporting live; report receipt owner-confirmed",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
+        "exists": true,
+        "sha256": "dccb424fb3dd4322e2e8e11b77df20eab4ff4224097c46dc42997f64e4fccb63"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-reporting-daily-operations/verification.json",
+        "exists": true,
+        "sha256": "9161bac32f04b7b19a4e769f1d68e3b71d92d9a5f3fe8bbf6bfb5ff3b9274b2e"
+      }
+    ],
+    "next": "Monitor permitted reporting and queue operations; retain recorded inbox confirmation without resending."
+  },
+  {
+    "id": "M45",
+    "name": "Scheduled jobs and background work",
+    "readiness": "Working in tested scope",
+    "operating_state": "Permitted schedules observed; ad writes off",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-meta-advertising-safety/verification.json",
+        "exists": true,
+        "sha256": "348370c0717cb5868f628ff080a0f827edf24a01439a3ca4d4284b0e94c2616b"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
+        "exists": true,
+        "sha256": "dccb424fb3dd4322e2e8e11b77df20eab4ff4224097c46dc42997f64e4fccb63"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-reporting-daily-operations/verification.json",
+        "exists": true,
+        "sha256": "9161bac32f04b7b19a4e769f1d68e3b71d92d9a5f3fe8bbf6bfb5ff3b9274b2e"
+      }
+    ],
+    "next": "Retain permitted read-only reporting and internal daily report schedules; keep ad/outbound activation off."
+  },
+  {
+    "id": "M46",
+    "name": "Health checks and incident handling",
+    "readiness": "Working in tested scope",
+    "operating_state": "Health/incident monitoring active",
+    "assessment_as_of": "2026-11-27",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-gmail-polling-recovery/verification.json",
+        "exists": true,
+        "sha256": "58c697b2c307497759fe7358b3459c298a7224f8a1268496bfceed9b4d8e0ef5"
+      }
+    ],
+    "next": "Continue incident monitoring and explicit recovery review. Next assessment work: permitted positive search/contact capture, enrichment, news and warm-queue checks; no outbound activation."
+  },
+  {
+    "id": "M47",
+    "name": "Launch readiness and certification",
+    "readiness": "Pending sign-off",
+    "operating_state": "Owner sign-off absent",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-evidence-security-review/verification.json",
+        "exists": true,
+        "sha256": "a5844dfd01d0594365e1970d5b96afff748b3835f82da4775249958c06a6f7c5"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-legacy-protected-intake/publication.json",
+        "exists": true,
+        "sha256": "b1a33d5db384471b3fe3c9e2475b8ae5f0f80da9180d15f013e9f32973451140"
+      }
+    ],
+    "next": "Resolve the lead-write boundary and document accepted shared-security/provider/gameplay exclusions before scoped owner review. Do not sign off or enable automation from this assessment."
+  },
+  {
+    "id": "M48",
+    "name": "Owner sign-in and action permissions",
+    "readiness": "Working in tested scope",
+    "operating_state": "Owner access controls available",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-evidence-security-review/verification.json",
+        "exists": true,
+        "sha256": "a5844dfd01d0594365e1970d5b96afff748b3835f82da4775249958c06a6f7c5"
+      }
+    ],
+    "next": "Keep least-privilege tests and triage the advisory list separately."
+  },
+  {
+    "id": "M49",
+    "name": "Data, audit history and retention",
+    "readiness": "Working in tested scope",
+    "operating_state": "Scoped retention/audit rules active",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-evidence-security-review/verification.json",
+        "exists": true,
+        "sha256": "a5844dfd01d0594365e1970d5b96afff748b3835f82da4775249958c06a6f7c5"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-legacy-protected-intake/publication.json",
+        "exists": true,
+        "sha256": "b1a33d5db384471b3fe3c9e2475b8ae5f0f80da9180d15f013e9f32973451140"
+      }
+    ],
+    "next": "Retain scoped checks and review broader retention/security requirements."
+  },
+  {
+    "id": "M50",
+    "name": "Hosting and service connections",
+    "readiness": "Working in tested scope",
+    "operating_state": "Hosting/connections available",
+    "assessment_as_of": "2026-11-29",
+    "evidence": [
+      {
+        "path": "docs/tracking/evidence/2026-11-23-live-provider-checks/verification.json",
+        "exists": true,
+        "sha256": "e235225d3f2ae65c17e0839de30d57b05a6a617d370e5d3e4e388760b8ec62a5"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+        "exists": true,
+        "sha256": "a96154087454890009a1fd5e0e0a37f9391f2d5cb54cdf7d4c623d1a6225b97d"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
+        "exists": true,
+        "sha256": "0a04be78224fcb5f9d2647dd8bc4193a9214848facc76147bb59c7ee3b5c9b5f"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-meta-advertising-safety/verification.json",
+        "exists": true,
+        "sha256": "348370c0717cb5868f628ff080a0f827edf24a01439a3ca4d4284b0e94c2616b"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
+        "exists": true,
+        "sha256": "dccb424fb3dd4322e2e8e11b77df20eab4ff4224097c46dc42997f64e4fccb63"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-advertising-readonly/verification.json",
+        "exists": true,
+        "sha256": "fd898910d3f0ce1656d2a18676b1837708a16ec97b63ae392e5c049a78e8397a"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-reporting-daily-operations/verification.json",
+        "exists": true,
+        "sha256": "9161bac32f04b7b19a4e769f1d68e3b71d92d9a5f3fe8bbf6bfb5ff3b9274b2e"
+      }
+    ],
+    "next": "Monitor published recovery and retained service connections; do not repeat completed recap repairs without new evidence."
+  }
+]

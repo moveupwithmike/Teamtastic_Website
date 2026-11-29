@@ -1,0 +1,42 @@
+
+> temp_next_app@0.1.0 check
+> npm run lint && npm run typecheck && npm test && npm run audit
+
+
+> temp_next_app@0.1.0 lint
+> eslint
+
+
+/private/tmp/eddy-step4-website-20261129/src/app/office/(private)/distribution/page.js
+  315:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+✖ 1 problem (0 errors, 1 warning)
+
+
+> temp_next_app@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+> temp_next_app@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /private/tmp/eddy-step4-website-20261129
+
+(node:73463) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:73543) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  117 passed (117)
+      Tests  913 passed (913)
+   Start at  15:29:11
+   Duration  122.70s (transform 44.70s, setup 176.61s, import 85.37s, tests 107.68s, environment 266.49s)
+
+
+> temp_next_app@0.1.0 audit
+> npm audit --audit-level=high
+
+found 0 vulnerabilities

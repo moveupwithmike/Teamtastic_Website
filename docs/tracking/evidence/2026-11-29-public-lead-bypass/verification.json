@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-29",
+  "state": "Candidate tested in rollback; NOT published/applied; coordinated legacy-intake migration required",
+  "migration": "supabase/migrations/20261129195738_close_direct_public_lead_writes.sql",
+  "change": "Drop only Allow public submissions policy; revoke anon INSERT on public.leads. Preserve existing staff-admin policy, authenticated grants and service access. Source guard requires exact reviewed ACL/policies/RLS state.",
+  "database_tests": {
+    "denied": "All8 legacy sources tested with real INSERT as anon and existing ordinary-client authenticated role:16 denials; one synthetic anonymous-auth guest denial. No successful row insert.",
+    "positive": "Existing service_role grant retained; existing admin-only policy and authenticated INSERT grant retained. EXPLAIN-only insert plans as staff and service succeed; does not prove row-trigger delivery. Website route tests separately verify validated server persistence with mocked provider.",
+    "rollback": "Candidate fully rolled back and original access hash restored. Separate candidate+rollback-script rehearsal restored exact ACL/policy hash, then rolled back.",
+    "controls_hash": "4617c509402c783d6e8874929f128cfb",
+    "no_lead_created": true
+  },
+  "website_tests": {
+    "focused": 20,
+    "scope": "Existing lead-route and connected Website journey tests, plus2 new production gate/authority tests. Mock Cloudflare verification only; no provider submission.",
+    "new_checks": [
+      "Production cannot use development token when server verification secret absent; no admin database access",
+      "Production verifies token before privileged persistence; forged converted status,prospect link and synthetic/delivery overrides do not become server authority"
+    ]
+  },
+  "legacy_callers": {
+    "repository": "Teamtastic_Game_App; read-only inventory, no modifications",
+    "paths": [
+      "src/repositories/publicGames.js:captureFreeGameLead,captureQrMakerLead",
+      "src/repositories/leads.js:insertLead",
+      "src/components/modals/HostEnquiryModal.jsx",
+      "src/pages/GameRecap.jsx",
+      "src/components/postgame/PostGameReferralScreen.jsx"
+    ],
+    "risk": "These marketing/referral direct INSERT callers would fail after restriction. Website source allowlist does not currently accept all legacy source labels. Do not claim they can simply switch URLs. Need explicit scoped caller/form adaptation, Turnstile integration and controlled tests before coordinated release. No gameplay/game-server/Host changes prepared."
+  },
+  "publication": "Hold. User requested report before publication; no migration applied, no push/release. Existing bypass remains live.",
+  "remaining": "M04 remains Partial; tested fix candidate is not a deployed closure. Preserve legacy capture or explicitly approve its retirement before release.",
+  "restrictions": "Stripe simulated; publishing/outbound/Reddit/ad writes/monitor remain Off. No message, payment, game execution, game-server or host-dashboard modification.",
+  "backend_tests": {
+    "passed": 300,
+    "edge_typecheck": "passed",
+    "changes": "No backend/runtime function changed; candidate SQL only"
+  },
+  "source_hashes": {
+    "supabase/migrations/20261129195738_close_direct_public_lead_writes.sql": "2d4a70daac854698c36576bc61ae3d6739ea6fd50c69acb4ce69899fd68adabe",
+    "src/app/api/leads/route.test.js": "a297c011d3a56fe416368c6e0ec67f66665c15649f52773fdeb50bb937734ab9"
+  },
+  "full_website_check": {
+    "passed": true,
+    "tests": 898,
+    "files": 115,
+    "lint": "zero errors; one existing image warning",
+    "typecheck": "passed",
+    "audit": "zero vulnerabilities",
+    "initial_attempt": "New test code had readonly NODE_ENV/BodyInit typing errors; corrected before final full successful run."
+  },
+  "historical_preparation_record": true,
+  "current_publication_evidence": "docs/tracking/evidence/2026-11-29-legacy-protected-intake/publication.json",
+  "release_hold_superseded": "Approved Website/app release and exact restriction are now live; use publication evidence for current limits."
+}

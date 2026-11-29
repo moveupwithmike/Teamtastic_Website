@@ -1,0 +1,35 @@
+Drift detected (19 discrepancies):
+  - Story 08f993-89.48 is referenced by commit ca154f0be but its spec is still planned
+  - Story 08f993-93.26 is referenced by commit b3aa05b8a but its spec is still planned
+  - Story 08f993-93.27 is referenced by commit 054d835f6 but its spec is still planned
+  - Story 08f993-93.28 is referenced by commit 392751203 but its spec is still planned
+  - Story 95.1 is referenced by commit 0920cee63 but its spec is still planned
+  - Story 95.2 is referenced by commit 0920cee63 but its spec is still planned
+  - Story 95.4 is referenced by commit ef9a65304 but its spec is still planned
+  - Story 95.5 is referenced by commit 66c58c8bc but its spec is still planned
+  - Story 95.6 is referenced by commit 66c58c8bc but its spec is still planned
+  - Story 95.7 is referenced by commit 66c58c8bc but its spec is still planned
+  - Story 95.8 is referenced by commit 66c58c8bc but its spec is still planned
+  - Story 95.10 is referenced by commit ef9a65304 but its spec is still planned
+  - Story 95.11 is referenced by commit 66c58c8bc but its spec is still planned
+  - Story 95.12 is referenced by commit 66c58c8bc but its spec is still planned
+  - Story 97.3 is referenced by commit e5d3008f6 but its spec is still planned
+  - Story 376383-98.1 is referenced by commit f193ec975 but its spec is still planned
+  - Story 376383-98.2 is referenced by commit f193ec975 but its spec is still planned
+  - Story 376383-98.3 is referenced by commit f193ec975 but its spec is still planned
+  - Story 376383-98.4 is referenced by commit f193ec975 but its spec is still planned
+================================================================================
+Agent OS Universal Documentation Reconciler & Linter
+Scope Filters:
+  • Target:        all
+  • Status Filter: ['in_progress', 'planned']
+  • Epic Filter:   ALL
+Matched:
+  • Epics:         13
+  • Stories:       235
+Mode:              LINT / CHECK ONLY
+================================================================================
+
+================================================================================
+Summary: Checked 249 files. Found 0 with template drift.
+SUCCESS: All checked files conform to canonical templates.

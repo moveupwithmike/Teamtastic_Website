@@ -1,0 +1,93 @@
+{
+  "date": "2026-11-29",
+  "scope": "Step5 evidence consolidation and targeted read-only Website/client security triage; no full shared application security certification",
+  "source_commit": "b55e96a3c2254e8711ff995f83cd908912f04ad1",
+  "runtime_changes": false,
+  "published": false,
+  "evidence_modules": 50,
+  "advisory_entries": 127,
+  "underlying_object_findings": 790,
+  "advisory_groups": {
+    "rls_enabled_no_policy": {
+      "level": "INFO",
+      "entries": 1,
+      "objects": 174,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
+    },
+    "extension_in_public": {
+      "level": "WARN",
+      "entries": 1,
+      "objects": 1,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0014_extension_in_public"
+    },
+    "unsupported_reg_types": {
+      "level": "WARN",
+      "entries": 1,
+      "objects": 2,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=unsupported_reg_types"
+    },
+    "anon_security_definer_function_executable": {
+      "level": "WARN",
+      "entries": 1,
+      "objects": 39,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable"
+    },
+    "authenticated_security_definer_function_executable": {
+      "level": "WARN",
+      "entries": 1,
+      "objects": 452,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable"
+    },
+    "auth_allow_anonymous_sign_ins": {
+      "level": "WARN",
+      "entries": 122,
+      "objects": 122,
+      "remediation": "Table `public.admin_email_allowlist` has policies enforced on roles that allow access to anonymous users. Policies include `{admin_email_allowlist_admin_all}`"
+    }
+  },
+  "dependency_audit_vulnerabilities": 0,
+  "office_auth_tests_passed": 22,
+  "guest_read_checks": "guest-read-check.json",
+  "controls_hash": "4617c509402c783d6e8874929f128cfb",
+  "findings": [
+    {
+      "id": "S01",
+      "priority": "First",
+      "state": "Confirmed permission boundary; no abuse attempt",
+      "scope": "Shared public.leads intake",
+      "finding": "anon INSERT grant and permitted-source policy allow a direct submission path outside Website Turnstile/rate controls; anon SELECT denied. No new lead/message created in review.",
+      "next": "Map callers, preserve approved client/game entry paths and design a server-validated replacement; then test and seek publication approval."
+    },
+    {
+      "id": "S02",
+      "priority": "Next security review",
+      "state": "Selected guards verified; broader review incomplete",
+      "finding": "39 anon and452 authenticated privileged RPC objects flagged. All14 selected client/booking public RPCs deny anon EXECUTE, fix search_path and retain direct/delegated access guards. Guest data/recap/admin read denial verified. This does not clear all shared functions.",
+      "next": "Review remaining Website-owned functions individually; separate game/Host ownership for later scope. Do not blanket revoke."
+    },
+    {
+      "id": "S03",
+      "priority": "Shared infrastructure planning",
+      "state": "Deferred within current boundaries",
+      "finding": "pg_net installed in public;2 unsupported regproc columns in private Game registries. No infrastructure/registry change or exploit test performed.",
+      "next": "Assess extension relocation support and registry dependencies in separately scoped work."
+    },
+    {
+      "id": "S04",
+      "priority": "Retain protections",
+      "state": "Informational/conditional",
+      "finding": "174 RLS-on/no-policy tables default-deny ordinary row access;122 anonymous-auth policy entries require ownership/role checks, not simply disabling guest sign-in. Selected real guest reads were denied.",
+      "next": "Keep service-only tables closed and review remaining policy semantics by owner. Do not add permissive policies to silence info warnings."
+    }
+  ],
+  "logs_limit": "Read-only last24h source inventory and level/severity filter returned no matching error rows. Filter coverage is limited; not an all-errors or breach search. Health advisors clear.",
+  "readiness_counts": {
+    "Working in tested scope": 35,
+    "Partial": 5,
+    "Tested; live cycle unverified": 7,
+    "Setup/approval missing": 2,
+    "Pending sign-off": 1
+  },
+  "launch": "Unsigned ready_for_signoff is not approval; public lead-write issue remains open. No certification action invoked.",
+  "restrictions": "Stripe simulated; publishing/outbound/Reddit/ad writes and ad monitor Off; no gameplay/game-server/Host edits or operations. No credentials changed; no provider transaction, messaging or live record mutation."
+}

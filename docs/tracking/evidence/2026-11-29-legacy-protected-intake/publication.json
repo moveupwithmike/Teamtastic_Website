@@ -1,0 +1,185 @@
+{
+  "date": "2026-11-29",
+  "state": "Website/app live; restriction applied and verified; first QA cleaned; additional native-date enquiry prepared but not submitted, awaiting separate approval",
+  "website": {
+    "pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/19",
+    "commit": "318fcb6a44e437f23fe10358cd89bfbd9c78cbdc",
+    "production_deployment": "dpl_45wwCmsJcVrLdXQ2GhoMandgAjRC",
+    "required_checks": "All three passed",
+    "live_negative_checks": {
+      "valid_parent_frame": "Compact Cloudflare widget and exact frame ancestor present",
+      "allowed_preflight": 204,
+      "disallowed_origin": 403,
+      "missing_verification": 400
+    }
+  },
+  "app": {
+    "pr": "https://github.com/moveupwithmike/Teamtastic/pull/37",
+    "head": "b9b9db2489b45e19b6d563f10a0d6e7250cf1167",
+    "replacement_ci_run": "46311810712",
+    "complexity_repair": "Extracted unchanged enquiry receipt into a local component; enforced existing complexity gate passes without baseline changes",
+    "focused_recheck": "11 tests passed with one thread; earlier worker startup errors were not assertion failures",
+    "ci_passed_so_far": [
+      "Orchestration merge gate",
+      "live-reliability",
+      "host-lifecycle",
+      "standard-game-multisurface",
+      "reliability-concurrency",
+      "escape-room-lifecycle",
+      "payment-entitlement"
+    ],
+    "ci_timing_context": "Prior main runtime release 46215344969 full coverage step passed after approximately37 minutes. Current full coverage still pending; no gate bypass.",
+    "ci_result": {
+      "run": "46311810712",
+      "passed_test_files": 1044,
+      "failed_test_files": 2,
+      "passed_tests": 13730,
+      "failed_tests": 2,
+      "skipped_tests": 2,
+      "failures": [
+        {
+          "file": "src/pages/GameRecap.claim.test.jsx",
+          "reason": "Old assertion expects removed free-starter-lobby CTA and inbox promise; correcting marketing-only test to approved copy and proof contract."
+        },
+        {
+          "file": "src/components/game/MasterpieceTheatrePlayer.test.jsx",
+          "reason": "Unchanged vote-toggle test cannot find drawing text after first vote; gameplay source and test untouched."
+        }
+      ],
+      "all_isolated_release_suites": "passed",
+      "publication": "held; no merge/gate override"
+    },
+    "marketing_regression_repair": {
+      "file": "src/pages/GameRecap.claim.test.jsx",
+      "test": "passed locally using fake loopback configuration",
+      "changes": "Expected approved enquiry CTA, acknowledgement without inbox promise, and proof/submission identity. No runtime or gameplay changes."
+    },
+    "latest_ci_run": "46316083135",
+    "expected_runtime_fingerprint": "c036d96c2bf5083b866d026391d173dfcb18efc207b699951df880df63862fad",
+    "unchanged_gameplay_recheck": {
+      "run": "46316083135",
+      "file": "src/components/game/MasterpieceTheatrePlayer.test.jsx",
+      "result": "14 tests passed at 2026-11-29T22:18:14.6830239Z without modifying the file or gameplay source",
+      "limit": "Full release gate still pending"
+    },
+    "merge_commit": "1dbe4892af363aa5d4b54d95f6e5ef0c77fee65f",
+    "ci_passed": true,
+    "ci_totals": {
+      "test_files_passed": 1046,
+      "tests_passed": 13732,
+      "tests_skipped": 2
+    },
+    "all_isolated_release_suites": "passed again",
+    "merged_runtime_equals_tested_head": true,
+    "production_url": "teamtastic-game-qvwzehfif-accendo.vercel.app",
+    "production_deployment": "dpl_HYPuWYtPomuA67vZbUkrB4dtWvw1",
+    "production_state": "READY",
+    "live_manifest_verified": true
+  },
+  "qa_authorization": {
+    "one_enquiry_only": true,
+    "owned_recipient": "accendollc+eddy-intake-1121@gmail.com",
+    "preferred_date": "2030-12-17",
+    "attendees": 24,
+    "usual_confirmation_and_internal_notice_allowed": true,
+    "submitted": true,
+    "notification_expectation": "Existing owned test_qa prospect causes normal notification suppression. Preserve safeguard; do not relabel as production or enable sending. This enquiry cannot certify fresh real inbox delivery."
+  },
+  "qa_baseline": {
+    "existing_lead_ids": [
+      "63b8e6fc-24d2-4258-aa36-aac0b159bb02"
+    ],
+    "existing_prospect_id": "1e5f7809-a643-4375-8d05-7219822ed6cc",
+    "prospect": {
+      "full_name": "EDDY QA owned inbox",
+      "phone": null,
+      "last_inbound_at": "2026-11-22 22:58:02.402398+00",
+      "audience_type": "corporate",
+      "updated_at": "2026-11-22 22:58:02.796477+00"
+    },
+    "controls_hash": "4617c509402c783d6e8874929f128cfb",
+    "prospect_classification": "test_qa"
+  },
+  "database_restriction_applied": true,
+  "controls": "Stripe simulated; publishing, outbound, Reddit, ad writes and monitoring off; no gameplay, game server or host dashboard changes.",
+  "database_verification": "Post-application SQL prepared: 17 denial attempts inside rollback, service/staff plan permission retained, controls hash and zero persisted denial rows asserted. Not executed before installation.",
+  "live_qa": {
+    "lead_id": "ace37913-017c-439f-9b27-561fd95d89d9",
+    "submission_id": "f676ffdf-0238-488d-8100-dc0e0b724b1c",
+    "count": 1,
+    "source": "discover_live_host",
+    "attendees": "24",
+    "timezone": "America/New_York",
+    "created_at": "2026-11-29T22:44:44.282706+00:00",
+    "prospect_id": "1e5f7809-a643-4375-8d05-7219822ed6cc",
+    "review_task_id": "511bf8be-a2a2-4aa3-95a5-61ebb045b405",
+    "customer_confirmation": "test_suppressed; zero attempts; no provider id",
+    "internal_notice": "test_suppressed; zero attempts; no provider id",
+    "bookings": 0,
+    "payment_requests": 0,
+    "conversions": 0,
+    "date_limitation": "The browser tool direct fill displayed 2030-12-17 but did not update React state; submitted preferred_event_date was null. The approved date is retained in request_notes. A separate non-submitting native-keyboard check entered 2030-12-17 and retained it through a Group Size change. No second enquiry was sent; no runtime defect was reproduced with native entry. This is not a passing live structured-date persistence test.",
+    "screenshots": [
+      "docs/tracking/evidence/2026-11-29-legacy-protected-intake/live-after-submit.jpg",
+      "docs/tracking/evidence/2026-11-29-legacy-protected-intake/live-native-date-entry.jpg"
+    ]
+  },
+  "database": {
+    "migration_version": "20261129232149",
+    "name": "close_direct_public_lead_writes",
+    "denied_inserts": 17,
+    "checks": {
+      "anonymous_insert_denied": true,
+      "public_policy_removed": true,
+      "server_insert_retained": true,
+      "staff_grant_retained": true,
+      "rls_enabled": true,
+      "controls_unchanged": true,
+      "no_denied_lead_created": true
+    },
+    "positive_access_limit": "Staff/server write plans and grants verified; no second live enquiry was created after application.",
+    "first_apply_attempt": "Expired connector confirmation; same approved SQL retry succeeded.",
+    "rollback": "Prior exact guarded restoration rehearsal retained; no rollback invoked.",
+    "migration_file": "supabase/migrations/20261129232149_close_direct_public_lead_writes.sql"
+  },
+  "qa_cleanup": {
+    "qa_lead_removed": true,
+    "qa_task_removed": true,
+    "suppressed_qa_outbox_removed": true,
+    "previous_qa_lead_preserved": true,
+    "previous_qa_prospect_details_restored": true,
+    "controls_unchanged": true
+  },
+  "advisors_after": {
+    "health_lints": 0,
+    "security_groups": 127,
+    "lead_warning": "Remaining anonymous-auth warning names only the admin policy. Actual anonymous/client/guest INSERT denials pass; no broad grant or policy change to silence the warning.",
+    "reference": "https://supabase.com/docs/guides/database/database-advisors?queryGroups=lint&lint=0012_auth_allow_anonymous_sign_ins"
+  },
+  "remaining": [
+    "Fresh positive post-restriction form persistence with native-keyboard date remains unverified; additional labelled draft prepared, separate approval pending.",
+    "No fresh real inbox delivery: original QA prospect classification suppressed both notices with zero attempts.",
+    "Owner Story completion and whole-system/payment/gameplay launch certification are not granted."
+  ],
+  "app_governance_followup": {
+    "state": "Two live bookkeeping drafts preserved locally, not published",
+    "checkout": "/private/tmp/eddy-intake-app-release-20261129",
+    "files": [
+      "docs/governance/backlog/epic-24-commercial-growth/stories/STORY-0d60a2-0024.0003-PROTECTED-MARKETING-INTAKE.md",
+      "docs/governance/history/handoffs/HANDOFF-0d60a2-0100-commercial-growth.md"
+    ],
+    "governance_docs": "934 active Markdown files; links/reference guard passes",
+    "lint_docs": "244 template checks conform, but global audit exits1 for15 unrelated planned-Story/commit discrepancies. No statuses changed to silence them.",
+    "runtime_release_ci": "All checks passed before PR37 merge; this later documentation finding does not change deployed runtime."
+  },
+  "additional_date_draft": {
+    "submitted": false,
+    "approval": "pending separate approval",
+    "name": "EDDY QA \u2014 Native date verification 1129",
+    "preferred_event_date": "2030-12-17",
+    "team_size": "24",
+    "owned_email": "accendollc+eddy-intake-1121@gmail.com",
+    "screenshot": "docs/tracking/evidence/2026-11-29-legacy-protected-intake/native-date-test-draft.jpg",
+    "no_automation_change": true
+  }
+}

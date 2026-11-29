@@ -1,0 +1,15 @@
+
+> temp_next_app@0.1.0 test
+> vitest run --maxWorkers=2 src/lib/server/office-auth.test.js src/lib/server/office/authentication.test.js
+
+(node:60261) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /private/tmp/eddy-step4-website-20261129
+
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  14:52:00
+   Duration  420ms (transform 162ms, setup 389ms, import 156ms, tests 72ms, environment 0ms)
+

@@ -1,0 +1,13 @@
+
+> teamtastic-game-app@0.0.0 test
+> vitest run src/repositories/leads.test.js src/repositories/publicGames.test.js src/components/marketing/LeadVerification.test.jsx src/components/freegames/FreeGameLeadCaptureDialog.test.jsx src/components/freegames/PublicQrCodeMaker.test.jsx src/components/modals/HostEnquiryModal.test.jsx src/components/postgame/PostGameReferralScreen.test.jsx
+
+
+ RUN  v4.1.11 /private/tmp/eddy-legacy-intake-20261129
+
+
+ Test Files  7 passed (7)
+      Tests  21 passed (21)
+   Start at  15:48:13
+   Duration  6.90s (transform 325ms, setup 892ms, import 2.79s, tests 3.50s, environment 4.84s)
+

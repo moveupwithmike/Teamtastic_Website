@@ -1,0 +1,14 @@
+[
+  {
+    "checks": {
+      "repeat_request": true,
+      "past_date_rejected": true,
+      "viewer_write_denied": true,
+      "outsider_access_denied": true,
+      "all_test_data_rolled_back": true,
+      "organizer_save_read_remove": true,
+      "duplicate_draft_and_new_codes": true,
+      "no_players_host_attendees_feedback_copied": true
+    }
+  }
+]
