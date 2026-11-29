@@ -1,6 +1,6 @@
 {
   "date": "2026-11-29",
-  "state": "Website/app live; restriction applied and verified; first QA cleaned; additional native-date enquiry prepared but not submitted, awaiting separate approval",
+  "state": "Website/app live; restriction applied; separately approved native-date enquiry persisted correctly after restriction; both QA enquiries cleaned",
   "website": {
     "pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/19",
     "commit": "318fcb6a44e437f23fe10358cd89bfbd9c78cbdc",
@@ -137,7 +137,7 @@
       "controls_unchanged": true,
       "no_denied_lead_created": true
     },
-    "positive_access_limit": "Staff/server write plans and grants verified; no second live enquiry was created after application.",
+    "positive_access_limit": "Actual public form saved the separately approved native-date enquiry through the privileged server route after restriction installation;17 denied direct-write checks remain recorded.",
     "first_apply_attempt": "Expired connector confirmation; same approved SQL retry succeeded.",
     "rollback": "Prior exact guarded restoration rehearsal retained; no rollback invoked.",
     "migration_file": "supabase/migrations/20261129232149_close_direct_public_lead_writes.sql"
@@ -157,9 +157,9 @@
     "reference": "https://supabase.com/docs/guides/database/database-advisors?queryGroups=lint&lint=0012_auth_allow_anonymous_sign_ins"
   },
   "remaining": [
-    "Fresh positive post-restriction form persistence with native-keyboard date remains unverified; additional labelled draft prepared, separate approval pending.",
-    "No fresh real inbox delivery: original QA prospect classification suppressed both notices with zero attempts.",
-    "Owner Story completion and whole-system/payment/gameplay launch certification are not granted."
+    "No fresh real inbox delivery: existing test_qa classification correctly suppressed both notifications for both test enquiries. Earlier notification evidence retains its dated scope.",
+    "Owner Story completion and whole-system/payment/gameplay launch certification are not granted.",
+    "Two app governance bookkeeping drafts remain unpublished because the global governance audit has15 unrelated planned-Story/commit discrepancies."
   ],
   "app_governance_followup": {
     "state": "Two live bookkeeping drafts preserved locally, not published",
@@ -173,13 +173,60 @@
     "runtime_release_ci": "All checks passed before PR37 merge; this later documentation finding does not change deployed runtime."
   },
   "additional_date_draft": {
-    "submitted": false,
-    "approval": "pending separate approval",
+    "submitted": true,
+    "approval": "Owner approved additional QA date check",
     "name": "EDDY QA \u2014 Native date verification 1129",
     "preferred_event_date": "2030-12-17",
     "team_size": "24",
     "owned_email": "accendollc+eddy-intake-1121@gmail.com",
     "screenshot": "docs/tracking/evidence/2026-11-29-legacy-protected-intake/native-date-test-draft.jpg",
-    "no_automation_change": true
+    "no_automation_change": true,
+    "result": "Passed; new records removed",
+    "evidence": "docs/tracking/evidence/2026-11-29-legacy-protected-intake/native-date-verification.json"
+  },
+  "additional_date_test": {
+    "date": "2026-11-29",
+    "state": "passed; cleaned",
+    "authorization": "Owner approved one additional prepared QA date check and removal of its new records",
+    "method": "Existing public enquiry draft retained date entered with native keyboard, refreshed verification completed automatically, submitted once through live Website intake after restriction installation; browser showed Enquiry Received",
+    "lead": {
+      "id": "50f53007-f464-438e-a78e-d23813ee6e81",
+      "submission_id": "93878e3c-d912-480d-907f-4a9bb05429a0",
+      "name": "EDDY QA \u2014 Native date verification 1129",
+      "preferred_event_date": "2030-12-17",
+      "team_size": "24",
+      "event_timezone": "America/New_York",
+      "source": "discover_live_host",
+      "created_at": "2026-11-29T23:49:50.073788+00:00",
+      "saved_count": 1,
+      "prospect_id": "1e5f7809-a643-4375-8d05-7219822ed6cc",
+      "review_task_id": "6de2e4a0-f6df-4d4c-934d-7dea44490a2a"
+    },
+    "notifications": {
+      "customer_confirmation": {
+        "status": "test_suppressed",
+        "attempts": 0,
+        "provider_message_id": null
+      },
+      "internal_email": {
+        "status": "test_suppressed",
+        "attempts": 0,
+        "provider_message_id": null
+      }
+    },
+    "no_booking_payment_conversion": true,
+    "cleanup": {
+      "qa_lead_removed": true,
+      "qa_task_removed": true,
+      "suppressed_qa_outbox_removed": true,
+      "previous_qa_lead_preserved": true,
+      "previous_qa_prospect_details_restored": true,
+      "controls_unchanged": true
+    },
+    "restriction_retained": true,
+    "controls_hash": "4617c509402c783d6e8874929f128cfb",
+    "scope": "No code/schema/operating control changes. Stripe simulated; publishing/outbound/Reddit/ad writes off. No gameplay, game server or Host dashboard operation.",
+    "limit": "This proves live protected capture and structured date persistence after the restriction, plus QA suppression. It is not fresh real inbox delivery or payment/gameplay certification.",
+    "screenshot": "docs/tracking/evidence/2026-11-29-legacy-protected-intake/native-date-success.jpg"
   }
 }

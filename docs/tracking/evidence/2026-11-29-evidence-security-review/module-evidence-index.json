@@ -47,7 +47,7 @@
   {
     "id": "M04",
     "name": "Inquiry capture and notifications",
-    "readiness": "Partial",
+    "readiness": "Working in tested scope",
     "operating_state": "Inbound replies/notices enabled",
     "assessment_as_of": "2026-11-29",
     "evidence": [
@@ -79,10 +79,15 @@
       {
         "path": "docs/tracking/evidence/2026-11-29-legacy-protected-intake/publication.json",
         "exists": true,
-        "sha256": "b1a33d5db384471b3fe3c9e2475b8ae5f0f80da9180d15f013e9f32973451140"
+        "sha256": "d3aae78ebf5b78688cc9d7ff369955021a12b4435bf88a82fdef170014e37f96"
+      },
+      {
+        "path": "docs/tracking/evidence/2026-11-29-legacy-protected-intake/native-date-verification.json",
+        "exists": true,
+        "sha256": "9425b5307c2bc26ee52637599b6b2cb40830633b89a2e8f7ba135e8f7c0711f1"
       }
     ],
-    "next": "Obtain separate approval for the prepared additional native-date QA enquiry, verify its exact structured date after the restriction, and remove only its new records. Preserve QA notification suppression; no fresh inbox-delivery claim."
+    "next": "Retain protected-intake/date/retry regression checks and QA classification. Review remaining Website-owned privileged functions/policies separately; do not enable automation or treat QA suppression as fresh inbox-delivery proof."
   },
   {
     "id": "M05",
@@ -1154,10 +1159,10 @@
       {
         "path": "docs/tracking/evidence/2026-11-29-legacy-protected-intake/publication.json",
         "exists": true,
-        "sha256": "b1a33d5db384471b3fe3c9e2475b8ae5f0f80da9180d15f013e9f32973451140"
+        "sha256": "d3aae78ebf5b78688cc9d7ff369955021a12b4435bf88a82fdef170014e37f96"
       }
     ],
-    "next": "Resolve the lead-write boundary and document accepted shared-security/provider/gameplay exclusions before scoped owner review. Do not sign off or enable automation from this assessment."
+    "next": "Review remaining security/provider/payment/gameplay limits before any explicitly scoped owner launch sign-off. Do not enable automation from this report."
   },
   {
     "id": "M48",
@@ -1199,7 +1204,7 @@
       {
         "path": "docs/tracking/evidence/2026-11-29-legacy-protected-intake/publication.json",
         "exists": true,
-        "sha256": "b1a33d5db384471b3fe3c9e2475b8ae5f0f80da9180d15f013e9f32973451140"
+        "sha256": "d3aae78ebf5b78688cc9d7ff369955021a12b4435bf88a82fdef170014e37f96"
       }
     ],
     "next": "Retain scoped checks and review broader retention/security requirements."
