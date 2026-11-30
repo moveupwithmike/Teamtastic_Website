@@ -1,0 +1,126 @@
+{
+  "leads": [
+    {
+      "id": "7ed7a8a5-6e27-4144-a953-943707a989f0",
+      "prospect_id": "cb24a4fb-cc4c-4bb6-b1b3-5cc45c7ef635",
+      "synthetic": "true"
+    },
+    {
+      "id": "742ee38b-d6ed-4b32-9282-0306ae5fabe0",
+      "prospect_id": "2d7df6e6-1525-4d03-826f-2d93ea31b64b",
+      "synthetic": "true"
+    },
+    {
+      "id": "ab22b5c6-850b-40ce-86d4-94b93bf5f90c",
+      "prospect_id": "f1a34e04-7aaf-406e-bd42-9f0395a4d927",
+      "synthetic": "true"
+    }
+  ],
+  "requests": [
+    {
+      "id": "354b9ca1-7463-43a7-a3fa-d96a17125401",
+      "session": "cs_test_a07tSgkrh12oJdFd1QlgozfxUVpWytflRBTzySBFLwP2TtohYQxKEd6y4T",
+      "status": "paid"
+    },
+    {
+      "id": "df0da6ce-06ca-424f-aa70-ea7cb764dfdb",
+      "session": "cs_test_a09SDi0cyD792vXNycFxaXnTWJ7TPhofHfIAdnDcZOROlf6FEOuifC53wN",
+      "status": "paid"
+    },
+    {
+      "id": "e74e021b-31cf-4745-856d-c53e8a8cbd6c",
+      "session": "cs_test_a04VHJhKnZ6HSEcxPdsI4oilN9k4mgIYUuAuSKlpmKuKerx0lULjY7lHOp",
+      "status": "expired"
+    },
+    {
+      "id": "ac55225f-5da7-4232-83cf-6d110f270460",
+      "session": "cs_test_a01jA7bGuAgh6C8Dz2y0U1gq6WPI6Xf2q3OE4ygYR9gyJ44mlmCuOOI9IM",
+      "status": "checkout_created"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "494b0736-13c0-49b0-b3e6-6d106b17153e",
+      "livemode": false,
+      "session": "cs_test_a07tSgkrh12oJdFd1QlgozfxUVpWytflRBTzySBFLwP2TtohYQxKEd6y4T",
+      "status": "paid"
+    },
+    {
+      "id": "0ae4a557-6762-4f6c-ae25-90fe02f72b9a",
+      "livemode": false,
+      "session": "cs_test_a09SDi0cyD792vXNycFxaXnTWJ7TPhofHfIAdnDcZOROlf6FEOuifC53wN",
+      "status": "paid"
+    },
+    {
+      "id": "c08ff91e-2b04-4390-8110-db3855de9fce",
+      "livemode": false,
+      "session": "cs_test_a04VHJhKnZ6HSEcxPdsI4oilN9k4mgIYUuAuSKlpmKuKerx0lULjY7lHOp",
+      "status": "expired"
+    },
+    {
+      "id": "479e1557-3c99-4a5c-9412-e30f5051a64b",
+      "livemode": false,
+      "session": "cs_test_a01jA7bGuAgh6C8Dz2y0U1gq6WPI6Xf2q3OE4ygYR9gyJ44mlmCuOOI9IM",
+      "status": "expired"
+    }
+  ],
+  "refunds": [
+    {
+      "amount_cents": 5000,
+      "created_at": "2026-11-30T17:10:11.620103+00:00",
+      "currency": "usd",
+      "failure_reason": null,
+      "id": "30caf107-1304-4be7-b02b-4fadf0cb05a2",
+      "last_stripe_event_created_at": "2026-11-30T17:10:11+00:00",
+      "last_stripe_event_id": "evt_3UhXzCPQW4n92gLu1TpMlxw6",
+      "reason": null,
+      "status": "succeeded",
+      "stripe_charge_id": "ch_3UhXzCPQW4n92gLu1ip2tBU6",
+      "stripe_created_at": "2026-11-30T17:10:10+00:00",
+      "stripe_event_id": "494b0736-13c0-49b0-b3e6-6d106b17153e",
+      "stripe_payment_intent_id": "pi_3UhXzCPQW4n92gLu1gTugF7t",
+      "stripe_refund_id": "re_3UhXzCPQW4n92gLu1KEN0mrc",
+      "updated_at": "2026-11-30T17:10:11.937692+00:00"
+    },
+    {
+      "amount_cents": 15000,
+      "created_at": "2026-11-30T17:11:59.391333+00:00",
+      "currency": "usd",
+      "failure_reason": null,
+      "id": "1792d2bc-921a-4611-a211-388271f786c9",
+      "last_stripe_event_created_at": "2026-11-30T17:11:59+00:00",
+      "last_stripe_event_id": "evt_3UhXzCPQW4n92gLu1KIh0rBQ",
+      "reason": null,
+      "status": "succeeded",
+      "stripe_charge_id": "ch_3UhXzCPQW4n92gLu1ip2tBU6",
+      "stripe_created_at": "2026-11-30T17:11:58+00:00",
+      "stripe_event_id": "494b0736-13c0-49b0-b3e6-6d106b17153e",
+      "stripe_payment_intent_id": "pi_3UhXzCPQW4n92gLu1gTugF7t",
+      "stripe_refund_id": "re_3UhXzCPQW4n92gLu11266MH2",
+      "updated_at": "2026-11-30T17:11:59.492618+00:00"
+    }
+  ],
+  "commercial_counts": {
+    "bookings": 0,
+    "conversions": 0,
+    "ledger": 0
+  },
+  "controls": {
+    "ads": false,
+    "hash": "2cc9f26418592b7e38f182ea4a0f9510",
+    "outbound": "off",
+    "prospecting": false,
+    "reddit": false,
+    "social": false
+  },
+  "functions": {
+    "reconcile_checkout_payment": "e404d5a063074a11614141a824164a13",
+    "reconcile_stripe_refund": "ebba168ca860e9482adfd57404d9fce4"
+  },
+  "notifications": {
+    "count": 6,
+    "all_suppressed": true,
+    "total_attempts": 0,
+    "provider_message_ids": 0
+  }
+}

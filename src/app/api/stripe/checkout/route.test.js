@@ -8,9 +8,10 @@ vi.mock("@/lib/server/supabase-admin", () => ({
 }));
 
 const sessionsCreate = vi.fn();
+const sessionsRetrieve = vi.fn();
 vi.mock("stripe", () => ({
   default: vi.fn().mockImplementation(function StripeMock() {
-    return { checkout: { sessions: { create: (...args) => sessionsCreate(...args) } } };
+    return { checkout: { sessions: { create: (...args) => sessionsCreate(...args), retrieve: (...args) => sessionsRetrieve(...args) } } };
   }),
 }));
 
@@ -36,7 +37,7 @@ describe("stripe checkout", () => {
     vi.resetModules();
     Object.assign(process.env, ENV);
     getSupabaseAdmin.mockReset();
-    sessionsCreate.mockReset();
+    sessionsCreate.mockReset(); sessionsRetrieve.mockReset(); delete process.env.STRIPE_PAYMENT_METHOD_CONFIGURATION;
     sessionsCreate.mockResolvedValue({ id: "cs_new_1", url: "https://checkout.stripe.com/cs_new_1" });
   });
 
@@ -77,7 +78,7 @@ describe("stripe checkout", () => {
           if (calls.some((c) => c.method === "insert")) {
             return { data: { id: "pr_1", stripe_checkout_session_id: null, status: "active" }, error: null };
           }
-          if (calls.some((c) => c.method === "update")) return { data: null, error: null };
+          if (calls.some((c) => c.method === "update")) return { data: {id:"pr_1"}, error: null };
           return { data: null, error: null }; // no existing (non-expired) payment_request
         },
       },
@@ -117,6 +118,7 @@ describe("stripe checkout", () => {
           if (calls.some((c) => c.method === "insert")) {
             return { data: { id: "pr_2", stripe_checkout_session_id: null, status: "active" }, error: null };
           }
+          if (calls.some(c=>c.method==="update")) return {data:{id:"pr_2"},error:null};
           return { data: null, error: null };
         },
       },
@@ -145,7 +147,7 @@ describe("stripe checkout", () => {
           if (calls.some((c) => c.method === "insert")) {
             throw new Error("should not insert a new payment_request when one is already active");
           }
-          return { data: { id: "pr_existing", stripe_checkout_session_id: null, status: "active" }, error: null };
+          return { data: { id: "pr_existing", stripe_checkout_session_id: null, status: "active", expires_at: "2099-01-01" }, error: null };
         },
       },
     });
@@ -159,7 +161,7 @@ describe("stripe checkout", () => {
     );
   });
 
-  it("returns 500 when the payment request cannot be persisted", async () => {
+  it("returns retryable 503 when the payment request cannot be persisted", async () => {
     const supabase = createSupabaseAdminMock({ tables: {
       leads: { data: { id: "lead_4", submission_id: "sub_4", email: "buyer@example.com", context: {} }, error: null },
       payment_requests: ({ calls }) => calls.some(c => c.method === "insert")
@@ -167,7 +169,7 @@ describe("stripe checkout", () => {
         : { data: null, error: null },
     } });
     getSupabaseAdmin.mockReturnValue(supabase);
-    expect((await postCheckout({ submissionId: "sub_4", paymentKind: "family_deposit" })).status).toBe(500);
+    expect((await postCheckout({ submissionId: "sub_4", paymentKind: "family_deposit" })).status).toBe(503);
     expect(sessionsCreate).not.toHaveBeenCalled();
   });
 
@@ -175,7 +177,7 @@ describe("stripe checkout", () => {
     const db = createSupabaseAdminMock({ tables: {
       leads: { data: { id: "lead_5", submission_id: "sub_5", email: "dated@example.com", context: {}, preferred_event_date: "2026-12-10", preferred_time: "flexible", event_timezone: "America/New_York" }, error: null },
       event_capacity_holds: { data: { id: "hold_1", starts_at: "2026-12-10T19:00:00Z" }, error: null },
-      payment_requests: ({ calls }) => calls.some(c => c.method === "insert") ? { data: { id: "pr_5" }, error: null } : { data: null, error: null },
+      payment_requests: ({ calls }) => calls.some(c => ["insert","update"].includes(c.method)) ? { data: { id: "pr_5" }, error: null } : { data: null, error: null },
     } });
     getSupabaseAdmin.mockReturnValue(db);
     expect((await postCheckout({ submissionId: "sub_5", paymentKind: "corporate_deposit" })).status).toBe(200);

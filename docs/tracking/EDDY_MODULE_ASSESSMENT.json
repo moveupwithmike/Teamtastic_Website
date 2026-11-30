@@ -69,7 +69,7 @@
     {
       "id": "M04",
       "name": "Inquiry capture and notifications",
-      "plain_english": "Saves a visitor’s enquiry, checks the information, sends the initial response, and alerts the business.",
+      "plain_english": "Saves a visitor\u2019s enquiry, checks the information, sends the initial response, and alerts the business.",
       "status": "Working",
       "current_findings": "Protected Website intake (PR19), five marketing/referral forms (PR37) and public-write restriction20261129232149 are live. Corrected app CI passes13,732 tests/1,046 files and all isolated release suites. After restriction, the separately approved browser enquiry saved exactly once with December17,2030,24 attendees and America/New_York timezone, linked to the owned QA prospect and one review task. Both notices correctly test-suppressed with0 attempts; no booking/payment/conversion. New records removed and previous QA contact details restored; direct-write denial and controls unchanged. Native-keyboard date persistence closes the earlier browser-fill test gap. Fresh real inbox delivery remains outside this QA-suppressed check.",
       "readiness_class": "Working in tested scope",
@@ -326,7 +326,7 @@
     {
       "id": "M21",
       "name": "Customer records and sales pipeline",
-      "plain_english": "Keeps prospects, companies and deals together and tracks each sale’s stage.",
+      "plain_english": "Keeps prospects, companies and deals together and tracks each sale\u2019s stage.",
       "status": "Working",
       "current_findings": "Connected QA inquiry/prospect/deal/proposal/payment/client links, replay protection and payer attribution passed the real rollback journey. Remaining limit: No live autonomous cold acquisition or external message cycle.",
       "readiness_class": "Working in tested scope",
@@ -474,7 +474,7 @@
     {
       "id": "M31",
       "name": "Quotes and proposals",
-      "plain_english": "Builds the customer’s offer with the event, price and payment request.",
+      "plain_english": "Builds the customer\u2019s offer with the event, price and payment request.",
       "status": "Working",
       "current_findings": "Published capacity-read fail-closed checks, valid future expiry and acknowledged proposal/payment-request saves. Connected approval/send/receipt path used fake delivery and stable linked IDs. Remaining limit: No fresh real owner-browser proposal approval/send; no actual message delivered.",
       "readiness_class": "Working in tested scope",
@@ -490,15 +490,17 @@
       "name": "Payments, refunds and payment status",
       "plain_english": "Creates checkout requests, records payment updates, handles refunds and identifies payment mismatches.",
       "status": "Partial",
-      "current_findings": "November 30: actual isolated Website checkout created one $200 USD session in Teamtastic sandbox and owner completed it with test-card details. Stripe confirmed complete/paid/livemode false. After initial dev-server stalls, a targeted production build of both payment routes and complete-project TypeScript checks passed. The normal Next.js HTTP server accepted a resend of the same actual signed provider event; real database recorded one paid test receipt/request. Replay retained one receipt; invalid/tampered signatures and synthetic live-mode payloads returned 400. Sandbox fulfillment stayed ineligible with zero ledger/client/message/marketing writes. Both notifications suppressed. All disposable Website QA records removed, local services stopped, immutable audit and sandbox provider payment retained. 36 existing code tests pass; 29 browser assets contain no server credentials. Production settings/deployment and all restricted controls unchanged. Remaining: sandbox refund/delayed/failure cycles, browser return page and separately scoped deployed sandbox proof; real money intentionally remains off.",
+      "current_findings": "November 30 outcome follow-up: actual sandbox refunds (partial/full/pending/failed), delayed-bank success/failure, decline recovery, expired replacement and signed replay verified. Return browser/API states passed within recorded limits. 958 tests covered: 957 full-repeat passes and one reporting timeout resolved by an unchanged 31-test isolated rerun. Full production build, lint, normal/strict types and zero-vulnerability audit pass. Eleven candidate and eleven exact rollback database checks pass. Website fixes and two-function SQL candidate remain unpublished, production unchanged. Owner-approved QA cleanup completed with independent zero-row readback; local services stopped and separate sandbox bank configuration deactivated. No sending or real fulfillment.",
       "readiness_class": "Partial",
-      "operating_state": "Sandbox checkout/webhook verified in isolated Website; live payments not used",
-      "next_action": "Keep live payments and restricted automation off. Next permitted verification: sandbox refund/delayed/failure-recovery tests; any deployed sandbox environment requires separate publication scope.",
+      "operating_state": "Sandbox cycles verified locally; fixes unpublished; production unchanged",
+      "next_action": "Review and publish scoped Website/payment-function repair; verify dedicated deployed sandbox. Keep production payments and automation unchanged.",
       "assessment_as_of": "2026-11-30",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "combined_client_journey_evidence": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
       "website_client_acceptance_evidence": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
-      "sandbox_connection_evidence": "docs/tracking/evidence/2026-11-30-stripe-sandbox/verification.json"
+      "sandbox_connection_evidence": "docs/tracking/evidence/2026-11-30-stripe-sandbox/verification.json",
+      "payment_outcomes_evidence": "docs/tracking/evidence/2026-11-30-payment-outcomes/verification.json",
+      "qa_cleanup_evidence": "docs/tracking/evidence/2026-11-30-payment-outcomes/approved-qa-cleanup-verification.json"
     },
     {
       "id": "M33",
@@ -579,7 +581,7 @@
     {
       "id": "M37",
       "name": "Client branding",
-      "plain_english": "Stores the client’s event branding, such as their logo and colours.",
+      "plain_english": "Stores the client\u2019s event branding, such as their logo and colours.",
       "status": "Working",
       "current_findings": "Colors/text and real logo upload/replacement/save/reload passed; new guards preserve permitted edits. Remaining limit: Applying branding inside an actual game remains unverified.",
       "readiness": "Working for preparing, uploading, replacing, saving and previewing client branding; game activation stays off",
@@ -631,7 +633,7 @@
     {
       "id": "M40",
       "name": "Joining the event and game handoff",
-      "plain_english": "Checks the attendee’s entry details and takes them into the correct event or game.",
+      "plain_english": "Checks the attendee\u2019s entry details and takes them into the correct event or game.",
       "status": "Partial",
       "current_findings": "Waiting/open-event display, safe player URL, copy link and portal return passed live. Remaining limit: No actual player joined, host opened a game or game ran under these checks.",
       "readiness": "Client-page selection/display/link/copy/return verified live; actual player admission/game delivery excluded",
@@ -696,7 +698,7 @@
     {
       "id": "M44",
       "name": "Owner dashboards and daily summaries",
-      "plain_english": "Shows the business’s current position, recent activity and daily sales briefing.",
+      "plain_english": "Shows the business\u2019s current position, recent activity and daily sales briefing.",
       "status": "Working",
       "current_findings": "Approved reporting/daily-brief release is live. Owner Dashboard, My work, ROI and briefing history load without alerts. November 29 briefing includes 24 actions and provider-acceptance wording. Owner confirmed the scheduled report arrived; provider delivery evidence corroborates it. Remaining: This proves the recorded report and display scope; future email delivery and broader operator workflows remain separate checks.",
       "readiness_class": "Working in tested scope",
@@ -2000,7 +2002,7 @@
       "Chrome: management page reused existing availability access without another challenge",
       "Chrome automation became unresponsive before replacement selection completed; no duplicate booking submitted",
       "In-app browser: reopened the same management link, verified its separate browser session normally, selected the new time and submitted rescheduling",
-      "In-app browser: opened replacement management link, used normal cancellation verification, and observed You’re canceled"
+      "In-app browser: opened replacement management link, used normal cancellation verification, and observed You\u2019re canceled"
     ],
     "preparation_cleanup": "Observed automatically during the real reschedule/cancel requests. No task repair, status replay or manual completion was required.",
     "classification_counts": {
@@ -2513,7 +2515,7 @@
       "name": "Payments, refunds and payment status",
       "status": "Partly works; sandbox pending",
       "what_worked_in_tests": "Signed-event code tests, unsigned live webhook rejection and real database payment/refund/retry regressions passed.",
-      "broken_or_unproven": "A real Stripe sandbox checkout remains deferred under the user’s earlier instruction. Database simulations are not that test.",
+      "broken_or_unproven": "A real Stripe sandbox checkout remains deferred under the user\u2019s earlier instruction. Database simulations are not that test.",
       "next_step": "After email/cancellation repairs, complete the sandbox journey when credentials are refreshed and the user resumes it.",
       "evidence": [
         "website",
@@ -2578,7 +2580,7 @@
       "name": "Client branding",
       "status": "Partly works",
       "what_worked_in_tests": "Branding form tests passed.",
-      "broken_or_unproven": "Actual logo upload, replacement and another client’s denial were not tested live.",
+      "broken_or_unproven": "Actual logo upload, replacement and another client\u2019s denial were not tested live.",
       "next_step": "Test a temporary client logo and cross-client access, then remove the fixture.",
       "evidence": [
         "client"
@@ -2615,7 +2617,7 @@
       "name": "Joining the event and game handoff",
       "status": "Partly works",
       "what_worked_in_tests": "Joining, identity and destination tests passed; no host surface was opened or changed.",
-      "broken_or_unproven": "A live attendee joining an active event was not exercised. Game engine behaviour is outside this assessment’s change scope.",
+      "broken_or_unproven": "A live attendee joining an active event was not exercised. Game engine behaviour is outside this assessment\u2019s change scope.",
       "next_step": "Verify one controlled attendee from invitation to the correct game entry.",
       "evidence": [
         "client"
@@ -2748,7 +2750,7 @@
       "name": "Hosting and service connections",
       "status": "Partly works",
       "what_worked_in_tests": "The public site is live; lint, JavaScript types and Edge types passed; the local production build passed with webpack.",
-      "broken_or_unproven": "Default Turbopack build hit this environment’s port restriction. npm audit reports 34 high, 11 moderate and one low finding. Not every provider connection was exercised.",
+      "broken_or_unproven": "Default Turbopack build hit this environment\u2019s port restriction. npm audit reports 34 high, 11 moderate and one low finding. Not every provider connection was exercised.",
       "next_step": "Triage dependency findings and validate the deployment build environment before a release. No deployment was performed.",
       "evidence": [
         "quality",
@@ -2775,7 +2777,7 @@
           "name": "desktop renders /pricing",
           "passed": true,
           "details": {
-            "title": "Pricing — Virtual Team Building Plans for Every Team | Teamtastic",
+            "title": "Pricing \u2014 Virtual Team Building Plans for Every Team | Teamtastic",
             "screen": 1440,
             "doc": 1440
           }
@@ -2853,7 +2855,7 @@
           "name": "mobile renders /pricing",
           "passed": true,
           "details": {
-            "title": "Pricing — Virtual Team Building Plans for Every Team | Teamtastic",
+            "title": "Pricing \u2014 Virtual Team Building Plans for Every Team | Teamtastic",
             "screen": 390,
             "doc": 390
           }
@@ -3363,7 +3365,7 @@
       {
         "id": "M04",
         "name": "Inquiry capture and notifications",
-        "plain_english": "Saves a visitor’s enquiry, checks the information, sends the initial response, and alerts the business.",
+        "plain_english": "Saves a visitor\u2019s enquiry, checks the information, sends the initial response, and alerts the business.",
         "status": "Working",
         "current_findings": "Actual inquiry route mapping/deduplication passed in connected simulation. Real rollback inquiry-to-CRM/outbox path retained QA isolation; preferences flowed to client request. Remaining limit: No new live public submission or notification delivery; external sending remained off.",
         "readiness_class": "Working in tested scope",
@@ -3610,7 +3612,7 @@
       {
         "id": "M21",
         "name": "Customer records and sales pipeline",
-        "plain_english": "Keeps prospects, companies and deals together and tracks each sale’s stage.",
+        "plain_english": "Keeps prospects, companies and deals together and tracks each sale\u2019s stage.",
         "status": "Working",
         "current_findings": "Connected QA inquiry/prospect/deal/proposal/payment/client links, replay protection and payer attribution passed the real rollback journey. Remaining limit: No live autonomous cold acquisition or external message cycle.",
         "readiness_class": "Working in tested scope",
@@ -3756,7 +3758,7 @@
       {
         "id": "M31",
         "name": "Quotes and proposals",
-        "plain_english": "Builds the customer’s offer with the event, price and payment request.",
+        "plain_english": "Builds the customer\u2019s offer with the event, price and payment request.",
         "status": "Working",
         "current_findings": "Published capacity-read fail-closed checks, valid future expiry and acknowledged proposal/payment-request saves. Connected approval/send/receipt path used fake delivery and stable linked IDs. Remaining limit: No fresh real owner-browser proposal approval/send; no actual message delivered.",
         "readiness_class": "Working in tested scope",
@@ -3851,7 +3853,7 @@
       {
         "id": "M37",
         "name": "Client branding",
-        "plain_english": "Stores the client’s event branding, such as their logo and colours.",
+        "plain_english": "Stores the client\u2019s event branding, such as their logo and colours.",
         "status": "Working",
         "current_findings": "Colors/text and real logo upload/replacement/save/reload passed; new guards preserve permitted edits. Remaining limit: Applying branding inside an actual game remains unverified.",
         "readiness": "Working for preparing, uploading, replacing, saving and previewing client branding; game activation stays off",
@@ -3898,7 +3900,7 @@
       {
         "id": "M40",
         "name": "Joining the event and game handoff",
-        "plain_english": "Checks the attendee’s entry details and takes them into the correct event or game.",
+        "plain_english": "Checks the attendee\u2019s entry details and takes them into the correct event or game.",
         "status": "Partial",
         "current_findings": "Waiting/open-event display, safe player URL, copy link and portal return passed live. Remaining limit: No actual player joined, host opened a game or game ran under these checks.",
         "readiness": "Client-page selection/display/link/copy/return verified live; actual player admission/game delivery excluded",
@@ -3957,7 +3959,7 @@
       {
         "id": "M44",
         "name": "Owner dashboards and daily summaries",
-        "plain_english": "Shows the business’s current position, recent activity and daily sales briefing.",
+        "plain_english": "Shows the business\u2019s current position, recent activity and daily sales briefing.",
         "status": "Working",
         "current_findings": "Office/daily-report evidence retained. Marketing context now uses fresh successful account-bound reporting; stale/error Analytics/Meta cannot appear connected. Remaining limit: Daily email inbox arrival and owner browser reporting display were not freshly checked in this follow-up.",
         "readiness_class": "Working in tested scope",
@@ -4089,7 +4091,7 @@
       "20261122193840_restore_website_review_worker_permissions"
     ],
     "verification": "Current deployed Website candidate: 523 tests / 78 files, type checking, scoped lint and production build passed. 107 local worker tests and 11 isolated tests of the retrieved deployed helper passed; four live invalid-key requests rejected. Ten earlier connected rollback regressions plus two new audience/review regressions passed.",
-    "limits": "Stripe checkout remains simulated, outbound stays off, M34–M43 were not reassessed and provider/sign-off proofs remain incomplete. An earlier broad workspace run had 529 passing assertions plus three runner errors; it was not a clean pass. The isolated release passed completely with the installed Node 22 LTS thread runner, without excluding tests.",
+    "limits": "Stripe checkout remains simulated, outbound stays off, M34\u2013M43 were not reassessed and provider/sign-off proofs remain incomplete. An earlier broad workspace run had 529 passing assertions plus three runner errors; it was not a clean pass. The isolated release passed completely with the installed Node 22 LTS thread runner, without excluding tests.",
     "evidence_directory": "docs/tracking/evidence/2026-11-22-partial-module-repairs"
   },
   "remaining_partial_repairs_2026_11_22": {
@@ -4160,7 +4162,7 @@
       "M49",
       "M50"
     ],
-    "limits": "Working means the stated Website behavior and calculations passed their tests. Provider interactions are simulated unless a specific live record/check is identified. Stripe remains simulation-only; the Game App/Host dashboard and M34–M43 were not tested or changed; outbound stays off. Real business ROI is unknown without real recorded costs/results.",
+    "limits": "Working means the stated Website behavior and calculations passed their tests. Provider interactions are simulated unless a specific live record/check is identified. Stripe remains simulation-only; the Game App/Host dashboard and M34\u2013M43 were not tested or changed; outbound stays off. Real business ROI is unknown without real recorded costs/results.",
     "pre_release_correction": "Type checking caught use of catch on a Supabase thenable. Corrected using Promise.resolve; added a real-interface regression. The corrected candidate passed the final 548-test suite and type check before promotion.",
     "evidence_directory": "docs/tracking/evidence/2026-11-22-remaining-partials",
     "owner_session_check": {
@@ -4190,7 +4192,7 @@
       "owner_confirmation": "Owner subsequently found the 7:30 a.m. email titled Teamtastic action queue after clarifying that it was the earlier report.",
       "report_recipient": "info@teamtastic.events",
       "sender": "hello@notifications.teamtastic.events",
-      "subject": "Teamtastic action queue — 2026-11-22",
+      "subject": "Teamtastic action queue \u2014 2026-11-22",
       "provider_message_id": "01a2033c-2d37-7969-bded-2477d170d375",
       "signed_provider_event": "email.delivered",
       "event_at_utc": "2026-11-22T12:30:08.717Z",
@@ -5544,9 +5546,9 @@
       "currency": "usd",
       "second_deposit_offered": false,
       "draft_event_visible": true,
-      "draft_label": "Draft — not confirmed",
+      "draft_label": "Draft \u2014 not confirmed",
       "draft_start": "2030-12-17T19:00:00Z",
-      "draft_display": "December 17, 2030 at 2:00 PM · America/New_York",
+      "draft_display": "December 17, 2030 at 2:00 PM \u00b7 America/New_York",
       "expected_attendees": 24,
       "same_event_retry_same_receipt": true,
       "deal_conversion_handoff_event_links_match": true,
@@ -6328,7 +6330,7 @@
       {
         "id": "M04",
         "name": "Inquiry capture and notifications",
-        "plain_english": "Saves a visitor’s enquiry, checks the information, sends the initial response, and alerts the business.",
+        "plain_english": "Saves a visitor\u2019s enquiry, checks the information, sends the initial response, and alerts the business.",
         "status": "Working",
         "current_findings": "Controlled enquiry receipts were proven earlier; current save, deduplication, CRM and notification tests pass."
       },
@@ -6447,7 +6449,7 @@
         "name": "Search visibility and page checks",
         "plain_english": "Checks search performance and landing pages to find opportunities and broken conversion steps.",
         "status": "Working",
-        "current_findings": "Today’s successful Search Console import covers six pages for the correct property. Import/access/date tests pass; invalid, missing and future snapshot timestamps now show stale. Search results are Google’s observed data, not a promise of ranking gains."
+        "current_findings": "Today\u2019s successful Search Console import covers six pages for the correct property. Import/access/date tests pass; invalid, missing and future snapshot timestamps now show stale. Search results are Google\u2019s observed data, not a promise of ranking gains."
       },
       {
         "id": "M16",
@@ -6492,7 +6494,7 @@
       {
         "id": "M21",
         "name": "Customer records and sales pipeline",
-        "plain_english": "Keeps prospects, companies and deals together and tracks each sale’s stage.",
+        "plain_english": "Keeps prospects, companies and deals together and tracks each sale\u2019s stage.",
         "status": "Working",
         "current_findings": "Enquiries, bookings and deal records pass connected tests. The deployed Website now blocks new cold drafts for people who replied or were already contacted; no email was sent."
       },
@@ -6592,7 +6594,7 @@
       {
         "id": "M31",
         "name": "Quotes and proposals",
-        "plain_english": "Builds the customer’s offer with the event, price and payment request.",
+        "plain_english": "Builds the customer\u2019s offer with the event, price and payment request.",
         "status": "Working",
         "current_findings": "Website proposal preparation, approval, delivery and recovery pass within the tested scope. Fixed provider-receipt/content binding, a repair-task insert incompatible with the partial unique index, and matching-task cleanup after recovery. The actual Website server action sent one approved nonpayable QA proposal; Gmail and delivered history confirm receipt, and repeating the action was blocked. The live proposal run used the existing management connection through a narrow SQL adapter and an injected owner action context; a fresh browser proposal click was not tested. Connected recovery/receipt/replay tests and proposal/payment-contract simulations pass. No payable link or Stripe provider call; sender restored off."
       },
@@ -6653,7 +6655,7 @@
       {
         "id": "M37",
         "name": "Client branding",
-        "plain_english": "Stores the client’s event branding, such as their logo and colours.",
+        "plain_english": "Stores the client\u2019s event branding, such as their logo and colours.",
         "status": "Working",
         "current_findings": "November 26 ordinary-client profile temporarily held client_admin only on its own QA tenant. Live portal colours, welcome/footer text and a real 68-byte PNG logo saved; replacement created a new UUID asset and persisted after reload. Both previews loaded the image. Connected rollback checks passed own admin saves, viewer/foreign-row update denial, own storage-folder INSERT and viewer/foreign-folder INSERT denial. Fixed Save/edit overlap during upload/save, including failure unlock, with focused regression tests. All 196 client tests across 43 files pass; client-only fix 55328e80b is retained unchanged in verified live descendant b3f24c9af. Branding activation remained false; no live game/Host branding application is claimed. Restored empty QA branding, null logo, organizer role and signed out; both public QA logo assets removed through Storage after owner-approved cleanup. No storage permission/schema or gameplay change.",
         "readiness": "Working for preparing, uploading, replacing, saving and previewing client branding; game activation stays off",
@@ -6686,7 +6688,7 @@
       {
         "id": "M40",
         "name": "Joining the event and game handoff",
-        "plain_english": "Checks the attendee’s entry details and takes them into the correct event or game.",
+        "plain_english": "Checks the attendee\u2019s entry details and takes them into the correct event or game.",
         "status": "Partial",
         "current_findings": "Partial overall; client-side event-day display and link preparation are published and verified live. Approved four-file commit 5f60d0f70 matches the tested live SHA/fingerprint/backend/features. Ordinary-client tests passed draft exclusion, scheduled waiting/no join action, open-event priority, missing-code help, correct player-only URLs, successful link copying, payment content and return to full portal. 220 tests/46 files, zero-warning/error scoped lint, boundary and build pass; clipboard denial/invalid data also passed regression and synthetic preview tests. Three synthetic live QA records and one snapshot removed; zero sessions/queued emails. No join URL was followed, player admitted, host assigned/opened or game executed. Actual admission/game delivery remains unverified outside scope. Stripe simulated, outbound Off and full configuration unchanged.",
         "readiness": "Client-page selection/display/link/copy/return verified live; actual player admission/game delivery excluded",
@@ -6722,7 +6724,7 @@
       {
         "id": "M44",
         "name": "Owner dashboards and daily summaries",
-        "plain_english": "Shows the business’s current position, recent activity and daily sales briefing.",
+        "plain_english": "Shows the business\u2019s current position, recent activity and daily sales briefing.",
         "status": "Working",
         "current_findings": "Working for the tested Website Office dashboards and summaries. The owner confirmed Dashboard and My work load, then confirmed Lead-source ROI and Activity also load using the supplied private-page links. This completes the previously blocked signed-in check; the confirmation is owner-observed, not an automated browser pass. The published failure-isolation, customer lookup, audio-link and cost-history repairs retain passing coverage; 37 owner-panel tests now pass. Earlier briefing/report receipt and date checks remain valid. Google Ads Office card now uses account-matched fresh report evidence and passed live signed-in Chrome verification: Read-only verified with advertising Locked."
       },
@@ -10839,7 +10841,7 @@
       "post_merge_checks": "passed after retry of rate-limited setup job"
     },
     "live_browser": {
-      "corporate_awareness": "Clicked Preview drafts; three distinct approved openings displayed, all labelled Draft — human approval required.",
+      "corporate_awareness": "Clicked Preview drafts; three distinct approved openings displayed, all labelled Draft \u2014 human approval required.",
       "remote_awareness": "Remote-team hook selected with explicit audience/objective/channel reason.",
       "consideration": "Customization wording retained Available customization options will be outlined in your event quote.",
       "central_management": "Matching tags editable; new/edited wording defaults review-only; no live edit performed.",
@@ -11266,5 +11268,136 @@
     "cleanup": "All labelled fixtures rolled back; original QA client/contact and session count unchanged.",
     "delivery": "Earlier local-only security evidence is consolidated with this follow-up through the owner-authorized security PR; its GitHub merge receipt records final main delivery.",
     "source_pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/22"
+  },
+  "payment_outcomes_2026_11_30": {
+    "date": "2026-11-30",
+    "scope": "Website payment sandbox outcomes only",
+    "status": "Tested locally; application and two-function SQL repair unpublished",
+    "base_main": "70548c028ef75203ef097210928f8c0c84132307",
+    "branch": "codex/stripe-payment-scenarios-20261130",
+    "account": "acct_1S4uf6PQW4n92gLu",
+    "livemode": false,
+    "validation": {
+      "website_tests": 958,
+      "test_files": 121,
+      "lint": "pass; one preexisting image warning",
+      "typecheck": "pass",
+      "strict_typecheck": "pass",
+      "dependency_audit": "zero vulnerabilities",
+      "database_baseline": 11,
+      "database_candidate_rollback": 11,
+      "database_rollback_plan": 11,
+      "build": "pass: full next build --webpack, exit 0",
+      "proposal_tests": 13,
+      "client_assets_scanned": 148,
+      "server_credentials_in_client_assets": 0,
+      "test_run": "957/958 passed in full repeat; one unrelated reporting test timed out at 5s during concurrent build. Complete 31-test reporting file rerun passed unchanged at default timeout. Original 954-test full check passed before four proposal regressions were added."
+    },
+    "verified": [
+      "Real partial/full sandbox refunds and signed webhook receipt matching",
+      "Real refund pending-to-succeeded and succeeded-to-failed transitions",
+      "Real delayed bank success/failure; Website bank verification then async success",
+      "Declined card recovery on same intent; paid Checkout retry keeps one session",
+      "Expired Website Checkout replaced once and replacement reused",
+      "Browser paid, cancelled, partial-refund and verification states",
+      "Full-refund and expired return API states",
+      "Actual signed event replay: one receipt",
+      "Tampered/invalid signatures and opposite mode rejected",
+      "Zero ledger/client conversion/booking; six notifications suppressed, zero attempts",
+      "Reordered same-second success cannot revive a failed refund; candidate and exact rollback tested"
+    ],
+    "remaining": [
+      "Review and publish Website changes plus two-function SQL candidate; production unchanged",
+      "Final full-refund browser reload unobserved after browser timeout",
+      "Full failed-bank Website Checkout cycle not executed; provider failure and webhook/database tests cover parts",
+      "Dedicated hosted sandbox proof remains separate"
+    ],
+    "cleanup": {
+      "processing_intent": "canceled",
+      "replacement_session": "expired",
+      "separate_sandbox_config": "inactive; default unchanged",
+      "local_services": "stopped",
+      "database": "Owner-approved exact-ID cleanup committed. Independent readback: zero QA leads, prospects, payment requests, receipts, refunds, tasks, notifications and score-history rows.",
+      "immutable_audit": "retained",
+      "evidence": "approved-qa-cleanup-verification.json"
+    },
+    "restrictions": "No real payments/live access, sending, publishing, prospecting, Reddit/ad writes, gameplay/game server/Host changes. Operating hash and original payment functions unchanged.",
+    "cleanup_approval_reason": "Earlier auto-review block resolved by explicit owner approval in this chat; exact-ID deletion and independent readback completed."
+  },
+  "payment_outcomes_cleanup_2026_11_30": {
+    "date": "2026-11-30",
+    "owner_authorization": "Explicit approval in current chat to delete only the previously reviewed QA records",
+    "status": "Cleanup committed and independently verified",
+    "before": {
+      "qa_counts": {
+        "lead_score_history": 0,
+        "leads": 3,
+        "notifications": 6,
+        "prospect_score_history": 0,
+        "prospects": 3,
+        "receipts": 4,
+        "refunds": 2,
+        "requests": 4,
+        "tasks": 5
+      },
+      "controls": {
+        "ad_monitor": false,
+        "ads": false,
+        "facebook": false,
+        "google_writes": false,
+        "hash": "2cc9f26418592b7e38f182ea4a0f9510",
+        "instagram": false,
+        "linkedin": false,
+        "meta_writes": false,
+        "outbound": "off",
+        "prospecting": false,
+        "reddit": false,
+        "social": false,
+        "x": false
+      },
+      "payment_functions": {
+        "reconcile_checkout_payment": "e404d5a063074a11614141a824164a13",
+        "reconcile_stripe_refund": "ebba168ca860e9482adfd57404d9fce4"
+      }
+    },
+    "after": {
+      "qa_counts": {
+        "lead_score_history": 0,
+        "leads": 0,
+        "notifications": 0,
+        "prospect_score_history": 0,
+        "prospects": 0,
+        "receipts": 0,
+        "refunds": 0,
+        "requests": 0,
+        "tasks": 0
+      },
+      "controls": {
+        "ad_monitor": false,
+        "ads": false,
+        "facebook": false,
+        "google_writes": false,
+        "hash": "2cc9f26418592b7e38f182ea4a0f9510",
+        "instagram": false,
+        "linkedin": false,
+        "meta_writes": false,
+        "outbound": "off",
+        "prospecting": false,
+        "reddit": false,
+        "social": false,
+        "x": false
+      },
+      "payment_functions": {
+        "reconcile_checkout_payment": "e404d5a063074a11614141a824164a13",
+        "reconcile_stripe_refund": "ebba168ca860e9482adfd57404d9fce4"
+      }
+    },
+    "checks": {
+      "all_scoped_rows_removed": true,
+      "operating_controls_unchanged": true,
+      "production_payment_functions_unchanged": true,
+      "no_runtime_or_migration_publication": true
+    },
+    "retained": "Immutable audit and Stripe sandbox provider history; all real client/commercial records outside exact-ID scope"
   }
 }

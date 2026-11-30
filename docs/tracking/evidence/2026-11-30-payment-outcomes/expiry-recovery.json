@@ -1,0 +1,13 @@
+{
+  "id": "7ed7a8a5-6e27-4144-a953-943707a989f0",
+  "label": "expiry",
+  "submission_id": "3ac82b3b-bd11-400e-a2a9-c90820ac1702",
+  "http": 200,
+  "session_id": "cs_test_a04VHJhKnZ6HSEcxPdsI4oilN9k4mgIYUuAuSKlpmKuKerx0lULjY7lHOp",
+  "retry_http": 200,
+  "reused": true,
+  "original_status": "expired",
+  "new_http": 200,
+  "new_session_id": "cs_test_a01jA7bGuAgh6C8Dz2y0U1gq6WPI6Xf2q3OE4ygYR9gyJ44mlmCuOOI9IM",
+  "retry_reused": true
+}

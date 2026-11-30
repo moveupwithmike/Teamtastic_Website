@@ -1,0 +1,27 @@
+[
+  {
+    "object": "pi_3UhXmoPQW4n92gLu1t6Ox6qk",
+    "status": "canceled",
+    "livemode": false
+  },
+  {
+    "object": "cs_test_a01jA7bGuAgh6C8Dz2y0U1gq6WPI6Xf2q3OE4ygYR9gyJ44mlmCuOOI9IM",
+    "status": "expired",
+    "livemode": false
+  },
+  {
+    "object": "pmc_1UhXmBPQW4n92gLu0oN3oJyR",
+    "active": false,
+    "livemode": false,
+    "is_default": false
+  },
+  {
+    "default": "pmc_1S4ufiPQW4n92gLuFTnWCvev",
+    "bank": {
+      "overridable": null,
+      "preference": "off",
+      "value": "off"
+    },
+    "livemode": false
+  }
+]

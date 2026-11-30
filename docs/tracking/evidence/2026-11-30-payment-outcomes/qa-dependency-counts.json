@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "deals",
+    "n": 0
+  },
+  {
+    "kind": "messages",
+    "n": 0
+  },
+  {
+    "kind": "marketing_email_attempts",
+    "n": 0
+  },
+  {
+    "kind": "sequence_enrollments",
+    "n": 0
+  },
+  {
+    "kind": "outreach_drafts",
+    "n": 0
+  },
+  {
+    "kind": "lifecycle_actions",
+    "n": 0
+  },
+  {
+    "kind": "enrichment_requests",
+    "n": 0
+  },
+  {
+    "kind": "proposals",
+    "n": 0
+  },
+  {
+    "kind": "tasks",
+    "n": 5
+  }
+]

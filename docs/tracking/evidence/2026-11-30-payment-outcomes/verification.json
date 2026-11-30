@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-30",
+  "scope": "Website payment sandbox outcomes only",
+  "status": "Tested locally; application and two-function SQL repair unpublished",
+  "base_main": "70548c028ef75203ef097210928f8c0c84132307",
+  "branch": "codex/stripe-payment-scenarios-20261130",
+  "account": "acct_1S4uf6PQW4n92gLu",
+  "livemode": false,
+  "validation": {
+    "website_tests": 958,
+    "test_files": 121,
+    "lint": "pass; one preexisting image warning",
+    "typecheck": "pass",
+    "strict_typecheck": "pass",
+    "dependency_audit": "zero vulnerabilities",
+    "database_baseline": 11,
+    "database_candidate_rollback": 11,
+    "database_rollback_plan": 11,
+    "build": "pass: full next build --webpack, exit 0",
+    "proposal_tests": 13,
+    "client_assets_scanned": 148,
+    "server_credentials_in_client_assets": 0,
+    "test_run": "957/958 passed in full repeat; one unrelated reporting test timed out at 5s during concurrent build. Complete 31-test reporting file rerun passed unchanged at default timeout. Original 954-test full check passed before four proposal regressions were added."
+  },
+  "verified": [
+    "Real partial/full sandbox refunds and signed webhook receipt matching",
+    "Real refund pending-to-succeeded and succeeded-to-failed transitions",
+    "Real delayed bank success/failure; Website bank verification then async success",
+    "Declined card recovery on same intent; paid Checkout retry keeps one session",
+    "Expired Website Checkout replaced once and replacement reused",
+    "Browser paid, cancelled, partial-refund and verification states",
+    "Full-refund and expired return API states",
+    "Actual signed event replay: one receipt",
+    "Tampered/invalid signatures and opposite mode rejected",
+    "Zero ledger/client conversion/booking; six notifications suppressed, zero attempts",
+    "Reordered same-second success cannot revive a failed refund; candidate and exact rollback tested"
+  ],
+  "remaining": [
+    "Review and publish Website changes plus two-function SQL candidate; production unchanged",
+    "Final full-refund browser reload unobserved after browser timeout",
+    "Full failed-bank Website Checkout cycle not executed; provider failure and webhook/database tests cover parts",
+    "Dedicated hosted sandbox proof remains separate"
+  ],
+  "cleanup": {
+    "processing_intent": "canceled",
+    "replacement_session": "expired",
+    "separate_sandbox_config": "inactive; default unchanged",
+    "local_services": "stopped",
+    "database": "Owner-approved exact-ID cleanup committed. Independent readback: zero QA leads, prospects, payment requests, receipts, refunds, tasks, notifications and score-history rows.",
+    "immutable_audit": "retained",
+    "evidence": "approved-qa-cleanup-verification.json"
+  },
+  "restrictions": "No real payments/live access, sending, publishing, prospecting, Reddit/ad writes, gameplay/game server/Host changes. Operating hash and original payment functions unchanged.",
+  "cleanup_approval_reason": "Earlier auto-review block resolved by explicit owner approval in this chat; exact-ID deletion and independent readback completed."
+}

@@ -37,6 +37,29 @@ describe("proposal checkout", () => {
     expect((await call()).status).toBe(303); expect(sessionsCreate).not.toHaveBeenCalled();
     sessionsRetrieve.mockResolvedValueOnce({ status: "expired" }); expect((await call()).status).toBe(410);
   });
+  it.each(["processing", "requires_action"])("routes a %s payment to status without creating another payable checkout", async status => {
+    const payment = { id: "pr_1", status: "checkout_created", stripe_checkout_session_id: "cs_test_existing", expires_at: "2099-01-01", proposals: { status: "sent" } };
+    getSupabaseAdmin.mockReturnValue(createSupabaseAdminMock({ tables: { payment_requests: { data: payment, error: null } } }));
+    sessionsRetrieve.mockResolvedValue({ id: "cs_test_existing", status: "complete", payment_status: "unpaid", payment_intent: { status } });
+    const response = await call();
+    expect(response.status).toBe(303);
+    expect(response.headers.get("location")).toBe("https://teamtastic.com/payment/return?session_id=cs_test_existing");
+    expect(sessionsCreate).not.toHaveBeenCalled();
+  });
+  it("keeps an already-paid expired quote read-only", async () => {
+    getSupabaseAdmin.mockReturnValue(createSupabaseAdminMock({ tables: { payment_requests: { data: { status: "paid", stripe_checkout_session_id: "cs_test_paid", expires_at: "2000-01-01" }, error: null } } }));
+    const response = await call();
+    expect(response.status).toBe(303);
+    expect(response.headers.get("location")).toContain("/payment/return?session_id=cs_test_paid");
+    expect(sessionsCreate).not.toHaveBeenCalled(); expect(sessionsRetrieve).not.toHaveBeenCalled();
+  });
+  it("returns a retryable safe error when Stripe fails", async () => {
+    getSupabaseAdmin.mockReturnValue(createSupabaseAdminMock({ tables: { payment_requests: { data: { status: "active", expires_at: "2099-01-01", proposals: { status: "sent" } }, error: null } } }));
+    sessionsCreate.mockRejectedValue(new Error("provider private details"));
+    const response = await call();
+    expect(response.status).toBe(503);
+    expect(await response.text()).not.toContain("private details");
+  });
   it("fails closed on a payment lookup error", async () => {
     getSupabaseAdmin.mockReturnValue(createSupabaseAdminMock({ tables: { payment_requests: { data: null, error: { code: "08006" } } } }));
     expect((await call()).status).toBe(503); expect(sessionsCreate).not.toHaveBeenCalled();
