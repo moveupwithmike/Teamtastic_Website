@@ -151,11 +151,11 @@
       "name": "Researching customer needs",
       "plain_english": "Looks for company news and event clues that may explain why someone would need an event.",
       "status": "Off",
-      "current_findings": "Two bounded real GDELT diagnostics returned HTTP429. The second followed the saved cooldown; both deferred correctly and kept the source disabled. Successful live retrieval remains unverified. Synthetic collector mapping, strict company matching, company/event deduplication and acknowledged save/error paths pass against exact downloaded code.",
+      "current_findings": "Another paced live GDELT diagnostic returned429 after more than 20 minutes; no Retry-After. Shared cooldown held the follow-up with zero provider requests. Temporary HTTP/transport failures previously let collection continue across companies; deployed collector44 and provider-check15 now save a pause, stop the batch and distinguish outage from throttle.311 Edge tests and61 exact-bundle checks pass. Auth/controls unchanged; no successful live retrieval certified.",
       "operating_state": "Research OFF",
       "readiness": "QA company/event/warm workflow passes; enabled live provider/CRM cycle unverified.",
-      "next_action": "Keep research Off. Resolve/confirm provider availability, then perform one paced read; do not label throttled responses as successful collection.",
-      "readiness_review_date": "2026-11-27",
+      "next_action": "Keep research Off. Resolve provider availability or select an approved alternative, then make one paced diagnostic. Enabled live provider-to-CRM cycle remains unverified.",
+      "readiness_review_date": "2026-11-30",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
       "live_provider_evidence": "docs/tracking/evidence/2026-11-23-news-cooldown/verification.json",
@@ -163,7 +163,8 @@
       "assessment_as_of": "2026-11-30",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "news_warm_evidence": "docs/tracking/evidence/2026-11-27-news-warm-signals/verification.json",
-      "controlled_acquisition_evidence": "docs/tracking/evidence/2026-11-30-controlled-acquisition/verification.json"
+      "controlled_acquisition_evidence": "docs/tracking/evidence/2026-11-30-controlled-acquisition/verification.json",
+      "news_recovery_evidence": "docs/tracking/evidence/2026-11-30-news-provider-recovery/verification.json"
     },
     {
       "id": "M10",
@@ -11574,6 +11575,44 @@
       "GDELT access remains rate-limited; keep research paused and resolve provider availability before enabling collection",
       "Fresh positive live Apollo capture/enrichment cycle was not run; paid lookups remain deferred",
       "Automatic acquisition and a fresh owner browser submission remain unverified while modules stay Off"
+    ]
+  },
+  "news_provider_recovery_2026_11_30": {
+    "date": "2026-11-30",
+    "scope": "Website news-provider throttling and temporary-outage recovery",
+    "status": "Two news-consuming functions deployed and source-verified; successful live retrieval remains unverified; source and acquisition stay Off",
+    "confirmed_defect": "503/other transient HTTP failures and transport timeouts did not persist a pause; the collector continued through subsequent companies. Nine regression assertions failed on old code.",
+    "fix": "Pause on HTTP408/429/500/502/503/504 and fetch failures. Preserve Retry-After or a 15-minute fallback, stop the collector batch, leave failed companies due, and distinguish unavailable from rate-limited. Stop this batch even if cooldown saving fails.",
+    "tests": {
+      "old_code": "35 passed / 9 failed",
+      "edge_suite": "311 passed / 0 failed; no network permission",
+      "exact_release_bundles": "61 passed / 0 failed; deployed file contents independently match",
+      "connected_database": "Spacing, persistent/nonshortening cooldown, configuration and restricted permissions passed inside rollback",
+      "live_auth": "Both exact deployed endpoints return401 to an unsigned POST"
+    },
+    "live_news": {
+      "external_requests": 1,
+      "http": 429,
+      "retry_after_header": null,
+      "reason": "Provider throttle, despite more than 20 minutes since preceding task request; root cause is not established",
+      "saved_retry_at": "2026-11-30T20:58:50.621+00:00",
+      "followup_external_requests": 0,
+      "successful_retrieval": false,
+      "signals_saved": 0,
+      "no_additional_retry": "Do not repeatedly probe; resolve provider availability or consider an approved alternative before one new paced check"
+    },
+    "deployments": {
+      "collect-phase3-signals": 44,
+      "check-website-provider-access": 15
+    },
+    "deployment_review": "Initial provider-access deployment was rejected for a suspected authentication change. A fresh live-source comparison proved runtime/index/config/auth byte-for-byte unchanged; re-review allowed the same news-only bundle.",
+    "controls_hash": "2cc9f26418592b7e38f182ea4a0f9510",
+    "cleanup": "No QA business records created. Database regression rolled back. Only diagnostic request-pacing metadata persisted.",
+    "restrictions": "Sending, prospecting, research/enrichment/scoring/drafting/warm activation, social publishing, Reddit and ad writes/monitor stay Off. Stripe untouched: no API call, credential or production-payment change. Gameplay, game server and Host untouched.",
+    "remaining": [
+      "Successful live GDELT retrieval is not proven; no cause or provider-side repair claimed",
+      "Collector live positive enabled cycle not run; research remains disabled",
+      "Existing collector bundle keeps its older unused authorizeServiceRole helper; no auth changes in this task"
     ]
   }
 }

@@ -1,6 +1,20 @@
 export class NewsCooldown extends Error {
  constructor(public retryAt:string,public http:number|null=null){super('news_provider_cooldown');}
 }
+// Temporary outages share the same persistent gate, but are not rate limits.
+export class NewsUnavailable extends NewsCooldown {
+ constructor(retryAt:string,http:number|null=null){super(retryAt,http);this.message='news_provider_unavailable';}
+}
+export class NewsPauseFailed extends Error {
+ constructor(){super('news_cooldown_save_failed');}
+}
+async function saveNewsPause(db:any,retryAt:string){
+ try{
+  const saved=await db.rpc('defer_website_news_requests',{p_not_before:retryAt});
+  if(saved.error||saved.data?.saved!==true)throw new NewsPauseFailed();
+  return saved.data.retry_at||retryAt;
+ }catch{throw new NewsPauseFailed();}
+}
 export class NewsBudgetReached extends Error {}
 // Respect numeric and HTTP-date Retry-After. Never shorten a provider's wait.
 export function newsRetryAt(header:string|null,now=Date.now()) {
@@ -22,13 +36,18 @@ export async function fetchWebsiteNews(db:any,url:URL,deadline:number,fetcher:ty
    await timing.sleep(Math.max(0,delay));continue;
   }
   const remaining=deadline-timing.now();if(remaining<=0)throw new NewsBudgetReached('news_run_budget_reached');
-  const response=await fetcher(url,{headers:{Accept:'application/json','User-Agent':'TeamtasticSignalResearch/1.0'},redirect:'error',signal:AbortSignal.timeout(Math.min(25000,remaining))});
-  if(response.status===429){
+  let response:Response;
+  try{
+   response=await fetcher(url,{headers:{Accept:'application/json','User-Agent':'TeamtasticSignalResearch/1.0'},redirect:'error',signal:AbortSignal.timeout(Math.min(25000,remaining))});
+  }catch{
+   const retryAt=await saveNewsPause(db,newsRetryAt(null,timing.now()));
+   throw new NewsUnavailable(retryAt);
+  }
+  if([408,429,500,502,503,504].includes(response.status)){
    const retryAt=newsRetryAt(response.headers.get('retry-after'),timing.now());
    await response.body?.cancel();
-   const saved=await db.rpc('defer_website_news_requests',{p_not_before:retryAt});
-   if(saved.error||saved.data?.saved!==true)throw Error('news_cooldown_save_failed');
-   throw new NewsCooldown(saved.data.retry_at||retryAt,429);
+   const savedRetryAt=await saveNewsPause(db,retryAt);
+   throw response.status===429?new NewsCooldown(savedRetryAt,429):new NewsUnavailable(savedRetryAt,response.status);
   }
   if(!response.ok){await response.body?.cancel();throw Error(`GDELT ${response.status}`);}
   return response;

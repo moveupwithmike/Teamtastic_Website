@@ -1,0 +1,52 @@
+{
+  "before": [
+    {
+      "controls": {
+        "advertising_master_enabled": false,
+        "advertising_safety_monitor_enabled": false,
+        "master_enabled": true,
+        "organic_reddit_commercial_approval_confirmed": false,
+        "outbound_mode": "off",
+        "phase3_drafting_enabled": false,
+        "phase3_enrichment_enabled": false,
+        "phase3_research_enabled": false,
+        "phase3_scoring_enabled": false,
+        "prospecting_enabled": false,
+        "social_generator_enabled": false,
+        "social_master_enabled": false,
+        "warm_relationship_signals_enabled": false
+      },
+      "controls_hash": "2cc9f26418592b7e38f182ea4a0f9510",
+      "news": {
+        "enabled": false,
+        "last_success_at": null,
+        "retry_at": "2026-11-30T20:58:50.621+00:00"
+      }
+    }
+  ],
+  "after": [
+    {
+      "controls": {
+        "advertising_master_enabled": false,
+        "advertising_safety_monitor_enabled": false,
+        "master_enabled": true,
+        "organic_reddit_commercial_approval_confirmed": false,
+        "outbound_mode": "off",
+        "phase3_drafting_enabled": false,
+        "phase3_enrichment_enabled": false,
+        "phase3_research_enabled": false,
+        "phase3_scoring_enabled": false,
+        "prospecting_enabled": false,
+        "social_generator_enabled": false,
+        "social_master_enabled": false,
+        "warm_relationship_signals_enabled": false
+      },
+      "controls_hash": "2cc9f26418592b7e38f182ea4a0f9510",
+      "news": {
+        "enabled": false,
+        "last_success_at": null,
+        "retry_at": "2026-11-30T20:58:50.621+00:00"
+      }
+    }
+  ]
+}
