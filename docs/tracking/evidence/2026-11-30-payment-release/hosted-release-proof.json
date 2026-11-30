@@ -1,0 +1,121 @@
+[
+  {
+    "data": [
+      {
+        "id": "742ee38b-d6ed-4b32-9282-0306ae5fabe0",
+        "prospect_id": "c0af7fbc-5a72-449f-bc48-64b4812673c5",
+        "qa_run": "eddy-payment-release-20261130"
+      }
+    ],
+    "kind": "lead"
+  },
+  {
+    "data": [
+      {
+        "id": "354b9ca1-7463-43a7-a3fa-d96a17125401",
+        "lead_id": "742ee38b-d6ed-4b32-9282-0306ae5fabe0",
+        "status": "paid"
+      }
+    ],
+    "kind": "request"
+  },
+  {
+    "data": [
+      {
+        "id": "4b0d8a4d-2379-43ca-847b-982bc1e81d72",
+        "livemode": false,
+        "session": "cs_test_a07tSgkrh12oJdFd1QlgozfxUVpWytflRBTzySBFLwP2TtohYQxKEd6y4T",
+        "status": "paid"
+      }
+    ],
+    "kind": "receipts"
+  },
+  {
+    "data": [
+      {
+        "amount_cents": 5000,
+        "id": "e36b37ea-8874-4c8c-ac7e-5780e72d44dc",
+        "provider_id": "re_3UhXzCPQW4n92gLu1KEN0mrc",
+        "receipt": "4b0d8a4d-2379-43ca-847b-982bc1e81d72",
+        "status": "succeeded"
+      },
+      {
+        "amount_cents": 15000,
+        "id": "1694ff1d-9f40-489b-bd2b-fe198437f4ad",
+        "provider_id": "re_3UhXzCPQW4n92gLu11266MH2",
+        "receipt": "4b0d8a4d-2379-43ca-847b-982bc1e81d72",
+        "status": "succeeded"
+      },
+      {
+        "amount_cents": 200,
+        "id": "46ecb84f-c409-4cf1-a26c-48629fc5f0e6",
+        "provider_id": "re_3UhXf5PQW4n92gLu0v6Nt84x",
+        "receipt": null,
+        "status": "failed"
+      }
+    ],
+    "kind": "refunds"
+  },
+  {
+    "data": [
+      {
+        "attempts": 0,
+        "provider_message_id": null,
+        "status": "test_suppressed"
+      },
+      {
+        "attempts": 0,
+        "provider_message_id": null,
+        "status": "test_suppressed"
+      }
+    ],
+    "kind": "notices"
+  },
+  {
+    "data": {
+      "bookings": 0,
+      "conversions": 0,
+      "ledger": 0
+    },
+    "kind": "commercial_counts"
+  },
+  {
+    "data": {
+      "hash": "2cc9f26418592b7e38f182ea4a0f9510"
+    },
+    "kind": "controls"
+  },
+  {
+    "data": {
+      "reconcile_checkout_payment": {
+        "anon": false,
+        "authenticated": false,
+        "definer": false,
+        "hash": "e404d5a063074a11614141a824164a13",
+        "service": true
+      },
+      "reconcile_sandbox_checkout_payment": {
+        "anon": false,
+        "authenticated": false,
+        "definer": false,
+        "hash": "4cbd4a4695f0c9dd1283ea332654aa98",
+        "service": true
+      },
+      "reconcile_sandbox_stripe_refund": {
+        "anon": false,
+        "authenticated": false,
+        "definer": false,
+        "hash": "e4b994666d1c176e11b580a5529cb5e7",
+        "service": true
+      },
+      "reconcile_stripe_refund": {
+        "anon": false,
+        "authenticated": false,
+        "definer": false,
+        "hash": "ebba168ca860e9482adfd57404d9fce4",
+        "service": true
+      }
+    },
+    "kind": "functions"
+  }
+]

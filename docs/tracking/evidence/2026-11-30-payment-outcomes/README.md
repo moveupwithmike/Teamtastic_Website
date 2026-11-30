@@ -1,3 +1,5 @@
+Current publication and installed sandbox-only design are recorded in [payment release evidence](../2026-11-30-payment-release/verification.json). The shared-function candidate below was not installed; its original production functions remain unchanged.
+
 # Website sandbox payment outcomes — November 30, 2026
 
 These are isolated Website tests against Teamtastic sandbox `acct_1S4uf6PQW4n92gLu`. They do not certify production payments or game delivery. The Website changes and guarded two-function migration are unpublished. The installed payment definitions and operating-control hash are unchanged (`database-proof.json`).
