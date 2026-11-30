@@ -20,6 +20,7 @@ vi.mock("stripe", () => ({
 }));
 
 const ENV = {
+  STRIPE_SANDBOX_RECONCILIATION_ENABLED: "true",
   STRIPE_SECRET_KEY: "sk_test_123",
   STRIPE_WEBHOOK_SECRET: "whsec_123",
   RESEND_API_KEY: "resend_123",
@@ -296,6 +297,13 @@ describe("checkout reconciliation boundary", () => {
     expect((await postWebhook()).status).toBe(200);
     expect(db.rpc).toHaveBeenCalledWith("reconcile_sandbox_checkout_payment", expect.objectContaining({ p_event_id: "evt_123", p_amount_total: 20000, p_product_key: "hosted_event_deposit", p_payment_status: "paid" }));
     expect(db.rpc).toHaveBeenCalledWith("process_paid_conversion", { p_stripe_event_id: "row_1" });
+  });
+  it("keeps sandbox receipts on the installed contract until the repair is explicitly enabled", async () => {
+    delete process.env.STRIPE_SANDBOX_RECONCILIATION_ENABLED;
+    const db = database();
+    expect((await postWebhook()).status).toBe(200);
+    expect(db.rpc).toHaveBeenCalledWith("reconcile_checkout_payment", expect.objectContaining({ p_livemode: false }));
+    expect(db.rpc).not.toHaveBeenCalledWith("reconcile_sandbox_checkout_payment", expect.anything());
   });
   it("retains the original receipt RPC for a mocked live event", async () => {
     process.env.STRIPE_SECRET_KEY = "sk_live_mockplaceholder";

@@ -8,15 +8,15 @@ export const runtime = "nodejs";
 
 const REFUND_EVENT_TYPES = new Set(["refund.created", "refund.updated", "refund.failed"]);
 
-async function handleRefundEvent(supabase, event) {
+async function handleRefundEvent(supabase, event, sandboxReconciliation) {
   const refund = event.data.object;
   const paymentIntentId = typeof refund.payment_intent === "string"
     ? refund.payment_intent
     : refund.payment_intent?.id || null;
   const chargeId = typeof refund.charge === "string" ? refund.charge : refund.charge?.id || null;
 
-  const { data, error } = await supabase.rpc(event.livemode === false ? "reconcile_sandbox_stripe_refund" : "reconcile_stripe_refund", {
-    ...(event.livemode === false ? { p_livemode: false } : {}),
+  const { data, error } = await supabase.rpc(sandboxReconciliation ? "reconcile_sandbox_stripe_refund" : "reconcile_stripe_refund", {
+    ...(sandboxReconciliation ? { p_livemode: false } : {}),
     p_stripe_refund_id: refund.id,
     p_stripe_payment_intent_id: paymentIntentId,
     p_stripe_charge_id: chargeId,
@@ -132,7 +132,9 @@ export async function POST(request) {
   }
   if (event.livemode !== !apiKey.includes("_test_")) return new Response("Stripe mode mismatch", { status: 400 });
   const supabase = getSupabaseAdmin();
-  if (REFUND_EVENT_TYPES.has(event.type)) return handleRefundEvent(supabase, event);
+  // Opt in only after the separate sandbox database functions are installed.
+  const sandboxReconciliation = event.livemode === false && process.env.STRIPE_SANDBOX_RECONCILIATION_ENABLED === "true";
+  if (REFUND_EVENT_TYPES.has(event.type)) return handleRefundEvent(supabase, event, sandboxReconciliation);
   if (!CHECKOUT_EVENTS.has(event.type)) return new Response("Ignored", { status: 200 });
   const session = /** @type {Stripe.Checkout.Session} */ (event.data.object);
   if (session.metadata?.payment_request_id && !uuidOrNull(session.metadata.payment_request_id)) {
@@ -144,7 +146,7 @@ export async function POST(request) {
   if (["host_upgrade", "hosted_event_deposit"].includes(session.metadata?.payment_kind)
       && !session.metadata?.product_key) return new Response("Owned by Games", { status: 200 });
   const productKey = classifyStripeSession(session);
-  const { data: receipt, error } = await supabase.rpc(event.livemode === false ? "reconcile_sandbox_checkout_payment" : "reconcile_checkout_payment", {
+  const { data: receipt, error } = await supabase.rpc(sandboxReconciliation ? "reconcile_sandbox_checkout_payment" : "reconcile_checkout_payment", {
     p_event_id: event.id, p_session_id: session.id,
     p_payment_request_id: uuidOrNull(session.metadata?.payment_request_id),
     p_payment_intent_id: typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id || null,
