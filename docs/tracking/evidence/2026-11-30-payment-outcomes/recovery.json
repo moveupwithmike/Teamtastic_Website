@@ -1,0 +1,7 @@
+{
+  "id": "pi_3UhXf7PQW4n92gLu1uzufBmw",
+  "livemode": false,
+  "status": "succeeded",
+  "amount": 200,
+  "duplicate_confirmation": "payment_intent_unexpected_state"
+}

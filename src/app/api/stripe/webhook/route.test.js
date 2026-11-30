@@ -306,6 +306,14 @@ describe("checkout reconciliation boundary", () => {
     const db = database(); expect((await postWebhook()).status).toBe(200);
     expect(db.rpc).toHaveBeenCalledWith("reconcile_checkout_payment", expect.anything());
   });
+  it.each([["checkout.session.async_payment_failed", "failed"], ["checkout.session.expired", "expired"]])("persists %s without fulfillment or alerts", async (type, status) => {
+    constructEvent.mockReturnValue(stripeEvent(checkoutSession({ payment_status: "unpaid" }), { type }));
+    const db = database({ receipt: { payment: { ...paid, payment_status: status }, eligible: false, duplicate: false } });
+    expect(await (await postWebhook()).text()).toBe("Payment not completed");
+    expect(db.rpc).toHaveBeenCalledWith("reconcile_checkout_payment", expect.objectContaining({ p_payment_status: status }));
+    expect(db.rpc).not.toHaveBeenCalledWith("process_paid_conversion", expect.anything());
+    expect(global.fetch).not.toHaveBeenCalled();
+  });
   it("never retries conversion for a mismatched or fully refunded duplicate", async () => {
     const db = database({ receipt: { payment: paid, eligible: false, duplicate: true } });
     expect(await (await postWebhook()).text()).toBe("Payment requires review");

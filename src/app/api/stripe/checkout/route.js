@@ -1,4 +1,6 @@
 import Stripe from "stripe";
+import { resolveInquiryPaymentRequest, CheckoutRequestError } from "@/lib/server/checkout-request";
+import { safeCheckoutUrl } from "@/lib/payment-status";
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/server/supabase-admin";
 import { calculateHostedPrice, fixedDepositPrice, PRICING_VERSION } from "@/lib/server/pricing";
@@ -77,68 +79,55 @@ export async function POST(request) {
     pricingVersion: PRICING_VERSION,
   }));
 
-  const { data: existing } = await db.from("payment_requests")
-    .select("id,stripe_checkout_session_id,status")
-    .eq("fingerprint", fingerprint)
-    .in("status", ["active", "checkout_created"])
-    .maybeSingle();
-
-  let paymentRequest = existing;
-  if (!paymentRequest) {
-    const inserted = await db.from("payment_requests").insert({
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: "2026-06-24.dahlia" });
+  try {
+    const resolved = await resolveInquiryPaymentRequest(db, stripe, fingerprint, {
       lead_id: lead.id,
       source: paymentKind === "estimated_event" ? "pricing_quiz" : paymentKind,
       payment_kind: paymentKind === "estimated_event" ? "full_payment" : "deposit",
-      quoted_total_cents: amountCents,
-      amount_due_now_cents: amountCents,
-      currency: "usd",
-      pricing_version: PRICING_VERSION,
-      pricing_inputs: pricingInputs,
-      fingerprint,
-      status: "active",
-      expires_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
-    }).select("id,stripe_checkout_session_id,status").single();
-    if (inserted.error) {
-      return NextResponse.json({ error: "payment_request_failed" }, { status: 500 });
-    }
-    paymentRequest = inserted.data;
-  }
-
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-    apiVersion: "2026-06-24.dahlia",
-  });
-  const origin = siteOrigin(request);
-  const session = await stripe.checkout.sessions.create({
-    mode: "payment",
-    customer_email: lead.email,
-    client_reference_id: lead.submission_id,
-    success_url: `${origin}/?payment=success&session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${origin}/?payment=cancelled`,
-    line_items: [{
-      quantity: 1,
-      price_data: {
-        currency: "usd",
-        unit_amount: amountCents,
-        product_data: { name: label },
+      quoted_total_cents: amountCents, amount_due_now_cents: amountCents,
+      currency: "usd", pricing_version: PRICING_VERSION, pricing_inputs: pricingInputs,
+      status: "active", expires_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+    });
+    if (resolved.url) return NextResponse.json({ url: resolved.url });
+    const paymentRequest = resolved.paymentRequest;
+    const origin = siteOrigin(request);
+    const session = await stripe.checkout.sessions.create({
+      mode: "payment",
+      ...(process.env.STRIPE_PAYMENT_METHOD_CONFIGURATION ? { payment_method_configuration: process.env.STRIPE_PAYMENT_METHOD_CONFIGURATION } : {}),
+      customer_email: lead.email,
+      client_reference_id: lead.submission_id,
+      success_url: `${origin}/?payment=success&session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/?payment=cancelled`,
+      line_items: [{
+        quantity: 1,
+        price_data: {
+          currency: "usd",
+          unit_amount: amountCents,
+          product_data: { name: label },
+        },
+      }],
+      metadata: {
+        product_key: PRODUCT_KEYS.DEPOSIT,
+        payment_request_id: paymentRequest.id,
+        lead_id: lead.id,
+        submission_id: lead.submission_id,
+        payment_kind: paymentKind,
+        pricing_version: PRICING_VERSION,
       },
-    }],
-    metadata: {
-      product_key: PRODUCT_KEYS.DEPOSIT,
-      payment_request_id: paymentRequest.id,
-      lead_id: lead.id,
-      submission_id: lead.submission_id,
-      payment_kind: paymentKind,
-      pricing_version: PRICING_VERSION,
-    },
-  }, {
-    idempotencyKey: `payment-request/${paymentRequest.id}`,
-  });
+    }, {
+      idempotencyKey: `payment-request/${paymentRequest.id}`,
+    });
 
-  const { error: linkError } = await db.from("payment_requests").update({
-    stripe_checkout_session_id: session.id,
-    status: "checkout_created",
-  }).eq("id", paymentRequest.id);
-  if (linkError) return NextResponse.json({ error: "checkout_linkage_failed" }, { status: 503 });
+    if (!session.id || !safeCheckoutUrl(session.url)) return NextResponse.json({ error: "checkout_provider_response_unavailable" }, { status: 503 });
+    const { data: linked, error: linkError } = await db.from("payment_requests").update({
+      stripe_checkout_session_id: session.id,
+      status: "checkout_created",
+    }).eq("id", paymentRequest.id).in("status", ["active", "checkout_created"]).select("id").single();
+    if (linkError || !linked) return NextResponse.json({ error: "checkout_linkage_failed" }, { status: 503 });
 
-  return NextResponse.json({ url: session.url });
+    return NextResponse.json({ url: session.url });
+  } catch (error) {
+    return NextResponse.json({ error: error instanceof CheckoutRequestError ? error.code : "checkout_provider_unavailable" }, { status: error instanceof CheckoutRequestError ? error.status : 503 });
+  }
 }

@@ -1,0 +1,21 @@
+final-check.log:
+✖ 1 problem (0 errors, 1 warning)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Error: Test timed out in 5000ms.
+ Test Files  1 failed | 120 passed (121)
+      Tests  1 failed | 957 passed (958)
+reporting-rerun.log:
+ Test Files  1 passed (1)
+      Tests  31 passed (31)
+proposal-final-tests.log:
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+final-audit.log:
+found 0 vulnerabilities
+build-webpack-network.log:
+✓ Compiled successfully in 2.2min
+  Finished TypeScript in 3.8min ...
+├ ƒ /api/stripe/checkout-status
+├ ƒ /payment/return
+Strict typecheck: passed earlier; tsc strict exit 0.
+Full production webpack build: exit 0.

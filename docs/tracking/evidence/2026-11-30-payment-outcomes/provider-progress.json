@@ -1,0 +1,34 @@
+[
+  {
+    "scenario": "delayed_success",
+    "id": "pi_3UhXmmPQW4n92gLu1qkdFnVN",
+    "livemode": false,
+    "status": "succeeded",
+    "error": null
+  },
+  {
+    "scenario": "delayed_failure",
+    "id": "pi_3UhXmnPQW4n92gLu0GhJSjiN",
+    "livemode": false,
+    "status": "requires_payment_method",
+    "error": "insufficient_funds"
+  },
+  {
+    "scenario": "delayed_processing",
+    "id": "pi_3UhXmoPQW4n92gLu1t6Ox6qk",
+    "livemode": false,
+    "status": "processing",
+    "error": null
+  },
+  {
+    "id": "re_3UhXf4PQW4n92gLu0bByTS5F",
+    "status": "succeeded",
+    "amount": 200
+  },
+  {
+    "id": "re_3UhXf5PQW4n92gLu0v6Nt84x",
+    "status": "failed",
+    "amount": 200,
+    "failure_reason": "expired_or_canceled_card"
+  }
+]

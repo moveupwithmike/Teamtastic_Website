@@ -1,5 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return ["success", "cancelled"].map((payment) => ({
+      source: "/",
+      has: [{ type: "query", key: "payment", value: payment }],
+      destination: "/payment/return",
+      permanent: false,
+    }));
+  },
   async rewrites() {
     return [
       {

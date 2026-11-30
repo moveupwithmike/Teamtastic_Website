@@ -115,7 +115,7 @@ async function prepareClientLifecycle(supabase, stripeEventId) {
   return !writeError && data?.converted === true;
 }
 
-const CHECKOUT_EVENTS = new Set(["checkout.session.completed", "checkout.session.async_payment_succeeded", "checkout.session.async_payment_failed"]);
+const CHECKOUT_EVENTS = new Set(["checkout.session.completed", "checkout.session.async_payment_succeeded", "checkout.session.async_payment_failed", "checkout.session.expired"]);
 const uuidOrNull = (value) => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value) ? value : null;
 
 export async function POST(request) {
@@ -148,7 +148,8 @@ export async function POST(request) {
     p_payment_request_id: uuidOrNull(session.metadata?.payment_request_id),
     p_payment_intent_id: typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id || null,
     p_amount_total: session.amount_total ?? 0, p_currency: (session.currency || "").toLowerCase(),
-    p_payment_status: session.payment_status || "unpaid",
+    p_payment_status: event.type === "checkout.session.async_payment_failed" ? "failed"
+      : event.type === "checkout.session.expired" ? "expired" : session.payment_status || "unpaid",
     p_submission_id: uuidOrNull(session.metadata?.submission_id || session.client_reference_id),
     p_customer_email: session.customer_details?.email?.trim().toLowerCase() || null,
     p_product_key: productKey, p_paid_at: new Date(event.created * 1000).toISOString(), p_livemode: event.livemode,
@@ -158,7 +159,8 @@ export async function POST(request) {
     return new Response("Persistence failed", { status: 503 });
   }
   const payment = receipt.payment;
-  if (payment.payment_status !== "paid") return new Response("Awaiting payment", { status: 200 });
+  if (payment.payment_status !== "paid") return new Response(
+    ["failed", "expired"].includes(payment.payment_status) ? "Payment not completed" : "Awaiting payment", { status: 200 });
   let lead = null;
   if (payment.lead_id) {
     const result = await supabase.from("leads").select("*").eq("id", payment.lead_id).maybeSingle();

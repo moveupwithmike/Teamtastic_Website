@@ -1,0 +1,85 @@
+[
+  {
+    "label": "bank",
+    "session_id": "cs_test_a09SDi0cyD792vXNycFxaXnTWJ7TPhofHfIAdnDcZOROlf6FEOuifC53wN",
+    "livemode": false,
+    "status": "complete",
+    "payment_status": "paid",
+    "intent_id": "pi_3UhY2iPQW4n92gLu0TCntYGH",
+    "intent_status": "succeeded",
+    "api_http": 200,
+    "api": {
+      "status": "paid",
+      "amount": 20000,
+      "refunded": 0,
+      "currency": "usd",
+      "sandbox": true,
+      "verificationUrl": null,
+      "checkoutUrl": null
+    }
+  },
+  {
+    "label": "card",
+    "session_id": "cs_test_a07tSgkrh12oJdFd1QlgozfxUVpWytflRBTzySBFLwP2TtohYQxKEd6y4T",
+    "livemode": false,
+    "status": "complete",
+    "payment_status": "paid",
+    "intent_id": "pi_3UhXzCPQW4n92gLu1gTugF7t",
+    "intent_status": "succeeded",
+    "api_http": 200,
+    "api": {
+      "status": "refunded",
+      "amount": 20000,
+      "refunded": 20000,
+      "currency": "usd",
+      "sandbox": true,
+      "verificationUrl": null,
+      "checkoutUrl": null
+    }
+  },
+  {
+    "label": "expiry",
+    "session_id": "cs_test_a04VHJhKnZ6HSEcxPdsI4oilN9k4mgIYUuAuSKlpmKuKerx0lULjY7lHOp",
+    "livemode": false,
+    "status": "expired",
+    "payment_status": "unpaid",
+    "api_http": 200,
+    "api": {
+      "status": "expired",
+      "amount": 20000,
+      "refunded": 0,
+      "currency": "usd",
+      "sandbox": true,
+      "verificationUrl": null,
+      "checkoutUrl": null
+    }
+  },
+  {
+    "scenario": "paid_checkout_retry",
+    "http": 200,
+    "body": {
+      "url": "/payment/return?session_id=cs_test_a07tSgkrh12oJdFd1QlgozfxUVpWytflRBTzySBFLwP2TtohYQxKEd6y4T"
+    }
+  },
+  {
+    "scenario": "card_checkout_session_count",
+    "count": 1
+  },
+  {
+    "scenario": "provider_signed_event_replay",
+    "event_id": "evt_1UhXzDPQW4n92gLuLJ445abR",
+    "cli_exit": 0
+  },
+  {
+    "scenario": "opposite_mode_rejected",
+    "http": 400
+  },
+  {
+    "scenario": "tampered_body_rejected",
+    "http": 400
+  },
+  {
+    "scenario": "invalid_signature_rejected",
+    "http": 400
+  }
+]
