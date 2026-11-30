@@ -1,0 +1,62 @@
+[
+  {
+    "passed": true,
+    "test": "both original production payment functions unchanged"
+  },
+  {
+    "passed": true,
+    "test": "delayed failure recorded; candidate retires failed request for safe fresh retry"
+  },
+  {
+    "passed": true,
+    "test": "delayed sandbox success settles request but cannot fulfill a real event"
+  },
+  {
+    "passed": true,
+    "test": "later refund failure replaces temporary success after fix"
+  },
+  {
+    "passed": true,
+    "test": "no commercial ledger entry or client conversion from sandbox receipt"
+  },
+  {
+    "passed": true,
+    "test": "older unpaid delivery cannot erase delayed failure after fix"
+  },
+  {
+    "passed": true,
+    "test": "only service role can execute sandbox functions"
+  },
+  {
+    "passed": true,
+    "test": "paid replay stays paid with one receipt"
+  },
+  {
+    "passed": true,
+    "test": "pending to succeeded partial refund matched to sandbox receipt"
+  },
+  {
+    "passed": true,
+    "test": "refund currency mismatch fails closed"
+  },
+  {
+    "passed": true,
+    "test": "sandbox checkout rejects live mode before writes"
+  },
+  {
+    "passed": true,
+    "test": "sandbox refund rejects live mode before writes"
+  },
+  {
+    "passed": true,
+    "test": "stale pending refund is ignored"
+  },
+  {
+    "passed": true,
+    "test": "terminal refund failure cannot be revived by same-second success"
+  },
+  {
+    "passed": true,
+    "test": "unpaid completed receipt remains pending and nonfulfillable"
+  }
+]

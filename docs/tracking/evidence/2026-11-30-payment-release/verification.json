@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-30",
+  "state": "Website fixes published; two additive sandbox functions installed and hosted sandbox checks passed",
+  "pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/23",
+  "main_release": "53060d0af17f22c3c06ff9d91b0783dc0309aba0",
+  "production_deployment": "dpl_Eav9AGyLLhi8MtSRSuxas2uPweg3",
+  "preview_deployment": "dpl_DGKngtUEYiDztfhHukj5mUxjxxUp",
+  "preview_url": "https://teamtastic-website-git-codex-stripe-payment-scen-ddfdd8-accendo.vercel.app",
+  "account": "acct_1S4uf6PQW4n92gLu",
+  "livemode": false,
+  "migration": "20261130190819_isolate_website_sandbox_payment_outcomes",
+  "source_hashes": {
+    "next.config.mjs": "fb01c1917f7e9de082ae0d4d6147956ba84041a0fb1beba3735d6fc10c8a4925",
+    "src/app/api/stripe/checkout-status/route.js": "ef12f65fef3248ca437127ab3bc643b27b2f17bbd9541af3977dc2aa19c8c795",
+    "src/app/api/stripe/checkout/route.js": "b28928c1ce5ed79941309f62350d41ed17976ef38f8cb10ae44256d9b5e1803e",
+    "src/app/api/stripe/proposal-checkout/route.js": "e5d82dfaa70b22f74b0749352f017194e19784561f6b9716c58ee7f90ec3af28",
+    "src/app/api/stripe/webhook/route.js": "10f317ca3bd6fddf726c01847c24a663a71ac96f8720fbe53b432f69ebb88f94",
+    "src/app/payment/return/page.js": "29c8ad5099e7f7a5afa1db541398c4fce9ae1cdfc6f875ac85f8995af4ab0505",
+    "src/components/PaymentReturn.js": "238d60bb4c7193b77a649af547b976ba937dac6b043faef93d5b254efd22854d",
+    "src/lib/payment-status.js": "cd4261cad9e380f978701ab86c3a291b4383ee1aa765f5b7ca9af88746bddbeb",
+    "src/lib/server/checkout-request.js": "f0de4fa077edc5445fece1f7b51d88fbd118302a720ae336c602693e6fab6d5e"
+  },
+  "validation": {
+    "ci_tests": 961,
+    "ci_files": 121,
+    "lint": "passed; one preexisting image warning",
+    "normal_and_strict_types": "passed",
+    "dependency_audit": "zero vulnerabilities",
+    "required_ci": "all passed; unchanged pinned dependency integrity download recovered on retry without lockfile change",
+    "sandbox_database_rehearsal": 15,
+    "installed_sandbox_checks": 15,
+    "sandbox_rollback_assertions": 4,
+    "payment_route_tests": 55,
+    "actual_signed_hosted_deliveries": 7,
+    "duplicate_checkout_receipts": 1,
+    "checkout_sessions_for_retried_lead": 1,
+    "hosted_read_checks": 5,
+    "hosted_retry_and_rejection_checks": 5,
+    "public_website_nonpayment_checks": 5,
+    "exact_installed_bodies": true,
+    "new_functions_service_only": true
+  },
+  "preserved": {
+    "production_payment_functions": "e404d5a063074a11614141a824164a13 / ebba168ca860e9482adfd57404d9fce4",
+    "production_environment_metadata_hash": "04cfdfe3fe4e0c7bdadd85638246a85b120a2a7a96529f0633024cbd507430a6",
+    "operating_controls_hash": "2cc9f26418592b7e38f182ea4a0f9510",
+    "real_money_and_live_stripe_access": "not used",
+    "messages_and_commercial_conversion": "zero; two notices test-suppressed",
+    "gameplay_game_server_host_dashboard": "untouched"
+  },
+  "cleanup": {
+    "temporary_listener_and_proxy": "stopped",
+    "database": "New disposable replay fixture retained pending explicit deletion approval",
+    "retained": "Immutable audit and Stripe sandbox payment/refund history"
+  },
+  "remaining": [
+    "Delete new disposable QA replay fixture after fresh owner approval",
+    "Permanent automatic hosted sandbox callback is not configured: real signatures were delivered through a temporary CLI-to-protected-Preview forwarder",
+    "Full failed-bank Website browser checkout and final full-refund browser reload retain earlier test limits",
+    "Production real-money behavior deliberately unchanged and not certified"
+  ],
+  "review_blocks": {
+    "shared_function_replacement": "Rejected; not executed",
+    "additive_functions": "Initial rejection resolved by explicit owner approval; only the sandbox functions installed",
+    "new_qa_disposal": "Blocked pending fresh explicit owner approval"
+  }
+}

@@ -51,5 +51,7 @@
     "evidence": "approved-qa-cleanup-verification.json"
   },
   "restrictions": "No real payments/live access, sending, publishing, prospecting, Reddit/ad writes, gameplay/game server/Host changes. Operating hash and original payment functions unchanged.",
-  "cleanup_approval_reason": "Earlier auto-review block resolved by explicit owner approval in this chat; exact-ID deletion and independent readback completed."
+  "cleanup_approval_reason": "Earlier auto-review block resolved by explicit owner approval in this chat; exact-ID deletion and independent readback completed.",
+  "superseded_by": "../2026-11-30-payment-release/verification.json",
+  "publication_note": "Website changes published in PR23. Shared-function candidate was not installed; two new service-only sandbox routines were installed instead after specific owner approval. See release record for current limits and cleanup."
 }

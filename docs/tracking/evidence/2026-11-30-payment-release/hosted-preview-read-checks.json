@@ -1,0 +1,52 @@
+{
+  "deployment": "https://teamtastic-website-git-codex-stripe-payment-scen-ddfdd8-accendo.vercel.app",
+  "checks": [
+    {
+      "label": "refunded",
+      "http": 200,
+      "result": {
+        "status": "refunded",
+        "amount": 20000,
+        "refunded": 20000,
+        "currency": "usd",
+        "sandbox": true,
+        "verificationUrl": null,
+        "checkoutUrl": null
+      }
+    },
+    {
+      "label": "expired",
+      "http": 200,
+      "result": {
+        "status": "expired",
+        "amount": 20000,
+        "refunded": 0,
+        "currency": "usd",
+        "sandbox": true,
+        "verificationUrl": null,
+        "checkoutUrl": null
+      }
+    },
+    {
+      "label": "invalid_reference",
+      "http": 400,
+      "result": {
+        "error": "invalid_session_reference"
+      }
+    },
+    {
+      "label": "opposite_reference",
+      "http": 400,
+      "result": {
+        "error": "invalid_session_reference"
+      }
+    },
+    {
+      "label": "return_page",
+      "http": 200,
+      "result": {
+        "reference_prompt": true
+      }
+    }
+  ]
+}

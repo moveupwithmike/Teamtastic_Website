@@ -1,0 +1,26 @@
+[
+  {
+    "label": "hosted-paid-retry",
+    "http": 200,
+    "body": "{\"url\":\"/payment/return?session_id=cs_test_a07tSgkrh12oJdFd1QlgozfxUVpWytflRBTzySBFLwP2TtohYQxKEd6y4T\"}"
+  },
+  {
+    "label": "card_session_count",
+    "count": 1
+  },
+  {
+    "label": "hosted-opposite-mode",
+    "http": 400,
+    "body": "Stripe mode mismatch"
+  },
+  {
+    "label": "hosted-tampered-body",
+    "http": 400,
+    "body": "Invalid signature"
+  },
+  {
+    "label": "hosted-invalid-signature",
+    "http": 400,
+    "body": "Invalid signature"
+  }
+]

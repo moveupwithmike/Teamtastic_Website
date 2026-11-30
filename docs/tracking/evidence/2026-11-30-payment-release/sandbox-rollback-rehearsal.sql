@@ -1,0 +1,8 @@
+begin;
+do $guard$ begin
+if md5(pg_get_functiondef('public.reconcile_sandbox_checkout_payment(text,text,uuid,text,integer,text,text,uuid,text,text,timestamp with time zone,boolean)'::regprocedure))<>'4cbd4a4695f0c9dd1283ea332654aa98' or md5(pg_get_functiondef('public.reconcile_sandbox_stripe_refund(text,text,text,integer,text,text,text,text,timestamp with time zone,timestamp with time zone,text,boolean)'::regprocedure))<>'e4b994666d1c176e11b580a5529cb5e7' then raise exception 'Sandbox function changed; review rollback';end if;
+end $guard$;
+drop function public.reconcile_sandbox_checkout_payment(text,text,uuid,text,integer,text,text,uuid,text,text,timestamp with time zone,boolean);
+drop function public.reconcile_sandbox_stripe_refund(text,text,text,integer,text,text,text,text,timestamp with time zone,timestamp with time zone,text,boolean);
+select to_regprocedure('public.reconcile_sandbox_checkout_payment(text,text,uuid,text,integer,text,text,uuid,text,text,timestamp with time zone,boolean)') is null sandbox_checkout_removed,to_regprocedure('public.reconcile_sandbox_stripe_refund(text,text,text,integer,text,text,text,text,timestamp with time zone,timestamp with time zone,text,boolean)') is null sandbox_refund_removed,md5(pg_get_functiondef('public.reconcile_checkout_payment(text,text,uuid,text,integer,text,text,uuid,text,text,timestamp with time zone,boolean)'::regprocedure))='e404d5a063074a11614141a824164a13' original_checkout_unchanged,md5(pg_get_functiondef('public.reconcile_stripe_refund(text,text,text,integer,text,text,text,text,timestamp with time zone,timestamp with time zone,text)'::regprocedure))='ebba168ca860e9482adfd57404d9fce4' original_refund_unchanged;
+rollback;

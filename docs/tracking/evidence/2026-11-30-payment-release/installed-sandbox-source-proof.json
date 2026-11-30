@@ -1,0 +1,18 @@
+[
+  {
+    "anon_blocked": true,
+    "client_blocked": true,
+    "exact_body": true,
+    "function_name": "reconcile_sandbox_checkout_payment",
+    "security_invoker": true,
+    "server_allowed": true
+  },
+  {
+    "anon_blocked": true,
+    "client_blocked": true,
+    "exact_body": true,
+    "function_name": "reconcile_sandbox_stripe_refund",
+    "security_invoker": true,
+    "server_allowed": true
+  }
+]

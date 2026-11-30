@@ -1,0 +1,33 @@
+{
+  "base": "https://www.teamtastic.events",
+  "no_stripe_api_or_db_write_requests": true,
+  "checks": [
+    {
+      "label": "return_page",
+      "http": 200,
+      "location": null,
+      "reference_prompt": true
+    },
+    {
+      "label": "legacy_cancel",
+      "http": 307,
+      "location": "/payment/return?payment=cancelled"
+    },
+    {
+      "label": "legacy_success",
+      "http": 307,
+      "location": "/payment/return?payment=success&session_id=invalid"
+    },
+    {
+      "label": "invalid_reference",
+      "http": 400,
+      "location": null,
+      "error": "invalid_session_reference"
+    },
+    {
+      "label": "invalid_webhook_signature",
+      "http": 400,
+      "location": null
+    }
+  ]
+}

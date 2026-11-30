@@ -1,0 +1,27 @@
+{
+  "production_environment_metadata_unchanged": true,
+  "production_environment_metadata_hash": "04cfdfe3fe4e0c7bdadd85638246a85b120a2a7a96529f0633024cbd507430a6",
+  "deployments": [
+    {
+      "id": "dpl_Eav9AGyLLhi8MtSRSuxas2uPweg3",
+      "url": "teamtastic-website-2c3dgaayu-accendo.vercel.app",
+      "state": "READY",
+      "sha": "53060d0af17f22c3c06ff9d91b0783dc0309aba0",
+      "created": 1796066379373
+    },
+    {
+      "id": "dpl_3h8XFV79sAPdS5t1XnchET56Y6PL",
+      "url": "teamtastic-website-6p6aujfun-accendo.vercel.app",
+      "state": "READY",
+      "sha": "70548c028ef75203ef097210928f8c0c84132307",
+      "created": 1796041912371
+    },
+    {
+      "id": "dpl_HUPxPx2Zgeehh3WpvZJBasb9U7Bu",
+      "url": "teamtastic-website-hslw1j84y-accendo.vercel.app",
+      "state": "READY",
+      "sha": "ca14e790b81f8c53ee8bdf7ec48c0a5b033d18cc",
+      "created": 1796025429183
+    }
+  ]
+}
