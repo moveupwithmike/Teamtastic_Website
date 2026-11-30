@@ -1,6 +1,8 @@
--- Website payment outcome repair. Existing modes, grants, fulfillment guards and game-owned contracts are retained.
+-- Sandbox-only Website payment repair. Original live payment functions are never replaced.
+-- Only the service role can execute these functions, and a false mode is mandatory.
 
 do $source_guard$ begin
+if exists(select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname in ('reconcile_sandbox_checkout_payment','reconcile_sandbox_stripe_refund')) then raise exception 'Sandbox function already exists; refresh review';end if;
 
 if md5(pg_get_functiondef('public.reconcile_checkout_payment(text,text,uuid,text,integer,text,text,uuid,text,text,timestamp with time zone,boolean)'::regprocedure))<>'e404d5a063074a11614141a824164a13' then raise exception 'Payment function changed since review';end if;
 
@@ -8,7 +10,7 @@ if md5(pg_get_functiondef('public.reconcile_stripe_refund(text,text,text,integer
 
 end;$source_guard$;
 
-CREATE OR REPLACE FUNCTION public.reconcile_checkout_payment(p_event_id text, p_session_id text, p_payment_request_id uuid, p_payment_intent_id text, p_amount_total integer, p_currency text, p_payment_status text, p_submission_id uuid, p_customer_email text, p_product_key text, p_paid_at timestamp with time zone, p_livemode boolean)
+CREATE FUNCTION public.reconcile_sandbox_checkout_payment(p_event_id text, p_session_id text, p_payment_request_id uuid, p_payment_intent_id text, p_amount_total integer, p_currency text, p_payment_status text, p_submission_id uuid, p_customer_email text, p_product_key text, p_paid_at timestamp with time zone, p_livemode boolean)
  RETURNS jsonb
  LANGUAGE plpgsql
  SET search_path TO ''
@@ -16,10 +18,13 @@ AS $function$
 declare request_row public.payment_requests%rowtype; payment public.stripe_events%rowtype; inquiry public.leads%rowtype;
   amount_matches boolean:=true; duplicate boolean:=false; existing_status text; kind text;
 begin
+  if p_livemode is distinct from false then raise exception 'Sandbox receipts only';end if;
+  if p_session_id !~ '^cs_test_' then raise exception 'Sandbox session reference required';end if;
   if nullif(p_event_id,'') is null or nullif(p_session_id,'') is null or p_amount_total<0 or p_currency !~ '^[a-z]{3}$' then raise exception 'Invalid checkout receipt'; end if;
   perform pg_advisory_xact_lock(hashtextextended('stripe-intent:'||coalesce(p_payment_intent_id,p_session_id),0));
   perform pg_advisory_xact_lock(hashtextextended('stripe-session:'||p_session_id,0));
   select * into payment from public.stripe_events where stripe_session_id=p_session_id for update;
+  if payment.id is not null and payment.livemode is distinct from false then raise exception 'Sandbox receipt required';end if;
   duplicate:=payment.id is not null;
   -- Never let an old unpaid delivery regress a settled payment or change its contract.
   if duplicate and payment.payment_status='paid' then
@@ -31,6 +36,7 @@ begin
   end if;
   if p_payment_request_id is not null then
     select * into strict request_row from public.payment_requests where id=p_payment_request_id for update;
+    if request_row.source<>'eddy_qa' and not exists(select 1 from public.leads l where l.id=request_row.lead_id and l.context->>'synthetic_test'='true') then raise exception 'Sandbox requires labelled QA request';end if;
     amount_matches:=request_row.amount_due_now_cents=p_amount_total and request_row.currency=p_currency
       and request_row.stripe_checkout_session_id=p_session_id and request_row.status not in ('cancelled','expired','mismatch');
     if request_row.lead_id is not null then select * into inquiry from public.leads where id=request_row.lead_id; end if;
@@ -81,13 +87,14 @@ begin
 end
 $function$;
 
-CREATE OR REPLACE FUNCTION public.reconcile_stripe_refund(p_stripe_refund_id text, p_stripe_payment_intent_id text, p_stripe_charge_id text, p_amount_cents integer, p_currency text, p_status text, p_reason text, p_failure_reason text, p_stripe_refund_created_at timestamp with time zone, p_stripe_event_created_at timestamp with time zone, p_stripe_event_id text)
+CREATE FUNCTION public.reconcile_sandbox_stripe_refund(p_stripe_refund_id text, p_stripe_payment_intent_id text, p_stripe_charge_id text, p_amount_cents integer, p_currency text, p_status text, p_reason text, p_failure_reason text, p_stripe_refund_created_at timestamp with time zone, p_stripe_event_created_at timestamp with time zone, p_stripe_event_id text, p_livemode boolean)
  RETURNS jsonb
  LANGUAGE plpgsql
  SET search_path TO ''
 AS $function$
 declare payment public.stripe_events%rowtype; previous public.refunds%rowtype; refund_id uuid;
 begin
+  if p_livemode is distinct from false then raise exception 'Sandbox refunds only';end if;
   if p_status not in ('pending','requires_action','succeeded','failed','canceled') or p_amount_cents<0 or nullif(p_stripe_refund_id,'') is null then
     return jsonb_build_object('reconciled',false,'reason','invalid_refund');
   end if;
@@ -100,6 +107,9 @@ begin
     return jsonb_build_object('reconciled',true,'applied',false,'reason','stale_or_duplicate_event');
   end if;
   select * into payment from public.stripe_events where stripe_payment_intent_id=p_stripe_payment_intent_id order by created_at desc limit 1;
+  if payment.id is not null and payment.livemode is distinct from false then
+    return jsonb_build_object('reconciled',false,'reason','sandbox_receipt_required');
+  end if;
   if payment.id is not null and payment.currency<>lower(p_currency) then
     return jsonb_build_object('reconciled',false,'reason','refund_currency_mismatch');
   end if;
@@ -116,3 +126,8 @@ begin
   return jsonb_build_object('reconciled',true,'applied',true,'refund_id',refund_id,'matched_deal',exists(select 1 from public.deal_payments where stripe_event_id=payment.id));
 end
 $function$;
+
+REVOKE ALL ON FUNCTION public.reconcile_sandbox_checkout_payment(text,text,uuid,text,integer,text,text,uuid,text,text,timestamp with time zone,boolean) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.reconcile_sandbox_checkout_payment(text,text,uuid,text,integer,text,text,uuid,text,text,timestamp with time zone,boolean) TO service_role;
+REVOKE ALL ON FUNCTION public.reconcile_sandbox_stripe_refund(text,text,text,integer,text,text,text,text,timestamp with time zone,timestamp with time zone,text,boolean) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.reconcile_sandbox_stripe_refund(text,text,text,integer,text,text,text,text,timestamp with time zone,timestamp with time zone,text,boolean) TO service_role;

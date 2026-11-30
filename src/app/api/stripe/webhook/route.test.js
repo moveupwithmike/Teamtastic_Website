@@ -114,7 +114,7 @@ describe("stripe webhook — refund reconciliation", () => {
       data: { reconciled: true, applied: true, matched_deal: true, refund_status: "full", amount_refunded_cents: 50000 },
       error: null,
     }));
-    const supabase = createSupabaseAdminMock({ rpc: { reconcile_stripe_refund: reconcile } });
+    const supabase = createSupabaseAdminMock({ rpc: { reconcile_sandbox_stripe_refund: reconcile } });
     getSupabaseAdmin.mockReturnValue(supabase);
 
     const response = await postWebhook();
@@ -140,7 +140,7 @@ describe("stripe webhook — refund reconciliation", () => {
       data: { reconciled: true, applied: true, matched_deal: true, refund_status: "partial", amount_refunded_cents: 25000 },
       error: null,
     }));
-    const supabase = createSupabaseAdminMock({ rpc: { reconcile_stripe_refund: reconcile } });
+    const supabase = createSupabaseAdminMock({ rpc: { reconcile_sandbox_stripe_refund: reconcile } });
     getSupabaseAdmin.mockReturnValue(supabase);
 
     const response = await postWebhook();
@@ -155,7 +155,7 @@ describe("stripe webhook — refund reconciliation", () => {
     const reconcile = vi.fn()
       .mockReturnValueOnce({ data: { reconciled: true, applied: true, matched_deal: true, refund_status: "partial", amount_refunded_cents: 25000 }, error: null })
       .mockReturnValueOnce({ data: { reconciled: true, applied: true, matched_deal: true, refund_status: "full", amount_refunded_cents: 50000 }, error: null });
-    const supabase = createSupabaseAdminMock({ rpc: { reconcile_stripe_refund: reconcile } });
+    const supabase = createSupabaseAdminMock({ rpc: { reconcile_sandbox_stripe_refund: reconcile } });
     getSupabaseAdmin.mockReturnValue(supabase);
 
     const firstResponse = await postWebhook();
@@ -180,7 +180,7 @@ describe("stripe webhook — refund reconciliation", () => {
       data: { reconciled: true, applied: false, reason: "stale_or_duplicate_event" },
       error: null,
     }));
-    const supabase = createSupabaseAdminMock({ rpc: { reconcile_stripe_refund: reconcile } });
+    const supabase = createSupabaseAdminMock({ rpc: { reconcile_sandbox_stripe_refund: reconcile } });
     getSupabaseAdmin.mockReturnValue(supabase);
 
     const response = await postWebhook();
@@ -195,7 +195,7 @@ describe("stripe webhook — refund reconciliation", () => {
       data: { reconciled: true, applied: false, reason: "stale_or_duplicate_event", refund_id: "internal-uuid" },
       error: null,
     }));
-    const supabase = createSupabaseAdminMock({ rpc: { reconcile_stripe_refund: reconcile } });
+    const supabase = createSupabaseAdminMock({ rpc: { reconcile_sandbox_stripe_refund: reconcile } });
     getSupabaseAdmin.mockReturnValue(supabase);
 
     const response = await postWebhook();
@@ -209,7 +209,7 @@ describe("stripe webhook — refund reconciliation", () => {
       data: { reconciled: true, applied: true, matched_deal: true, refund_status: "none", amount_refunded_cents: 0 },
       error: null,
     }));
-    const supabase = createSupabaseAdminMock({ rpc: { reconcile_stripe_refund: reconcile } });
+    const supabase = createSupabaseAdminMock({ rpc: { reconcile_sandbox_stripe_refund: reconcile } });
     getSupabaseAdmin.mockReturnValue(supabase);
 
     const response = await postWebhook();
@@ -224,7 +224,7 @@ describe("stripe webhook — refund reconciliation", () => {
     const refund = refundObject();
     constructEvent.mockReturnValue(refundEvent(refund));
     const supabase = createSupabaseAdminMock({
-      rpc: { reconcile_stripe_refund: () => ({ data: null, error: { code: "db_down" } }) },
+      rpc: { reconcile_sandbox_stripe_refund: () => ({ data: null, error: { code: "db_down" } }) },
     });
     getSupabaseAdmin.mockReturnValue(supabase);
 
@@ -236,7 +236,7 @@ describe("stripe webhook — refund reconciliation", () => {
     const refund = refundObject({ status: "succeeded" });
     constructEvent.mockReturnValue(refundEvent(refund, { type: "refund.updated" }));
     const reconcile = vi.fn(() => ({ data: { reconciled: true, applied: true, matched_deal: true }, error: null }));
-    const supabase = createSupabaseAdminMock({ rpc: { reconcile_stripe_refund: reconcile } });
+    const supabase = createSupabaseAdminMock({ rpc: { reconcile_sandbox_stripe_refund: reconcile } });
     getSupabaseAdmin.mockReturnValue(supabase);
 
     const response = await postWebhook();
@@ -249,7 +249,7 @@ describe("stripe webhook — refund reconciliation", () => {
     constructEvent.mockReturnValue(refundEvent(refund));
     const reconcile = vi.fn(() => ({ data: { reconciled: true, applied: true }, error: null }));
     const supabase = createSupabaseAdminMock({
-      rpc: { reconcile_stripe_refund: reconcile },
+      rpc: { reconcile_sandbox_stripe_refund: reconcile },
       tables: {
         stripe_events: () => {
           throw new Error("checkout-path stripe_events query should never run for a refund event");
@@ -277,6 +277,7 @@ describe("checkout reconciliation boundary", () => {
       leads: { data: { id: "lead_1", name: "Owner", context: {} }, error: null },
       stripe_events: { data: { lifecycle_attempts: 0 }, error: null },
     }, rpc: {
+      reconcile_sandbox_checkout_payment: { data: receipt, error: failure },
       reconcile_checkout_payment: { data: receipt, error: failure },
       process_paid_conversion: { data: { converted: true, status: "needs_event_details" }, error: conversionError },
       reserve_email_send: { data: { allowed: true }, error: null }, record_email_send_result: { data: null, error: null },
@@ -293,8 +294,16 @@ describe("checkout reconciliation boundary", () => {
   it("uses the atomic receipt, then creates the Operations handoff and alerts", async () => {
     const db = database();
     expect((await postWebhook()).status).toBe(200);
-    expect(db.rpc).toHaveBeenCalledWith("reconcile_checkout_payment", expect.objectContaining({ p_event_id: "evt_123", p_amount_total: 20000, p_product_key: "hosted_event_deposit", p_payment_status: "paid" }));
+    expect(db.rpc).toHaveBeenCalledWith("reconcile_sandbox_checkout_payment", expect.objectContaining({ p_event_id: "evt_123", p_amount_total: 20000, p_product_key: "hosted_event_deposit", p_payment_status: "paid" }));
     expect(db.rpc).toHaveBeenCalledWith("process_paid_conversion", { p_stripe_event_id: "row_1" });
+  });
+  it("retains the original receipt RPC for a mocked live event", async () => {
+    process.env.STRIPE_SECRET_KEY = "sk_live_mockplaceholder";
+    constructEvent.mockReturnValue(stripeEvent(checkoutSession(), { livemode: true }));
+    const db = database();
+    expect((await postWebhook()).status).toBe(200);
+    expect(db.rpc).toHaveBeenCalledWith("reconcile_checkout_payment", expect.objectContaining({ p_livemode: true }));
+    expect(db.rpc).not.toHaveBeenCalledWith("reconcile_sandbox_checkout_payment", expect.anything());
   });
   it("never fulfills or alerts an unpaid completed checkout", async () => {
     const db = database({ receipt: { payment: { ...paid, payment_status: "unpaid" }, eligible: false, duplicate: false } });
@@ -304,13 +313,13 @@ describe("checkout reconciliation boundary", () => {
   it("processes delayed payment success through the same receipt boundary", async () => {
     constructEvent.mockReturnValue(stripeEvent(checkoutSession(), { type: "checkout.session.async_payment_succeeded" }));
     const db = database(); expect((await postWebhook()).status).toBe(200);
-    expect(db.rpc).toHaveBeenCalledWith("reconcile_checkout_payment", expect.anything());
+    expect(db.rpc).toHaveBeenCalledWith("reconcile_sandbox_checkout_payment", expect.anything());
   });
   it.each([["checkout.session.async_payment_failed", "failed"], ["checkout.session.expired", "expired"]])("persists %s without fulfillment or alerts", async (type, status) => {
     constructEvent.mockReturnValue(stripeEvent(checkoutSession({ payment_status: "unpaid" }), { type }));
     const db = database({ receipt: { payment: { ...paid, payment_status: status }, eligible: false, duplicate: false } });
     expect(await (await postWebhook()).text()).toBe("Payment not completed");
-    expect(db.rpc).toHaveBeenCalledWith("reconcile_checkout_payment", expect.objectContaining({ p_payment_status: status }));
+    expect(db.rpc).toHaveBeenCalledWith("reconcile_sandbox_checkout_payment", expect.objectContaining({ p_payment_status: status }));
     expect(db.rpc).not.toHaveBeenCalledWith("process_paid_conversion", expect.anything());
     expect(global.fetch).not.toHaveBeenCalled();
   });
@@ -331,5 +340,19 @@ describe("checkout reconciliation boundary", () => {
   it("leaves Games-owned payments to the existing Games receiver", async () => {
     constructEvent.mockReturnValue(stripeEvent(checkoutSession({ metadata: { payment_kind: "hosted_event_deposit" } })));
     const db = database(); expect(await (await postWebhook()).text()).toBe("Owned by Games"); expect(db.rpc).not.toHaveBeenCalled();
+  });
+});
+
+describe("unchanged live refund routing (provider mocked)", () => {
+  const originalEnv = { ...process.env };
+  afterEach(() => { process.env = { ...originalEnv }; vi.clearAllMocks(); });
+  it("uses only the original refund RPC without the sandbox-only mode parameter", async () => {
+    Object.assign(process.env, ENV, { STRIPE_SECRET_KEY: "sk_live_mockplaceholder" });
+    constructEvent.mockReturnValue({ id: "evt_live_mock", livemode: true, created: 100, type: "refund.updated", data: { object: { id: "re_mock", amount: 200, currency: "usd", status: "succeeded", created: 100 } } });
+    const db = createSupabaseAdminMock({ rpc: { reconcile_stripe_refund: { data: { reconciled: true }, error: null } } });
+    getSupabaseAdmin.mockReturnValue(db);
+    expect((await postWebhook()).status).toBe(200);
+    expect(db.rpc).toHaveBeenCalledWith("reconcile_stripe_refund", expect.not.objectContaining({ p_livemode: expect.anything() }));
+    expect(db.rpc).not.toHaveBeenCalledWith("reconcile_sandbox_stripe_refund", expect.anything());
   });
 });
