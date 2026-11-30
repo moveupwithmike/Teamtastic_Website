@@ -1,0 +1,65 @@
+[
+  {
+    "tablename": "booking_change_requests",
+    "policyname": "Admins manage booking change requests",
+    "cmd": "ALL",
+    "qual": "private.has_backoffice_role(ARRAY['admin'::text])",
+    "with_check": "private.has_backoffice_role(ARRAY['admin'::text])"
+  },
+  {
+    "tablename": "client_contacts",
+    "policyname": "Admins manage client contacts",
+    "cmd": "ALL",
+    "qual": "private.has_backoffice_role(ARRAY['admin'::text])",
+    "with_check": "private.has_backoffice_role(ARRAY['admin'::text])"
+  },
+  {
+    "tablename": "client_saved_event_packages",
+    "policyname": "Admins manage saved event packages",
+    "cmd": "ALL",
+    "qual": "private.has_backoffice_role(ARRAY['admin'::text])",
+    "with_check": "private.has_backoffice_role(ARRAY['admin'::text])"
+  },
+  {
+    "tablename": "clients",
+    "policyname": "Allow admin manage clients",
+    "cmd": "ALL",
+    "qual": "private.has_backoffice_role(ARRAY['admin'::text])",
+    "with_check": "private.has_backoffice_role(ARRAY['admin'::text])"
+  },
+  {
+    "tablename": "event_attendees",
+    "policyname": "Admins manage event attendees",
+    "cmd": "ALL",
+    "qual": "private.has_backoffice_role(ARRAY['admin'::text])",
+    "with_check": "private.has_backoffice_role(ARRAY['admin'::text])"
+  },
+  {
+    "tablename": "event_feedback",
+    "policyname": "Admins can read event feedback",
+    "cmd": "SELECT",
+    "qual": "private.has_backoffice_role(ARRAY['admin'::text])",
+    "with_check": null
+  },
+  {
+    "tablename": "event_requests",
+    "policyname": "Admins manage event requests",
+    "cmd": "ALL",
+    "qual": "private.has_backoffice_role(ARRAY['admin'::text])",
+    "with_check": "private.has_backoffice_role(ARRAY['admin'::text])"
+  },
+  {
+    "tablename": "event_requests",
+    "policyname": "Client contacts can create event requests for their client",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "((COALESCE(((auth.jwt() ->> 'is_anonymous'::text))::boolean, false) IS FALSE) AND (status = 'pending'::text) AND (converted_event_id IS NULL) AND (deal_id IS NULL) AND (EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.client_id = event_requests.client_id) AND (cc.user_id = ( SELECT auth.uid() AS uid)) AND ((event_requests.requested_by_contact_id IS NULL) OR (event_requests.requested_by_contact_id = cc.id))))))"
+  },
+  {
+    "tablename": "leads",
+    "policyname": "Allow admin read/write",
+    "cmd": "ALL",
+    "qual": "private.has_backoffice_role(ARRAY['admin'::text])",
+    "with_check": "private.has_backoffice_role(ARRAY['admin'::text])"
+  }
+]

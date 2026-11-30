@@ -1,5 +1,35 @@
 # Eddy module assessment
 
+## Remaining Website access checks — November 30, 2026
+
+**Fixed and verified in the database.** This follow-up supersedes the earlier missing-booking-fixture, client-membership and delegated-access pending notes. Earlier local-only security source/evidence is included in [security PR #22](https://github.com/moveupwithmike/Teamtastic_Website/pull/22); its merge receipt records final main delivery.
+
+| Area | Status | What the checks proved |
+| --- | --- | --- |
+| Booking-change requests | Fixed live | Normal pending requests and staff declines work. Clients cannot forge approved/declined decisions, resolver identity/time or another client's event. |
+| Saved packages and attendee records | Fixed live | Normal create/edit/delete works; viewers retain reads and cannot write. Client/creator/record identities are protected; package source events must belong to the same client. |
+| Client/staff access policies | Fixed in listed Website scope | 30 policies retain their original ownership/role rules and now require an active, non-anonymous identity and valid session. Only the client-read policy on shared events changed; other game/Host event policies are unchanged. |
+| Client and commercial delegates | Fixed in listed Website scope | 16 entry guards now reject inactive, anonymous and revoked sessions. Ordinary client reads and approved staff/server authority remain. Write-capable administrative tests stop at input/missing-record validation. |
+| Shared event-admin policy | **Open; excluded** | An inactive administrator can still read event rows through the separate shared game/Host admin policy. It was confirmed and left unchanged under the owner's restriction. |
+
+**Validation:** 170 new permission checks passed; one additional assertion confirms the open shared finding. All 57 earlier access checks and 174 denied calls across 87 service RPC signatures passed again. Website checks passed 914 tests/117 files, lint (zero errors/one existing warning), normal and strict type checks, and a zero-vulnerability dependency audit. Exact installed definitions and migration sources match. All labelled fixtures rolled back; QA profiles/session count, operating controls and other event policies match their original fingerprints.
+
+Stripe was untouched. Outbound, social publishing, Reddit and ad writes stay Off. No gameplay execution, game server or Host dashboard code changed. The security advisory inventory remains 790 underlying entries; it is not a list of 790 proven vulnerabilities or a whole-system clearance. A fresh MCP health-advisor result was unavailable; CLI security advisories were checked. [Detailed proof and remaining limits](evidence/2026-11-30-website-access-followup/verification.json).
+
+## Website access review — November 30, 2026
+
+**Applied and verified:** three database migrations repair confirmed Website access gaps. No frontend deployment or game/Host change was made. Its initial local-only source delivery is superseded by the follow-up/PR record above; database safeguards remain installed.
+
+| Area | Current result | Evidence and limits |
+| --- | --- | --- |
+| Client event requests | Fixed live | 13 checks retain ordinary pending requests and active staff/server requests while blocking forged status, other-contact attribution, server-owned links, other clients and anonymous sessions. |
+| Staff policies on eight Website tables | Fixed live | 36 checks cover active administrators, inactive administrators, anonymous-session admin claims and ordinary clients with spoofed metadata. Client membership policies were retained. |
+| Two conversion functions | Fixed live | Eight checks preserve active staff access and deny inactive/anonymous/client authority. Write tests stop at missing-request validation; no event conversion executes. |
+| Website service RPC boundary | Working in checked scope | 87 signatures individually deny 174 guest/client calls; all retain service EXECUTE and a permitted service reporting read succeeds. This verifies the execution boundary, not every function's business logic. |
+| Remaining client policies/delegates | Superseded by follow-up above | The missing fixture and selected membership/delegated checks are now complete. The confirmed shared event-admin gap remains open and excluded. |
+
+All test writes rolled back; zero labelled test clients/requests remain. No profiles or event records changed. Operating-control fingerprint is unchanged; outbound, social publishing, Reddit and ad writes stay Off. Stripe was untouched. Health advisors are clear; 127 grouped security entries remain, so the system is not certified fully secure. [Detailed checks, limitations and migration receipts](evidence/2026-11-30-website-access-review/verification.json).
+
 ## Protected intake publication — November 29, 2026
 
 **Published and verified:** Website PR19 and app PR37 are live. The corrected app release passed13,732 tests across1,046 files plus all isolated release suites. Only public marketing/referral capture, verification, wording and associated tests/governance changed; gameplay, game server and Host dashboard were untouched.
@@ -250,7 +280,7 @@ This reassessment combines the recorded tests with fresh read-only code-inventor
 
 **Next steps in order (updated after Step5):**
 
-1. Continue the targeted Website-owned privileged-function and anonymous-auth policy review. The protected intake, direct-write restriction and post-restriction native-date check are complete; keep automation Off.
+1. Retain the completed Website access regressions. Separately scope the confirmed shared Game/Host inactive-admin event-read gap (W08) and any broader API-route/security-advisory review. Keep automation Off.
 2. Supply the intended public LinkedIn URL if manual draft setup is to be completed; publishing stays Off. Real advertising spend/stop, paid enrichment, outbound sequences, real Stripe and gameplay proof remain deferred.
 3. Obtain explicitly limited owner sign-off only after reviewing open security findings and untested live paths. No activation follows automatically from this report.
 

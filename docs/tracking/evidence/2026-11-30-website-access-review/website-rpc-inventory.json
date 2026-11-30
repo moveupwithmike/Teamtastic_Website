@@ -1,0 +1,1772 @@
+[
+  {
+    "schema": "automation",
+    "name": "collect_production_incidents",
+    "signature": "automation.collect_production_incidents()",
+    "identity_arguments": "",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "3b9d1e38a4a49d07244eca621f11c99b",
+    "callers": [
+      "src/lib/server/office/incidents.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "automation",
+    "name": "escalate_holiday_sla",
+    "signature": "automation.escalate_holiday_sla()",
+    "identity_arguments": "",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "6f3fcc8213c7c890fcac8bac32054722",
+    "callers": [
+      "src/lib/server/office/sla.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "automation",
+    "name": "lead_has_paid_hosted_event",
+    "signature": "automation.lead_has_paid_hosted_event(uuid)",
+    "identity_arguments": "p_lead_id uuid",
+    "returns": "boolean",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "e06d4bca9ddef02888890bcfa72ac6b9",
+    "callers": [
+      "supabase/functions/send-nurture-emails/handler.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "automation",
+    "name": "observe_final_production_certifications",
+    "signature": "automation.observe_final_production_certifications()",
+    "identity_arguments": "",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "7f052b3334da206565088aade8945db5",
+    "callers": [
+      "src/lib/server/office/certification.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "automation",
+    "name": "prepare_audience_snapshot",
+    "signature": "automation.prepare_audience_snapshot(date)",
+    "identity_arguments": "p_snapshot_date date",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "2198b809eba4966bf1e0e70b4dc64b07",
+    "callers": [
+      "src/lib/server/office/intelligence.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "automation",
+    "name": "prepare_daily_growth_agenda",
+    "signature": "automation.prepare_daily_growth_agenda(date)",
+    "identity_arguments": "p_agenda_date date",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "cbf57fdc1ad79d72464e3545db47d759",
+    "callers": [
+      "src/lib/server/office/intelligence.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "automation",
+    "name": "prepare_distribution_queue",
+    "signature": "automation.prepare_distribution_queue(date)",
+    "identity_arguments": "p_month date",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "c8789c655632cf348ead6cf911b51731",
+    "callers": [
+      "src/lib/server/office/distribution.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "automation",
+    "name": "prepare_growth_brief",
+    "signature": "automation.prepare_growth_brief(date)",
+    "identity_arguments": "p_brief_date date",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "3a9ac03c0b7120f29bc6b245110db971",
+    "callers": [
+      "src/lib/server/office/growth-experiments.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "automation",
+    "name": "prepare_growth_experiment_queue",
+    "signature": "automation.prepare_growth_experiment_queue()",
+    "identity_arguments": "",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "982f8897709c9f5eaf1ff44b97d62038",
+    "callers": [
+      "src/lib/server/office/growth-experiments.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "automation",
+    "name": "queue_approved_apollo_search",
+    "signature": "automation.queue_approved_apollo_search(uuid,uuid,text)",
+    "identity_arguments": "p_search_id uuid, p_receipt_id uuid, p_actor text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "4a4cd5602b6089d66cba2cb1362ff262",
+    "callers": [
+      "src/lib/server/office/eddie-lead-search.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "automation",
+    "name": "queue_closed_lost_reactivations",
+    "signature": "automation.queue_closed_lost_reactivations()",
+    "identity_arguments": "",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "48f53ceb4ba068995eca977bf8985aed",
+    "callers": [
+      "src/lib/server/office/relationship-signals.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "automation",
+    "name": "record_warm_relationship_signal",
+    "signature": "automation.record_warm_relationship_signal(uuid,text,text,text,timestamp with time zone,uuid,uuid,text,numeric,jsonb,text)",
+    "identity_arguments": "p_prospect_id uuid, p_signal_type text, p_evidence text, p_source text, p_observed_at timestamp with time zone, p_company_id uuid, p_deal_id uuid, p_source_url text, p_strength numeric, p_metadata jsonb, p_fingerprint text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "a244d8bb2f01d6bf464f8ac22f2f0f5b",
+    "callers": [
+      "src/lib/server/office/relationship-signals.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "automation",
+    "name": "refresh_social_measurement",
+    "signature": "automation.refresh_social_measurement(date)",
+    "identity_arguments": "p_date date",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "51bdad392ab76709d16f8739af6bb5ec",
+    "callers": [
+      "src/lib/server/office/social-measurement.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "automation",
+    "name": "score_prospect",
+    "signature": "automation.score_prospect(uuid)",
+    "identity_arguments": "p_prospect_id uuid",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "0285080aa9256cabc634d3ba2b9d5bac",
+    "callers": [
+      "supabase/functions/process-phase3-pipeline/index.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "automation",
+    "name": "try_claim_magic_link_send",
+    "signature": "automation.try_claim_magic_link_send(text)",
+    "identity_arguments": "p_email text",
+    "returns": "boolean",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "beebb3654d638eb42f202dab8b03d599",
+    "callers": [
+      "src/lib/server/office/authentication.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "advance_campaign_research",
+    "signature": "advance_campaign_research(text)",
+    "identity_arguments": "p_stage text",
+    "returns": "void",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "1eca6fcaf063b31d86c6352c7232797a",
+    "callers": [
+      "supabase/functions/discover-apollo-candidates/handler.ts",
+      "supabase/functions/_shared/apollo-recovery.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "apply_post_call_outcome",
+    "signature": "apply_post_call_outcome(uuid,text,text,numeric,text,text,text)",
+    "identity_arguments": "p_booking_id uuid, p_outcome text, p_package_name text, p_budget_amount numeric, p_next_step text, p_notes text, p_actor text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "c1c256148b6f31c6c82a8e8c11197e24",
+    "callers": [
+      "src/lib/server/office/proposals.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "begin_apollo_provider_attempt",
+    "signature": "begin_apollo_provider_attempt(uuid,text)",
+    "identity_arguments": "p_run_id uuid, p_kind text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "78d93e4249a91ae7ce24fbabe3bf0930",
+    "callers": [
+      "supabase/functions/process-apollo-enrichment/handler.ts",
+      "supabase/functions/discover-apollo-candidates/handler.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "begin_marketing_email_attempt",
+    "signature": "begin_marketing_email_attempt(text,text,uuid,text,jsonb)",
+    "identity_arguments": "p_key text, p_kind text, p_source_id uuid, p_step_type text, p_message jsonb",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "1862d01d1b647a7d87e2c51097cbc636",
+    "callers": [
+      "supabase/functions/_shared/marketing-delivery.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "check_event_capacity",
+    "signature": "check_event_capacity(timestamp with time zone,timestamp with time zone,uuid,uuid)",
+    "identity_arguments": "p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_host_id uuid, p_exclude_hold_id uuid",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "180b09e67388fcce924694ca62f6e44f",
+    "callers": [
+      "src/app/office/(private)/capacity/page.js",
+      "src/lib/server/office/capacity.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "check_outbound_deliverability",
+    "signature": "check_outbound_deliverability()",
+    "identity_arguments": "",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "047b245564e079a9df2fea8c432962a4",
+    "callers": [
+      "src/app/api/resend/webhook/route.js",
+      "src/lib/server/office/deliverability.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "claim_campaign_outreach",
+    "signature": "claim_campaign_outreach()",
+    "identity_arguments": "",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "fe9e24e6e0ea34a6cbc23e23b1363a7c",
+    "callers": [
+      "supabase/functions/send-approved-outreach/handler.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "collect_production_incidents",
+    "signature": "collect_production_incidents()",
+    "identity_arguments": "",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "932b676cb477e719fb79456d74bd106b",
+    "callers": [
+      "src/lib/server/office/incidents.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "complete_growth_experiment",
+    "signature": "complete_growth_experiment(uuid,text,text,text)",
+    "identity_arguments": "p_experiment_id uuid, p_decision text, p_notes text, p_actor text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "39bca948561672108134e2abd3ee800c",
+    "callers": [
+      "src/lib/server/office/growth-experiments.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "defer_website_news_requests",
+    "signature": "defer_website_news_requests(timestamp with time zone)",
+    "identity_arguments": "p_not_before timestamp with time zone",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "4071f20e381d71d17d1eeb25f46309a0",
+    "callers": [
+      "supabase/functions/_shared/news-provider.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "escalate_holiday_sla",
+    "signature": "escalate_holiday_sla()",
+    "identity_arguments": "",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "f8cdfae99480f727d15153b51aec5eda",
+    "callers": [
+      "src/lib/server/office/sla.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "expire_event_capacity_holds",
+    "signature": "expire_event_capacity_holds()",
+    "identity_arguments": "",
+    "returns": "integer",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "c68f88fa39875d21fb10882f12f37e96",
+    "callers": [
+      "src/app/office/(private)/capacity/page.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "fail_apollo_provider_attempt",
+    "signature": "fail_apollo_provider_attempt(uuid,text,boolean)",
+    "identity_arguments": "p_run_id uuid, p_error text, p_uncertain boolean",
+    "returns": "void",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "02e9e18129146a6cc6c431328d20a36e",
+    "callers": [
+      "supabase/functions/_shared/apollo-recovery.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "fail_booking_hold",
+    "signature": "fail_booking_hold(uuid,text)",
+    "identity_arguments": "p_booking_id uuid, p_error text",
+    "returns": "void",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "e22e2a06eac60f75885c2ab59a1f91a0",
+    "callers": [
+      "src/app/api/bookings/confirm/route.js",
+      "src/app/api/bookings/reschedule/route.js",
+      "src/app/api/bookings/reschedule/route.js",
+      "src/app/api/bookings/reschedule/route.js",
+      "src/app/api/bookings/reschedule/route.js",
+      "src/app/api/bookings/reschedule/route.js",
+      "src/app/api/bookings/reschedule/route.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "finalize_apollo_provider_result",
+    "signature": "finalize_apollo_provider_result(uuid)",
+    "identity_arguments": "p_run_id uuid",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "74a5bcf73c56c864dd7aeb86b17b4fcd",
+    "callers": [
+      "supabase/functions/_shared/apollo-recovery.ts",
+      "supabase/functions/_shared/apollo-recovery.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "finalize_marketing_email_attempt",
+    "signature": "finalize_marketing_email_attempt(uuid)",
+    "identity_arguments": "p_attempt_id uuid",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "3d17835026c096e206c29e964f10d952",
+    "callers": [
+      "supabase/functions/_shared/marketing-delivery.ts",
+      "supabase/functions/_shared/marketing-delivery.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "finalize_proposal_send",
+    "signature": "finalize_proposal_send(uuid,text,text,text,text,timestamp with time zone,text)",
+    "identity_arguments": "p_proposal_id uuid, p_provider_message_id text, p_from_address text, p_subject text, p_body_text text, p_sent_at timestamp with time zone, p_actor text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "6c7007ffa63c2c50f86d2682797b8113",
+    "callers": [
+      "src/lib/server/office/proposals.js",
+      "src/lib/server/office/proposals.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "finalize_sales_response_send",
+    "signature": "finalize_sales_response_send(uuid,text,text,text,text,timestamp with time zone,text)",
+    "identity_arguments": "p_response_id uuid, p_provider_message_id text, p_from_address text, p_subject text, p_body_text text, p_sent_at timestamp with time zone, p_actor text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "e7f0d072ecc316f98b274c37cf65afd9",
+    "callers": [
+      "src/lib/server/office/sales-response.js",
+      "src/lib/server/office/sales-response.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "finish_apollo_followon",
+    "signature": "finish_apollo_followon(uuid)",
+    "identity_arguments": "p_run_id uuid",
+    "returns": "void",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "05d48da88e34cabddc0899a440c681bb",
+    "callers": [
+      "supabase/functions/_shared/apollo-recovery.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "get_campaign_launch_checks",
+    "signature": "get_campaign_launch_checks(uuid)",
+    "identity_arguments": "p_campaign_id uuid",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "bc56d084ff7751a24612afe83d580d14",
+    "callers": [
+      "src/app/office/(private)/campaigns/page.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "get_daily_action_queue",
+    "signature": "get_daily_action_queue()",
+    "identity_arguments": "",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "71e84a7837fa434fe51aa52744a16d54",
+    "callers": [
+      "src/lib/server/office/action-queue.js",
+      "supabase/functions/send-daily-sales-report/index.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "get_eddie_campaign_results",
+    "signature": "get_eddie_campaign_results(uuid)",
+    "identity_arguments": "p_campaign_id uuid",
+    "returns": "TABLE(asset text, inquiries bigint, booked_calls bigint, paid_checkouts bigint, refunds_verified boolean)",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "c579f269acaa5d41bc283b49aa182865",
+    "callers": [
+      "src/app/office/(private)/campaigns/page.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "get_eddie_sales_workspace",
+    "signature": "get_eddie_sales_workspace(uuid)",
+    "identity_arguments": "p_campaign_id uuid",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "d806fcb899156ea09e91210b3f657ed7",
+    "callers": [
+      "src/lib/server/office/sales-workspace.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "get_first_party_funnel_summary",
+    "signature": "get_first_party_funnel_summary(integer)",
+    "identity_arguments": "p_days integer",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "8a47b7ee2f271b703760d7bac34a7674",
+    "callers": [
+      "src/app/office/(private)/growth/page.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "get_lead_score_performance",
+    "signature": "get_lead_score_performance(integer)",
+    "identity_arguments": "p_days integer",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "cf57bc2b6dde18377b05fae9124b6196",
+    "callers": [
+      "src/app/office/(private)/scoring/page.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "get_lead_source_roi",
+    "signature": "get_lead_source_roi(integer)",
+    "identity_arguments": "p_days integer",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "153bcd2fb83fd5a5133e9df1c0ee8ee6",
+    "callers": [
+      "src/app/office/(private)/roi/page.js",
+      "src/app/office/(private)/command-center/page.js",
+      "src/lib/server/office/eddie.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "get_live_sales_totals",
+    "signature": "get_live_sales_totals()",
+    "identity_arguments": "",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "429c9d74a1a370560bc40a38ee807847",
+    "callers": [
+      "src/app/office/(private)/command-center/page.js",
+      "src/lib/server/office/eddie.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "get_search_page_outcomes",
+    "signature": "get_search_page_outcomes(integer)",
+    "identity_arguments": "p_days integer",
+    "returns": "TABLE(page text, inquiries bigint, booked_calls bigint, google_organic_inquiries bigint, google_organic_booked_calls bigint)",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "8997a973da3e7f2343b92b0cc9220674",
+    "callers": [
+      "src/app/office/(private)/search/page.js",
+      "src/lib/server/office/eddie.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "hold_booking_slot",
+    "signature": "hold_booking_slot(text,text,text,text,text,timestamp with time zone,uuid,text,jsonb,text)",
+    "identity_arguments": "p_booking_type_slug text, p_name text, p_email text, p_company text, p_visitor_timezone text, p_starts_at timestamp with time zone, p_submission_id uuid, p_source text, p_context jsonb, p_manage_token_hash text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "994c805f94cd521db1f8ebfb29d35c99",
+    "callers": [
+      "src/app/api/bookings/confirm/route.js",
+      "src/app/api/bookings/reschedule/route.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "lead_has_paid_hosted_event",
+    "signature": "lead_has_paid_hosted_event(uuid)",
+    "identity_arguments": "p_lead_id uuid",
+    "returns": "boolean",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "418ddd0447e86b614c6134cf3a72e1fe",
+    "callers": [
+      "supabase/functions/send-nurture-emails/handler.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "lead_nurture_stop_reason",
+    "signature": "lead_nurture_stop_reason(uuid)",
+    "identity_arguments": "p_lead_id uuid",
+    "returns": "text",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "ef047c3ae41cfa77984e4286823bd408",
+    "callers": [
+      "supabase/functions/send-nurture-emails/handler.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "normalize_campaign_value",
+    "signature": "normalize_campaign_value(text,text)",
+    "identity_arguments": "p_kind text, p_value text",
+    "returns": "text",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "077cf6f50a2caa7d6e461bad8adac77e",
+    "callers": [
+      "src/lib/server/office/growth-actions.js",
+      "src/lib/server/office/growth-actions.js",
+      "src/lib/server/office/growth-actions.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "observe_final_production_certifications",
+    "signature": "observe_final_production_certifications()",
+    "identity_arguments": "",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "962fe2c9e314e7bc23aec304fcd1ea98",
+    "callers": [
+      "src/lib/server/office/certification.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "organic_drafts_needing_recovery",
+    "signature": "organic_drafts_needing_recovery(uuid,integer,integer)",
+    "identity_arguments": "p_source_id uuid, p_min_score integer, p_limit integer",
+    "returns": "TABLE(id uuid, tracking_token uuid, recommended_page text)",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "0a2a33a3ac3e618a7b3aad5c07fa7243",
+    "callers": [
+      "supabase/functions/collect-organic-opportunities/handler.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "prepare_audience_snapshot",
+    "signature": "prepare_audience_snapshot(date)",
+    "identity_arguments": "p_snapshot_date date",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "9cb82df876ba10ab240b9b0b028e5130",
+    "callers": [
+      "src/lib/server/office/intelligence.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "prepare_daily_growth_agenda",
+    "signature": "prepare_daily_growth_agenda(date)",
+    "identity_arguments": "p_agenda_date date",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "4769ec04c98b404e49ca3e5dc816bfd1",
+    "callers": [
+      "src/lib/server/office/intelligence.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "prepare_distribution_queue",
+    "signature": "prepare_distribution_queue(date)",
+    "identity_arguments": "p_month date",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "40c49fafae0737995144260f941161d5",
+    "callers": [
+      "src/lib/server/office/distribution.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "prepare_growth_brief",
+    "signature": "prepare_growth_brief(date)",
+    "identity_arguments": "p_brief_date date",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "29e93ddf066b8ecc270a014b88052dec",
+    "callers": [
+      "src/lib/server/office/growth-experiments.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "prepare_growth_experiment_queue",
+    "signature": "prepare_growth_experiment_queue()",
+    "identity_arguments": "",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "ddd17e19b4349101f66949c3443f4bf5",
+    "callers": [
+      "src/lib/server/office/growth-experiments.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "process_paid_conversion",
+    "signature": "process_paid_conversion(uuid)",
+    "identity_arguments": "p_stripe_event_id uuid",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "e020b010af029e51b4c01d012c11f77e",
+    "callers": [
+      "src/app/api/stripe/webhook/route.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "process_synthetic_paid_conversion",
+    "signature": "process_synthetic_paid_conversion(uuid)",
+    "identity_arguments": "p_stripe_event_id uuid",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "10d22656a5fe9b056fbc1c9ac301d363",
+    "callers": [
+      "src/lib/server/office/certification.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "queue_approved_apollo_search",
+    "signature": "queue_approved_apollo_search(uuid,uuid,text)",
+    "identity_arguments": "p_search_id uuid, p_receipt_id uuid, p_actor text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "7aab611b317e4384dbb59d2e52d376ed",
+    "callers": [
+      "src/lib/server/office/eddie-lead-search.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "queue_closed_lost_reactivations",
+    "signature": "queue_closed_lost_reactivations()",
+    "identity_arguments": "",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "5f1cddf1a99016511d41e2696484ffe9",
+    "callers": [
+      "src/lib/server/office/relationship-signals.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "queue_sales_provider_check",
+    "signature": "queue_sales_provider_check()",
+    "identity_arguments": "",
+    "returns": "bigint",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "406dbfe0dd89b06d0a97f8aa3d9ae491",
+    "callers": [
+      "src/app/office/(private)/campaigns/actions.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "reconcile_checkout_payment",
+    "signature": "reconcile_checkout_payment(text,text,uuid,text,integer,text,text,uuid,text,text,timestamp with time zone,boolean)",
+    "identity_arguments": "p_event_id text, p_session_id text, p_payment_request_id uuid, p_payment_intent_id text, p_amount_total integer, p_currency text, p_payment_status text, p_submission_id uuid, p_customer_email text, p_product_key text, p_paid_at timestamp with time zone, p_livemode boolean",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "a7d06ff13fc4d8d5b9cec7ad4075da83",
+    "callers": [
+      "src/app/api/stripe/webhook/route.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "reconcile_stripe_refund",
+    "signature": "reconcile_stripe_refund(text,text,text,integer,text,text,text,text,timestamp with time zone,timestamp with time zone,text)",
+    "identity_arguments": "p_stripe_refund_id text, p_stripe_payment_intent_id text, p_stripe_charge_id text, p_amount_cents integer, p_currency text, p_status text, p_reason text, p_failure_reason text, p_stripe_refund_created_at timestamp with time zone, p_stripe_event_created_at timestamp with time zone, p_stripe_event_id text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "7a02e949feb8a6e8c18dd580b202544d",
+    "callers": [
+      "src/app/api/stripe/webhook/route.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "record_apollo_provider_result",
+    "signature": "record_apollo_provider_result(uuid,jsonb)",
+    "identity_arguments": "p_run_id uuid, p_response jsonb",
+    "returns": "void",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "ef51e339cb868e7d9de4e07ff985d3b6",
+    "callers": [
+      "supabase/functions/_shared/apollo-recovery.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "record_eddie_event_signal",
+    "signature": "record_eddie_event_signal(uuid,uuid,text,text,text,text,timestamp with time zone,timestamp with time zone,text)",
+    "identity_arguments": "p_id uuid, p_company_id uuid, p_kind text, p_event text, p_url text, p_evidence text, p_observed timestamp with time zone, p_expires timestamp with time zone, p_actor text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "5b77dfed360bef070c05e26cd9d22627",
+    "callers": [
+      "src/app/office/(private)/campaigns/sales-actions.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "record_email_delivery_evidence",
+    "signature": "record_email_delivery_evidence(text,text,text,text,text,text,jsonb)",
+    "identity_arguments": "p_provider_message_id text, p_evidence_stage text, p_evidence_source text, p_source_event_id text, p_evidence_reference text, p_recorded_by text, p_metadata jsonb",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "652bcbf6ac0df0daaf9346ff1b829cde",
+    "callers": [
+      "supabase/functions/run-email-certification/index.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "record_email_send_result",
+    "signature": "record_email_send_result(text,boolean)",
+    "identity_arguments": "p_message_type text, p_sent boolean",
+    "returns": "void",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "ada7363cdea249c6dc79943c8f90c014",
+    "callers": [
+      "src/lib/server/email.js",
+      "supabase/functions/_shared/email.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "record_final_certification_attestation",
+    "signature": "record_final_certification_attestation(uuid,text,boolean,text,text)",
+    "identity_arguments": "p_certification_id uuid, p_evidence_key text, p_passed boolean, p_notes text, p_actor text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "69a8e753c6fda14def974a4bab6e6517",
+    "callers": [
+      "src/lib/server/office/certification.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "record_growth_experiment_transition",
+    "signature": "record_growth_experiment_transition(uuid,text,text,text,text)",
+    "identity_arguments": "p_experiment_id uuid, p_decision text, p_actor text, p_owner_action text, p_notes text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "6e2af3801e730b76e9031ab8cdc5fdfe",
+    "callers": [
+      "src/lib/server/office/growth-experiments.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "record_hosted_event_cancellation",
+    "signature": "record_hosted_event_cancellation(uuid,text,text,boolean,integer,integer)",
+    "identity_arguments": "p_deal_id uuid, p_actor text, p_reason text, p_no_show boolean, p_refund_eligible_percent integer, p_refund_eligible_amount_cents integer",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "0cbb95b6f0957499953ab0a320ca754e",
+    "callers": [
+      "src/lib/server/office/deal-events.js",
+      "src/lib/server/office/deal-events.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "record_warm_relationship_signal",
+    "signature": "record_warm_relationship_signal(uuid,text,text,text,timestamp with time zone,uuid,uuid,text,numeric,jsonb,text)",
+    "identity_arguments": "p_prospect_id uuid, p_signal_type text, p_evidence text, p_source text, p_observed_at timestamp with time zone, p_company_id uuid, p_deal_id uuid, p_source_url text, p_strength numeric, p_metadata jsonb, p_fingerprint text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "930e529e499bb2822add03fe9ef7a141",
+    "callers": [
+      "src/lib/server/office/relationship-signals.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "refresh_event_lead_scores",
+    "signature": "refresh_event_lead_scores(integer)",
+    "identity_arguments": "p_days integer",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "4f3f4e742a5afe5ba582e2ba6266197d",
+    "callers": [
+      "src/lib/server/office/growth-actions.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "refresh_social_measurement",
+    "signature": "refresh_social_measurement(date)",
+    "identity_arguments": "p_date date",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "3840b3ae1564d01317ccb5348ea474cd",
+    "callers": [
+      "src/lib/server/office/social-measurement.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "reserve_email_send",
+    "signature": "reserve_email_send(text,text)",
+    "identity_arguments": "p_message_type text, p_recipient text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "9c6158f00b4f5e80c17c68eb6784c290",
+    "callers": [
+      "supabase/functions/_shared/email.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "reserve_website_news_request",
+    "signature": "reserve_website_news_request(boolean)",
+    "identity_arguments": "p_diagnostic boolean",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "e6cad4068252fdc4740fbe9fa7cd9bd3",
+    "callers": [
+      "supabase/functions/_shared/news-provider.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "review_campaign_outreach",
+    "signature": "review_campaign_outreach(uuid,text,text,text,text,text)",
+    "identity_arguments": "p_id uuid, p_decision text, p_subject text, p_body text, p_notes text, p_actor text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "8814f6575bc830e68a956f7890b33338",
+    "callers": [
+      "src/app/office/(private)/campaigns/sales-actions.js",
+      "src/lib/server/office/outreach.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "sales_provider_readiness",
+    "signature": "sales_provider_readiness()",
+    "identity_arguments": "",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "14d41011f149c93ca08d6f0206d9d8cf",
+    "callers": [
+      "src/app/office/(private)/campaigns/page.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "save_eddie_campaign_settings",
+    "signature": "save_eddie_campaign_settings(uuid,integer,jsonb,text)",
+    "identity_arguments": "p_id uuid, p_version integer, p_settings jsonb, p_actor text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "b67e75e71a84c2ff0ea940851b197908",
+    "callers": [
+      "src/app/office/(private)/campaigns/sales-actions.js",
+      "src/lib/server/office/sales-workspace.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "save_eddie_personalized_draft",
+    "signature": "save_eddie_personalized_draft(uuid,uuid,integer,text,text,uuid,text,text)",
+    "identity_arguments": "p_campaign_id uuid, p_prospect_id uuid, p_version integer, p_subject text, p_body text, p_signal_id uuid, p_fingerprint text, p_actor text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "fed7fd9fcc380c924cc5f4142a13c796",
+    "callers": [
+      "src/app/office/(private)/campaigns/sales-actions.js",
+      "src/lib/server/office/sales-workspace.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "save_organic_review_draft",
+    "signature": "save_organic_review_draft(uuid,text,text)",
+    "identity_arguments": "p_opportunity_id uuid, p_body_text text, p_tracked_url text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "bf9fe8c527919ae3208a0ceb17515b94",
+    "callers": [
+      "src/lib/server/office/organic.js",
+      "supabase/functions/collect-organic-opportunities/handler.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "score_event_lead",
+    "signature": "score_event_lead(uuid)",
+    "identity_arguments": "p_lead_id uuid",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "00f782c8707950156578d99cef25459b",
+    "callers": [
+      "src/lib/server/office/growth-actions.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "score_prospect",
+    "signature": "score_prospect(uuid)",
+    "identity_arguments": "p_prospect_id uuid",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "10b9d625593f8972728f154d5c4710d2",
+    "callers": [
+      "supabase/functions/process-phase3-pipeline/index.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "set_campaign_research",
+    "signature": "set_campaign_research(uuid,boolean,text)",
+    "identity_arguments": "p_campaign_id uuid, p_enabled boolean, p_actor text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "8d6726315484be44dd82e672a6c1cedd",
+    "callers": [
+      "src/app/office/(private)/campaigns/actions.js",
+      "src/lib/server/office/sales-workspace.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "settle_marketing_email_attempt",
+    "signature": "settle_marketing_email_attempt(uuid,text,timestamp with time zone,boolean,text)",
+    "identity_arguments": "p_attempt_id uuid, p_provider_message_id text, p_accepted_at timestamp with time zone, p_reserved boolean, p_error text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "a34efca70d3fd0a4d72e3b0c18116b2e",
+    "callers": [
+      "supabase/functions/_shared/marketing-delivery.ts",
+      "supabase/functions/_shared/marketing-delivery.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "sign_off_final_production_certification",
+    "signature": "sign_off_final_production_certification(uuid,text)",
+    "identity_arguments": "p_certification_id uuid, p_actor text",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "25ff3e1ca51a1f9cee141397c127ad6f",
+    "callers": [
+      "src/lib/server/office/certification.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "sync_inbound_lead",
+    "signature": "sync_inbound_lead(uuid)",
+    "identity_arguments": "p_lead_id uuid",
+    "returns": "uuid",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "8403379e178bbf92c6fa2af913726cd3",
+    "callers": [
+      "supabase/functions/notify-new-lead/handler.ts"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "transition_b2b_launch",
+    "signature": "transition_b2b_launch(text,text,text,integer)",
+    "identity_arguments": "p_action text, p_actor text, p_reason text, p_daily_cap integer",
+    "returns": "jsonb",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "76ca125e03e4a234608df33723ab4da2",
+    "callers": [
+      "src/lib/server/office/launch.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "try_claim_magic_link_send",
+    "signature": "try_claim_magic_link_send(text)",
+    "identity_arguments": "p_email text",
+    "returns": "boolean",
+    "security_definer": false,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "72cdf8401516a5d43b237194f0faf9c9",
+    "callers": [
+      "src/lib/server/office/authentication.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  },
+  {
+    "schema": "public",
+    "name": "website_advertising_safety_readiness",
+    "signature": "website_advertising_safety_readiness()",
+    "identity_arguments": "",
+    "returns": "jsonb",
+    "security_definer": true,
+    "proconfig": [
+      "search_path=\"\""
+    ],
+    "owner": "postgres",
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_exec": true,
+    "body_hash": "b6716cb548507897330c7097da0d7872",
+    "callers": [
+      "src/lib/server/office/advertising-controls.js"
+    ],
+    "review": "Closed direct RPC execution boundary tested; service business-body correctness not newly certified."
+  }
+]

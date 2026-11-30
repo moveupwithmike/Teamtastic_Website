@@ -1,0 +1,530 @@
+[
+  {
+    "signature": "actual permitted service get_daily_action_queue read",
+    "anon_blocked": null,
+    "authenticated_blocked": null,
+    "service_allowed": true
+  },
+  {
+    "signature": "advance_campaign_research(text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "apply_post_call_outcome(uuid,text,text,numeric,text,text,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "automation.collect_production_incidents()",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "automation.escalate_holiday_sla()",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "automation.lead_has_paid_hosted_event(uuid)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "automation.observe_final_production_certifications()",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "automation.prepare_audience_snapshot(date)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "automation.prepare_daily_growth_agenda(date)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "automation.prepare_distribution_queue(date)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "automation.prepare_growth_brief(date)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "automation.prepare_growth_experiment_queue()",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "automation.queue_approved_apollo_search(uuid,uuid,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "automation.queue_closed_lost_reactivations()",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "automation.record_warm_relationship_signal(uuid,text,text,text,timestamp with time zone,uuid,uuid,text,numeric,jsonb,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "automation.refresh_social_measurement(date)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "automation.score_prospect(uuid)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "automation.try_claim_magic_link_send(text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "begin_apollo_provider_attempt(uuid,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "begin_marketing_email_attempt(text,text,uuid,text,jsonb)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "check_event_capacity(timestamp with time zone,timestamp with time zone,uuid,uuid)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "check_outbound_deliverability()",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "claim_campaign_outreach()",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "collect_production_incidents()",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "complete_growth_experiment(uuid,text,text,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "defer_website_news_requests(timestamp with time zone)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "escalate_holiday_sla()",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "expire_event_capacity_holds()",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "fail_apollo_provider_attempt(uuid,text,boolean)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "fail_booking_hold(uuid,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "finalize_apollo_provider_result(uuid)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "finalize_marketing_email_attempt(uuid)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "finalize_proposal_send(uuid,text,text,text,text,timestamp with time zone,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "finalize_sales_response_send(uuid,text,text,text,text,timestamp with time zone,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "finish_apollo_followon(uuid)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "get_campaign_launch_checks(uuid)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "get_daily_action_queue()",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "get_eddie_campaign_results(uuid)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "get_eddie_sales_workspace(uuid)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "get_first_party_funnel_summary(integer)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "get_lead_score_performance(integer)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "get_lead_source_roi(integer)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "get_live_sales_totals()",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "get_search_page_outcomes(integer)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "hold_booking_slot(text,text,text,text,text,timestamp with time zone,uuid,text,jsonb,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "lead_has_paid_hosted_event(uuid)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "lead_nurture_stop_reason(uuid)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "normalize_campaign_value(text,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "observe_final_production_certifications()",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "organic_drafts_needing_recovery(uuid,integer,integer)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "prepare_audience_snapshot(date)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "prepare_daily_growth_agenda(date)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "prepare_distribution_queue(date)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "prepare_growth_brief(date)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "prepare_growth_experiment_queue()",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "process_paid_conversion(uuid)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "process_synthetic_paid_conversion(uuid)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "queue_approved_apollo_search(uuid,uuid,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "queue_closed_lost_reactivations()",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "queue_sales_provider_check()",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "reconcile_checkout_payment(text,text,uuid,text,integer,text,text,uuid,text,text,timestamp with time zone,boolean)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "reconcile_stripe_refund(text,text,text,integer,text,text,text,text,timestamp with time zone,timestamp with time zone,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "record_apollo_provider_result(uuid,jsonb)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "record_eddie_event_signal(uuid,uuid,text,text,text,text,timestamp with time zone,timestamp with time zone,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "record_email_delivery_evidence(text,text,text,text,text,text,jsonb)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "record_email_send_result(text,boolean)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "record_final_certification_attestation(uuid,text,boolean,text,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "record_growth_experiment_transition(uuid,text,text,text,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "record_hosted_event_cancellation(uuid,text,text,boolean,integer,integer)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "record_warm_relationship_signal(uuid,text,text,text,timestamp with time zone,uuid,uuid,text,numeric,jsonb,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "refresh_event_lead_scores(integer)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "refresh_social_measurement(date)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "reserve_email_send(text,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "reserve_website_news_request(boolean)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "review_campaign_outreach(uuid,text,text,text,text,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "sales_provider_readiness()",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "save_eddie_campaign_settings(uuid,integer,jsonb,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "save_eddie_personalized_draft(uuid,uuid,integer,text,text,uuid,text,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "save_organic_review_draft(uuid,text,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "score_event_lead(uuid)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "score_prospect(uuid)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "set_campaign_research(uuid,boolean,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "settle_marketing_email_attempt(uuid,text,timestamp with time zone,boolean,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "sign_off_final_production_certification(uuid,text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "sync_inbound_lead(uuid)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "transition_b2b_launch(text,text,text,integer)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "try_claim_magic_link_send(text)",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  },
+  {
+    "signature": "website_advertising_safety_readiness()",
+    "anon_blocked": true,
+    "authenticated_blocked": true,
+    "service_allowed": true
+  }
+]

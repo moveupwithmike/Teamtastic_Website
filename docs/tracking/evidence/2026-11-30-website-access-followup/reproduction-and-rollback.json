@@ -1,0 +1,482 @@
+{
+  "baseline_website": [
+    {
+      "passed": true,
+      "test": "active administrator can decline without changing event"
+    },
+    {
+      "passed": true,
+      "test": "anonymous administrator booking resolver boundary checked"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client delegated summary boundary checked"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client direct client row boundary checked"
+    },
+    {
+      "passed": true,
+      "test": "attendee creator attribution checked"
+    },
+    {
+      "passed": true,
+      "test": "attendee foreign event reassignment blocked"
+    },
+    {
+      "passed": true,
+      "test": "booking-change forged approved weakness reproduced"
+    },
+    {
+      "passed": true,
+      "test": "booking-change forged declined weakness reproduced"
+    },
+    {
+      "passed": true,
+      "test": "booking-change forged resolver fields checked"
+    },
+    {
+      "passed": true,
+      "test": "foreign event booking change blocked"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership delegated summary boundary checked"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership direct client row boundary checked"
+    },
+    {
+      "passed": true,
+      "test": "own attendee create and edit allowed"
+    },
+    {
+      "passed": true,
+      "test": "own delegated portal summary allowed"
+    },
+    {
+      "passed": true,
+      "test": "own feedback summary read allowed"
+    },
+    {
+      "passed": true,
+      "test": "own package create and edit allowed"
+    },
+    {
+      "passed": true,
+      "test": "own pending booking-change request allowed"
+    },
+    {
+      "passed": true,
+      "test": "own recap reaches completed-event validation without running game"
+    },
+    {
+      "passed": true,
+      "test": "package creator attribution checked"
+    },
+    {
+      "passed": true,
+      "test": "package foreign event reference checked"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session direct client row boundary checked"
+    }
+  ],
+  "baseline_commercial": [
+    {
+      "passed": true,
+      "test": "active_admin: conversion deal read checked"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: create client contact authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: finalize request conversion authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: merge clients authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: preview merge authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: resolve client authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: sale event handoff authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: conversion deal read checked"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: create client contact authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: finalize request conversion authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: merge clients authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: preview merge authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: resolve client authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: sale event handoff authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: conversion deal read checked"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: create client contact authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: finalize request conversion authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: merge clients authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: preview merge authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: resolve client authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: sale event handoff authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: conversion deal read checked"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: create client contact authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: finalize request conversion authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: merge clients authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: preview merge authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: resolve client authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: sale event handoff authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: conversion deal read checked"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: create client contact authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: finalize request conversion authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: merge clients authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: preview merge authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: resolve client authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: sale event handoff authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "service client resolution retains authority; input validation only"
+    },
+    {
+      "passed": true,
+      "test": "service client/contact creation retains authority; input validation only"
+    },
+    {
+      "passed": true,
+      "test": "service commercial handoff retains authority; input validation only"
+    }
+  ],
+  "rollback_website": [
+    {
+      "passed": true,
+      "test": "active administrator can decline without changing event"
+    },
+    {
+      "passed": true,
+      "test": "anonymous administrator booking resolver boundary checked"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client delegated summary boundary checked"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client direct client row boundary checked"
+    },
+    {
+      "passed": true,
+      "test": "attendee creator attribution checked"
+    },
+    {
+      "passed": true,
+      "test": "attendee foreign event reassignment blocked"
+    },
+    {
+      "passed": true,
+      "test": "booking-change forged approved weakness reproduced"
+    },
+    {
+      "passed": true,
+      "test": "booking-change forged declined weakness reproduced"
+    },
+    {
+      "passed": true,
+      "test": "booking-change forged resolver fields checked"
+    },
+    {
+      "passed": true,
+      "test": "foreign event booking change blocked"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership delegated summary boundary checked"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership direct client row boundary checked"
+    },
+    {
+      "passed": true,
+      "test": "own attendee create and edit allowed"
+    },
+    {
+      "passed": true,
+      "test": "own delegated portal summary allowed"
+    },
+    {
+      "passed": true,
+      "test": "own feedback summary read allowed"
+    },
+    {
+      "passed": true,
+      "test": "own package create and edit allowed"
+    },
+    {
+      "passed": true,
+      "test": "own pending booking-change request allowed"
+    },
+    {
+      "passed": true,
+      "test": "own recap reaches completed-event validation without running game"
+    },
+    {
+      "passed": true,
+      "test": "package creator attribution checked"
+    },
+    {
+      "passed": true,
+      "test": "package foreign event reference checked"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session direct client row boundary checked"
+    }
+  ],
+  "rollback_commercial": [
+    {
+      "passed": true,
+      "test": "active_admin: conversion deal read checked"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: create client contact authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: finalize request conversion authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: merge clients authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: preview merge authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: resolve client authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: sale event handoff authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: conversion deal read checked"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: create client contact authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: finalize request conversion authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: merge clients authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: preview merge authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: resolve client authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: sale event handoff authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: conversion deal read checked"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: create client contact authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: finalize request conversion authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: merge clients authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: preview merge authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: resolve client authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: sale event handoff authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: conversion deal read checked"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: create client contact authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: finalize request conversion authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: merge clients authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: preview merge authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: resolve client authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: sale event handoff authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: conversion deal read checked"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: create client contact authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: finalize request conversion authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: merge clients authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: preview merge authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: resolve client authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: sale event handoff authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "service client resolution retains authority; input validation only"
+    },
+    {
+      "passed": true,
+      "test": "service client/contact creation retains authority; input validation only"
+    },
+    {
+      "passed": true,
+      "test": "service commercial handoff retains authority; input validation only"
+    }
+  ]
+}

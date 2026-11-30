@@ -1,0 +1,407 @@
+{
+  "policies": [
+    {
+      "table": "event_experience_proposals",
+      "policy": "Admins manage experience proposals",
+      "command": "ALL",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "((EXISTS ( SELECT 1\n   FROM users u\n  WHERE ((u.id = ( SELECT auth.uid() AS uid)) AND (u.role = 'admin'::text)))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": "((EXISTS ( SELECT 1\n   FROM users u\n  WHERE ((u.id = ( SELECT auth.uid() AS uid)) AND (u.role = 'admin'::text)))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+    },
+    {
+      "table": "event_experience_proposals",
+      "policy": "Client contacts read their experience proposals",
+      "command": "SELECT",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "((EXISTS ( SELECT 1\n   FROM (events e\n     JOIN client_contacts cc ON ((cc.client_id = e.client_id)))\n  WHERE ((e.id = event_experience_proposals.event_id) AND (cc.user_id = ( SELECT auth.uid() AS uid))))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": null
+    },
+    {
+      "table": "booking_change_requests",
+      "policy": "Admins manage booking change requests",
+      "command": "ALL",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "(private.has_backoffice_role(ARRAY['admin'::text]) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": "(private.has_backoffice_role(ARRAY['admin'::text]) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+    },
+    {
+      "table": "booking_change_requests",
+      "policy": "Client contacts view their booking change requests",
+      "command": "SELECT",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.client_id = booking_change_requests.client_id) AND (cc.user_id = ( SELECT auth.uid() AS uid))))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": null
+    },
+    {
+      "table": "booking_change_requests",
+      "policy": "Client organizers create booking change requests",
+      "command": "INSERT",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": null,
+      "installed_check": "((EXISTS ( SELECT 1\n   FROM (client_contacts cc\n     JOIN events e ON ((e.id = booking_change_requests.event_id)))\n  WHERE ((cc.id = booking_change_requests.requested_by_contact_id) AND (cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.client_id = booking_change_requests.client_id) AND (e.client_id = booking_change_requests.client_id) AND (cc.portal_role = ANY (ARRAY['client_admin'::text, 'organizer'::text]))))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed) AND (status = 'pending'::text) AND (resolved_at IS NULL) AND (resolved_by IS NULL))"
+    },
+    {
+      "table": "client_saved_event_packages",
+      "policy": "Admins manage saved event packages",
+      "command": "ALL",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "(private.has_backoffice_role(ARRAY['admin'::text]) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": "(private.has_backoffice_role(ARRAY['admin'::text]) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+    },
+    {
+      "table": "client_saved_event_packages",
+      "policy": "Client contacts view their saved event packages",
+      "command": "SELECT",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.client_id = client_saved_event_packages.client_id)))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": null
+    },
+    {
+      "table": "client_saved_event_packages",
+      "policy": "Client organizers create saved event packages",
+      "command": "INSERT",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": null,
+      "installed_check": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.id = client_saved_event_packages.created_by_contact_id) AND (cc.client_id = client_saved_event_packages.client_id) AND (cc.portal_role = ANY (ARRAY['client_admin'::text, 'organizer'::text]))))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed) AND ((source_event_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM events e\n  WHERE ((e.id = client_saved_event_packages.source_event_id) AND (e.client_id = client_saved_event_packages.client_id))))))"
+    },
+    {
+      "table": "client_saved_event_packages",
+      "policy": "Client organizers delete saved event packages",
+      "command": "DELETE",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.client_id = client_saved_event_packages.client_id) AND (cc.portal_role = ANY (ARRAY['client_admin'::text, 'organizer'::text]))))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": null
+    },
+    {
+      "table": "client_saved_event_packages",
+      "policy": "Client organizers update saved event packages",
+      "command": "UPDATE",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.client_id = client_saved_event_packages.client_id) AND (cc.portal_role = ANY (ARRAY['client_admin'::text, 'organizer'::text]))))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.client_id = client_saved_event_packages.client_id) AND (cc.portal_role = ANY (ARRAY['client_admin'::text, 'organizer'::text]))))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed) AND ((source_event_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM events e\n  WHERE ((e.id = client_saved_event_packages.source_event_id) AND (e.client_id = client_saved_event_packages.client_id))))))"
+    },
+    {
+      "table": "event_attendees",
+      "policy": "Admins manage event attendees",
+      "command": "ALL",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "(private.has_backoffice_role(ARRAY['admin'::text]) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": "(private.has_backoffice_role(ARRAY['admin'::text]) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+    },
+    {
+      "table": "event_attendees",
+      "policy": "Client contacts view their event attendees",
+      "command": "SELECT",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "((EXISTS ( SELECT 1\n   FROM (client_contacts cc\n     JOIN events e ON ((e.id = event_attendees.event_id)))\n  WHERE ((cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.client_id = event_attendees.client_id) AND (e.client_id = event_attendees.client_id)))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": null
+    },
+    {
+      "table": "event_attendees",
+      "policy": "Client organizers create event attendees",
+      "command": "INSERT",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": null,
+      "installed_check": "((EXISTS ( SELECT 1\n   FROM (client_contacts cc\n     JOIN events e ON ((e.id = event_attendees.event_id)))\n  WHERE ((cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.id = event_attendees.created_by_contact_id) AND (cc.client_id = event_attendees.client_id) AND (cc.portal_role = ANY (ARRAY['client_admin'::text, 'organizer'::text])) AND (e.client_id = event_attendees.client_id)))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+    },
+    {
+      "table": "event_attendees",
+      "policy": "Client organizers delete event attendees",
+      "command": "DELETE",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.client_id = event_attendees.client_id) AND (cc.portal_role = ANY (ARRAY['client_admin'::text, 'organizer'::text]))))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": null
+    },
+    {
+      "table": "event_attendees",
+      "policy": "Client organizers update event attendees",
+      "command": "UPDATE",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.client_id = event_attendees.client_id) AND (cc.portal_role = ANY (ARRAY['client_admin'::text, 'organizer'::text]))))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": "((EXISTS ( SELECT 1\n   FROM (client_contacts cc\n     JOIN events e ON ((e.id = event_attendees.event_id)))\n  WHERE ((cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.client_id = event_attendees.client_id) AND (cc.portal_role = ANY (ARRAY['client_admin'::text, 'organizer'::text])) AND (e.client_id = event_attendees.client_id)))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+    },
+    {
+      "table": "event_feedback",
+      "policy": "Admins can read event feedback",
+      "command": "SELECT",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "(private.has_backoffice_role(ARRAY['admin'::text]) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": null
+    },
+    {
+      "table": "event_requests",
+      "policy": "Admins manage event requests",
+      "command": "ALL",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "(private.has_backoffice_role(ARRAY['admin'::text]) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": "(private.has_backoffice_role(ARRAY['admin'::text]) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+    },
+    {
+      "table": "event_requests",
+      "policy": "Client contacts can create event requests for their client",
+      "command": "INSERT",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": null,
+      "installed_check": "((COALESCE(((auth.jwt() ->> 'is_anonymous'::text))::boolean, false) IS FALSE) AND (status = 'pending'::text) AND (converted_event_id IS NULL) AND (deal_id IS NULL) AND (EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.client_id = event_requests.client_id) AND (cc.user_id = ( SELECT auth.uid() AS uid)) AND ((event_requests.requested_by_contact_id IS NULL) OR (event_requests.requested_by_contact_id = cc.id))))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+    },
+    {
+      "table": "event_requests",
+      "policy": "Client contacts can view their own event requests",
+      "command": "SELECT",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.client_id = event_requests.client_id) AND (cc.user_id = ( SELECT auth.uid() AS uid))))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": null
+    },
+    {
+      "table": "client_contacts",
+      "policy": "Admins manage client contacts",
+      "command": "ALL",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "(private.has_backoffice_role(ARRAY['admin'::text]) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": "(private.has_backoffice_role(ARRAY['admin'::text]) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+    },
+    {
+      "table": "client_contacts",
+      "policy": "Client contacts can read themselves",
+      "command": "SELECT",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "((( SELECT auth.uid() AS uid) = user_id) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": null
+    },
+    {
+      "table": "client_contacts",
+      "policy": "Client contacts can update their own contact row",
+      "command": "UPDATE",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "((( SELECT auth.uid() AS uid) = user_id) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": "((( SELECT auth.uid() AS uid) = user_id) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+    },
+    {
+      "table": "event_communications",
+      "policy": "Admins manage event communications",
+      "command": "ALL",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "((EXISTS ( SELECT 1\n   FROM users u\n  WHERE ((u.id = ( SELECT auth.uid() AS uid)) AND (u.role = 'admin'::text)))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": "((EXISTS ( SELECT 1\n   FROM users u\n  WHERE ((u.id = ( SELECT auth.uid() AS uid)) AND (u.role = 'admin'::text)))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+    },
+    {
+      "table": "event_communications",
+      "policy": "Client contacts view event communications",
+      "command": "SELECT",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.client_id = event_communications.client_id)))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": null
+    },
+    {
+      "table": "event_communications",
+      "policy": "Client organizers cancel scheduled communications",
+      "command": "UPDATE",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "((status = 'scheduled'::text) AND (EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.client_id = event_communications.client_id) AND (cc.portal_role = ANY (ARRAY['client_admin'::text, 'organizer'::text]))))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": "((status = 'cancelled'::text) AND (EXISTS ( SELECT 1\n   FROM (client_contacts cc\n     JOIN events e ON ((e.id = event_communications.event_id)))\n  WHERE ((cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.client_id = event_communications.client_id) AND (cc.portal_role = ANY (ARRAY['client_admin'::text, 'organizer'::text])) AND (e.client_id = event_communications.client_id)))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+    },
+    {
+      "table": "event_communications",
+      "policy": "Client organizers schedule event communications",
+      "command": "INSERT",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": null,
+      "installed_check": "((EXISTS ( SELECT 1\n   FROM (client_contacts cc\n     JOIN events e ON ((e.id = event_communications.event_id)))\n  WHERE ((cc.id = event_communications.created_by_contact_id) AND (cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.client_id = event_communications.client_id) AND (cc.portal_role = ANY (ARRAY['client_admin'::text, 'organizer'::text])) AND (e.client_id = event_communications.client_id) AND (NOT (EXISTS ( SELECT 1\n           FROM unnest(event_communications.recipients) recipient(recipient)\n          WHERE (NOT (EXISTS ( SELECT 1\n                   FROM event_attendees ea\n                  WHERE ((ea.event_id = event_communications.event_id) AND (lower(ea.email) = lower(recipient.recipient)))))))))))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+    },
+    {
+      "table": "clients",
+      "policy": "Allow admin manage clients",
+      "command": "ALL",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "(private.has_backoffice_role(ARRAY['admin'::text]) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": "(private.has_backoffice_role(ARRAY['admin'::text]) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+    },
+    {
+      "table": "clients",
+      "policy": "Client admins can update their own client",
+      "command": "UPDATE",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.client_id = clients.id) AND (cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.portal_role = 'client_admin'::text)))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.client_id = clients.id) AND (cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.portal_role = 'client_admin'::text)))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+    },
+    {
+      "table": "clients",
+      "policy": "Client contacts can read their client",
+      "command": "SELECT",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.client_id = clients.id) AND (cc.user_id = ( SELECT auth.uid() AS uid))))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": null
+    },
+    {
+      "table": "events",
+      "policy": "Client contacts can read their events",
+      "command": "SELECT",
+      "roles": [
+        "authenticated"
+      ],
+      "installed_using": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.client_id = events.client_id) AND (cc.user_id = ( SELECT auth.uid() AS uid))))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+      "installed_check": null
+    }
+  ],
+  "functions": [
+    {
+      "signature": "private.claim_client_portal_contact_impl()",
+      "change": "Identity/session entry guard only; business body preserved",
+      "definition_md5": "34a262119c08d8cf6ccebfd2b5ef5515"
+    },
+    {
+      "signature": "private.client_portal_summary()",
+      "change": "Identity/session entry guard only; business body preserved",
+      "definition_md5": "7542f8f2eb42243ff7c9d0ab500f85a1"
+    },
+    {
+      "signature": "private.get_client_portal_proposals()",
+      "change": "Identity/session entry guard only; business body preserved",
+      "definition_md5": "a26ae0b30eca687599dc63c9b21ff07a"
+    },
+    {
+      "signature": "private.resolve_booking_change_request(uuid,text)",
+      "change": "Identity/session entry guard only; business body preserved",
+      "definition_md5": "b86d27a1537027eac6f264dab04840a8"
+    },
+    {
+      "signature": "list_client_recommendation_templates(integer)",
+      "change": "Identity/session entry guard only; business body preserved",
+      "definition_md5": "e33f5f169918cfd75f000c4b9cd510d8"
+    },
+    {
+      "signature": "duplicate_client_event(uuid,text,timestamp with time zone)",
+      "change": "Identity/session entry guard only; business body preserved",
+      "definition_md5": "12c0769f20040666678bbce84a6a9bc3"
+    },
+    {
+      "signature": "get_client_event_recap(uuid)",
+      "change": "Identity/session entry guard only; business body preserved",
+      "definition_md5": "65e441efcc03d7c2957eb7a50d0639fa"
+    },
+    {
+      "signature": "get_client_event_feedback_summaries(uuid[])",
+      "change": "Identity/session entry guard only; business body preserved",
+      "definition_md5": "90dc8234193f61379e5ceba939dcddf5"
+    },
+    {
+      "signature": "respond_to_experience_proposal(uuid,text,text)",
+      "change": "Identity/session entry guard only; business body preserved",
+      "definition_md5": "035e95f839a26e9011e19af7914d3615"
+    },
+    {
+      "signature": "private.finalize_event_request_conversion(uuid,uuid,timestamp with time zone)",
+      "change": "Session authority guard only; service-role contract and business body preserved",
+      "definition_md5": "9c4a4d91323bb5b7f84b836d5c08f5b4",
+      "grants_unchanged": true
+    },
+    {
+      "signature": "private.get_lead_conversion_deals(uuid)",
+      "change": "Session authority guard only; service-role contract and business body preserved",
+      "definition_md5": "47e820be5d18a6ec875a7a8e16ef0bb8",
+      "grants_unchanged": true
+    },
+    {
+      "signature": "merge_clients(uuid,uuid,text)",
+      "change": "Session authority guard only; service-role contract and business body preserved",
+      "definition_md5": "dd63d85e16d5afaab34152225aa39d5a",
+      "grants_unchanged": true
+    },
+    {
+      "signature": "preview_client_merge(uuid,uuid)",
+      "change": "Session authority guard only; service-role contract and business body preserved",
+      "definition_md5": "b64b2a5c2aafd2f51322b8aa852b24b4",
+      "grants_unchanged": true
+    },
+    {
+      "signature": "create_or_resolve_client(text,text,text,text,text,text,uuid,uuid,text,text,text,text,text,boolean,text,boolean)",
+      "change": "Session authority guard only; service-role contract and business body preserved",
+      "definition_md5": "65cbf236a9c863eb338f9c073a539c3c",
+      "grants_unchanged": true
+    },
+    {
+      "signature": "create_client_with_admin_contact(jsonb,jsonb)",
+      "change": "Session authority guard only; service-role contract and business body preserved",
+      "definition_md5": "f07dc4e51df3e23d9042188f088a4054",
+      "grants_unchanged": true
+    },
+    {
+      "signature": "create_commercial_handoff(uuid,text,jsonb,text,integer,timestamp with time zone,text,text,text,boolean,text,integer)",
+      "change": "Session authority guard only; service-role contract and business body preserved",
+      "definition_md5": "d9599afb1e16ff46833a4f57eaf7214c",
+      "grants_unchanged": true
+    }
+  ],
+  "excluded_shared_event_policy": [
+    {
+      "cmd": "ALL",
+      "permissive": "PERMISSIVE",
+      "policyname": "Admins can manage events",
+      "qual": "(EXISTS ( SELECT 1\n   FROM users u\n  WHERE ((u.id = ( SELECT auth.uid() AS uid)) AND (u.role = 'admin'::text))))",
+      "roles": [
+        "authenticated"
+      ],
+      "schemaname": "public",
+      "tablename": "events",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM users u\n  WHERE ((u.id = ( SELECT auth.uid() AS uid)) AND (u.role = 'admin'::text))))"
+    }
+  ]
+}
