@@ -1,7 +1,7 @@
 import { handleSignalCollection } from '../functions/collect-phase3-signals/handler.ts';
 function assert(value:unknown,message:string):asserts value{if(!value)throw Error(message);}
-export async function newsSignalFixture(){
- const company={id:crypto.randomUUID(),name:'EDDY QA Signal Company',metadata:{synthetic_test:true}},sourceId=crypto.randomUUID(),runId=crypto.randomUUID();
+export async function newsSignalFixture(companyName="EDDY QA Signal Company"){
+ const company={id:crypto.randomUUID(),name:companyName,metadata:{synthetic_test:true}},sourceId=crypto.randomUUID(),runId=crypto.randomUUID();
  const signals:any[]=[];const fingerprints=new Set<string>();let companyCheckpoint:any;let fetched=0;
  const db={rpc:async()=>({data:{allowed:true},error:null}),from(table:string){let write:any;const q:any={};for(const method of ['select','eq','in','or','order','limit','single','maybeSingle'])q[method]=()=>q;for(const method of ['insert','update','upsert'])q[method]=(value:any)=>{write={method,value};return q;};
  q.then=(done:any)=>{let data:any={id:'saved'};
@@ -27,4 +27,4 @@ export async function newsSignalFixture(){
  return {company,sourceId,runId,signals,companyCheckpoint,result};
 }
 Deno.test('successful news capture maps relevant company/event evidence and deduplicates syndicated stories',async()=>{await newsSignalFixture();});
-if(import.meta.main){if(!Deno.args[0])throw Error('Provide a QA fixture output path');await Deno.writeTextFile(Deno.args[0],JSON.stringify(await newsSignalFixture(),null,2)+'\n');console.log('Synthetic news fixture prepared; no live provider request.');}
+if(import.meta.main){if(!Deno.args[0])throw Error('Provide a QA fixture output path');await Deno.writeTextFile(Deno.args[0],JSON.stringify(await newsSignalFixture(Deno.args[1]),null,2)+'\n');console.log('Synthetic news fixture prepared; no live provider request.');}

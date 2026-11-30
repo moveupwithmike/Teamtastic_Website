@@ -1,0 +1,190 @@
+[
+  {
+    "test": "persistent controls are Off before test",
+    "passed": true,
+    "detail": {}
+  },
+  {
+    "test": "mapped company/event evidence saves once",
+    "passed": true,
+    "detail": {}
+  },
+  {
+    "test": "public event news stays unreviewed company activity",
+    "passed": true,
+    "detail": {}
+  },
+  {
+    "test": "bounded captured contact survives replay without invention",
+    "passed": true,
+    "detail": {}
+  },
+  {
+    "test": "enrichment links one normalized work contact to the news company",
+    "passed": true,
+    "detail": {}
+  },
+  {
+    "test": "company domain normalization avoids a duplicate company",
+    "passed": true,
+    "detail": {}
+  },
+  {
+    "test": "research contact is not promoted to production",
+    "passed": true,
+    "detail": {}
+  },
+  {
+    "test": "expired news contributes no score",
+    "passed": true,
+    "detail": {
+      "score": 45,
+      "scored": true,
+      "reasons": [
+        {
+          "points": 30,
+          "component": "company_fit"
+        },
+        {
+          "points": 15,
+          "component": "role_fit"
+        },
+        {
+          "points": 0,
+          "component": "signal_fit",
+          "strongest_signal": 0
+        },
+        {
+          "points": 0,
+          "component": "intent_fit"
+        }
+      ],
+      "role_fit": 15,
+      "intent_fit": 0,
+      "signal_fit": 0,
+      "company_fit": 30,
+      "scoring_version": "phase3-v1",
+      "qualification_threshold": 50
+    }
+  },
+  {
+    "test": "fresh news raises fit score without inventing buyer intent",
+    "passed": true,
+    "detail": {
+      "score": 69,
+      "scored": true,
+      "reasons": [
+        {
+          "points": 30,
+          "component": "company_fit"
+        },
+        {
+          "points": 15,
+          "component": "role_fit"
+        },
+        {
+          "points": 24,
+          "component": "signal_fit",
+          "strongest_signal": 0.8
+        },
+        {
+          "points": 0,
+          "component": "intent_fit"
+        }
+      ],
+      "role_fit": 15,
+      "intent_fit": 0,
+      "signal_fit": 24,
+      "company_fit": 30,
+      "scoring_version": "phase3-v1",
+      "qualification_threshold": 50
+    }
+  },
+  {
+    "test": "score history agrees with saved contact score",
+    "passed": true,
+    "detail": {}
+  },
+  {
+    "test": "scoring also honors email-level opt-out",
+    "passed": true,
+    "detail": {}
+  },
+  {
+    "test": "manual warm record blocks suppressed",
+    "passed": true,
+    "detail": {
+      "reason": "suppressed_or_ineligible_prospect",
+      "recorded": false,
+      "send_enabled": false
+    }
+  },
+  {
+    "test": "manual warm record blocks not_interested",
+    "passed": true,
+    "detail": {
+      "reason": "suppressed_or_ineligible_prospect",
+      "recorded": false,
+      "send_enabled": false
+    }
+  },
+  {
+    "test": "manual warm record blocks disqualified",
+    "passed": true,
+    "detail": {
+      "reason": "suppressed_or_ineligible_prospect",
+      "recorded": false,
+      "send_enabled": false
+    }
+  },
+  {
+    "test": "manual warm record blocks suppression-list email",
+    "passed": true,
+    "detail": {
+      "reason": "suppressed_or_ineligible_prospect",
+      "recorded": false,
+      "send_enabled": false
+    }
+  },
+  {
+    "test": "warm queue adds only the eligible QA relationship",
+    "passed": true,
+    "detail": {
+      "queued": 1,
+      "send_enabled": false
+    }
+  },
+  {
+    "test": "queue retry creates no duplicate",
+    "passed": true,
+    "detail": {
+      "queued": 0,
+      "send_enabled": false
+    }
+  },
+  {
+    "test": "warm review is linked once to the captured contact",
+    "passed": true,
+    "detail": {}
+  },
+  {
+    "test": "blocked and recent relationships have no warm tasks",
+    "passed": true,
+    "detail": {}
+  },
+  {
+    "test": "manual replay keeps one additional review task",
+    "passed": true,
+    "detail": {}
+  },
+  {
+    "test": "no mail or outbound activation",
+    "passed": true,
+    "detail": {}
+  },
+  {
+    "test": "service-only warm permissions retained",
+    "passed": true,
+    "detail": {}
+  }
+]

@@ -10,10 +10,11 @@ export default async function WarmSignalsPage({searchParams}){
   const [{data:config,error:configError},{data:signals},{data:prospects}]=await Promise.all([
     db.from("system_config").select("warm_relationship_signals_enabled,closed_lost_reactivation_days").eq("id",true).single(),
     db.from("warm_relationship_signals").select("id,prospect_id,signal_type,evidence,source,source_url,strength,status,observed_at,created_at,prospects(full_name,email,job_title),companies(name)").order("observed_at",{ascending:false}).limit(100),
-    db.from("prospects").select("id,full_name,email,job_title").not("email","is",null).not("status","in",'(suppressed,disqualified)').order("updated_at",{ascending:false}).limit(250),
+    db.from("prospects").select("id,full_name,email,job_title").not("email","is",null).not("status","in",'(suppressed,not_interested,disqualified)').order("updated_at",{ascending:false}).limit(250),
   ]);
   const rows=signals||[],open=rows.filter(x=>x.status==="new");
   const errors={
+    suppressed_or_ineligible_prospect:"This contact is suppressed or not eligible for warm outreach review. No signal or review task was created.",
     settings_saved_queue_failed:"Settings were saved, but closed-lost review tasks could not be queued. Retry the review queue below.",
     settings_saved_queue_paused:"Settings were saved, but the review queue is paused. Refresh the page to see its current setting.",
     queue_failed:"The review queue could not be updated. Try again; existing tasks will not be duplicated.",

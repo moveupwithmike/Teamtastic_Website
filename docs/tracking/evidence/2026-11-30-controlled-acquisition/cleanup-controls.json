@@ -1,0 +1,25 @@
+[
+  {
+    "kind": "cleanup",
+    "data": {
+      "runs": 0,
+      "deals": 0,
+      "signals": 0,
+      "attempts": 0,
+      "campaigns": 0,
+      "companies": 0,
+      "prospects": 0,
+      "candidates": 0,
+      "warm_signals": 0
+    }
+  },
+  {
+    "kind": "controls",
+    "data": {
+      "hash": "2cc9f26418592b7e38f182ea4a0f9510",
+      "warm": false,
+      "outbound": "off",
+      "prospecting": false
+    }
+  }
+]

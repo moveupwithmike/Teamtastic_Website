@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-30",
+  "scope": "Step4 controlled Website acquisition: news, capture, enrichment, scoring and warm queue",
+  "pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/25",
+  "state": "Warm suppression database guard installed; Website copy is included with this release; provider-positive production cycle remains unverified",
+  "database_migration": "20261130200843_protect_warm_queue_suppression",
+  "confirmed_defect": "The shared manual/queued warm-signal recorder accepted suppressed and opted-out contacts and created outreach-review tasks. Two old-code rollback probes reproduced this.",
+  "repair": "Reject suppressed/not-interested/disqualified contacts or any matching suppression-list email before creating signals/tasks. Preserve signature, invoker security, search_path and service-only grants. Website Office explains the rejection and excludes not-interested contacts from its selector.",
+  "function_hashes": {
+    "before": "0b1b41a14acdcc4b85265bb51efebe5b",
+    "after": "4010899ead7518dc08d262cd143ff894",
+    "queue_unchanged": "4b9d7f1c77493e2e8ae6c3f65c179212"
+  },
+  "checks": {
+    "local_focused_workers": 70,
+    "downloaded_deployed_workers": 70,
+    "connected_database": 22,
+    "focused_website": 23,
+    "rollback": "exact original function restored within rehearsal transaction",
+    "local_full_suite": "961/963 passed; two unchanged reporting/footer tests hit 5s time limits, then their 33-test files passed at default timeout when run serially",
+    "release_gate": "full required CI and Vercel build before merge"
+  },
+  "news": {
+    "live_requests": 2,
+    "result": "Both returned HTTP429; second followed expiry of first saved cooldown. Persistent/nonshortening cooldown saves passed. No successful live article retrieval claimed.",
+    "source_enabled": false,
+    "last_saved_retry_at": "2026-11-30T20:35:45.355+00:00"
+  },
+  "provider_scope": {
+    "apollo_real_requests": 0,
+    "paid_credits": 0,
+    "contact_data": "Synthetic masked search and matched work-contact results; no personal email/phone reveal",
+    "api_reference_search": "https://docs.apollo.io/reference/people-api-search",
+    "api_reference_enrichment": "https://docs.apollo.io/reference/bulk-people-enrichment",
+    "live_provider_to_crm_cycle": "Not run; requires separately scoped positive provider input and any credit authorization"
+  },
+  "scoring": {
+    "expired_evidence": 45,
+    "fresh_evidence": 69,
+    "current_qualification_threshold": 50,
+    "confirmed_buyer_intent": 0,
+    "score_history": "matches saved contact score; suppression respected"
+  },
+  "warm_queue": {
+    "eligible_queued": 1,
+    "repeat_queued": 0,
+    "blocked_cases": [
+      "suppressed",
+      "not_interested",
+      "disqualified",
+      "suppression-list email with deliberately stale researching status"
+    ],
+    "manual_replay": "one additional task; no duplicate",
+    "sending": false
+  },
+  "cleanup": {
+    "mode": "Every business fixture rolled back; no durable QA contacts or campaign records created",
+    "independent_counts": {
+      "runs": 0,
+      "deals": 0,
+      "signals": 0,
+      "attempts": 0,
+      "campaigns": 0,
+      "companies": 0,
+      "prospects": 0,
+      "candidates": 0,
+      "warm_signals": 0
+    },
+    "automatic_warm_switch": false,
+    "controls_hash": "2cc9f26418592b7e38f182ea4a0f9510"
+  },
+  "preserved": "Sending, prospecting, research/enrichment/scoring/warm activation, social publishing, Reddit and ad writes/monitor remain Off. No Stripe request or configuration change. Gameplay/game server/Host untouched.",
+  "deployed_source_limit": "All three live handlers and their used campaign/recovery/news/event helpers match local. Bundles retain an older unused authorizeServiceRole helper; 70 tests use the downloaded copies. No worker redeployment required.",
+  "remaining": [
+    "GDELT access remains rate-limited; keep research paused and resolve provider availability before enabling collection",
+    "Fresh positive live Apollo capture/enrichment cycle was not run; paid lookups remain deferred",
+    "Automatic acquisition and a fresh owner browser submission remain unverified while modules stay Off"
+  ]
+}
