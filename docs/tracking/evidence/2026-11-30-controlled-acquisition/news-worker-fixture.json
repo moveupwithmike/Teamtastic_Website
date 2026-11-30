@@ -1,0 +1,65 @@
+{
+  "company": {
+    "id": "807ddf1c-336d-4edd-9ebb-4b56d4accc67",
+    "name": "EDDY QA Capture Company",
+    "metadata": {
+      "synthetic_test": true
+    }
+  },
+  "sourceId": "ce1396b4-bda5-4a53-967f-63d64968df6e",
+  "runId": "8709c492-3cd3-4609-9b80-bba59feaa446",
+  "signals": [
+    {
+      "company_id": "807ddf1c-336d-4edd-9ebb-4b56d4accc67",
+      "signal_type": "office_expansion",
+      "source_url": "https://news.example.invalid/office",
+      "observed_at": "2026-11-30T20:06:26.675Z",
+      "expires_at": "2026-12-30T20:06:26.710Z",
+      "strength": 0.8,
+      "evidence": "EDDY QA Capture Company opens new office",
+      "raw_data": {
+        "provider": "gdelt",
+        "language": "English",
+        "query_company": "EDDY QA Capture Company"
+      },
+      "fingerprint": "d3d7192dc5196deaa38719c956fa5054bcbe2d3cffd894b70a082844aa7625b3"
+    },
+    {
+      "company_id": "807ddf1c-336d-4edd-9ebb-4b56d4accc67",
+      "signal_type": "event_offsite",
+      "intent_kind": "company_activity",
+      "event_type": "offsite",
+      "source_url": "https://news.example.invalid/offsite",
+      "observed_at": "2026-11-30T20:06:26.721Z",
+      "expires_at": "2026-12-30T20:06:26.721Z",
+      "strength": 0.4,
+      "evidence": "EDDY QA Capture Company plans a team offsite",
+      "raw_data": {
+        "provider": "gdelt",
+        "language": "English",
+        "query_company": "EDDY QA Capture Company"
+      },
+      "fingerprint": "c1e76d7d65151166ad4ced0a345bc6b9da65631112f0f65b2183541be0796ef6"
+    }
+  ],
+  "companyCheckpoint": {
+    "metadata": {
+      "synthetic_test": true,
+      "signal_checked_at": "2026-11-30T20:06:26.726Z"
+    }
+  },
+  "result": {
+    "configured_company_limit": 1,
+    "companies_attempted": 1,
+    "companies_completed": 1,
+    "stop_reason": "company_limit_completed",
+    "discovered": 5,
+    "created": 2,
+    "duplicates": 1,
+    "irrelevant": 2,
+    "failed_companies": 0,
+    "rate_limited": false,
+    "retry_at": null,
+    "send_enabled": false
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "entries": 127,
+  "levels": {
+    "INFO": 1,
+    "WARN": 126
+  },
+  "matching_changed_function": [],
+  "limit": "Existing shared findings retained; this is not a whole-system security clearance."
+}

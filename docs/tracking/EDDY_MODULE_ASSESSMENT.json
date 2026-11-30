@@ -113,71 +113,75 @@
       "name": "Finding companies and contacts",
       "plain_english": "Finds possible customers using Apollo and other prospecting paths.",
       "status": "Off",
-      "current_findings": "Positive test-data search/capture passed current minimal provider mapping, one-result bounds and duplicate prevention. Exact mapped candidate survived real database commit/readback. Actual discovery claim and campaign queue passed rollback checks. Live signed worker skips while Off; unsigned access rejected. No production defect found. Remaining limit: no new positive live Apollo provider result in this run.",
+      "current_findings": "Actual downloaded discovery handler passes realistic masked-result mapping and one-result bounds. Its fresh snapshot feeds real database finalizers: one candidate after replay and one normalized contact linked to the same QA news company. All business data rolled back; current controls unchanged. No live Apollo search/contact capture was performed.",
       "operating_state": "Automatic discovery OFF; manual lookup allowed",
       "readiness": "Passed with synthetic provider responses and live database durability/claim tests; live provider cycle unverified.",
-      "next_action": "Keep automatic discovery Off. A separately authorized positive live provider-to-CRM run remains deferred; QA capture/claim/save checks passed.",
+      "next_action": "Keep automatic discovery/prospecting Off. A separately scoped positive live provider-to-CRM run is still needed before claiming provider-ready acquisition.",
       "readiness_review_date": "2026-11-27",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
       "live_provider_evidence": "docs/tracking/evidence/2026-11-23-live-provider-checks/verification.json",
       "readiness_class": "Tested; live cycle unverified",
-      "assessment_as_of": "2026-11-27",
+      "assessment_as_of": "2026-11-30",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
-      "contact_capture_evidence": "docs/tracking/evidence/2026-11-27-contact-search-capture/verification.json"
+      "contact_capture_evidence": "docs/tracking/evidence/2026-11-27-contact-search-capture/verification.json",
+      "controlled_acquisition_evidence": "docs/tracking/evidence/2026-11-30-controlled-acquisition/verification.json"
     },
     {
       "id": "M08",
       "name": "Filling in contact details",
       "plain_english": "Adds missing company and contact information to prospect records.",
       "status": "Off",
-      "current_findings": "Positive test-data enrichment passed actual database company/contact normalization and linkage, independent committed readback, real bounded claim/queue tests, duplicate hold, atomic failure/recovery and suppression branches. Forty-five tests (39 against exact deployed core) and types pass. QA business records removed, controls unchanged. Remaining limit: fresh paid provider-to-CRM cycle unverified.",
+      "current_findings": "Fresh synthetic enrichment runs through the actual downloaded worker and installed finalizer. Work email/domain normalization, identity binding, company linkage, result-only failure recovery, duplicate prevention and uncertain paid-request holds pass. No paid lookup or personal-data reveal; all business fixtures rolled back.",
       "operating_state": "Automatic enrichment OFF",
       "readiness": "Passed with synthetic provider responses and live database durability/claim tests; live provider cycle unverified.",
-      "next_action": "Keep automatic enrichment Off. Do not repeat paid lookups without a defined need/approval; QA enrichment, durability and recovery checks passed.",
+      "next_action": "Keep automatic enrichment Off. Positive live paid-provider verification remains deferred; define the owned contact and credit cap before that separate test.",
       "readiness_review_date": "2026-11-27",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
       "live_provider_evidence": "docs/tracking/evidence/2026-11-23-live-provider-checks/continued-provider-results.json",
       "readiness_class": "Tested; live cycle unverified",
-      "assessment_as_of": "2026-11-27",
+      "assessment_as_of": "2026-11-30",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
-      "contact_capture_evidence": "docs/tracking/evidence/2026-11-27-contact-search-capture/verification.json"
+      "contact_capture_evidence": "docs/tracking/evidence/2026-11-27-contact-search-capture/verification.json",
+      "controlled_acquisition_evidence": "docs/tracking/evidence/2026-11-30-controlled-acquisition/verification.json"
     },
     {
       "id": "M09",
       "name": "Researching customer needs",
       "plain_english": "Looks for company news and event clues that may explain why someone would need an event.",
       "status": "Off",
-      "current_findings": "Four news regression failures reproduced and fixed in the deployed collector: strict company matching and acknowledged company checkpoint writes, with honest failure auditing. All 38 collector/provider/event/journey tests and types pass. Two synthetic news signals plus receipt survived independent committed readback and were removed. Live signed worker skips while Off; actual successful GDELT retrieval remains unverified.",
+      "current_findings": "Two bounded real GDELT diagnostics returned HTTP429. The second followed the saved cooldown; both deferred correctly and kept the source disabled. Successful live retrieval remains unverified. Synthetic collector mapping, strict company matching, company/event deduplication and acknowledged save/error paths pass against exact downloaded code.",
       "operating_state": "Research OFF",
       "readiness": "QA company/event/warm workflow passes; enabled live provider/CRM cycle unverified.",
-      "next_action": "Keep research Off. A bounded successful live news-provider retrieval remains deferred; tested capture/receipt repairs are deployed.",
+      "next_action": "Keep research Off. Resolve/confirm provider availability, then perform one paced read; do not label throttled responses as successful collection.",
       "readiness_review_date": "2026-11-27",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
       "live_provider_evidence": "docs/tracking/evidence/2026-11-23-news-cooldown/verification.json",
       "readiness_class": "Tested; live cycle unverified",
-      "assessment_as_of": "2026-11-27",
+      "assessment_as_of": "2026-11-30",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
-      "news_warm_evidence": "docs/tracking/evidence/2026-11-27-news-warm-signals/verification.json"
+      "news_warm_evidence": "docs/tracking/evidence/2026-11-27-news-warm-signals/verification.json",
+      "controlled_acquisition_evidence": "docs/tracking/evidence/2026-11-30-controlled-acquisition/verification.json"
     },
     {
       "id": "M10",
       "name": "Lead scoring and qualification",
       "plain_english": "Ranks leads by fit and interest so the business can prioritise them.",
       "status": "Off",
-      "current_findings": "Company/event evidence mapped through the corrected collector and real database, deduplicated and kept unreviewed company activity; it did not become approved purchasing intent. Existing score/draft proof remains; warm-record SQL invoked normal scoring during rollback. No new real active-campaign qualification cycle was run; scoring/drafting remain Off.",
+      "current_findings": "The connected fresh QA contact scored 45 with expired news and 69 with valid company evidence under the existing threshold50; stored score/history agree. Public event news stays unreviewed company activity and adds no confirmed buyer intent. Suppression blocks scoring. Scoring code, weights and controls were not changed; all QA records rolled back.",
       "operating_state": "Scoring/drafting OFF",
       "readiness": "QA company/event/warm workflow passes; enabled live provider/CRM cycle unverified.",
-      "next_action": "Keep scoring/drafting Off; fresh real-provider active-campaign qualification remains unverified.",
+      "next_action": "Keep automatic scoring/drafting Off. Recorded backend checks pass; a real active-campaign/provider qualification cycle remains unverified.",
       "readiness_review_date": "2026-11-27",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
       "readiness_class": "Tested; live cycle unverified",
-      "assessment_as_of": "2026-11-27",
+      "assessment_as_of": "2026-11-30",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
-      "news_warm_evidence": "docs/tracking/evidence/2026-11-27-news-warm-signals/verification.json"
+      "news_warm_evidence": "docs/tracking/evidence/2026-11-27-news-warm-signals/verification.json",
+      "controlled_acquisition_evidence": "docs/tracking/evidence/2026-11-30-controlled-acquisition/verification.json"
     },
     {
       "id": "M11",
@@ -202,17 +206,18 @@
       "name": "Warm contacts and reactivation",
       "plain_english": "Finds reasons to reconnect with existing relationships and previously interested contacts.",
       "status": "Off",
-      "current_findings": "Actual warm queue passed an isolated QA rollback cycle: one eligible closed-lost review task, suppressed/recent deals excluded, repeated queue call zero duplicates, manual signal replay one task. Sixteen server-action error/retry/auth checks and repeated real Off checks pass. Global warm switch remains Off; no live enabled/committed CRM automation or external job-change feed was run.",
+      "current_findings": "Confirmed and fixed: direct warm recording accepted suppressed/opted-out contacts. Source-guarded migration20261130200843 is applied; signatures/grants and queue function unchanged. Twenty-two installed connected assertions pass, including stale-status opt-outs, only one eligible closed-lost review, zero duplicate on retry, recent/blocked exclusion and manual replay. Website copy/error checks pass. All fixtures rolled back and warm/sending remain Off.",
       "operating_state": "Warm intake/reactivation OFF",
       "readiness": "QA company/event/warm workflow passes; enabled live provider/CRM cycle unverified.",
-      "next_action": "Keep warm automation Off. Enabled live CRM operation remains deferred; QA queue/replay/error tests pass.",
+      "next_action": "Keep warm automation and sending Off. Use this release\u2019s explicit blocked-contact message; any enabled live CRM review cycle or external job-change feed needs separate scope.",
       "readiness_review_date": "2026-11-27",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
       "readiness_class": "Tested; live cycle unverified",
-      "assessment_as_of": "2026-11-27",
+      "assessment_as_of": "2026-11-30",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
-      "news_warm_evidence": "docs/tracking/evidence/2026-11-27-news-warm-signals/verification.json"
+      "news_warm_evidence": "docs/tracking/evidence/2026-11-27-news-warm-signals/verification.json",
+      "controlled_acquisition_evidence": "docs/tracking/evidence/2026-11-30-controlled-acquisition/verification.json"
     },
     {
       "id": "M13",
@@ -11491,5 +11496,84 @@
       "tasks": 0
     },
     "retained": "Sandbox functions, immutable audit, Stripe sandbox provider history and all real client data"
+  },
+  "controlled_acquisition_2026_11_30": {
+    "date": "2026-11-30",
+    "scope": "Step4 controlled Website acquisition: news, capture, enrichment, scoring and warm queue",
+    "pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/25",
+    "state": "Warm suppression database guard installed; Website copy is included with this release; provider-positive production cycle remains unverified",
+    "database_migration": "20261130200843_protect_warm_queue_suppression",
+    "confirmed_defect": "The shared manual/queued warm-signal recorder accepted suppressed and opted-out contacts and created outreach-review tasks. Two old-code rollback probes reproduced this.",
+    "repair": "Reject suppressed/not-interested/disqualified contacts or any matching suppression-list email before creating signals/tasks. Preserve signature, invoker security, search_path and service-only grants. Website Office explains the rejection and excludes not-interested contacts from its selector.",
+    "function_hashes": {
+      "before": "0b1b41a14acdcc4b85265bb51efebe5b",
+      "after": "4010899ead7518dc08d262cd143ff894",
+      "queue_unchanged": "4b9d7f1c77493e2e8ae6c3f65c179212"
+    },
+    "checks": {
+      "local_focused_workers": 70,
+      "downloaded_deployed_workers": 70,
+      "connected_database": 22,
+      "focused_website": 23,
+      "rollback": "exact original function restored within rehearsal transaction",
+      "local_full_suite": "961/963 passed; two unchanged reporting/footer tests hit 5s time limits, then their 33-test files passed at default timeout when run serially",
+      "release_gate": "full required CI and Vercel build before merge"
+    },
+    "news": {
+      "live_requests": 2,
+      "result": "Both returned HTTP429; second followed expiry of first saved cooldown. Persistent/nonshortening cooldown saves passed. No successful live article retrieval claimed.",
+      "source_enabled": false,
+      "last_saved_retry_at": "2026-11-30T20:35:45.355+00:00"
+    },
+    "provider_scope": {
+      "apollo_real_requests": 0,
+      "paid_credits": 0,
+      "contact_data": "Synthetic masked search and matched work-contact results; no personal email/phone reveal",
+      "api_reference_search": "https://docs.apollo.io/reference/people-api-search",
+      "api_reference_enrichment": "https://docs.apollo.io/reference/bulk-people-enrichment",
+      "live_provider_to_crm_cycle": "Not run; requires separately scoped positive provider input and any credit authorization"
+    },
+    "scoring": {
+      "expired_evidence": 45,
+      "fresh_evidence": 69,
+      "current_qualification_threshold": 50,
+      "confirmed_buyer_intent": 0,
+      "score_history": "matches saved contact score; suppression respected"
+    },
+    "warm_queue": {
+      "eligible_queued": 1,
+      "repeat_queued": 0,
+      "blocked_cases": [
+        "suppressed",
+        "not_interested",
+        "disqualified",
+        "suppression-list email with deliberately stale researching status"
+      ],
+      "manual_replay": "one additional task; no duplicate",
+      "sending": false
+    },
+    "cleanup": {
+      "mode": "Every business fixture rolled back; no durable QA contacts or campaign records created",
+      "independent_counts": {
+        "runs": 0,
+        "deals": 0,
+        "signals": 0,
+        "attempts": 0,
+        "campaigns": 0,
+        "companies": 0,
+        "prospects": 0,
+        "candidates": 0,
+        "warm_signals": 0
+      },
+      "automatic_warm_switch": false,
+      "controls_hash": "2cc9f26418592b7e38f182ea4a0f9510"
+    },
+    "preserved": "Sending, prospecting, research/enrichment/scoring/warm activation, social publishing, Reddit and ad writes/monitor remain Off. No Stripe request or configuration change. Gameplay/game server/Host untouched.",
+    "deployed_source_limit": "All three live handlers and their used campaign/recovery/news/event helpers match local. Bundles retain an older unused authorizeServiceRole helper; 70 tests use the downloaded copies. No worker redeployment required.",
+    "remaining": [
+      "GDELT access remains rate-limited; keep research paused and resolve provider availability before enabling collection",
+      "Fresh positive live Apollo capture/enrichment cycle was not run; paid lookups remain deferred",
+      "Automatic acquisition and a fresh owner browser submission remain unverified while modules stay Off"
+    ]
   }
 }

@@ -1,0 +1,82 @@
+{
+  "campaign": {
+    "id": "89a5c346-24da-4b74-b61e-63443d8f1139",
+    "approved_at": "2026-11-27",
+    "research_status": "researching",
+    "candidate_limit": 2,
+    "targeting": {
+      "titles": [
+        "HR Director"
+      ],
+      "seniorities": [
+        "director"
+      ],
+      "locations": [
+        "United States"
+      ],
+      "employee_min": 25,
+      "employee_max": 250
+    }
+  },
+  "discoveryRun": "114b2c9a-2ed1-4d8e-b70b-d73ec69b7dc9",
+  "enrichmentRun": "72d829bf-7538-4390-a257-2f9e04941dca",
+  "personId": "qa-contact-d4abc9bf-bf0f-43f9-9dba-a47043ae2ae1",
+  "domain": "qa-contact-d4abc9bf-bf0f-43f9-9dba-a47043ae2ae1.invalid",
+  "email": "qa@qa-contact-d4abc9bf-bf0f-43f9-9dba-a47043ae2ae1.invalid",
+  "snapshots": {
+    "discovery": [
+      {
+        "apollo_person_id": "qa-contact-d4abc9bf-bf0f-43f9-9dba-a47043ae2ae1",
+        "apollo_organization_id": null,
+        "first_name": "QA",
+        "last_name": null,
+        "full_name": "QA",
+        "job_title": "HR Director",
+        "linkedin_url": null,
+        "location": null,
+        "company_name": "EDDY QA Capture Company",
+        "company_domain": null,
+        "company_employee_count": null,
+        "discovery_query": {
+          "campaign_id": "89a5c346-24da-4b74-b61e-63443d8f1139",
+          "protected_search_id": null,
+          "audience_name": "Default People and workplace leaders",
+          "business_purpose": "Existing scheduled B2B discovery configuration",
+          "titles": [
+            "HR Director"
+          ],
+          "industry_keywords": [],
+          "seniorities": [
+            "director"
+          ],
+          "organization_locations": [
+            "United States"
+          ],
+          "employee_range": "25,250"
+        },
+        "provider_summary": {
+          "has_email": true,
+          "email_status": null,
+          "photo_url_present": false
+        }
+      }
+    ],
+    "enrichment": [
+      {
+        "id": "qa-contact-d4abc9bf-bf0f-43f9-9dba-a47043ae2ae1",
+        "email": " QA@QA-CONTACT-D4ABC9BF-BF0F-43F9-9DBA-A47043AE2AE1.INVALID ",
+        "email_status": "verified",
+        "first_name": "QA",
+        "last_name": "Contact",
+        "name": "EDDY QA Capture Contact",
+        "title": "HR Director",
+        "organization": {
+          "website_url": "https://www.qa-contact-d4abc9bf-bf0f-43f9-9dba-a47043ae2ae1.invalid/about",
+          "name": "EDDY QA Capture Company",
+          "estimated_num_employees": "100"
+        }
+      }
+    ]
+  },
+  "provider_calls_simulated": 2
+}

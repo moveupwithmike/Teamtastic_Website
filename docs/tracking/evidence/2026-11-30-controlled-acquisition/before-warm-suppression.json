@@ -1,0 +1,22 @@
+[
+  {
+    "test": "suppressed_status",
+    "result": {
+      "recorded": true,
+      "signal_id": "3492a9d7-528c-474e-8943-10715a649144",
+      "send_enabled": false,
+      "task_created": true
+    },
+    "tasks": 1
+  },
+  {
+    "test": "suppression_list",
+    "result": {
+      "recorded": true,
+      "signal_id": "959b469f-f0a2-4831-bdab-b449aa0901d1",
+      "send_enabled": false,
+      "task_created": true
+    },
+    "tasks": 1
+  }
+]

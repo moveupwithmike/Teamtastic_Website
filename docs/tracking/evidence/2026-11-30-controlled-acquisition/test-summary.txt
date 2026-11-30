@@ -1,0 +1,21 @@
+acquisition-tests.log:
+ok | 70 passed | 0 failed (16s)
+deployed-tests.log:
+ok | 70 passed | 0 failed (5s)
+warm-ui-before.log:
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+warm-ui-after.log:
+ Test Files  2 passed (2)
+      Tests  23 passed (23)
+website-check.log:
+✖ 1 problem (0 errors, 1 warning)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Error: Test timed out in 5000ms.
+Error: Test timed out in 5000ms.
+ Test Files  2 failed | 119 passed (121)
+      Tests  2 failed | 961 passed (963)
+timing-rerun.log:
+ Test Files  2 passed (2)
+      Tests  33 passed (33)

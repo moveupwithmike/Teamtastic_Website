@@ -46,6 +46,8 @@ begin
  (listed,co,'qa-list-'||co||'@example.invalid','EDDY QA opted out','People Operations','manual','researching','{"synthetic_test":true}'),
  (recent,co,'qa-recent-'||co||'@example.invalid','EDDY QA recent','People Operations','manual','researching','{"synthetic_test":true}');
  insert into public.suppression_list(email,reason,source) values('qa-list-'||co||'@example.invalid','unsubscribe','qa_controlled_acquisition');
+ -- Deliberately stale CRM status: the opt-out table must still block every entry path.
+ update public.prospects set status='researching' where id=listed;
  r:=public.score_prospect(listed);perform pg_temp.acquisition_check('scoring also honors email-level opt-out',r->>'scored'='false' and r->>'reason'='ineligible_status_or_suppression');
  insert into public.deals(prospect_id,company_id,title,stage,outcome,lost_at,lost_reason) values(p,co,'EDDY QA eligible lost','closed_lost','lost',now()-interval '800 days','QA only') returning id into deal;
  insert into public.deals(prospect_id,company_id,title,stage,outcome,lost_at,lost_reason) values(blocked,co,'EDDY QA suppressed lost','closed_lost','lost',now()-interval '800 days','QA only'),(listed,co,'EDDY QA optout lost','closed_lost','lost',now()-interval '800 days','QA only'),(recent,co,'EDDY QA recent lost','closed_lost','lost',now()-interval '1 day','QA only');

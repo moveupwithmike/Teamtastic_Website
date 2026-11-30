@@ -1,0 +1,11 @@
+# Controlled acquisition verification
+
+One fresh, synthetic company/contact journey runs through actual news mapping, real Apollo result finalizers, normalization, scoring and the warm queue. All business records roll back. The real database’s acquisition/sending flags remain Off for other sessions; only a rollback-isolated warm flag is used to exercise the queue, with an explicit guard against processing any real eligible relationship.
+
+The direct warm recorder previously created outreach-review tasks for suppressed and opted-out contacts. `before-warm-suppression.json` reproduces both failures without sending. Migration `20261130200843` adds an early central check; it is installed. `installed-journey.json` contains 22 passing checks, including a deliberately stale CRM status for an opted-out email. The exact-source rollback plan was rehearsed, with original function restored byte-for-byte in the rollback transaction. Signatures, service-only grants, settings and the queue routine are unchanged.
+
+Both live GDELT diagnostic attempts were throttled. The second occurred after the first saved cooldown expired. The actual news pacing wrapper saved a nonshortening retry window correctly. These are failures to retrieve live news, not successful article collection. No real Apollo search/enrichment was made and no paid credit was consumed. Official Apollo API references are linked in `verification.json`; synthetic provider data is labelled and never promoted to real production contacts.
+
+All live discovery/enrichment/news handlers and their used helpers match local. Downloaded bundles have an older, unused `authorizeServiceRole` helper; tests run against those exact copies. No worker redeployment was needed. Seventy local and seventy downloaded worker tests pass. Website focused checks pass; two unrelated local full-suite timing failures pass serial reruns without changing timeouts. Full required CI gates merge.
+
+No durable QA disposal is needed: every business fixture is inside BEGIN/ROLLBACK. `cleanup-controls.json` independently confirms zero scoped records and the unchanged projected operating-control hash. The provider pacing timestamp is intentionally retained. No Stripe operation, email, social/Reddit/ad write, gameplay, game-server or Host change.

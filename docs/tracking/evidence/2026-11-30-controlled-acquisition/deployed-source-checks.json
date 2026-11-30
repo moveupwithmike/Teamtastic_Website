@@ -1,0 +1,105 @@
+[
+  {
+    "slug": "collect-phase3-signals",
+    "version": 42,
+    "files": [
+      {
+        "name": "collect-phase3-signals/index.ts",
+        "sha256": "c9bb98c88413b0d816a62c1697c4b97efafe34aba4a7b71106974e585896f14e",
+        "matches_local": true
+      },
+      {
+        "name": "collect-phase3-signals/handler.ts",
+        "sha256": "ad8bb76750a3ff95af6a51fbf6df3b950050d44c2206fe5e6d3db5c9bc13890c",
+        "matches_local": true
+      },
+      {
+        "name": "_shared/runtime.ts",
+        "sha256": "2e8e4e85f99b4656f876490adf5bdfc96a6ca561a995ab602dd7630a932d5ac0",
+        "matches_local": false
+      },
+      {
+        "name": "_shared/news-provider.ts",
+        "sha256": "402907db0f2166bd839a558b4eb666f84c13a7b377fcfa6de5eaf3f9d0e11549",
+        "matches_local": true
+      },
+      {
+        "name": "_shared/event-signals.ts",
+        "sha256": "776e1125d075129714a2014a29dad00d12d3c194849f7fa8d856796cb2ebf266",
+        "matches_local": true
+      },
+      {
+        "name": "collect-phase3-signals/deno.json",
+        "sha256": "fc73988087bd3f748d2533640b9a9f0ab56f4d8996205fb4b344d149e8a949ce",
+        "matches_local": true
+      }
+    ]
+  },
+  {
+    "slug": "discover-apollo-candidates",
+    "version": 35,
+    "files": [
+      {
+        "name": "discover-apollo-candidates/index.ts",
+        "sha256": "2a3287ad46ae275a422edfed94f2daacb4ba6bf92f8ba777eb06c39935cce2ea",
+        "matches_local": true
+      },
+      {
+        "name": "discover-apollo-candidates/handler.ts",
+        "sha256": "f45cb8188c6a82583b3db78b30e7d8def4a54fd3a3ef3abf511bbb02d8b7bebe",
+        "matches_local": true
+      },
+      {
+        "name": "_shared/runtime.ts",
+        "sha256": "2e8e4e85f99b4656f876490adf5bdfc96a6ca561a995ab602dd7630a932d5ac0",
+        "matches_local": false
+      },
+      {
+        "name": "_shared/campaign.ts",
+        "sha256": "795dc792db99eeb0903d05c854ead0f75b8c34558f4b21924ff4588131a63292",
+        "matches_local": true
+      },
+      {
+        "name": "_shared/apollo-recovery.ts",
+        "sha256": "98aba42ca2c134752e6f408f054e3fbc8dd92dcf4d61360325d669e7d735825e",
+        "matches_local": true
+      },
+      {
+        "name": "discover-apollo-candidates/deno.json",
+        "sha256": "fc73988087bd3f748d2533640b9a9f0ab56f4d8996205fb4b344d149e8a949ce",
+        "matches_local": true
+      }
+    ]
+  },
+  {
+    "slug": "process-apollo-enrichment",
+    "version": 32,
+    "files": [
+      {
+        "name": "process-apollo-enrichment/index.ts",
+        "sha256": "50e9fd706e87327a55da589cac8534ec6b492c30d21da60943d6f232f2ff25e0",
+        "matches_local": true
+      },
+      {
+        "name": "process-apollo-enrichment/handler.ts",
+        "sha256": "1444882f32c81b4d47efa6b9b7c0603580e156fa192b257e2d56b7ac11aaebda",
+        "matches_local": true
+      },
+      {
+        "name": "_shared/runtime.ts",
+        "sha256": "2e8e4e85f99b4656f876490adf5bdfc96a6ca561a995ab602dd7630a932d5ac0",
+        "matches_local": false
+      },
+      {
+        "name": "_shared/apollo-recovery.ts",
+        "sha256": "98aba42ca2c134752e6f408f054e3fbc8dd92dcf4d61360325d669e7d735825e",
+        "matches_local": true
+      },
+      {
+        "name": "process-apollo-enrichment/deno.json",
+        "sha256": "fc73988087bd3f748d2533640b9a9f0ab56f4d8996205fb4b344d149e8a949ce",
+        "matches_local": true
+      }
+    ]
+  }
+]
