@@ -39,17 +39,17 @@
     "Review and publish Website changes plus two-function SQL candidate; production unchanged",
     "Final full-refund browser reload unobserved after browser timeout",
     "Full failed-bank Website Checkout cycle not executed; provider failure and webhook/database tests cover parts",
-    "Dedicated hosted sandbox proof remains separate",
-    "QA database cleanup requires explicit approval after automatic review rejected permanent deletion"
+    "Dedicated hosted sandbox proof remains separate"
   ],
   "cleanup": {
     "processing_intent": "canceled",
     "replacement_session": "expired",
     "separate_sandbox_config": "inactive; default unchanged",
     "local_services": "stopped",
-    "database": "three QA leads/contacts, four requests/receipts and associated test records retained pending approval",
-    "immutable_audit": "retained"
+    "database": "Owner-approved exact-ID cleanup committed. Independent readback: zero QA leads, prospects, payment requests, receipts, refunds, tasks, notifications and score-history rows.",
+    "immutable_audit": "retained",
+    "evidence": "approved-qa-cleanup-verification.json"
   },
   "restrictions": "No real payments/live access, sending, publishing, prospecting, Reddit/ad writes, gameplay/game server/Host changes. Operating hash and original payment functions unchanged.",
-  "cleanup_approval_reason": "Automatic approval review rejected permanent deletion because these specific remote QA payment records need explicit owner approval. No deletion ran."
+  "cleanup_approval_reason": "Earlier auto-review block resolved by explicit owner approval in this chat; exact-ID deletion and independent readback completed."
 }
