@@ -1,0 +1,736 @@
+{
+  "date": "2026-11-30",
+  "state": "Three database safeguards applied; broader Website security review partial",
+  "findings": [
+    {
+      "id": "W01",
+      "scope": "event_requests client INSERT",
+      "confirmed": "Clients could choose reviewing/converted/declined, attribute to another client contact, and use an anonymous-auth claim with linked membership.",
+      "fix": "Pending-only, null server-owned deal/event links, own optional contact and non-anonymous session.",
+      "applied": true
+    },
+    {
+      "id": "W02",
+      "scope": "Eight Website-owned staff policies",
+      "confirmed": "Role-only expressions allowed inactive administrators and anonymous-session admin claims.",
+      "fix": "Reuse existing private.has_backoffice_role active, non-anonymous admin predicate. Client membership policies unchanged.",
+      "applied": true
+    },
+    {
+      "id": "W03",
+      "scope": "Two Website conversion functions",
+      "confirmed": "Inactive/anonymous-session administrators could read existing lead/deal matches and pass conversion authorization.",
+      "fix": "Reuse existing active/non-anonymous staff guard. Other function bytes/security/grants retained.",
+      "applied": true,
+      "write_test_limit": "Active staff reached missing-request validation; no successful event conversion or gameplay mutation executed."
+    }
+  ],
+  "tests": {
+    "request_baseline": [
+      {
+        "test": "anonymous-auth membership weakness reproduced",
+        "passed": true
+      },
+      {
+        "test": "authorized active administrator request allowed",
+        "passed": true
+      },
+      {
+        "test": "client forged converted reproduced",
+        "passed": true
+      },
+      {
+        "test": "client forged declined reproduced",
+        "passed": true
+      },
+      {
+        "test": "client forged reviewing reproduced",
+        "passed": true
+      },
+      {
+        "test": "foreign contact attribution weakness reproduced",
+        "passed": true
+      },
+      {
+        "test": "other client request blocked",
+        "passed": true
+      },
+      {
+        "test": "own pending request with full fields allowed",
+        "passed": true
+      },
+      {
+        "test": "own pending request without optional contact allowed",
+        "passed": true
+      },
+      {
+        "test": "signed-out request blocked",
+        "passed": true
+      },
+      {
+        "test": "trusted service request allowed",
+        "passed": true
+      }
+    ],
+    "request_rehearsal": [
+      {
+        "test": "anonymous-auth request blocked",
+        "passed": true
+      },
+      {
+        "test": "authorized active administrator request allowed",
+        "passed": true
+      },
+      {
+        "test": "client forged converted blocked",
+        "passed": true
+      },
+      {
+        "test": "client forged declined blocked",
+        "passed": true
+      },
+      {
+        "test": "client forged reviewing blocked",
+        "passed": true
+      },
+      {
+        "test": "client-owned converted event linking blocked before foreign key validation",
+        "passed": true
+      },
+      {
+        "test": "client-owned deal linking blocked before foreign key validation",
+        "passed": true
+      },
+      {
+        "test": "foreign contact attribution blocked",
+        "passed": true
+      },
+      {
+        "test": "other client request blocked",
+        "passed": true
+      },
+      {
+        "test": "own pending request with full fields allowed",
+        "passed": true
+      },
+      {
+        "test": "own pending request without optional contact allowed",
+        "passed": true
+      },
+      {
+        "test": "signed-out request blocked",
+        "passed": true
+      },
+      {
+        "test": "trusted service request allowed",
+        "passed": true
+      }
+    ],
+    "request_applied": [
+      {
+        "test": "anonymous-auth request blocked",
+        "passed": true
+      },
+      {
+        "test": "authorized active administrator request allowed",
+        "passed": true
+      },
+      {
+        "test": "client forged converted blocked",
+        "passed": true
+      },
+      {
+        "test": "client forged declined blocked",
+        "passed": true
+      },
+      {
+        "test": "client forged reviewing blocked",
+        "passed": true
+      },
+      {
+        "test": "client-owned converted event linking blocked before foreign key validation",
+        "passed": true
+      },
+      {
+        "test": "client-owned deal linking blocked before foreign key validation",
+        "passed": true
+      },
+      {
+        "test": "foreign contact attribution blocked",
+        "passed": true
+      },
+      {
+        "test": "other client request blocked",
+        "passed": true
+      },
+      {
+        "test": "own pending request with full fields allowed",
+        "passed": true
+      },
+      {
+        "test": "own pending request without optional contact allowed",
+        "passed": true
+      },
+      {
+        "test": "signed-out request blocked",
+        "passed": true
+      },
+      {
+        "test": "trusted service request allowed",
+        "passed": true
+      }
+    ],
+    "staff_original_policy_reproduction": [
+      {
+        "scenario": "active_admin",
+        "policy": "actual client row visibility",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "policy": "booking_change_requests: Admins manage booking change requests",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "policy": "client_contacts: Admins manage client contacts",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "policy": "client_saved_event_packages: Admins manage saved event packages",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "policy": "clients: Allow admin manage clients",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "policy": "event_attendees: Admins manage event attendees",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "policy": "event_feedback: Admins can read event feedback",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "policy": "event_requests: Admins manage event requests",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "policy": "leads: Allow admin read/write",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "policy": "actual client row visibility",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "policy": "booking_change_requests: Admins manage booking change requests",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "policy": "client_contacts: Admins manage client contacts",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "policy": "client_saved_event_packages: Admins manage saved event packages",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "policy": "clients: Allow admin manage clients",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "policy": "event_attendees: Admins manage event attendees",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "policy": "event_feedback: Admins can read event feedback",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "policy": "event_requests: Admins manage event requests",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "policy": "leads: Allow admin read/write",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "policy": "actual client row visibility",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "policy": "booking_change_requests: Admins manage booking change requests",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "policy": "client_contacts: Admins manage client contacts",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "policy": "client_saved_event_packages: Admins manage saved event packages",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "policy": "clients: Allow admin manage clients",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "policy": "event_attendees: Admins manage event attendees",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "policy": "event_feedback: Admins can read event feedback",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "policy": "event_requests: Admins manage event requests",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "policy": "leads: Allow admin read/write",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "policy": "actual client row visibility",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "policy": "booking_change_requests: Admins manage booking change requests",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "policy": "client_contacts: Admins manage client contacts",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "policy": "client_saved_event_packages: Admins manage saved event packages",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "policy": "clients: Allow admin manage clients",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "policy": "event_attendees: Admins manage event attendees",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "policy": "event_feedback: Admins can read event feedback",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "policy": "event_requests: Admins manage event requests",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "policy": "leads: Allow admin read/write",
+        "passed": true
+      }
+    ],
+    "staff_applied": [
+      {
+        "scenario": "active_admin",
+        "policy": "actual client row visibility",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "policy": "booking_change_requests: Admins manage booking change requests",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "policy": "client_contacts: Admins manage client contacts",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "policy": "client_saved_event_packages: Admins manage saved event packages",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "policy": "clients: Allow admin manage clients",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "policy": "event_attendees: Admins manage event attendees",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "policy": "event_feedback: Admins can read event feedback",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "policy": "event_requests: Admins manage event requests",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "policy": "leads: Allow admin read/write",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "policy": "actual client row visibility",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "policy": "booking_change_requests: Admins manage booking change requests",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "policy": "client_contacts: Admins manage client contacts",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "policy": "client_saved_event_packages: Admins manage saved event packages",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "policy": "clients: Allow admin manage clients",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "policy": "event_attendees: Admins manage event attendees",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "policy": "event_feedback: Admins can read event feedback",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "policy": "event_requests: Admins manage event requests",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "policy": "leads: Allow admin read/write",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "policy": "actual client row visibility",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "policy": "booking_change_requests: Admins manage booking change requests",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "policy": "client_contacts: Admins manage client contacts",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "policy": "client_saved_event_packages: Admins manage saved event packages",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "policy": "clients: Allow admin manage clients",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "policy": "event_attendees: Admins manage event attendees",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "policy": "event_feedback: Admins can read event feedback",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "policy": "event_requests: Admins manage event requests",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "policy": "leads: Allow admin read/write",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "policy": "actual client row visibility",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "policy": "booking_change_requests: Admins manage booking change requests",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "policy": "client_contacts: Admins manage client contacts",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "policy": "client_saved_event_packages: Admins manage saved event packages",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "policy": "clients: Allow admin manage clients",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "policy": "event_attendees: Admins manage event attendees",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "policy": "event_feedback: Admins can read event feedback",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "policy": "event_requests: Admins manage event requests",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "policy": "leads: Allow admin read/write",
+        "passed": true
+      }
+    ],
+    "conversion_baseline": [
+      {
+        "scenario": "active_admin",
+        "check_name": "conversion deal read guard",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "check_name": "conversion write guard; no existing request or event targeted",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "check_name": "conversion deal read guard",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "check_name": "conversion write guard; no existing request or event targeted",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "check_name": "conversion deal read guard",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "check_name": "conversion write guard; no existing request or event targeted",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "check_name": "conversion deal read guard",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "check_name": "conversion write guard; no existing request or event targeted",
+        "passed": true
+      }
+    ],
+    "conversion_rehearsal": [
+      {
+        "scenario": "active_admin",
+        "check_name": "conversion deal read guard",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "check_name": "conversion write guard; no existing request or event targeted",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "check_name": "conversion deal read guard",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "check_name": "conversion write guard; no existing request or event targeted",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "check_name": "conversion deal read guard",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "check_name": "conversion write guard; no existing request or event targeted",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "check_name": "conversion deal read guard",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "check_name": "conversion write guard; no existing request or event targeted",
+        "passed": true
+      }
+    ],
+    "conversion_applied": [
+      {
+        "scenario": "active_admin",
+        "check_name": "conversion deal read guard",
+        "passed": true
+      },
+      {
+        "scenario": "active_admin",
+        "check_name": "conversion write guard; no existing request or event targeted",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "check_name": "conversion deal read guard",
+        "passed": true
+      },
+      {
+        "scenario": "anonymous_admin",
+        "check_name": "conversion write guard; no existing request or event targeted",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "check_name": "conversion deal read guard",
+        "passed": true
+      },
+      {
+        "scenario": "inactive_admin",
+        "check_name": "conversion write guard; no existing request or event targeted",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "check_name": "conversion deal read guard",
+        "passed": true
+      },
+      {
+        "scenario": "ordinary_client_spoofed_metadata",
+        "check_name": "conversion write guard; no existing request or event targeted",
+        "passed": true
+      }
+    ],
+    "service_rpc_signatures": 87,
+    "actual_blocked_calls": 174,
+    "actual_permitted_service_read": true,
+    "installed_exact_function_matches": 2
+  },
+  "migrations": [
+    {
+      "version": "20261130083248",
+      "name": "protect_client_event_request_submission"
+    },
+    {
+      "version": "20261130083452",
+      "name": "harden_website_staff_policies"
+    },
+    {
+      "version": "20261130083609",
+      "name": "guard_website_conversion_staff_access"
+    }
+  ],
+  "controls": {
+    "controls_hash": "2cc9f26418592b7e38f182ea4a0f9510",
+    "controls": {
+      "reddit": false,
+      "x_writes": false,
+      "advertising": false,
+      "outbound_mode": "off",
+      "social_master": false,
+      "facebook_writes": false,
+      "linkedin_writes": false,
+      "meta_ads_writes": false,
+      "nurture_enabled": false,
+      "instagram_writes": false,
+      "google_ads_writes": false,
+      "prospecting_enabled": false,
+      "phase4_email_enabled": false,
+      "sequence_followups_enabled": false
+    },
+    "leftover_requests": 0,
+    "leftover_clients": 0
+  },
+  "advisors": {
+    "grouped_entries": 127,
+    "counts": {
+      "rls_enabled_no_policy": 1,
+      "extension_in_public": 1,
+      "unsupported_reg_types": 1,
+      "anon_security_definer_function_executable": 1,
+      "authenticated_security_definer_function_executable": 1,
+      "auth_allow_anonymous_sign_ins": 122
+    },
+    "health_clear": true,
+    "note": "No full shared advisory clearance; count unchanged. Existing anonymous-auth advisory can remain even with guarded policies."
+  },
+  "limits": [
+    "No full Website route/API or full shared database certification.",
+    "No inactive account/profiles modified; existing inactive admin identity used through transaction-local claims only.",
+    "Booking-change client INSERT status/resolution fields remain a suspected gap; no suitable existing client-event fixture. Needs an isolated client planning fixture without gameplay/Host actions.",
+    "Remaining client membership/update/delegated function policies require individually scoped tests; prior evidence is not a fresh retest.",
+    "Game/Host shared functions, events policies, telemetry, extension relocation and registry types excluded.",
+    "No Stripe APIs/keys/configuration or real payments touched.",
+    "No outbound/provider/social/advertising writes or emails. No new runtime deployment."
+  ],
+  "source_state": "Saved on local codex/website-access-review-20261130 review branch; GitHub main merge pending. Database changes installed."
+}

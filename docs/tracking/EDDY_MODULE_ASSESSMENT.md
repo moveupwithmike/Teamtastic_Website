@@ -1,5 +1,19 @@
 # Eddy module assessment
 
+## Website access review — November 30, 2026
+
+**Applied and verified:** three database migrations repair confirmed Website access gaps. No frontend deployment or game/Host change was made. Source review/merge is pending; database safeguards are already installed.
+
+| Area | Current result | Evidence and limits |
+| --- | --- | --- |
+| Client event requests | Fixed live | 13 checks retain ordinary pending requests and active staff/server requests while blocking forged status, other-contact attribution, server-owned links, other clients and anonymous sessions. |
+| Staff policies on eight Website tables | Fixed live | 36 checks cover active administrators, inactive administrators, anonymous-session admin claims and ordinary clients with spoofed metadata. Client membership policies were retained. |
+| Two conversion functions | Fixed live | Eight checks preserve active staff access and deny inactive/anonymous/client authority. Write tests stop at missing-request validation; no event conversion executes. |
+| Website service RPC boundary | Working in checked scope | 87 signatures individually deny 174 guest/client calls; all retain service EXECUTE and a permitted service reporting read succeeds. This verifies the execution boundary, not every function's business logic. |
+| Remaining client policies/delegates | Partial | Booking-change status/resolution INSERT checks need a suitable isolated client-planning fixture; none existed. Other membership/update/delegated guards still need fresh tests. Shared gameplay/Host policies are excluded. |
+
+All test writes rolled back; zero labelled test clients/requests remain. No profiles or event records changed. Operating-control fingerprint is unchanged; outbound, social publishing, Reddit and ad writes stay Off. Stripe was untouched. Health advisors are clear; 127 grouped security entries remain, so the system is not certified fully secure. [Detailed checks, limitations and migration receipts](evidence/2026-11-30-website-access-review/verification.json).
+
 ## Protected intake publication — November 29, 2026
 
 **Published and verified:** Website PR19 and app PR37 are live. The corrected app release passed13,732 tests across1,046 files plus all isolated release suites. Only public marketing/referral capture, verification, wording and associated tests/governance changed; gameplay, game server and Host dashboard were untouched.
@@ -250,7 +264,7 @@ This reassessment combines the recorded tests with fresh read-only code-inventor
 
 **Next steps in order (updated after Step5):**
 
-1. Continue the targeted Website-owned privileged-function and anonymous-auth policy review. The protected intake, direct-write restriction and post-restriction native-date check are complete; keep automation Off.
+1. Continue the remaining client membership/update/delegate review, starting with booking-change INSERT status/resolution authority. November30 installed three targeted safeguards; the broader review remains partial. Keep automation Off.
 2. Supply the intended public LinkedIn URL if manual draft setup is to be completed; publishing stays Off. Real advertising spend/stop, paid enrichment, outbound sequences, real Stripe and gameplay proof remain deferred.
 3. Obtain explicitly limited owner sign-off only after reviewing open security findings and untested live paths. No activation follows automatically from this report.
 
