@@ -7,7 +7,7 @@ vi.mock("@/lib/server/office-auth",()=>({requireOfficeUser:()=>m.auth()}));
 vi.mock("next/navigation",()=>({redirect:path=>{throw Error(`REDIRECT:${path}`);}}));
 vi.mock("next/cache",()=>({revalidatePath:vi.fn()}));
 vi.mock("./shared",()=>({audit:(...args)=>m.audit(...args),clean:v=>String(v||"")}));
-import {configureWarmRelationshipSignals,retryWarmRelationshipQueue} from "./relationship-signals";
+import {configureWarmRelationshipSignals,retryWarmRelationshipQueue,recordWarmRelationshipSignal} from "./relationship-signals";
 const form=(enabled=true,days="90")=>({get:key=>key==="enabled"?(enabled?"on":null):days});
 function setup({settings={id:true,warm_relationship_signals_enabled:true},settingsError=null,result={queued:2},rpcError=null,throws=false}={}) {
  const writes=[];const db=createSupabaseAdminMock({tables:{system_config:({calls})=>{const write=calls.find(c=>c.method==="update");if(write)writes.push(write.args[0]);return{data:settings,error:settingsError};}},rpc:{queue_closed_lost_reactivations:()=>{if(throws)throw Error("Private queue error");return{data:result,error:rpcError};}}});m.admin.mockReturnValue(db);return{db,writes};
@@ -52,5 +52,15 @@ describe("warm queue retry",()=>{
  });
  it.each([configureWarmRelationshipSignals,retryWarmRelationshipQueue])("requires Office authorization before any database access",async action=>{
   m.auth.mockRejectedValue(Error("Not authorised"));await expect(action(form())).rejects.toThrow("Not authorised");expect(m.admin).not.toHaveBeenCalled();
+ });
+});
+
+describe("manual warm suppression result",()=>{
+ it("reports a blocked contact without changing configuration or claiming a task was saved",async()=>{
+  const db=createSupabaseAdminMock({rpc:{record_warm_relationship_signal:{data:{recorded:false,reason:"suppressed_or_ineligible_prospect",send_enabled:false},error:null}}});m.admin.mockReturnValue(db);
+  const fields={prospect_id:"11111111-1111-4111-8111-111111111111",signal_type:"job_change",evidence:"QA trusted signal"};
+  await expect(recordWarmRelationshipSignal({get:k=>fields[k]||""})).rejects.toThrow("REDIRECT:/office/warm-signals?error=suppressed_or_ineligible_prospect");
+  expect(db.rpc).toHaveBeenCalledOnce();expect(db.from).not.toHaveBeenCalled();
+  expect(m.audit).toHaveBeenCalledWith("record_warm_relationship_signal",expect.anything(),expect.objectContaining({automatic_sending:false}),fields.prospect_id,"blocked","suppressed_or_ineligible_prospect");
  });
 });

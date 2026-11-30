@@ -13,3 +13,5 @@ it("explains partial success and offers a retry",async()=>{const html=await rend
 it("disables retry while paused",async()=>{const html=await render({},false);expect(html).toContain('disabled=""');expect(html).toContain("The review queue is paused");});
 it("disables retry if settings could not be loaded",async()=>{const html=await render({},true,{message:"Private schema detail"});expect(html).toContain('disabled=""');expect(html).toContain("Queue settings could not be loaded");expect(html).not.toContain("Private schema detail");});
 it.each([0,2])("shows a confirmed retry count of %s",async count=>{expect(await render({success:`queue_refreshed:${count}`})).toContain(`Review queue updated: ${count} new review tasks.`);});
+
+it("explains why an opted-out contact was blocked without implying success",async()=>{const html=await render({error:"suppressed_or_ineligible_prospect"});expect(html).toContain("This contact is suppressed or not eligible for warm outreach review. No signal or review task was created.");expect(html).not.toContain("Warm-signal action completed");});
