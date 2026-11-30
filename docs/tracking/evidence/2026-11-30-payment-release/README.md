@@ -18,4 +18,4 @@ Evidence:
 
 Limits: automatic hosted sandbox delivery is not configured; the temporary listener/proxy has stopped. Full failed-bank Website browser checkout and the final full-refund browser reload retain earlier limitations. Real-money operation is unchanged and not certified. Gameplay, game server and Host dashboard were not changed.
 
-The new disposable replay fixture is retained pending fresh deletion approval. `proposed-release-cleanup.sql` identifies only its exact IDs; `release-cleanup-readback.sql` checks removal separately. Earlier cleanup proof belongs to the earlier disposed fixture and is not proof that these new rows are gone. Immutable audit and Stripe sandbox history are retained.
+The new disposable replay fixture was removed after fresh explicit owner approval: one QA lead/contact, one request/receipt, three refund records, two tasks and two suppressed notices. Independent readback confirms zero scoped rows. See `release-cleanup-verification.json`. `proposed-release-cleanup.sql` is the exact executed cleanup; immutable audit and Stripe sandbox history are retained.

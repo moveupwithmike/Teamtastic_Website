@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-30",
+  "approval": "Fresh explicit owner approval: Delete only this new sandbox replay fixture",
+  "status": "Deleted and independently verified",
+  "removed": {
+    "leads": 1,
+    "prospects": 1,
+    "requests": 1,
+    "receipts": 1,
+    "refunds": 3,
+    "tasks": 2,
+    "suppressed_notices": 2
+  },
+  "remaining": {
+    "leads": 0,
+    "notices": 0,
+    "prospects": 0,
+    "receipts": 0,
+    "refunds": 0,
+    "requests": 0,
+    "tasks": 0
+  },
+  "retained": "Sandbox functions, immutable audit, Stripe sandbox provider history and all real client data"
+}

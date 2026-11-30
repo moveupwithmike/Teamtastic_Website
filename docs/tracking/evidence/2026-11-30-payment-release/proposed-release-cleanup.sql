@@ -1,4 +1,4 @@
--- Proposed removal of this release's disposable QA replay fixture only. Execute only after fresh owner approval.
+-- Executed after fresh explicit owner approval; only this release's disposable QA replay fixture. Independent zero-row readback is recorded alongside this file.
 begin;
 do $guard$ begin
 if not exists(select 1 from public.leads where id='742ee38b-d6ed-4b32-9282-0306ae5fabe0' and prospect_id='c0af7fbc-5a72-449f-bc48-64b4812673c5' and context->>'qa_run'='eddy-payment-release-20261130' and context->>'synthetic_test'='true') then raise exception 'Not current QA fixture';end if;

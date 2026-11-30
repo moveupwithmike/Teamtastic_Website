@@ -490,10 +490,10 @@
       "name": "Payments, refunds and payment status",
       "plain_english": "Creates checkout requests, records payment updates, handles refunds and identifies payment mismatches.",
       "status": "Partial",
-      "current_findings": "November 30: Website payment fixes published in PR23/main 53060d0 and verified live. Two new service-only sandbox reconciliation functions installed after specific owner approval; original production functions and payment settings are unchanged. All 961 CI tests/121 files, normal/strict types and audit pass. Fifteen installed database checks and four sandbox-only rollback assertions pass. Seven actual signed historical fake Checkout/refund deliveries through protected Preview prove one receipt after duplicate replay, matched $200 refunds and late failed-refund persistence. Paid retry keeps one Checkout; invalid/tampered/opposite-mode requests reject. No real money, live Stripe reads, messages, bookings, commercial ledger or client conversion. New QA replay fixture awaits specific cleanup approval; temporary forwarder stopped. Automatic hosted sandbox callback and remaining browser limits prevent whole-module certification.",
+      "current_findings": "November 30: Website payment fixes published in PR23/main 53060d0 and verified live. Two new service-only sandbox reconciliation functions installed after specific owner approval; original production functions and payment settings are unchanged. All 961 CI tests/121 files, normal/strict types and audit pass. Fifteen installed database checks and four sandbox-only rollback assertions pass. Seven actual signed historical fake Checkout/refund deliveries through protected Preview prove one receipt after duplicate replay, matched $200 refunds and late failed-refund persistence. Paid retry keeps one Checkout; invalid/tampered/opposite-mode requests reject. No real money, live Stripe reads, messages, bookings, commercial ledger or client conversion. New QA replay fixture removed after specific approval and independently verified absent; temporary forwarder stopped. Automatic hosted sandbox callback and remaining browser limits prevent whole-module certification.",
       "readiness_class": "Partial",
       "operating_state": "Website fixes live; sandbox-only repair enabled in branch Preview; production functions/settings unchanged; all restricted automation Off",
-      "next_action": "Approve disposal of the new replay fixture. Separately configure a permanent automatic sandbox callback and complete remaining browser edge checks before calling the sandbox unattended. Keep production payments and restricted automation unchanged.",
+      "next_action": "Separately configure a permanent automatic sandbox callback and complete remaining browser edge checks before calling the sandbox unattended. Keep production payments and restricted automation unchanged.",
       "assessment_as_of": "2026-11-30",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "combined_client_journey_evidence": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
@@ -11453,11 +11453,11 @@
     },
     "cleanup": {
       "temporary_listener_and_proxy": "stopped",
-      "database": "New disposable replay fixture retained pending explicit deletion approval",
-      "retained": "Immutable audit and Stripe sandbox payment/refund history"
+      "database": "Fresh owner-approved disposal completed. Independent readback shows zero new QA leads, contacts, requests, receipts, refunds, tasks and notices.",
+      "retained": "Immutable audit and Stripe sandbox payment/refund history",
+      "evidence": "release-cleanup-verification.json"
     },
     "remaining": [
-      "Delete new disposable QA replay fixture after fresh owner approval",
       "Permanent automatic hosted sandbox callback is not configured: real signatures were delivered through a temporary CLI-to-protected-Preview forwarder",
       "Full failed-bank Website browser checkout and final full-refund browser reload retain earlier test limits",
       "Production real-money behavior deliberately unchanged and not certified"
@@ -11465,7 +11465,31 @@
     "review_blocks": {
       "shared_function_replacement": "Rejected; not executed",
       "additive_functions": "Initial rejection resolved by explicit owner approval; only the sandbox functions installed",
-      "new_qa_disposal": "Blocked pending fresh explicit owner approval"
+      "new_qa_disposal": "Resolved by fresh explicit owner approval; exact-ID cleanup and independent readback complete"
     }
+  },
+  "payment_release_cleanup_2026_11_30": {
+    "date": "2026-11-30",
+    "approval": "Fresh explicit owner approval: Delete only this new sandbox replay fixture",
+    "status": "Deleted and independently verified",
+    "removed": {
+      "leads": 1,
+      "prospects": 1,
+      "requests": 1,
+      "receipts": 1,
+      "refunds": 3,
+      "tasks": 2,
+      "suppressed_notices": 2
+    },
+    "remaining": {
+      "leads": 0,
+      "notices": 0,
+      "prospects": 0,
+      "receipts": 0,
+      "refunds": 0,
+      "requests": 0,
+      "tasks": 0
+    },
+    "retained": "Sandbox functions, immutable audit, Stripe sandbox provider history and all real client data"
   }
 }

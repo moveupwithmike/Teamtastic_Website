@@ -50,11 +50,11 @@
   },
   "cleanup": {
     "temporary_listener_and_proxy": "stopped",
-    "database": "New disposable replay fixture retained pending explicit deletion approval",
-    "retained": "Immutable audit and Stripe sandbox payment/refund history"
+    "database": "Fresh owner-approved disposal completed. Independent readback shows zero new QA leads, contacts, requests, receipts, refunds, tasks and notices.",
+    "retained": "Immutable audit and Stripe sandbox payment/refund history",
+    "evidence": "release-cleanup-verification.json"
   },
   "remaining": [
-    "Delete new disposable QA replay fixture after fresh owner approval",
     "Permanent automatic hosted sandbox callback is not configured: real signatures were delivered through a temporary CLI-to-protected-Preview forwarder",
     "Full failed-bank Website browser checkout and final full-refund browser reload retain earlier test limits",
     "Production real-money behavior deliberately unchanged and not certified"
@@ -62,6 +62,6 @@
   "review_blocks": {
     "shared_function_replacement": "Rejected; not executed",
     "additive_functions": "Initial rejection resolved by explicit owner approval; only the sandbox functions installed",
-    "new_qa_disposal": "Blocked pending fresh explicit owner approval"
+    "new_qa_disposal": "Resolved by fresh explicit owner approval; exact-ID cleanup and independent readback complete"
   }
 }
