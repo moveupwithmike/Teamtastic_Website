@@ -732,5 +732,6 @@
     "No Stripe APIs/keys/configuration or real payments touched.",
     "No outbound/provider/social/advertising writes or emails. No new runtime deployment."
   ],
-  "source_state": "Saved on local codex/website-access-review-20261130 review branch; GitHub main merge pending. Database changes installed."
+  "source_state": "Historical initial local-only delivery is superseded by the Website access follow-up and security PR #22.",
+  "source_pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/22"
 }

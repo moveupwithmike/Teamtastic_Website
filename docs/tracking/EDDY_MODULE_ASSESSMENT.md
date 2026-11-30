@@ -2,7 +2,7 @@
 
 ## Remaining Website access checks — November 30, 2026
 
-**Fixed and verified in the database.** This follow-up supersedes the earlier missing-booking-fixture, client-membership and delegated-access pending notes. Earlier local-only security source/evidence is included in the same owner-authorized security PR; use its merge receipt for final main delivery.
+**Fixed and verified in the database.** This follow-up supersedes the earlier missing-booking-fixture, client-membership and delegated-access pending notes. Earlier local-only security source/evidence is included in [security PR #22](https://github.com/moveupwithmike/Teamtastic_Website/pull/22); its merge receipt records final main delivery.
 
 | Area | Status | What the checks proved |
 | --- | --- | --- |

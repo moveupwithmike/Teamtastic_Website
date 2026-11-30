@@ -11240,7 +11240,8 @@
       "Other client membership/update policies and delegated commercial guards need fresh allowed/denied tests.",
       "Shared gameplay/Host/infrastructure excluded."
     ],
-    "source_state": "Initial local-only delivery is superseded by website_access_followup_2026_11_30 and its security PR merge record."
+    "source_state": "Initial local-only delivery is superseded by website_access_followup_2026_11_30 and its security PR merge record.",
+    "source_pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/22"
   },
   "website_access_followup_2026_11_30": {
     "state": "Targeted remaining Website client/commercial access checks fixed and verified; shared game/Host finding remains excluded",
@@ -11263,6 +11264,7 @@
     "open_finding": "W08: shared events Admins can manage events policy still allows inactive-admin reads. Confirmed and unchanged under owner gameplay/Host restriction; separate authorization required.",
     "controls": "Projected fingerprint unchanged: 2cc9f26418592b7e38f182ea4a0f9510. No Stripe/provider/message/social/Reddit/ad action.",
     "cleanup": "All labelled fixtures rolled back; original QA client/contact and session count unchanged.",
-    "delivery": "Earlier local-only security evidence is consolidated with this follow-up through the owner-authorized security PR; its GitHub merge receipt records final main delivery."
+    "delivery": "Earlier local-only security evidence is consolidated with this follow-up through the owner-authorized security PR; its GitHub merge receipt records final main delivery.",
+    "source_pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/22"
   }
 }

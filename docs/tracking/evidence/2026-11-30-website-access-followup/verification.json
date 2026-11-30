@@ -2,7 +2,7 @@
   "date": "2026-11-30",
   "state": "Website client-access follow-up fixed and verified; shared game/Host/infrastructure review remains excluded",
   "supersedes": "Earlier booking-fixture and client-membership/delegate pending notes in 2026-11-30-website-access-review",
-  "delivery": "Database migrations installed. Source prepared for the owner-authorized protected-main PR merge; delivery receipt is tracked by the associated PR.",
+  "delivery": "Database migrations installed. Current and earlier security source/evidence consolidated through PR #22; use its merge receipt for protected-main delivery.",
   "findings_fixed": [
     "Booking-change clients could insert approved/declined states and forged resolver fields. Pending-only/null-resolution policy now enforced.",
     "Package/attendee creators could be reassigned by ordinary clients; identity/client/creator fields now immutable for ordinary callers while trusted staff/server operations retain authority.",
@@ -108,5 +108,6 @@
     },
     "unchanged_categories": true,
     "note": "790 underlying advisory entries are not 790 proven vulnerabilities. MCP health advisor failed; a fresh health-clear claim is not made. CLI security advisors and initial last-hour PostgreSQL errors (zero rows) were inspected."
-  }
+  },
+  "source_pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/22"
 }
