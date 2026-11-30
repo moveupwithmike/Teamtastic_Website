@@ -1,0 +1,112 @@
+{
+  "date": "2026-11-30",
+  "state": "Website client-access follow-up fixed and verified; shared game/Host/infrastructure review remains excluded",
+  "supersedes": "Earlier booking-fixture and client-membership/delegate pending notes in 2026-11-30-website-access-review",
+  "delivery": "Database migrations installed. Source prepared for the owner-authorized protected-main PR merge; delivery receipt is tracked by the associated PR.",
+  "findings_fixed": [
+    "Booking-change clients could insert approved/declined states and forged resolver fields. Pending-only/null-resolution policy now enforced.",
+    "Package/attendee creators could be reassigned by ordinary clients; identity/client/creator fields now immutable for ordinary callers while trusted staff/server operations retain authority.",
+    "Saved packages could reference another client event. INSERT and UPDATE now validate the source event belongs to the same client.",
+    "Client membership did not consistently require an active, non-anonymous identity or valid session. Thirty individually source-guarded Website policies now enforce the shared Website-only identity guard.",
+    "Nine client delegates and seven commercial administration delegates did not consistently check active/revoked sessions. Entry guards added; existing authority checks, service pathways and business logic retained."
+  ],
+  "checks": {
+    "new_website_assertions": 133,
+    "new_permission_checks": 132,
+    "known_exclusion_assertions": 1,
+    "commercial_permission_checks": 38,
+    "total_new_permission_checks": 170,
+    "prior_client_request": 13,
+    "prior_staff_policy": 36,
+    "prior_conversion": 8,
+    "prior_rpc_signatures": 87,
+    "prior_actual_denied_rpc_calls": 174,
+    "prior_permitted_service_reporting_read": 1,
+    "website_tests": 914,
+    "website_test_files": 117,
+    "strict_typecheck": "passed",
+    "lint": "zero errors; one existing warning",
+    "dependency_audit_vulnerabilities": 0,
+    "rollback_rehearsals": [
+      21,
+      38
+    ]
+  },
+  "migrations": [
+    {
+      "name": "close_remaining_website_client_access_gaps",
+      "stored_source_hash": "f084dedd37613a1a9af226ff46298cb0",
+      "version": "20261130121309"
+    },
+    {
+      "name": "guard_website_commercial_delegate_sessions",
+      "source_hash": "f9149516609a8681ec179ddbe20e8ed3",
+      "version": "20261130122218"
+    }
+  ],
+  "policy_count": 30,
+  "delegate_entry_guards": 16,
+  "new_private_helpers": 2,
+  "attribution_triggers": 2,
+  "proof": {
+    "controls": {
+      "ads": false,
+      "google_writes": false,
+      "hash": "2cc9f26418592b7e38f182ea4a0f9510",
+      "meta_writes": false,
+      "outbound": "off",
+      "prospecting": false,
+      "reddit": false,
+      "social": false
+    },
+    "cleanup": {
+      "attendees": 0,
+      "booking_changes": 0,
+      "clients": 0,
+      "communications": 0,
+      "events": 0,
+      "packages": 0,
+      "requests": 0
+    },
+    "qa_profile_and_session_hashes_unchanged": true,
+    "other_event_policies_unchanged": true,
+    "event_other_policies_hash": "58327b8c1a821ea09f48b4cd2e389018",
+    "migration_bytes_match_ledger": true,
+    "function_definitions_match": 16,
+    "commercial_function_grants_unchanged": true
+  },
+  "open_findings": [
+    {
+      "id": "W08",
+      "state": "Confirmed; excluded by owner boundary",
+      "scope": "Shared events admin policy: Admins can manage events",
+      "finding": "The role-only shared game/Host admin policy still permits an inactive administrator to read event rows. Independently confirmed after Website client policy repair.",
+      "next": "Requires separately authorized shared game/Host access-policy review. Do not treat the Website fix as clearing this policy."
+    }
+  ],
+  "remaining_limits": [
+    "This is a database access review, not a new browser sign-in, every-API-route audit, live game test or whole-system security certificate.",
+    "Successful write-capable duplicate/proposal/client-merge/handoff functions were not executed against real records; authorized tests stopped at missing-record/input validation.",
+    "Existing direct-database maintenance exception in private.has_active_auth_session is unchanged. Valid, nonexistent/revoked and expired session IDs were tested explicitly.",
+    "Shared private.can_view_game_event, increment_ai_credits and guest/attendee submit_event_feedback retain their separate contracts; not modified as client-account delegates.",
+    "Shared game/Host policies, game server, pg_net relocation and registry types remain outside scope.",
+    "Stripe APIs/configuration untouched. No real or sandbox payment transaction, email, outbound provider call, social publication, Reddit or ad write performed."
+  ],
+  "advisors": {
+    "raw_entries": 790,
+    "levels": {
+      "INFO": 174,
+      "WARN": 616
+    },
+    "categories": {
+      "rls_enabled_no_policy": 174,
+      "extension_in_public": 1,
+      "unsupported_reg_types": 2,
+      "anon_security_definer_function_executable": 39,
+      "authenticated_security_definer_function_executable": 452,
+      "auth_allow_anonymous_sign_ins": 122
+    },
+    "unchanged_categories": true,
+    "note": "790 underlying advisory entries are not 790 proven vulnerabilities. MCP health advisor failed; a fresh health-clear claim is not made. CLI security advisors and initial last-hour PostgreSQL errors (zero rows) were inspected."
+  }
+}

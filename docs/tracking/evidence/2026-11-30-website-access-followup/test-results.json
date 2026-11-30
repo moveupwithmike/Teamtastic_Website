@@ -1,0 +1,690 @@
+{
+  "website": [
+    {
+      "passed": true,
+      "test": "active administrator can decline without changing event"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: booking_change_requests staff policy"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: client_contacts staff policy"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: client_saved_event_packages staff policy"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: clients staff policy"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: event_attendees staff policy"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: event_communications staff policy"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: event_experience_proposals staff policy"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: event_feedback staff policy"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: event_requests staff policy"
+    },
+    {
+      "passed": true,
+      "test": "anonymous administrator booking resolver boundary checked"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: booking_change_requests staff policy"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: client_contacts staff policy"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: client_saved_event_packages staff policy"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: clients staff policy"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: event_attendees staff policy"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: event_communications staff policy"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: event_experience_proposals staff policy"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: event_feedback staff policy"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: event_requests staff policy"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client blocked by booking resolver delegate"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client blocked by claim delegate"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client blocked by duplicate delegate"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client blocked by feedback delegate"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client blocked by proposal decision delegate"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client blocked by recap delegate"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client blocked by recommendations delegate"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client blocked by summary delegate"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client blocked from booking_change_requests"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client blocked from client_contacts"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client blocked from client_saved_event_packages"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client blocked from event_attendees"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client blocked from event_communications"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client blocked from event_experience_proposals"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client blocked from event_requests"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client blocked from events"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client delegated summary boundary checked"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client direct client row boundary checked"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_client proposals delegate returns no rows"
+    },
+    {
+      "passed": true,
+      "test": "attendee creator attribution checked"
+    },
+    {
+      "passed": true,
+      "test": "attendee foreign event reassignment blocked"
+    },
+    {
+      "passed": true,
+      "test": "booking-change forged approved blocked"
+    },
+    {
+      "passed": true,
+      "test": "booking-change forged declined blocked"
+    },
+    {
+      "passed": true,
+      "test": "booking-change forged resolver fields checked"
+    },
+    {
+      "passed": true,
+      "test": "client admin branding edit allowed"
+    },
+    {
+      "passed": true,
+      "test": "client contact self-promotion blocked"
+    },
+    {
+      "passed": true,
+      "test": "client may cancel unchanged scheduled invitation"
+    },
+    {
+      "passed": true,
+      "test": "client server-owned commercial field update blocked"
+    },
+    {
+      "passed": true,
+      "test": "expired session identity denied"
+    },
+    {
+      "passed": true,
+      "test": "foreign event booking change blocked"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: booking_change_requests staff policy"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: client_contacts staff policy"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: client_saved_event_packages staff policy"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: clients staff policy"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: event_attendees staff policy"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: event_communications staff policy"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: event_experience_proposals staff policy"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: event_feedback staff policy"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: event_requests staff policy"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership blocked by booking resolver delegate"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership blocked by claim delegate"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership blocked by duplicate delegate"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership blocked by feedback delegate"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership blocked by proposal decision delegate"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership blocked by recap delegate"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership blocked by recommendations delegate"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership blocked by summary delegate"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership blocked from booking_change_requests"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership blocked from client_contacts"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership blocked from client_saved_event_packages"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership blocked from event_attendees"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership blocked from event_communications"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership blocked from event_experience_proposals"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership blocked from event_requests"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership delegated summary boundary checked"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership direct client row boundary checked"
+    },
+    {
+      "passed": true,
+      "test": "inactive_membership proposals delegate returns no rows"
+    },
+    {
+      "passed": true,
+      "test": "KNOWN EXCLUSION: shared game event admin policy still permits inactive-admin read"
+    },
+    {
+      "passed": true,
+      "test": "normal own contact edit allowed"
+    },
+    {
+      "passed": true,
+      "test": "ordinary client retains published recommendation read"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: booking_change_requests staff policy"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: client_contacts staff policy"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: client_saved_event_packages staff policy"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: clients staff policy"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: event_attendees staff policy"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: event_communications staff policy"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: event_experience_proposals staff policy"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: event_feedback staff policy"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: event_requests staff policy"
+    },
+    {
+      "passed": true,
+      "test": "organizer own attendee deletion allowed"
+    },
+    {
+      "passed": true,
+      "test": "organizer own package deletion allowed"
+    },
+    {
+      "passed": true,
+      "test": "own attendee create and edit allowed"
+    },
+    {
+      "passed": true,
+      "test": "own delegated portal summary allowed"
+    },
+    {
+      "passed": true,
+      "test": "own feedback summary read allowed"
+    },
+    {
+      "passed": true,
+      "test": "own package create and edit allowed"
+    },
+    {
+      "passed": true,
+      "test": "own pending booking-change request allowed"
+    },
+    {
+      "passed": true,
+      "test": "own recap reaches completed-event validation without running game"
+    },
+    {
+      "passed": true,
+      "test": "package creator attribution checked"
+    },
+    {
+      "passed": true,
+      "test": "package foreign event reference checked"
+    },
+    {
+      "passed": true,
+      "test": "prepared client invitation scheduling allowed; no dispatch"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: booking_change_requests staff policy"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: client_contacts staff policy"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: client_saved_event_packages staff policy"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: clients staff policy"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: event_attendees staff policy"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: event_communications staff policy"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: event_experience_proposals staff policy"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: event_feedback staff policy"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: event_requests staff policy"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session blocked by booking resolver delegate"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session blocked by claim delegate"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session blocked by duplicate delegate"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session blocked by feedback delegate"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session blocked by proposal decision delegate"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session blocked by recap delegate"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session blocked by recommendations delegate"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session blocked by summary delegate"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session blocked from booking_change_requests"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session blocked from client_contacts"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session blocked from client_saved_event_packages"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session blocked from event_attendees"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session blocked from event_communications"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session blocked from event_experience_proposals"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session blocked from event_requests"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session blocked from events"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session direct client row boundary checked"
+    },
+    {
+      "passed": true,
+      "test": "revoked_session proposals delegate returns no rows"
+    },
+    {
+      "passed": true,
+      "test": "valid session identity accepted"
+    },
+    {
+      "passed": true,
+      "test": "verified ordinary client retains already-claimed portal lookup"
+    },
+    {
+      "passed": true,
+      "test": "viewer attendee deletion affects zero rows"
+    },
+    {
+      "passed": true,
+      "test": "viewer package insert blocked"
+    },
+    {
+      "passed": true,
+      "test": "viewer package update affects zero rows"
+    },
+    {
+      "passed": true,
+      "test": "viewer retains own package read"
+    }
+  ],
+  "commercial": [
+    {
+      "passed": true,
+      "test": "active_admin: conversion deal read checked"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: create client contact authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: finalize request conversion authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: merge clients authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: preview merge authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: resolve client authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "active_admin: sale event handoff authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: conversion deal read checked"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: create client contact authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: finalize request conversion authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: merge clients authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: preview merge authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: resolve client authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "anonymous_admin: sale event handoff authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: conversion deal read checked"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: create client contact authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: finalize request conversion authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: merge clients authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: preview merge authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: resolve client authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "inactive_admin: sale event handoff authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: conversion deal read checked"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: create client contact authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: finalize request conversion authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: merge clients authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: preview merge authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: resolve client authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "ordinary_client_spoofed_metadata: sale event handoff authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: conversion deal read checked"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: create client contact authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: finalize request conversion authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: merge clients authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: preview merge authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: resolve client authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "revoked_admin_session: sale event handoff authority checked without business mutation"
+    },
+    {
+      "passed": true,
+      "test": "service client resolution retains authority; input validation only"
+    },
+    {
+      "passed": true,
+      "test": "service client/contact creation retains authority; input validation only"
+    },
+    {
+      "passed": true,
+      "test": "service commercial handoff retains authority; input validation only"
+    }
+  ]
+}

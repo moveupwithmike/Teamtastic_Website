@@ -26,7 +26,7 @@
       "Pending sign-off": 1
     },
     "latest_read_only_reassessment": "November 27: all 50 modules and 213 mapped source paths reviewed against recorded evidence; current configuration, selected scheduler metadata, mailbox/reporting/certification/social setup, public Website response and client release read without changing settings. This was not a new 50-module end-to-end test.",
-    "security_advisory_review": "November30: three targeted Website safeguards installed; 13 client-request,36 staff-policy and8 conversion-guard checks pass. 87 Website RPC signatures block174 guest/client calls; service reporting read passes. Health clear;127 grouped advisories remain. Broader Website policy/delegate review partial; gameplay/Host excluded.",
+    "security_advisory_review": "November30: prior targeted safeguards plus remaining Website access follow-up installed.170 new permission checks and57 prior regressions pass;174 guest/client RPC calls denied.30 policies and16 entry guards verified.790 underlying security advisory entries unchanged (not790 proven vulnerabilities).Shared inactive-admin events access remains an explicit open Game/Host-scope finding. Fresh health advisor unavailable; no blanket security certification.",
     "latest_consolidation": "November29:50 modules indexed.36 Working in tested scope,7 tested/live-cycle-unverified,2 setup missing,4 Partial,1 pending sign-off. M04 public write gap is fixed and the separately approved post-restriction native-date enquiry passed and was cleaned."
   },
   "modules": [
@@ -509,14 +509,14 @@
       "readiness": "Applied commercial repair and fresh ordinary-client portal verification passed within explicitly simulated-payment scope",
       "readiness_review_date": "2026-11-26",
       "live_provider_evidence": "docs/tracking/evidence/2026-11-26-simulated-sale-handoff/verification.json",
-      "next_action": "Retain simulated commercial/client handoff and explicit staff confirmation.",
+      "next_action": "Retain commercial session/role regressions and separately scoped paid/live handoff verification.",
       "readiness_class": "Working in tested scope",
       "operating_state": "Simulated sale handoff proved",
       "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "combined_client_journey_evidence": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
       "website_client_acceptance_evidence": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
-      "access_review_evidence": "docs/tracking/evidence/2026-11-30-website-access-review/verification.json"
+      "access_review_evidence": "docs/tracking/evidence/2026-11-30-website-access-followup/verification.json"
     },
     {
       "id": "M34",
@@ -527,7 +527,7 @@
       "readiness_review_date": "2026-11-27",
       "live_provider_evidence": "docs/tracking/evidence/2026-11-26-ordinary-client-signin/verification.json",
       "readiness": "Published and verified live within client sign-in/access/account-settings scope.",
-      "next_action": "Retain tenant/session safeguards; mailbox delivery remains outside the no-email QA test and marketing stays off.",
+      "next_action": "Retain valid/revoked/expired/anonymous/inactive session and delegated portal claim/summary checks; this pass adds database proof, not a fresh browser login.",
       "account_settings_evidence": "docs/tracking/evidence/2026-11-27-client-account-settings/verification.json",
       "readiness_class": "Working in tested scope",
       "operating_state": "Client portal LIVE; original QA role/details restored",
@@ -538,7 +538,7 @@
       "older_recap_links_evidence": "docs/tracking/evidence/2026-11-27-older-client-recap-links/verification.json",
       "unmarked_recap_links_evidence": "docs/tracking/evidence/2026-11-27-unmarked-client-recap-links/verification.json",
       "website_client_acceptance_evidence": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
-      "access_review_evidence": "docs/tracking/evidence/2026-11-30-website-access-review/verification.json"
+      "access_review_evidence": "docs/tracking/evidence/2026-11-30-website-access-followup/verification.json"
     },
     {
       "id": "M35",
@@ -549,7 +549,7 @@
       "readiness_review_date": "2026-11-27",
       "live_provider_evidence": "docs/tracking/evidence/2026-11-26-client-portal-verification/verification.json",
       "readiness": "Published and verified live within controlled client event/payment/planning and booking-change scope",
-      "next_action": "Review booking-change INSERT status/resolution authority using an isolated client-planning fixture; preserve no-game scope.",
+      "next_action": "Retain pending-only booking-change, resolver authority, tenant and readiness regressions; no gameplay/Host action is certified.",
       "planning_evidence": "docs/tracking/evidence/2026-11-26-client-planning-changes/verification.json",
       "error_message_evidence": "docs/tracking/evidence/2026-11-27-client-booking-errors/verification.json",
       "readiness_class": "Working in tested scope",
@@ -558,7 +558,7 @@
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "combined_client_journey_evidence": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
       "website_client_acceptance_evidence": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
-      "access_review_evidence": "docs/tracking/evidence/2026-11-30-website-access-review/verification.json"
+      "access_review_evidence": "docs/tracking/evidence/2026-11-30-website-access-followup/verification.json"
     },
     {
       "id": "M36",
@@ -573,7 +573,8 @@
       "readiness_class": "Working in tested scope",
       "operating_state": "Client approval live",
       "assessment_as_of": "2026-11-27",
-      "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json"
+      "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+      "access_review_evidence": "docs/tracking/evidence/2026-11-30-website-access-followup/verification.json"
     },
     {
       "id": "M37",
@@ -588,7 +589,8 @@
       "readiness_class": "Working in tested scope",
       "operating_state": "Branding preparation live",
       "assessment_as_of": "2026-11-27",
-      "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json"
+      "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
+      "access_review_evidence": "docs/tracking/evidence/2026-11-30-website-access-followup/verification.json"
     },
     {
       "id": "M38",
@@ -605,7 +607,8 @@
       "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "combined_client_journey_evidence": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
-      "website_client_acceptance_evidence": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json"
+      "website_client_acceptance_evidence": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
+      "access_review_evidence": "docs/tracking/evidence/2026-11-30-website-access-followup/verification.json"
     },
     {
       "id": "M39",
@@ -622,7 +625,8 @@
       "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "combined_client_journey_evidence": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
-      "website_client_acceptance_evidence": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json"
+      "website_client_acceptance_evidence": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
+      "access_review_evidence": "docs/tracking/evidence/2026-11-30-website-access-followup/verification.json"
     },
     {
       "id": "M40",
@@ -657,7 +661,8 @@
       "recap_loading_evidence": "docs/tracking/evidence/2026-11-27-client-recap-loading/verification.json",
       "older_recap_links_evidence": "docs/tracking/evidence/2026-11-27-older-client-recap-links/verification.json",
       "unmarked_recap_links_evidence": "docs/tracking/evidence/2026-11-27-unmarked-client-recap-links/verification.json",
-      "website_client_acceptance_evidence": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json"
+      "website_client_acceptance_evidence": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
+      "access_review_evidence": "docs/tracking/evidence/2026-11-30-website-access-followup/verification.json"
     },
     {
       "id": "M42",
@@ -671,7 +676,8 @@
       "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "combined_client_journey_evidence": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
-      "website_client_acceptance_evidence": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json"
+      "website_client_acceptance_evidence": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
+      "access_review_evidence": "docs/tracking/evidence/2026-11-30-website-access-followup/verification.json"
     },
     {
       "id": "M43",
@@ -681,11 +687,11 @@
       "current_findings": "Saved-package reuse, counts, date reset, safe retry, draft copy and loyalty progress passed. Remaining limit: Loyalty is recognition; no discount or reserved inventory was proved. November29 fresh repeat request saved pending in live ordinary-client portal; duplicate RPC passed rollback; live duplicate dialog/date validation observed but fresh duplicate save unverified.",
       "readiness_class": "Working in tested scope",
       "operating_state": "Repeat-booking/recognition live",
-      "next_action": "Retain the controlled repeat-booking path.",
+      "next_action": "Retain package ownership/source-event/attribution and viewer/organizer regressions; actual game duplication remains separately scoped.",
       "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "website_client_acceptance_evidence": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
-      "access_review_evidence": "docs/tracking/evidence/2026-11-30-website-access-review/verification.json"
+      "access_review_evidence": "docs/tracking/evidence/2026-11-30-website-access-followup/verification.json"
     },
     {
       "id": "M44",
@@ -765,11 +771,11 @@
       "current_findings": "Scoped QA cleanup and control hash remain verified. The new intake QA lead/task/suppressed outbox were removed and the existing owned QA contact restored; previous QA records preserved. Public lead INSERT bypass is closed by the reviewed restriction and17 denial checks.127 grouped security entries are not blanket clearance of790 prior object findings; shared Game/Host remediation remains excluded.",
       "readiness_class": "Working in tested scope",
       "operating_state": "Scoped retention/audit rules active",
-      "next_action": "Continue individual client membership/update and delegated commercial access checks; targeted staff/request gaps are fixed, not a full security certification.",
+      "next_action": "Separately scope shared Game/Host inactive-admin events access (W08); keep Website access regressions and API-route/security-advisory review distinct from this completed targeted database pass.",
       "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "security_review_evidence": "docs/tracking/evidence/2026-11-29-evidence-security-review/verification.json",
-      "access_review_evidence": "docs/tracking/evidence/2026-11-30-website-access-review/verification.json"
+      "access_review_evidence": "docs/tracking/evidence/2026-11-30-website-access-followup/verification.json"
     },
     {
       "id": "M50",
@@ -11234,6 +11240,29 @@
       "Other client membership/update policies and delegated commercial guards need fresh allowed/denied tests.",
       "Shared gameplay/Host/infrastructure excluded."
     ],
-    "source_state": "Saved on local codex/website-access-review-20261130 review branch; GitHub main merge pending; database changes installed."
+    "source_state": "Initial local-only delivery is superseded by website_access_followup_2026_11_30 and its security PR merge record."
+  },
+  "website_access_followup_2026_11_30": {
+    "state": "Targeted remaining Website client/commercial access checks fixed and verified; shared game/Host finding remains excluded",
+    "evidence": "docs/tracking/evidence/2026-11-30-website-access-followup/verification.json",
+    "fixed": [
+      "Pending-only booking changes with server-owned resolver fields.",
+      "Immutable client/creator/record attribution on packages and attendees; saved-package source events must match the client.",
+      "Active, non-anonymous, valid-session identity checks on 30 individually listed Website client/staff policies.",
+      "Session/identity entry checks on 16 client and commercial delegates; trusted service authority preserved."
+    ],
+    "checks": {
+      "new_permission_checks": 170,
+      "known_shared_exclusion_assertions": 1,
+      "previous_permission_checks": 57,
+      "previous_actual_denied_rpc_calls": 174,
+      "website_tests": 914,
+      "strict_typecheck": "passed",
+      "dependency_audit_vulnerabilities": 0
+    },
+    "open_finding": "W08: shared events Admins can manage events policy still allows inactive-admin reads. Confirmed and unchanged under owner gameplay/Host restriction; separate authorization required.",
+    "controls": "Projected fingerprint unchanged: 2cc9f26418592b7e38f182ea4a0f9510. No Stripe/provider/message/social/Reddit/ad action.",
+    "cleanup": "All labelled fixtures rolled back; original QA client/contact and session count unchanged.",
+    "delivery": "Earlier local-only security evidence is consolidated with this follow-up through the owner-authorized security PR; its GitHub merge receipt records final main delivery."
   }
 }
