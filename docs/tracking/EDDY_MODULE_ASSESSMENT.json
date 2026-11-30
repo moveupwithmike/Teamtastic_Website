@@ -490,14 +490,15 @@
       "name": "Payments, refunds and payment status",
       "plain_english": "Creates checkout requests, records payment updates, handles refunds and identifies payment mismatches.",
       "status": "Partial",
-      "current_findings": "Published checkout expiry/provider-response/linkage receipt safeguards; mocked session create/reuse, amount binding and test-mode webhook suppression pass. Real rollback summary shows $1000 paid, zero remaining and no second deposit. Remaining limit: Real Stripe provider checkout/charge/refund remains untested; financial fixtures never persisted.",
+      "current_findings": "November 30: actual isolated Website checkout created one $200 USD session in Teamtastic sandbox and owner completed it with test-card details. Stripe confirmed complete/paid/livemode false. After initial dev-server stalls, a targeted production build of both payment routes and complete-project TypeScript checks passed. The normal Next.js HTTP server accepted a resend of the same actual signed provider event; real database recorded one paid test receipt/request. Replay retained one receipt; invalid/tampered signatures and synthetic live-mode payloads returned 400. Sandbox fulfillment stayed ineligible with zero ledger/client/message/marketing writes. Both notifications suppressed. All disposable Website QA records removed, local services stopped, immutable audit and sandbox provider payment retained. 36 existing code tests pass; 29 browser assets contain no server credentials. Production settings/deployment and all restricted controls unchanged. Remaining: sandbox refund/delayed/failure cycles, browser return page and separately scoped deployed sandbox proof; real money intentionally remains off.",
       "readiness_class": "Partial",
-      "operating_state": "Assessment payments SIMULATED",
-      "next_action": "Keep Stripe simulated; real provider proof needs separate authorization.",
-      "assessment_as_of": "2026-11-29",
+      "operating_state": "Sandbox checkout/webhook verified in isolated Website; live payments not used",
+      "next_action": "Keep live payments and restricted automation off. Next permitted verification: sandbox refund/delayed/failure-recovery tests; any deployed sandbox environment requires separate publication scope.",
+      "assessment_as_of": "2026-11-30",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "combined_client_journey_evidence": "docs/tracking/evidence/2026-11-27-combined-website-client/verification.json",
-      "website_client_acceptance_evidence": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json"
+      "website_client_acceptance_evidence": "docs/tracking/evidence/2026-11-29-website-client-acceptance/verification.json",
+      "sandbox_connection_evidence": "docs/tracking/evidence/2026-11-30-stripe-sandbox/verification.json"
     },
     {
       "id": "M33",
@@ -11192,5 +11193,18 @@
   "native_date_verification_2026_11_29": {
     "state": "passed; cleaned",
     "evidence": "docs/tracking/evidence/2026-11-29-legacy-protected-intake/native-date-verification.json"
+  },
+  "stripe_sandbox_verification_2026_11_30": {
+    "module": "M32",
+    "status": "Partial",
+    "evidence": "docs/tracking/evidence/2026-11-30-stripe-sandbox/verification.json",
+    "sandbox_checkout_paid": true,
+    "signed_provider_retry_verified": true,
+    "ordinary_next_http_wrapper_verified": true,
+    "production_changed": false,
+    "all_restricted_features_unchanged": true,
+    "selected_route_build_passed": true,
+    "complete_project_types_passed": true,
+    "cleanup_verified": true
   }
 }

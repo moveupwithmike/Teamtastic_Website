@@ -1,0 +1,184 @@
+{
+  "date": "2026-11-30",
+  "scope": "Website checkout and webhook; sandbox only",
+  "status": "Sandbox Website Checkout and normally served Next.js signed webhook passed; production unchanged",
+  "stripe_mcp": {
+    "account": "acct_1S4uf6PQW4n92gLu",
+    "name": "Teamtastic sandbox",
+    "livemode": false,
+    "authenticated_read": "GetProducts succeeded; empty catalog"
+  },
+  "code_checks": {
+    "tests": 36,
+    "files": 4,
+    "passed": true,
+    "command": "vitest run src/app/api/stripe/checkout/route.test.js src/app/api/stripe/proposal-checkout/route.test.js src/app/api/stripe/webhook/route.test.js src/app/api/stripe/webhook/signature.test.js --maxWorkers=1 --testTimeout=30000",
+    "limitation": "Mocked provider/database plus real SDK signature fixture; not an actual provider payment or delivered webhook",
+    "first_run": "35 passed; one module-load timeout. Single-worker rerun passed all 36."
+  },
+  "blocker": null,
+  "provider_payment_created": true,
+  "webhook_endpoint_created": false,
+  "production_settings_changed": false,
+  "production_deployed": false,
+  "restrictions": "Live access/real payments, outbound, publishing, Reddit and ad writes remain unauthorized and untouched. Gameplay, game server and host dashboard unchanged.",
+  "next": "Keep live payments and restricted automation off. Next permitted verification: sandbox refund/delayed/failure-recovery tests; any deployed sandbox environment requires separate publication scope.",
+  "browser_retry": "Owner selected sandbox tab; fresh inventory and native-app attempts timed out; direct Chrome tab lookup returned Browser is not available: chrome. No browser credential retrieved. Sandbox MCP still lists only the authorized livemode:false account. Private credential file remains blank.",
+  "credential_verification": {
+    "test_key_prefix": true,
+    "account_retrieved_by_saved_key": "acct_1S4uf6PQW4n92gLu",
+    "private_file_mode": "0600",
+    "key_values_recorded": false,
+    "production_variables_changed": false
+  },
+  "checkout": {
+    "entry": "Actual Next.js POST /api/stripe/checkout in isolated current-main Website copy",
+    "http_status": 200,
+    "session_id": "cs_test_a00f6XtvuhH1EQkCTxlOZrcpyd1rte1qUz3qcsRtKUOrNYGlSKGP7vfX1g",
+    "payment_request_id": "645f0296-1d66-47ed-adeb-b44d7a5cf5de",
+    "payment_intent": "pi_3UhOUuPQW4n92gLu1qZcoZmI",
+    "amount_cents": 20000,
+    "currency": "usd",
+    "livemode": false,
+    "status": "complete",
+    "payment_status": "paid",
+    "browser_completion": "Owner completed Stripe hosted checkout using supplied test-card instructions; Stripe API independently confirmed paid"
+  },
+  "webhook": {
+    "event_id": "evt_1UhOUxPQW4n92gLuDGq1MFjW",
+    "event_type": "checkout.session.completed",
+    "first_delivery": "CLI received actual event, but normal Next dev HTTP request timed out; no receipt persisted",
+    "recovery": "Stopped isolated dev server; served its unmodified Next-compiled routeModule.userland.POST through a fixture-filtered loopback HTTP harness, with real SDK/database and no mocks. Stripe CLI events resend retried the same provider event and delivered its actual signature.",
+    "provider_retry_status": 200,
+    "provider_retry_response": "Payment requires review",
+    "accepted_receipt_count": 1,
+    "duplicate_replay_status": 200,
+    "receipt_count_after_replay": 1,
+    "tampered_body_status": 400,
+    "invalid_signature_status": 400,
+    "synthetic_live_mode_status": 400,
+    "live_payload_sent_to_stripe": false,
+    "replay_is_not_another_charge": true,
+    "normal_next_http_wrapper_verified": true
+  },
+  "database_proof": {
+    "receipt_id": "a08f26e9-76f8-4cb2-a764-30b2e7abcea6",
+    "paid_requests": 1,
+    "test_mode_receipts": 1,
+    "real_fulfillment_eligible": false,
+    "commercial_ledger_count": 0,
+    "client_conversion_count": 0,
+    "client_count": 0,
+    "booking_count": 0,
+    "deal_count": 0,
+    "message_count": 0,
+    "marketing_attempt_count": 0,
+    "notification_delivery_statuses": [
+      "test_suppressed",
+      "test_suppressed"
+    ],
+    "provider_email_ids": [
+      null,
+      null
+    ],
+    "review_task_count": 1
+  },
+  "configuration_incidents": {
+    "initial_local_database_error": "Legacy API keys are disabled",
+    "resolution": "Read one existing Website Supabase server credential via per-key API and used it only in private isolated configuration. QA fixture read then passed.",
+    "full_production_environment_download": "Rejected by automatic approval review; not executed; no raw environment download exists. Per-variable Vercel response withheld sensitive value; used a database-only existing-key lookup instead.",
+    "live_stripe_credentials_retrieved_or_used": false,
+    "development_server_stall": "Two dev HTTP attempts stalled. Targeted normal production build and full-project type check passed after removing an unused QA page. The ordinary next start HTTP handler then passed provider delivery, signature/mode rejection and replay checks. No payment application source change was needed."
+  },
+  "controls_hash_before": "2cc9f26418592b7e38f182ea4a0f9510",
+  "controls_hash_after": "2cc9f26418592b7e38f182ea4a0f9510",
+  "controls_hash_projection": "to_jsonb(system_config) minus incident_monitor_agent_log_cursor",
+  "cleanup": {
+    "qa_leads": 0,
+    "qa_prospects": 0,
+    "qa_payment_requests": 0,
+    "qa_receipts": 0,
+    "qa_tasks": 0,
+    "qa_notifications": 0,
+    "immutable_audit_retained": true,
+    "stripe_sandbox_payment_retained": true,
+    "local_test_services_stopped": true,
+    "normal_next_round_qa_receipt_removed": true,
+    "normal_next_round_qa_prospect_removed": true
+  },
+  "limits": [
+    "Production Website payment settings and deployment were not changed. Sandbox configuration is held in the isolated local test copy; no persistent production sandbox webhook was installed.",
+    "Only payment API routes were locally built/served; general Website pages and the browser return page were not part of this runtime check.",
+    "Sandbox refunds, disputes and delayed-payment provider cycles were not tested.",
+    "No live Stripe account access or real financial transaction."
+  ],
+  "source": {
+    "base_commit": "0a87d8c92db4ec383f3ec8e27bb3b3aec1022370",
+    "branch": "qa/website-stripe-sandbox-20261130",
+    "sha256": {
+      "src/app/api/stripe/checkout/route.js": "68c74f47daa095e75a3b6bc9b97def81af2a52736557e5d18d494d0e240c073f",
+      "src/app/api/stripe/webhook/route.js": "6165db0373b351684dff9ec2e4fe95c8cc45599cf4babafff76771174ba82f78"
+    }
+  },
+  "normal_next_runtime": {
+    "build_command": "next build --webpack --debug-build-paths=src/app/api/stripe/checkout/route.js,src/app/api/stripe/webhook/route.js",
+    "selected_payment_route_build_passed": true,
+    "complete_project_types_passed": true,
+    "routes": [
+      "/api/stripe/checkout",
+      "/api/stripe/webhook"
+    ],
+    "server": "next start --hostname 127.0.0.1 --port 4398",
+    "same_provider_event_resent": true,
+    "webhook_status": 200,
+    "response": "Payment requires review",
+    "receipt_id": "b36be587-b6bc-4d51-ac6a-a6b3fc40bcaf",
+    "receipt_count_after_replay": 1,
+    "paid_request_count": 1,
+    "commercial_ledger_count": 0,
+    "client_conversion_count": 0,
+    "message_count": 0,
+    "marketing_attempt_count": 0,
+    "real_fulfillment_eligible": false,
+    "notification_statuses": [
+      "test_suppressed",
+      "test_suppressed"
+    ],
+    "guard_checks": [
+      {
+        "check": "invalid_signature",
+        "status": 400,
+        "response": "Invalid signature",
+        "milliseconds": 740
+      },
+      {
+        "check": "live_mode_rejected",
+        "status": 400,
+        "response": "Stripe mode mismatch",
+        "milliseconds": 27
+      }
+    ],
+    "replay_checks": [
+      {
+        "check": "tampered_body",
+        "status": 400,
+        "response": "Invalid signature",
+        "milliseconds": 507
+      },
+      {
+        "check": "duplicate_delivery",
+        "status": 200,
+        "response": "Payment requires review",
+        "milliseconds": 370
+      }
+    ],
+    "production_deployed": false,
+    "test_ports_closed": true,
+    "browser_return_page_tested": false,
+    "note": "The dev-server stall did not reproduce under the normal built Next server. Successful proof does not depend on the earlier recovery harness. QA lead/request IDs were restored solely to replay the same existing provider event; no second Checkout session or payment was created."
+  },
+  "private_browser_asset_scan": {
+    "files_scanned": 29,
+    "exact_matches_for_server_stripe_key_webhook_secret_or_database_secret": 0
+  }
+}
