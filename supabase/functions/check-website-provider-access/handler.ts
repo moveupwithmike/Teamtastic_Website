@@ -1,6 +1,6 @@
 import {checkGoogleAdsReadAccess,readGoogleAdsCampaignInventory} from "../_shared/google-ads-read.ts";
 import {readMetaAdsInventory} from "../_shared/meta-ads-read.js";
-import {fetchWebsiteNews,NewsCooldown} from "../_shared/news-provider.ts";
+import {fetchWebsiteNews,NewsCooldown,NewsUnavailable} from "../_shared/news-provider.ts";
 import {authorizeWebhook,serviceClient} from "../_shared/runtime.ts";
 const ALLOWED=["apollo","resend","gdelt","reddit","gmail","ai","ads","google_ads","google_ads_campaigns","meta_ads_campaigns"];
 type Result={provider:string;check:string;http?:number|null;passed?:boolean;reason?:string;[key:string]:unknown};
@@ -28,7 +28,7 @@ export async function handleProviderAccess(request:Request,deps={authorize:autho
    await check(provider,"configured_sender_domain",async()=>{const domain=String(cfg.prospecting_from_email||"").replace(/.*</,"").replace(/>.*/,"").split("@")[1]?.toLowerCase();const r=await api("https://api.resend.com/domains?limit=100",{headers:headers(key)});const item=r.body?.data?.find((d:{name:string})=>d.name===domain);return{http:r.http,passed:r.ok&&item?.status==="verified",sender_domain:domain||null,domain_status:item?.status||null,emails_sent:0};});
   } else if(provider==="gdelt"){
    try {const u=new URL("https://api.gdeltproject.org/api/v2/doc/doc");for(const[k,v]of Object.entries({query:'"Teamtastic" sourcelang:english',mode:"artlist",format:"json",sort:"datedesc",timespan:"7d",maxrecords:"1"}))u.searchParams.set(k,v);const r=await fetchWebsiteNews(db,u,Date.now()+30000,deps.fetcher,true);const b=await r.json();results.push({provider,check:"owned_company_public_news_query",http:r.status,passed:Array.isArray(b?.articles),returned_count:Array.isArray(b?.articles)?b.articles.length:null,signals_saved:0});}
-   catch(error){results.push({provider,check:"owned_company_public_news_query",passed:false,...(error instanceof NewsCooldown?{http:error.http,reason:"provider_cooldown",retry_at:error.retryAt}:{reason:"news_provider_or_cooldown_failure"}),signals_saved:0});}
+   catch(error){results.push({provider,check:"owned_company_public_news_query",passed:false,...(error instanceof NewsCooldown?{http:error.http,reason:error instanceof NewsUnavailable?"provider_unavailable":"provider_cooldown",retry_at:error.retryAt}:{reason:"news_provider_or_cooldown_failure"}),signals_saved:0});}
   } else if(provider==="reddit"){
    // Credential presence is not commercial approval; never probe around this gate.
    results.push({provider,check:"commercial_access_gate",passed:false,reason:cfg.organic_reddit_commercial_approval_confirmed?"approved_source_test_requires_separate_request":"commercial_approval_not_confirmed",credentials_configured:Boolean(deps.env("REDDIT_CLIENT_ID")&&deps.env("REDDIT_CLIENT_SECRET")),requests_made:0});

@@ -1,0 +1,123 @@
+{
+  "deployed": [
+    {
+      "slug": "collect-phase3-signals",
+      "version": 44,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "files": [
+        {
+          "file": "collect-phase3-signals/index.ts",
+          "matches": true
+        },
+        {
+          "file": "collect-phase3-signals/handler.ts",
+          "matches": true
+        },
+        {
+          "file": "_shared/runtime.ts",
+          "matches": true
+        },
+        {
+          "file": "_shared/news-provider.ts",
+          "matches": true
+        },
+        {
+          "file": "_shared/event-signals.ts",
+          "matches": true
+        },
+        {
+          "file": "collect-phase3-signals/deno.json",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "slug": "check-website-provider-access",
+      "version": 15,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "files": [
+        {
+          "file": "check-website-provider-access/index.ts",
+          "matches": true
+        },
+        {
+          "file": "check-website-provider-access/handler.ts",
+          "matches": true
+        },
+        {
+          "file": "_shared/google-ads-read.ts",
+          "matches": true
+        },
+        {
+          "file": "_shared/meta-ads-read.js",
+          "matches": true
+        },
+        {
+          "file": "_shared/news-provider.ts",
+          "matches": true
+        },
+        {
+          "file": "_shared/runtime.ts",
+          "matches": true
+        },
+        {
+          "file": "check-website-provider-access/deno.json",
+          "matches": true
+        }
+      ]
+    }
+  ],
+  "auth_review": [
+    {
+      "name": "check-website-provider-access/index.ts",
+      "identical": true,
+      "original_equal": true,
+      "old_length": 103,
+      "new_length": 103
+    },
+    {
+      "name": "check-website-provider-access/handler.ts",
+      "identical": false,
+      "original_equal": true,
+      "old_length": 11021,
+      "new_length": 11093
+    },
+    {
+      "name": "_shared/google-ads-read.ts",
+      "identical": true,
+      "original_equal": true,
+      "old_length": 6411,
+      "new_length": 6411
+    },
+    {
+      "name": "_shared/meta-ads-read.js",
+      "identical": true,
+      "original_equal": true,
+      "old_length": 2136,
+      "new_length": 2136
+    },
+    {
+      "name": "_shared/news-provider.ts",
+      "identical": false,
+      "original_equal": true,
+      "old_length": 2302,
+      "new_length": 3064
+    },
+    {
+      "name": "_shared/runtime.ts",
+      "identical": true,
+      "original_equal": true,
+      "old_length": 3992,
+      "new_length": 3992
+    },
+    {
+      "name": "check-website-provider-access/deno.json",
+      "identical": true,
+      "original_equal": true,
+      "old_length": 15,
+      "new_length": 15
+    }
+  ]
+}

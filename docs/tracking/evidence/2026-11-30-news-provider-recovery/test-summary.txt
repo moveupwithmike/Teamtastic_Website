@@ -1,0 +1,8 @@
+Old code: 35 passed, 9 failed (HTTP outage/transport pause and collector batch-stop regressions).
+Fixed source: 311 Edge tests passed, 0 failed; no network permission.
+Exact release bundles: 61 tests passed, 0 failed; no network permission.
+Live database pacing regression: PASS; transaction rolled back.
+Live auth: unsigned collector401; unsigned provider diagnostic401.
+Live source: both bundles match tested payloads.
+Live provider: one429; next diagnostic held with zero external requests.
+Operating-state hash unchanged: 2cc9f26418592b7e38f182ea4a0f9510

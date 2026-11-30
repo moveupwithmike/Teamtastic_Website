@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-30",
+  "source": "gdelt",
+  "diagnostic": true,
+  "query_company": "Microsoft",
+  "max_records": 10,
+  "error": "news_provider_cooldown",
+  "kind": "NewsCooldown",
+  "provider_http": null,
+  "retry_at": "2026-11-30T20:58:50.621+00:00",
+  "provider_calls": 0,
+  "provider_metadata": null,
+  "gates": [
+    {
+      "rpc": "reserve_website_news_request",
+      "http": 200,
+      "result": {
+        "reason": "provider_cooldown",
+        "allowed": false,
+        "retry_at": "2026-11-30T20:58:50.621+00:00"
+      }
+    }
+  ]
+}

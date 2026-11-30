@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-30",
+  "source": "gdelt",
+  "diagnostic": true,
+  "query_company": "Microsoft",
+  "max_records": 10,
+  "error": "news_provider_cooldown",
+  "kind": "NewsCooldown",
+  "provider_http": 429,
+  "retry_at": "2026-11-30T20:58:50.621+00:00",
+  "provider_calls": 1,
+  "provider_metadata": {
+    "http": 429,
+    "content_type": null,
+    "retry_after": null,
+    "server": "GDELT Server",
+    "body_sha256": "44c03f8dd984184218c90dc7e64aed9e6e2d8b17426feb5aa7933b3c44df64c6",
+    "body_summary": "GDELT asks for one request every five seconds or provider contact for larger queries; no Retry-After header."
+  },
+  "gates": [
+    {
+      "rpc": "reserve_website_news_request",
+      "http": 200,
+      "result": {
+        "reason": "reserved",
+        "allowed": true
+      }
+    },
+    {
+      "rpc": "defer_website_news_requests",
+      "http": 200,
+      "result": {
+        "saved": true,
+        "retry_at": "2026-11-30T20:58:50.621+00:00"
+      }
+    }
+  ]
+}

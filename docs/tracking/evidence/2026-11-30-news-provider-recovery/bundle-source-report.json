@@ -1,0 +1,93 @@
+[
+  {
+    "function": "collect-phase3-signals",
+    "file": "supabase/functions/collect-phase3-signals/index.ts",
+    "changed": false,
+    "preserved_deployed_bytes": true,
+    "matches_main_before": true
+  },
+  {
+    "function": "collect-phase3-signals",
+    "file": "supabase/functions/collect-phase3-signals/handler.ts",
+    "changed": true,
+    "preserved_deployed_bytes": false,
+    "matches_main_before": true
+  },
+  {
+    "function": "collect-phase3-signals",
+    "file": "supabase/functions/_shared/runtime.ts",
+    "changed": false,
+    "preserved_deployed_bytes": true,
+    "matches_main_before": false
+  },
+  {
+    "function": "collect-phase3-signals",
+    "file": "supabase/functions/_shared/news-provider.ts",
+    "changed": true,
+    "preserved_deployed_bytes": false,
+    "matches_main_before": true
+  },
+  {
+    "function": "collect-phase3-signals",
+    "file": "supabase/functions/_shared/event-signals.ts",
+    "changed": false,
+    "preserved_deployed_bytes": true,
+    "matches_main_before": true
+  },
+  {
+    "function": "collect-phase3-signals",
+    "file": "supabase/functions/collect-phase3-signals/deno.json",
+    "changed": false,
+    "preserved_deployed_bytes": true,
+    "matches_main_before": true
+  },
+  {
+    "function": "check-website-provider-access",
+    "file": "supabase/functions/check-website-provider-access/index.ts",
+    "changed": false,
+    "preserved_deployed_bytes": true,
+    "matches_main_before": true
+  },
+  {
+    "function": "check-website-provider-access",
+    "file": "supabase/functions/check-website-provider-access/handler.ts",
+    "changed": true,
+    "preserved_deployed_bytes": false,
+    "matches_main_before": true
+  },
+  {
+    "function": "check-website-provider-access",
+    "file": "supabase/functions/_shared/google-ads-read.ts",
+    "changed": false,
+    "preserved_deployed_bytes": true,
+    "matches_main_before": true
+  },
+  {
+    "function": "check-website-provider-access",
+    "file": "supabase/functions/_shared/meta-ads-read.js",
+    "changed": false,
+    "preserved_deployed_bytes": true,
+    "matches_main_before": true
+  },
+  {
+    "function": "check-website-provider-access",
+    "file": "supabase/functions/_shared/news-provider.ts",
+    "changed": true,
+    "preserved_deployed_bytes": false,
+    "matches_main_before": true
+  },
+  {
+    "function": "check-website-provider-access",
+    "file": "supabase/functions/_shared/runtime.ts",
+    "changed": false,
+    "preserved_deployed_bytes": true,
+    "matches_main_before": true
+  },
+  {
+    "function": "check-website-provider-access",
+    "file": "supabase/functions/check-website-provider-access/deno.json",
+    "changed": false,
+    "preserved_deployed_bytes": true,
+    "matches_main_before": true
+  }
+]

@@ -1,6 +1,6 @@
 import { authorizeWebhook, errorText, functionError, serviceClient } from "../_shared/runtime.ts";
 
-import { fetchWebsiteNews, NewsCooldown, NewsBudgetReached } from "../_shared/news-provider.ts";
+import { fetchWebsiteNews, NewsCooldown, NewsUnavailable, NewsPauseFailed, NewsBudgetReached } from "../_shared/news-provider.ts";
 import { eventSignal } from "../_shared/event-signals.ts";
 
 const PROVIDER = "gdelt";
@@ -183,12 +183,17 @@ export async function handleSignalCollection(request: Request, dependencies = { 
           break;
         }
         failures.push({ company_id: company.id, error: errorText(error).slice(0, 240) });
+        if (error instanceof NewsPauseFailed) {
+          // Failed persistence must not let this batch keep hitting the provider.
+          stopReason = "news_cooldown_save_failed";
+          break;
+        }
         if (error instanceof NewsCooldown) {
           // Leave signal_checked_at unstamped so this company goes first next run,
-          // and stop the run — more requests now would only extend the throttle.
-          rateLimited = true;
+          // and stop the run during throttling or a temporary provider outage.
+          rateLimited = error.http === 429;
           retryAt = error.retryAt;
-          stopReason = "provider_rate_limited";
+          stopReason = error instanceof NewsUnavailable ? "provider_unavailable" : error.http === 429 ? "provider_rate_limited" : "provider_cooldown";
           break;
         }
         // Failed lookups remain due for a later successful run.
