@@ -1,0 +1,61 @@
+{
+  "dispatch": [
+    {
+      "diagnostic_request_id": 67624
+    }
+  ],
+  "hosted": [
+    {
+      "id": 67624,
+      "status_code": 200,
+      "timed_out": false,
+      "error_msg": null,
+      "diagnostic_result": {
+        "stripe": "not_called",
+        "results": [
+          {
+            "http": 429,
+            "check": "owned_company_public_news_query",
+            "passed": false,
+            "reason": "provider_cooldown",
+            "provider": "gdelt",
+            "retry_at": "2026-12-01T03:53:05.504+00:00",
+            "signals_saved": 0
+          }
+        ],
+        "read_only": true,
+        "checked_at": "2026-12-01T03:38:05.543Z",
+        "external_messages": 0,
+        "enrichment_executed": false,
+        "prospect_records_saved": 0,
+        "provider_pacing_state_updated": true
+      }
+    }
+  ],
+  "controls": [
+    {
+      "next_diagnostic_gate": {
+        "reason": "provider_cooldown",
+        "allowed": false,
+        "retry_at": "2026-12-01T03:53:05.504+00:00"
+      },
+      "controls_hash": "2cc9f26418592b7e38f182ea4a0f9510",
+      "outbound_mode": "off",
+      "prospecting_enabled": false,
+      "phase3_research_enabled": false,
+      "phase3_enrichment_enabled": false,
+      "phase3_scoring_enabled": false,
+      "phase3_drafting_enabled": false,
+      "warm_relationship_signals_enabled": false,
+      "organic_reddit_commercial_approval_confirmed": false,
+      "advertising_master_enabled": false,
+      "advertising_safety_monitor_enabled": false,
+      "social_master_enabled": false,
+      "news": {
+        "enabled": false,
+        "retry_at": "2026-12-01T03:53:05.504+00:00",
+        "last_success_at": null
+      }
+    }
+  ]
+}

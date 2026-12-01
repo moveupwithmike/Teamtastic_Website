@@ -151,10 +151,10 @@
       "name": "Researching customer needs",
       "plain_english": "Looks for company news and event clues that may explain why someone would need an event.",
       "status": "Off",
-      "current_findings": "Another paced live GDELT diagnostic returned429 after more than 20 minutes; no Retry-After. Shared cooldown held the follow-up with zero provider requests. Temporary HTTP/transport failures previously let collection continue across companies; deployed collector44 and provider-check15 now save a pause, stop the batch and distinguish outage from throttle.311 Edge tests and61 exact-bundle checks pass. Auth/controls unchanged; no successful live retrieval certified.",
+      "current_findings": "Hosted authenticated diagnostic returned GDELT429 after earlier paced local rejections. Shared cooldown held the next reservation; no signals, prospects or messages. Provider rejection is not isolated to the computer, but exact cause remains unknown. Previous outage safeguards remain deployed. Alternatives reviewed from official sources; none installed or positively tested. Controls unchanged.",
       "operating_state": "Research OFF",
       "readiness": "QA company/event/warm workflow passes; enabled live provider/CRM cycle unverified.",
-      "next_action": "Keep research Off. Resolve provider availability or select an approved alternative, then make one paced diagnostic. Enabled live provider-to-CRM cycle remains unverified.",
+      "next_action": "Keep research Off. Owner review of bounded GNews evaluation (commercial Essential listed EUR49.99/month); confirm cost and adapter/test scope before any new provider or activation. TheNewsAPI is lower-priced but commercial-use terms need confirmation.",
       "readiness_review_date": "2026-11-30",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
@@ -164,7 +164,8 @@
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "news_warm_evidence": "docs/tracking/evidence/2026-11-27-news-warm-signals/verification.json",
       "controlled_acquisition_evidence": "docs/tracking/evidence/2026-11-30-controlled-acquisition/verification.json",
-      "news_recovery_evidence": "docs/tracking/evidence/2026-11-30-news-provider-recovery/verification.json"
+      "news_recovery_evidence": "docs/tracking/evidence/2026-11-30-news-provider-recovery/verification.json",
+      "gdelt_access_evidence": "docs/tracking/evidence/2026-11-30-gdelt-access-review/verification.json"
     },
     {
       "id": "M10",
@@ -11614,5 +11615,85 @@
       "Collector live positive enabled cycle not run; research remains disabled",
       "Existing collector bundle keeps its older unused authorizeServiceRole helper; no auth changes in this task"
     ]
+  },
+  "gdelt_access_review_2026_11_30": {
+    "date": "2026-11-30",
+    "checked_at_utc": "2026-12-01T03:38:05.543Z",
+    "checked_at_eastern": "2026-11-30T22:38:05.543-05:00",
+    "scope": "Read-only GDELT access diagnosis and provider comparison; no provider change",
+    "hosted_test": {
+      "request_id": 67624,
+      "diagnostic_http": 200,
+      "provider_http": 429,
+      "provider": "gdelt",
+      "query": "owned company Teamtastic, English,7 days,max1 article",
+      "external_news_requests": 1,
+      "authentication": "Existing protected provider diagnostic succeeded; webhook secret stayed inside database-to-function header",
+      "retry_at_utc": "2026-12-01T03:53:05.504+00:00",
+      "followup_gate": "denied provider_cooldown; no additional external request",
+      "external_messages": 0,
+      "signals_saved": 0,
+      "prospect_records_saved": 0,
+      "enrichment_executed": false,
+      "stripe": "not_called"
+    },
+    "finding": "GDELT also rejects a paced request from the hosted Website diagnostic, hours after the earlier local test. The rejection is not isolated to the local computer. Exact provider-side cause remains unproven; no successful retrieval certified.",
+    "existing_fix": "Collector44/provider-check15 and persistent pause remain installed. No code, schema, credentials, source selection or activation changed; only diagnostic audit and pacing timestamp advanced.",
+    "recommendation": "Evaluate GNews as the clearest small commercial API candidate before any switch. Owner approval and secure credentials are required for a new-provider test/adoption; no signup, trial, charge, provider installation or new key occurred.",
+    "alternatives": [
+      {
+        "provider": "GNews",
+        "monthly_price": "EUR49.99 Essential,monthly billing",
+        "limits": "1000 requests/day;25 articles/request",
+        "fit": "Phrase/boolean search and dates fit company monitoring; commercial use explicitly supported on paid plan",
+        "remaining": "Unbenchmarked company coverage; needs adapter with<=200-character queries, response normalization, secure key, budget/cooldown/error and same-company/dedup tests. Free plan is for noncommercial/evaluation,12h delayed.",
+        "sources": [
+          "https://gnews.io/",
+          "https://gnews.io/legal/terms-of-service",
+          "https://docs.gnews.io/endpoints/search-endpoint"
+        ]
+      },
+      {
+        "provider": "TheNewsAPI",
+        "monthly_price": "USD19 Basic,monthly billing",
+        "limits": "2500 requests/day;25 articles/request",
+        "fit": "Lower listed price; phrase/boolean search and link/title fields",
+        "remaining": "Published generic terms limit commercial/automated Site use without approval; obtain explicit confirmation for this automated commercial API workflow before choosing. No key or request tested.",
+        "sources": [
+          "https://www.thenewsapi.com/pricing",
+          "https://www.thenewsapi.com/documentation",
+          "https://www.thenewsapi.com/tos"
+        ]
+      },
+      {
+        "provider": "NewsAPI.org",
+        "monthly_price": "USD449 Business,monthly billing",
+        "limits": "250000 requests/month",
+        "fit": "Company phrase/boolean search, dates and article metadata; production plan available",
+        "remaining": "High cost relative to Eddy bounded news collection; free Developer plan cannot be used in hosted staging/production, even internally. No key or request tested.",
+        "sources": [
+          "https://newsapi.org/pricing",
+          "https://newsapi.org/docs/endpoints/everything"
+        ]
+      },
+      {
+        "provider": "GDELT Web News NGrams3.0",
+        "monthly_price": "No price estimated; storage/processing design required",
+        "fit": "GDELT official alternative for rate-limited API users; minute-by-minute downloadable dataset",
+        "remaining": "Different ingestion/indexing architecture and article/title reconstruction/validation; not an endpoint swap; not downloaded or installed.",
+        "sources": [
+          "https://blog.gdeltproject.org/ukraine-api-rate-limiting-web-ngrams-3-0/",
+          "https://blog.gdeltproject.org/announcing-the-new-web-news-ngrams-3-0-dataset/"
+        ]
+      }
+    ],
+    "directory_search": {
+      "query": "news API",
+      "filters": [],
+      "outcome": "Directory lookup unavailable because saved CLI credential expired; no credential refresh, login, Stripe account access or payment action followed. Shortlist verified from official provider sources instead."
+    },
+    "controls_hash": "2cc9f26418592b7e38f182ea4a0f9510",
+    "preserved": "Sending, prospecting, Reddit, social publishing and ad writes/monitor Off. News/research/enrichment/scoring/drafting/warm automation Off. Stripe untouched; no payment operation. Gameplay/game server/Host untouched.",
+    "persistent_changes": "One protected diagnostic audit and news request-pacing timestamp only. No business QA data or deletions."
   }
 }
