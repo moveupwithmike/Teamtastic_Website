@@ -6,7 +6,7 @@
   "normal_types": "pass on final source in fresh isolated snapshot",
   "strict_types": "pass on final source in fresh isolated snapshot",
   "production_build": "Next supported Webpack production build passes, with normal type checks. No private env, real credentials or mocked fonts.",
-  "default_turbopack_limit": "Local sandbox denies CSS-worker port binding (Operation not permitted). Default hosted build remains a publication gate; no config changes or error suppression.",
+  "default_turbopack_limit": "Local sandbox denies CSS-worker port binding (Operation not permitted). Default hosted build remains a publication gate; no config changes or error suppression. Resolved as a release gate by successful default hosted Preview and Production builds.",
   "clean_install": "offline npm ci passes",
   "initial_regressions": "Three missing/invalid count cases and oversized-context JSON case failed before repair; final checks pass.",
   "source_hashes": {
@@ -14,5 +14,6 @@
     "src/lib/server/office/eddie.test.js": "ec1985dec0b16ed0ec7c2f77ef60d5fe7a9c988e815b5fe6e712e57881844032",
     "src/lib/server/office/eddie-lead-search.js": "995eb3bed55608f98719a71df97608abc643e61a5b93bcb806fa5bc814b1953a",
     "src/lib/server/office/eddie-lead-search.test.js": "429ec1681c1e7221a9f6d5d499133a4779680fb5a82f878ab72433cbef14e1e4"
-  }
+  },
+  "hosted_default_production_build": "Pass on approved merge d10f8e191441d39545221d7de408a89a8432fb2d"
 }

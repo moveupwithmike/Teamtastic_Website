@@ -113,10 +113,10 @@
       "name": "Finding companies and contacts",
       "plain_english": "Finds possible customers using Apollo and other prospecting paths.",
       "status": "Partial",
-      "current_findings": "One protected, owner-confirmed Apollo search returned and saved five distinct research candidates with zero search credits and no enrichment requests. Initial ten-result card was cancelled. Domains/employee counts not returned; qualification and contact enrichment unverified. Limit/context safeguards repaired locally, unpublished.",
+      "current_findings": "One protected, owner-confirmed Apollo search returned and saved five distinct research candidates with zero search credits and no enrichment requests. Initial ten-result card was cancelled. Domains/employee counts not returned; qualification and contact enrichment unverified. Limit/context safeguards published in PR #30; fresh live chat finds saved search and preview preserves five-result cap. Verification creates no extra search or enrichment request.",
       "operating_state": "Automatic discovery/prospecting OFF; one five-candidate manual search completed",
       "readiness": "Live discovery and candidate persistence verified. Full acquisition/enrichment/scoring not certified.",
-      "next_action": "Publish tested safeguards with owner approval, verify live, then separately scope at most one permitted credit-capped work-contact enrichment. Keep automation off.",
+      "next_action": "Review candidate fit, then separately scope at most one permitted credit-capped work-contact enrichment and positive scoring/queue checks. Keep sending/prospecting and other restricted controls off.",
       "readiness_review_date": "2026-11-27",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
@@ -126,7 +126,8 @@
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "contact_capture_evidence": "docs/tracking/evidence/2026-11-27-contact-search-capture/verification.json",
       "controlled_acquisition_evidence": "docs/tracking/evidence/2026-11-30-controlled-acquisition/verification.json",
-      "beta_evidence": "docs/tracking/evidence/2026-12-10-apollo-beta/verification.json"
+      "beta_evidence": "docs/tracking/evidence/2026-12-10-apollo-beta/verification.json",
+      "safeguard_release_evidence": "docs/tracking/evidence/2026-12-10-apollo-beta/release-verification.json"
     },
     {
       "id": "M08",
@@ -11749,7 +11750,7 @@
   },
   "apollo_beta_2026_12_10": {
     "date": "2026-12-10",
-    "state": "Live zero-credit discovery and candidate persistence verified; local safeguard repairs unpublished",
+    "state": "Live zero-credit discovery verified; safeguards published and verified live",
     "search_id": "36801d5c-0b8a-449b-93f3-1321c47f686e",
     "source_run_id": "db306f88-0d7d-4551-93bb-4d5e4c1ca2f7",
     "audience": {
@@ -11819,8 +11820,8 @@
       "Company size and domain identity independently confirmed; provider filter applied but these fields not returned"
     ],
     "preserved": "No Stripe/payment, GNews activation, Reddit, sending, publishing/ad-write, gameplay/game server/Host changes. No settings changed. Only five authorized research candidates and normal action/run receipts persisted.",
-    "publication": "Four Website source/test files are local only; report before publication. Status/evidence updates accompany them.",
-    "next": "Publish tested safeguards with owner approval, verify live, then separately scope at most one permitted credit-capped work-contact enrichment. Keep automation off.",
+    "publication": "Owner-approved PR #30 merged as d10f8e191441d39545221d7de408a89a8432fb2d; Vercel production Ready, public domain matches and live UI checks pass. See release-verification.json.",
+    "next": "Review candidate fit, then separately scope at most one permitted credit-capped work-contact enrichment and positive scoring/queue checks. Keep sending/prospecting and other restricted controls off.",
     "local_verification": {
       "tests": 973,
       "test_files": 121,
@@ -11829,7 +11830,7 @@
       "normal_types": "pass on final source in fresh isolated snapshot",
       "strict_types": "pass on final source in fresh isolated snapshot",
       "production_build": "Next supported Webpack production build passes, with normal type checks. No private env, real credentials or mocked fonts.",
-      "default_turbopack_limit": "Local sandbox denies CSS-worker port binding (Operation not permitted). Default hosted build remains a publication gate; no config changes or error suppression.",
+      "default_turbopack_limit": "Local sandbox denies CSS-worker port binding (Operation not permitted). Default hosted build remains a publication gate; no config changes or error suppression. Resolved as a release gate by successful default hosted Preview and Production builds.",
       "clean_install": "offline npm ci passes",
       "initial_regressions": "Three missing/invalid count cases and oversized-context JSON case failed before repair; final checks pass.",
       "source_hashes": {
@@ -11838,6 +11839,111 @@
         "src/lib/server/office/eddie-lead-search.js": "995eb3bed55608f98719a71df97608abc643e61a5b93bcb806fa5bc814b1953a",
         "src/lib/server/office/eddie-lead-search.test.js": "429ec1681c1e7221a9f6d5d499133a4779680fb5a82f878ab72433cbef14e1e4"
       }
-    }
+    },
+    "release_evidence": "release-verification.json"
+  },
+  "apollo_safeguards_release_2026_12_10": {
+    "date": "2026-12-10",
+    "state": "Published and live verification passed",
+    "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/30",
+    "merge_commit": "d10f8e191441d39545221d7de408a89a8432fb2d",
+    "merged_at": "2026-12-10T20:30:05Z",
+    "production": {
+      "id": "dpl_C8NWjaxpj1U9tv58WzWeLtHaa9JR",
+      "url": "teamtastic-website-15bvvsr2p-accendo.vercel.app",
+      "readyState": "READY",
+      "target": "production"
+    },
+    "domain": "https://www.teamtastic.events",
+    "public_domain_matches": true,
+    "ci": [
+      {
+        "name": "edge-functions-typecheck",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/48640160699/job/149487213196"
+      },
+      {
+        "name": "database-regression",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/48640160699/job/149487213691"
+      },
+      {
+        "name": "check",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/48640160699/job/149487213741"
+      }
+    ],
+    "hosted_default_build": "Next16.4.6 Turbopack compilation, normal types, build and production deployment all pass. This resolves the local CSS-worker sandbox limitation as a release gate.",
+    "browser_verification": [
+      {
+        "check": "Saved-search visibility",
+        "result": "Fresh conversation after reload finds the completed beta search by name without the ID in the prompt; returns exact ID 36801d5c-0b8a-449b-93f3-1321c47f686e, completed, maximum5, returned5, created5, duplicates0, credits0."
+      },
+      {
+        "check": "Five-result confirmation",
+        "result": "Natural-language five-result preview displays Maximum results:5 and zero credit cap. New server-generated summary is visible. Cancelled without saving or running."
+      },
+      {
+        "check": "No unapproved action",
+        "result": "No Confirm action clicked during release verification. No extra protected search, source run or enrichment request saved."
+      }
+    ],
+    "controls_readback": {
+      "before": {
+        "search": {
+          "status": "completed",
+          "created": 5,
+          "credits": 0,
+          "returned": 5
+        },
+        "controls": {
+          "social": false,
+          "scoring": false,
+          "outbound": "off",
+          "discovery": false,
+          "enrichment": false,
+          "warm_queue": false,
+          "advertising": false,
+          "meta_writes": false,
+          "prospecting": false,
+          "google_writes": false
+        },
+        "candidate_count": 5,
+        "source_run_count": 1,
+        "enrichment_requests": 0,
+        "protected_search_count": 1
+      },
+      "after": {
+        "search": {
+          "status": "completed",
+          "created": 5,
+          "credits": 0,
+          "returned": 5
+        },
+        "controls": {
+          "social": false,
+          "scoring": false,
+          "outbound": "off",
+          "discovery": false,
+          "enrichment": false,
+          "warm_queue": false,
+          "advertising": false,
+          "meta_writes": false,
+          "prospecting": false,
+          "google_writes": false
+        },
+        "candidate_count": 5,
+        "source_run_count": 1,
+        "enrichment_requests": 0,
+        "protected_search_count": 1
+      },
+      "unchanged": true
+    },
+    "negative_case_scope": "Missing/invalid counts and oversized-context behavior are verified by regression tests. Live UI verifies correct bounded preview and saved-search visibility; no provider response is mocked in production.",
+    "restrictions": "No Stripe configuration/payment calls, outbound, social publishing, Reddit/ad writes, settings activation, database migration, gameplay/game server/Host changes.",
+    "remaining": "M07 broader acquisition remains Partial. One permitted credit-capped enrichment and positive scoring/queue checks remain separately scoped."
   }
 }

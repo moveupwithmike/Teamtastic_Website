@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "state": "Live zero-credit discovery and candidate persistence verified; local safeguard repairs unpublished",
+  "state": "Live zero-credit discovery verified; safeguards published and verified live",
   "search_id": "36801d5c-0b8a-449b-93f3-1321c47f686e",
   "source_run_id": "db306f88-0d7d-4551-93bb-4d5e4c1ca2f7",
   "audience": {
@@ -70,8 +70,8 @@
     "Company size and domain identity independently confirmed; provider filter applied but these fields not returned"
   ],
   "preserved": "No Stripe/payment, GNews activation, Reddit, sending, publishing/ad-write, gameplay/game server/Host changes. No settings changed. Only five authorized research candidates and normal action/run receipts persisted.",
-  "publication": "Four Website source/test files are local only; report before publication. Status/evidence updates accompany them.",
-  "next": "Publish tested safeguards with owner approval, verify live, then separately scope at most one permitted credit-capped work-contact enrichment. Keep automation off.",
+  "publication": "Owner-approved PR #30 merged as d10f8e191441d39545221d7de408a89a8432fb2d; Vercel production Ready, public domain matches and live UI checks pass. See release-verification.json.",
+  "next": "Review candidate fit, then separately scope at most one permitted credit-capped work-contact enrichment and positive scoring/queue checks. Keep sending/prospecting and other restricted controls off.",
   "local_verification": {
     "tests": 973,
     "test_files": 121,
@@ -80,7 +80,7 @@
     "normal_types": "pass on final source in fresh isolated snapshot",
     "strict_types": "pass on final source in fresh isolated snapshot",
     "production_build": "Next supported Webpack production build passes, with normal type checks. No private env, real credentials or mocked fonts.",
-    "default_turbopack_limit": "Local sandbox denies CSS-worker port binding (Operation not permitted). Default hosted build remains a publication gate; no config changes or error suppression.",
+    "default_turbopack_limit": "Local sandbox denies CSS-worker port binding (Operation not permitted). Default hosted build remains a publication gate; no config changes or error suppression. Resolved as a release gate by successful default hosted Preview and Production builds.",
     "clean_install": "offline npm ci passes",
     "initial_regressions": "Three missing/invalid count cases and oversized-context JSON case failed before repair; final checks pass.",
     "source_hashes": {
@@ -89,5 +89,6 @@
       "src/lib/server/office/eddie-lead-search.js": "995eb3bed55608f98719a71df97608abc643e61a5b93bcb806fa5bc814b1953a",
       "src/lib/server/office/eddie-lead-search.test.js": "429ec1681c1e7221a9f6d5d499133a4779680fb5a82f878ab72433cbef14e1e4"
     }
-  }
+  },
+  "release_evidence": "release-verification.json"
 }
