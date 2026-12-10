@@ -1,0 +1,6 @@
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  121 passed (121)
+      Tests  973 passed (973)
+   Start at  15:10:22
+   Duration  16.88s (transform 1.27s, setup 5.90s, import 3.22s, tests 4.92s, environment 10.66s)

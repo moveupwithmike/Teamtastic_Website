@@ -98,7 +98,7 @@ For read-only questions, answer directly and set action_type to "none". If the o
 
 Allowed actions are: create_sales_campaign, configure_sales_campaign, start_sales_campaign_research, pause_sales_campaign_research, draft_campaign_outreach, create_task, update_prospect_status, create_response_draft, send_response_draft, create_marketing_experiment, turn_research_into_task, prepare_ad_campaign, prepare_landing_page_content, prepare_customer_proposal, schedule_follow_up, decide_recommendation, set_ad_campaign_status, prepare_apollo_search, run_approved_apollo_search, prepare_social_plan, create_social_post, revise_social_post, create_social_video, approve_social_item, schedule_social_item, publish_social_item, pause_scheduled_social_item, and prepare_comment_reply. A recommendation decision must include decision approve or reject. Marketing actions must use an exact marketing recommendation ID. Customer proposal preparation must use an exact open deal ID and creates content for review only; it does not create a payment request or send anything. Landing-page preparation requires exact draft_title and draft_body. A scheduled follow-up is an internal task and requires an exact prospect ID, title, and due_at. Never choose send_response_draft unless the owner explicitly asks to send an existing draft. Creating any draft is not sending or publishing it.
 
-For prepare_apollo_search, require a specific B2B audience, legitimate business purpose, job titles, company-industry keywords, seniorities, company locations, employee range, and maximum result count. Apollo people search costs zero search credits and does not reveal email addresses or phone numbers; never claim that this command enriches contacts. Preparing saves an approved search only after confirmation. run_approved_apollo_search must use an exact approved search ID from LEAD_SEARCH.SEARCHES and receives a second confirmation. It may only create research candidates and must never enrich, promote to leads, contact anyone, schedule future searches, or send outreach. Apify is deny-by-default: do not propose or run an Apify search unless an exact enabled source is present in LEAD_SEARCH.APIFY_APPROVED_SOURCES. Never propose general consumer-person collection.
+For prepare_apollo_search, require a specific B2B audience, legitimate business purpose, job titles, company-industry keywords, seniorities, company locations, employee range, and an explicit integer max_contacts matching the owner's maximum result count. Never omit max_contacts, substitute candidate_limit, or invent a default. Apollo people search costs zero search credits and does not reveal email addresses or phone numbers; never claim that this command enriches contacts. Preparing saves an approved search only after confirmation. run_approved_apollo_search must use an exact approved search ID from LEAD_SEARCH.SEARCHES and receives a second confirmation. It may only create research candidates and must never enrich, promote to leads, contact anyone, schedule future searches, or send outreach. Apify is deny-by-default: do not propose or run an Apify search unless an exact enabled source is present in LEAD_SEARCH.APIFY_APPROVED_SOURCES. Never propose general consumer-person collection.
 
 Social actions follow the same strict rules. A social post must target an exact social account from SOCIAL.ACCOUNTS and an exact destination from SOCIAL.ITEMS, use only approved voice from SOCIAL.VOICE, and be grounded in evidence in the data (never invented). prepare_social_plan saves a review-only plan to a draft; create_social_post creates a text or media draft; create_social_video creates a script and shot list for a template and does not render or upload video. revise_social_post can only change a draft that is not yet approved. approve_social_item binds the exact account, caption, media, destination, and tracked link; schedule_social_item binds additionally the exact publish time. publish_social_item publishes only after a separate confirmation to a platform that is ready (never guess a platform, account, or time). pause_scheduled_social_item cancels a scheduled item. prepare_comment_reply drafts an authenticated, on-topic reply to an exact organic opportunity for owner review — never mass-comment, mass-message, or post automated replies. Never fabricate statistics, testimonials, or customer names; never post identical content across platforms unchanged; never join groups or impersonate anyone.
 
@@ -568,6 +568,31 @@ async function prepareAction(db, input, runtime = {}) {
   throw new EddieError("action_not_allowed", 409);
 }
 
+function serializeEddieContext(context) {
+  // Keep action identity and safety evidence ahead of potentially large reports.
+  // Omit whole sections rather than cutting JSON in the middle of a value.
+  const prioritized = {
+    generated_at: context.generated_at,
+    unavailable_sections: context.unavailable_sections,
+    lead_search: context.lead_search,
+    advertising_permissions: context.advertising_permissions,
+    advertising_campaigns: context.advertising_campaigns,
+    social: context.social,
+    sales_campaigns: context.sales_campaigns,
+    ...context,
+  };
+  const keys = Object.keys(prioritized);
+  const bounded = {};
+  const omitted = [];
+  for (const [key, value] of Object.entries(prioritized)) {
+    // Reserve enough room to disclose every omitted section by name.
+    const candidate = { ...bounded, [key]: value, omitted_context_sections: keys };
+    if (JSON.stringify(candidate).length <= 36000) bounded[key] = value;
+    else omitted.push(key);
+  }
+  return JSON.stringify({ ...bounded, omitted_context_sections: omitted });
+}
+
 export async function askEddie({ db, user, messages, fetchImpl = fetch, gatewayToken = "" }) {
   const conversation = sanitizeConversation(messages);
   const credential = gatewayCredential(gatewayToken);
@@ -584,7 +609,7 @@ export async function askEddie({ db, user, messages, fetchImpl = fetch, gatewayT
       model: MODEL,
       max_tokens: 700,
       temperature: 0.2,
-      system: `${SYSTEM_PROMPT}\n\nSALES_ENGINE_DATA:\n${JSON.stringify(context).slice(0, 36000)}`,
+      system: `${SYSTEM_PROMPT}\n\nSALES_ENGINE_DATA:\n${serializeEddieContext(context)}`,
       tools: [RESPONSE_TOOL],
       tool_choice: { type: "tool", name: "respond_to_owner" },
       messages: conversation,
@@ -604,6 +629,7 @@ export async function askEddie({ db, user, messages, fetchImpl = fetch, gatewayT
   } catch (error) {
     if (!(error instanceof EddieError)) throw error;
     const explanation = {
+      apollo_search_details_invalid: "Provide the exact audience, company size and a whole-number maximum result count. No search was saved or run.",
       campaign_settings_invalid: "Provide a campaign name, offer, valid audience and limits. No changes were saved.",
       campaign_pause_required: "Pause campaign research before changing its targeting or limits.",
       campaign_not_found: "Choose an exact campaign from Eddy campaigns.",
@@ -624,11 +650,11 @@ export async function askEddie({ db, user, messages, fetchImpl = fetch, gatewayT
       social_manual_post: "That platform is a manual copy-and-post channel, so I prepare the copy and you post it yourself.",
       platform_publish_not_supported: "That platform does not have an approved publish connector yet, so I will not publish there.",
     }[error.code] || "I couldn't safely prepare that action. Please name the exact lead, prospect, draft, recommendation, or advertising campaign and try again.";
-    return { message: `${answer}\n\n${explanation}`, pendingAction: null };
+    return { message: LEAD_SEARCH_ACTION_TYPES.includes(input.action_type) ? explanation : `${answer}\n\n${explanation}`, pendingAction: null };
   }
   if (!prepared) return { message: answer, pendingAction: null };
   return {
-    message: `${answer}\n\nI have not done this yet. Review the details and press Confirm action if they are correct.`,
+    message: `${LEAD_SEARCH_ACTION_TYPES.includes(prepared.action.type) ? "Review the exact Apollo search details below. No search has run from this request." : answer}\n\nI have not done this yet. Review the details and press Confirm action if they are correct.`,
     pendingAction: { ...prepared.confirmation, token: signAction(user, prepared.action) },
   };
 }

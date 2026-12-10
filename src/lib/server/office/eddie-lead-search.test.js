@@ -25,6 +25,22 @@ const INPUT = {
 };
 
 describe("protected Eddie lead searches", () => {
+  it.each([undefined, null, true, "5", "five", 5.5])("rejects an absent or invalid result limit instead of defaulting to ten: %s", async (maxContacts) => {
+    const db = createSupabaseAdminMock({ tables: { system_config: { data: CONFIG, error: null } } });
+    const { prepareLeadSearchAction } = await import("./eddie-lead-search");
+    await expect(prepareLeadSearchAction(db, { ...INPUT, max_contacts: maxContacts }))
+      .rejects.toMatchObject({ code: "apollo_search_details_invalid" });
+    expect(db.from.mock.calls.map(([table]) => table)).not.toContain("protected_lead_searches");
+  });
+
+  it("preserves a five-candidate limit in the action and confirmation", async () => {
+    const db = createSupabaseAdminMock({ tables: { system_config: { data: CONFIG, error: null } } });
+    const { prepareLeadSearchAction } = await import("./eddie-lead-search");
+    const prepared = await prepareLeadSearchAction(db, { ...INPUT, max_contacts: 5 });
+    expect(prepared.action.max_contacts).toBe(5);
+    expect(prepared.confirmation.details).toContain("Maximum results: 5");
+  });
+
   it("shows the full zero-credit Apollo search before saving anything", async () => {
     const db = createSupabaseAdminMock({ tables: { system_config: { data: CONFIG, error: null } } });
     const { prepareLeadSearchAction } = await import("./eddie-lead-search");
