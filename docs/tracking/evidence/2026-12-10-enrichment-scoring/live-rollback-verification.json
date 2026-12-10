@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-10",
+  "state": "Live installed-database synthetic enrichment-to-scoring rollback passed",
+  "database_access": "Same Supabase connector now responds. No credential, permission, network-security or database configuration change was made.",
+  "test_commit": "4915111",
+  "assertions_passed": 15,
+  "assertion_evidence": "The exact prepared SQL ran successfully through its post-ROLLBACK select. Each check raises an exception on failure. The connector returns the final cleanup result, not the preceding per-assertion result set.",
+  "tested": [
+    "synthetic discovery and saved-result replay retain one candidate",
+    "normalized verified work contact links to one company",
+    "company-domain normalization prevents duplication",
+    "contact stays research_seed rather than production",
+    "expired news yields score45 and signal_fit0",
+    "fresh activity yields score69 with signal_fit24 and intent_fit0",
+    "stored score and score history agree",
+    "email-level opt-out blocks scoring",
+    "suppressed, not_interested and disqualified statuses block scoring",
+    "no messages created"
+  ],
+  "execution_result": {
+    "execution_finished": true,
+    "qa_company_remaining": 0,
+    "qa_prospect_remaining": 0,
+    "qa_candidate_remaining": 0
+  },
+  "baseline": {
+    "controls": {
+      "social": false,
+      "nurture": false,
+      "scoring": false,
+      "drafting": false,
+      "outbound": "off",
+      "research": false,
+      "followups": false,
+      "enrichment": false,
+      "warm_queue": false,
+      "advertising": false,
+      "meta_writes": false,
+      "prospecting": false,
+      "google_writes": false,
+      "automatic_discovery": false
+    },
+    "connected": true,
+    "database_time": "2026-12-10T21:27:49.553956+00:00"
+  },
+  "independent_readback": {
+    "controls": {
+      "social": false,
+      "nurture": false,
+      "scoring": false,
+      "drafting": false,
+      "outbound": "off",
+      "research": false,
+      "followups": false,
+      "enrichment": false,
+      "warm_queue": false,
+      "advertising": false,
+      "meta_writes": false,
+      "prospecting": false,
+      "google_writes": false,
+      "automatic_discovery": false
+    },
+    "remaining": {
+      "runs": 0,
+      "optouts": 0,
+      "signals": 0,
+      "attempts": 0,
+      "requests": 0,
+      "campaigns": 0,
+      "companies": 0,
+      "prospects": 0,
+      "candidates": 0
+    },
+    "apollo_beta": {
+      "created": 5,
+      "credits": 0,
+      "returned": 5,
+      "candidates": 5,
+      "search_status": "completed"
+    }
+  },
+  "provider_calls": 0,
+  "apollo_credits_used": 0,
+  "control_changes": 0,
+  "fixture_persistence": "All checked QA company, signal, contact, candidate, campaign, request, provider-attempt, source-run and opt-out records are absent after rollback.",
+  "remaining": "Live paid provider lookup, reusable one-contact approval/claim/capture flow, and subsequent owner review queue remain unverified/unimplemented. No automatic enrichment, scoring, sending, social or advertising was activated.",
+  "scope": "Website-owned data/functions only. No Stripe/payment, Reddit/ad writes, gameplay/game server or Host dashboard changes.",
+  "executed_source_sha256": "1e868d0a151bd714f69f6577799f5d5ff9c45a51c06d58c2fdc1f8be3867303f",
+  "executed_source_note": "Exact pre-execution SQL is in local commit4915111. The current file differs only in its execution-status header."
+}

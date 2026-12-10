@@ -59,6 +59,52 @@ function modelResponse(input) {
 }
 
 describe("Eddie conversation", () => {
+  it("keeps normal Office questions available before the enrichment migration is published", async () => {
+    const db = createSupabaseAdminMock({ tables: baseTables({ manual_apollo_enrichments: { data: null, error: { code: "42P01" } } }) });
+    const fetchImpl = vi.fn((_url, _options) => modelResponse({ answer: "Your existing Office data is available.", action_type: "none" }));
+    const { askEddie } = await import("./eddie");
+    const result = await askEddie({ db, user: USER, messages: [{ role: "user", content: "What needs attention?" }], fetchImpl });
+    expect(result.pendingAction).toBeNull();
+    const request = JSON.parse(fetchImpl.mock.calls[0][1].body);
+    const context = JSON.parse(request.system.split("SALES_ENGINE_DATA:\n")[1]);
+    expect(context.manual_enrichment).toBeNull();
+    expect(context.unavailable_sections).toContain("manual_enrichment");
+  });
+
+  it.each(["receipt_error", "receipt_throw"])("keeps a saved enrichment approval honest when history fails: %s", async mode => {
+    let stored = null;
+    const db = createSupabaseAdminMock({ tables: baseTables({
+      system_config: { data: { master_enabled: true, manual_apollo_enrichment_enabled: false, manual_apollo_enrichment_credit_cost: 1, manual_apollo_enrichment_rate_verified_at: new Date(Date.now() - 1000).toISOString() }, error: null },
+      apollo_candidates: ({ calls }) => {
+        const candidate = { id: "candidate-1", first_name: "QA", job_title: "HR Director", company_name: "QA Company", status: "discovered", updated_at: "unchanged", discovery_query: { protected_search_id: "search-1" } };
+        return { data: calls.some(c => c.method === "eq" && c.args[0] === "id") ? candidate : [candidate], error: null };
+      },
+      eddie_action_receipts: ({ calls }) => {
+        const insert = calls.find(c => c.method === "insert");
+        if (insert) {
+          if (stored) return { data: null, error: { code: "23505" } };
+          stored = insert.args[0]; return { data: null, error: null };
+        }
+        if (calls.some(c => c.method === "update")) {
+          if (mode === "receipt_throw") throw Error("history unavailable");
+          return { data: null, error: { message: "history unavailable" } };
+        }
+        return { data: stored, error: null };
+      },
+    }), rpc: { approve_manual_apollo_enrichment: { data: { id: "request-1", status: "approved" }, error: null } } });
+    getSupabaseAdmin.mockReturnValue(db);
+    const fetchImpl = vi.fn(() => modelResponse({ answer: "I can prepare one lookup.", action_type: "prepare_apollo_contact_enrichment", target_id: "candidate-1", max_credits: 1, business_purpose: "Owned QA test of a work contact; no outreach." }));
+    const { askEddie, executeEddieAction } = await import("./eddie");
+    const prepared = await askEddie({ db, user: USER, messages: [{ role: "user", content: "Prepare one contact with a one-credit maximum." }], fetchImpl });
+    expect(prepared.pendingAction.title).toBe("Approve one contact for enrichment");
+    const result = await executeEddieAction({ db, user: USER, token: prepared.pendingAction.token });
+    expect(result.message).toContain("Saved approval");
+    expect(result.message).toContain("do not repeat the provider lookup");
+    expect(result.history_recorded).toBe(false);
+    await expect(executeEddieAction({ db, user: USER, token: prepared.pendingAction.token })).rejects.toMatchObject({ code: "manual_enrichment_action_uncertain" });
+    expect(db.rpc.mock.calls.filter(([name]) => name === "approve_manual_apollo_enrichment")).toHaveLength(1);
+  });
+
   it.each([undefined, 10])("does not repeat an unverified model claim of five results when its limit is %s", async (maxContacts) => {
     const db = createSupabaseAdminMock({ tables: baseTables({ system_config: { data: {
       master_enabled: true, eddie_apollo_search_enabled: true, eddie_apollo_search_max_contacts: 25,
