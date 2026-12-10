@@ -1,0 +1,58 @@
+sanitizer-final
+{
+  "version": "3.5.0",
+  "template_reassembled_after_parse": false,
+  "ordinary_formatting_preserved": true,
+  "event_and_script_removed": true,
+  "unsafe_url_removed": true,
+  "arbitrary_code_executed": false
+}
+
+lint-release
+> eslint
+
+
+/private/tmp/eddy-beta-dependency-fix-20261210/src/app/office/(private)/distribution/page.js
+  315:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+✖ 1 problem (0 errors, 1 warning)
+
+
+types-release
+
+> temp_next_app@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+strict-types-release
+
+> temp_next_app@0.1.0 typecheck:strict
+> next typegen && tsc --project tsconfig.strict.json --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+tests-release
+
+ Test Files  121 passed (121)
+      Tests  963 passed (963)
+   Start at  12:37:46
+   Duration  26.76s (transform 1.78s, setup 9.23s, import 4.42s, tests 7.64s, environment 16.69s)
+
+
+build-release
+▲ Next.js 16.4.6 (Turbopack)
+✓ Compiled successfully in 1553ms
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/131) ...
+  Generating static pages using 7 workers (32/131)
+  Generating static pages using 7 workers (65/131)
+  Generating static pages using 7 workers (98/131)
+✓ Generating static pages using 7 workers (131/131) in 1158ms
+  Finalizing page optimization ...
+Route (app)                                                  Revalidate  Expire
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand

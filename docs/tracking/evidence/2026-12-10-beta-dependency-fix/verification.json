@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-10",
+  "state": "Prepared and fully checked locally; unpublished, unmerged and undeployed",
+  "base_main": "8a86a761adafe477b3a2433b296532f40d26f2ea",
+  "changes": {
+    "dompurify": "3.4.18 -> 3.5.0; runtime transitive PostHog dependency",
+    "cross-spawn": "7.0.6 -> 7.1.1; development-only ESLint tooling",
+    "minimatch": "11.0.9 -> 11.0.10; development-only TypeScript/ESLint tooling",
+    "proposal_test_clock": "Freeze only Date at2026-11-29 so the fixed future fixtures do not expire. Restore real Date after each test. No production proposal/expiry/send code changed."
+  },
+  "manifest": "package.json, all direct dependency versions, PostHog1.396.6, Next16.4.6 and other lock entries unchanged; no overrides added. Only version/resolved/integrity changed for the three packages.",
+  "verification": {
+    "sanitizer_before": "Harmless nested-form template marker reassembled on3.4.18; no code executed",
+    "sanitizer_after": "Marker cannot reassemble on3.5.0; normal formatting, script/event stripping and javascript-link stripping pass",
+    "checksum": "All three official package tarballs SHA512-verified; dependency/engine/license constraints checked; offline clean install passes",
+    "tests": 963,
+    "test_files": 121,
+    "focused_proposal_tests": 13,
+    "lint": "0 errors;1 existing distribution/page.js img warning",
+    "types": "normal and strict pass",
+    "production_build": "Unchanged default next build passes on final graph with synthetic build-only public bindings and no private env. No mock fonts or error suppression.",
+    "full_audit": {
+      "critical": 0,
+      "high": 0,
+      "moderate": 0,
+      "low": 0
+    }
+  },
+  "initial_failures": {
+    "npm_metadata": "Full-metadata request stalled. Refreshed only exact lock fields from official checksum-verified artifacts, validated dependency graph with clean npm ci. One relative cache path was misinterpreted as GitHub; corrected to absolute local path. No push/authentication succeeded in that accidental lookup.",
+    "proposal_tests": "Two happy-path fixtures expired December1. Application correctly rejected them; fixed only deterministic test Date. All invalid/past-date denial tests retained and pass.",
+    "audit": "Initial registry reset retried. Full graph then revealed two development-tool advisories beyond the initial production-only report; compatible updates close them.",
+    "build": "First unchanged build hit Google font download timeouts. The final default build retried successfully; fonts/config were not modified."
+  },
+  "scope_limit": "Specific installed dependency finding remediated, not proof the live Website was exploitable and not a whole-system security clearance. No direct Website SAFE_FOR_TEMPLATES use. SDK Product Tours uses a separate bundled sanitizer copy and does not enable that template option in its inspected consumer; bundled/external SDK code is not patched by this lock refresh.",
+  "preserved": "No activation, provider switching, paid plan, email, public publishing, live Stripe/DB/advertising action, gameplay/game server/Host change. Existing root main untouched. No root private env files copied.",
+  "next": "Owner publication approval for this tested Website dependency/test/evidence patch. Then verify the deployed version/audit before the small protected Apollo candidate test. Other beta findings remain separate."
+}

@@ -1,5 +1,11 @@
 # Eddy module assessment
 
+## Beta security preparation — December 10, 2026 (unpublished)
+
+The local dependency candidate passes 963 Website tests, normal/strict types, lint, the production build and a full audit with zero findings. It updates only transitive DOMPurify plus two development-tool patches and fixes the date clock in proposal tests. No production proposal behavior or activation changes. Publication/live verification are pending owner approval; the live Website still has its prior dependency graph.
+
+This removes the identified dependency blocker locally, not every beta limitation. Public offer/claim corrections, Gmail incident housekeeping, Google Ads 403 and the small controlled Apollo-to-CRM journey remain separate. GNews stays unconfigured, sending/prospecting and restricted controls stay off; Stripe/gameplay/Host untouched. [Exact patch scope and evidence](evidence/2026-12-10-beta-dependency-fix/verification.json).
+
 ## GDELT access decision — November 30, 2026
 
 **M09 remains Off / live retrieval unverified.** A hosted, authenticated Website diagnostic also received GDELT 429, hours after the local checks. The diagnostic saved no news/contact data and sent no messages; the shared gate held the follow-up. The block is not limited to the local computer. Its exact provider-side cause remains unknown.

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createSupabaseAdminMock } from "@/test/supabase-admin-mock";
 
 const getSupabaseAdmin = vi.fn();
@@ -16,6 +16,9 @@ const formData = (entries) => ({ get: (key) => entries[key] ?? null });
 
 describe("approveAndSendProposal", () => {
   beforeEach(() => {
+    // Keep the dated proposal fixtures future-facing without changing expiry rules.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-29T12:00:00Z"));
     vi.resetModules();
     getSupabaseAdmin.mockReset();
     sendViaResend.mockReset();
@@ -23,6 +26,8 @@ describe("approveAndSendProposal", () => {
     process.env.RESEND_API_KEY = "test-key";
     process.env.RESEND_FROM_EMAIL = "hello@example.com";
   });
+
+  afterEach(() => { vi.useRealTimers(); });
 
   it("uses the shared email helper with a stable proposal idempotency key", async () => {
     const proposal = { id: "proposal_1", prospect_id: "prospect_1", recipient_email: "buyer@example.com", status: "draft" };
