@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-10",
+  "state": "Published and live verification passed",
+  "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/30",
+  "merge_commit": "d10f8e191441d39545221d7de408a89a8432fb2d",
+  "merged_at": "2026-12-10T20:30:05Z",
+  "production": {
+    "id": "dpl_C8NWjaxpj1U9tv58WzWeLtHaa9JR",
+    "url": "teamtastic-website-15bvvsr2p-accendo.vercel.app",
+    "readyState": "READY",
+    "target": "production"
+  },
+  "domain": "https://www.teamtastic.events",
+  "public_domain_matches": true,
+  "ci": [
+    {
+      "name": "edge-functions-typecheck",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/48640160699/job/149487213196"
+    },
+    {
+      "name": "database-regression",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/48640160699/job/149487213691"
+    },
+    {
+      "name": "check",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/48640160699/job/149487213741"
+    }
+  ],
+  "hosted_default_build": "Next16.4.6 Turbopack compilation, normal types, build and production deployment all pass. This resolves the local CSS-worker sandbox limitation as a release gate.",
+  "browser_verification": [
+    {
+      "check": "Saved-search visibility",
+      "result": "Fresh conversation after reload finds the completed beta search by name without the ID in the prompt; returns exact ID 36801d5c-0b8a-449b-93f3-1321c47f686e, completed, maximum5, returned5, created5, duplicates0, credits0."
+    },
+    {
+      "check": "Five-result confirmation",
+      "result": "Natural-language five-result preview displays Maximum results:5 and zero credit cap. New server-generated summary is visible. Cancelled without saving or running."
+    },
+    {
+      "check": "No unapproved action",
+      "result": "No Confirm action clicked during release verification. No extra protected search, source run or enrichment request saved."
+    }
+  ],
+  "controls_readback": {
+    "before": {
+      "search": {
+        "status": "completed",
+        "created": 5,
+        "credits": 0,
+        "returned": 5
+      },
+      "controls": {
+        "social": false,
+        "scoring": false,
+        "outbound": "off",
+        "discovery": false,
+        "enrichment": false,
+        "warm_queue": false,
+        "advertising": false,
+        "meta_writes": false,
+        "prospecting": false,
+        "google_writes": false
+      },
+      "candidate_count": 5,
+      "source_run_count": 1,
+      "enrichment_requests": 0,
+      "protected_search_count": 1
+    },
+    "after": {
+      "search": {
+        "status": "completed",
+        "created": 5,
+        "credits": 0,
+        "returned": 5
+      },
+      "controls": {
+        "social": false,
+        "scoring": false,
+        "outbound": "off",
+        "discovery": false,
+        "enrichment": false,
+        "warm_queue": false,
+        "advertising": false,
+        "meta_writes": false,
+        "prospecting": false,
+        "google_writes": false
+      },
+      "candidate_count": 5,
+      "source_run_count": 1,
+      "enrichment_requests": 0,
+      "protected_search_count": 1
+    },
+    "unchanged": true
+  },
+  "negative_case_scope": "Missing/invalid counts and oversized-context behavior are verified by regression tests. Live UI verifies correct bounded preview and saved-search visibility; no provider response is mocked in production.",
+  "restrictions": "No Stripe configuration/payment calls, outbound, social publishing, Reddit/ad writes, settings activation, database migration, gameplay/game server/Host changes.",
+  "remaining": "M07 broader acquisition remains Partial. One permitted credit-capped enrichment and positive scoring/queue checks remain separately scoped."
+}
