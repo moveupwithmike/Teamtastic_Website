@@ -1,0 +1,32 @@
+[
+  {
+    "check": "sanitizer-final",
+    "exit_code": 0,
+    "seconds": 0.7
+  },
+  {
+    "check": "lint-release",
+    "exit_code": 0,
+    "seconds": 12.8
+  },
+  {
+    "check": "types-release",
+    "exit_code": 0,
+    "seconds": 3.7
+  },
+  {
+    "check": "strict-types-release",
+    "exit_code": 0,
+    "seconds": 1.6
+  },
+  {
+    "check": "tests-release",
+    "exit_code": 0,
+    "seconds": 27.8
+  },
+  {
+    "check": "build-release",
+    "exit_code": 0,
+    "seconds": 14.7
+  }
+]

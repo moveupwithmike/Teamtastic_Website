@@ -1,0 +1,53 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "dompurify": {
+      "name": "dompurify",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1251537,
+          "name": "dompurify",
+          "dependency": "dompurify",
+          "title": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed",
+          "url": "https://github.com/advisories/GHSA-hrxw-jjj6-2g2j",
+          "severity": "high",
+          "cwe": [
+            "CWE-79",
+            "CWE-1336"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<3.5.0"
+        }
+      ],
+      "effects": [],
+      "range": "<3.5.0",
+      "nodes": [
+        "node_modules/dompurify"
+      ],
+      "fixAvailable": true
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 1,
+      "critical": 0,
+      "total": 1
+    },
+    "dependencies": {
+      "prod": 52,
+      "dev": 510,
+      "optional": 120,
+      "peer": 11,
+      "peerOptional": 0,
+      "total": 600
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "version": "3.4.18",
+  "template_reassembled_after_parse": true,
+  "ordinary_formatting_preserved": true,
+  "event_and_script_removed": true,
+  "unsafe_url_removed": true,
+  "arbitrary_code_executed": false
+}
