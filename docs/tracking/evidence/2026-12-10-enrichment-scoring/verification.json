@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-10",
+  "state": "Offline checks passed; fresh live verification blocked by connectivity",
+  "worker_checks": 32,
+  "legacy_one_shot_checks": 6,
+  "provider_calls": 0,
+  "paid_enrichment_requests": 0,
+  "database_writes": 0,
+  "settings_changed": false,
+  "scoring_replay": "Fresh synthetic test prepared, not executed. Earlier November30 scores45/69 are historical evidence only.",
+  "confirmed_gap": "The automatic enrichment worker requires phase3_enrichment_enabled. The separate older one-shot diagnostic is hardcoded to an earlier approved email and saves no contacts. Neither is a reusable, individually approved five-candidate-to-CRM path while automatic enrichment stays off.",
+  "connection_failures": [
+    "Supabase connector transport failed before rows returned",
+    "Read-only CLI showed linked project but returned no query result; stopped",
+    "Official Apollo enrichment documentation request hit DNS timeout",
+    "Supabase SQL dashboard navigation timed out; unused blank tab closed"
+  ],
+  "prepared_test_scope": [
+    "Normalize work email and company domain",
+    "Keep one company/contact across result replay",
+    "Research-seed classification, not a production lead",
+    "Expired signal contributes0; historical fixture expects45",
+    "Fresh activity contributes24; historical fixture expects69, intent0",
+    "Saved score and score history agree",
+    "Email opt-out and suppressed/not-interested/disqualified contacts cannot be scored",
+    "No messages or operating-control changes; all synthetic writes roll back"
+  ],
+  "not_claimed": [
+    "Live credit use",
+    "Current installed SQL scoring pass",
+    "Live positive contact enrichment",
+    "Fresh operating-control readback"
+  ],
+  "next": [
+    "Restore live database/provider access",
+    "Run prepared synthetic rollback and cleanup readback without enabling controls",
+    "Implement/review a reusable one-contact approval and durable no-retry claim before a live lookup",
+    "Establish the exact permitted work contact and provider credit ceiling before paid enrichment",
+    "Then verify captured contact, scoring history and manual owner queue, with sending off"
+  ]
+}

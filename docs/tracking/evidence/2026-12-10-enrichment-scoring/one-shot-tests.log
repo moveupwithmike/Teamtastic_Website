@@ -1,0 +1,10 @@
+Check supabase/tests/approved-website-enrichment-test.ts
+running 6 tests from ./supabase/tests/approved-website-enrichment-test.ts
+approved one-shot enrichment: auth ... ok (6ms)
+approved one-shot enrichment: wrong_contact ... ok (1ms)
+approved one-shot enrichment: claim_failure ... ok (131µs)
+approved one-shot enrichment: success ... ok (1ms)
+approved one-shot enrichment: uncertain ... ok (330µs)
+approved one-shot enrichment: save_failure ... ok (81µs)
+
+ok | 6 passed | 0 failed (12ms)

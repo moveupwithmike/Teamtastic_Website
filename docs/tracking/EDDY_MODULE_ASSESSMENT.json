@@ -133,20 +133,21 @@
       "id": "M08",
       "name": "Filling in contact details",
       "plain_english": "Adds missing company and contact information to prospect records.",
-      "status": "Off",
-      "current_findings": "Fresh synthetic enrichment runs through the actual downloaded worker and installed finalizer. Work email/domain normalization, identity binding, company linkage, result-only failure recovery, duplicate prevention and uncertain paid-request holds pass. No paid lookup or personal-data reveal; all business fixtures rolled back.",
+      "status": "Partial",
+      "current_findings": "32 discovery/enrichment worker and6 older one-shot diagnostic checks pass offline. No paid request or contact capture performed today. Broad enrichment switch left untouched. Existing one-shot is fixed to an earlier approved email, saves no contacts and was not reused. Live database/provider access failed; reusable individually approved contact capture remains unfinished.",
       "operating_state": "Automatic enrichment OFF",
       "readiness": "Passed with synthetic provider responses and live database durability/claim tests; live provider cycle unverified.",
-      "next_action": "Keep automatic enrichment Off. Positive live paid-provider verification remains deferred; define the owned contact and credit cap before that separate test.",
+      "next_action": "Restore live access, run the prepared rollback test, then scope a permitted one-contact approval and provider credit ceiling without enabling automatic enrichment.",
       "readiness_review_date": "2026-11-27",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
       "live_provider_evidence": "docs/tracking/evidence/2026-11-23-live-provider-checks/continued-provider-results.json",
-      "readiness_class": "Tested; live cycle unverified",
-      "assessment_as_of": "2026-11-30",
+      "readiness_class": "Partial; fresh live check blocked",
+      "assessment_as_of": "2026-12-10",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "contact_capture_evidence": "docs/tracking/evidence/2026-11-27-contact-search-capture/verification.json",
-      "controlled_acquisition_evidence": "docs/tracking/evidence/2026-11-30-controlled-acquisition/verification.json"
+      "controlled_acquisition_evidence": "docs/tracking/evidence/2026-11-30-controlled-acquisition/verification.json",
+      "controlled_enrichment_evidence": "docs/tracking/evidence/2026-12-10-enrichment-scoring/verification.json"
     },
     {
       "id": "M09",
@@ -173,19 +174,20 @@
       "id": "M10",
       "name": "Lead scoring and qualification",
       "plain_english": "Ranks leads by fit and interest so the business can prioritise them.",
-      "status": "Off",
-      "current_findings": "The connected fresh QA contact scored 45 with expired news and 69 with valid company evidence under the existing threshold50; stored score/history agree. Public event news stays unreviewed company activity and adds no confirmed buyer intent. Suppression blocks scoring. Scoring code, weights and controls were not changed; all QA records rolled back.",
+      "status": "Partial",
+      "current_findings": "November30 synthetic scores45/69, correct history and opt-out exclusion remain dated evidence. December10 fresh rollback fixture is prepared but not executed because live database access failed. No current score, history or control write was made.",
       "operating_state": "Scoring/drafting OFF",
       "readiness": "QA company/event/warm workflow passes; enabled live provider/CRM cycle unverified.",
-      "next_action": "Keep automatic scoring/drafting Off. Recorded backend checks pass; a real active-campaign/provider qualification cycle remains unverified.",
+      "next_action": "Restore live access and run synthetic contact-to-score, expiry, history and opt-out rollback checks before testing a permitted enriched real contact.",
       "readiness_review_date": "2026-11-27",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
-      "readiness_class": "Tested; live cycle unverified",
-      "assessment_as_of": "2026-11-30",
+      "readiness_class": "Partial; fresh live replay pending",
+      "assessment_as_of": "2026-12-10",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "news_warm_evidence": "docs/tracking/evidence/2026-11-27-news-warm-signals/verification.json",
-      "controlled_acquisition_evidence": "docs/tracking/evidence/2026-11-30-controlled-acquisition/verification.json"
+      "controlled_acquisition_evidence": "docs/tracking/evidence/2026-11-30-controlled-acquisition/verification.json",
+      "controlled_enrichment_evidence": "docs/tracking/evidence/2026-12-10-enrichment-scoring/verification.json"
     },
     {
       "id": "M11",
@@ -11945,5 +11947,46 @@
     "negative_case_scope": "Missing/invalid counts and oversized-context behavior are verified by regression tests. Live UI verifies correct bounded preview and saved-search visibility; no provider response is mocked in production.",
     "restrictions": "No Stripe configuration/payment calls, outbound, social publishing, Reddit/ad writes, settings activation, database migration, gameplay/game server/Host changes.",
     "remaining": "M07 broader acquisition remains Partial. One permitted credit-capped enrichment and positive scoring/queue checks remain separately scoped."
+  },
+  "controlled_enrichment_scoring_2026_12_10": {
+    "date": "2026-12-10",
+    "state": "Offline checks passed; fresh live verification blocked by connectivity",
+    "worker_checks": 32,
+    "legacy_one_shot_checks": 6,
+    "provider_calls": 0,
+    "paid_enrichment_requests": 0,
+    "database_writes": 0,
+    "settings_changed": false,
+    "scoring_replay": "Fresh synthetic test prepared, not executed. Earlier November30 scores45/69 are historical evidence only.",
+    "confirmed_gap": "The automatic enrichment worker requires phase3_enrichment_enabled. The separate older one-shot diagnostic is hardcoded to an earlier approved email and saves no contacts. Neither is a reusable, individually approved five-candidate-to-CRM path while automatic enrichment stays off.",
+    "connection_failures": [
+      "Supabase connector transport failed before rows returned",
+      "Read-only CLI showed linked project but returned no query result; stopped",
+      "Official Apollo enrichment documentation request hit DNS timeout",
+      "Supabase SQL dashboard navigation timed out; unused blank tab closed"
+    ],
+    "prepared_test_scope": [
+      "Normalize work email and company domain",
+      "Keep one company/contact across result replay",
+      "Research-seed classification, not a production lead",
+      "Expired signal contributes0; historical fixture expects45",
+      "Fresh activity contributes24; historical fixture expects69, intent0",
+      "Saved score and score history agree",
+      "Email opt-out and suppressed/not-interested/disqualified contacts cannot be scored",
+      "No messages or operating-control changes; all synthetic writes roll back"
+    ],
+    "not_claimed": [
+      "Live credit use",
+      "Current installed SQL scoring pass",
+      "Live positive contact enrichment",
+      "Fresh operating-control readback"
+    ],
+    "next": [
+      "Restore live database/provider access",
+      "Run prepared synthetic rollback and cleanup readback without enabling controls",
+      "Implement/review a reusable one-contact approval and durable no-retry claim before a live lookup",
+      "Establish the exact permitted work contact and provider credit ceiling before paid enrichment",
+      "Then verify captured contact, scoring history and manual owner queue, with sending off"
+    ]
   }
 }
