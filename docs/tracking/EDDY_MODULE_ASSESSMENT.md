@@ -1,10 +1,10 @@
 # Eddy module assessment
 
-## Beta security preparation — December 10, 2026 (unpublished)
+## Beta dependency security repair — December 10, 2026 (published and verified)
 
-The local dependency candidate passes 963 Website tests, normal/strict types, lint, the production build and a full audit with zero findings. It updates only transitive DOMPurify plus two development-tool patches and fixes the date clock in proposal tests. No production proposal behavior or activation changes. Publication/live verification are pending owner approval; the live Website still has its prior dependency graph.
+The local dependency candidate passes 963 Website tests, normal/strict types, lint, the production build and a full audit with zero findings. It updates only transitive DOMPurify plus two development-tool patches and fixes the date clock in proposal tests. No production proposal behavior or activation changes. Owner-approved PR #28 is merged as `e7a9307`. Vercel production is Ready and the public domain points to that release. Homepage, booking, Office sign-in, signed-out Office redirect and payment return GET checks pass. The production build installed the three package updates; CI passed all required checks. [Release evidence](evidence/2026-12-10-beta-dependency-fix/release-verification.json).
 
-This removes the identified dependency blocker locally, not every beta limitation. Public offer/claim corrections, Gmail incident housekeeping, Google Ads 403 and the small controlled Apollo-to-CRM journey remain separate. GNews stays unconfigured, sending/prospecting and restricted controls stay off; Stripe/gameplay/Host untouched. [Exact patch scope and evidence](evidence/2026-12-10-beta-dependency-fix/verification.json).
+This removes the identified installed-dependency blocker from the published Website; other beta limitations remain. Public offer/claim corrections, Gmail incident housekeeping, Google Ads 403 and the small controlled Apollo-to-CRM journey remain separate. GNews stays unconfigured, sending/prospecting and restricted controls stay off; Stripe/gameplay/Host untouched. [Exact patch scope and evidence](evidence/2026-12-10-beta-dependency-fix/verification.json).
 
 ## GDELT access decision — November 30, 2026
 

@@ -11698,7 +11698,7 @@
   },
   "beta_dependency_fix_2026_12_10": {
     "date": "2026-12-10",
-    "state": "Prepared and fully checked locally; unpublished, unmerged and undeployed",
+    "state": "Merged and production deployed; live read-only checks pass",
     "base_main": "8a86a761adafe477b3a2433b296532f40d26f2ea",
     "changes": {
       "dompurify": "3.4.18 -> 3.5.0; runtime transitive PostHog dependency",
@@ -11731,7 +11731,19 @@
       "build": "First unchanged build hit Google font download timeouts. The final default build retried successfully; fonts/config were not modified."
     },
     "scope_limit": "Specific installed dependency finding remediated, not proof the live Website was exploitable and not a whole-system security clearance. No direct Website SAFE_FOR_TEMPLATES use. SDK Product Tours uses a separate bundled sanitizer copy and does not enable that template option in its inspected consumer; bundled/external SDK code is not patched by this lock refresh.",
-    "preserved": "No activation, provider switching, paid plan, email, public publishing, live Stripe/DB/advertising action, gameplay/game server/Host change. Existing root main untouched. No root private env files copied.",
-    "next": "Owner publication approval for this tested Website dependency/test/evidence patch. Then verify the deployed version/audit before the small protected Apollo candidate test. Other beta findings remain separate."
+    "preserved": "No configuration, database, payment, activation, outbound/social/Reddit/ad writes or gameplay/game server/Host changes. GET-only live checks; no form submission, cron or Stripe API call.",
+    "next": "Continue the small protected Apollo candidate-to-CRM beta test separately, with sending/prospecting off; other beta findings remain open.",
+    "release": {
+      "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/28",
+      "merge_commit": "e7a930788f3cf877586f742a0b52811dbfe22eb2",
+      "production": {
+        "id": "dpl_SDS8MSzhWTkiGWoqL6GSaqV1ePny",
+        "url": "teamtastic-website-40o614tz3-accendo.vercel.app",
+        "target": "production",
+        "readyState": "READY"
+      },
+      "domain_matches_deployment": true
+    },
+    "release_evidence": "docs/tracking/evidence/2026-12-10-beta-dependency-fix/release-verification.json"
   }
 }

@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-10",
+  "state": "Merged and production deployed; live read-only checks pass",
+  "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/28",
+  "tested_commit": "4db1a61414a0b705b3b95cd1f845e0b20a27dfd4",
+  "merge_commit": "e7a930788f3cf877586f742a0b52811dbfe22eb2",
+  "ci": [
+    {
+      "name": "edge-functions-typecheck",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/48609862933/job/149378933399"
+    },
+    {
+      "name": "database-regression",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/48609862933/job/149378933472"
+    },
+    {
+      "name": "check",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/48609862933/job/149378934369"
+    }
+  ],
+  "production": {
+    "id": "dpl_SDS8MSzhWTkiGWoqL6GSaqV1ePny",
+    "url": "teamtastic-website-40o614tz3-accendo.vercel.app",
+    "target": "production",
+    "readyState": "READY"
+  },
+  "live_domain": "https://www.teamtastic.events",
+  "domain_matches_deployment": true,
+  "live_http": {
+    "checked_at_utc": "2026-12-10T17:58:03.695987+00:00",
+    "method": "Unauthenticated GET only; no payment/provider/sending/cron requests or form submissions",
+    "checks": [
+      {
+        "path": "/",
+        "expected_http": 200,
+        "http": 200,
+        "location": null,
+        "marker_expected": "Teamtastic",
+        "marker_found": true,
+        "body_sha256": "c977a7e4d26b947562c8277b3142f35cfe46143f5947da89a62f0fd7c8f44965",
+        "pass": true
+      },
+      {
+        "path": "/book",
+        "expected_http": 200,
+        "http": 200,
+        "location": null,
+        "marker_expected": "Teamtastic",
+        "marker_found": true,
+        "body_sha256": "f07dc088760e59c57bf68d16bdb93a944fd1f60f302f81ab2037229094ae0340",
+        "pass": true
+      },
+      {
+        "path": "/office/login",
+        "expected_http": 200,
+        "http": 200,
+        "location": null,
+        "marker_expected": "Sign",
+        "marker_found": true,
+        "body_sha256": "db3bf539575c293c64ab8011ecebe3c05f48930d24c65072f1ea4a707baafee0",
+        "pass": true
+      },
+      {
+        "path": "/office",
+        "expected_http": 307,
+        "http": 307,
+        "location": "/office/login",
+        "marker_expected": null,
+        "marker_found": null,
+        "body_sha256": "5cb22e19b8d9ffd5a81960baacc8d3af232a8450105014d84d5030d438a709d8",
+        "pass": true
+      },
+      {
+        "path": "/payment/return",
+        "expected_http": 200,
+        "http": 200,
+        "location": null,
+        "marker_expected": "payment",
+        "marker_found": true,
+        "body_sha256": "717c9c8099c500396cdffd1287cdedb68d65a134e7f3dd47b72829d6f9e5c3af",
+        "pass": true
+      }
+    ],
+    "pass": true
+  },
+  "dependency_provenance": "Production build log identifies main/e7a9307, installs three changed packages and finishes successfully. Merged lockfile is the checked candidate graph; audit is based on that graph, not a remote shell audit of Vercel.",
+  "scope": "No configuration, database, payment, activation, outbound/social/Reddit/ad writes or gameplay/game server/Host changes. GET-only live checks; no form submission, cron or Stripe API call.",
+  "initial_smoke_correction": "An initial check used nonexistent /contact (404); replaced with actual /book (200). No Website route change needed.",
+  "next": "Continue the small protected Apollo candidate-to-CRM beta test separately, with sending/prospecting off; other beta findings remain open."
+}
