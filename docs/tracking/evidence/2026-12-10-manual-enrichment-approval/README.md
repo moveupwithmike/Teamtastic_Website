@@ -1,6 +1,6 @@
 # Controlled one-contact enrichment — December 10, 2026
 
-Prepared and tested on `codex/enrichment-scoring-checks-20261210`. Nothing in this package has been deployed or persistently installed. No Apollo lookup, paid credit, email, social publication, ad write or payment operation occurred.
+Published in owner-approved [PR #32](https://github.com/moveupwithmike/Teamtastic_Website/pull/32), merge `d3989eb`. The Website is live, the six new database RPCs are installed and worker version1 matches the tested bundle. Manual enrichment remains off and its credit-rate fields are unset. No Apollo lookup, paid credit, email, social publication, ad write or payment operation occurred. [Live release evidence](release-verification.json).
 
 ## What the proposed flow does
 
@@ -19,7 +19,7 @@ The credit ceiling is a local reservation based on a freshly verified standard r
 - 991 Website tests across 122 files; 327 Edge tests; all pass.
 - 46 proposed-database checks pass inside a deliberately rolled-back subtransaction, including allowed/denied access, approvals, reservations, replay, paused-policy reporting, matching, suppression, scoring and review-task creation.
 - Normal and strict type checks and the Webpack production build pass. Final runtime sources match the built snapshot. Full lint has zero errors and one existing image warning outside this change.
-- Independent database readback confirms no proposed public table, policy columns or functions remain, zero new dispatch rows and zero labelled new fixture records; restricted controls are off.
+- Before installation, independent readback confirmed the proposed schema was fully rolled back with zero dispatch/fixture records. After approved installation, final readback confirms zero manual requests, zero new action receipts, zero pending worker calls and unchanged original controls.
 - Database configuration fingerprint is unchanged. Supabase documents that pg_net dispatch starts after commit; test dispatch rows rolled back before commit, so no provider request was sent.
 - Missing optional schema does not break ordinary Office questions. If approval succeeds but history recording fails, the owner sees a saved-action warning rather than an invitation to repeat a potentially paid request.
 
@@ -27,9 +27,9 @@ The credit ceiling is a local reservation based on a freshly verified standard r
 
 ## Release and remaining checks
 
-Owner review is next. The proposed package contains the Website assistant integration, one new service-authenticated Edge worker, and migration `20261210223122_controlled_manual_apollo_enrichment.sql` (six new backend-only RPCs and their table/policy fields). Existing automated enrichment and production payment functions are unchanged.
+The published package contains the Website assistant integration, one new service-authenticated Edge worker, and migration `20261210230055_controlled_manual_apollo_enrichment.sql` (six new backend-only RPCs and their table/policy fields). Existing automated enrichment and production payment functions are unchanged.
 
-After publication approval: apply the migration, deploy the worker using the existing enrichment authentication configuration, publish the Website, and verify the default hosted build and signed-in Office flow. Keep the manual flag off and rate unset. Do not call Apollo during publication verification.
+Publication verification is complete: main CI, default hosted Turbopack build, five public GET/access checks, signed-in Office policy/blocked-preview checks, six installed-RPC guard checks, deployed-file equality and unsigned401/authenticated409 worker rejection pass. Final readback shows zero manual requests/action receipts/pending dispatches and unchanged original configuration. Existing security finding counts are unchanged; no new-object finding appeared. Local migration filename was reconciled with the MCP-assigned installed version without changing SQL bytes. Keep the manual flag off and rate unset.
 
 A paid beta run is a separate step requiring a permitted candidate, current account credit-price check, a specific one-credit authorization and review of the actual resulting record/score/task and billing. This package does not certify the live paid journey. There is no approval renewal/reset UI; a unique candidate approval intentionally prevents a second billable attempt for that candidate.
 
