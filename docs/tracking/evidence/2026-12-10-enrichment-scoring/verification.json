@@ -1,13 +1,13 @@
 {
   "date": "2026-12-10",
-  "state": "Offline checks passed; fresh live verification blocked by connectivity",
+  "state": "38 offline checks and15 live database assertions passed; paid provider enrichment still unverified",
   "worker_checks": 32,
   "legacy_one_shot_checks": 6,
   "provider_calls": 0,
   "paid_enrichment_requests": 0,
-  "database_writes": 0,
+  "database_writes": "Synthetic writes only, inside a fully rolled-back transaction",
   "settings_changed": false,
-  "scoring_replay": "Fresh synthetic test prepared, not executed. Earlier November30 scores45/69 are historical evidence only.",
+  "scoring_replay": "Executed against the live installed Website functions: normalized contact capture, replay, research classification, score45 expired/69 fresh, stored history and opt-out/blocked-status checks pass.",
   "confirmed_gap": "The automatic enrichment worker requires phase3_enrichment_enabled. The separate older one-shot diagnostic is hardcoded to an earlier approved email and saves no contacts. Neither is a reusable, individually approved five-candidate-to-CRM path while automatic enrichment stays off.",
   "connection_failures": [
     "Supabase connector transport failed before rows returned",
@@ -26,16 +26,16 @@
     "No messages or operating-control changes; all synthetic writes roll back"
   ],
   "not_claimed": [
-    "Live credit use",
-    "Current installed SQL scoring pass",
-    "Live positive contact enrichment",
-    "Fresh operating-control readback"
+    "Live paid Apollo lookup or provider credit accounting",
+    "Reusable individually approved one-contact provider capture path",
+    "Whole acquisition beta or automatic scoring readiness"
   ],
   "next": [
-    "Restore live database/provider access",
-    "Run prepared synthetic rollback and cleanup readback without enabling controls",
     "Implement/review a reusable one-contact approval and durable no-retry claim before a live lookup",
-    "Establish the exact permitted work contact and provider credit ceiling before paid enrichment",
-    "Then verify captured contact, scoring history and manual owner queue, with sending off"
-  ]
+    "Establish the exact permitted work contact and current provider credit ceiling before paid enrichment",
+    "Then verify provider-to-contact persistence and manual owner queue, with sending off"
+  ],
+  "persistent_qa_records": 0,
+  "connection_status": "Live database connector responds again without configuration/authentication changes. Earlier connection failures below are historical and superseded for database access.",
+  "live_evidence": "live-rollback-verification.json"
 }

@@ -134,20 +134,21 @@
       "name": "Filling in contact details",
       "plain_english": "Adds missing company and contact information to prospect records.",
       "status": "Partial",
-      "current_findings": "32 discovery/enrichment worker and6 older one-shot diagnostic checks pass offline. No paid request or contact capture performed today. Broad enrichment switch left untouched. Existing one-shot is fixed to an earlier approved email, saves no contacts and was not reused. Live database/provider access failed; reusable individually approved contact capture remains unfinished.",
+      "current_findings": "38 offline checks and15 live installed-database assertions pass. Synthetic work email/company normalization, saved-result replay and research-seed contact capture verified. All fixture records rolled back and cleanup read back independently. Automatic enrichment and sending remain off. No paid provider lookup; reusable one-contact approval/capture still missing.",
       "operating_state": "Automatic enrichment OFF",
-      "readiness": "Passed with synthetic provider responses and live database durability/claim tests; live provider cycle unverified.",
-      "next_action": "Restore live access, run the prepared rollback test, then scope a permitted one-contact approval and provider credit ceiling without enabling automatic enrichment.",
+      "readiness": "Synthetic provider mapping and live database contact persistence/recovery verified; paid provider capture and full journey remain unverified.",
+      "next_action": "Build/review the individually approved one-contact claim/capture path and establish permitted contact plus current credit ceiling before a live paid provider check.",
       "readiness_review_date": "2026-11-27",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
       "live_provider_evidence": "docs/tracking/evidence/2026-11-23-live-provider-checks/continued-provider-results.json",
-      "readiness_class": "Partial; fresh live check blocked",
+      "readiness_class": "Partial; synthetic live capture verified",
       "assessment_as_of": "2026-12-10",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "contact_capture_evidence": "docs/tracking/evidence/2026-11-27-contact-search-capture/verification.json",
       "controlled_acquisition_evidence": "docs/tracking/evidence/2026-11-30-controlled-acquisition/verification.json",
-      "controlled_enrichment_evidence": "docs/tracking/evidence/2026-12-10-enrichment-scoring/verification.json"
+      "controlled_enrichment_evidence": "docs/tracking/evidence/2026-12-10-enrichment-scoring/verification.json",
+      "live_rollback_evidence": "docs/tracking/evidence/2026-12-10-enrichment-scoring/live-rollback-verification.json"
     },
     {
       "id": "M09",
@@ -175,19 +176,20 @@
       "name": "Lead scoring and qualification",
       "plain_english": "Ranks leads by fit and interest so the business can prioritise them.",
       "status": "Partial",
-      "current_findings": "November30 synthetic scores45/69, correct history and opt-out exclusion remain dated evidence. December10 fresh rollback fixture is prepared but not executed because live database access failed. No current score, history or control write was made.",
+      "current_findings": "Fresh December10 rollback verifies score45 with expired news,69 with fresh activity, signal_fit24/intent_fit0, saved score/history agreement and scoring denial for opted-out/suppressed/not-interested/disqualified contacts. All QA scores/contact records rolled back. Controls remain off; provider-to-owner-queue journey incomplete.",
       "operating_state": "Scoring/drafting OFF",
-      "readiness": "QA company/event/warm workflow passes; enabled live provider/CRM cycle unverified.",
-      "next_action": "Restore live access and run synthetic contact-to-score, expiry, history and opt-out rollback checks before testing a permitted enriched real contact.",
+      "readiness": "Installed scoring/history/suppression logic passed fresh synthetic live-database tests; paid-provider and automatic operation not certified.",
+      "next_action": "Keep automatic scoring/drafting off; verify the permitted provider-to-contact-to-owner-review path after the bounded one-contact enrichment setup is complete.",
       "readiness_review_date": "2026-11-27",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
-      "readiness_class": "Partial; fresh live replay pending",
+      "readiness_class": "Partial; live scoring assertions pass",
       "assessment_as_of": "2026-12-10",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "news_warm_evidence": "docs/tracking/evidence/2026-11-27-news-warm-signals/verification.json",
       "controlled_acquisition_evidence": "docs/tracking/evidence/2026-11-30-controlled-acquisition/verification.json",
-      "controlled_enrichment_evidence": "docs/tracking/evidence/2026-12-10-enrichment-scoring/verification.json"
+      "controlled_enrichment_evidence": "docs/tracking/evidence/2026-12-10-enrichment-scoring/verification.json",
+      "live_rollback_evidence": "docs/tracking/evidence/2026-12-10-enrichment-scoring/live-rollback-verification.json"
     },
     {
       "id": "M11",
@@ -11950,14 +11952,14 @@
   },
   "controlled_enrichment_scoring_2026_12_10": {
     "date": "2026-12-10",
-    "state": "Offline checks passed; fresh live verification blocked by connectivity",
+    "state": "38 offline checks and15 live database assertions passed; paid provider enrichment still unverified",
     "worker_checks": 32,
     "legacy_one_shot_checks": 6,
     "provider_calls": 0,
     "paid_enrichment_requests": 0,
-    "database_writes": 0,
+    "database_writes": "Synthetic writes only, inside a fully rolled-back transaction",
     "settings_changed": false,
-    "scoring_replay": "Fresh synthetic test prepared, not executed. Earlier November30 scores45/69 are historical evidence only.",
+    "scoring_replay": "Executed against the live installed Website functions: normalized contact capture, replay, research classification, score45 expired/69 fresh, stored history and opt-out/blocked-status checks pass.",
     "confirmed_gap": "The automatic enrichment worker requires phase3_enrichment_enabled. The separate older one-shot diagnostic is hardcoded to an earlier approved email and saves no contacts. Neither is a reusable, individually approved five-candidate-to-CRM path while automatic enrichment stays off.",
     "connection_failures": [
       "Supabase connector transport failed before rows returned",
@@ -11976,17 +11978,107 @@
       "No messages or operating-control changes; all synthetic writes roll back"
     ],
     "not_claimed": [
-      "Live credit use",
-      "Current installed SQL scoring pass",
-      "Live positive contact enrichment",
-      "Fresh operating-control readback"
+      "Live paid Apollo lookup or provider credit accounting",
+      "Reusable individually approved one-contact provider capture path",
+      "Whole acquisition beta or automatic scoring readiness"
     ],
     "next": [
-      "Restore live database/provider access",
-      "Run prepared synthetic rollback and cleanup readback without enabling controls",
       "Implement/review a reusable one-contact approval and durable no-retry claim before a live lookup",
-      "Establish the exact permitted work contact and provider credit ceiling before paid enrichment",
-      "Then verify captured contact, scoring history and manual owner queue, with sending off"
-    ]
+      "Establish the exact permitted work contact and current provider credit ceiling before paid enrichment",
+      "Then verify provider-to-contact persistence and manual owner queue, with sending off"
+    ],
+    "persistent_qa_records": 0,
+    "connection_status": "Live database connector responds again without configuration/authentication changes. Earlier connection failures below are historical and superseded for database access.",
+    "live_evidence": "live-rollback-verification.json"
+  },
+  "enrichment_scoring_live_rollback_2026_12_10": {
+    "date": "2026-12-10",
+    "state": "Live installed-database synthetic enrichment-to-scoring rollback passed",
+    "database_access": "Same Supabase connector now responds. No credential, permission, network-security or database configuration change was made.",
+    "test_commit": "4915111",
+    "assertions_passed": 15,
+    "assertion_evidence": "The exact prepared SQL ran successfully through its post-ROLLBACK select. Each check raises an exception on failure. The connector returns the final cleanup result, not the preceding per-assertion result set.",
+    "tested": [
+      "synthetic discovery and saved-result replay retain one candidate",
+      "normalized verified work contact links to one company",
+      "company-domain normalization prevents duplication",
+      "contact stays research_seed rather than production",
+      "expired news yields score45 and signal_fit0",
+      "fresh activity yields score69 with signal_fit24 and intent_fit0",
+      "stored score and score history agree",
+      "email-level opt-out blocks scoring",
+      "suppressed, not_interested and disqualified statuses block scoring",
+      "no messages created"
+    ],
+    "execution_result": {
+      "execution_finished": true,
+      "qa_company_remaining": 0,
+      "qa_prospect_remaining": 0,
+      "qa_candidate_remaining": 0
+    },
+    "baseline": {
+      "controls": {
+        "social": false,
+        "nurture": false,
+        "scoring": false,
+        "drafting": false,
+        "outbound": "off",
+        "research": false,
+        "followups": false,
+        "enrichment": false,
+        "warm_queue": false,
+        "advertising": false,
+        "meta_writes": false,
+        "prospecting": false,
+        "google_writes": false,
+        "automatic_discovery": false
+      },
+      "connected": true,
+      "database_time": "2026-12-10T21:27:49.553956+00:00"
+    },
+    "independent_readback": {
+      "controls": {
+        "social": false,
+        "nurture": false,
+        "scoring": false,
+        "drafting": false,
+        "outbound": "off",
+        "research": false,
+        "followups": false,
+        "enrichment": false,
+        "warm_queue": false,
+        "advertising": false,
+        "meta_writes": false,
+        "prospecting": false,
+        "google_writes": false,
+        "automatic_discovery": false
+      },
+      "remaining": {
+        "runs": 0,
+        "optouts": 0,
+        "signals": 0,
+        "attempts": 0,
+        "requests": 0,
+        "campaigns": 0,
+        "companies": 0,
+        "prospects": 0,
+        "candidates": 0
+      },
+      "apollo_beta": {
+        "created": 5,
+        "credits": 0,
+        "returned": 5,
+        "candidates": 5,
+        "search_status": "completed"
+      }
+    },
+    "provider_calls": 0,
+    "apollo_credits_used": 0,
+    "control_changes": 0,
+    "fixture_persistence": "All checked QA company, signal, contact, candidate, campaign, request, provider-attempt, source-run and opt-out records are absent after rollback.",
+    "remaining": "Live paid provider lookup, reusable one-contact approval/claim/capture flow, and subsequent owner review queue remain unverified/unimplemented. No automatic enrichment, scoring, sending, social or advertising was activated.",
+    "scope": "Website-owned data/functions only. No Stripe/payment, Reddit/ad writes, gameplay/game server or Host dashboard changes.",
+    "executed_source_sha256": "1e868d0a151bd714f69f6577799f5d5ff9c45a51c06d58c2fdc1f8be3867303f",
+    "executed_source_note": "Exact pre-execution SQL is in local commit4915111. The current file differs only in its execution-status header."
   }
 }

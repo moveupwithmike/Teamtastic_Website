@@ -1,4 +1,4 @@
--- PREPARED ONLY: not executed on December 10; live connection timed out.
+-- EXECUTED successfully on December 10, 2026: 15 assertions; all test writes rolled back.
 -- Synthetic provider snapshots; no HTTP/provider call or control activation.
 -- Fresh actual worker-mapped snapshots; providers are synthetic. All writes roll back.
 begin;
