@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-10",
+  "state": "Published and live verified with manual enrichment off",
+  "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/32",
+  "merge_commit": "d3989eb08ada3329bca0eff4aac02759fbf698bf",
+  "database_migration": {
+    "version": "20261210230055",
+    "name": "controlled_manual_apollo_enrichment"
+  },
+  "worker": {
+    "id": "ca842943-2bf4-4fa5-9b84-2be78eb2880e",
+    "version": 1,
+    "slug": "enrich-approved-apollo-contact",
+    "status": "ACTIVE",
+    "verify_jwt": false,
+    "custom_webhook_authentication": true,
+    "bundle_sha256": "740d2bd45df931eab6248f5ef3a6e99f2a5b520f548cd781e6db5bb45207077a",
+    "files": [
+      {
+        "name": "enrich-approved-apollo-contact/index.ts",
+        "identical": true
+      },
+      {
+        "name": "enrich-approved-apollo-contact/handler.ts",
+        "identical": true
+      },
+      {
+        "name": "enrich-approved-apollo-contact/deno.json",
+        "identical": true
+      },
+      {
+        "name": "_shared/runtime.ts",
+        "identical": true
+      }
+    ]
+  },
+  "installed_security": {
+    "rls": true,
+    "anon_select": false,
+    "authenticated_select": false,
+    "functions": [
+      {
+        "anon": false,
+        "name": "approve_manual_apollo_enrichment",
+        "definer": false,
+        "service": true,
+        "authenticated": false
+      },
+      {
+        "anon": false,
+        "name": "claim_manual_apollo_enrichment",
+        "definer": false,
+        "service": true,
+        "authenticated": false
+      },
+      {
+        "anon": false,
+        "name": "finalize_manual_apollo_enrichment",
+        "definer": false,
+        "service": true,
+        "authenticated": false
+      },
+      {
+        "anon": false,
+        "name": "hold_manual_apollo_enrichment",
+        "definer": false,
+        "service": true,
+        "authenticated": false
+      },
+      {
+        "anon": false,
+        "name": "queue_manual_apollo_enrichment",
+        "definer": false,
+        "service": true,
+        "authenticated": false
+      },
+      {
+        "anon": false,
+        "name": "record_manual_apollo_enrichment",
+        "definer": false,
+        "service": true,
+        "authenticated": false
+      }
+    ]
+  },
+  "installed_rpc_guards": {
+    "passed": true,
+    "quote_unset": true,
+    "request_rows": 0,
+    "manual_policy_off": true,
+    "provider_requests": 0,
+    "installed_rpc_checks": 6
+  },
+  "worker_checks": {
+    "unsigned_post": {
+      "http": 401,
+      "body": "Unauthorized"
+    },
+    "authenticated_without_approved_request": {
+      "id": 73479,
+      "status_code": 409,
+      "timed_out": false,
+      "error_msg": null,
+      "content": "{\"error\":\"approval_not_claimable\",\"provider_called\":false}"
+    }
+  },
+  "browser_checks": [
+    {
+      "check": "Fresh production signed-in Office",
+      "result": "Command center loads normally after reload; no gameplay or Host tab opened."
+    },
+    {
+      "check": "Read-only live manual enrichment context",
+      "result": "Owner chat reports enabled=false, credit cost/rate timestamp unset, zero requests, and identifies an existing protected candidate."
+    },
+    {
+      "check": "Preview request with settings unchanged",
+      "result": "Owner chat refuses preview under the disabled/unverified policy. No confirmation was executed; no approval or action receipt was saved. This is UI behavior evidence; six installed RPC checks separately verify backend denial."
+    }
+  ],
+  "final_state": {
+    "original_configuration_unchanged": true,
+    "manual_enabled": false,
+    "credit_cost": null,
+    "rate_verified_at": null,
+    "requests": 0,
+    "new_manual_action_receipts": 0,
+    "pending_worker_dispatches": 0,
+    "candidates_before": 10,
+    "candidates_after": 10
+  },
+  "security_before": [
+    {
+      "id": "anon_security_definer_function_executable",
+      "count": 39,
+      "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable"
+    },
+    {
+      "id": "auth_allow_anonymous_sign_ins",
+      "count": 122,
+      "docs_url": "Table `auth.users` has policies enforced on roles that allow access to anonymous users. Policies include `{\"Admins read user directory\",\"Users read their own profile\",\"Users update their own profile fields\"}`"
+    },
+    {
+      "id": "authenticated_security_definer_function_executable",
+      "count": 440,
+      "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable"
+    },
+    {
+      "id": "extension_in_public",
+      "count": 1,
+      "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0014_extension_in_public"
+    },
+    {
+      "id": "unsupported_reg_types",
+      "count": 13,
+      "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=unsupported_reg_types"
+    }
+  ],
+  "security_after": [
+    {
+      "id": "anon_security_definer_function_executable",
+      "count": 39,
+      "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable"
+    },
+    {
+      "id": "auth_allow_anonymous_sign_ins",
+      "count": 122,
+      "docs_url": "Table `auth.users` has policies enforced on roles that allow access to anonymous users. Policies include `{\"Admins read user directory\",\"Users read their own profile\",\"Users update their own profile fields\"}`"
+    },
+    {
+      "id": "authenticated_security_definer_function_executable",
+      "count": 440,
+      "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable"
+    },
+    {
+      "id": "extension_in_public",
+      "count": 1,
+      "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0014_extension_in_public"
+    },
+    {
+      "id": "unsupported_reg_types",
+      "count": 13,
+      "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=unsupported_reg_types"
+    }
+  ],
+  "remaining": "Paid provider lookup, actual billing, resulting owner-review task and full acquisition journey remain unverified. Separate candidate/credit authorization required. No payment credential or setting changed; Stripe simulated for this work. Outbound, social publishing, Reddit and ad writes remain off. Gameplay/game server/Host untouched.",
+  "production": {
+    "id": "dpl_Db2t8Qn9KmNN6r8toei2hm8JWBuw",
+    "url": "teamtastic-website-av3cfgrvd-accendo.vercel.app",
+    "target": "production",
+    "readyState": "READY",
+    "aliases": [
+      "www.teamtastic.events",
+      "teamtastic-website.vercel.app",
+      "teamtastic.events",
+      "teamtastic-website-accendo.vercel.app",
+      "teamtastic-website-git-main-accendo.vercel.app"
+    ]
+  },
+  "main_ci": {
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "database-regression",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/48668954737/job/149589517760"
+      },
+      {
+        "name": "check",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/48668954737/job/149589518276"
+      },
+      {
+        "name": "edge-functions-typecheck",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/48668954737/job/149589518418"
+      }
+    ]
+  },
+  "hosted_build": "Default Next16.4.6 Turbopack compilation, TypeScript and all131 static pages pass; domain aliases point to the new Ready production deployment.",
+  "public_http": [
+    {
+      "path": "/",
+      "http": 200,
+      "location": null,
+      "marker": "Teamtastic",
+      "pass": true,
+      "body_sha256": "d28fc8139925d2abf42ad6e8185a727b42b9377c8a816850091833820605a223"
+    },
+    {
+      "path": "/book",
+      "http": 200,
+      "location": null,
+      "marker": "Teamtastic",
+      "pass": true,
+      "body_sha256": "ece71b72d825fcf1bf474eccf388a3a90fd2d22bd846b2f7439066f9002ff2e7"
+    },
+    {
+      "path": "/office/login",
+      "http": 200,
+      "location": null,
+      "marker": "Sign",
+      "pass": true,
+      "body_sha256": "3a45b1ce825008aa0c8fa930662009e9e6770b100392099762da0b5a2327395d"
+    },
+    {
+      "path": "/office",
+      "http": 307,
+      "location": "/office/login",
+      "marker": null,
+      "pass": true,
+      "body_sha256": "9a94bfe5a43673e19559ee832c21ff0c3fd529c5da2d042d2b84063fd56531f8"
+    },
+    {
+      "path": "/payment/return",
+      "http": 200,
+      "location": null,
+      "marker": "payment",
+      "pass": true,
+      "body_sha256": "062869bee71aee59579dc077c4560e996b1e451a1e1c60c3af3edd2f91ad84c9"
+    }
+  ],
+  "dependency_integrity": {
+    "specifier": "https://esm.sh/tslib@2.8.1/denonext/tslib.mjs",
+    "expected": "c38da5dd6da6281964435002ce204cd586634fe3bdfb24a0ee116f48cf3292e9",
+    "fresh_download": "c38da5dd6da6281964435002ce204cd586634fe3bdfb24a0ee116f48cf3292e9",
+    "lock_changed": false,
+    "action": "Rerun failed CI job once; fresh download matches recorded integrity."
+  },
+  "migration_filename_reconciliation": {
+    "original_generated_filename": "supabase/migrations/20261210223122_controlled_manual_apollo_enrichment.sql",
+    "installed_filename": "supabase/migrations/20261210230055_controlled_manual_apollo_enrichment.sql",
+    "contents_unchanged": true,
+    "reason": "Supabase MCP assigned the installed migration version; local filename now matches that ledger entry to avoid replay."
+  }
+}
