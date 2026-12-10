@@ -1,0 +1,18 @@
+{
+  "tests": 973,
+  "test_files": 121,
+  "focused_conversation_search_tests": 46,
+  "lint": "0 errors; one unchanged distribution img warning; changed files clean",
+  "normal_types": "pass on final source in fresh isolated snapshot",
+  "strict_types": "pass on final source in fresh isolated snapshot",
+  "production_build": "Next supported Webpack production build passes, with normal type checks. No private env, real credentials or mocked fonts.",
+  "default_turbopack_limit": "Local sandbox denies CSS-worker port binding (Operation not permitted). Default hosted build remains a publication gate; no config changes or error suppression.",
+  "clean_install": "offline npm ci passes",
+  "initial_regressions": "Three missing/invalid count cases and oversized-context JSON case failed before repair; final checks pass.",
+  "source_hashes": {
+    "src/lib/server/office/eddie.js": "d5a73b441537a69caf9d9b0154f1c5ba56461a704b67cd46b911fe3e331f9ccd",
+    "src/lib/server/office/eddie.test.js": "ec1985dec0b16ed0ec7c2f77ef60d5fe7a9c988e815b5fe6e712e57881844032",
+    "src/lib/server/office/eddie-lead-search.js": "995eb3bed55608f98719a71df97608abc643e61a5b93bcb806fa5bc814b1953a",
+    "src/lib/server/office/eddie-lead-search.test.js": "429ec1681c1e7221a9f6d5d499133a4779680fb5a82f878ab72433cbef14e1e4"
+  }
+}

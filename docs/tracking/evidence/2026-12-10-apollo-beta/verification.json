@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-10",
+  "state": "Live zero-credit discovery and candidate persistence verified; local safeguard repairs unpublished",
+  "search_id": "36801d5c-0b8a-449b-93f3-1321c47f686e",
+  "source_run_id": "db306f88-0d7d-4551-93bb-4d5e4c1ca2f7",
+  "audience": {
+    "country": "United States",
+    "company_keyword": "software",
+    "employee_min": 50,
+    "employee_max": 500,
+    "roles": [
+      "HR",
+      "People Operations",
+      "Employee Experience"
+    ],
+    "seniorities": [
+      "manager",
+      "director",
+      "head",
+      "vp"
+    ]
+  },
+  "live_results": {
+    "returned": 5,
+    "saved": 5,
+    "distinct_provider_ids": 5,
+    "duplicates": 0,
+    "search_credits": 0,
+    "enrichment_requests": 0,
+    "status": "completed",
+    "confirmation_receipts": "prepare and run both completed",
+    "with_title": 5,
+    "with_company": 5,
+    "with_company_domain": 0,
+    "with_employee_count": 0,
+    "replay_guard": "Requeueing the completed ID is rejected: Approved Apollo search not found, before HTTP enqueue/provider dispatch.",
+    "provider_email_availability_flags": 5,
+    "complete_surnames": 0,
+    "phone_fields_stored": 0
+  },
+  "limits": "One protected manual search; first page; maximum five research candidates; no email/phone reveal or CRM lead promotion. Search credits zero per provider docs and local receipts; no billing ledger was queried.",
+  "findings": [
+    {
+      "issue": "Missing/invalid model result count silently falls back to ten; initial live card showed ten despite answer saying five",
+      "action": "Cancelled before confirmation; retry explicitly specifying max_contacts:5 saved correctly. Local repair rejects omitted/non-integer counts, clarifies model instructions and error guidance. Apollo summaries/errors also use server-generated wording rather than repeating an inconsistent model count.",
+      "proof": "Three original regression cases failed before the fix; final cases also reject null, boolean and numeric-string limits."
+    },
+    {
+      "issue": "Saved search not visible to assistant; arbitrary 36,000-character clipping can remove late sections and leave invalid JSON",
+      "action": "Used independently read-back search ID through normal UI preparation and confirmation. Local repair prioritizes search/action safety evidence, omits oversized whole sections with explicit omission names, and retains valid bounded JSON.",
+      "proof": "Oversized marketing-context regression fails before with unterminated JSON; final preserves saved search and disabled ad permissions. The exact live prompt size was not captured; the live invisibility and independently reproduced clipping defect are distinguished."
+    }
+  ],
+  "controls_after": {
+    "outbound_mode": "off",
+    "prospecting": false,
+    "automatic_discovery": false,
+    "automatic_enrichment": false,
+    "automatic_scoring": false,
+    "warm_relationship_queue": false,
+    "social_master": false,
+    "advertising_master": false,
+    "google_ad_writes": false,
+    "meta_ad_writes": false
+  },
+  "not_verified": [
+    "Paid/live enrichment",
+    "Positive live scoring and warm queue from these candidates",
+    "Email delivery, replies, qualification or conversion",
+    "Company size and domain identity independently confirmed; provider filter applied but these fields not returned"
+  ],
+  "preserved": "No Stripe/payment, GNews activation, Reddit, sending, publishing/ad-write, gameplay/game server/Host changes. No settings changed. Only five authorized research candidates and normal action/run receipts persisted.",
+  "publication": "Four Website source/test files are local only; report before publication. Status/evidence updates accompany them.",
+  "next": "Publish tested safeguards with owner approval, verify live, then separately scope at most one permitted credit-capped work-contact enrichment. Keep automation off.",
+  "local_verification": {
+    "tests": 973,
+    "test_files": 121,
+    "focused_conversation_search_tests": 46,
+    "lint": "0 errors; one unchanged distribution img warning; changed files clean",
+    "normal_types": "pass on final source in fresh isolated snapshot",
+    "strict_types": "pass on final source in fresh isolated snapshot",
+    "production_build": "Next supported Webpack production build passes, with normal type checks. No private env, real credentials or mocked fonts.",
+    "default_turbopack_limit": "Local sandbox denies CSS-worker port binding (Operation not permitted). Default hosted build remains a publication gate; no config changes or error suppression.",
+    "clean_install": "offline npm ci passes",
+    "initial_regressions": "Three missing/invalid count cases and oversized-context JSON case failed before repair; final checks pass.",
+    "source_hashes": {
+      "src/lib/server/office/eddie.js": "d5a73b441537a69caf9d9b0154f1c5ba56461a704b67cd46b911fe3e331f9ccd",
+      "src/lib/server/office/eddie.test.js": "ec1985dec0b16ed0ec7c2f77ef60d5fe7a9c988e815b5fe6e712e57881844032",
+      "src/lib/server/office/eddie-lead-search.js": "995eb3bed55608f98719a71df97608abc643e61a5b93bcb806fa5bc814b1953a",
+      "src/lib/server/office/eddie-lead-search.test.js": "429ec1681c1e7221a9f6d5d499133a4779680fb5a82f878ab72433cbef14e1e4"
+    }
+  }
+}

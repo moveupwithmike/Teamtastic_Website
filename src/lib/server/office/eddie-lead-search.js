@@ -88,10 +88,10 @@ export async function prepareLeadSearchAction(db, input) {
     const locations = cleanList(input.locations, 8, 100);
     const employeeMin = integer(input.employee_min, 25);
     const employeeMax = integer(input.employee_max, 2000);
-    const maxContacts = integer(input.max_contacts, Math.min(10, Number(config.eddie_apollo_search_max_contacts)));
+    const maxContacts = input.max_contacts;
     if (audienceName.length < 3 || businessPurpose.length < 20 || !titles.length || !industryKeywords.length
       || !seniorities.length || !locations.length || employeeMin < 1 || employeeMax < employeeMin
-      || maxContacts < 1 || maxContacts > Number(config.eddie_apollo_search_max_contacts)) {
+      || !Number.isInteger(maxContacts) || maxContacts < 1 || maxContacts > Number(config.eddie_apollo_search_max_contacts)) {
       throw new EddieError("apollo_search_details_invalid", 409);
     }
     const action = {

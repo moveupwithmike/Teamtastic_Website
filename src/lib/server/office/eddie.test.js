@@ -59,6 +59,42 @@ function modelResponse(input) {
 }
 
 describe("Eddie conversation", () => {
+  it.each([undefined, 10])("does not repeat an unverified model claim of five results when its limit is %s", async (maxContacts) => {
+    const db = createSupabaseAdminMock({ tables: baseTables({ system_config: { data: {
+      master_enabled: true, eddie_apollo_search_enabled: true, eddie_apollo_search_max_contacts: 25,
+    }, error: null } }) });
+    const fetchImpl = vi.fn((_url, _options) => modelResponse({
+      answer: "This search is limited to five results.", action_type: "prepare_apollo_search",
+      audience_name: "US HR beta", business_purpose: "Controlled Teamtastic internal research test without outreach.",
+      titles: ["HR Director"], industries: ["software"], seniorities: ["director"], locations: ["United States"],
+      employee_min: 50, employee_max: 500, max_contacts: maxContacts,
+    }));
+    const { askEddie } = await import("./eddie");
+    const result = await askEddie({ db, user: USER, messages: [{ role: "user", content: "Prepare five candidates." }], fetchImpl });
+    expect(result.message).not.toContain("limited to five");
+    if (maxContacts === undefined) {
+      expect(result.pendingAction).toBeNull();
+      expect(result.message).toContain("No search was saved or run");
+    } else expect(result.pendingAction.details).toContain("Maximum results: 10");
+  });
+
+  it("keeps saved search IDs and valid bounded JSON when marketing data exceeds the context budget", async () => {
+    const db = createSupabaseAdminMock({ tables: baseTables({
+      marketing_asset_drafts: { data: [{ id: "large-draft", draft_body: "x".repeat(40000) }], error: null },
+      protected_lead_searches: { data: [{ id: "saved-beta-search", status: "approved", max_contacts: 5 }], error: null },
+    }) });
+    const fetchImpl = vi.fn((_url, _options) => modelResponse({ answer: "The saved beta search is available.", action_type: "none" }));
+    const { askEddie } = await import("./eddie");
+    await askEddie({ db, user: USER, messages: [{ role: "user", content: "Show my saved search." }], fetchImpl });
+    const request = JSON.parse(fetchImpl.mock.calls[0][1].body);
+    const serialized = request.system.split("SALES_ENGINE_DATA:\n")[1];
+    const context = JSON.parse(serialized);
+    expect(serialized.length).toBeLessThanOrEqual(36000);
+    expect(context.lead_search.searches).toContainEqual(expect.objectContaining({ id: "saved-beta-search", max_contacts: 5 }));
+    expect(context.omitted_context_sections).toContain("marketing_asset_drafts");
+    expect(context.advertising_permissions.activation_master_switch).toBe(false);
+  });
+
   beforeEach(() => {
     vi.resetModules();
     process.env = { ...originalEnv, VERCEL_OIDC_TOKEN: "oidc_test", SUPABASE_SERVICE_ROLE_KEY: "signing_test" };
