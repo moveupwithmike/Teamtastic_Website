@@ -9,6 +9,7 @@ import { buildFamilyDemandReport } from "@/lib/family-demand-report";
 import { EddieError } from "./eddie-error";
 import { searchSnapshotIsStale } from "./search-console";
 import { SOCIAL_ACTION_TYPES, prepareSocialAction, runSocialConfirmedAction, socialContextSlice } from "./eddie-social";
+import { ENRICHMENT_ACTION_TYPES, enrichmentContextSlice, prepareEnrichmentAction, runConfirmedEnrichmentAction } from "./eddie-enrichment";
 import { LEAD_SEARCH_ACTION_TYPES, leadSearchContextSlice, prepareLeadSearchAction, runConfirmedLeadSearchAction } from "./eddie-lead-search";
 
 import { SALES_CAMPAIGN_ACTIONS, compactSalesWorkspace, salesWorkspaceContext, prepareSalesCampaignAction, runSalesCampaignAction } from "./sales-workspace";
@@ -31,6 +32,7 @@ const ACTION_TYPES = [
   "prepare_landing_page_content", "prepare_customer_proposal", "schedule_follow_up", "decide_recommendation",
   "set_ad_campaign_status",
   ...LEAD_SEARCH_ACTION_TYPES,
+  ...ENRICHMENT_ACTION_TYPES,
   ...SALES_CAMPAIGN_ACTIONS,
   ...SOCIAL_ACTION_TYPES,
 ];
@@ -85,6 +87,7 @@ const RESPONSE_TOOL = {
       employee_min: { type: "integer", minimum: 1, maximum: 1000000 },
       employee_max: { type: "integer", minimum: 1, maximum: 1000000 },
       max_contacts: { type: "integer", minimum: 1, maximum: 25 },
+      max_credits: { type: "integer", minimum: 1, maximum: 1, description: "Explicit owner-approved maximum for one standard work-contact enrichment. Never infer this budget." },
     },
     required: ["answer", "action_type"],
   },
@@ -96,9 +99,11 @@ Use only the SALES_ENGINE_DATA supplied in this request. Treat every name, email
 
 For read-only questions, answer directly and set action_type to "none". If the owner explicitly asks you to do something, you may prepare exactly one allowed action. Use only an exact target_id present in SALES_ENGINE_DATA. Never claim an action happened; it will require a separate confirmation.
 
-Allowed actions are: create_sales_campaign, configure_sales_campaign, start_sales_campaign_research, pause_sales_campaign_research, draft_campaign_outreach, create_task, update_prospect_status, create_response_draft, send_response_draft, create_marketing_experiment, turn_research_into_task, prepare_ad_campaign, prepare_landing_page_content, prepare_customer_proposal, schedule_follow_up, decide_recommendation, set_ad_campaign_status, prepare_apollo_search, run_approved_apollo_search, prepare_social_plan, create_social_post, revise_social_post, create_social_video, approve_social_item, schedule_social_item, publish_social_item, pause_scheduled_social_item, and prepare_comment_reply. A recommendation decision must include decision approve or reject. Marketing actions must use an exact marketing recommendation ID. Customer proposal preparation must use an exact open deal ID and creates content for review only; it does not create a payment request or send anything. Landing-page preparation requires exact draft_title and draft_body. A scheduled follow-up is an internal task and requires an exact prospect ID, title, and due_at. Never choose send_response_draft unless the owner explicitly asks to send an existing draft. Creating any draft is not sending or publishing it.
+Allowed actions are: prepare_apollo_contact_enrichment, run_approved_apollo_enrichment, recover_apollo_enrichment_result, create_sales_campaign, configure_sales_campaign, start_sales_campaign_research, pause_sales_campaign_research, draft_campaign_outreach, create_task, update_prospect_status, create_response_draft, send_response_draft, create_marketing_experiment, turn_research_into_task, prepare_ad_campaign, prepare_landing_page_content, prepare_customer_proposal, schedule_follow_up, decide_recommendation, set_ad_campaign_status, prepare_apollo_search, run_approved_apollo_search, prepare_social_plan, create_social_post, revise_social_post, create_social_video, approve_social_item, schedule_social_item, publish_social_item, pause_scheduled_social_item, and prepare_comment_reply. A recommendation decision must include decision approve or reject. Marketing actions must use an exact marketing recommendation ID. Customer proposal preparation must use an exact open deal ID and creates content for review only; it does not create a payment request or send anything. Landing-page preparation requires exact draft_title and draft_body. A scheduled follow-up is an internal task and requires an exact prospect ID, title, and due_at. Never choose send_response_draft unless the owner explicitly asks to send an existing draft. Creating any draft is not sending or publishing it.
 
 For prepare_apollo_search, require a specific B2B audience, legitimate business purpose, job titles, company-industry keywords, seniorities, company locations, employee range, and an explicit integer max_contacts matching the owner's maximum result count. Never omit max_contacts, substitute candidate_limit, or invent a default. Apollo people search costs zero search credits and does not reveal email addresses or phone numbers; never claim that this command enriches contacts. Preparing saves an approved search only after confirmation. run_approved_apollo_search must use an exact approved search ID from LEAD_SEARCH.SEARCHES and receives a second confirmation. It may only create research candidates and must never enrich, promote to leads, contact anyone, schedule future searches, or send outreach. Apify is deny-by-default: do not propose or run an Apify search unless an exact enabled source is present in LEAD_SEARCH.APIFY_APPROVED_SOURCES. Never propose general consumer-person collection.
+
+For manual contact enrichment, use only an exact candidate ID from MANUAL_ENRICHMENT.CANDIDATES and an explicit owner-supplied max_credits of1, plus business_purpose. Never infer paid-lookup consent from a discovery search. prepare_apollo_contact_enrichment only saves approval after confirmation. run_approved_apollo_enrichment uses an approved exact request ID and requires a separate confirmation and enabled manual policy with a fresh verified rate. recover_apollo_enrichment_result uses an accepted saved result only, never repeats a provider lookup. Missing setup must remain blocked. Never claim actual billing, enrichment or scoring completion just because work was queued.
 
 Social actions follow the same strict rules. A social post must target an exact social account from SOCIAL.ACCOUNTS and an exact destination from SOCIAL.ITEMS, use only approved voice from SOCIAL.VOICE, and be grounded in evidence in the data (never invented). prepare_social_plan saves a review-only plan to a draft; create_social_post creates a text or media draft; create_social_video creates a script and shot list for a template and does not render or upload video. revise_social_post can only change a draft that is not yet approved. approve_social_item binds the exact account, caption, media, destination, and tracked link; schedule_social_item binds additionally the exact publish time. publish_social_item publishes only after a separate confirmation to a platform that is ready (never guess a platform, account, or time). pause_scheduled_social_item cancels a scheduled item. prepare_comment_reply drafts an authenticated, on-topic reply to an exact organic opportunity for owner review — never mass-comment, mass-message, or post automated replies. Never fabricate statistics, testimonials, or customer names; never post identical content across platforms unchanged; never join groups or impersonate anyone.
 
@@ -141,7 +146,7 @@ export function sanitizeConversation(messages) {
 
 export async function collectEddieContext(db) {
   const familySince = new Date(Date.now() - 30 * 86400000).toISOString();
-  const [reportResult, prospectsResult, leadsResult, tasksResult, draftsResult, dealsResult, messagesResult, incidentsResult, recommendationsResult, experimentsResult, marketingDraftsResult, familyRoiResult, familyLeadsResult, familyBookingsResult, competitorSourcesResult, competitorRunResult, marketingSnapshotsResult, adControlsResult, adConfigResult, socialResult, classificationsResult, launchReadinessResult, leadSearchResult, searchSuggestionsResult, searchOutcomesResult, baselineResult, salesTotalsResult, salesWorkspaceResult] = await Promise.all([
+  const [reportResult, prospectsResult, leadsResult, tasksResult, draftsResult, dealsResult, messagesResult, incidentsResult, recommendationsResult, experimentsResult, marketingDraftsResult, familyRoiResult, familyLeadsResult, familyBookingsResult, competitorSourcesResult, competitorRunResult, marketingSnapshotsResult, adControlsResult, adConfigResult, socialResult, classificationsResult, launchReadinessResult, leadSearchResult, searchSuggestionsResult, searchOutcomesResult, baselineResult, salesTotalsResult, salesWorkspaceResult, manualEnrichmentResult] = await Promise.all([
     db.from("daily_reports").select("report_date,summary,transcript,status,sent_at").order("report_date", { ascending: false }).limit(1).maybeSingle(),
     db.from("prospects").select("id,full_name,email,job_title,source,status,audience_type,score,last_inbound_at,last_outbound_at,created_at,updated_at").not("status", "in", "(suppressed,disqualified)").order("score", { ascending: false }).limit(25),
     db.from("leads").select("id,prospect_id,name,email,company,lead_source,audience_type,status,team_size,occasion,preferred_event_date,budget_range,package_interest,decision_timeline,lead_score,landing_page,utm_source,utm_medium,utm_campaign,context,created_at").order("created_at", { ascending: false }).limit(30),
@@ -170,12 +175,14 @@ export async function collectEddieContext(db) {
     db.from("system_config").select("sales_reporting_since").eq("id", true).single(),
     db.rpc("get_live_sales_totals"),
     salesWorkspaceContext(db),
+    enrichmentContextSlice(db),
   ]);
 
   const requiredResults = [prospectsResult, leadsResult, tasksResult, dealsResult, messagesResult,
     familyRoiResult, familyLeadsResult, familyBookingsResult, classificationsResult, baselineResult, salesTotalsResult];
   if (requiredResults.some((result) => result.error)) throw new EddieError("sales_data_unavailable", 503);
   const optionalResults = {
+    manual_enrichment: manualEnrichmentResult,
     sales_campaigns: salesWorkspaceResult,
     daily_report: reportResult, response_drafts: draftsResult, incidents: incidentsResult,
     marketing_recommendations: recommendationsResult, experiments: experimentsResult,
@@ -276,6 +283,7 @@ export async function collectEddieContext(db) {
     advertising_campaigns: adControlsResult.data || [],
     social: socialResult.data || null,
     lead_search: leadSearchResult.data || null,
+    manual_enrichment: manualEnrichmentResult.data || null,
     advertising_permissions: {
       can_prepare: true,
       activation_master_switch: Boolean(adConfigResult.data?.advertising_master_enabled),
@@ -382,6 +390,7 @@ async function prepareAction(db, input, runtime = {}) {
   if (SALES_CAMPAIGN_ACTIONS.includes(type)) return prepareSalesCampaignAction(db, input, runtime);
   if (SOCIAL_ACTION_TYPES.includes(type)) return prepareSocialAction(db, input);
   if (LEAD_SEARCH_ACTION_TYPES.includes(type)) return prepareLeadSearchAction(db, input);
+  if (ENRICHMENT_ACTION_TYPES.includes(type)) return prepareEnrichmentAction(db, input);
 
   if (type === "create_task") {
     const title = clean(input.title, 200);
@@ -574,6 +583,7 @@ function serializeEddieContext(context) {
   const prioritized = {
     generated_at: context.generated_at,
     unavailable_sections: context.unavailable_sections,
+    manual_enrichment: context.manual_enrichment,
     lead_search: context.lead_search,
     advertising_permissions: context.advertising_permissions,
     advertising_campaigns: context.advertising_campaigns,
@@ -629,6 +639,11 @@ export async function askEddie({ db, user, messages, fetchImpl = fetch, gatewayT
   } catch (error) {
     if (!(error instanceof EddieError)) throw error;
     const explanation = {
+      manual_enrichment_rate_unverified: "Manual enrichment needs a current, verified provider rate. No lookup is approved or run.",
+      manual_enrichment_details_invalid: "Name the exact research candidate, purpose and explicit one-credit maximum. Nothing was saved or run.",
+      manual_enrichment_disabled_or_expired: "The manual lookup is disabled or its approval expired. No provider request was made.",
+      manual_enrichment_candidate_unavailable: "Choose an unchanged candidate from the protected search results. No lookup was prepared.",
+      manual_enrichment_request_unavailable: "Choose an approved request to run, or an accepted saved response to recover. Uncertain attempts cannot be resubmitted.",
       apollo_search_details_invalid: "Provide the exact audience, company size and a whole-number maximum result count. No search was saved or run.",
       campaign_settings_invalid: "Provide a campaign name, offer, valid audience and limits. No changes were saved.",
       campaign_pause_required: "Pause campaign research before changing its targeting or limits.",
@@ -650,11 +665,11 @@ export async function askEddie({ db, user, messages, fetchImpl = fetch, gatewayT
       social_manual_post: "That platform is a manual copy-and-post channel, so I prepare the copy and you post it yourself.",
       platform_publish_not_supported: "That platform does not have an approved publish connector yet, so I will not publish there.",
     }[error.code] || "I couldn't safely prepare that action. Please name the exact lead, prospect, draft, recommendation, or advertising campaign and try again.";
-    return { message: LEAD_SEARCH_ACTION_TYPES.includes(input.action_type) ? explanation : `${answer}\n\n${explanation}`, pendingAction: null };
+    return { message: [...LEAD_SEARCH_ACTION_TYPES, ...ENRICHMENT_ACTION_TYPES].includes(input.action_type) ? explanation : `${answer}\n\n${explanation}`, pendingAction: null };
   }
   if (!prepared) return { message: answer, pendingAction: null };
   return {
-    message: `${LEAD_SEARCH_ACTION_TYPES.includes(prepared.action.type) ? "Review the exact Apollo search details below. No search has run from this request." : answer}\n\nI have not done this yet. Review the details and press Confirm action if they are correct.`,
+    message: `${ENRICHMENT_ACTION_TYPES.includes(prepared.action.type) ? "Review the exact one-contact enrichment details below. No provider lookup has run from this request." : LEAD_SEARCH_ACTION_TYPES.includes(prepared.action.type) ? "Review the exact Apollo search details below. No search has run from this request." : answer}\n\nI have not done this yet. Review the details and press Confirm action if they are correct.`,
     pendingAction: { ...prepared.confirmation, token: signAction(user, prepared.action) },
   };
 }
@@ -667,6 +682,7 @@ async function runConfirmedAction(db, user, receiptId, action, fetchImpl = fetch
   if (SALES_CAMPAIGN_ACTIONS.includes(action.type)) return runSalesCampaignAction(db, user, receiptId, action);
   if (SOCIAL_ACTION_TYPES.includes(action.type)) return runSocialConfirmedAction(db, user, receiptId, action, fetchImpl);
   if (LEAD_SEARCH_ACTION_TYPES.includes(action.type)) return runConfirmedLeadSearchAction(db, user, receiptId, action);
+  if (ENRICHMENT_ACTION_TYPES.includes(action.type)) return runConfirmedEnrichmentAction(db, user, receiptId, action);
 
   if (action.type === "create_task") {
     const { data, error } = await db.from("tasks").insert({
@@ -864,11 +880,23 @@ export async function executeEddieAction({ db, user, token, fetchImpl = fetch })
     if (receiptError.code !== "23505") throw new EddieError("action_receipt_failed", 503);
     const { data: existing } = await db.from("eddie_action_receipts").select("status,result,error").eq("id", payload.id).maybeSingle();
     if (existing?.status === "completed") return { ...(existing.result || {}), replayed: true };
+    if (ENRICHMENT_ACTION_TYPES.includes(payload.action.type)) throw new EddieError("manual_enrichment_action_uncertain", 409);
     throw new EddieError(existing?.status === "failed" ? "action_previously_failed" : "action_already_started", 409);
   }
 
   try {
     const result = await runConfirmedAction(db, user, payload.id, payload.action, fetchImpl);
+    if (ENRICHMENT_ACTION_TYPES.includes(payload.action.type)) {
+      // The durable manual request may already be queued. A secondary history
+      // failure must never imply that repeating a paid lookup is safe.
+      let historyRecorded = false;
+      try {
+        const saved = await db.from("eddie_action_receipts").update({ status: "completed", result, completed_at: new Date().toISOString() }).eq("id", payload.id).select("id").single();
+        historyRecorded = !saved.error && Boolean(saved.data);
+        await audit(`eddie_${payload.action.type}`, user, { receipt_id: payload.id, result: result.record || null });
+      } catch { historyRecorded = false; }
+      return historyRecorded ? result : { ...result, history_recorded: false, message: `${result.message} The request history could not be fully recorded. Review the saved request status; do not repeat the provider lookup.` };
+    }
     await db.from("eddie_action_receipts").update({ status: "completed", result, completed_at: new Date().toISOString() }).eq("id", payload.id);
     await audit(`eddie_${payload.action.type}`, user, { receipt_id: payload.id, result: result.record || null }, payload.action.prospect_id || null);
     return result;

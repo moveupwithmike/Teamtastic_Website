@@ -89,3 +89,8 @@ entrypoint = "./functions/draft-sequence-followups/index.ts"
 enabled = true
 verify_jwt = false
 entrypoint = "./functions/check-sales-readiness/index.ts"
+
+[functions.enrich-approved-apollo-contact]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/enrich-approved-apollo-contact/index.ts"

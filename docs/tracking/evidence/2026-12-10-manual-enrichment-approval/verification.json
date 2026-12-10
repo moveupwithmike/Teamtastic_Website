@@ -1,0 +1,247 @@
+{
+  "date": "2026-12-10",
+  "state": "Prepared and tested; unpublished; no paid provider request",
+  "database": {
+    "verification": {
+      "count": 46,
+      "checks": [
+        {
+          "label": "manual default is off and no verified price is assumed",
+          "passed": true
+        },
+        {
+          "label": "table is backend only",
+          "passed": true
+        },
+        {
+          "label": "new functions are service only",
+          "passed": true
+        },
+        {
+          "label": "old action allowlist retained",
+          "passed": true
+        },
+        {
+          "label": "unverified rate blocks approval",
+          "passed": true
+        },
+        {
+          "label": "above-budget approval refused",
+          "passed": true
+        },
+        {
+          "label": "wrong owner receipt refused",
+          "passed": true
+        },
+        {
+          "label": "first confirmation saves only approval",
+          "passed": true
+        },
+        {
+          "label": "candidate cannot acquire a second billed approval",
+          "passed": true
+        },
+        {
+          "label": "manual switch remains closed",
+          "passed": true
+        },
+        {
+          "label": "expired approval cannot run",
+          "passed": true
+        },
+        {
+          "label": "stale or changed quote cannot run",
+          "passed": true
+        },
+        {
+          "label": "run needs a separate matching receipt",
+          "passed": true
+        },
+        {
+          "label": "one uncommitted dispatch is reserved",
+          "passed": true
+        },
+        {
+          "label": "daily reservation blocks another contact",
+          "passed": true
+        },
+        {
+          "label": "wrong receipt cannot claim",
+          "passed": true
+        },
+        {
+          "label": "exact queued approval claims once",
+          "passed": true
+        },
+        {
+          "label": "repeat worker cannot bill twice",
+          "passed": true
+        },
+        {
+          "label": "uncertain result cannot resubmit",
+          "passed": true
+        },
+        {
+          "label": "receipt is sanitized and replayable",
+          "passed": true
+        },
+        {
+          "label": "normalized work contact and company captured",
+          "passed": true
+        },
+        {
+          "label": "contact remains a research seed",
+          "passed": true
+        },
+        {
+          "label": "actual scoring and history saved",
+          "passed": true
+        },
+        {
+          "label": "owner review task exists without outreach",
+          "passed": true
+        },
+        {
+          "label": "finalization replay creates no extra score/contact/task",
+          "passed": true
+        },
+        {
+          "label": "billing remains explicitly unknown",
+          "passed": true
+        },
+        {
+          "label": "saved-result safeguard unmatched",
+          "passed": true
+        },
+        {
+          "label": "no contact for rejected result unmatched",
+          "passed": true
+        },
+        {
+          "label": "saved-result safeguard unverified",
+          "passed": true
+        },
+        {
+          "label": "no contact for rejected result unverified",
+          "passed": true
+        },
+        {
+          "label": "saved-result safeguard wrong_domain",
+          "passed": true
+        },
+        {
+          "label": "no contact for rejected result wrong_domain",
+          "passed": true
+        },
+        {
+          "label": "saved-result safeguard personal",
+          "passed": true
+        },
+        {
+          "label": "no contact for rejected result personal",
+          "passed": true
+        },
+        {
+          "label": "saved-result safeguard outside_size",
+          "passed": true
+        },
+        {
+          "label": "no contact for rejected result outside_size",
+          "passed": true
+        },
+        {
+          "label": "saved-result safeguard outside_country",
+          "passed": true
+        },
+        {
+          "label": "no contact for rejected result outside_country",
+          "passed": true
+        },
+        {
+          "label": "saved-result safeguard low_confidence",
+          "passed": true
+        },
+        {
+          "label": "no contact for rejected result low_confidence",
+          "passed": true
+        },
+        {
+          "label": "saved-result safeguard suppressed",
+          "passed": true
+        },
+        {
+          "label": "no contact for rejected result suppressed",
+          "passed": true
+        },
+        {
+          "label": "saved-result safeguard production_existing",
+          "passed": true
+        },
+        {
+          "label": "existing production contact was not changed",
+          "passed": true
+        },
+        {
+          "label": "paused policy stops before provider and records blocked state",
+          "passed": true
+        },
+        {
+          "label": "automatic sending and other controls remain off",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "rolled_back": true,
+      "proposed_table_absent": true,
+      "configuration_unchanged": true,
+      "dispatch_rows_remaining": 0
+    }
+  },
+  "independent_readback": {
+    "proposed_table_absent": true,
+    "proposed_policy_columns_absent": true,
+    "proposed_functions_absent": true,
+    "dispatch_rows": 0,
+    "existing_candidates": 10,
+    "restricted_controls_off": true
+  },
+  "fixture_cleanup": {
+    "cleanup": {
+      "new_qa_receipts": 0,
+      "new_qa_searches": 0,
+      "new_qa_companies": 0,
+      "new_qa_candidates": 0,
+      "protected_candidates": 10
+    }
+  },
+  "checks": {
+    "website": {
+      "files": 122,
+      "passed": 991
+    },
+    "edge": {
+      "passed": 327,
+      "failed": 0
+    },
+    "database_assertions": 46,
+    "types": "pass",
+    "strict_types": "pass",
+    "production_webpack_build": "pass; identical final runtime sources",
+    "lint": "0 errors; one pre-existing distribution/page.js img warning"
+  },
+  "restrictions": {
+    "paid_provider_calls": 0,
+    "outbound": "off",
+    "social_publishing": "off",
+    "reddit": "off",
+    "advertising_writes": "off",
+    "stripe": "untouched; simulated",
+    "gameplay_game_server_host": "untouched"
+  },
+  "limits": [
+    "Default hosted build and installed/live Office flow await publication approval.",
+    "Manual setting remains off and quoted credit rate unset after installation.",
+    "No real contact enrichment or actual Apollo credit charge verified.",
+    "Total existing protected candidates is 10 at independent readback; none has either new QA fixture company label. Earlier evidence recorded five candidates and is historical, not a current total."
+  ]
+}

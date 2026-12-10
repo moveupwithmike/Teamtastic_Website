@@ -1,0 +1,15 @@
+{
+  "src/lib/server/office/eddie-enrichment.js": "bb204c35d5d047c6abe97c4c1c361600053b657d6996dff0f1bc2c15541a8e1c",
+  "src/lib/server/office/eddie-enrichment.test.js": "d14a63f31b157e1d3c61dca4e9b89a1c4218324c89666250047574e9af49b1ee",
+  "src/lib/server/office/eddie.js": "321c890c9cd1a8224f75f32ec00747590595c2908025152f695c9ab06c12b09c",
+  "src/lib/server/office/eddie.test.js": "974c6dd99c4477e69df732f54352fdb3488d4bb5166825459681c5847bdbbe7e",
+  "src/app/office/(private)/morning-brief/eddie-chat.jsx": "f28bff0a74bf2cecbf623c02a7641e27cc562f9f8544db091a2574af6b3c28a0",
+  "src/app/office/(private)/morning-brief/eddie-chat-errors.test.jsx": "e66e422cd4c10499a6977f5e9ed7de16543c48cdc17e3e86fc6309f9d5136489",
+  "supabase/config.toml": "7ad9c372bb9684e1e5e752335e71e4601ed5a8b9813a32a866c18b3a77ffcff2",
+  "supabase/migrations/20261210223122_controlled_manual_apollo_enrichment.sql": "1bd22cbb73248e078b703c1d03e0c89b64c149d785c7a7de95ae8bf3fb2fbd42",
+  "supabase/tests/manual-apollo-enrichment.sql": "1336e8858c1acc91483d4e5699985d9e39e3c9df68d33a6eaaa625dd8aeb226f",
+  "supabase/tests/manual-apollo-enrichment-test.ts": "5a6eda2c4e6ac531cb6bc6b832b5394c906006358316754057327810d153759f",
+  "supabase/functions/enrich-approved-apollo-contact/deno.json": "cfbf6a45881f80675242829d205aab5ae52b8bcba0fab2046d3c6c519ea6c4de",
+  "supabase/functions/enrich-approved-apollo-contact/index.ts": "dbdfeba30eeb4adfffa4da603040ded1517111b2fbb873f6bc6cb98e7dcf4692",
+  "supabase/functions/enrich-approved-apollo-contact/handler.ts": "b6f472611104f76e4965692798bcd61739d86823fe13ac139255e76e70ab5812"
+}

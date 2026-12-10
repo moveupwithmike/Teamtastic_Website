@@ -50,6 +50,11 @@ export function friendlyError(reason) {
     meta_ads_change_failed: "Meta did not accept the campaign change. Nothing was recorded as active.",
     ad_campaign_record_update_failed: "The advertising safety record could not be confirmed, so Eddie attempted to pause the campaign.",
     action_already_started: "That action is already being processed.",
+    manual_enrichment_action_uncertain: "This enrichment action was already submitted. Review its saved request status; do not repeat the provider lookup.",
+    manual_enrichment_approval_failed: "The approval could not be confirmed. Review saved enrichment requests before preparing another approval; no lookup was requested by this step.",
+    manual_enrichment_queue_failed: "The lookup submission could not be confirmed. It may already be queued. Review its saved request status; do not repeat the provider lookup.",
+    manual_enrichment_recovery_failed: "Saved-result recovery could not be confirmed. Review the request status; do not start a new provider lookup.",
+    manual_enrichment_request_changed: "That saved result changed or belongs to another owner. Review the current request; no provider lookup was requested.",
     action_previously_failed: "That action previously failed. Ask Eddie to prepare a fresh confirmation.",
     slow_down: "Eddie is receiving requests too quickly. Wait a moment and try again.",
   };
