@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-11",
+  "state": "Office company-display fix prepared and tested; unpublished",
+  "runtime_files": [
+    "src/app/office/(private)/prospects/[id]/page.js"
+  ],
+  "test_file": "src/app/office/(private)/prospects/[id]/page.test.jsx",
+  "cause": "Company SELECT included nonexistent employee_count_range, so the entire query failed; the error was ignored and all fields appeared empty.",
+  "repair": [
+    "Select installed employee_count column.",
+    "Show saved positive employee count as employees; unknown/null/zero stays unavailable.",
+    "Distinguish a failed load, missing company link and missing record.",
+    "Keep contact, score and review task visible when company loading fails; do not expose private database errors."
+  ],
+  "saved_record_read_only": {
+    "contact_id": "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f",
+    "company_id": "a348d333-1def-4954-b31d-501ea94b406e",
+    "name": "CloudFit Software",
+    "domain": "cloudfitsoftware.com",
+    "industry": "information technology & services",
+    "employee_count": 280
+  },
+  "verification": {
+    "old_code_regression_failures": 6,
+    "focused_tests_passed": 6,
+    "website_tests_passed": 997,
+    "website_files": 123,
+    "normal_types": "pass",
+    "strict_types": "pass",
+    "production_build": "Webpack pass in isolated snapshot with identical dependency lock and no credentials",
+    "lint": "0 errors, one pre-existing distribution image warning"
+  },
+  "limits": "Local renderer uses the read-back saved company values in a mocked database boundary. Corrected SELECT was also executed read-only against installed DB. No new deployment or live corrected browser page yet.",
+  "controls": {
+    "manual_enrichment": false,
+    "automatic_enrichment": false,
+    "outbound": "off",
+    "prospecting": false,
+    "social": false,
+    "reddit_approved": false,
+    "ad_master": false,
+    "google_writes": false,
+    "meta_writes": false
+  },
+  "changes_to_database_or_provider": false,
+  "stripe_gameplay_game_server_host": "untouched",
+  "publication": "Await owner review; no schema or worker deployment needed.",
+  "source_sha256": {
+    "src/app/office/(private)/prospects/[id]/page.js": "faaee1cefad09c83b27d8ec2771d54b8a4674f7f4881e009ebb8b3a76b0fdc99",
+    "src/app/office/(private)/prospects/[id]/page.test.jsx": "4281c96e4a51a82d45ecd784d478aad557ac46e2fea9143943c8256a53e4cc3e"
+  },
+  "final_readback": {
+    "controls_match_baseline": true,
+    "manual_requests": 1,
+    "messages": 29,
+    "new_lookup_or_message_records_during_fix": 0
+  }
+}

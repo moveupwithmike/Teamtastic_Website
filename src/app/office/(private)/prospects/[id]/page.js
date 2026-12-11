@@ -26,7 +26,7 @@ export default async function ProspectDetail({ params }) {
   const { data: prospect } = await db.from("prospects").select("*").eq("id", id).maybeSingle();
   if (!prospect) notFound();
   const [companyResult, leadsResult, messagesResult, bookingsResult, tasksResult, dealsResult, logsResult, draftsResult, proposalsResult] = await Promise.all([
-    prospect.company_id ? db.from("companies").select("id,name,domain,industry,employee_count_range").eq("id", prospect.company_id).maybeSingle() : Promise.resolve({ data: null }),
+    prospect.company_id ? db.from("companies").select("id,name,domain,industry,employee_count").eq("id", prospect.company_id).maybeSingle() : Promise.resolve({ data: null, error: null }),
     db.from("leads").select("id,name,email,company,phone,lead_source,status,team_size,vibe,occasion,recommendation_key,preferred_event_date,alternate_event_date,event_timezone,preferred_time,budget_range,package_interest,decision_timeline,utm_source,utm_campaign,context,created_at").eq("prospect_id", id).order("created_at", { ascending: false }),
     db.from("messages").select("id,direction,message_type,from_address,to_addresses,subject,body_text,status,classification,sent_at,received_at,created_at").eq("prospect_id", id).order("created_at", { ascending: false }),
     db.from("bookings").select("id,name,email,company,starts_at,ends_at,status,zoom_join_url,source,created_at").eq("prospect_id", id).order("created_at", { ascending: false }),
@@ -78,7 +78,16 @@ export default async function ProspectDetail({ params }) {
     </Card>
     <div className="grid gap-5 lg:grid-cols-3">
       <Card title="Contact"><dl className="space-y-2 text-sm"><div><dt className="text-slate-500">Email</dt><dd>{prospect.email || "—"}</dd></div><div><dt className="text-slate-500">Phone</dt><dd>{prospect.phone || "—"}</dd></div><div><dt className="text-slate-500">Source</dt><dd>{prospect.source}</dd></div></dl></Card>
-      <Card title="Company"><dl className="space-y-2 text-sm"><div><dt className="text-slate-500">Name</dt><dd>{companyResult.data?.name || "—"}</dd></div><div><dt className="text-slate-500">Domain</dt><dd>{companyResult.data?.domain || "—"}</dd></div><div><dt className="text-slate-500">Size</dt><dd>{companyResult.data?.employee_count_range || "—"}</dd></div></dl></Card>
+      <Card title="Company">
+        {companyResult.error ? <p role="alert" className="text-sm text-amber-200">Company details could not be loaded. Reload this page to try again.</p>
+          : !prospect.company_id ? <p className="text-sm text-slate-400">No company is linked to this contact.</p>
+          : !companyResult.data ? <p className="text-sm text-slate-400">No company details are available for this contact.</p>
+          : <dl className="space-y-2 text-sm">
+            <div><dt className="text-slate-500">Name</dt><dd>{companyResult.data.name || "—"}</dd></div>
+            <div><dt className="text-slate-500">Domain</dt><dd>{companyResult.data.domain || "—"}</dd></div>
+            <div><dt className="text-slate-500">Size</dt><dd>{companyResult.data.employee_count > 0 ? `${companyResult.data.employee_count.toLocaleString()} employees` : "—"}</dd></div>
+          </dl>}
+      </Card>
       <Card title="Open work"><p className="text-3xl font-bold">{(tasksResult.data || []).filter((t) => ["open", "in_progress"].includes(t.status)).length}</p><p className="text-sm text-slate-400">open tasks</p><p className="mt-3 text-3xl font-bold">{deals.filter((d) => d.outcome === "open").length}</p><p className="text-sm text-slate-400">open deals</p></Card>
     </div>
     <Card title="Stage history" count={stageHistory.length}>
