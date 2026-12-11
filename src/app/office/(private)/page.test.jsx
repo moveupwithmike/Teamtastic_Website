@@ -127,3 +127,25 @@ it.each(["google_analytics","meta_ads"])("verifies the %s card only with matchin
 function officeDb(options={}) { const {rpc={},...rest}=options; return createSupabaseAdminMock({...rest,rpc:{get_lead_source_roi:{data:emptyRoi,error:null},...rpc}}); }
 
 it("distinguishes manual USD costs from provider spending and avoids unproven stop promises",async()=>{expect(renderToStaticMarkup(await Roi(params))).toContain("Zero recorded cost does not establish zero provider spending");const html=renderToStaticMarkup(await Dashboard(params));expect(html).toContain("Live automatic stop and recovery are not yet certified");expect(html).not.toContain("receives an automatic end-of-day stop");});
+
+function researchWorkDb(failedTable=null) {
+ return officeDb({tables:{
+  tasks:{data:[{id:"review-1",prospect_id:"research-1",title:"Review individually enriched research contact",status:"open",source:"manual_apollo_enrichment",assigned_to:"michael",due_at:null}],error:null},
+  prospects:{data:[{id:"research-1",full_name:"Ashley QA",score:60,status:"qualified"}],error:null},
+  production_record_classification_status:{data:[{record_type:"task",record_id:"review-1",classification:"research_seed"},{record_type:"prospect",record_id:"research-1",classification:"research_seed"}],error:null},
+  ...(failedTable?{[failedTable]:{data:null,error:{message:"Private research failure"}}}:{}),
+ },rpc:{get_daily_action_queue:{data:[{kind:"task",id:"production-task",title:"Production follow-up"}],error:null}}});
+}
+it("shows saved research reviews separately without adding them to customer actions or sales KPIs",async()=>{
+ getOfficeDb.mockResolvedValue({db:researchWorkDb()});const html=renderToStaticMarkup(await WorkPage(params));
+ const research=html.split('<h3>Research reviews</h3>')[1]?.split('</section>')[0]||'';
+ const production=html.split('<h3>Daily action queue</h3>')[1]?.split('</section>')[0]||'';
+ expect(research).toContain("Ashley QA");expect(research).toContain("Fit score: 60");expect(research).toContain('/office/prospects/research-1');expect(research).toContain("Review individually enriched research contact");
+ expect(research).toContain("not approved for outreach");expect(production).toContain("Production follow-up");expect(production).not.toContain("Ashley QA");expect(html).toContain("Hot replies: 0");
+});
+it.each(["tasks","production_record_classification_status","prospects"])("shows a research error rather than an empty section when %s fails, preserving customer work",async table=>{
+ getOfficeDb.mockResolvedValue({db:researchWorkDb(table)});const html=renderToStaticMarkup(await WorkPage(params));
+ expect(html).toContain("Research reviews could not be loaded");expect(html).toContain("Production follow-up");expect(html).not.toContain("Private research failure");expect(html).not.toContain("No open research reviews");
+});
+it("distinguishes a genuine empty research review list from a failed load",async()=>{const html=renderToStaticMarkup(await WorkPage(params));expect(html).toContain("No open research reviews");expect(html).not.toContain("Research reviews could not be loaded");});
+it("checks Office access before any research lookup",async()=>{getOfficeDb.mockRejectedValueOnce(Error("Office access denied"));await expect(WorkPage(params)).rejects.toThrow("Office access denied");});

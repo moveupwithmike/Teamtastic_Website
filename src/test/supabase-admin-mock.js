@@ -17,7 +17,7 @@ export function createSupabaseAdminMock({ tables = {}, rpc = {}, storage = {} } 
     const calls = [];
     const builder = {};
     const chainMethods = [
-      "select", "eq", "neq", "in", "order", "limit", "insert", "update", "delete", "upsert",
+      "select", "eq", "neq", "in", "order", "limit", "range", "insert", "update", "delete", "upsert",
       "gt", "gte", "lt", "lte", "or", "is", "not", "ilike",
     ];
     for (const method of chainMethods) {

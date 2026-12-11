@@ -1,6 +1,7 @@
 import Link from "next/link";
 import OutreachEvidence from "./campaigns/outreach-evidence";
 import { loadDailyActionQueue } from "@/lib/server/office/action-queue";
+import { loadResearchReviews } from "@/lib/server/office/research-reviews";
 import { getOfficeDb } from "@/lib/server/office-auth";
 import { officeErrorMessage } from "@/lib/server/office-errors";
 import { dateInTimeZone, zonedDayRangeUtc } from "@/lib/server/booking-time";
@@ -12,8 +13,9 @@ import { createLiveRecordFilter, loadLiveRecordFilter } from "@/lib/server/offic
 export default async function OfficeDashboard({ searchParams }) {
   const params = await searchParams;
   const db = (await getOfficeDb()).db;
-  const [actionQueue, mailboxResult] = await Promise.all([
+  const [actionQueue, mailboxResult, researchReviews] = await Promise.all([
     loadDailyActionQueue(db).catch(() => ({ready:false,items:[]})), Promise.resolve(db.from("mailbox_sync_state").select("mailbox,status,last_synced_at")).catch(() => ({data:null,error:true})),
+    loadResearchReviews(db, params?.research_page),
   ]);
   const nowDate = new Date();
   const now = nowDate.toISOString();
@@ -85,7 +87,7 @@ export default async function OfficeDashboard({ searchParams }) {
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-purple-300">My work</p>
           <h2 className="mt-1 text-3xl font-bold sm:text-4xl">What needs your attention</h2>
-          <p className="mt-2 text-slate-400">Only live records created after the clean-start boundary appear here.</p>
+          <p className="mt-2 text-slate-400">Customer work uses live records after the clean-start boundary. Research reviews appear separately below.</p>
         </div>
         <Link href="/office/morning-brief" className="rounded-xl border border-purple-400/30 bg-purple-500/10 px-4 py-3 text-sm font-semibold text-purple-100 transition hover:bg-purple-500/20">Talk it through with Eddie →</Link>
       </div>
@@ -104,6 +106,23 @@ export default async function OfficeDashboard({ searchParams }) {
             <p className="mt-1 text-sm text-slate-300">{item.description}</p>
             {item.prospect_id && <Link className="mt-2 inline-block text-purple-300" href={`/office/prospects/${item.prospect_id}`}>Open customer conversation</Link>}
           </li>)}</ol>}
+      </Card>
+      <Card id="research-reviews" title="Research reviews" count={researchReviews.ready ? researchReviews.items.length : undefined}>
+        <p className="mb-4 text-sm text-slate-300">These contacts need human review and are not approved for outreach. Research reviews are separate from customer actions and sales totals. A fit score does not show buying intent.</p>
+        {!researchReviews.ready ? <p role="alert" className="text-amber-200">Research reviews could not be loaded. Reload this page to try again.</p>
+          : <>
+            {!researchReviews.items.length ? <Empty>{researchReviews.page > 1 || researchReviews.hasMore ? "No eligible research reviews in this batch." : "No open research reviews."}</Empty>
+              : <ol className="space-y-3">{researchReviews.items.map(item => <li key={item.id} className="rounded-xl bg-white/[0.03] p-4">
+                <p className="font-semibold">{item.full_name || "Research contact"}</p>
+                <p className="mt-1 text-sm text-slate-300">{item.title}</p>
+                <p className="mt-1 text-sm text-slate-400">Assigned to: {item.assigned_to}{item.due_at ? ` · Due: ${formatDate(item.due_at)}` : " · No due date"}{item.score != null ? ` · Fit score: ${Number(item.score)}` : ""}</p>
+                <Link className="mt-2 inline-block text-purple-300" href={`/office/prospects/${item.prospect_id}`}>Open research contact</Link>
+              </li>)}</ol>}
+            {(researchReviews.page > 1 || researchReviews.hasMore) && <nav aria-label="Research review pages" className="mt-4 flex gap-4 text-sm text-purple-300">
+              {researchReviews.page > 1 && <Link href={`/office?research_page=${researchReviews.page - 1}#research-reviews`}>Previous research reviews</Link>}
+              {researchReviews.hasMore && <Link href={`/office?research_page=${researchReviews.page + 1}#research-reviews`}>More research reviews</Link>}
+            </nav>}
+          </>}
       </Card>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <KpiTile label="Hot replies" value={replies.length} href="#hot-replies" tone={replies.length ? "green" : "purple"} detail="High-intent customer messages" />
