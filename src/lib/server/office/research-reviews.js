@@ -12,7 +12,7 @@ export async function loadResearchReviews(db, requestedPage = "1") {
   try {
     const offset = (page - 1) * PAGE_SIZE;
     const tasks = await db.from("tasks")
-      .select("id,prospect_id,title,status,due_at,assigned_to,source")
+      .select("id,prospect_id,title,status,due_at,assigned_to,source,updated_at")
       .eq("source", "manual_apollo_enrichment").in("status", ["open", "in_progress"])
       .order("due_at", { ascending: true, nullsFirst: false }).order("id", { ascending: true })
       .range(offset, offset + PAGE_SIZE);
@@ -25,11 +25,16 @@ export async function loadResearchReviews(db, requestedPage = "1") {
       .select("record_type,record_id,classification").in("record_type", ["task", "prospect"])
       .in("record_id", ids).limit(ids.length * 2);
     if (classifications.error || !Array.isArray(classifications.data)) return unavailable;
+    const explicit = await db.from("latest_production_record_classifications")
+      .select("record_id,classification").eq("record_type", "task")
+      .in("record_id", batch.map(task => task.id)).limit(batch.length);
+    if (explicit.error || !Array.isArray(explicit.data)) return unavailable;
+    const excludedTasks = new Set(explicit.data.filter(row => row.classification !== "research_seed").map(row => row.record_id));
     const research = new Set(classifications.data.filter(row => row.classification === "research_seed")
       .map(row => `${row.record_type}:${row.record_id}`));
     const eligible = batch.filter(task => task.source === "manual_apollo_enrichment"
       && ["open", "in_progress"].includes(task.status)
-      && research.has(`task:${task.id}`) && research.has(`prospect:${task.prospect_id}`));
+      && research.has(`task:${task.id}`) && research.has(`prospect:${task.prospect_id}`) && !excludedTasks.has(task.id));
     if (!eligible.length) return { ready: true, items: [], page, hasMore };
     const prospects = await db.from("prospects").select("id,full_name,score,status")
       .in("id", [...new Set(eligible.map(task => task.prospect_id))]);

@@ -3,6 +3,11 @@
 // Kept in one place, grouped by the page/domain that produces it, so a code
 // added to a redirect always has somewhere obvious to add its message too.
 const OFFICE_ERROR_MESSAGES = {
+  research_review_invalid: "This review could not be verified. Reload My work and try again.",
+  research_review_confirmation_required: "Confirm you have reviewed the contact before completing this task.",
+  research_review_unavailable: "This task is no longer an eligible research review. Reload My work to see its current status.",
+  research_review_changed: "This review changed since you opened the page. Reload My work before trying again.",
+  research_review_failed: "The research review could not be completed. Reload My work to check its status before trying again.",
   // Generic / shared across several forms
   missing: "A required field is missing.",
   incomplete: "Please complete all required fields.",

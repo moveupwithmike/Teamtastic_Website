@@ -4,13 +4,14 @@ import { createSupabaseAdminMock } from "@/test/supabase-admin-mock";
 import { loadResearchReviews } from "./research-reviews";
 vi.mock("server-only", () => ({}));
 
-/** @param {{tasks?: Array<{id: string, prospect_id: string, title?: string, source: string, status: string, assigned_to?: string}>, classifications?: Array<{record_type: string, record_id: string, classification: string | null}>, prospects?: Array<{id: string, full_name?: string, score?: number, status: string}>, failure?: string, throws?: string}} options */
-function fixture({ tasks, classifications, prospects, failure, throws } = {}) {
+/** @param {{tasks?: Array<{id: string, prospect_id: string, title?: string, source: string, status: string, assigned_to?: string}>, classifications?: Array<{record_type: string, record_id: string, classification: string | null}>, explicit?: Array<{record_id: string, classification: string}>, prospects?: Array<{id: string, full_name?: string, score?: number, status: string}>, failure?: string, throws?: string}} options */
+function fixture({ tasks, classifications, explicit, prospects, failure, throws } = {}) {
   const savedTasks = tasks ?? [{ id: "t1", prospect_id: "p1", title: "Review saved research contact", source: "manual_apollo_enrichment", status: "open", assigned_to: "michael" }];
   const reads = [];
   const values = {
     tasks: savedTasks,
     production_record_classification_status: classifications ?? savedTasks.flatMap(t => [{ record_type: "task", record_id: t.id, classification: "research_seed" }, { record_type: "prospect", record_id: t.prospect_id, classification: "research_seed" }]),
+    latest_production_record_classifications: explicit ?? [],
     prospects: prospects ?? [{ id: "p1", full_name: "Ashley QA", score: 60, status: "qualified" }],
   };
   const tables = Object.fromEntries(Object.entries(values).map(([table, data]) => [table, ({ calls }) => {
@@ -48,11 +49,15 @@ it("excludes missing contacts, completed tasks and unrelated task sources", asyn
     expect((await loadResearchReviews(db)).items).toEqual([]);
   }
 });
-it.each(["tasks", "production_record_classification_status", "prospects"])("keeps failure of %s distinct from no reviews", async table => {
+it.each(["tasks", "production_record_classification_status", "latest_production_record_classifications", "prospects"])("keeps failure of %s distinct from no reviews", async table => {
   for (const mode of ["failure", "throws"]) {
     const { db } = fixture({ [mode]: table });
     expect(await loadResearchReviews(db)).toMatchObject({ ready: false, items: [] });
   }
+});
+it.each(["test_qa", "production", "unresolved"])("blocks explicit task label %s even when a research parent masks it in the rollup", async classification => {
+  const { db } = fixture({ explicit: [{record_id:"t1",classification}] });
+  expect((await loadResearchReviews(db)).items).toEqual([]);
 });
 it("shows an empty successful result without secondary lookups", async () => {
   const { db, reads } = fixture({ tasks: [] });

@@ -22,6 +22,9 @@ import * as voiceActions from "@/lib/server/office/voice-actions";
 import * as socialMeasurement from "@/lib/server/office/social-measurement";
 import * as videoRender from "@/lib/server/office/video-render";
 import * as autopilot from "@/lib/server/office/autopilot";
+import * as researchReview from "@/lib/server/office/research-review-actions";
+
+export async function completeResearchReview(v) { return researchReview.completeResearchReview(v); }
 
 export async function requestMagicLink(v) { return authentication.requestMagicLink(v); }
 export async function signOutOffice() { return authentication.signOutOffice(); }
