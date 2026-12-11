@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-11",
+  "state": "Installed, published and live verified",
+  "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/38",
+  "source_commit": "898b33289b96cb8a26c94105a580408ab5a589bc",
+  "merge_commit": "c18d7ba0fc0a8fa673f09850b9eb8b449d67ead2",
+  "database": {
+    "migration_version": "20261211202201",
+    "canonical_file": "supabase/migrations/20261211202201_website_owner_research_review_completion.sql",
+    "preparation_file": "supabase/migrations/20261211194528_website_owner_research_review_completion.sql",
+    "migration_file_alignment": "Renamed preparation file to actual server-assigned migration version; SQL bytes unchanged.",
+    "function": "public.complete_website_research_review(uuid,timestamptz,text)",
+    "installed_body_md5": "0b18c2b12498349237c315c06be21448",
+    "matches_tested_body": true,
+    "security_definer": false,
+    "search_path": "empty",
+    "anonymous_execute": false,
+    "authenticated_execute": false,
+    "service_execute": true
+  },
+  "deployment": {
+    "id": "dpl_EvFYFb3gTNdNYXzghtkiheYsKpnE",
+    "state": "READY",
+    "public_domain_matches": true
+  },
+  "checks": {
+    "pr_checks": "all pass",
+    "main_ci": "all jobs pass after failed-only retry; run 48868625308",
+    "website_tests": 1051,
+    "website_files": 125,
+    "proposed_function_rollback_assertions": 29,
+    "types": "normal/strict pass",
+    "lint": "one pre-existing warning; zero errors",
+    "build": "local Webpack and hosted production pass",
+    "dependency_retry": "Remote tslib download integrity mismatch; independently fetched bytes match unchanged expected SHA256 c38da5dd6da6281964435002ce204cd586634fe3bdfb24a0ee116f48cf3292e9. Failed job rerun passed. No lock/integrity weakening.",
+    "security_advisors": {
+      "count": 127,
+      "newFunctionMatches": 0
+    }
+  },
+  "browser": {
+    "url": "https://www.teamtastic.events/office#research-reviews",
+    "method": "Existing signed-in Chrome owner session; disposable QA task only.",
+    "before": 2,
+    "unchecked_submit": "Blocked by required checkbox; QA card remained and no completion message appeared.",
+    "confirmed_submit": "Research review completed. No outreach has been approved.",
+    "after": 1,
+    "qa_task_removed_from_open_reviews": true,
+    "ashley_still_visible": true,
+    "ashley_checkbox_untouched": true,
+    "live_duplicate_submit": "Not performed; exact database replay tested in 29 rollback assertions."
+  },
+  "qa_fixture": {
+    "prospect_id": "3ce7c20c-4160-4569-8041-1c9d741f9f49",
+    "task_id": "29c8fe92-a5d7-4405-b9f6-d850d36f75f7",
+    "verified_before_cleanup": {
+      "status": "completed",
+      "classification": "research_seed",
+      "completion_audits": 1,
+      "owner_actor_recorded": true,
+      "outreach_approved": false,
+      "messages": 0,
+      "outreach_drafts": 0
+    }
+  },
+  "cleanup": {
+    "business_contacts": 0,
+    "tasks": 0,
+    "test_audits": 0,
+    "classification_history_retained": 4,
+    "latest_classifications": [
+      "test_qa",
+      "test_qa"
+    ],
+    "note": "Initial classification-delete attempt was rejected by append-only history protection and rolled back. Cleanup preserved history, appended terminal QA classifications and removed only labelled disposable business rows and test audit. No guard was disabled."
+  },
+  "controls": {
+    "full_config_hash_equal": true,
+    "ashley_contact_hash_equal": true,
+    "ashley_task_hash_equal": true,
+    "values": {
+      "social": false,
+      "outbound": "off",
+      "qa_tasks": 0,
+      "ad_master": false,
+      "qa_audits": 0,
+      "qa_history": 4,
+      "ashley_hash": "5b7182f7997858751aa77f34c9fc2dc6",
+      "config_hash": "e0f45243ae62ecc41764774254c42189",
+      "meta_writes": false,
+      "prospecting": false,
+      "qa_contacts": 0,
+      "google_writes": false,
+      "ashley_messages": 0,
+      "manual_requests": 1,
+      "reddit_approved": false,
+      "ashley_task_hash": "f5b30ccb6643deb42fd1a0114983fcf0",
+      "manual_enrichment": false,
+      "automatic_enrichment": false,
+      "qa_latest_classifications": [
+        "test_qa",
+        "test_qa"
+      ]
+    },
+    "stripe": "Untouched/simulated",
+    "gameplay_game_server_host": "Untouched"
+  },
+  "remaining": [
+    "Chat-only draft factual grounding",
+    "Broader acquisition remains off/unverified",
+    "Task reopening is not implemented or required by this completion release"
+  ]
+}

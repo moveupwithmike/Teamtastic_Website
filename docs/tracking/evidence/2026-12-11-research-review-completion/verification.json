@@ -11,7 +11,7 @@
     "src/lib/server/office/research-reviews.test.js": "8b79f8f6c1e286b3e9ee15829d0cf59fd42789ed6f35d9a7905f2cd55bbe3773",
     "src/lib/server/office/research-review-actions.js": "ce4a7b1a7f6e47192e7b580470855f993f2c55dc1385640546fffea578aef84c",
     "src/lib/server/office/research-review-actions.test.js": "66ad3e2eaac5e64fb0deb07456f1c278346040a268ff5672027f3b89c293d649",
-    "supabase/migrations/20261211194528_website_owner_research_review_completion.sql": "681c556df8d452ee906258e1e294df536661544ac892ce57f59b0255cb07547e"
+    "supabase/migrations/20261211202201_website_owner_research_review_completion.sql": "681c556df8d452ee906258e1e294df536661544ac892ce57f59b0255cb07547e"
   },
   "checks": {
     "before_fix_page_regression": "Missing Mark review complete reproduced",
@@ -77,5 +77,7 @@
     "existing_notices": 127,
     "proposed_function_matches": 0,
     "scope": "Read-only existing shared-project advisories; candidate function absent after rollback. No broad security clearance."
-  }
+  },
+  "original_preparation_migration_path": "supabase/migrations/20261211194528_website_owner_research_review_completion.sql",
+  "release_evidence": "docs/tracking/evidence/2026-12-11-research-review-completion/release-verification.json"
 }
