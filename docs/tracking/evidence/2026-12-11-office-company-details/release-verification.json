@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-11",
+  "state": "Published and live verified",
+  "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/34",
+  "source_commit": "d90d71f110fda15f50864e431dde765e115b84bc",
+  "merge_commit": "435ffadaab8beb99af7a372d71b8c88a8fdc4175",
+  "deployment": {
+    "id": "dpl_4YYTfJZHpxX9utE5cTrMx2qPHquC",
+    "state": "READY",
+    "target": "production",
+    "aliases_include": "www.teamtastic.events",
+    "build": "Next.js 16.4.6 default Turbopack pass"
+  },
+  "checks": {
+    "focused_tests": 6,
+    "website_tests": 997,
+    "website_test_files": 123,
+    "normal_types": "pass",
+    "strict_types": "pass",
+    "local_webpack_build": "pass",
+    "lint": "0 errors, 1 pre-existing warning",
+    "required_pr_checks": "all pass",
+    "dependency_integrity_retry": "Initial Edge job received mismatched remote tslib bytes. Independent fresh download matched unchanged expected c38da5dd6da6281964435002ce204cd586634fe3bdfb24a0ee116f48cf3292e9. Failed job rerun passed; no lock or integrity change.",
+    "main_ci": "All three jobs pass: check, Edge functions and database regression (run 48806869589)"
+  },
+  "browser": {
+    "method": "Existing signed-in Chrome tab, reloaded after production Ready; read only.",
+    "url": "https://www.teamtastic.events/office/prospects/6ce9661d-db77-4b4a-992e-7fe2af8d6a9f",
+    "name": "CloudFit Software",
+    "domain": "cloudfitsoftware.com",
+    "size": "280 employees",
+    "score": 60,
+    "open_tasks": 1,
+    "timeline": "Review individually enriched research contact",
+    "outreach": "No outreach is approved.",
+    "data_mutations": 0
+  },
+  "controls": {
+    "before_after_equal": true,
+    "values": {
+      "social": false,
+      "outbound": "off",
+      "ad_master": false,
+      "meta_writes": false,
+      "prospecting": false,
+      "review_tasks": 1,
+      "google_writes": false,
+      "manual_requests": 1,
+      "reddit_approved": false,
+      "contact_messages": 0,
+      "manual_enrichment": false,
+      "automatic_enrichment": false
+    },
+    "stripe": "Untouched; simulated for this work",
+    "other_restrictions": "Gameplay, game server and Host dashboard unchanged"
+  },
+  "provider": {
+    "additional_lookups": 0,
+    "additional_credits": 0,
+    "existing_manual_requests": 1
+  },
+  "limits": [
+    "Failure and empty states verified in six regressions; no induced live database outage.",
+    "Broader automatic acquisition/news and bulk enrichment not certified by this one-contact check."
+  ]
+}

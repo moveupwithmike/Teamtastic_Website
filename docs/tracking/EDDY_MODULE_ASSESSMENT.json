@@ -134,15 +134,15 @@
       "name": "Filling in contact details",
       "plain_english": "Adds missing company and contact information to prospect records.",
       "status": "Partial",
-      "current_findings": "December11 owner-approved live lookup captured one verified work contact and CloudFit company for exactly1 credit; ledger2500 to2499. Company data is stored correctly. Office page selected nonexistent employee_count_range and hid its query error. The employee_count/display-state fix passes6 focused/997 Website tests locally; unpublished. No additional provider calls for this fix.",
+      "current_findings": "December 11: owner-approved live lookup captured Ashley and CloudFit for exactly 1 credit. PR #34 fixes nonexistent company column and honest load/empty states. Signed-in live reload shows CloudFit Software, cloudfitsoftware.com and 280 employees; score 60 and existing review task preserved. No additional lookup or message.",
       "operating_state": "Automatic and manual enrichment OFF; credit quote restored unset",
-      "readiness": "One live paid contact capture verified. Office company-display repair tested locally; publication/live corrected page pending. Bulk and automatic operation unverified.",
-      "next_action": "Review and publish the Office page fix, then verify Ashley saved company details live without another lookup.",
+      "readiness": "One live paid contact capture and saved Office company display verified. Bulk and automatic operation remain off/unverified.",
+      "next_action": "Keep enrichment off. Review the saved research contact before any separately scoped beta expansion.",
       "readiness_review_date": "2026-11-27",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
       "live_provider_evidence": "docs/tracking/evidence/2026-11-23-live-provider-checks/continued-provider-results.json",
-      "readiness_class": "Live one-contact capture verified; Office display fix prepared",
+      "readiness_class": "Live one-contact capture and Office display verified; broader automation unverified",
       "assessment_as_of": "2026-12-11",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "contact_capture_evidence": "docs/tracking/evidence/2026-11-27-contact-search-capture/verification.json",
@@ -151,7 +151,8 @@
       "live_rollback_evidence": "docs/tracking/evidence/2026-12-10-enrichment-scoring/live-rollback-verification.json",
       "manual_enrichment_release_evidence": "docs/tracking/evidence/2026-12-10-manual-enrichment-approval/release-verification.json",
       "company_display_evidence": "docs/tracking/evidence/2026-12-11-office-company-details/verification.json",
-      "one_contact_evidence": "docs/tracking/evidence/2026-12-11-office-company-details/one-contact-test-verification.json"
+      "one_contact_evidence": "docs/tracking/evidence/2026-12-11-office-company-details/one-contact-test-verification.json",
+      "company_display_release_evidence": "docs/tracking/evidence/2026-12-11-office-company-details/release-verification.json"
     },
     {
       "id": "M09",
@@ -182,7 +183,7 @@
       "current_findings": "December11 live provider contact scored60: company35 plus role25; no activity or intent points invented. Exactly one matching score history and one open owner-review task assigned to Michael; contact/score/task visible in Office. No outreach. Original controls restored; wider automatic operation remains unverified.",
       "operating_state": "Automatic scoring/drafting OFF",
       "readiness": "One real provider contact, score/history and owner-review task verified live. Larger and automatic scoring/drafting remain off and unverified.",
-      "next_action": "Keep automatic scoring/drafting off. Complete the Office company display repair using the saved contact; further provider tests require a separate scope.",
+      "next_action": "Keep automatic scoring/drafting off. One-contact scoring and existing owner-review task remain verified after the Office repair; further provider tests require separate scope.",
       "readiness_review_date": "2026-11-27",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
@@ -194,7 +195,8 @@
       "controlled_enrichment_evidence": "docs/tracking/evidence/2026-12-10-enrichment-scoring/verification.json",
       "live_rollback_evidence": "docs/tracking/evidence/2026-12-10-enrichment-scoring/live-rollback-verification.json",
       "manual_enrichment_release_evidence": "docs/tracking/evidence/2026-12-10-manual-enrichment-approval/release-verification.json",
-      "one_contact_evidence": "docs/tracking/evidence/2026-12-11-office-company-details/one-contact-test-verification.json"
+      "one_contact_evidence": "docs/tracking/evidence/2026-12-11-office-company-details/one-contact-test-verification.json",
+      "company_display_release_evidence": "docs/tracking/evidence/2026-12-11-office-company-details/release-verification.json"
     },
     {
       "id": "M11",
@@ -6880,20 +6882,21 @@
       },
       {
         "id": "M08",
-        "readiness": "One live paid contact capture verified. Office company-display repair tested locally; publication/live corrected page pending. Bulk and automatic operation unverified.",
+        "readiness": "One live paid contact capture and saved Office company display verified. Bulk and automatic operation remain off/unverified.",
         "mode": "Automatic enrichment OFF",
         "works": "Positive test-data enrichment passed actual database company/contact normalization and linkage, independent committed readback, real bounded claim/queue tests, duplicate hold, atomic failure/recovery and suppression branches. Forty-five tests (39 against exact deployed core) and types pass. QA business records removed, controls unchanged. Remaining limit: fresh paid provider-to-CRM cycle unverified.",
         "remaining": "A fresh live provider-to-CRM journey is unverified; all current provider responses were synthetic and no credits were spent.",
         "next": "Keep automatic enrichment Off. Do not repeat paid lookups without a defined need/approval; QA enrichment, durability and recovery checks passed.",
         "status": "Partial",
-        "current_findings": "December11 owner-approved live lookup captured one verified work contact and CloudFit company for exactly1 credit; ledger2500 to2499. Company data is stored correctly. Office page selected nonexistent employee_count_range and hid its query error. The employee_count/display-state fix passes6 focused/997 Website tests locally; unpublished. No additional provider calls for this fix.",
+        "current_findings": "December 11: owner-approved live lookup captured Ashley and CloudFit for exactly 1 credit. PR #34 fixes nonexistent company column and honest load/empty states. Signed-in live reload shows CloudFit Software, cloudfitsoftware.com and 280 employees; score 60 and existing review task preserved. No additional lookup or message.",
         "operating_state": "Automatic and manual enrichment OFF; credit quote restored unset",
-        "next_action": "Review and publish the Office page fix, then verify Ashley saved company details live without another lookup.",
-        "readiness_class": "Live one-contact capture verified; Office display fix prepared",
+        "next_action": "Keep enrichment off. Review the saved research contact before any separately scoped beta expansion.",
+        "readiness_class": "Live one-contact capture and Office display verified; broader automation unverified",
         "assessment_as_of": "2026-12-11",
         "manual_enrichment_release_evidence": "docs/tracking/evidence/2026-12-10-manual-enrichment-approval/release-verification.json",
         "company_display_evidence": "docs/tracking/evidence/2026-12-11-office-company-details/verification.json",
-        "one_contact_evidence": "docs/tracking/evidence/2026-12-11-office-company-details/one-contact-test-verification.json"
+        "one_contact_evidence": "docs/tracking/evidence/2026-12-11-office-company-details/one-contact-test-verification.json",
+        "company_display_release_evidence": "docs/tracking/evidence/2026-12-11-office-company-details/release-verification.json"
       },
       {
         "id": "M09",
@@ -6913,11 +6916,12 @@
         "status": "Partial",
         "current_findings": "December11 live provider contact scored60: company35 plus role25; no activity or intent points invented. Exactly one matching score history and one open owner-review task assigned to Michael; contact/score/task visible in Office. No outreach. Original controls restored; wider automatic operation remains unverified.",
         "operating_state": "Automatic scoring/drafting OFF",
-        "next_action": "Keep automatic scoring/drafting off. Complete the Office company display repair using the saved contact; further provider tests require a separate scope.",
+        "next_action": "Keep automatic scoring/drafting off. One-contact scoring and existing owner-review task remain verified after the Office repair; further provider tests require separate scope.",
         "readiness_class": "Live manual scoring and owner-review handoff verified; broader automation unverified",
         "assessment_as_of": "2026-12-11",
         "manual_enrichment_release_evidence": "docs/tracking/evidence/2026-12-10-manual-enrichment-approval/release-verification.json",
-        "one_contact_evidence": "docs/tracking/evidence/2026-12-11-office-company-details/one-contact-test-verification.json"
+        "one_contact_evidence": "docs/tracking/evidence/2026-12-11-office-company-details/one-contact-test-verification.json",
+        "company_display_release_evidence": "docs/tracking/evidence/2026-12-11-office-company-details/release-verification.json"
       },
       {
         "id": "M11",
@@ -12125,7 +12129,7 @@
     "remaining": "Permitted contact, current verified account rate, separate one-credit test approval, paid-provider capture/billing and resulting owner review remain unverified. Restrictions unchanged."
   },
   "office_company_details_2026_12_11": {
-    "state": "Fix prepared, tested, unpublished",
+    "state": "Published and live verified",
     "evidence": "docs/tracking/evidence/2026-12-11-office-company-details/verification.json",
     "runtime_files": [
       "src/app/office/(private)/prospects/[id]/page.js"
@@ -12142,6 +12146,7 @@
       "lint": "0 errors, one pre-existing distribution image warning"
     },
     "live_one_contact_test": "Passed;1 actual credit, score60 and one owner-review task. See sibling evidence.",
-    "next": "Owner publication review, then saved-record live browser verification. No further enrichment."
+    "next": "Keep automation off; separately scope any broader beta test. No further lookup needed for the company display fix.",
+    "release_evidence": "docs/tracking/evidence/2026-12-11-office-company-details/release-verification.json"
   }
 }
