@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-11",
+  "state": "Prepared and tested; unpublished/uninstalled",
+  "scope": "Website owner completion of manual research-review tasks only",
+  "source_sha256": {
+    "src/app/office/(private)/page.js": "dd2b589cb6da7f35232a47a483f35b60e77f951d26c0aebfc13075d4e29298c9",
+    "src/app/office/(private)/page.test.jsx": "0d4fde8ef999a1746e7617266d938384b2e5eab9be288836ca6a37baccff161c",
+    "src/app/office/actions.js": "f036cc180fabc9ad65138fc61541b710e8ed6332a095060291a5a354903b7c89",
+    "src/lib/server/office-errors.js": "ad04abd1673ab99cac57baac4257d91503e6d0c0f916f8e818e883eb4efb8a8c",
+    "src/lib/server/office/research-reviews.js": "a679c73ff6b0fa1f8393899b3f2216b902bed2c4a9f13fc0637a9e2025ecf080",
+    "src/lib/server/office/research-reviews.test.js": "8b79f8f6c1e286b3e9ee15829d0cf59fd42789ed6f35d9a7905f2cd55bbe3773",
+    "src/lib/server/office/research-review-actions.js": "ce4a7b1a7f6e47192e7b580470855f993f2c55dc1385640546fffea578aef84c",
+    "src/lib/server/office/research-review-actions.test.js": "66ad3e2eaac5e64fb0deb07456f1c278346040a268ff5672027f3b89c293d649",
+    "supabase/migrations/20261211194528_website_owner_research_review_completion.sql": "681c556df8d452ee906258e1e294df536661544ac892ce57f59b0255cb07547e"
+  },
+  "checks": {
+    "before_fix_page_regression": "Missing Mark review complete reproduced",
+    "website_files": 125,
+    "normal_types": "pass",
+    "strict_types": "pass",
+    "lint": "0 errors, one pre-existing distribution image warning",
+    "production_build": "Webpack pass in source-matching isolated snapshot with identical lock and no private environment",
+    "database_assertions": 29,
+    "focused_tests_passed": 102,
+    "final_message_assertions_passed": 2,
+    "website_tests_passed": 1051
+  },
+  "database_checks": [
+    "service-role completion allowed",
+    "anonymous/authenticated direct execution denied",
+    "security invoker",
+    "completion audit actor and no-outreach marker",
+    "duplicate replay adds no audit",
+    "research remains outside customer queue",
+    "contact unchanged by completion",
+    "stale version blocked",
+    "suppressed/not_interested/disqualified blocked",
+    "task and prospect test_qa/production/unresolved labels blocked",
+    "wrong source, cancelled, missing link/task/version/actor blocked",
+    "audit insertion failure rolls back completion",
+    "in-progress task completion",
+    "original Ashley contact/task hashes preserved",
+    "full configuration hash preserved"
+  ],
+  "discovered_edge": "Parent research classification masks conflicting explicit task labels in the shared rollup. New completion function and visibility loader independently reject conflicting explicit labels; no shared view changes.",
+  "independent_cleanup": {
+    "new_function_absent": true,
+    "qa_contacts": 0,
+    "qa_tasks": 0,
+    "qa_audits": 0,
+    "qa_trigger": 0,
+    "ashley_original_task_open": true
+  },
+  "final_controls": {
+    "manual_enrichment": false,
+    "automatic_enrichment": false,
+    "outbound": "off",
+    "prospecting": false,
+    "social": false,
+    "reddit_approved": false,
+    "ad_master": false,
+    "google_writes": false,
+    "meta_writes": false,
+    "manual_requests": 1,
+    "ashley_messages": 0,
+    "stripe": "Untouched/simulated"
+  },
+  "limitations": [
+    "Website package and proposed function not installed/published",
+    "No live browser completion of unpublished form claimed",
+    "Sequential duplicate replay tested; separate concurrent browser submits not run",
+    "Task reopening and chat draft grounding not implemented",
+    "No gameplay, game server or Host changes"
+  ],
+  "next": "Owner publication review; install the new server-only function before Website rollout, then verify with a disposable task and preserve Ashley.",
+  "security_advisor_review": {
+    "existing_notices": 127,
+    "proposed_function_matches": 0,
+    "scope": "Read-only existing shared-project advisories; candidate function absent after rollback. No broad security clearance."
+  }
+}

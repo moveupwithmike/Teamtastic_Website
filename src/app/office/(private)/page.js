@@ -7,7 +7,7 @@ import { officeErrorMessage } from "@/lib/server/office-errors";
 import { dateInTimeZone, zonedDayRangeUtc } from "@/lib/server/booking-time";
 import { Card, Empty, KpiTile, ProspectLink, formatDate, formatMoney, inputClass, buttonClass } from "../office-ui";
 import { HOT_INTENTS, HOT_MIN_CONFIDENCE, ageBucketForDate } from "@/lib/server/office/hot-lead";
-import { approveAndSendProposal, createProposal, reconcileProposalSend, recordCallOutcome, reviewOutreachDraft } from "../actions";
+import { approveAndSendProposal, completeResearchReview, createProposal, reconcileProposalSend, recordCallOutcome, reviewOutreachDraft } from "../actions";
 import { createLiveRecordFilter, loadLiveRecordFilter } from "@/lib/server/office/live-records";
 
 export default async function OfficeDashboard({ searchParams }) {
@@ -81,7 +81,7 @@ export default async function OfficeDashboard({ searchParams }) {
 
   return (
     <div className="space-y-8">
-      {(params?.success || params?.error) && <p className={`rounded-xl p-4 text-sm ${params.error ? "bg-red-500/10 text-red-300" : "bg-emerald-500/10 text-emerald-300"}`}>{params.error ? officeErrorMessage(params.error) : "Saved."}</p>}
+      {(params?.success || params?.error) && <p role="status" className={`rounded-xl p-4 text-sm ${params.error ? "bg-red-500/10 text-red-300" : "bg-emerald-500/10 text-emerald-300"}`}>{params.error ? officeErrorMessage(params.error) : params.success === "research_review_completed" ? "Research review completed. No outreach has been approved." : params.success === "research_review_already_completed" ? "This research review was already completed. No changes were made." : "Saved."}</p>}
       {!liveRecords.ready && <p className="rounded-xl border border-amber-400/25 bg-amber-500/10 p-4 text-sm text-amber-200">Live-record verification is temporarily unavailable, so customer queues are hidden rather than showing test data.</p>}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -117,6 +117,12 @@ export default async function OfficeDashboard({ searchParams }) {
                 <p className="mt-1 text-sm text-slate-300">{item.title}</p>
                 <p className="mt-1 text-sm text-slate-400">Assigned to: {item.assigned_to}{item.due_at ? ` · Due: ${formatDate(item.due_at)}` : " · No due date"}{item.score != null ? ` · Fit score: ${Number(item.score)}` : ""}</p>
                 <Link className="mt-2 inline-block text-purple-300" href={`/office/prospects/${item.prospect_id}`}>Open research contact</Link>
+                <form action={completeResearchReview} className="mt-3 space-y-3">
+                  <input type="hidden" name="task_id" value={item.id} />
+                  <input type="hidden" name="expected_updated_at" value={item.updated_at} />
+                  <label className="flex items-start gap-2 text-sm text-slate-300"><input type="checkbox" name="reviewed" value="yes" required className="mt-1" />I have reviewed this contact. Completing this task does not approve outreach.</label>
+                  <button className={buttonClass}>Mark review complete</button>
+                </form>
               </li>)}</ol>}
             {(researchReviews.page > 1 || researchReviews.hasMore) && <nav aria-label="Research review pages" className="mt-4 flex gap-4 text-sm text-purple-300">
               {researchReviews.page > 1 && <Link href={`/office?research_page=${researchReviews.page - 1}#research-reviews`}>Previous research reviews</Link>}
