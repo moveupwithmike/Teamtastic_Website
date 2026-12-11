@@ -1,0 +1,221 @@
+{
+  "date": "2026-12-11",
+  "state": "One owner-approved live contact lookup completed; enrichment restored off",
+  "scope": "Ashley at CloudFit Software; maximum one credit; no retries or outreach",
+  "request": {
+    "id": "3c8b2978-dcb5-4d6a-bd64-d9eac8850ef5",
+    "result": {
+      "id": "3c8b2978-dcb5-4d6a-bd64-d9eac8850ef5",
+      "score": {
+        "score": 60,
+        "scored": true,
+        "reasons": [
+          {
+            "points": 35,
+            "component": "company_fit"
+          },
+          {
+            "points": 25,
+            "component": "role_fit"
+          },
+          {
+            "points": 0,
+            "component": "signal_fit",
+            "strongest_signal": 0
+          },
+          {
+            "points": 0,
+            "component": "intent_fit"
+          }
+        ],
+        "role_fit": 25,
+        "intent_fit": 0,
+        "signal_fit": 0,
+        "company_fit": 35,
+        "scoring_version": "phase3-v1",
+        "qualification_threshold": 50
+      },
+      "status": "completed",
+      "matched": true,
+      "company_id": "a348d333-1def-4954-b31d-501ea94b406e",
+      "prospect_id": "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f",
+      "send_enabled": false,
+      "research_only": true,
+      "actual_credits": null,
+      "review_task_id": "4f18b9a4-81c1-4d72-9e21-40f6cc51d493",
+      "billing_verified": false,
+      "needs_human_review": true,
+      "maximum_reserved_credits": 1
+    },
+    "status": "completed",
+    "purpose": "Owner-approved one-contact Teamtastic beta test verifying work-contact capture, scoring and internal owner review only; no outreach.",
+    "person_id": "62c8bd8830fbdb0001a3f930",
+    "queued_at": "2026-12-11T14:19:01.898743+00:00",
+    "search_id": "36801d5c-0b8a-449b-93f3-1321c47f686e",
+    "created_at": "2026-12-11T14:17:47.851653+00:00",
+    "expires_at": "2026-12-11T14:32:47.851653+00:00",
+    "last_error": null,
+    "updated_at": "2026-12-11T14:19:03.03602+00:00",
+    "approved_at": "2026-12-11T14:17:47.851653+00:00",
+    "approved_by": "accendollc@gmail.com",
+    "credit_cost": 1,
+    "max_credits": 1,
+    "attempted_at": "2026-12-11T14:19:02.36742+00:00",
+    "candidate_id": "2e00ae67-3592-437e-9ee8-22eb570447af",
+    "completed_at": "2026-12-11T14:19:03.03602+00:00",
+    "employee_max": 500,
+    "employee_min": 50,
+    "run_receipt_id": "0e62f5a9-4dd7-4d85-9fe2-88266aacbf20",
+    "rate_verified_at": "2026-12-11T13:47:35+00:00",
+    "prepare_receipt_id": "b3609fc6-9437-4152-baf2-7159ae860ff3",
+    "candidate_updated_at": "2026-12-10T20:05:24.467004+00:00"
+  },
+  "contact": {
+    "id": "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f",
+    "name": "Ashley Kelly",
+    "role": "Workplace & Employee Experience Manager",
+    "source": "apollo",
+    "status": "qualified",
+    "score": 60,
+    "phone": null,
+    "classification": "research_seed",
+    "company_id": "a348d333-1def-4954-b31d-501ea94b406e",
+    "metadata": {
+      "email_status": "verified",
+      "apollo_person_id": "62c8bd8830fbdb0001a3f930",
+      "manual_enrichment_id": "3c8b2978-dcb5-4d6a-bd64-d9eac8850ef5"
+    }
+  },
+  "company": {
+    "id": "a348d333-1def-4954-b31d-501ea94b406e",
+    "name": "CloudFit Software",
+    "domain": "cloudfitsoftware.com",
+    "source": "apollo",
+    "industry": "information technology & services",
+    "employee_count": 280
+  },
+  "owner_review_task": {
+    "id": "4f18b9a4-81c1-4d72-9e21-40f6cc51d493",
+    "title": "Review individually enriched research contact",
+    "due_at": "2026-12-11T14:19:03.03602+00:00",
+    "source": "manual_apollo_enrichment",
+    "status": "open",
+    "event_id": null,
+    "priority": "normal",
+    "client_id": null,
+    "created_at": "2026-12-11T14:19:03.03602+00:00",
+    "updated_at": "2026-12-11T14:19:03.03602+00:00",
+    "assigned_to": "michael",
+    "description": "Request 3c8b2978-dcb5-4d6a-bd64-d9eac8850ef5. Check identity, company fit and score. No outreach is approved.",
+    "fingerprint": "manual-apollo:3c8b2978-dcb5-4d6a-bd64-d9eac8850ef5",
+    "prospect_id": "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f"
+  },
+  "database_checks": {
+    "score_history": [
+      {
+        "id": "b3496daa-3fff-42f9-a0b3-6c6a935d8f66",
+        "score": 60,
+        "reasons": [
+          {
+            "points": 35,
+            "component": "company_fit"
+          },
+          {
+            "points": 25,
+            "component": "role_fit"
+          },
+          {
+            "points": 0,
+            "component": "signal_fit",
+            "strongest_signal": 0
+          },
+          {
+            "points": 0,
+            "component": "intent_fit"
+          }
+        ],
+        "role_fit": 25,
+        "created_at": "2026-12-11T14:19:03.03602+00:00",
+        "intent_fit": 0,
+        "signal_fit": 0,
+        "company_fit": 35,
+        "prospect_id": "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f",
+        "scoring_version": "phase3-v1"
+      }
+    ],
+    "single_contact": 1,
+    "receipt_statuses": [
+      {
+        "id": "b3609fc6-9437-4152-baf2-7159ae860ff3",
+        "actor": "accendollc@gmail.com",
+        "status": "completed",
+        "action_type": "prepare_apollo_contact_enrichment"
+      },
+      {
+        "id": "0e62f5a9-4dd7-4d85-9fe2-88266aacbf20",
+        "actor": "accendollc@gmail.com",
+        "status": "completed",
+        "action_type": "run_approved_apollo_enrichment"
+      }
+    ],
+    "pending_dispatches": 0,
+    "single_review_task": 1,
+    "no_generated_outreach": 0
+  },
+  "restoration": {
+    "original_settings_restored": true,
+    "changed": [],
+    "metadata_updated_at_changed": true,
+    "manual_enabled": false,
+    "credit_cost": null,
+    "rate_verified_at": null,
+    "messages_before": 29,
+    "messages_after": 29,
+    "candidate": {
+      "domain": "cloudfitsoftware.com",
+      "status": "enriched",
+      "employees": 280
+    },
+    "pending_dispatches": 0
+  },
+  "billing": {
+    "verified": true,
+    "source": "Signed-in Apollo Overview and Usage details browser pages",
+    "before_available": 2500,
+    "after_available": 2499,
+    "actual_credits": 1,
+    "ledger": {
+      "date": "December 11, 2026, 9:19 AM Eastern",
+      "feature": "Exports",
+      "action": "API enrichment",
+      "description": "Api access",
+      "credits": 1,
+      "surface": "API / Teamtastic Phase 3 CRM",
+      "user": "Automated"
+    },
+    "url": "https://app.apollo.io/#/settings/credits/history",
+    "stored_worker_result_note": "Worker result deliberately retains actual_credits=null/billing_verified=false because the API did not return billing. Independent account ledger verification above confirms the actual charge; no unsupported billing data was written to the provider result."
+  },
+  "browser": {
+    "approval_saved_without_provider": true,
+    "separate_run_confirmation": true,
+    "queued_message_honest": true,
+    "contact_page_loaded": true,
+    "score_60_visible": true,
+    "open_review_task_visible": true,
+    "company_section": "Blank despite correct stored company. Confirmed Website display defect."
+  },
+  "confirmed_next_fix": {
+    "file": "src/app/office/(private)/prospects/[id]/page.js",
+    "line": 29,
+    "problem": "Company query requests employee_count_range, which is absent in live companies. The actual field is employee_count. The query error is ignored and all company fields render dashes.",
+    "code_changed": false,
+    "additional_provider_lookup_needed": false
+  },
+  "links": {
+    "contact": "https://www.teamtastic.events/office/prospects/6ce9661d-db77-4b4a-992e-7fe2af8d6a9f",
+    "support_confirmation": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a2655bf99406be8"
+  },
+  "restrictions": "Manual and automatic enrichment/scoring/prospecting off; outbound/social/Reddit/ad writes remain off; temporary rate restored unset; Stripe/payment settings unchanged; gameplay/game server/Host untouched.",
+  "remaining": "Fix Office company display using the saved record, with no further lookup. This single-contact success does not certify automatic acquisition/news or outreach."
+}
