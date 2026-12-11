@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-11",
+  "state": "Published and live verified",
+  "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/36",
+  "source_commit": "1ffa1324e9b75be78395921ab01d662f196c9408",
+  "merge_commit": "8c33013e1b505deb09c444df915455b79b0c3693",
+  "deployment": {
+    "id": "dpl_GAriGSLu5fXYrws7o9rrYJS81jG6",
+    "state": "READY",
+    "public_domain": "www.teamtastic.events",
+    "public_domain_readback_matches": true
+  },
+  "checks": {
+    "required_pr_checks": "all pass",
+    "main_ci": "all three jobs pass; run 48840639671",
+    "focused_tests": 74,
+    "website_tests": 1021,
+    "website_files": 124,
+    "types": "normal and strict pass",
+    "lint": "0 errors; one existing warning",
+    "local_build": "Webpack pass",
+    "hosted_build": "Default production build pass"
+  },
+  "live_browser": {
+    "method": "Existing signed-in Chrome tab, full My work reload after release; read only",
+    "url": "https://www.teamtastic.events/office#research-reviews",
+    "section": "Research reviews",
+    "count": 1,
+    "contact_name": "Ashley Kelly",
+    "task": "Review individually enriched research contact",
+    "assigned_to": "michael",
+    "due_display": "Dec 11, 2026, 9:19 AM",
+    "fit_score": 60,
+    "warning": "These contacts need human review and are not approved for outreach. Research reviews are separate from customer actions and sales totals. A fit score does not show buying intent.",
+    "in_customer_action_queue": false,
+    "load_errors": 0,
+    "contact_link_verified": true,
+    "contact_details": "CloudFit Software; cloudfitsoftware.com; 280 employees; score 60; original task still open"
+  },
+  "controls": {
+    "before_after_equal": true,
+    "values": {
+      "social": false,
+      "outbound": "off",
+      "ad_master": false,
+      "meta_writes": false,
+      "prospecting": false,
+      "google_writes": false,
+      "ashley_messages": 0,
+      "manual_requests": 1,
+      "reddit_approved": false,
+      "manual_enrichment": false,
+      "automatic_enrichment": false,
+      "ashley_review_task_open": true,
+      "still_excluded_from_production": true
+    },
+    "stripe": "Untouched/simulated",
+    "gameplay_game_server_host": "Untouched"
+  },
+  "business_mutations": 0,
+  "provider_requests": 0,
+  "remaining": [
+    "General audited owner completion/reopen flow for these tasks",
+    "Chat-only marketing draft grounding",
+    "Broader automatic acquisition remains off/unverified"
+  ],
+  "limitations": [
+    "No induced production outage or new QA business records; failure/exclusion branches retain tests.",
+    "Task completion and chat wording were not changed or certified.",
+    "Automatic acquisition, payments and gameplay are not certified by this release."
+  ]
+}
