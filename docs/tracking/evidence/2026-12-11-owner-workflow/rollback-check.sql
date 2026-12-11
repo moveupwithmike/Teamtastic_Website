@@ -1,0 +1,18 @@
+begin;
+do $$ declare qa_id uuid:=gen_random_uuid();
+begin insert into public.tasks(id,title,description,status,source,fingerprint) values(qa_id,'[EDDY QA] Owner workflow completion rollback','Disposable transaction-only task; no prospect, email or automation.','open','eddy_qa_owner_workflow','eddy-qa-owner-workflow-20261211:'||qa_id);
+insert into public.production_record_classifications(record_type,record_id,classification,reason,actor) values('task',qa_id,'test_qa','Transaction-only owner workflow test','codex:owner-workflow-qa');
+if exists(select 1 from jsonb_array_elements(public.get_daily_action_queue()) i where i->>'id'=qa_id::text) then raise exception 'QA task leaked into production action queue';
+end if;
+update public.tasks set status='completed',updated_at=now() where id=qa_id;
+if not exists(select 1 from public.tasks where id=qa_id and status='completed') then raise exception 'QA completion state not saved';
+end if;
+if exists(select 1 from jsonb_array_elements(public.get_daily_action_queue()) i where i->>'id'=qa_id::text) then raise exception 'Completed QA task leaked';
+end if;
+if exists(select 1 from jsonb_array_elements(public.get_daily_action_queue()) i where i->>'id'='4f18b9a4-81c1-4d72-9e21-40f6cc51d493') then raise exception 'Research review unexpectedly in production queue';
+end if;
+if not exists(select 1 from public.tasks where id='4f18b9a4-81c1-4d72-9e21-40f6cc51d493' and status='open' and assigned_to='michael') then raise exception 'Original review task changed';
+end if;
+end $$;
+select 'PASS: five assertions; QA isolation, saved completion, completed exclusion, research exclusion, original task preserved. SQL backend only, not a browser completion.' as verification;
+rollback;

@@ -1,0 +1,6 @@
+Existing focused regressions, unchanged source:
+vitest run --maxWorkers=2 src/lib/server/office/eddie.test.js src/app/office/(private)/page.test.jsx src/app/office/(private)/prospects/[id]/page.test.jsx
+3 files passed; 93 tests passed; exit 0.
+Five live management-SQL assertions passed inside a rolled-back QA transaction.
+Independent readback: zero QA tasks, zero Ashley messages/response drafts/outreach drafts, one original review task, one existing enrichment request.
+Browser owner workflow is Partial; test suite pass does not override observed queue/completion/wording limitations.

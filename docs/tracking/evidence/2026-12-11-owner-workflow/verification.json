@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-11",
+  "source_commit": "c58b7b79679f8cfcdc56b4fcdd67915839dcd45d",
+  "scope": "Owner-workflow acceptance test; existing saved contact only. No runtime repair or publication in this assessment.",
+  "result": "Partial; not ready to certify complete owner research-review workflow.",
+  "checks": [
+    {
+      "name": "Prospect name search",
+      "result": "pass",
+      "evidence": "Signed-in Prospects search for Ashley returns exactly one contact, CloudFit Software, Workplace & Employee Experience Manager, score 60."
+    },
+    {
+      "name": "Saved contact detail",
+      "result": "pass",
+      "evidence": "CloudFit Software, cloudfitsoftware.com, 280 employees, qualified, score 60 and one original open review task."
+    },
+    {
+      "name": "Eddy best next step",
+      "result": "pass within observed scope",
+      "evidence": "Found completed saved enrichment, explained company 35 + role 25, human review required; no sending approved."
+    },
+    {
+      "name": "Production action queue",
+      "result": "Expected isolation; owner research-review gap",
+      "evidence": "My work loads but excludes Ashley task. Installed get_daily_action_queue only joins classification production. Contact and task remain research_seed. Do not promote solely to make visible or inflate sales metrics."
+    },
+    {
+      "name": "Generic task completion in Office",
+      "result": "unfinished",
+      "evidence": "No generic completion control on My work/contact page or allowed Eddie completion action. Existing special-purpose SLA/relationship completion does not cover manual_apollo_enrichment tasks."
+    },
+    {
+      "name": "Draft response shortcut",
+      "result": "pass for missing-context handling",
+      "evidence": "Asked which response/purpose because there is no inbound enquiry; did not invent an inbound message or prepare a send action."
+    },
+    {
+      "name": "Initial chat-only introductory draft",
+      "result": "failed factual-grounding check",
+      "evidence": "Generated 'I came across CloudFit’s focus on building strong team culture' without supplied support; then incorrectly described that personalization as company fit. Never sent or saved as a message/draft."
+    },
+    {
+      "name": "Explicitly constrained draft revision",
+      "result": "pass for observed sample only",
+      "evidence": "With explicit company-culture/workforce/needs claims forbidden, returned a human-review-only introduction using name, role, company and 'More than games. An experience.' No price, availability, guarantee or Michael host assignment. This manual revision is not a system-level guard repair."
+    },
+    {
+      "name": "QA backend state and queue checks",
+      "result": "5 assertions pass",
+      "evidence": "Transaction-only standalone labelled QA task: excluded from production queue; completed status saved; completed QA excluded; Ashley research task excluded; original open Michael task preserved. All rolled back. Management SQL, not owner browser completion or ordinary-client authorization proof."
+    },
+    {
+      "name": "Existing focused Website regressions",
+      "result": "93 tests / 3 files pass",
+      "evidence": "Eddie server, My work page, saved contact page."
+    }
+  ],
+  "original_records": {
+    "prospect_id": "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f",
+    "task_id": "4f18b9a4-81c1-4d72-9e21-40f6cc51d493",
+    "score": 60,
+    "task_status": "open",
+    "task_assignee": "michael",
+    "prospect_and_task_classification": "research_seed"
+  },
+  "final_controls": {
+    "manual_enrichment": false,
+    "automatic_enrichment": false,
+    "outbound": "off",
+    "prospecting": false,
+    "social": false,
+    "reddit_approved": false,
+    "ad_master": false,
+    "google_writes": false,
+    "meta_writes": false,
+    "manual_requests": 1,
+    "review_tasks": 1,
+    "contact_messages": 0,
+    "contact_response_drafts": 0,
+    "contact_outreach_drafts": 0,
+    "qa_tasks": 0
+  },
+  "restrictions": "No additional Apollo call/credit, sending, social publishing, Reddit/ad writes, Stripe operation or gameplay/game-server/Host change. No permanent QA business data.",
+  "next": [
+    "Separate owner research-review queue, preserving research classification and authoritative production-sales boundaries.",
+    "Authorized, audited owner completion/reopen flow for these tasks, with QA tests for permitted and blocked access.",
+    "Ground all chat-only marketing drafts in approved brand and exact supplied company facts; reject unsupported personalization. Retest original unassisted prompt."
+  ],
+  "limitations": [
+    "No saved outreach draft, campaign activation, send or payment test.",
+    "No source repair: results identify work still needed.",
+    "No browser completion possible for this task type; SQL completion is not evidence of complete UI workflow.",
+    "Live draft samples are nondeterministic and do not establish all generated drafts comply."
+  ]
+}

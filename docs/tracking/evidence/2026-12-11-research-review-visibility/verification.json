@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-11",
+  "state": "Prepared, tested, unpublished",
+  "scope": "Website Office research-review visibility only",
+  "source_files": {
+    "src/app/office/(private)/page.js": "6faceb0699f38db00987d3c4d333f54c5e9ab786d435784aa69b41b79c637e80",
+    "src/lib/server/office/research-reviews.js": "328f52d61f76bdc08f563a3a299c6f0f0d3eb11a3a4c0bd225a283e3dfc34c52",
+    "src/app/office/(private)/page.test.jsx": "74a222860b829123a9c2413a1f2d99e771a8cfb06b281a87b8f61dced59d728d",
+    "src/lib/server/office/research-reviews.test.js": "7b72990aae4fb6556f34bd062e3fd254f013a00c01601a10ebf6dabc7cada504",
+    "src/test/supabase-admin-mock.js": "cb09ba4851bc0e9ebe6d6206ddf979de42850c71f483a996a4714899176e0dfb"
+  },
+  "behavior": [
+    "Separate Research reviews section in My work, after production Daily action queue",
+    "Only open/in-progress manual Apollo review tasks with research_seed classification on both task and contact",
+    "Exclude test/production/unknown classification, missing contact, suppressed/not_interested/disqualified contact, completed/cancelled tasks and other sources",
+    "Show assignee, due date, fit score and existing contact link; explain no outreach approval or buying intent",
+    "Order batches by due date then unique task ID, with 50-row pages and lookahead; retain next-page link even for fully excluded batches",
+    "Isolate query/connection failures to an alert in the new section; preserve verified customer work"
+  ],
+  "checks": {
+    "old_code_failed_regressions": 5,
+    "focused_passed": 74,
+    "focused_files": 2,
+    "full_website_passed": 1021,
+    "full_website_files": 124,
+    "lint": "0 errors; one pre-existing distribution image warning",
+    "strict_types": "pass",
+    "normal_types": "pass",
+    "production_build": "Webpack production build pass in isolated source-matching snapshot, identical dependency lock, synthetic public bindings and no private credentials",
+    "initial_build_failure": "New test fixture lacked optional-property types; corrected JSDoc. Final normal types and production build pass."
+  },
+  "saved_record_readback": {
+    "method": "Read-only installed SQL/schema equivalence; no live browser claim for unpublished source",
+    "prospect_id": "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f",
+    "task_id": "4f18b9a4-81c1-4d72-9e21-40f6cc51d493",
+    "full_name": "Ashley Kelly",
+    "score": 60,
+    "task_status": "open",
+    "assigned_to": "michael",
+    "task_and_contact_classification": "research_seed",
+    "matches_new_eligibility": true,
+    "still_excluded_from_production_queue": true
+  },
+  "controls": {
+    "manual_enrichment": false,
+    "automatic_enrichment": false,
+    "outbound": "off",
+    "prospecting": false,
+    "social": false,
+    "reddit_approved": false,
+    "ad_master": false,
+    "google_writes": false,
+    "meta_writes": false,
+    "manual_requests": 1,
+    "ashley_messages": 0,
+    "ashley_review_task_open": true,
+    "stripe": "Untouched/simulated"
+  },
+  "no_changes": [
+    "No database, policy, worker, operating setting or provider write",
+    "No production action queue RPC or sales total filter change",
+    "No task completion action or chat draft grounding repair",
+    "No gameplay, game server or Host code change"
+  ],
+  "remaining": [
+    "Owner publication approval and signed-in live My work check after deployment",
+    "Audited owner task completion remains unfinished",
+    "Chat draft factual grounding remains unfinished"
+  ],
+  "rollback": "Prior Website runtime revision; no saved record or database rollback needed"
+}
