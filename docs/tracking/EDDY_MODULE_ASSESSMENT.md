@@ -1,5 +1,13 @@
 # Eddy module assessment
 
+## Grounded Office email previews — December 11, 2026 (tested locally; unpublished)
+
+**Prepared fix; live draft workflow remains Partial.** A controlled composer now uses approved Teamtastic marketing blocks and saved contact/company names for corporate introductions. It makes no company-culture, workforce, needs or buying-interest claims. Ambiguous identities, failed loads, missing email approval, prohibited phrases and overlong copy stop the preview. It returns no action token and saves/sends nothing.
+
+**Checks:** 1,082 tests/126 files, standard/strict types and isolated production build pass. Lint has zero errors and one existing image warning. Three offline examples use saved Ashley/CloudFit identity and proposed email settings. Full live configuration/library/contact/task hashes are unchanged; zero Ashley messages and no new enrichment requests.
+
+**Next:** review the [source/evidence and sample drafts](evidence/2026-12-11-grounded-email-previews/README.md) and [proposed email channel settings](evidence/2026-12-11-grounded-email-previews/PROPOSED_EMAIL_SETTINGS.md). Existing live approval covers LinkedIn; email tags/guidance need normal reapproval. Publication, channel configuration and signed-in Office acceptance are pending. Prior review/completion and inbound-reply proofs remain unchanged; module counts are unchanged. No gameplay/Host/server changes; restricted controls stay off and Stripe stays simulated.
+
 ## Owner research-review completion — December 11, 2026 (installed, published and live verified)
 
 **Working in the tested owner-workflow scope:** [PR #38](https://github.com/moveupwithmike/Teamtastic_Website/pull/38) is merged and production is Ready. The new server-only function matches the tested SQL, has an empty search path and blocks anonymous/ordinary signed-in database execution. My work requires owner review confirmation, saves completion and one audit together, and changes no contact, score, classification or outreach permission.

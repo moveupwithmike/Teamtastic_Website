@@ -1,0 +1,38 @@
+
+> temp_next_app@0.1.0 test
+> vitest run --maxWorkers=2 src/lib/server/office/eddie.test.js -t CloudFit culture invention
+
+(node:18358) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website
+
+ ❯ src/lib/server/office/eddie.test.js (38 tests | 1 failed | 37 skipped) 131ms
+     × never forwards the CloudFit culture invention or model actions for a chat-only email preview 130ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/server/office/eddie.test.js > Eddie conversation > never forwards the CloudFit culture invention or model actions for a chat-only email preview
+AssertionError: expected 'Subject: Hello\n\nHi Ashley,\nI came …' not to contain 'building strong team culture'
+
+- Expected
++ Received
+
+- building strong team culture
++ Subject: Hello
++
++ Hi Ashley,
++ I came across CloudFit's focus on building strong team culture.
++
++ I have not done this yet. Review the details and press Confirm action if they are correct.
+
+ ❯ src/lib/server/office/eddie.test.js:67:32
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 37 skipped (38)
+   Start at  18:26:26
+   Duration  404ms (transform 106ms, setup 144ms, import 47ms, tests 131ms, environment 0ms)

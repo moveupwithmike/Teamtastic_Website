@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-11",
+  "state": "prepared_unpublished",
+  "base_main": "8f2d02b972a4ae2318d1c8e10fac6d01edadcbcc",
+  "source_sha256": {
+    "src/lib/server/office/eddie.js": "d43ea89e1aeac5fae3202514e199b95074f6c7619585f67bc248e347912f59d5",
+    "src/lib/server/office/eddie.test.js": "51dd0c280ae2e7f9dac207b37d6d6d66074bc80d8ad3f3c652908a837068c731",
+    "src/lib/server/office/eddie-email-preview.js": "a7e14db47729321a9411b8283247d0fb2cdc2ec5b8f31397c3670990b055fd26",
+    "src/lib/server/office/eddie-email-preview.test.js": "ca58a74e7accd5264c8c0a9ddefae498387bcd1cced0fe92dc3b25b17cb0ebe6",
+    "src/test/fixtures/eddy-email-brand.json": "6f6be880febdc9b9f12934c74ca871f7faef8c731a400e5c31d366ac9bc709cf"
+  },
+  "checks": {
+    "old_regression": "failed_as_expected",
+    "website_tests": 1082,
+    "website_test_files": 126,
+    "types": "pass",
+    "strict_types": "pass",
+    "lint_errors": 0,
+    "existing_lint_warnings": 1,
+    "isolated_production_build": "pass",
+    "offline_sample_previews": 3
+  },
+  "live_readback": {
+    "before_equals_after": true,
+    "brand_hash": "3a04a475dab90dae84b1e998fd937b10",
+    "ashley_hash": "5b7182f7997858751aa77f34c9fc2dc6",
+    "config_hash": "e0f45243ae62ecc41764774254c42189",
+    "ashley_task_hash": "f5b30ccb6643deb42fd1a0114983fcf0",
+    "manual_requests": 1,
+    "ashley_messages": 0
+  },
+  "pending": [
+    "Owner review of source and proposed email-specific brand settings",
+    "Website publication and normal voice channel reapproval",
+    "Signed-in Office draft-only acceptance"
+  ],
+  "scope": "Corporate saved-contact introduction previews; saved identities are not independent company research",
+  "restrictions": "Enrichment, outbound, social publishing, Reddit and ad writes off; Stripe untouched/simulated; no gameplay, game server or host changes; no database writes"
+}
