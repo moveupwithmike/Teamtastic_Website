@@ -1,0 +1,161 @@
+{
+  "cases": [
+    {
+      "id": "00000000-0000-4000-8000-000000121201",
+      "name": "Avery Fictional Goodfit",
+      "score": 60,
+      "result": {
+        "score": 60,
+        "scored": true,
+        "reasons": [
+          {
+            "points": 35,
+            "component": "company_fit"
+          },
+          {
+            "points": 25,
+            "component": "role_fit"
+          },
+          {
+            "points": 0,
+            "component": "signal_fit",
+            "strongest_signal": 0
+          },
+          {
+            "points": 0,
+            "component": "intent_fit"
+          }
+        ],
+        "role_fit": 25,
+        "intent_fit": 0,
+        "signal_fit": 0,
+        "company_fit": 35,
+        "scoring_version": "phase3-v1",
+        "qualification_threshold": 50
+      },
+      "status": "qualified"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000121202",
+      "name": "Blair Fictional Poorfit",
+      "score": 5,
+      "result": {
+        "score": 5,
+        "scored": true,
+        "reasons": [
+          {
+            "points": 0,
+            "component": "company_fit"
+          },
+          {
+            "points": 5,
+            "component": "role_fit"
+          },
+          {
+            "points": 0,
+            "component": "signal_fit",
+            "strongest_signal": 0
+          },
+          {
+            "points": 0,
+            "component": "intent_fit"
+          }
+        ],
+        "role_fit": 5,
+        "intent_fit": 0,
+        "signal_fit": 0,
+        "company_fit": 0,
+        "scoring_version": "phase3-v1",
+        "qualification_threshold": 50
+      },
+      "status": "researching"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000121203",
+      "name": "Casey Fictional Missing",
+      "score": null,
+      "result": {
+        "reason": "missing_email",
+        "scored": false
+      },
+      "status": "researching"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000121204",
+      "name": "Jordan Fictional North",
+      "score": 60,
+      "result": {
+        "score": 60,
+        "scored": true,
+        "reasons": [
+          {
+            "points": 35,
+            "component": "company_fit"
+          },
+          {
+            "points": 25,
+            "component": "role_fit"
+          },
+          {
+            "points": 0,
+            "component": "signal_fit",
+            "strongest_signal": 0
+          },
+          {
+            "points": 0,
+            "component": "intent_fit"
+          }
+        ],
+        "role_fit": 25,
+        "intent_fit": 0,
+        "signal_fit": 0,
+        "company_fit": 35,
+        "scoring_version": "phase3-v1",
+        "qualification_threshold": 50
+      },
+      "status": "qualified"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000121205",
+      "name": "Jordan Fictional South",
+      "score": 5,
+      "result": {
+        "score": 5,
+        "scored": true,
+        "reasons": [
+          {
+            "points": 0,
+            "component": "company_fit"
+          },
+          {
+            "points": 5,
+            "component": "role_fit"
+          },
+          {
+            "points": 0,
+            "component": "signal_fit",
+            "strongest_signal": 0
+          },
+          {
+            "points": 0,
+            "component": "intent_fit"
+          }
+        ],
+        "role_fit": 5,
+        "intent_fit": 0,
+        "signal_fit": 0,
+        "company_fit": 0,
+        "scoring_version": "phase3-v1",
+        "qualification_threshold": 50
+      },
+      "status": "researching"
+    }
+  ],
+  "history_rows": 4,
+  "fixture_tasks": 0,
+  "classification": "test_qa",
+  "fixture_messages": 0,
+  "transaction_only": true,
+  "sales_totals_unchanged": true,
+  "fixture_outreach_drafts": 0
+}

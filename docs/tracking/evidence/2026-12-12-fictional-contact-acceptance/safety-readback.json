@@ -1,0 +1,45 @@
+{
+  "before": {
+    "tasks": 77,
+    "messages": 32,
+    "prospects": 15,
+    "task_hash": "f5b30ccb6643deb42fd1a0114983fcf0",
+    "voice_hash": "049993fccb9e743f438b93c223342dd5",
+    "config_hash": "e0f45243ae62ecc41764774254c42189",
+    "enrichments": 1,
+    "task_status": "open",
+    "company_hash": "3d614eca395d3772ebaf4574ac08e624",
+    "contact_hash": "5b7182f7997858751aa77f34c9fc2dc6",
+    "outreach_drafts": 7
+  },
+  "after": {
+    "tasks": 77,
+    "messages": 32,
+    "prospects": 15,
+    "task_hash": "f5b30ccb6643deb42fd1a0114983fcf0",
+    "voice_hash": "049993fccb9e743f438b93c223342dd5",
+    "config_hash": "e0f45243ae62ecc41764774254c42189",
+    "enrichments": 1,
+    "task_status": "open",
+    "company_hash": "3d614eca395d3772ebaf4574ac08e624",
+    "contact_hash": "5b7182f7997858751aa77f34c9fc2dc6",
+    "outreach_drafts": 7,
+    "fictional_history": 0,
+    "fictional_companies": 0,
+    "fictional_prospects": 0,
+    "fictional_classifications": 0
+  },
+  "unchanged": {
+    "tasks": true,
+    "messages": true,
+    "prospects": true,
+    "task_hash": true,
+    "voice_hash": true,
+    "config_hash": true,
+    "enrichments": true,
+    "task_status": true,
+    "company_hash": true,
+    "contact_hash": true,
+    "outreach_drafts": true
+  }
+}
