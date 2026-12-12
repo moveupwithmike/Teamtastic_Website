@@ -1,10 +1,12 @@
 # Eddy module assessment
 
-## Eddy saved-contact lookup — December 12, 2026 (tested; release pending)
+## Eddy saved-contact lookup — December 12, 2026 (published and live verified)
 
-Saved Ashley remains a research_seed record, excluded from the general customer snapshot. This caused incorrect missing-contact answers while the separate guarded draft path still found her. Prepared a deterministic saved-name/ID lookup that labels research contacts separately, provides their saved facts/Office path and makes no model/provider call, write, action or promotion. Customer filtering/totals unchanged; ambiguity and errors are explicit.
+**Working in the tested lookup scope:** [PR #44](https://github.com/moveupwithmike/Teamtastic_Website/pull/44) merged; public production Ready at `ecf8ad5`. “Can you find Ashley in the contact sales system?” and “Tell me about Ashley Kelly” both return her saved facts and Office path, explicitly labelled research contact separate from customers/totals. No promotion, model/provider call, write or confirmation action.
 
-**Checks:** 1,122 tests/127 files, standard/strict types and isolated build pass; lint zero errors and one existing warning. [Evidence](evidence/2026-12-12-saved-contact-lookup/verification.json). Next is publication plus live Ashley lookup; no task completion authorized. Restricted controls remain off; Stripe simulated; gameplay/server/Host untouched.
+**Checks:** 1,122 tests/127 files, standard/strict types and isolated/hosted build pass; lint zero errors and one existing warning. Anonymous access denied. Contact/company/task and full system configuration hashes unchanged; task open, classification research_seed, zero messages/outreach drafts, no new enrichment request. [Live evidence](evidence/2026-12-12-saved-contact-lookup/release-verification.json).
+
+**Next:** owner suitability/content acceptance; leave Ashley task unchanged until approval. Explicit name/ID lookup phrases only; broader chat/provider operation not certified. Restricted controls off; Stripe simulated; gameplay/server/Host untouched. No migration/config change; module counts unchanged.
 
 ## Grounded Office email previews — December 11, 2026 (published and live verified)
 
