@@ -1,5 +1,13 @@
 # Eddy module assessment
 
+## Grounded Office email previews — December 11, 2026 (published and live verified)
+
+**Working in the tested corporate introduction scope:** [PR #40](https://github.com/moveupwithmike/Teamtastic_Website/pull/40) merged; public production Ready at main `2a99b9c`. Eleven hook channel extensions and one email guideline applied with fresh owner approval. Original brand wording and existing tags preserved.
+
+**Live checks passed:** signed-in Office introduction and alternative use approved marketing blocks plus saved Ashley/CloudFit identity. No company culture, needs or interest inferred. Missing contact blocked; no confirmation action, saving, sending or scheduling. Signed-out API returns 401. 1,082 Website tests, types/build and all PR/main jobs pass.
+
+**Unchanged:** Ashley contact/company/task, complete system configuration, zero messages/outreach drafts and one earlier manual enrichment request. Enrichment, outbound, social publishing, Reddit and ad writes remain off; Stripe untouched/simulated; gameplay/server/Host untouched. [Live release evidence](evidence/2026-12-11-grounded-email-previews/release-verification.json). Next is owner suitability review and a separately scoped beta decision, not automatic sending. Wider draft/channel/provider operation is not certified; module counts remain unchanged. Earlier preparation notes below are historical.
+
 ## Grounded Office email previews — December 11, 2026 (tested locally; unpublished)
 
 **Prepared fix; live draft workflow remains Partial.** A controlled composer now uses approved Teamtastic marketing blocks and saved contact/company names for corporate introductions. It makes no company-culture, workforce, needs or buying-interest claims. Ambiguous identities, failed loads, missing email approval, prohibited phrases and overlong copy stop the preview. It returns no action token and saves/sends nothing.

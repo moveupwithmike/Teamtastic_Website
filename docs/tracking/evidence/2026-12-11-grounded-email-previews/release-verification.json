@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-11",
+  "state": "Published, configured and live verified",
+  "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/40",
+  "source_commit": "c5eb38b",
+  "merge_commit": "2a99b9c95a8f986a3843eb8efe135817fcfb4ee4",
+  "deployment": {
+    "id": "dpl_5c8wzFKu9FEoaqstgq6rBXT1GfGH",
+    "state": "READY",
+    "public_domain": "https://www.teamtastic.events",
+    "build_log_commit": "2a99b9c"
+  },
+  "checks": {
+    "website_tests": 1082,
+    "files": 126,
+    "types": "standard and strict pass",
+    "lint": "zero errors; one existing warning",
+    "build": "isolated and hosted production pass",
+    "pr_required_checks": "all pass",
+    "main_ci": {
+      "run": 48902803675,
+      "status": "success"
+    },
+    "anonymous_endpoint_status": 401
+  },
+  "settings": {
+    "rows": 27,
+    "previousRows": 26,
+    "bodiesUnchanged": true,
+    "originalTagsPreserved": true,
+    "emailHooksApproved": true,
+    "unrelatedEntriesUnchanged": true,
+    "method": "Guarded transaction via Supabase connector; full original voice-library hash required before mutation. Fresh explicit owner reapproval recorded for eleven channel edits and one new guideline.",
+    "guideline_id": "0138207a-0765-4b90-bbd7-2399beadab43",
+    "automatic_publishing_enabled": false
+  },
+  "browser": {
+    "method": "Existing signed-in owner session in Chrome on public production Website",
+    "first_preview": "Approved opening, positioning and tagline; saved Ashley/CloudFit identity only",
+    "alternative": "Different approved hook and approved customization paragraph",
+    "missing_contact": "Blocked with no draft saved or sent",
+    "confirm_action_buttons": 0,
+    "saved": false,
+    "sent": false,
+    "scheduled": false,
+    "limitation": "Corporate introduction preview scope only; saved identity fields are not independent company research. Existing saved replies/campaigns and arbitrary chat prose are outside this new acceptance check."
+  },
+  "final_database": {
+    "messages": 0,
+    "task_hash": "f5b30ccb6643deb42fd1a0114983fcf0",
+    "ashley_hash": "5b7182f7997858751aa77f34c9fc2dc6",
+    "config_hash": "e0f45243ae62ecc41764774254c42189",
+    "company_hash": "3d614eca395d3772ebaf4574ac08e624",
+    "email_settings": 12,
+    "manual_requests": 1,
+    "outreach_drafts": 0
+  },
+  "unchanged_hashes": {
+    "system_config": true,
+    "ashley": true,
+    "original_task": true,
+    "company": true
+  },
+  "restrictions": "Enrichment, outbound/prospecting, social publishing, Reddit and ad writes remain off; Stripe untouched/simulated; gameplay, game server and host dashboard untouched"
+}
