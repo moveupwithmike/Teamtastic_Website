@@ -1,0 +1,35 @@
+
+> temp_next_app@0.1.0 test
+> vitest run --maxWorkers=2 src/lib/server/office/eddie.test.js -t finds a saved research contact
+
+
+ RUN  v4.1.12 /Users/moveupwithmike/.codex/worktrees/eddie-saved-contact-lookup-20261212/Teamtastic_Website
+
+(node:63579) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ src/lib/server/office/eddie.test.js (41 tests | 1 failed | 40 skipped) 1613ms
+     × finds a saved research contact without relying on the customer-only model snapshot 1490ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/server/office/eddie.test.js > Eddie conversation > finds a saved research contact without relying on the customer-only model snapshot
+AssertionError: expected 'There is no Ashley in the contact sal…' to contain 'Ashley Kelly'
+
+Expected: "Ashley Kelly"
+Received: "There is no Ashley in the contact sales system."
+
+ ❯ src/lib/server/office/eddie.test.js:71:28
+     69|     const {askEddie}=await import("./eddie");
+     70|     const result=await askEddie({db,user:USER,messages:[{role:"user",c…
+     71|     expect(result.message).toContain("Ashley Kelly");expect(result.mes…
+       |                            ^
+     72|     expect(result.pendingAction).toBeNull();expect(fetchImpl).not.toHa…
+     73|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 40 skipped (41)
+   Start at  07:41:52
+   Duration  3.68s (transform 1.08s, setup 580ms, import 496ms, tests 1.61s, environment 0ms)

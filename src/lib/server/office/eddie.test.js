@@ -59,6 +59,26 @@ function modelResponse(input) {
 }
 
 describe("Eddie conversation", () => {
+  it("keeps research contacts outside the authoritative customer snapshot after adding read-only lookup", async () => {
+    const id="6ce9661d-db77-4b4a-992e-7fe2af8d6a9f";
+    const db=createSupabaseAdminMock({tables:baseTables({prospects:{data:[{id,full_name:"Ashley Kelly",status:"qualified",score:60}],error:null},production_record_classification_status:{data:[{record_type:"prospect",record_id:id,classification:"research_seed"}],error:null}})});
+    const {collectEddieContext}=await import("./eddie");const context=await collectEddieContext(db);
+    expect(context.prospects).toEqual([]);expect(context.open_tasks).toEqual([]);
+  });
+
+  it("finds a saved research contact without relying on the customer-only model snapshot", async () => {
+    const id = "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f";
+    const db = createSupabaseAdminMock({ tables: baseTables({
+      prospects: {data:[{id,full_name:"Ashley Kelly",job_title:"Workplace & Employee Experience Manager",company_id:null,status:"qualified",score:60}],error:null},
+      production_record_classification_status: {data:[{record_id:id,record_type:"prospect",classification:"research_seed"}],error:null},
+    }) });
+    const fetchImpl = vi.fn(() => modelResponse({answer:"There is no Ashley in the contact sales system.",action_type:"none"}));
+    const {askEddie}=await import("./eddie");
+    const result=await askEddie({db,user:USER,messages:[{role:"user",content:"Can you find Ashley in the contact sales system?"}],fetchImpl});
+    expect(result.message).toContain("Ashley Kelly");expect(result.message).toContain("Research contact");
+    expect(result.pendingAction).toBeNull();expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
   it("never forwards the CloudFit culture invention or model actions for a chat-only email preview", async () => {
     const db = createSupabaseAdminMock({ tables: baseTables() });
     const fetchImpl = vi.fn(() => modelResponse({ answer: "Subject: Hello\n\nHi Ashley,\nI came across CloudFit's focus on building strong team culture.", action_type: "create_task", title: "Unrequested task" }));

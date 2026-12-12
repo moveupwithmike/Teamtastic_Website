@@ -1,0 +1,14 @@
+
+> temp_next_app@0.1.0 test
+> vitest run --maxWorkers=2 src/lib/server/office/eddie-contact-lookup.test.js src/lib/server/office/eddie.test.js
+
+
+ RUN  v4.1.12 /Users/moveupwithmike/.codex/worktrees/eddie-saved-contact-lookup-20261212/Teamtastic_Website
+
+(node:64374) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  2 passed (2)
+      Tests  77 passed (77)
+   Start at  07:44:33
+   Duration  4.12s (transform 515ms, setup 601ms, import 337ms, tests 3.26s, environment 0ms)
