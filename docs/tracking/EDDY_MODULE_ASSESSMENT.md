@@ -1,5 +1,11 @@
 # Eddy module assessment
 
+## Owner acceptance — December 12, 2026 (decision recorded; task unchanged)
+
+**Owner accepted Ashley as a good fit and prefers the second draft with personalization information.** This completes suitability/content acceptance for this one saved-contact example; it does not establish buying intent, budget, event need or authority, and does not approve outreach or a wider beta.
+
+**Held:** her original task remains open and unchanged; no separate completion instruction was given. Contact/task/system-configuration hashes match; zero messages/outreach drafts. [Acceptance record](evidence/2026-12-12-owner-acceptance-decision/acceptance.json). Next: prepare a limited beta proposal using existing saved contacts for separate review, with no new enrichment/sending. All restrictions unchanged; Stripe simulated; gameplay/server/Host untouched. No application or database change; module counts unchanged. Earlier pending-decision notes below are historical.
+
 ## Eddy saved-contact lookup — December 12, 2026 (published and live verified)
 
 **Working in the tested lookup scope:** [PR #44](https://github.com/moveupwithmike/Teamtastic_Website/pull/44) merged; public production Ready at `ecf8ad5`. “Can you find Ashley in the contact sales system?” and “Tell me about Ashley Kelly” both return her saved facts and Office path, explicitly labelled research contact separate from customers/totals. No promotion, model/provider call, write or confirmation action.
