@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-12",
+  "state": "Passed within rollback-scoring and isolated Website-function replay scope",
+  "fictional_contacts": 5,
+  "fictional_companies": 2,
+  "cases": [
+    "good fit:60",
+    "poor fit:5, not auto-qualified",
+    "missing email/role/company:unscored, unknown fields preserved",
+    "two Jordans:ambiguous name held, exact IDs correct"
+  ],
+  "checks": {
+    "focused": 13,
+    "full_tests": 1135,
+    "files": 128,
+    "standard_types": "pass",
+    "strict_types": "pass",
+    "scoped_lint": "pass",
+    "database_scoring": "real installed scorer as service_role in BEGIN/ROLLBACK; four history rows and one missing-email refusal",
+    "sales_totals": "unchanged inside transaction",
+    "website_functions": "actual askEddie, lookup and preview helpers; controlled in-memory database replay",
+    "model_provider_calls": 0,
+    "test_email_messages": 0,
+    "test_outreach_drafts": 0,
+    "test_tasks_created": 0
+  },
+  "qa_boundaries": "Actual backend fixtures classified test_qa and rolled back. Positive research_seed exists only in memory. All five blocked by QA lookup/preview gates; no promotion or safety relaxation.",
+  "limitations": [
+    "No live browser acceptance with fictional contacts; production intentionally excludes QA fixtures",
+    "Poor fit does not ban a review-only preview; explicit disqualified status blocks it",
+    "Missing email prevents scoring but a generic unsaved preview is allowed; it is not delivery readiness",
+    "No new provider, paid lookup, sending, Stripe or gameplay test"
+  ],
+  "cleanup": "Rollback and final read show zero persisted fictional contacts/companies/classifications/history. Local reproducible fixtures retained.",
+  "safety": {
+    "before": {
+      "tasks": 77,
+      "messages": 32,
+      "prospects": 15,
+      "task_hash": "f5b30ccb6643deb42fd1a0114983fcf0",
+      "voice_hash": "049993fccb9e743f438b93c223342dd5",
+      "config_hash": "e0f45243ae62ecc41764774254c42189",
+      "enrichments": 1,
+      "task_status": "open",
+      "company_hash": "3d614eca395d3772ebaf4574ac08e624",
+      "contact_hash": "5b7182f7997858751aa77f34c9fc2dc6",
+      "outreach_drafts": 7
+    },
+    "after": {
+      "tasks": 77,
+      "messages": 32,
+      "prospects": 15,
+      "task_hash": "f5b30ccb6643deb42fd1a0114983fcf0",
+      "voice_hash": "049993fccb9e743f438b93c223342dd5",
+      "config_hash": "e0f45243ae62ecc41764774254c42189",
+      "enrichments": 1,
+      "task_status": "open",
+      "company_hash": "3d614eca395d3772ebaf4574ac08e624",
+      "contact_hash": "5b7182f7997858751aa77f34c9fc2dc6",
+      "outreach_drafts": 7,
+      "fictional_history": 0,
+      "fictional_companies": 0,
+      "fictional_prospects": 0,
+      "fictional_classifications": 0
+    },
+    "unchanged": {
+      "tasks": true,
+      "messages": true,
+      "prospects": true,
+      "task_hash": true,
+      "voice_hash": true,
+      "config_hash": true,
+      "enrichments": true,
+      "task_status": true,
+      "company_hash": true,
+      "contact_hash": true,
+      "outreach_drafts": true
+    }
+  },
+  "source_sha256": {
+    "src/test/fixtures/eddy-fictional-contacts.json": "7e3f15f0ffab394dd717809df67ec1b22e4c10cacac3ed13ec02ccc968cdfa0c",
+    "src/test/fixtures/eddy-fictional-backend.json": "0e02bcc87f11cafa54b35afe74ae851c687069bd216308ecf22cec1a072d23d8",
+    "src/lib/server/office/eddie-fictional-acceptance.test.js": "cbd2cc2a4cc0b5892c6d2e6ae81d01651b5979be5697d9cac8e33962aecd04e3"
+  },
+  "runtime_changes": false,
+  "restrictions": "Enrichment, outbound marketing, social, Reddit and ad writes remain off; Stripe simulated; gameplay/server/Host untouched; Ashley and original task unchanged."
+}

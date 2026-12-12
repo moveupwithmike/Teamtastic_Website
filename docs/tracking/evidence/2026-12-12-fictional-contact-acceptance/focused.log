@@ -1,0 +1,14 @@
+
+> temp_next_app@0.1.0 test
+> vitest run --maxWorkers=2 src/lib/server/office/eddie-fictional-acceptance.test.js
+
+(node:94184) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /Users/moveupwithmike/.codex/worktrees/eddie-saved-contact-lookup-20261212/Teamtastic_Website
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  12:06:13
+   Duration  1.00s (transform 160ms, setup 373ms, import 200ms, tests 36ms, environment 0ms)

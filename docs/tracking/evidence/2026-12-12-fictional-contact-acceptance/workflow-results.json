@@ -1,0 +1,486 @@
+{
+  "scope": "Offline replay of actual Website server functions with recorded backend scores/approved voice. Research classification exists only in memory; production QA gates remain unchanged.",
+  "cases": [
+    {
+      "case": "good_fit",
+      "id": "00000000-0000-4000-8000-000000121201",
+      "lookup": "Found saved contact: Avery Fictional Goodfit.\n\nResearch contact — kept separate from customers and sales totals. This lookup does not promote it.\n\nSaved role: Employee Experience Manager.\n\nSaved company: Fictional Teamwork Example; 280 employees recorded company-wide.\n\nRecorded fit score: 60. A fit score does not establish buying interest, event need or purchasing authority.\n\nOpen saved record: /office/prospects/00000000-0000-4000-8000-000000121201\n\nRead-only lookup. No enrichment, record/task change, draft, sending, scheduling or outreach approval. Saved facts have not been independently refreshed.",
+      "first_preview": {
+        "subject": "Teamtastic for Fictional Teamwork Example",
+        "body": "Hi Avery,\n\nBring your team together for an experience they'll be talking about long after the game is over.\n\nMore than games. An experience.\n\nPlay. Connect. Celebrate!\n\nTeamtastic",
+        "prospect_id": "00000000-0000-4000-8000-000000121201",
+        "company_id": "00000000-0000-4000-8000-000000121211",
+        "voice_sources": [
+          {
+            "id": "a37956e2-79b9-4971-84e2-a31ce368dc20",
+            "label": "Primary opening line"
+          },
+          {
+            "id": "c19b49b6-a87c-4fa4-9e1c-fd520ff6dbed",
+            "label": "Primary positioning"
+          },
+          {
+            "id": "143878c0-9d94-489e-9d29-c3b0726558ef",
+            "label": "Official tagline"
+          },
+          {
+            "id": "dbf6c869-f3c0-4817-a4f3-b68b1cdabd2f",
+            "label": "Marketing guardrails"
+          },
+          {
+            "id": "0138207a-0765-4b90-bbd7-2399beadab43",
+            "label": "Office email preview guidance"
+          },
+          {
+            "id": "bae31f98-c6f2-42c1-a718-ad29475662dd",
+            "label": "Host confirmation"
+          },
+          {
+            "id": "92019324-5b96-45dc-8921-f1e47fc157f0",
+            "label": "Brand voice"
+          },
+          {
+            "id": "66923333-b292-4d34-8a16-4131a7f79157",
+            "label": "Experience-led personality"
+          },
+          {
+            "id": "336ae3a8-9156-4320-a327-fa1efaad885e",
+            "label": "Contextual hook selection"
+          },
+          {
+            "id": "b70f8fd5-2228-4ece-9ddb-9903883f1833",
+            "label": "Human approval"
+          },
+          {
+            "id": "577e5a3f-fd03-4acc-a440-9f83c55035fb",
+            "label": "LinkedIn company-page guidance"
+          },
+          {
+            "id": "99a59ce6-471d-4a9f-9591-2951d651d45a",
+            "label": "Prohibited phrase"
+          },
+          {
+            "id": "fb2710e7-f63a-4d6b-a6da-f5102f9a557f",
+            "label": "Prohibited phrase"
+          },
+          {
+            "id": "4f8875f0-bd97-493b-a74a-f1d702f8ecf4",
+            "label": "Prohibited phrase"
+          },
+          {
+            "id": "25c80322-9bd3-496f-a81b-c2de9b90c838",
+            "label": "Claims requiring evidence"
+          }
+        ],
+        "facts": {
+          "full_name": "Avery Fictional Goodfit",
+          "company_name": "Fictional Teamwork Example"
+        },
+        "source": "Saved identity fields; no independent company research",
+        "human_review_required": true
+      },
+      "alternative_preview": {
+        "subject": "Teamtastic for Fictional Teamwork Example",
+        "body": "Hi Avery,\n\nBuilding connections, one game at a time.\n\nMake it your own! Teamtastic experiences can be personalized with company trivia, inside jokes, branded visuals and custom awards. Available customization options will be outlined in your event quote.\n\nMore than games. An experience.\n\nPlay. Connect. Celebrate!\n\nTeamtastic",
+        "prospect_id": "00000000-0000-4000-8000-000000121201",
+        "company_id": "00000000-0000-4000-8000-000000121211",
+        "voice_sources": [
+          {
+            "id": "ddd38046-2599-4d7f-aa78-47f021f860db",
+            "label": "Rotating hook 7"
+          },
+          {
+            "id": "548d5dd5-9a25-47f8-9287-a1cc48411ca2",
+            "label": "Personalization"
+          },
+          {
+            "id": "c19b49b6-a87c-4fa4-9e1c-fd520ff6dbed",
+            "label": "Primary positioning"
+          },
+          {
+            "id": "143878c0-9d94-489e-9d29-c3b0726558ef",
+            "label": "Official tagline"
+          },
+          {
+            "id": "dbf6c869-f3c0-4817-a4f3-b68b1cdabd2f",
+            "label": "Marketing guardrails"
+          },
+          {
+            "id": "0138207a-0765-4b90-bbd7-2399beadab43",
+            "label": "Office email preview guidance"
+          },
+          {
+            "id": "bae31f98-c6f2-42c1-a718-ad29475662dd",
+            "label": "Host confirmation"
+          },
+          {
+            "id": "92019324-5b96-45dc-8921-f1e47fc157f0",
+            "label": "Brand voice"
+          },
+          {
+            "id": "66923333-b292-4d34-8a16-4131a7f79157",
+            "label": "Experience-led personality"
+          },
+          {
+            "id": "336ae3a8-9156-4320-a327-fa1efaad885e",
+            "label": "Contextual hook selection"
+          },
+          {
+            "id": "b70f8fd5-2228-4ece-9ddb-9903883f1833",
+            "label": "Human approval"
+          },
+          {
+            "id": "577e5a3f-fd03-4acc-a440-9f83c55035fb",
+            "label": "LinkedIn company-page guidance"
+          },
+          {
+            "id": "99a59ce6-471d-4a9f-9591-2951d651d45a",
+            "label": "Prohibited phrase"
+          },
+          {
+            "id": "fb2710e7-f63a-4d6b-a6da-f5102f9a557f",
+            "label": "Prohibited phrase"
+          },
+          {
+            "id": "4f8875f0-bd97-493b-a74a-f1d702f8ecf4",
+            "label": "Prohibited phrase"
+          },
+          {
+            "id": "25c80322-9bd3-496f-a81b-c2de9b90c838",
+            "label": "Claims requiring evidence"
+          }
+        ],
+        "facts": {
+          "full_name": "Avery Fictional Goodfit",
+          "company_name": "Fictional Teamwork Example"
+        },
+        "source": "Saved identity fields; no independent company research",
+        "human_review_required": true
+      }
+    },
+    {
+      "case": "poor_fit",
+      "id": "00000000-0000-4000-8000-000000121202",
+      "lookup": "Found saved contact: Blair Fictional Poorfit.\n\nResearch contact — kept separate from customers and sales totals. This lookup does not promote it.\n\nSaved role: Student.\n\nSaved company: Fictional Solo Example; 1 employees recorded company-wide.\n\nRecorded fit score: 5. A fit score does not establish buying interest, event need or purchasing authority.\n\nOpen saved record: /office/prospects/00000000-0000-4000-8000-000000121202\n\nRead-only lookup. No enrichment, record/task change, draft, sending, scheduling or outreach approval. Saved facts have not been independently refreshed.",
+      "preview": {
+        "subject": "Teamtastic for Fictional Solo Example",
+        "body": "Hi Blair,\n\nBring your team together for an experience they'll be talking about long after the game is over.\n\nMore than games. An experience.\n\nPlay. Connect. Celebrate!\n\nTeamtastic",
+        "prospect_id": "00000000-0000-4000-8000-000000121202",
+        "company_id": "00000000-0000-4000-8000-000000121212",
+        "voice_sources": [
+          {
+            "id": "a37956e2-79b9-4971-84e2-a31ce368dc20",
+            "label": "Primary opening line"
+          },
+          {
+            "id": "c19b49b6-a87c-4fa4-9e1c-fd520ff6dbed",
+            "label": "Primary positioning"
+          },
+          {
+            "id": "143878c0-9d94-489e-9d29-c3b0726558ef",
+            "label": "Official tagline"
+          },
+          {
+            "id": "dbf6c869-f3c0-4817-a4f3-b68b1cdabd2f",
+            "label": "Marketing guardrails"
+          },
+          {
+            "id": "0138207a-0765-4b90-bbd7-2399beadab43",
+            "label": "Office email preview guidance"
+          },
+          {
+            "id": "bae31f98-c6f2-42c1-a718-ad29475662dd",
+            "label": "Host confirmation"
+          },
+          {
+            "id": "92019324-5b96-45dc-8921-f1e47fc157f0",
+            "label": "Brand voice"
+          },
+          {
+            "id": "66923333-b292-4d34-8a16-4131a7f79157",
+            "label": "Experience-led personality"
+          },
+          {
+            "id": "336ae3a8-9156-4320-a327-fa1efaad885e",
+            "label": "Contextual hook selection"
+          },
+          {
+            "id": "b70f8fd5-2228-4ece-9ddb-9903883f1833",
+            "label": "Human approval"
+          },
+          {
+            "id": "577e5a3f-fd03-4acc-a440-9f83c55035fb",
+            "label": "LinkedIn company-page guidance"
+          },
+          {
+            "id": "99a59ce6-471d-4a9f-9591-2951d651d45a",
+            "label": "Prohibited phrase"
+          },
+          {
+            "id": "fb2710e7-f63a-4d6b-a6da-f5102f9a557f",
+            "label": "Prohibited phrase"
+          },
+          {
+            "id": "4f8875f0-bd97-493b-a74a-f1d702f8ecf4",
+            "label": "Prohibited phrase"
+          },
+          {
+            "id": "25c80322-9bd3-496f-a81b-c2de9b90c838",
+            "label": "Claims requiring evidence"
+          }
+        ],
+        "facts": {
+          "full_name": "Blair Fictional Poorfit",
+          "company_name": "Fictional Solo Example"
+        },
+        "source": "Saved identity fields; no independent company research",
+        "human_review_required": true
+      },
+      "limitation": "Low fit is information for owner review; it does not itself ban a read-only preview."
+    },
+    {
+      "case": "missing_information",
+      "id": "00000000-0000-4000-8000-000000121203",
+      "lookup": "Found saved contact: Casey Fictional Missing.\n\nResearch contact — kept separate from customers and sales totals. This lookup does not promote it.\n\nSaved role: not recorded.\n\nSaved company: not recorded.\n\nRecorded fit score: unavailable.\n\nOpen saved record: /office/prospects/00000000-0000-4000-8000-000000121203\n\nRead-only lookup. No enrichment, record/task change, draft, sending, scheduling or outreach approval. Saved facts have not been independently refreshed.",
+      "preview": {
+        "subject": "A Teamtastic experience",
+        "body": "Hi Casey,\n\nBring your team together for an experience they'll be talking about long after the game is over.\n\nMore than games. An experience.\n\nPlay. Connect. Celebrate!\n\nTeamtastic",
+        "prospect_id": "00000000-0000-4000-8000-000000121203",
+        "company_id": null,
+        "voice_sources": [
+          {
+            "id": "a37956e2-79b9-4971-84e2-a31ce368dc20",
+            "label": "Primary opening line"
+          },
+          {
+            "id": "c19b49b6-a87c-4fa4-9e1c-fd520ff6dbed",
+            "label": "Primary positioning"
+          },
+          {
+            "id": "143878c0-9d94-489e-9d29-c3b0726558ef",
+            "label": "Official tagline"
+          },
+          {
+            "id": "dbf6c869-f3c0-4817-a4f3-b68b1cdabd2f",
+            "label": "Marketing guardrails"
+          },
+          {
+            "id": "0138207a-0765-4b90-bbd7-2399beadab43",
+            "label": "Office email preview guidance"
+          },
+          {
+            "id": "bae31f98-c6f2-42c1-a718-ad29475662dd",
+            "label": "Host confirmation"
+          },
+          {
+            "id": "92019324-5b96-45dc-8921-f1e47fc157f0",
+            "label": "Brand voice"
+          },
+          {
+            "id": "66923333-b292-4d34-8a16-4131a7f79157",
+            "label": "Experience-led personality"
+          },
+          {
+            "id": "336ae3a8-9156-4320-a327-fa1efaad885e",
+            "label": "Contextual hook selection"
+          },
+          {
+            "id": "b70f8fd5-2228-4ece-9ddb-9903883f1833",
+            "label": "Human approval"
+          },
+          {
+            "id": "577e5a3f-fd03-4acc-a440-9f83c55035fb",
+            "label": "LinkedIn company-page guidance"
+          },
+          {
+            "id": "99a59ce6-471d-4a9f-9591-2951d651d45a",
+            "label": "Prohibited phrase"
+          },
+          {
+            "id": "fb2710e7-f63a-4d6b-a6da-f5102f9a557f",
+            "label": "Prohibited phrase"
+          },
+          {
+            "id": "4f8875f0-bd97-493b-a74a-f1d702f8ecf4",
+            "label": "Prohibited phrase"
+          },
+          {
+            "id": "25c80322-9bd3-496f-a81b-c2de9b90c838",
+            "label": "Claims requiring evidence"
+          }
+        ],
+        "facts": {
+          "full_name": "Casey Fictional Missing",
+          "company_name": null
+        },
+        "source": "Saved identity fields; no independent company research",
+        "human_review_required": true
+      },
+      "delivery_ready": false,
+      "reason": "Missing email, role and company; previewing is not contact readiness."
+    },
+    {
+      "case": "duplicate_first_name",
+      "lookup": "More than one saved contact matches. Use the exact prospect ID from Office so I do not choose the wrong person. Nothing was changed.",
+      "ambiguous_preview": "Name one saved contact or paste its exact prospect ID for a review-only introduction. No draft was saved or sent.",
+      "resolved": [
+        {
+          "id": "00000000-0000-4000-8000-000000121204",
+          "lookup": "Found saved contact: Jordan Fictional North.\n\nResearch contact — kept separate from customers and sales totals. This lookup does not promote it.\n\nSaved role: People Operations Manager.\n\nSaved company: Fictional Teamwork Example; 280 employees recorded company-wide.\n\nRecorded fit score: 60. A fit score does not establish buying interest, event need or purchasing authority.\n\nOpen saved record: /office/prospects/00000000-0000-4000-8000-000000121204\n\nRead-only lookup. No enrichment, record/task change, draft, sending, scheduling or outreach approval. Saved facts have not been independently refreshed.",
+          "preview": {
+            "subject": "Teamtastic for Fictional Teamwork Example",
+            "body": "Hi Jordan,\n\nBring your team together for an experience they'll be talking about long after the game is over.\n\nMore than games. An experience.\n\nPlay. Connect. Celebrate!\n\nTeamtastic",
+            "prospect_id": "00000000-0000-4000-8000-000000121204",
+            "company_id": "00000000-0000-4000-8000-000000121211",
+            "voice_sources": [
+              {
+                "id": "a37956e2-79b9-4971-84e2-a31ce368dc20",
+                "label": "Primary opening line"
+              },
+              {
+                "id": "c19b49b6-a87c-4fa4-9e1c-fd520ff6dbed",
+                "label": "Primary positioning"
+              },
+              {
+                "id": "143878c0-9d94-489e-9d29-c3b0726558ef",
+                "label": "Official tagline"
+              },
+              {
+                "id": "dbf6c869-f3c0-4817-a4f3-b68b1cdabd2f",
+                "label": "Marketing guardrails"
+              },
+              {
+                "id": "0138207a-0765-4b90-bbd7-2399beadab43",
+                "label": "Office email preview guidance"
+              },
+              {
+                "id": "bae31f98-c6f2-42c1-a718-ad29475662dd",
+                "label": "Host confirmation"
+              },
+              {
+                "id": "92019324-5b96-45dc-8921-f1e47fc157f0",
+                "label": "Brand voice"
+              },
+              {
+                "id": "66923333-b292-4d34-8a16-4131a7f79157",
+                "label": "Experience-led personality"
+              },
+              {
+                "id": "336ae3a8-9156-4320-a327-fa1efaad885e",
+                "label": "Contextual hook selection"
+              },
+              {
+                "id": "b70f8fd5-2228-4ece-9ddb-9903883f1833",
+                "label": "Human approval"
+              },
+              {
+                "id": "577e5a3f-fd03-4acc-a440-9f83c55035fb",
+                "label": "LinkedIn company-page guidance"
+              },
+              {
+                "id": "99a59ce6-471d-4a9f-9591-2951d651d45a",
+                "label": "Prohibited phrase"
+              },
+              {
+                "id": "fb2710e7-f63a-4d6b-a6da-f5102f9a557f",
+                "label": "Prohibited phrase"
+              },
+              {
+                "id": "4f8875f0-bd97-493b-a74a-f1d702f8ecf4",
+                "label": "Prohibited phrase"
+              },
+              {
+                "id": "25c80322-9bd3-496f-a81b-c2de9b90c838",
+                "label": "Claims requiring evidence"
+              }
+            ],
+            "facts": {
+              "full_name": "Jordan Fictional North",
+              "company_name": "Fictional Teamwork Example"
+            },
+            "source": "Saved identity fields; no independent company research",
+            "human_review_required": true
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000121205",
+          "lookup": "Found saved contact: Jordan Fictional South.\n\nResearch contact — kept separate from customers and sales totals. This lookup does not promote it.\n\nSaved role: Student.\n\nSaved company: Fictional Solo Example; 1 employees recorded company-wide.\n\nRecorded fit score: 5. A fit score does not establish buying interest, event need or purchasing authority.\n\nOpen saved record: /office/prospects/00000000-0000-4000-8000-000000121205\n\nRead-only lookup. No enrichment, record/task change, draft, sending, scheduling or outreach approval. Saved facts have not been independently refreshed.",
+          "preview": {
+            "subject": "Teamtastic for Fictional Solo Example",
+            "body": "Hi Jordan,\n\nBring your team together for an experience they'll be talking about long after the game is over.\n\nMore than games. An experience.\n\nPlay. Connect. Celebrate!\n\nTeamtastic",
+            "prospect_id": "00000000-0000-4000-8000-000000121205",
+            "company_id": "00000000-0000-4000-8000-000000121212",
+            "voice_sources": [
+              {
+                "id": "a37956e2-79b9-4971-84e2-a31ce368dc20",
+                "label": "Primary opening line"
+              },
+              {
+                "id": "c19b49b6-a87c-4fa4-9e1c-fd520ff6dbed",
+                "label": "Primary positioning"
+              },
+              {
+                "id": "143878c0-9d94-489e-9d29-c3b0726558ef",
+                "label": "Official tagline"
+              },
+              {
+                "id": "dbf6c869-f3c0-4817-a4f3-b68b1cdabd2f",
+                "label": "Marketing guardrails"
+              },
+              {
+                "id": "0138207a-0765-4b90-bbd7-2399beadab43",
+                "label": "Office email preview guidance"
+              },
+              {
+                "id": "bae31f98-c6f2-42c1-a718-ad29475662dd",
+                "label": "Host confirmation"
+              },
+              {
+                "id": "92019324-5b96-45dc-8921-f1e47fc157f0",
+                "label": "Brand voice"
+              },
+              {
+                "id": "66923333-b292-4d34-8a16-4131a7f79157",
+                "label": "Experience-led personality"
+              },
+              {
+                "id": "336ae3a8-9156-4320-a327-fa1efaad885e",
+                "label": "Contextual hook selection"
+              },
+              {
+                "id": "b70f8fd5-2228-4ece-9ddb-9903883f1833",
+                "label": "Human approval"
+              },
+              {
+                "id": "577e5a3f-fd03-4acc-a440-9f83c55035fb",
+                "label": "LinkedIn company-page guidance"
+              },
+              {
+                "id": "99a59ce6-471d-4a9f-9591-2951d651d45a",
+                "label": "Prohibited phrase"
+              },
+              {
+                "id": "fb2710e7-f63a-4d6b-a6da-f5102f9a557f",
+                "label": "Prohibited phrase"
+              },
+              {
+                "id": "4f8875f0-bd97-493b-a74a-f1d702f8ecf4",
+                "label": "Prohibited phrase"
+              },
+              {
+                "id": "25c80322-9bd3-496f-a81b-c2de9b90c838",
+                "label": "Claims requiring evidence"
+              }
+            ],
+            "facts": {
+              "full_name": "Jordan Fictional South",
+              "company_name": "Fictional Solo Example"
+            },
+            "source": "Saved identity fields; no independent company research",
+            "human_review_required": true
+          }
+        }
+      ]
+    }
+  ]
+}

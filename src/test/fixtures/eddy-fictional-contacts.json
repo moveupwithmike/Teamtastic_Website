@@ -1,0 +1,119 @@
+{
+  "label": "EDDY QA FICTIONAL \u2014 never contact",
+  "scope": "Isolated test fixtures and rolled-back backend checks only; never promote to real leads",
+  "companies": [
+    {
+      "id": "00000000-0000-4000-8000-000000121211",
+      "name": "Fictional Teamwork Example",
+      "domain": "teamwork.example.invalid",
+      "employee_count": 280,
+      "industry": "information technology & services",
+      "lifecycle_stage": "prospect"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000121212",
+      "name": "Fictional Solo Example",
+      "domain": null,
+      "employee_count": 1,
+      "industry": null,
+      "lifecycle_stage": "disqualified"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "00000000-0000-4000-8000-000000121201",
+      "full_name": "Avery Fictional Goodfit",
+      "job_title": "Employee Experience Manager",
+      "company_id": "00000000-0000-4000-8000-000000121211",
+      "email": "qa.avery@example.invalid",
+      "source": "eddy_qa_fictional",
+      "audience_type": "corporate",
+      "status": "researching",
+      "score": 60,
+      "classification": "test_qa",
+      "case": "good_fit",
+      "metadata": {
+        "synthetic_test": true,
+        "fictional": true,
+        "do_not_contact": true,
+        "test_run": "eddy-fictional-20261212"
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000121202",
+      "full_name": "Blair Fictional Poorfit",
+      "job_title": "Student",
+      "company_id": "00000000-0000-4000-8000-000000121212",
+      "email": "qa.blair@example.invalid",
+      "source": "eddy_qa_fictional",
+      "audience_type": "corporate",
+      "status": "researching",
+      "score": 5,
+      "classification": "test_qa",
+      "case": "poor_fit",
+      "metadata": {
+        "synthetic_test": true,
+        "fictional": true,
+        "do_not_contact": true,
+        "test_run": "eddy-fictional-20261212"
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000121203",
+      "full_name": "Casey Fictional Missing",
+      "job_title": null,
+      "company_id": null,
+      "email": null,
+      "source": "eddy_qa_fictional",
+      "audience_type": "corporate",
+      "status": "researching",
+      "score": null,
+      "classification": "test_qa",
+      "case": "missing_information",
+      "metadata": {
+        "synthetic_test": true,
+        "fictional": true,
+        "do_not_contact": true,
+        "test_run": "eddy-fictional-20261212"
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000121204",
+      "full_name": "Jordan Fictional North",
+      "job_title": "People Operations Manager",
+      "company_id": "00000000-0000-4000-8000-000000121211",
+      "email": "qa.jordan.north@example.invalid",
+      "source": "eddy_qa_fictional",
+      "audience_type": "corporate",
+      "status": "researching",
+      "score": 60,
+      "classification": "test_qa",
+      "case": "duplicate_first_name",
+      "metadata": {
+        "synthetic_test": true,
+        "fictional": true,
+        "do_not_contact": true,
+        "test_run": "eddy-fictional-20261212"
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000121205",
+      "full_name": "Jordan Fictional South",
+      "job_title": "Student",
+      "company_id": "00000000-0000-4000-8000-000000121212",
+      "email": "qa.jordan.south@example.invalid",
+      "source": "eddy_qa_fictional",
+      "audience_type": "corporate",
+      "status": "researching",
+      "score": 5,
+      "classification": "test_qa",
+      "case": "duplicate_first_name",
+      "metadata": {
+        "synthetic_test": true,
+        "fictional": true,
+        "do_not_contact": true,
+        "test_run": "eddy-fictional-20261212"
+      }
+    }
+  ]
+}

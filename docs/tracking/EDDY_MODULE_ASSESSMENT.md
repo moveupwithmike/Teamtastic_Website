@@ -1,5 +1,13 @@
 # Eddy module assessment
 
+## Fictional contact checks — December 12, 2026 (passed within tested scope)
+
+Five labelled fictional contacts cover good fit, poor fit, missing details and two people sharing a first name. **Actual installed scorer in a rolled-back QA transaction:** 60 for relevant company/role, 5 for poor fit, missing-email refusal with score unknown; no fake interest/signals or sales-total changes. **Isolated actual Website-function replay:** approved previews, unknown fields, duplicate-name hold/exact-ID resolution and all five QA lookup/preview exclusions pass. No live promotion of fictional records.
+
+13 focused checks and 1,135 Website tests/128 files, standard/strict types and scoped lint pass. No runtime code changed. Final readback: zero persisted fictional contacts/companies/classifications/history; all original counts and Ashley/contact/company/task/config/voice hashes unchanged; her task remains open. [Plain-English report](evidence/2026-12-12-fictional-contact-acceptance/README.md).
+
+Limits: this is rollback scoring plus isolated function replay, not a published fictional-contact browser journey. Low fit does not ban unsaved previewing; missing email is not delivery-ready; neither permits outreach. All restricted controls stay off, Stripe simulated, gameplay/server/Host untouched. Module statuses/counts unchanged. Next real-contact beta requires separate scope; no acquisition/sending activated.
+
 ## Owner acceptance — December 12, 2026 (decision recorded; task unchanged)
 
 **Owner accepted Ashley as a good fit and prefers the second draft with personalization information.** This completes suitability/content acceptance for this one saved-contact example; it does not establish buying intent, budget, event need or authority, and does not approve outreach or a wider beta.
