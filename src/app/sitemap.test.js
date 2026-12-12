@@ -42,9 +42,9 @@ describe("sitemap", () => {
     expect(urls).toContain("https://teamtastic.events/privacy");
     expect(urls).toContain("https://teamtastic.events/terms");
     expect(urls).toContain("https://teamtastic.events/cancellation-policy");
-    for (const route of ["/privacy", "/terms", "/cancellation-policy"]) {
+    for (const [route, lastModified] of [["/privacy", "2026-08-29"], ["/terms", "2026-12-12"], ["/cancellation-policy", "2026-08-29"]]) {
       const entry = sitemap().find((e) => e.url === `https://teamtastic.events${route}`);
-      expect(entry?.lastModified).toBe("2026-08-29");
+      expect(entry?.lastModified).toBe(lastModified);
     }
   });
 

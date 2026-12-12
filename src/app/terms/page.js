@@ -11,12 +11,13 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <PolicyShell eyebrow="Teamtastic policies" title="Terms of Service" updated="August 29, 2026">
+    <PolicyShell eyebrow="Teamtastic policies" title="Terms of Service" updated="December 12, 2026">
       <PolicySection title="Acceptance of these terms">
         <p>
-          By using teamtastic.events, submitting an inquiry, booking an event, or making a payment, you agree to
-          these Terms of Service. If you are booking on behalf of a company or organization, you confirm that you
-          are authorized to accept these terms on its behalf.
+          These Terms of Service are an agreement between you and Teamtastic. By using teamtastic.events,
+          submitting an inquiry, booking an event, or making a payment, you agree to these terms. If you are
+          booking on behalf of a company or organization, you confirm that you are authorized to accept these
+          terms on its behalf.
         </p>
       </PolicySection>
 
@@ -114,10 +115,9 @@ export default function TermsPage() {
 
       <PolicySection title="Governing law">
         <p>
-          These terms are governed by the laws of the jurisdiction where Teamtastic is established. Teamtastic is
-          a small business, and when its legal entity details are published, this section will be updated to name
-          the governing state and jurisdiction. Until then, disputes will be resolved in good faith by emailing
-          hello@teamtastic.events.
+          These terms are governed by the laws of the State of North Carolina. Any rights or protections that
+          cannot be waived under applicable law continue to apply. If you have a concern, please email
+          hello@teamtastic.events so we can try to resolve it with you.
         </p>
       </PolicySection>
 
@@ -130,8 +130,14 @@ export default function TermsPage() {
 
       <PolicySection title="Contact">
         <p>
-          Questions about these terms can be sent to hello@teamtastic.events.
+          Questions about these terms can be sent to{" "}
+          <a href="mailto:hello@teamtastic.events" className="text-pink-300 underline underline-offset-2">hello@teamtastic.events</a>.
         </p>
+        <address className="not-italic">
+          Teamtastic<br />
+          4009 Corning Pl Dr E2 #362<br />
+          Charlotte, NC 28216
+        </address>
       </PolicySection>
     </PolicyShell>
   );

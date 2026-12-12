@@ -47,7 +47,7 @@ export default function sitemap() {
     url("/resources/how-it-works",           0.75),
     url("/resources/event-planning-guide",   0.7),
     url("/privacy",                          0.2,  "yearly", "2026-08-29"),
-    url("/terms",                            0.2,  "yearly", "2026-08-29"),
+    url("/terms",                            0.2,  "yearly", "2026-12-12"),
     url("/cancellation-policy",              0.4,  "monthly", "2026-08-29"),
     url("/blog",                             0.85, "weekly"),
     url("/use-cases/hr-and-people-ops",      0.75),

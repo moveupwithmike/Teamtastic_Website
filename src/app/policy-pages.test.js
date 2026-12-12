@@ -11,9 +11,9 @@ const PLACEHOLDER_PATTERN = /(?:\bTODO\b|\bTBD\b|\[YOUR|\[Name|\[Company|\bLorem
 
 describe("policy pages", () => {
   const pages = [
-    { file: "src/app/privacy/page.js", canonical: "https://teamtastic.events/privacy" },
-    { file: "src/app/terms/page.js", canonical: "https://teamtastic.events/terms" },
-    { file: "src/app/cancellation-policy/page.js", canonical: "https://teamtastic.events/cancellation-policy" },
+    { file: "src/app/privacy/page.js", canonical: "https://teamtastic.events/privacy", updated: "August 29, 2026" },
+    { file: "src/app/terms/page.js", canonical: "https://teamtastic.events/terms", updated: "December 12, 2026" },
+    { file: "src/app/cancellation-policy/page.js", canonical: "https://teamtastic.events/cancellation-policy", updated: "August 29, 2026" },
   ];
 
   for (const page of pages) {
@@ -22,7 +22,7 @@ describe("policy pages", () => {
       expect(source).toContain('canonical: "');
       expect(source).toContain(page.canonical);
       expect(source).toContain("PolicyShell");
-      expect(source).toContain('updated="August 29, 2026"');
+      expect(source).toContain(`updated="${page.updated}"`);
       expect(source).not.toMatch(PLACEHOLDER_PATTERN);
     });
   }
