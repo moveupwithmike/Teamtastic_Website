@@ -1,6 +1,20 @@
 # Eddy grounded introduction previews — December 11, 2026
 
-**Prepared and tested locally; unpublished.** Main and the live Website remain unchanged. No database migration is needed.
+**Published, configured and live verified.** No database migration was needed.
+
+## Published release and live acceptance
+
+Owner approved publication and the exact proposed email settings. [PR #40](https://github.com/moveupwithmike/Teamtastic_Website/pull/40) is merged. Public production `dpl_5c8wzFKu9FEoaqstgq6rBXT1GfGH` is Ready; build logs identify main commit `2a99b9c`. All PR checks and main CI run `48902803675` pass.
+
+Applied only eleven `channel:email` hook extensions and one email guideline, recording fresh owner approval. Existing copy and original tags are unchanged; all unrelated library entries match the saved snapshot. Browser automation did not persist form submissions, so the approved configuration was applied through the connector with an exact pre-change library-hash guard and row-count check. This release does not certify browser editing of the voice library.
+
+Live signed-in Office produced an introduction and a revised alternative, both explicitly review-only, unsaved, unsent and unscheduled. The alternative selected “Building connections, one game at a time.” and the approved personalization paragraph. A nonexistent contact was blocked. No action-confirmation button appeared. Signed-out API access returns HTTP 401.
+
+Final reads: Ashley contact and original task hashes match their original values. Company hash matches the pre-preview value. Zero messages, zero outreach drafts and unchanged one manual enrichment request. Complete system configuration hash remains `e0f45243ae62ecc41764774254c42189`; restricted controls remain off. No gameplay, server or Host changes. Stripe untouched/simulated.
+
+The controlled corporate introduction path is **Working within this tested scope**. This is not approval to contact Ashley, enable automation, expand enrichment or certify every draft/channel. [Structured live evidence](release-verification.json). The preparation notes below remain historical.
+
+
 
 ## Problem and change
 

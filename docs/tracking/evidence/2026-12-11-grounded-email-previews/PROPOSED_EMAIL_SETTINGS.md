@@ -1,3 +1,5 @@
+> Approved by owner and applied December 11, 2026. See [release verification](release-verification.json). The proposal below is retained as the reviewed specification.
+
 # Proposed email-preview brand settings — not applied
 
 These settings extend the owner-approved Teamtastic wording to review-only email introductions. The existing library is currently tagged for LinkedIn; this release must not silently repurpose that channel approval.
