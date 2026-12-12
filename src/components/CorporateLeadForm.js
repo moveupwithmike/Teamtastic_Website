@@ -6,6 +6,7 @@ import TurnstileWidget from "@/components/TurnstileWidget";
 import { captureLead, createSubmissionId } from "@/lib/lead-client";
 import { track } from "@/lib/analytics";
 import CheckoutButton from "@/components/CheckoutButton";
+import HostLanguageField from "@/components/HostLanguageField";
 
 const initialForm = {
   name: "",
@@ -22,6 +23,7 @@ const initialForm = {
   packageInterest: "",
   phone: "",
   decisionTimeline: "",
+  hostLanguage: "",
 };
 
 export default function CorporateLeadForm({
@@ -218,6 +220,7 @@ export default function CorporateLeadForm({
             </>
           )}
         </select>
+        <HostLanguageField value={form.hostLanguage} onChange={update} className="sm:col-span-2" />
         {holidayQualification && (
           <>
             <label className="text-xs font-semibold text-zinc-300">

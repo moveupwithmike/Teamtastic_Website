@@ -3,7 +3,7 @@ import { handleLeadNotification } from "../functions/notify-new-lead/handler.ts"
 
 const leadId = "11111111-1111-4111-8111-111111111111";
 type Row = Record<string, unknown>;
-type Options = { crmError?: boolean; classificationError?: boolean; prospectClass?: string; held?: boolean; synthetic?: boolean; sendFailure?: boolean; blocked?: boolean };
+type Options = { crmError?: boolean; classificationError?: boolean; prospectClass?: string; held?: boolean; synthetic?: boolean; sendFailure?: boolean; blocked?: boolean; hostLanguage?: string };
 function fixture(options: Options = {}) {
   const rows: Row[] = [
     { id: "customer", lead_id: leadId, notification_type: "customer_confirmation", status: options.held ? "review_required" : "pending", attempts: 0 },
@@ -31,7 +31,7 @@ function fixture(options: Options = {}) {
       function resolve() {
         let data: unknown = null;
         let error: unknown = null;
-        if (table === "leads") data = { id: leadId, email: "owner@example.com", name: "Owner QA", created_at: new Date().toISOString(), context: { synthetic_test: options.synthetic } };
+        if (table === "leads") data = { id: leadId, email: "owner@example.com", name: "Owner QA", created_at: new Date().toISOString(), context: { synthetic_test: options.synthetic, host_language: options.hostLanguage } };
         if (table === "production_record_classification_status") {
           const recordType = filters.find(([k]) => k === "record_type")?.[1];
           data = { classification: recordType === "prospect" ? options.prospectClass || "production" : "production" };
@@ -65,11 +65,13 @@ function fixture(options: Options = {}) {
 
 Deno.test("new inquiry sends both notifications once even under concurrent retries", async () => {
   Deno.env.set("INTERNAL_NOTIFICATION_EMAIL", "owner@example.com");
-  const f = fixture();
+  const f = fixture({ hostLanguage: "es" });
   const responses = await Promise.all([f.run(), f.run()]);
   responses.forEach(r => assertEquals(r.status, 200));
   assertEquals(f.sends.length, 2);
   assertEquals(f.messages.length, 2);
+  const internal = f.sends.find(message => message.messageType === "internal_notification");
+  assertEquals(String(internal?.html).includes("Preferred host language: Spanish"), true);
   assertEquals(f.rows.map(row => row.status), ["sent", "sent"]);
   await f.run();
   assertEquals(f.sends.length, 2);

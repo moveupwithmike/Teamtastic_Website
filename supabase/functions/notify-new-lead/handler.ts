@@ -94,6 +94,7 @@ export async function handleLeadNotification(request: Request, dependencies: Dep
       }).eq("lead_id", leadId).in("status", ["pending", "failed"]), "suppress test notifications");
       return Response.json({ success: true, external_send: false, classification_blocked: true });
     }
+    const hostLanguage = lead.context?.host_language === "es" ? "Spanish" : lead.context?.host_language === "en" ? "English" : null;
     const summary = [
       `Source: ${lead.lead_source}`,
       `Audience: ${lead.audience_type || "corporate"}`,
@@ -109,6 +110,7 @@ export async function handleLeadNotification(request: Request, dependencies: Dep
       `Alternate date: ${lead.alternate_event_date || "Not provided"}`,
       `Time zone: ${lead.event_timezone || "Not provided"}`,
       `Preferred time: ${lead.preferred_time || "Not provided"}`,
+      ...(hostLanguage ? [`Preferred host language: ${hostLanguage}`] : []),
       `Budget: ${lead.budget_range || "Not provided"}`,
       `Package: ${lead.package_interest || "Not provided"}`,
       `Decision timeline: ${lead.decision_timeline || "Not provided"}`,

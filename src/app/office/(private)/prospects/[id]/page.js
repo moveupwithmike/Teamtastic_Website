@@ -4,6 +4,7 @@ import { getOfficeDb } from "@/lib/server/office-auth";
 import { Card, formatDate, formatMoney, inputClass, buttonClass } from "../../../office-ui";
 import { cancelHostedEvent, markEventNoShow } from "@/lib/server/office/deal-events";
 import { computeCancellationPolicy } from "@/lib/cancellation-policy";
+import { HOST_LANGUAGES } from "@/lib/host-languages";
 import AskEddieActions from "./ask-eddie-actions";
 
 function TimelineItem({ date, label, title, detail, tone = "purple" }) {
@@ -58,7 +59,7 @@ export default async function ProspectDetail({ params }) {
   const cancellableDeals = deals.filter((d) => !TERMINAL_DEAL_STAGES.has(d.stage) && paymentsByDeal.get(d.id) > 0);
   const dealNames = new Map(deals.map((deal) => [deal.id, deal.title]));
   const timeline = [
-    ...(leadsResult.data || []).map((x) => ({ date: x.created_at, label: "Lead form", title: `${x.lead_source || "Website"} lead`, detail: [x.team_size && `Team: ${x.team_size}`, x.preferred_event_date && `Date: ${x.preferred_event_date}`, x.alternate_event_date && `Alternate: ${x.alternate_event_date}`, x.event_timezone && `Zone: ${x.event_timezone}`, x.preferred_time && `Time: ${x.preferred_time}`, x.budget_range && `Budget: ${x.budget_range}`, x.package_interest && `Package: ${x.package_interest}`, x.decision_timeline && `Decision: ${x.decision_timeline}`, x.vibe && `Vibe: ${x.vibe}`, x.occasion && `Occasion: ${x.occasion}`, x.recommendation_key && `Recommendation: ${x.recommendation_key}`].filter(Boolean).join(" · "), tone: "blue" })),
+    ...(leadsResult.data || []).map((x) => ({ date: x.created_at, label: "Lead form", title: `${x.lead_source || "Website"} lead`, detail: [Object.hasOwn(HOST_LANGUAGES, x.context?.host_language) && `Host language: ${HOST_LANGUAGES[x.context.host_language]}`, x.team_size && `Team: ${x.team_size}`, x.preferred_event_date && `Date: ${x.preferred_event_date}`, x.alternate_event_date && `Alternate: ${x.alternate_event_date}`, x.event_timezone && `Zone: ${x.event_timezone}`, x.preferred_time && `Time: ${x.preferred_time}`, x.budget_range && `Budget: ${x.budget_range}`, x.package_interest && `Package: ${x.package_interest}`, x.decision_timeline && `Decision: ${x.decision_timeline}`, x.vibe && `Vibe: ${x.vibe}`, x.occasion && `Occasion: ${x.occasion}`, x.recommendation_key && `Recommendation: ${x.recommendation_key}`].filter(Boolean).join(" · "), tone: "blue" })),
     ...(messagesResult.data || []).map((x) => ({ date: x.received_at || x.sent_at || x.created_at, label: x.direction === "inbound" ? `Inbound email${x.classification ? ` — ${x.classification}` : ""}` : `Outbound email — ${x.status}`, title: x.subject || "No subject", detail: x.body_text, tone: x.direction === "inbound" ? "green" : "purple" })),
     ...(bookingsResult.data || []).map((x) => ({ date: x.starts_at, label: `Booking — ${x.status}`, title: `${formatDate(x.starts_at)} call`, detail: x.company, tone: "gold" })),
     ...(tasksResult.data || []).map((x) => ({ date: x.due_at || x.created_at, label: `Task — ${x.status}`, title: x.title, detail: x.description, tone: x.priority === "urgent" ? "red" : "gold" })),

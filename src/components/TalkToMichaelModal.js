@@ -10,6 +10,7 @@ import { track } from "@/lib/analytics";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import { getCorporateConciergeRecs, getFamilyConciergeRecs } from "@/lib/recommendations";
 import CheckoutButton from "@/components/CheckoutButton";
+import HostLanguageField from "@/components/HostLanguageField";
 
 export default function TalkToMichaelModal({ isOpen, onClose, isFamily = false }) {
   const [step, setStep] = useState(1);
@@ -23,6 +24,7 @@ export default function TalkToMichaelModal({ isOpen, onClose, isFamily = false }
     company: "",
     phone: "",
     eventDate: "",
+    hostLanguage: "",
   });
 
   const [loading, setLoading] = useState(false);
@@ -67,6 +69,7 @@ export default function TalkToMichaelModal({ isOpen, onClose, isFamily = false }
         teamSize: answers.groupSize,
         vibe: answers.vibe,
         occasion: answers.eventType,
+        hostLanguage: answers.hostLanguage,
         turnstileToken,
         context: {
           audience_type: isFamily ? "family" : "corporate",
@@ -98,6 +101,7 @@ export default function TalkToMichaelModal({ isOpen, onClose, isFamily = false }
       company: "",
       phone: "",
       eventDate: "",
+      hostLanguage: "",
     });
     setSubmissionId(createSubmissionId());
     setTurnstileToken("");
@@ -413,7 +417,11 @@ export default function TalkToMichaelModal({ isOpen, onClose, isFamily = false }
                           />
                         </div>
 
-                        <TurnstileWidget onToken={handleTurnstileToken} resetKey={turnstileReset} />
+                      <HostLanguageField
+                        value={answers.hostLanguage}
+                        onChange={(e) => setAnswers((prev) => ({ ...prev, hostLanguage: e.target.value }))}
+                      />
+                      <TurnstileWidget onToken={handleTurnstileToken} resetKey={turnstileReset} />
                         {error && <p role="alert" className="text-xs text-rose-400">{error}</p>}
                         <button
                           type="submit"

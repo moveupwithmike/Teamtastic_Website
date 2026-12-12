@@ -82,10 +82,6 @@ const faqs = [
     a: "For December events, book as early as possible. Early-to-mid December dates are limited because live-hosted events depend on emcee availability. A $200 deposit reserves your preferred date while the rest of the details are finalized.",
   },
   {
-    q: "What does the early-bird holiday offer include?",
-    a: "The current early-bird offer includes a free custom company-trivia round and first pick of available December dates. The active booking deadline is shown next to the availability form.",
-  },
-  {
     q: "How long is a Teamtastic virtual holiday party?",
     a: "Most holiday events run 45 to 75 minutes. We can also design a shorter kickoff game or a longer company celebration with multiple rounds.",
   },
@@ -185,7 +181,7 @@ export default async function VirtualHolidayParty({ searchParams }) {
               entryPoint="virtual_holiday_party_inline"
               eyebrow="Holiday availability"
               title="Check December dates"
-              subtitle={`${offer.short} + first pick of December dates`}
+              subtitle={offer.short}
               successTitle="Your holiday party request is saved."
               successBody="Michael will confirm available December dates and the best-fit holiday format. You can lock the date now with a $200 deposit."
               submitLabel="Check holiday availability"
@@ -230,10 +226,10 @@ export default async function VirtualHolidayParty({ searchParams }) {
       <section className="border-y border-white/5 bg-zinc-950/50 py-16">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
-            <span className="text-xs font-black uppercase tracking-[0.2em] text-amber-300">Early-bird advantage</span>
+            <span className="text-xs font-black uppercase tracking-[0.2em] text-amber-300">Holiday availability</span>
             <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-5xl">Book before the rush starts.</h2>
             <p className="mt-4 text-zinc-300">
-              Planning early gives you the best choice of dates. A $200 deposit starts the date-hold process, and {offer.active ? <>teams that book by {offer.deadlineLabel} receive {HOLIDAY_CAMPAIGN.bonus}.</> : <>you can ask about current seasonal customization bonuses.</>}
+              Planning early gives you more choice of dates. A $200 deposit starts the date-hold process. {offer.active && <>Teams that book by {offer.deadlineLabel} receive {HOLIDAY_CAMPAIGN.bonus}.</>}
             </p>
             <Link
               href="#holiday-availability"
