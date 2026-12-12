@@ -96,7 +96,7 @@ export default function Navbar() {
           <div className="flex min-w-0 items-center gap-2 sm:gap-4">
             {!isExperiencesPage && !isFamilyPage && (
               <a
-                href="https://teamtastic.games"
+                href="https://www.teamtastic.games/HostLogin"
                 className="hidden xl:flex whitespace-nowrap text-sm font-medium text-zinc-300 hover:text-white transition-colors items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-white/5"
               >
                 <LogIn className="h-4 w-4 text-purple-400" />
@@ -168,7 +168,7 @@ export default function Navbar() {
           <div className="flex flex-col gap-3">
             {!isFamilyPage && (
               <a
-                href="https://teamtastic.games"
+                href="https://www.teamtastic.games/HostLogin"
                 className="w-full flex h-11 items-center justify-center gap-2 rounded-xl border border-white/10 text-zinc-300 hover:text-white hover:bg-white/5 text-sm font-medium transition-colors"
               >
                 <LogIn className="h-4 w-4 text-purple-400" />

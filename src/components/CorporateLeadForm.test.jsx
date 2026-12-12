@@ -17,9 +17,10 @@ it("submits the native date control even if React has not received its change ev
   input.value = "2026-12-17";
   container.querySelector('input[name="alternateEventDate"]').value = "2026-12-18";
   container.querySelector('select[name="timeZone"]').value = "America/New_York";
+  container.querySelector('select[name="hostLanguage"]').value = "es";
   await act(async () => container.querySelector("form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
   expect(captureLead).toHaveBeenCalledWith(expect.objectContaining({
-    preferredEventDate: "2026-12-17", alternateEventDate: "2026-12-18", timeZone: "America/New_York",
+    preferredEventDate: "2026-12-17", alternateEventDate: "2026-12-18", timeZone: "America/New_York", hostLanguage: "es",
     context: expect.objectContaining({ preferredEventDate: "2026-12-17", alternateEventDate: "2026-12-18" }),
   }));
 });

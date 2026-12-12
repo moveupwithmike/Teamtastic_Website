@@ -7,6 +7,7 @@ import { captureLead, createSubmissionId } from "@/lib/lead-client";
 import { track } from "@/lib/analytics";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import CheckoutButton from "@/components/CheckoutButton";
+import HostLanguageField from "@/components/HostLanguageField";
 import { buildGameHandoffUrl } from "@/lib/game-handoff";
 import Link from "next/link";
 
@@ -64,6 +65,7 @@ export default function GameQuiz() {
     name: "",
     email: "",
     company: "",
+    hostLanguage: "",
   });
   const [estimatorContext, setEstimatorContext] = useState(null);
 
@@ -137,6 +139,7 @@ export default function GameQuiz() {
         teamSize: formData.teamSize,
         vibe: formData.vibe,
         occasion: formData.occasion,
+        hostLanguage: formData.hostLanguage,
         turnstileToken,
         ...(estimatorContext ? { context: {
           estimator_players: estimatorContext.players,
@@ -297,6 +300,10 @@ export default function GameQuiz() {
                         className="w-full bg-zinc-900/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-purple-500 transition-colors"
                       />
                     </div>
+                    <HostLanguageField
+                      value={formData.hostLanguage}
+                      onChange={(e) => setFormData((prev) => ({ ...prev, hostLanguage: e.target.value }))}
+                    />
                     <TurnstileWidget onToken={handleTurnstileToken} resetKey={turnstileReset} />
                     {error && <p role="alert" className="text-sm text-rose-400">{error}</p>}
 
@@ -462,7 +469,7 @@ export default function GameQuiz() {
                       onClick={() => {
                         setStep(0);
                         setCompleted(false);
-                        setFormData({ teamSize: "", vibe: "", occasion: "", name: "", email: "", company: "" });
+                        setFormData({ teamSize: "", vibe: "", occasion: "", name: "", email: "", company: "", hostLanguage: "" });
                         setSubmissionId(createSubmissionId());
                         setTurnstileToken("");
                         setTurnstileReset((value) => value + 1);

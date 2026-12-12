@@ -11,8 +11,8 @@ const homeFaqs = [
   { question: "How many people can participate?", answer: "Tell us your expected group size when requesting a quote so we can confirm a suitable event format and capacity." },
   { question: "Can Teamtastic customize an event?", answer: "Yes. Hosted packages can include company trivia, inside jokes, branded visuals and custom awards. Your quote confirms which options are included." },
   { question: "How much does a live-hosted event cost?", answer: hostedStartingPriceCopy() },
-  { question: "Is there a free way to try it first?", answer: "Yes. The Self-Service Arcade is a free option for up to 10 players, with you running the session. Request a hosted package if you want a professional emcee." },
-  { question: "Can I book a professional live host?", answer: "You can request a Professional Host package with a live emcee, personalization and pre-event coordination. Your quote confirms the package, price and availability." },
+  { question: "Is there a free way to try it first?", answer: "Yes. The Self-Service Arcade has free demos and a game builder, with you running the session. Request a hosted package if you want a professional emcee." },
+  { question: "Can I book a professional live host?", answer: "You can request a Professional Host package with a live emcee, personalization and pre-event coordination. A Spanish-speaking host is available on request. Your quote confirms the package, price and availability." },
 ];
 
 const games = [
@@ -153,39 +153,15 @@ export default function Home() {
         {/* Dynamic Mock Stage Hero */}
         <Hero />
 
-        {/* B2B Stats Banner */}
-        <section className="py-8 bg-zinc-950/60 border-y border-white/5 backdrop-blur-md">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-              <div className="space-y-1">
-                <span className="text-3xl font-extrabold text-white">40k+</span>
-                <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Active Players</p>
-              </div>
-              <div className="space-y-1">
-                <span className="text-3xl font-extrabold text-purple-400">98%</span>
-                <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Engagement Score</p>
-              </div>
-              <div className="space-y-1">
-                <span className="text-3xl font-extrabold text-pink-400">1,200+</span>
-                <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Lobbies Launched</p>
-              </div>
-              <div className="space-y-1">
-                <span className="text-3xl font-extrabold text-amber-400">0</span>
-                <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Downloads Required</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section className="border-b border-white/5 bg-gradient-to-r from-rose-950/40 via-zinc-950 to-amber-950/30 py-12">
           <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-[1fr_auto] lg:px-8">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-300">Q4 holiday parties</p>
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-300">Holiday parties</p>
               <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">
-                December dates book fast. Lock your virtual holiday party early.
+                Plan a live-hosted virtual holiday party.
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-300">
-                Live-hosted holiday trivia, Name That Holiday Tune, Survey Showdown, and custom company year-in-review rounds. Book by September 30 for a free custom company-trivia round.
+                Choose holiday trivia, Name That Holiday Tune, Survey Showdown, or a custom company year-in-review round. Ask about availability for your preferred date.
               </p>
             </div>
             <Link

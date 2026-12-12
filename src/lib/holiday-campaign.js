@@ -24,7 +24,7 @@ export function holidayOfferCopy(now = new Date()) {
   return {
     active: false,
     deadlineLabel: null,
-    short: "Ask about current holiday availability and booking bonuses",
-    reason: "Ask about current holiday availability and seasonal customization bonuses",
+    short: "Ask about availability for your preferred date",
+    reason: "Confirm host availability and customization options for your date",
   };
 }

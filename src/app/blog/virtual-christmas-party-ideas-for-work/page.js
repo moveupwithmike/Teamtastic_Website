@@ -100,7 +100,7 @@ export default function VirtualChristmasPartyIdeasForWork() {
           <section className="glassmorphism rounded-2xl p-8 border border-amber-500/20 bg-amber-500/5 mb-14">
             <h2 className="text-2xl font-extrabold text-white mb-3">Want the Hosted Version?</h2>
             <p className="text-zinc-400 mb-6">
-              Teamtastic runs live-hosted virtual holiday parties with custom trivia, music rounds, Survey Showdown, and a real emcee. Book by September 30 for a free custom company-trivia round.
+              Teamtastic runs live-hosted virtual holiday parties with custom trivia, music rounds, and Survey Showdown. Check availability for your preferred date.
             </p>
             <Link href="/virtual-holiday-party" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 transition-all">
               Plan My Virtual Holiday Party <ArrowRight className="h-4 w-4" />

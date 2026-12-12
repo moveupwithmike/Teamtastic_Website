@@ -17,23 +17,22 @@ import {
 import Link from "next/link";
 import { track } from "@/lib/analytics";
 import { HOSTED_PRICING } from "@/lib/pricing";
+import { SPANISH_HOST_COPY } from "@/lib/host-languages";
 
 const tiers = [
   {
     name: "Self-Service Arcade",
     price: "$0",
     unit: "free",
-    blurb: "Small teams (≤ 10), one-off test sessions.",
+    blurb: "Try a demo or build your own game.",
     features: [
-      "Full access to 5+ quick-start games",
-      "Up to 10 players per lobby",
+      "Free game demos and a custom game builder",
       "Browser-based play (no downloads)",
       "Self-hosted (you run the show)",
-      "Instant launch from any device",
       "Basic scoring and web game boards"
     ],
-    cta: "Launch Free Lobby",
-    href: "https://teamtastic.games",
+    cta: "Browse Free Games",
+    href: "https://www.teamtastic.games/free-games",
     highlight: false,
     gradient: "from-zinc-900 to-zinc-950 border-white/5",
     buttonStyle: "bg-white/5 hover:bg-white/10 text-white border border-white/10",
@@ -45,7 +44,7 @@ const tiers = [
     blurb: "Companies running regular events (monthly) or team socials.",
     features: [
       "Professional MC host (100% live-hosted)",
-      "Full catalog of 50+ games & templates",
+      SPANISH_HOST_COPY,
       "Live scoreboards, music & virtual confetti",
       "Custom brand themes, colors & company logos",
       "Custom tailored questions & inside jokes",
@@ -62,7 +61,7 @@ const tiers = [
     name: "VIP Hosted Event",
     price: "Custom",
     unit: "quote",
-    blurb: "Large corporate events 50–500+ players.",
+    blurb: "Large corporate events with capacity confirmed in your quote.",
     features: [
       "Senior Master Emcee (Founder level option)",
       "Dedicated white-glove event planner",
@@ -209,7 +208,7 @@ export default function Pricing() {
                 </div>
                 <div className="flex items-center gap-2 text-sm text-zinc-400">
                   <Check className="h-4 w-4 text-emerald-400" />
-                  12 to 300+ Players
+                  {SPANISH_HOST_COPY}
                 </div>
               </div>
             </div>
@@ -240,20 +239,7 @@ export default function Pricing() {
 
                 <hr className="border-white/5" />
 
-                <div className="grid grid-cols-3 gap-3 text-center">
-                  <div className="p-2 bg-white/5 rounded-xl border border-white/5">
-                    <div className="text-xl font-bold text-white">4.9/5</div>
-                    <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Avg CSAT</div>
-                  </div>
-                  <div className="p-2 bg-white/5 rounded-xl border border-white/5">
-                    <div className="text-xl font-bold text-white">12-300</div>
-                    <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Players</div>
-                  </div>
-                  <div className="p-2 bg-white/5 rounded-xl border border-white/5">
-                    <div className="text-xl font-bold text-white">60-90m</div>
-                    <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Runtime</div>
-                  </div>
-                </div>
+                <p className="text-sm text-zinc-300">Most hosted events run 60 to 90 minutes.</p>
               </div>
             </div>
           </div>

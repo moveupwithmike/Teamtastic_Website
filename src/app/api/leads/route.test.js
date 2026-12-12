@@ -69,10 +69,25 @@ describe("lead capture", () => {
     const supabase = createSupabaseAdminMock({ tables: { leads: { data: null, error: null } } });
     getSupabaseAdmin.mockReturnValue(supabase);
     expect((await postLead(leadPayload({ context: {
-      synthetic_test: true, external_send: false, certification_id: "spoof", entry_point: "quiz",
+      synthetic_test: true, external_send: false, certification_id: "spoof", entry_point: "quiz", host_language: "forged",
     } }))).status).toBe(200);
     const query = supabase.from.mock.results.map(result => result.value).find(builder => builder.insert.mock.calls.length);
     expect(query.insert.mock.calls[0][0].context).toEqual({ entry_point: "quiz", entry_page: null, entry_referrer: null });
+  });
+
+  it("stores the validated host language on an Events planner inquiry", async () => {
+    const db = createSupabaseAdminMock({ tables: { leads: { data: null, error: null } } });
+    getSupabaseAdmin.mockReturnValue(db);
+    expect((await postLead(leadPayload({ hostLanguage: "es", context: { host_language: "en" } }))).status).toBe(200);
+    const inserted = db.from.mock.results.map(result => result.value).find(query => query.insert.mock.calls.length);
+    expect(inserted.insert.mock.calls[0][0].context).toMatchObject({ host_language: "es" });
+  });
+
+  it("rejects unsupported host languages before persistence", async () => {
+    const response = await postLead(leadPayload({ hostLanguage: "fr" }));
+    expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({ code: "INVALID_HOST_LANGUAGE" });
+    expect(getSupabaseAdmin).not.toHaveBeenCalled();
   });
 
   it("rejects a payload with a source not in the allowed list", async () => {
@@ -142,6 +157,20 @@ describe("lead capture", () => {
     expect(await response.json()).toMatchObject({success:true,submissionId:VALID_SUBMISSION_ID});
     const inserted=db.from.mock.results.map(result=>result.value).find(query=>query.insert.mock.calls.length).insert.mock.calls[0][0];
     expect(inserted).toMatchObject({lead_source:"event_closing_referral",preferred_event_date:"2030-12-17",status:"new"});
+  });
+
+  it("saves a Spanish host request received from the Games site", async () => {
+    const db = createSupabaseAdminMock({ tables: { leads: { data: null, error: null } } });
+    getSupabaseAdmin.mockReturnValue(db);
+    const { POST: marketingPost } = await import("../marketing-intake/route.js");
+    const response = await marketingPost(new Request("https://www.teamtastic.events/api/marketing-intake", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://www.teamtastic.games" },
+      body: JSON.stringify(leadPayload({ source: "free_games_live_host", hostLanguage: "es" })),
+    }));
+    expect(response.status).toBe(200);
+    const inserted = db.from.mock.results.map(result => result.value).find(query => query.insert.mock.calls.length);
+    expect(inserted.insert.mock.calls[0][0]).toMatchObject({ lead_source: "free_games_live_host", context: { host_language: "es" } });
   });
 
   it("persists a new lead, fires the analytics event, and returns its recommendation", async () => {

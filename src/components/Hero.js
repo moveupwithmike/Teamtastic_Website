@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { SPANISH_HOST_COPY } from "@/lib/host-languages";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Mic, MicOff, Video, MonitorUp, Smile, PhoneOff, Settings } from "lucide-react";
@@ -464,7 +465,7 @@ export default function Hero() {
               <Sparkles className="h-5 w-5 text-amber-300 animate-pulse" />
               Book an Event
             </Link>
-            <a href="https://teamtastic.games"
+            <a href="https://www.teamtastic.games/free-games"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-zinc-200 border border-white/10 hover:border-white/25 bg-white/5 hover:bg-white/10 hover:text-white transition-all duration-300 hover:-translate-y-1">
               Try a Free Game
             </a>
@@ -472,6 +473,9 @@ export default function Hero() {
           <p className="text-xs font-semibold text-zinc-300">
             Live-hosted events from $35/person · $350 minimum · Reserve with a $200 deposit
           </p>
+          <Link href="/#quiz" className="text-sm font-semibold text-purple-300 underline underline-offset-4 hover:text-white">
+            {SPANISH_HOST_COPY}
+          </Link>
 
         </div>
       </div>

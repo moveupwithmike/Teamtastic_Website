@@ -6,6 +6,7 @@ import { captureServerEvent } from "@/lib/server/posthog";
 import { hashKey, rateLimited } from "@/lib/server/rate-limit";
 import { verifyTurnstile } from "@/lib/server/turnstile";
 import { clean } from "@/lib/server/validation";
+import { HOST_LANGUAGES } from "@/lib/host-languages";
 
 const SOURCES = new Set([
   "discover_free_game", "discover_live_host", "free_games_live_host", "live_host_enquiry",
@@ -66,6 +67,10 @@ export async function POST(request) {
   if (!/^[0-9a-f-]{36}$/i.test(submissionId) || !SOURCES.has(source) || !name || !validEmail(email)) {
     return response(400, "VALIDATION_ERROR", "Please check your name, email, and form details.");
   }
+  const hostLanguage = body.hostLanguage ?? "";
+  if (hostLanguage !== "" && (typeof hostLanguage !== "string" || !Object.hasOwn(HOST_LANGUAGES, hostLanguage))) {
+    return response(400, "INVALID_HOST_LANGUAGE", "Please choose an available host language or no preference.");
+  }
   const rateKey = hashKey(ip, email);
   if (rateLimited(rateKey)) {
     return response(429, "RATE_LIMITED", "Too many attempts. Please wait a few minutes and retry.", true);
@@ -101,6 +106,7 @@ export async function POST(request) {
     "external_send",
     "external_notifications",
     "cleanup_disposition",
+    "host_language",
   ]);
   const row = {
     submission_id: submissionId,
@@ -126,6 +132,7 @@ export async function POST(request) {
     utm_term: clean(body.utm?.term, 200) || null,
     context: {
       ...Object.fromEntries(Object.entries(callerContext).filter(([key]) => !protectedContextKeys.has(key))),
+      ...(hostLanguage ? { host_language: hostLanguage } : {}),
       entry_page: clean(body.entryPage, 1000) || null,
       entry_referrer: clean(body.entryReferrer, 1000) || null,
     },
