@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-12",
+  "state": "Tested; release and live acceptance pending",
+  "root_cause": "General sales snapshot filters to production records; saved Ashley is research_seed and was absent from model context. Absence from the snapshot was incorrectly treated as absence from all saved records.",
+  "fix": "Deterministic read-only saved-contact lookup before the model, separately labelled research vs production; bounded literal name or exact ID matching; no provider call, write, action token or promotion.",
+  "tests": {
+    "old_code_regression": "fails as expected",
+    "focused": 77,
+    "full": 1122,
+    "files": 127,
+    "types": "standard and strict pass",
+    "lint": "zero errors; one existing image warning",
+    "isolated_build": "pass"
+  },
+  "source_sha256": {
+    "src/lib/server/office/eddie-contact-lookup.js": "55c7d93f65a7b4bc6bf0612a30a7ca5223ec847875f156619ffa6029f5362625",
+    "src/lib/server/office/eddie-contact-lookup.test.js": "18d3dbb92f2ce49fb84525bc124059c8298d462ee4611022ab3d79bca56bd74a",
+    "src/lib/server/office/eddie.js": "eda34c8d7d2f098639e554661a376354f4ee4f665e5dbf879918a089d640ede9",
+    "src/lib/server/office/eddie.test.js": "f55b5cbfd0207f06e5dd13e42567281cc9c6b5029f2df9d0aa0eaa41d5243a2d"
+  },
+  "limits": "Explicit name/ID lookup phrases only; ambiguous/incomplete lookup requests require exact ID. General model questions still use bounded customer context and now explicitly must not infer nonexistence. Does not certify arbitrary prose or provider discovery.",
+  "pending": [
+    "Merge and publish tested Website fix",
+    "Verify named Ashley lookup live",
+    "Confirm original contact/task/config hashes unchanged"
+  ],
+  "restrictions": "Enrichment, outbound, social, Reddit and ad writes off; Stripe untouched/simulated; gameplay, game server and host dashboard untouched. No database changes."
+}
