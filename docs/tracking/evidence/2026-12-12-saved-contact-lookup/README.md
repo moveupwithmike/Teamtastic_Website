@@ -1,5 +1,7 @@
 # Saved-contact lookup — December 12, 2026
 
+**Published and live verified in PR #44.** Public Website deployment `dpl_FXawDAKdWTCJc4EVaqatJrEfbXB3` is Ready at main `ecf8ad5`. First-name and full-name requests both find Ashley correctly. [Live results](release-verification.json) and [transcript](live-transcript.md). Ashley contact/company/task and all operating controls remain unchanged.
+
 ## Problem
 
 Ashley exists as a research_seed contact. Eddy's general snapshot includes only production contacts, so a normal question could receive the incorrect answer that she did not exist. The old-code regression reproduces this failure. The prior draft-only path could resolve Ashley separately, explaining why drafting worked while ordinary questions failed.
@@ -18,4 +20,4 @@ Recognized phrases include “Find Ashley”, “Can you find Ashley in the cont
 
 ## Release and boundaries
 
-Publication/live verification pending in this preparation record. No database migration or configuration change is needed. Rollback is the prior Website revision. Ashley contact and review task must remain unchanged; no task completion is authorized. Enrichment, outbound, social, Reddit and ad writes remain off. Stripe untouched/simulated. Gameplay, server and host dashboard untouched.
+Publication and live verification completed. The earlier preparation checks remain dated evidence. No database migration or configuration change is needed. Rollback is the prior Website revision. Ashley contact and review task must remain unchanged; no task completion is authorized. Enrichment, outbound, social, Reddit and ad writes remain off. Stripe untouched/simulated. Gameplay, server and host dashboard untouched.

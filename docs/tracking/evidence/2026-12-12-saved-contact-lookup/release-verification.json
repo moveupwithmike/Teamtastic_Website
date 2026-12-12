@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-12",
+  "state": "Published and live verified",
+  "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/44",
+  "source_commit": "b80e646",
+  "merge_commit": "ecf8ad5bd88a90687d4b257fc84c011b132f4156",
+  "deployment": {
+    "id": "dpl_FXawDAKdWTCJc4EVaqatJrEfbXB3",
+    "state": "READY",
+    "public_domain_matches": true,
+    "git_sha_verified_in_deployment_metadata": true
+  },
+  "tests": {
+    "full": 1122,
+    "files": 127,
+    "focused": 77,
+    "types": "standard/strict pass",
+    "lint": "zero errors; existing warning",
+    "isolated_and_hosted_build": "pass",
+    "pr_checks": "all pass after failed-only external tslib retry",
+    "main_ci_run": 48976396034,
+    "main_ci": "all jobs passed after failed-only external setup/download retry; lock and integrity checks unchanged"
+  },
+  "browser": {
+    "first_name": "Can you find Ashley in the contact sales system?",
+    "full_name": "Tell me about Ashley Kelly",
+    "both_results": "Found Ashley Kelly; Research contact separate from customers and sales totals; saved role, CloudFit Software, 280 company-wide employees, fit60 and exact Office path",
+    "confirmation_actions": 0,
+    "provider_calls": 0,
+    "mutations": 0,
+    "limits": "Explicit saved-person lookup phrases only. No independent employment verification or arbitrary chat guarantees."
+  },
+  "readback": {
+    "contact_hash": "5b7182f7997858751aa77f34c9fc2dc6",
+    "company_hash": "3d614eca395d3772ebaf4574ac08e624",
+    "task_hash": "f5b30ccb6643deb42fd1a0114983fcf0",
+    "config_hash": "e0f45243ae62ecc41764774254c42189",
+    "original_hashes_unchanged": true,
+    "classification": "research_seed",
+    "task_status": "open",
+    "messages": 0,
+    "outreach_drafts": 0,
+    "manual_enrichment_requests": 1
+  },
+  "restrictions": "All restricted controls unchanged/off. Stripe untouched/simulated. Gameplay/server/host dashboard untouched. No migration, promotion or outreach approval."
+}
