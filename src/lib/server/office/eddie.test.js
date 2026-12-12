@@ -59,6 +59,28 @@ function modelResponse(input) {
 }
 
 describe("Eddie conversation", () => {
+  it("never forwards the CloudFit culture invention or model actions for a chat-only email preview", async () => {
+    const db = createSupabaseAdminMock({ tables: baseTables() });
+    const fetchImpl = vi.fn(() => modelResponse({ answer: "Subject: Hello\n\nHi Ashley,\nI came across CloudFit's focus on building strong team culture.", action_type: "create_task", title: "Unrequested task" }));
+    const { askEddie } = await import("./eddie");
+    const result = await askEddie({ db, user: USER, messages: [{ role: "user", content: "Draft a short email for human review only for Ashley (prospect ID 6ce9661d-db77-4b4a-992e-7fe2af8d6a9f). Show it in chat only; do not save or send." }], fetchImpl });
+    expect(result.message).not.toContain("building strong team culture");
+    expect(result.pendingAction).toBeNull();expect(fetchImpl).not.toHaveBeenCalled();
+  });
+  it("holds an unstructured generated email even when the model misclassifies it as another action", async () => {
+    const db = createSupabaseAdminMock({ tables: baseTables() });
+    const fetchImpl = vi.fn(() => modelResponse({ answer: "Subject: Hello\nHi Ashley,\nCloudFit prioritizes remote culture.", action_type: "create_task", title: "Unrequested task" }));
+    const { askEddie } = await import("./eddie");
+    const result = await askEddie({ db, user: USER, messages: [{ role: "user", content: "What needs attention?" }], fetchImpl });
+    expect(result.message).not.toContain("prioritizes remote culture");expect(result.pendingAction).toBeNull();expect(result.message).toContain("approved brand library");
+  });
+  it("keeps explicitly requested saved-message display available without treating it as new generated copy", async () => {
+    const db = createSupabaseAdminMock({ tables: baseTables() });
+    const fetchImpl = vi.fn(() => modelResponse({ answer: "Subject: Existing reply\nHi Jordan,\nThanks for your message.", action_type: "none" }));
+    const { askEddie } = await import("./eddie");
+    const result = await askEddie({ db, user: USER, messages: [{ role: "user", content: "Show the saved email reply." }], fetchImpl });
+    expect(result.message).toContain("Subject: Existing reply");expect(result.pendingAction).toBeNull();expect(fetchImpl).toHaveBeenCalledOnce();
+  });
   it("keeps normal Office questions available before the enrichment migration is published", async () => {
     const db = createSupabaseAdminMock({ tables: baseTables({ manual_apollo_enrichments: { data: null, error: { code: "42P01" } } }) });
     const fetchImpl = vi.fn((_url, _options) => modelResponse({ answer: "Your existing Office data is available.", action_type: "none" }));

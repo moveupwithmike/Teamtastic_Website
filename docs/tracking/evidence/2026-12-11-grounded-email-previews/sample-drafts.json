@@ -1,0 +1,230 @@
+{
+  "scope": "Offline previews using saved identity and proposed, unapplied email settings; no live draft generation or model/provider call",
+  "samples": [
+    {
+      "request": "Draft a short introduction email for Ashley (prospect ID 6ce9661d-db77-4b4a-992e-7fe2af8d6a9f). Show it in chat only; do not save or send.",
+      "subject": "Teamtastic for CloudFit Software",
+      "body": "Hi Ashley,\n\nBring your team together for an experience they'll be talking about long after the game is over.\n\nMore than games. An experience.\n\nPlay. Connect. Celebrate!\n\nTeamtastic",
+      "prospect_id": "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f",
+      "company_id": "a348d333-1def-4954-b31d-501ea94b406e",
+      "voice_sources": [
+        {
+          "id": "a37956e2-79b9-4971-84e2-a31ce368dc20",
+          "label": "Primary opening line"
+        },
+        {
+          "id": "c19b49b6-a87c-4fa4-9e1c-fd520ff6dbed",
+          "label": "Primary positioning"
+        },
+        {
+          "id": "143878c0-9d94-489e-9d29-c3b0726558ef",
+          "label": "Official tagline"
+        },
+        {
+          "id": "dbf6c869-f3c0-4817-a4f3-b68b1cdabd2f",
+          "label": "Marketing guardrails"
+        },
+        {
+          "id": "proposed-email-guideline",
+          "label": "Office email preview guidance"
+        },
+        {
+          "id": "bae31f98-c6f2-42c1-a718-ad29475662dd",
+          "label": "Host confirmation"
+        },
+        {
+          "id": "92019324-5b96-45dc-8921-f1e47fc157f0",
+          "label": "Brand voice"
+        },
+        {
+          "id": "66923333-b292-4d34-8a16-4131a7f79157",
+          "label": "Experience-led personality"
+        },
+        {
+          "id": "336ae3a8-9156-4320-a327-fa1efaad885e",
+          "label": "Contextual hook selection"
+        },
+        {
+          "id": "b70f8fd5-2228-4ece-9ddb-9903883f1833",
+          "label": "Human approval"
+        },
+        {
+          "id": "577e5a3f-fd03-4acc-a440-9f83c55035fb",
+          "label": "LinkedIn company-page guidance"
+        },
+        {
+          "id": "99a59ce6-471d-4a9f-9591-2951d651d45a",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "fb2710e7-f63a-4d6b-a6da-f5102f9a557f",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "4f8875f0-bd97-493b-a74a-f1d702f8ecf4",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "25c80322-9bd3-496f-a81b-c2de9b90c838",
+          "label": "Claims requiring evidence"
+        }
+      ],
+      "facts": {
+        "full_name": "Ashley Kelly",
+        "company_name": "CloudFit Software"
+      },
+      "source": "Saved identity fields; no independent company research",
+      "human_review_required": true
+    },
+    {
+      "request": "Another alternative please.",
+      "subject": "Teamtastic for CloudFit Software",
+      "body": "Hi Ashley,\n\nTurn your next team event into the highlight of the workweek.\n\nMore than games. An experience.\n\nPlay. Connect. Celebrate!\n\nTeamtastic",
+      "prospect_id": "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f",
+      "company_id": "a348d333-1def-4954-b31d-501ea94b406e",
+      "voice_sources": [
+        {
+          "id": "9045eca6-8601-43e9-a1eb-a5ecee040856",
+          "label": "Rotating hook 5"
+        },
+        {
+          "id": "c19b49b6-a87c-4fa4-9e1c-fd520ff6dbed",
+          "label": "Primary positioning"
+        },
+        {
+          "id": "143878c0-9d94-489e-9d29-c3b0726558ef",
+          "label": "Official tagline"
+        },
+        {
+          "id": "dbf6c869-f3c0-4817-a4f3-b68b1cdabd2f",
+          "label": "Marketing guardrails"
+        },
+        {
+          "id": "proposed-email-guideline",
+          "label": "Office email preview guidance"
+        },
+        {
+          "id": "bae31f98-c6f2-42c1-a718-ad29475662dd",
+          "label": "Host confirmation"
+        },
+        {
+          "id": "92019324-5b96-45dc-8921-f1e47fc157f0",
+          "label": "Brand voice"
+        },
+        {
+          "id": "66923333-b292-4d34-8a16-4131a7f79157",
+          "label": "Experience-led personality"
+        },
+        {
+          "id": "336ae3a8-9156-4320-a327-fa1efaad885e",
+          "label": "Contextual hook selection"
+        },
+        {
+          "id": "b70f8fd5-2228-4ece-9ddb-9903883f1833",
+          "label": "Human approval"
+        },
+        {
+          "id": "577e5a3f-fd03-4acc-a440-9f83c55035fb",
+          "label": "LinkedIn company-page guidance"
+        },
+        {
+          "id": "99a59ce6-471d-4a9f-9591-2951d651d45a",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "fb2710e7-f63a-4d6b-a6da-f5102f9a557f",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "4f8875f0-bd97-493b-a74a-f1d702f8ecf4",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "25c80322-9bd3-496f-a81b-c2de9b90c838",
+          "label": "Claims requiring evidence"
+        }
+      ],
+      "facts": {
+        "full_name": "Ashley Kelly",
+        "company_name": "CloudFit Software"
+      },
+      "source": "Saved identity fields; no independent company research",
+      "human_review_required": true
+    },
+    {
+      "request": "Another alternative, with personalization information.",
+      "subject": "Teamtastic for CloudFit Software",
+      "body": "Hi Ashley,\n\nMore than games. An experience.\n\nMake it your own! Teamtastic experiences can be personalized with company trivia, inside jokes, branded visuals and custom awards. Available customization options will be outlined in your event quote.\n\nPlay. Connect. Celebrate!\n\nTeamtastic",
+      "prospect_id": "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f",
+      "company_id": "a348d333-1def-4954-b31d-501ea94b406e",
+      "voice_sources": [
+        {
+          "id": "4cb6b1c0-0649-4ff4-83b4-1ddb066b29fc",
+          "label": "Rotating hook 1"
+        },
+        {
+          "id": "548d5dd5-9a25-47f8-9287-a1cc48411ca2",
+          "label": "Personalization"
+        },
+        {
+          "id": "143878c0-9d94-489e-9d29-c3b0726558ef",
+          "label": "Official tagline"
+        },
+        {
+          "id": "dbf6c869-f3c0-4817-a4f3-b68b1cdabd2f",
+          "label": "Marketing guardrails"
+        },
+        {
+          "id": "proposed-email-guideline",
+          "label": "Office email preview guidance"
+        },
+        {
+          "id": "bae31f98-c6f2-42c1-a718-ad29475662dd",
+          "label": "Host confirmation"
+        },
+        {
+          "id": "92019324-5b96-45dc-8921-f1e47fc157f0",
+          "label": "Brand voice"
+        },
+        {
+          "id": "66923333-b292-4d34-8a16-4131a7f79157",
+          "label": "Experience-led personality"
+        },
+        {
+          "id": "336ae3a8-9156-4320-a327-fa1efaad885e",
+          "label": "Contextual hook selection"
+        },
+        {
+          "id": "b70f8fd5-2228-4ece-9ddb-9903883f1833",
+          "label": "Human approval"
+        },
+        {
+          "id": "577e5a3f-fd03-4acc-a440-9f83c55035fb",
+          "label": "LinkedIn company-page guidance"
+        },
+        {
+          "id": "99a59ce6-471d-4a9f-9591-2951d651d45a",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "fb2710e7-f63a-4d6b-a6da-f5102f9a557f",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "4f8875f0-bd97-493b-a74a-f1d702f8ecf4",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "25c80322-9bd3-496f-a81b-c2de9b90c838",
+          "label": "Claims requiring evidence"
+        }
+      ],
+      "facts": {
+        "full_name": "Ashley Kelly",
+        "company_name": "CloudFit Software"
+      },
+      "source": "Saved identity fields; no independent company research",
+      "human_review_required": true
+    }
+  ]
+}
