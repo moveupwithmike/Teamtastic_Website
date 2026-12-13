@@ -1,6 +1,6 @@
 # Preview routing fix — December 13, 2026
 
-**Fixed and tested locally. Not pushed, merged or deployed. Live behavior remains the earlier version pending owner publication approval.**
+**Published in [PR #51](https://github.com/moveupwithmike/Teamtastic_Website/pull/51) and verified live at runtime cf09d278.** Original preparation logs below remain historical.
 
 The owner-acceptance test found that “Preview a corporate introduction email for Alina Pakhucha at Valor Software…” missed the guarded email path. Eddy fell through to generic model context and incorrectly claimed her saved email was unavailable. Equivalent “Draft…” requests worked.
 
@@ -18,6 +18,8 @@ The surrounding guards recognize the same word: Preview a saved/existing email r
 
 Fresh before/after live reads show identical Alina/Ngoc/Ashley contact, company and task hashes; all3 tasks open. Complete system configuration hash is identical and restricted controls remain off. No live enquiry, enrichment, outreach, social/Reddit/ad write, Stripe, gameplay/server/Host change occurred.
 
-## Remaining step
+## Live release verification
 
-After owner publication approval: publish only this Website fix/evidence package and verify Preview-leading requests and alternatives in the live Office without saving/sending or completing any task. Current preparation does not certify live fixed behavior or owner suitability/content acceptance.
+Both Alina/Valor and Ngoc/Anju passed the original Preview-leading request and subsequent personalization alternative in signed-in production Office. Correct saved names/companies and approved brand wording appeared with the human-review/no-save/no-send notice; the earlier missing-email claim did not recur. No Confirm action buttons. [Observed wording](live-transcript.md) and [release/safety proof](release-verification.json).
+
+PR and main CI passed; Production deployment matches runtime cf09d278. Before/after all3 contacts/companies/tasks and complete system configuration hashes are identical. All3 tasks remain open; messages/outreach drafts stay0 and enrichment request count stays4. No provider or setting changes. Owner suitability/content approval remains the next step; this release does not complete tasks or approve outreach.
