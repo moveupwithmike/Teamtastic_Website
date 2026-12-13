@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-13",
+  "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/49",
+  "owner_authorized_main_merge": true,
+  "scope": "Tested Apollo safeguard, regression tests, proposal/beta evidence and module status only",
+  "live_readback": {
+    "batch": {
+      "active": false,
+      "max_credits": 3
+    },
+    "migration": "20261213155258",
+    "manual_off": true,
+    "ashley_task": {
+      "hash": "f5b30ccb6643deb42fd1a0114983fcf0",
+      "status": "open"
+    },
+    "request_count": 4,
+    "ashley_company": "3d614eca395d3772ebaf4574ac08e624",
+    "ashley_contact": "5b7182f7997858751aa77f34c9fc2dc6",
+    "function_hashes": {
+      "manual_apollo_batch_allows": "21d91575866ca0960e175f10c36180dd",
+      "queue_manual_apollo_enrichment": "7d1373b3a357f2a17f14b0f893d37df2"
+    },
+    "verified_batch_credits": 3,
+    "restricted_controls_off": true
+  },
+  "installed_functions_match_committed_source": true,
+  "focused_tests": {
+    "office": 12,
+    "worker": 16
+  },
+  "prior_database_rollback_checks": 23,
+  "shared_checkout": "Unrelated dirty terms/marketing checkout preserved; main reconciled in isolated clean checkout. Final Git SHA/CI outcome reported after merge.",
+  "no_new_provider_or_payment_operations": true
+}

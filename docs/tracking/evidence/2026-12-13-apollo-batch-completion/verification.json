@@ -1,0 +1,270 @@
+{
+  "date": "2026-12-13",
+  "scope": "Owner-approved three exact Apollo contacts; original max1 each/max3 total. No retries or substitutes.",
+  "batch_id": "43c30a22-08d1-41be-b40d-cdc7317c60d8",
+  "migration": {
+    "name": "scoped_manual_apollo_batch_budget",
+    "version": "20261213155258"
+  },
+  "batch_closed": true,
+  "requests": [
+    {
+      "result": {
+        "id": "74b1bdc4-f521-48a5-a484-a0f33a331e59",
+        "score": {
+          "score": 60,
+          "scored": true,
+          "reasons": [
+            {
+              "points": 35,
+              "component": "company_fit"
+            },
+            {
+              "points": 25,
+              "component": "role_fit"
+            },
+            {
+              "points": 0,
+              "component": "signal_fit",
+              "strongest_signal": 0
+            },
+            {
+              "points": 0,
+              "component": "intent_fit"
+            }
+          ],
+          "role_fit": 25,
+          "intent_fit": 0,
+          "signal_fit": 0,
+          "company_fit": 35,
+          "scoring_version": "phase3-v1",
+          "qualification_threshold": 50
+        },
+        "status": "completed",
+        "matched": true,
+        "company_id": "1a049fc3-b5eb-4aac-9438-19be75cc02e2",
+        "prospect_id": "ee9926cf-e344-47c8-bde7-fcc5d9dca75e",
+        "send_enabled": false,
+        "research_only": true,
+        "actual_credits": null,
+        "review_task_id": "cd2794ed-b9e2-490c-9e1b-2c9da5287ceb",
+        "billing_verified": false,
+        "needs_human_review": true,
+        "maximum_reserved_credits": 1
+      },
+      "status": "completed",
+      "sequence": 1,
+      "request_id": "74b1bdc4-f521-48a5-a484-a0f33a331e59",
+      "attempted_at": "2026-12-13T11:59:20.187403+00:00",
+      "candidate_id": "684a6887-d5be-4aa5-9f52-45fd1385f5ca",
+      "completed_at": "2026-12-13T11:59:20.874926+00:00",
+      "billing_evidence": "Signed-in Apollo ledger rechecked December 13: 6:59 AM API enrichment 1 credit, cumulative used 2 including earlier Ashley. Alina request 74b1bdc4-f521-48a5-a484-a0f33a331e59.",
+      "verified_credits": 1
+    },
+    {
+      "result": {
+        "id": "b35d5c3e-848d-45df-9454-33b6e14c3e72",
+        "score": {
+          "score": 50,
+          "scored": true,
+          "reasons": [
+            {
+              "points": 35,
+              "component": "company_fit"
+            },
+            {
+              "points": 15,
+              "component": "role_fit"
+            },
+            {
+              "points": 0,
+              "component": "signal_fit",
+              "strongest_signal": 0
+            },
+            {
+              "points": 0,
+              "component": "intent_fit"
+            }
+          ],
+          "role_fit": 15,
+          "intent_fit": 0,
+          "signal_fit": 0,
+          "company_fit": 35,
+          "scoring_version": "phase3-v1",
+          "qualification_threshold": 50
+        },
+        "status": "completed",
+        "matched": true,
+        "company_id": "867ca66e-ef31-4a97-b201-911ccd6fcf7b",
+        "prospect_id": "599f825f-f762-452d-a858-1b10f2da5780",
+        "send_enabled": false,
+        "research_only": true,
+        "actual_credits": null,
+        "review_task_id": "fb12248c-f8d3-4a88-8d42-5008d4ef06f0",
+        "billing_verified": false,
+        "needs_human_review": true,
+        "maximum_reserved_credits": 1
+      },
+      "status": "completed",
+      "sequence": 2,
+      "request_id": "b35d5c3e-848d-45df-9454-33b6e14c3e72",
+      "attempted_at": "2026-12-13T15:53:46.098263+00:00",
+      "candidate_id": "6672317d-ccc5-48d2-b63b-9315bde6775f",
+      "completed_at": "2026-12-13T15:53:46.801196+00:00",
+      "billing_evidence": "Signed-in Apollo account ledger after only Ngoc lookup: December13 API enrichment total rose 1 to 2; cumulative used 2 to 3 including Ashley; available2498 to2497. Confirms incremental1 credit.",
+      "verified_credits": 1
+    },
+    {
+      "result": {
+        "id": "47a95608-f76f-42e8-afca-653b408a6693",
+        "score": null,
+        "status": "no_match",
+        "matched": false,
+        "company_id": null,
+        "prospect_id": null,
+        "send_enabled": false,
+        "research_only": true,
+        "actual_credits": null,
+        "review_task_id": null,
+        "billing_verified": false,
+        "needs_human_review": true,
+        "maximum_reserved_credits": 1
+      },
+      "status": "no_match",
+      "sequence": 3,
+      "request_id": "47a95608-f76f-42e8-afca-653b408a6693",
+      "attempted_at": "2026-12-13T15:54:37.818308+00:00",
+      "candidate_id": "1c34d01f-03c0-4b0d-b865-7442e5358816",
+      "completed_at": "2026-12-13T15:54:38.315282+00:00",
+      "billing_evidence": "Signed-in Apollo ledger refreshed after only Steph lookup: December13 API enrichment rose2 to3; cumulative billing-cycle used3 to4 including earlier Ashley1. Incremental Steph cost1. All3 batch credits verified.",
+      "verified_credits": 1
+    }
+  ],
+  "ngoc_capture": {
+    "name": "Ngoc Tang",
+    "role": "Head of People",
+    "score": 50,
+    "tasks": [
+      {
+        "id": "fb12248c-f8d3-4a88-8d42-5008d4ef06f0",
+        "source": "manual_apollo_enrichment",
+        "status": "open",
+        "assigned_to": "michael"
+      }
+    ],
+    "domain": "anjusoftware.com",
+    "company": "Anju Software",
+    "messages": 0,
+    "employees": 140,
+    "email_status": "verified",
+    "email_present": true,
+    "classification": "research_seed",
+    "outreach_drafts": 0,
+    "score_history_rows": 1
+  },
+  "steph_saved_response": {
+    "name": "Steph Liderman",
+    "role": "Head of People",
+    "company": "Contexto Investments",
+    "country": "Argentina",
+    "task_created": false,
+    "score_created": false,
+    "employee_count": "14",
+    "contact_created": false
+  },
+  "billing": {
+    "source": "Signed-in Apollo usage history, reloaded between lookups",
+    "before_this_batch_available": 2499,
+    "after_alina_available": 2498,
+    "after_ngoc_available": 2497,
+    "dec13_aggregate_after_alina": 1,
+    "dec13_aggregate_after_ngoc": 2,
+    "dec13_aggregate_after_steph": 3,
+    "cumulative_cycle_after_steph": 4,
+    "prior_ashley_credit": 1,
+    "approved_batch_actual_total": 3,
+    "note": "Apollo aggregates API charges for a day under first timestamp6:59AM. Sequential deltas prove each new lookup1 credit. Cycle total4 includes the older Ashley test and does not mean this batch spent4. Worker API billing null/false retained; verified_credits are independent ledger attestations."
+  },
+  "checks": {
+    "configuration_values_restored": true,
+    "ashley_contact_unchanged": true,
+    "ashley_company_unchanged": true,
+    "ashley_task_unchanged": true,
+    "batch_closed": true,
+    "total_verified_credits": 3,
+    "zero_qa_rows": true
+  },
+  "installed": {
+    "queue_matches_tested_source": true,
+    "permissions": {
+      "anon_helper": false,
+      "client_helper": false,
+      "server_helper": true,
+      "anon_batch_read": false,
+      "client_member_write": false
+    },
+    "steph_response": {
+      "name": "Steph Liderman",
+      "role": "Head of People",
+      "company": "Contexto Investments",
+      "country": "Argentina",
+      "task_created": false,
+      "score_created": false,
+      "employee_count": "14",
+      "contact_created": false
+    }
+  },
+  "security": {
+    "before": {
+      "total": 818,
+      "warning": 615,
+      "error": 0
+    },
+    "after": {
+      "total": 820,
+      "warning": 615,
+      "error": 0
+    },
+    "new_info": "Two intentional RLS-enabled tables with no client access policies; anon/authenticated table privileges revoked. Backend-only service-role access. Warning/error counts unchanged."
+  },
+  "tests": {
+    "database_rollback_checks": 23,
+    "office_approval_tests": 12,
+    "worker_tests": 16,
+    "rollback_data_retained": 0,
+    "live_provider_calls_this_turn": 2,
+    "alina_provider_calls_prior_turn": 1
+  },
+  "preserved": {
+    "ashley_contact_hash": "5b7182f7997858751aa77f34c9fc2dc6",
+    "ashley_company_hash": "3d614eca395d3772ebaf4574ac08e624",
+    "ashley_task_hash": "f5b30ccb6643deb42fd1a0114983fcf0",
+    "configuration_values_restored": true,
+    "restricted_controls": {
+      "outbound_mode": "off",
+      "prospecting_enabled": false,
+      "social_master_enabled": false,
+      "meta_ads_write_enabled": false,
+      "phase3_scoring_enabled": false,
+      "google_ads_write_enabled": false,
+      "phase3_enrichment_enabled": false,
+      "advertising_master_enabled": false,
+      "manual_apollo_enrichment_enabled": false,
+      "manual_apollo_enrichment_credit_cost": null,
+      "manual_apollo_enrichment_rate_verified_at": null,
+      "organic_reddit_commercial_approval_confirmed": false
+    },
+    "stripe": "Untouched/simulated",
+    "gameplay_server_host": "Untouched"
+  },
+  "final_counts": {
+    "messages": 0,
+    "manual_off": true,
+    "batch_closed": true,
+    "open_reviews": 2,
+    "score_history": 2,
+    "outreach_drafts": 0,
+    "captured_contacts": 2,
+    "steph_company_rows": 0
+  }
+}
