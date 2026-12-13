@@ -471,11 +471,11 @@ export default function Hero() {
               Try a Free Game
             </a>
           </div>
-          <Link href={STARTER_GAME_SHOW.path} className="text-sm font-semibold text-purple-200 underline underline-offset-4 hover:text-white">
-            Live Game Show · ${STARTER_GAME_SHOW.price} per group · Up to {STARTER_GAME_SHOW.maxPlayers} players
-          </Link>
           <Link href="/#quiz" className="text-sm font-semibold text-purple-300 underline underline-offset-4 hover:text-white">
             {SPANISH_HOST_COPY}
+          </Link>
+          <Link href={STARTER_GAME_SHOW.path} className="text-sm font-semibold text-purple-200 underline underline-offset-4 hover:text-white">
+            Live Game Show · ${STARTER_GAME_SHOW.price} per group · Up to {STARTER_GAME_SHOW.maxPlayers} players
           </Link>
 
         </div>
