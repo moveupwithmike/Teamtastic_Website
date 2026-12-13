@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { SPANISH_HOST_COPY } from "@/lib/host-languages";
+import { STARTER_GAME_SHOW } from "@/lib/pricing";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Mic, MicOff, Video, MonitorUp, Smile, PhoneOff, Settings } from "lucide-react";
@@ -470,9 +471,9 @@ export default function Hero() {
               Try a Free Game
             </a>
           </div>
-          <p className="text-xs font-semibold text-zinc-300">
-            Live-hosted events from $35/person · $350 minimum · Reserve with a $200 deposit
-          </p>
+          <Link href={STARTER_GAME_SHOW.path} className="text-sm font-semibold text-purple-200 underline underline-offset-4 hover:text-white">
+            Live Game Show · ${STARTER_GAME_SHOW.price} per group · Up to {STARTER_GAME_SHOW.maxPlayers} players
+          </Link>
           <Link href="/#quiz" className="text-sm font-semibold text-purple-300 underline underline-offset-4 hover:text-white">
             {SPANISH_HOST_COPY}
           </Link>

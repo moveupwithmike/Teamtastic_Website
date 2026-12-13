@@ -6,7 +6,20 @@ export const HOSTED_PRICING = {
   deposit: 200,
 };
 
+export const STARTER_GAME_SHOW = {
+  name: "Teamtastic Game Show",
+  path: "/game-show",
+  packageInterest: "starter-game-show",
+  price: 249,
+  minutes: 60,
+  maxPlayers: 15,
+};
+
 export function hostedStartingPriceCopy() {
-  return `Live-hosted Teamtastic events start at $${HOSTED_PRICING.corePerPerson} per person, with a $${HOSTED_PRICING.minimum} minimum for groups up to ${HOSTED_PRICING.minimumGroupSize}.`;
+  return `Custom live-hosted Teamtastic events start at $${HOSTED_PRICING.corePerPerson} per person, with a $${HOSTED_PRICING.minimum} minimum for groups up to ${HOSTED_PRICING.minimumGroupSize}.`;
+}
+
+export function starterGameShowSummary() {
+  return `$${STARTER_GAME_SHOW.price} per group · ${STARTER_GAME_SHOW.minutes} minutes · Up to ${STARTER_GAME_SHOW.maxPlayers} players`;
 }
 

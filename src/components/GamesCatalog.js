@@ -8,15 +8,16 @@ import {
   Music, Puzzle, Flame
 } from "lucide-react";
 import Link from "next/link";
+import StarterGameShowCard from "@/components/StarterGameShowCard";
 
 // Mapping category slugs to display titles & HSL colors
-const categories = [
-  { id: "all", label: "All Games", icon: Gamepad2, color: "text-purple-400 border-purple-500/30 bg-purple-500/10" },
-  { id: "high-energy", label: "High Energy", icon: Flame, color: "text-orange-400 border-orange-500/30 bg-orange-500/10" },
-  { id: "competitive", label: "Competitive", icon: Zap, color: "text-red-400 border-red-500/30 bg-red-500/10" },
-  { id: "creative", label: "Creative", icon: Sparkles, color: "text-pink-400 border-pink-500/30 bg-pink-500/10" },
-  { id: "collaborative", label: "Collaborative", icon: Puzzle, color: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10" },
-  { id: "chill", label: "Chill", icon: Music, color: "text-cyan-400 border-cyan-500/30 bg-cyan-500/10" }
+const collections = [
+  { id: "all", label: "All games", icon: Gamepad2 },
+  { id: "trivia", label: "Trivia & game shows", icon: Zap },
+  { id: "media", label: "Music, movies & visual clues", icon: Music },
+  { id: "puzzles", label: "Word, logic & memory", icon: Puzzle },
+  { id: "creative", label: "Creative & social", icon: Sparkles },
+  { id: "other", label: "Other activities", icon: Users },
 ];
 
 const categoryStyles = {
@@ -48,17 +49,16 @@ const categoryStyles = {
 };
 
 export default function GamesCatalog() {
-  const [activeCategory, setActiveCategory] = useState("all");
+  const [activeCollection, setActiveCollection] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [randomGame, setRandomGame] = useState(null);
 
-  // Filter games based on category and search query
-  const filteredGames = gamesData.filter(g => {
-    const matchesCategory = activeCategory === "all" || g.category === activeCategory;
-    const matchesSearch = g.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                          g.tagline.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                          (g.vibe && g.vibe.toLowerCase().includes(searchQuery.toLowerCase()));
-    return matchesCategory && matchesSearch;
+  const query = searchQuery.trim().toLowerCase().replace(/[‘’]/g, "'");
+  const filteredGames = gamesData.filter(game => {
+    const collection = game.collection ?? "other";
+    const searchable = [game.title, game.tagline, game.vibe, game.category, ...(game.aliases ?? [])]
+      .join(" ").toLowerCase().replace(/[‘’]/g, "'");
+    return (activeCollection === "all" || collection === activeCollection) && searchable.includes(query);
   });
 
   const pickRandomGame = () => {
@@ -80,30 +80,32 @@ export default function GamesCatalog() {
             <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl text-white">
               Explore Our{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-amber-400">
-                50+ Team Games
+                Team Games
               </span>
             </h1>
             <p className="text-zinc-400 max-w-xl mx-auto text-base leading-relaxed">
-              Find the perfect virtual icebreaker, logic challenge, or high-energy buzz-in event. Zero downloads required. Playable instantly in any web browser.
+              Explore trivia, buzzer rounds, and collaborative challenges. Browse the library for a hosted event or try a free browser demo.
             </p>
 
             {/* Quick stats grid */}
             <div className="flex flex-wrap justify-center gap-6 pt-4 text-xs font-semibold text-zinc-500 uppercase tracking-widest">
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/5">
                 <Gamepad2 className="h-4 w-4 text-purple-400" />
-                <span>{gamesData.length} Custom Modules</span>
+                <span>{gamesData.length} Games &amp; Activities</span>
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/5">
                 <Users className="h-4 w-4 text-emerald-400" />
-                <span>Unlimited Players</span>
+                <span>Remote &amp; Hybrid Teams</span>
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/5">
                 <Clock className="h-4 w-4 text-orange-400" />
-                <span>15 - 60 Min Sessions</span>
+                <span>Live-Hosted Shows</span>
               </div>
             </div>
           </div>
         </section>
+
+        <StarterGameShowCard />
 
         {/* Catalog Control & Filtering Panel */}
         <section className="py-12 border-b border-white/5 bg-zinc-950/40">
@@ -111,14 +113,16 @@ export default function GamesCatalog() {
             <div className="flex flex-col lg:flex-row gap-6 justify-between items-center">
 
               {/* Category tabs */}
-              <div className="flex flex-wrap gap-2.5 justify-center lg:justify-start">
-                {categories.map((c) => {
+              <div role="group" aria-label="Game categories" className="flex flex-wrap gap-2.5 justify-center lg:justify-start">
+                {collections.map((c) => {
                   const Icon = c.icon;
-                  const isActive = activeCategory === c.id;
+                  const isActive = activeCollection === c.id;
                   return (
                     <button
                       key={c.id}
-                      onClick={() => setActiveCategory(c.id)}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => setActiveCollection(c.id)}
                       className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider border transition-all ${
                         isActive
                           ? "bg-white/10 text-white border-white/20 shadow-lg"
@@ -128,7 +132,7 @@ export default function GamesCatalog() {
                       <Icon className="h-4 w-4" />
                       <span>{c.label}</span>
                       <span className="text-[10px] opacity-60">
-                        ({c.id === "all" ? gamesData.length : gamesData.filter(g => g.category === c.id).length})
+                        ({c.id === "all" ? gamesData.length : gamesData.filter(g => (g.collection ?? "other") === c.id).length})
                       </span>
                     </button>
                   );
@@ -141,9 +145,10 @@ export default function GamesCatalog() {
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
                   <input
                     type="text"
+                    aria-label="Search games"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search by title, vibe, category..."
+                    placeholder="Search games"
                     className="w-full pl-11 pr-4 py-3 rounded-2xl text-sm font-semibold bg-white/5 border border-white/5 focus:border-purple-500/40 focus:ring-1 focus:ring-purple-500/40 outline-none text-white transition-all placeholder:text-zinc-500"
                   />
                 </div>
@@ -176,8 +181,8 @@ export default function GamesCatalog() {
                   <p className="text-zinc-400 text-sm max-w-xl">{randomGame.tagline}</p>
 
                   <div className="flex flex-wrap justify-center md:justify-start gap-4 text-xs text-zinc-300">
-                    <span>👥 {randomGame.players} Players</span>
-                    <span>⏱️ {randomGame.time}</span>
+                    {randomGame.players && <span>👥 {randomGame.players} Players</span>}
+                    {randomGame.time && <span>⏱️ {randomGame.time}</span>}
                     <span>🎯 {randomGame.skill}</span>
                   </div>
                 </div>
@@ -213,7 +218,7 @@ export default function GamesCatalog() {
                   Try adjusting your search query or selecting a different category tab.
                 </p>
                 <button
-                  onClick={() => { setActiveCategory("all"); setSearchQuery(""); }}
+                  onClick={() => { setActiveCollection("all"); setSearchQuery(""); }}
                   className="px-6 py-2.5 rounded-xl border border-purple-500/20 bg-purple-500/10 text-purple-300 hover:text-white transition-all text-xs font-bold"
                 >
                   Reset Filters
@@ -242,21 +247,26 @@ export default function GamesCatalog() {
                           {g.title}
                         </h3>
 
-                        <p className="text-xs text-zinc-400 leading-relaxed min-h-[50px] line-clamp-3">
+                        <p className="text-xs text-zinc-400 leading-relaxed min-h-[50px]">
                           {g.tagline}
                         </p>
                       </div>
 
                       <div className="mt-8 pt-5 border-t border-white/5 flex items-center justify-between">
                         <div className="flex gap-4">
-                          <div className="text-left">
-                            <span className="text-[9px] uppercase font-bold tracking-widest text-zinc-500 block">Players</span>
-                            <span className="text-[10px] font-semibold text-zinc-300">{g.players}</span>
-                          </div>
-                          <div className="text-left">
-                            <span className="text-[9px] uppercase font-bold tracking-widest text-zinc-500 block">Duration</span>
-                            <span className="text-[10px] font-semibold text-zinc-300">{g.time}</span>
-                          </div>
+                          {g.players && (
+                            <div className="text-left">
+                              <span className="text-[9px] uppercase font-bold tracking-widest text-zinc-500 block">Players</span>
+                              <span className="text-[10px] font-semibold text-zinc-300">{g.players}</span>
+                            </div>
+                          )}
+                          {g.time && (
+                            <div className="text-left">
+                              <span className="text-[9px] uppercase font-bold tracking-widest text-zinc-500 block">Duration</span>
+                              <span className="text-[10px] font-semibold text-zinc-300">{g.time}</span>
+                            </div>
+                          )}
+                          {g.hostedOnly && <span className="text-xs text-zinc-400">Live-hosted</span>}
                         </div>
 
                         <Link

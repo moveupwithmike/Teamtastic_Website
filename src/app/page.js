@@ -4,13 +4,13 @@ import SoloDemo from "@/components/SoloDemo";
 import Pricing from "@/components/Pricing";
 import { Gamepad2, Sparkles, Users, ArrowRight, Zap, Target, Music } from "lucide-react";
 import Link from "next/link";
-import { HOSTED_PRICING, hostedStartingPriceCopy } from "@/lib/pricing";
+import { HOSTED_PRICING, STARTER_GAME_SHOW, hostedStartingPriceCopy, starterGameShowSummary } from "@/lib/pricing";
 
 const homeFaqs = [
   { question: "Do players need to download anything?", answer: "No. Teamtastic runs in a web browser and works alongside Zoom, Microsoft Teams, Google Meet, or Webex." },
   { question: "How many people can participate?", answer: "Tell us your expected group size when requesting a quote so we can confirm a suitable event format and capacity." },
   { question: "Can Teamtastic customize an event?", answer: "Yes. Hosted packages can include company trivia, inside jokes, branded visuals and custom awards. Your quote confirms which options are included." },
-  { question: "How much does a live-hosted event cost?", answer: hostedStartingPriceCopy() },
+  { question: "How much does a live-hosted event cost?", answer: `The ${STARTER_GAME_SHOW.name} costs $${STARTER_GAME_SHOW.price} per group for up to ${STARTER_GAME_SHOW.maxPlayers} players. ${hostedStartingPriceCopy()}` },
   { question: "Is there a free way to try it first?", answer: "Yes. The Self-Service Arcade has free demos and a game builder, with you running the session. Request a hosted package if you want a professional emcee." },
   { question: "Can I book a professional live host?", answer: "You can request a Professional Host package with a live emcee, personalization and pre-event coordination. A Spanish-speaking host is available on request. Your quote confirms the package, price and availability." },
 ];
@@ -124,7 +124,10 @@ export default function Home() {
       serviceType: "Live-hosted virtual team building events",
       provider: { "@type": "Organization", name: "Teamtastic", url: "https://teamtastic.events" },
       areaServed: "Worldwide",
-      offers: { "@type": "Offer", price: String(HOSTED_PRICING.corePerPerson), priceCurrency: "USD", description: hostedStartingPriceCopy() },
+      offers: [
+        { "@type": "Offer", name: STARTER_GAME_SHOW.name, price: String(STARTER_GAME_SHOW.price), priceCurrency: "USD", url: `https://teamtastic.events${STARTER_GAME_SHOW.path}`, description: starterGameShowSummary() },
+        { "@type": "Offer", name: "Custom hosted event", price: String(HOSTED_PRICING.corePerPerson), priceCurrency: "USD", description: hostedStartingPriceCopy() },
+      ],
       review: {
         "@type": "Review",
         author: { "@type": "Person", name: "Leah McCord" },

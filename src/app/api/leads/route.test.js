@@ -95,6 +95,37 @@ describe("lead capture", () => {
     expect(response.status).toBe(400);
   });
 
+  it("saves a Starter Game Show inquiry with the requested date and exact headcount", async () => {
+    const db = createSupabaseAdminMock({ tables: { leads: { data: null, error: null } } });
+    getSupabaseAdmin.mockReturnValue(db);
+    const response = await postLead(leadPayload({
+      source: "virtual_team_building_money_page",
+      packageInterest: "starter-game-show",
+      teamSize: "15",
+      preferredEventDate: "2026-12-17",
+    }));
+    expect(response.status).toBe(200);
+    const insert = db.from.mock.results.map(result => result.value).find(query => query.insert.mock.calls.length);
+    expect(insert.insert.mock.calls[0][0]).toMatchObject({
+      package_interest: "starter-game-show",
+      team_size: "15",
+      preferred_event_date: "2026-12-17",
+    });
+  });
+
+  it.each([{ teamSize: "16" }, { teamSize: "1.5" }, { preferredEventDate: "" }])("rejects ineligible Starter Game Show details %j", async overrides => {
+    const response = await postLead(leadPayload({
+      source: "virtual_team_building_money_page",
+      packageInterest: "starter-game-show",
+      teamSize: "15",
+      preferredEventDate: "2026-12-17",
+      ...overrides,
+    }));
+    expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({ code: "INVALID_STARTER_GAME_SHOW" });
+    expect(getSupabaseAdmin).not.toHaveBeenCalled();
+  });
+
   it("rejects when bot verification fails", async () => {
     const response = await postLead(leadPayload({ turnstileToken: "not-the-bypass-token" }));
     expect(response.status).toBe(400);

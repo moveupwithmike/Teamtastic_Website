@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle, Users, Zap, Award, ChevronDown } from "lucide-react";
 import CorporateLeadForm from "@/components/CorporateLeadForm";
+import StarterGameShowCard from "@/components/StarterGameShowCard";
 
 export const metadata = {
   alternates: {
@@ -159,11 +160,13 @@ export default function VirtualTeamBuilding() {
         </div>
       </section>
 
+      <StarterGameShowCard />
+
       {/* Inline lead capture */}
       <section id="get-quote" className="py-16 md:py-24 bg-zinc-950/60 border-b border-white/5">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="space-y-5">
-            <span className="text-xs font-black uppercase tracking-[0.2em] text-brand-pink">Hosted events</span>
+            <span className="text-xs font-black uppercase tracking-[0.2em] text-brand-pink">Custom hosted events</span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white">Get availability and pricing for your team</h2>
             <p className="text-zinc-400 leading-relaxed">
               Tell us your team size and occasion. Michael will reply within one business day with open dates and the game show format that fits your group best.
@@ -171,7 +174,7 @@ export default function VirtualTeamBuilding() {
             <ul className="space-y-3">
               {[
                 "Live Master Emcee runs the whole event",
-                "Custom trivia about your company included",
+                "Company trivia and branded rounds available",
                 "Works inside Zoom, Teams, Meet, or Webex",
                 "$35 per person · $350 minimum · $200 reserves your date",
               ].map((f) => (

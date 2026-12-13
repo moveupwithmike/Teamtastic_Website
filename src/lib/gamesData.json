@@ -57,8 +57,7 @@
     "id": "survey-showdown",
     "slug": "survey-showdown",
     "title": "Survey Showdown",
-    "tagline": "Team vs. team guess-the-top-answer show.",
-    "description": "Team vs. team guess-the-top-answer show. Host-led survey rounds. Strikes, steals & reveals. Brandable big board",
+    "tagline": "Guess the most popular survey responses and reveal them on the answer board. The standalone version is called Survey Says in the app.",
     "category": "competitive",
     "heroColor": "#dc2626",
     "players": "10 - 250+",
@@ -74,18 +73,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Face-off buzzer round",
-        "desc": "Face-off buzzer round"
+        "title": "Hear the survey question"
       },
       {
         "step": "2",
-        "title": "Team play & steals",
-        "desc": "Team play & steals"
+        "title": "Guess a popular response"
       },
       {
         "step": "3",
-        "title": "Grand reveal & awards",
-        "desc": "Grand reveal & awards"
+        "title": "Reveal the answers on the board"
       }
     ],
     "testimonials": [
@@ -105,7 +101,11 @@
         "a": "Yes! We can create custom surveys based on your industry or company culture."
       }
     ],
-    "isOriginal": true
+    "isOriginal": true,
+    "aliases": [
+      "Survey Says"
+    ],
+    "collection": "trivia"
   },
   {
     "id": "pitch-perfect",
@@ -327,8 +327,7 @@
     "id": "jeopardy",
     "slug": "jeopardy",
     "title": "Jeopardy",
-    "tagline": "Classic quiz game with categories and points.",
-    "description": "A polished category-and-points quiz show for teams that love classic trivia strategy. Players choose topics, weigh risk against reward, and race to control the board before the final wager.",
+    "tagline": "Pick a category and point value from the board, then solve the clue. Also runs as a standalone event.",
     "category": "competitive",
     "heroColor": "#3B82F6",
     "players": "4 - 120",
@@ -344,18 +343,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Choose a category and point value",
-        "desc": "Choose a category and point value"
+        "title": "Choose a category"
       },
       {
         "step": "2",
-        "title": "Answer before another team steals",
-        "desc": "Answer before another team steals"
+        "title": "Pick a point value"
       },
       {
         "step": "3",
-        "title": "Make a final wager and reveal the winner",
-        "desc": "Make a final wager and reveal the winner"
+        "title": "Solve the clue"
       }
     ],
     "testimonials": [
@@ -375,14 +371,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "trivia"
   },
   {
     "id": "focus_frenzy",
     "slug": "focus-frenzy",
     "title": "Focus Frenzy",
-    "tagline": "Test your attention to detail.",
-    "description": "A fast visual challenge where tiny details make all the difference. Teams scan images, spot changes, and stay sharp through quick rounds that reward careful observation.",
+    "tagline": "Spot the odd tile, catch what changed between images, or recall details from a grid you just saw.",
     "category": "collaborative",
     "heroColor": "#10B981",
     "players": "6 - 150",
@@ -398,18 +394,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Study the visual prompt",
-        "desc": "Study the visual prompt"
+        "title": "Study the tiles, images, or grid"
       },
       {
         "step": "2",
-        "title": "Spot the hidden detail or difference",
-        "desc": "Spot the hidden detail or difference"
+        "title": "Look for the difference or recall a detail"
       },
       {
         "step": "3",
-        "title": "Lock answers before the timer expires",
-        "desc": "Lock answers before the timer expires"
+        "title": "Submit your answer"
       }
     ],
     "testimonials": [
@@ -429,14 +422,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "media"
   },
   {
     "id": "game_masters",
     "slug": "game-masters",
     "title": "Game Masters",
-    "tagline": "Prove your gaming knowledge.",
-    "description": "A playful trivia battle built around video game culture, arcade references, and controller-era nostalgia. It works especially well for tech teams, gamer groups, and anyone who enjoys a little friendly bragging.",
+    "tagline": "Identify familiar games from pictures and clues.",
     "category": "competitive",
     "heroColor": "#EF4444",
     "players": "6 - 150",
@@ -452,18 +445,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Pick a gaming category",
-        "desc": "Pick a gaming category"
+        "title": "Look at the picture"
       },
       {
         "step": "2",
-        "title": "Answer trivia and identify references",
-        "desc": "Answer trivia and identify references"
+        "title": "Think through the clues"
       },
       {
         "step": "3",
-        "title": "Stack points across bonus rounds",
-        "desc": "Stack points across bonus rounds"
+        "title": "Name the game"
       }
     ],
     "testimonials": [
@@ -483,14 +473,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "trivia"
   },
   {
     "id": "mystery_box",
     "slug": "mystery-box",
     "title": "Mystery Box",
-    "tagline": "What is inside the box?",
-    "description": "A curiosity-driven guessing game where clues reveal what is hidden inside the box. Each round builds suspense as teams decide when they know enough to submit a confident answer.",
+    "tagline": "Use a series of clues to figure out what’s hidden in the box.",
     "category": "collaborative",
     "heroColor": "#6366F1",
     "players": "6 - 180",
@@ -506,18 +496,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Open the first clue",
-        "desc": "Open the first clue"
+        "title": "Open the first clue"
       },
       {
         "step": "2",
-        "title": "Discuss guesses with your team",
-        "desc": "Discuss guesses with your team"
+        "title": "Compare the clues as they’re revealed"
       },
       {
         "step": "3",
-        "title": "Submit before the final reveal",
-        "desc": "Submit before the final reveal"
+        "title": "Guess what’s inside"
       }
     ],
     "testimonials": [
@@ -537,14 +524,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "puzzles"
   },
   {
     "id": "think_fast",
     "slug": "think-fast",
     "title": "Think Fast",
-    "tagline": "Answer quickly to win.",
-    "description": "A rapid-response game for groups that want instant energy. Questions come quickly, points move fast, and the leaderboard can flip in a single round.",
+    "tagline": "Take the spotlight and answer rapid-fire prompts under time pressure.",
     "category": "high-energy",
     "heroColor": "#F59E0B",
     "players": "8 - 200",
@@ -560,18 +547,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Read the prompt quickly",
-        "desc": "Read the prompt quickly"
+        "title": "Take the spotlight"
       },
       {
         "step": "2",
-        "title": "Buzz in or submit your answer",
-        "desc": "Buzz in or submit your answer"
+        "title": "Read or listen to the prompt"
       },
       {
         "step": "3",
-        "title": "Watch speed bonuses shift the standings",
-        "desc": "Watch speed bonuses shift the standings"
+        "title": "Answer before time runs out"
       }
     ],
     "testimonials": [
@@ -591,14 +575,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "trivia"
   },
   {
     "id": "concentration",
     "slug": "concentration",
     "title": "Concentration",
-    "tagline": "Classic memory matching game.",
-    "description": "A memory-matching game that turns simple cards into a team communication challenge. Players track positions, remember patterns, and help each other make smarter matches.",
+    "tagline": "Flip hidden cards, remember their positions, and find the matching pairs.",
     "category": "chill",
     "heroColor": "#3B82F6",
     "players": "4 - 100",
@@ -614,18 +598,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Reveal two tiles",
-        "desc": "Reveal two tiles"
+        "title": "Flip hidden cards"
       },
       {
         "step": "2",
-        "title": "Remember what appeared where",
-        "desc": "Remember what appeared where"
+        "title": "Remember their positions"
       },
       {
         "step": "3",
-        "title": "Clear the board with the most matches",
-        "desc": "Clear the board with the most matches"
+        "title": "Find the matching pairs"
       }
     ],
     "testimonials": [
@@ -645,14 +626,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "puzzles"
   },
   {
     "id": "match_it_up",
     "slug": "match-it-up",
     "title": "Match It Up",
-    "tagline": "Match related items.",
-    "description": "A connection-making game where teams pair related items under pressure. It is easy to learn, surprisingly strategic, and great for custom company or industry content.",
+    "tagline": "Connect related items across two columns to make as many correct pairs as you can.",
     "category": "collaborative",
     "heroColor": "#10B981",
     "players": "6 - 150",
@@ -668,18 +649,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Review the item bank",
-        "desc": "Review the item bank"
+        "title": "Review both columns"
       },
       {
         "step": "2",
-        "title": "Pair each clue with its match",
-        "desc": "Pair each clue with its match"
+        "title": "Connect related items"
       },
       {
         "step": "3",
-        "title": "Confirm the set before time runs out",
-        "desc": "Confirm the set before time runs out"
+        "title": "Make as many correct pairs as you can"
       }
     ],
     "testimonials": [
@@ -699,41 +677,37 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "puzzles"
   },
   {
     "id": "last_key_standing",
     "slug": "last-key-standing",
     "title": "Last Key Standing",
-    "tagline": "Survival trivia.",
-    "description": "A survival trivia format where every answer matters. Players stay alive by choosing correctly, while suspense builds as the field narrows toward one final champion.",
+    "tagline": "Race to type the displayed words accurately. The slowest finishers are eliminated as the field narrows.",
     "category": "competitive",
     "heroColor": "#F59E0B",
     "players": "8 - 200",
     "time": "20 - 35 min",
     "vibe": "Challenging & Competitive",
-    "skill": "General Knowledge",
+    "skill": "Typing speed and accuracy",
     "badge": "Pure Battle",
     "includes": [
-      "No-download mobile controllers",
-      "Live spectator scoreboard",
-      "Custom question pack options"
+      "Browser-based play",
+      "Live scoreboard"
     ],
     "howToPlay": [
       {
         "step": "1",
-        "title": "Answer each elimination question",
-        "desc": "Answer each elimination question"
+        "title": "Read the displayed words"
       },
       {
         "step": "2",
-        "title": "Stay in the game with correct picks",
-        "desc": "Stay in the game with correct picks"
+        "title": "Type and submit them accurately"
       },
       {
         "step": "3",
-        "title": "Outlast the room in the final round",
-        "desc": "Outlast the room in the final round"
+        "title": "Keep pace as the field narrows"
       }
     ],
     "testimonials": [
@@ -753,20 +727,163 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "puzzles"
+  },
+  {
+    "id": "lock_it_in",
+    "category": "competitive",
+    "heroColor": "#14B8A6",
+    "vibe": "Fast-paced",
+    "skill": "Spatial reasoning",
+    "badge": "Jigsaw race",
+    "hostedOnly": true,
+    "slug": "lock-it-in",
+    "title": "Lock It In",
+    "tagline": "Race to assemble a jigsaw. The first finish kicks off a final countdown for everyone else.",
+    "collection": "puzzles",
+    "howToPlay": [
+      {
+        "step": "1",
+        "title": "Start assembling the puzzle"
+      },
+      {
+        "step": "2",
+        "title": "Finish first to start the countdown"
+      },
+      {
+        "step": "3",
+        "title": "Complete the puzzle before time runs out"
+      }
+    ]
+  },
+  {
+    "id": "buzz_showdown",
+    "slug": "buzz-showdown",
+    "title": "Buzz Showdown",
+    "tagline": "Listen to the host’s question and buzz in first for the chance to answer.",
+    "category": "high-energy",
+    "heroColor": "#F59E0B",
+    "vibe": "Fast-paced",
+    "skill": "Quick recall",
+    "badge": "Buzzer round",
+    "hostedOnly": true,
+    "aliases": [
+      "Buzz In",
+      "Buzzer"
+    ],
+    "collection": "trivia",
+    "howToPlay": [
+      {
+        "step": "1",
+        "title": "Hear the question"
+      },
+      {
+        "step": "2",
+        "title": "Hit the buzzer"
+      },
+      {
+        "step": "3",
+        "title": "Give your answer"
+      }
+    ]
+  },
+  {
+    "id": "five_challenge",
+    "slug": "escape-room",
+    "title": "Escape Room – Five Challenges",
+    "tagline": "Solve five puzzles, collect their codes, and combine them to unlock the escape before time runs out.",
+    "category": "collaborative",
+    "heroColor": "#10B981",
+    "vibe": "Collaborative",
+    "skill": "Problem solving",
+    "badge": "Puzzle challenge",
+    "hostedOnly": true,
+    "aliases": [
+      "Five Challenges",
+      "Virtual Escape Room"
+    ],
+    "collection": "puzzles",
+    "howToPlay": [
+      {
+        "step": "1",
+        "title": "Explore the five challenges in any order"
+      },
+      {
+        "step": "2",
+        "title": "Collect a two-digit code from each puzzle"
+      },
+      {
+        "step": "3",
+        "title": "Submit the combined code in challenge order"
+      }
+    ]
+  },
+  {
+    "id": "collaborative_puzzle",
+    "slug": "collaborative-crossword",
+    "title": "Collaborative Crossword",
+    "tagline": "Work together to solve clues and fill a shared crossword grid.",
+    "category": "collaborative",
+    "heroColor": "#14B8A6",
+    "vibe": "Collaborative",
+    "skill": "Wordplay",
+    "badge": "Word puzzle",
+    "hostedOnly": true,
+    "collection": "puzzles",
+    "howToPlay": [
+      {
+        "step": "1",
+        "title": "Read the clues"
+      },
+      {
+        "step": "2",
+        "title": "Share ideas and check crossing letters"
+      },
+      {
+        "step": "3",
+        "title": "Fill the grid together"
+      }
+    ]
+  },
+  {
+    "id": "lip_sync_battle",
+    "slug": "lip-sync-battle",
+    "title": "Lip Sync Battle",
+    "tagline": "Take the virtual stage and lip-sync to a song while the audience votes for its favorite performance.",
+    "category": "creative",
+    "heroColor": "#EC4899",
+    "vibe": "Playful",
+    "skill": "Performance",
+    "badge": "Music challenge",
+    "hostedOnly": true,
+    "collection": "creative",
+    "howToPlay": [
+      {
+        "step": "1",
+        "title": "Take the virtual stage"
+      },
+      {
+        "step": "2",
+        "title": "Lip-sync to the song"
+      },
+      {
+        "step": "3",
+        "title": "Vote for a favorite performance"
+      }
+    ]
   },
   {
     "id": "what_the_meme",
     "slug": "what-the-meme",
-    "title": "What The Meme",
-    "tagline": "Caption the meme.",
-    "description": "A caption contest that turns workplace humor into a live voting game. Teams write their funniest responses, then the room votes to decide whose joke lands best.",
+    "title": "What the Meme",
+    "tagline": "Find the GIF that best fits a funny prompt, then vote for your favorite submissions.",
     "category": "creative",
     "heroColor": "#EC4899",
     "players": "8 - 250",
     "time": "20 - 45 min",
     "vibe": "Laugh-Out-Loud Banter",
-    "skill": "Out-Of-The-Box",
+    "skill": "Visual humor",
     "badge": "Imagination",
     "includes": [
       "No-download mobile controllers",
@@ -776,18 +893,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Read the meme prompt",
-        "desc": "Read the meme prompt"
+        "title": "Read the prompt"
       },
       {
         "step": "2",
-        "title": "Write a caption as a team",
-        "desc": "Write a caption as a team"
+        "title": "Find and submit a GIF"
       },
       {
         "step": "3",
-        "title": "Vote on the funniest submission",
-        "desc": "Vote on the funniest submission"
+        "title": "Vote for your favorite submissions"
       }
     ],
     "testimonials": [
@@ -807,7 +921,8 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "creative"
   },
   {
     "id": "castle_clash",
@@ -867,8 +982,7 @@
     "id": "wrong_answers_only",
     "slug": "wrong-answers-only",
     "title": "Wrong Answers Only",
-    "tagline": "Give the wrong answer to win.",
-    "description": "A comedy-first game where intentionally bad answers are the goal. Players try to be clever, ridiculous, and unexpected while the group votes on the best wrong response.",
+    "tagline": "Give the funniest deliberately wrong answer to a prompt, then vote for your favorites.",
     "category": "creative",
     "heroColor": "#EF4444",
     "players": "6 - 200",
@@ -884,18 +998,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Read the serious prompt",
-        "desc": "Read the serious prompt"
+        "title": "Read the prompt"
       },
       {
         "step": "2",
-        "title": "Submit the funniest wrong answer",
-        "desc": "Submit the funniest wrong answer"
+        "title": "Submit a funny wrong answer"
       },
       {
         "step": "3",
-        "title": "Vote for the most creative miss",
-        "desc": "Vote for the most creative miss"
+        "title": "Vote for your favorites"
       }
     ],
     "testimonials": [
@@ -915,14 +1026,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "creative"
   },
   {
     "id": "puzzle_dash",
     "slug": "puzzle-dash",
     "title": "Puzzle Dash",
-    "tagline": "Solve puzzles against the clock.",
-    "description": "A timed puzzle race for teams that like logic, pattern spotting, and collaboration. Each challenge is short enough to keep momentum high while still rewarding clear thinking.",
+    "tagline": "Solve a series of picture and word puzzles before the clock runs out.",
     "category": "collaborative",
     "heroColor": "#6366F1",
     "players": "4 - 120",
@@ -938,18 +1049,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Open the next puzzle",
-        "desc": "Open the next puzzle"
+        "title": "Open the next puzzle"
       },
       {
         "step": "2",
-        "title": "Work through clues together",
-        "desc": "Work through clues together"
+        "title": "Work through the pictures or words"
       },
       {
         "step": "3",
-        "title": "Submit before the clock runs out",
-        "desc": "Submit before the clock runs out"
+        "title": "Solve as many as you can before time runs out"
       }
     ],
     "testimonials": [
@@ -969,14 +1077,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "puzzles"
   },
   {
     "id": "selfie_showdown",
     "slug": "selfie-showdown",
     "title": "Selfie Showdown",
-    "tagline": "Take the best selfie.",
-    "description": "A light photo challenge that gets everyone smiling on camera. Players respond to prompts with quick selfies, then the group votes on the most creative or hilarious entry.",
+    "tagline": "Snap a selfie that fits the challenge, then vote for the most creative entries.",
     "category": "chill",
     "heroColor": "#8B5CF6",
     "players": "6 - 150",
@@ -992,18 +1100,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Receive a selfie prompt",
-        "desc": "Receive a selfie prompt"
+        "title": "Read the selfie challenge"
       },
       {
         "step": "2",
-        "title": "Take and submit your photo",
-        "desc": "Take and submit your photo"
+        "title": "Take and submit a photo"
       },
       {
         "step": "3",
-        "title": "Vote for the standout shot",
-        "desc": "Vote for the standout shot"
+        "title": "Vote for the most creative entries"
       }
     ],
     "testimonials": [
@@ -1023,7 +1128,8 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "creative"
   },
   {
     "id": "scavenger_hunt",
@@ -1083,8 +1189,7 @@
     "id": "spin_to_win",
     "slug": "spin-to-win",
     "title": "Spin to Win",
-    "tagline": "Wheel of fortune style game.",
-    "description": "A wheel-driven game where each spin changes the challenge. The mix of categories, bonus spaces, and surprise outcomes keeps the room watching every turn.",
+    "tagline": "Spin the wheel, uncover letters, and race to solve the hidden phrase.",
     "category": "chill",
     "heroColor": "#F59E0B",
     "players": "6 - 160",
@@ -1100,18 +1205,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Spin the virtual wheel",
-        "desc": "Spin the virtual wheel"
+        "title": "Spin the wheel"
       },
       {
         "step": "2",
-        "title": "Play the category it lands on",
-        "desc": "Play the category it lands on"
+        "title": "Uncover letters"
       },
       {
         "step": "3",
-        "title": "Collect points or bonus rewards",
-        "desc": "Collect points or bonus rewards"
+        "title": "Solve the hidden phrase"
       }
     ],
     "testimonials": [
@@ -1131,14 +1233,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "puzzles"
   },
   {
     "id": "awards_night",
     "slug": "awards-night",
-    "title": "Awards Ceremony",
-    "tagline": "Predict the winners.",
-    "description": "A prediction and voting game inspired by award-show drama. Teams guess winners, react to reveals, and celebrate funny custom categories tailored to your group.",
+    "title": "Awards Night",
+    "tagline": "Vote for coworkers in playful award categories, then see who takes each title. Also called Superlatives.",
     "category": "creative",
     "heroColor": "#8B5CF6",
     "players": "8 - 200",
@@ -1154,18 +1256,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Review the award category",
-        "desc": "Review the award category"
+        "title": "Read the award category"
       },
       {
         "step": "2",
-        "title": "Predict or vote on the winner",
-        "desc": "Predict or vote on the winner"
+        "title": "Vote for the coworker who fits best"
       },
       {
         "step": "3",
-        "title": "Celebrate the reveal and bonus points",
-        "desc": "Celebrate the reveal and bonus points"
+        "title": "See who takes the title"
       }
     ],
     "testimonials": [
@@ -1185,14 +1284,18 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "aliases": [
+      "Superlatives",
+      "Awards Ceremony"
+    ],
+    "collection": "creative"
   },
   {
     "id": "star_fusion",
     "slug": "star-fusion",
     "title": "Star Fusion",
-    "tagline": "Guess the two celebrities that were combined to create the morphed face.",
-    "description": "A celebrity face-mashup challenge that rewards pop-culture recall and quick recognition. The more confidently teams identify both faces, the faster the points add up.",
+    "tagline": "Work out which two celebrities have been blended into a single face.",
     "category": "creative",
     "heroColor": "#8B5CF6",
     "players": "6 - 150",
@@ -1208,18 +1311,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Study the fused face",
-        "desc": "Study the fused face"
+        "title": "Study the blended face"
       },
       {
         "step": "2",
-        "title": "Name both celebrities",
-        "desc": "Name both celebrities"
+        "title": "Look for clues from both people"
       },
       {
         "step": "3",
-        "title": "Use hints if your team gets stuck",
-        "desc": "Use hints if your team gets stuck"
+        "title": "Name both celebrities"
       }
     ],
     "testimonials": [
@@ -1239,14 +1339,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "media"
   },
   {
     "id": "bingo",
     "slug": "bingo",
     "title": "Bingo",
-    "tagline": "Classic bingo with custom cards.",
-    "description": "A flexible bingo format that can be classic, themed, or customized around your company culture. It is simple enough for any group and lively enough to anchor a full social hour.",
+    "tagline": "Mark matches on your card as the host calls them and race to complete the winning pattern. Also runs as a standalone event.",
     "category": "creative",
     "heroColor": "#10B981",
     "players": "8 - 300",
@@ -1262,18 +1362,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Open your custom card",
-        "desc": "Open your custom card"
+        "title": "Open your bingo card"
       },
       {
         "step": "2",
-        "title": "Mark squares as calls appear",
-        "desc": "Mark squares as calls appear"
+        "title": "Mark matching calls"
       },
       {
         "step": "3",
-        "title": "Call bingo and verify the win",
-        "desc": "Call bingo and verify the win"
+        "title": "Complete the winning pattern"
       }
     ],
     "testimonials": [
@@ -1293,14 +1390,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "trivia"
   },
   {
     "id": "name_that_tune",
     "slug": "name-that-tune",
     "title": "Name That Tune",
-    "tagline": "Guess the song from a short clip.",
-    "description": "A music guessing game built around short audio clips and fast recognition. Teams compete to identify songs, artists, eras, or lyrics before the rest of the room catches on.",
+    "tagline": "Hear a short clip and identify the song title or artist.",
     "category": "chill",
     "heroColor": "#8B5CF6",
     "players": "6 - 200",
@@ -1316,18 +1413,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Listen to the short clip",
-        "desc": "Listen to the short clip"
+        "title": "Listen to the clip"
       },
       {
         "step": "2",
-        "title": "Submit the song or artist",
-        "desc": "Submit the song or artist"
+        "title": "Identify the track or artist"
       },
       {
         "step": "3",
-        "title": "Climb the board with streak bonuses",
-        "desc": "Climb the board with streak bonuses"
+        "title": "Submit your guess"
       }
     ],
     "testimonials": [
@@ -1347,14 +1441,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "media"
   },
   {
     "id": "superlatives",
     "slug": "superlatives",
     "title": "Superlatives",
-    "tagline": "Vote for team members in fun categories.",
-    "description": "A social voting game that celebrates the people in the room. Custom categories keep it positive, funny, and personal without putting anyone on the spot for too long.",
+    "tagline": "Vote for coworkers in playful award categories and reveal the winners. Also called Awards Night.",
     "category": "chill",
     "heroColor": "#8B5CF6",
     "players": "8 - 250",
@@ -1370,18 +1464,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Read the superlative category",
-        "desc": "Read the superlative category"
+        "title": "Read the award category"
       },
       {
         "step": "2",
-        "title": "Vote for the best fit",
-        "desc": "Vote for the best fit"
+        "title": "Vote for the coworker who fits best"
       },
       {
         "step": "3",
-        "title": "Reveal the winner with the group",
-        "desc": "Reveal the winner with the group"
+        "title": "See who takes the title"
       }
     ],
     "testimonials": [
@@ -1401,20 +1492,20 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "creative"
   },
   {
-    "id": "zoom_in",
+    "id": "where_in_the_world",
     "slug": "zoom-in",
     "title": "Where in the World",
-    "tagline": "Guess the image as it zooms out.",
-    "description": "A visual geography game where the image slowly reveals its location. Teams use landmarks, context clues, and gut instinct to guess before the zoom-out gives it away.",
+    "tagline": "Study a photo or street-level scene and identify the real-world location.",
     "category": "creative",
     "heroColor": "#3B82F6",
     "players": "6 - 150",
     "time": "20 - 40 min",
     "vibe": "Laugh-Out-Loud Banter",
-    "skill": "Out-Of-The-Box",
+    "skill": "Geography",
     "badge": "Imagination",
     "includes": [
       "No-download mobile controllers",
@@ -1424,18 +1515,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Watch the image reveal",
-        "desc": "Watch the image reveal"
+        "title": "Look around the scene"
       },
       {
         "step": "2",
-        "title": "Discuss the location clues",
-        "desc": "Discuss the location clues"
+        "title": "Use the clues to narrow it down"
       },
       {
         "step": "3",
-        "title": "Submit your best guess early for more points",
-        "desc": "Submit your best guess early for more points"
+        "title": "Name the location"
       }
     ],
     "testimonials": [
@@ -1455,21 +1543,49 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "media",
+    "hostedOnly": true
+  },
+  {
+    "id": "zoom_in",
+    "category": "competitive",
+    "heroColor": "#F59E0B",
+    "vibe": "Fast-paced",
+    "skill": "Visual recognition",
+    "badge": "Visual clues",
+    "hostedOnly": true,
+    "slug": "zoom-in-image",
+    "title": "Zoom In",
+    "tagline": "Identify a mystery image as the view pulls back from an extreme close-up.",
+    "collection": "media",
+    "howToPlay": [
+      {
+        "step": "1",
+        "title": "Study the close-up"
+      },
+      {
+        "step": "2",
+        "title": "Watch more of the image come into view"
+      },
+      {
+        "step": "3",
+        "title": "Identify what’s pictured"
+      }
+    ]
   },
   {
     "id": "masterpiece_theatre",
     "slug": "masterpiece-theatre",
     "title": "Masterpiece Theatre",
-    "tagline": "Art trivia and puzzles.",
-    "description": "An art-inspired trivia and recognition game with a refined but playful feel. Players identify works, artists, styles, or visual details while the host keeps the tone approachable.",
+    "tagline": "Create a drawing from a prompt, show it in the gallery, and vote for your favorite artwork.",
     "category": "creative",
     "heroColor": "#8B5CF6",
     "players": "6 - 140",
     "time": "20 - 40 min",
-    "vibe": "Laugh-Out-Loud Banter",
-    "skill": "Out-Of-The-Box",
-    "badge": "Imagination",
+    "vibe": "Creative",
+    "skill": "Drawing",
+    "badge": "Drawing and voting",
     "includes": [
       "No-download mobile controllers",
       "Live spectator scoreboard",
@@ -1478,18 +1594,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "View the artwork prompt",
-        "desc": "View the artwork prompt"
+        "title": "Draw from the prompt"
       },
       {
         "step": "2",
-        "title": "Answer the art or culture clue",
-        "desc": "Answer the art or culture clue"
+        "title": "Show your artwork in the gallery"
       },
       {
         "step": "3",
-        "title": "Earn bonuses for quick recognition",
-        "desc": "Earn bonuses for quick recognition"
+        "title": "Vote for a favorite"
       }
     ],
     "testimonials": [
@@ -1509,14 +1622,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "creative"
   },
   {
     "id": "scribbles_giggles",
     "slug": "scribbles-giggles",
     "title": "Scribbles & Giggles",
-    "tagline": "Teams take turns drawing secretly while others race to guess — faster guesses earn more points!",
-    "description": "A drawing-and-guessing party game where imperfect art is part of the fun. Teams interpret sketches in real time, making it great for laughter and low-pressure participation.",
+    "tagline": "Draw the secret prompt while everyone else races to guess what’s on the canvas.",
     "category": "creative",
     "heroColor": "#8B5CF6",
     "players": "6 - 160",
@@ -1532,18 +1645,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Draw the secret prompt",
-        "desc": "Draw the secret prompt"
+        "title": "Read the secret prompt"
       },
       {
         "step": "2",
-        "title": "Guess your teammates sketches",
-        "desc": "Guess your teammates sketches"
+        "title": "Draw it on the canvas"
       },
       {
         "step": "3",
-        "title": "Score faster with quicker guesses",
-        "desc": "Score faster with quicker guesses"
+        "title": "Race to guess the drawing"
       }
     ],
     "testimonials": [
@@ -1563,14 +1673,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "creative"
   },
   {
     "id": "split_decision",
     "slug": "split-decision",
-    "title": "Hot Takes",
-    "tagline": "Vote on binary choices or debates.",
-    "description": "A quick opinion game built around either-or choices and playful debates. It gets people talking without needing deep prep, then reveals where the group agrees or splits.",
+    "title": "Split Decision",
+    "tagline": "Pick a side on a hot take and see whether your choice lands with the majority.",
     "category": "chill",
     "heroColor": "#8B5CF6",
     "players": "8 - 250",
@@ -1586,18 +1696,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Choose your side",
-        "desc": "Choose your side"
+        "title": "Read the hot take"
       },
       {
         "step": "2",
-        "title": "See how the room voted",
-        "desc": "See how the room voted"
+        "title": "Pick a side"
       },
       {
         "step": "3",
-        "title": "Defend your take for bonus laughs",
-        "desc": "Defend your take for bonus laughs"
+        "title": "See where the majority landed"
       }
     ],
     "testimonials": [
@@ -1617,14 +1724,17 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "aliases": [
+      "Hot Takes"
+    ],
+    "collection": "creative"
   },
   {
     "id": "emoji_madness",
     "slug": "emoji-madness",
     "title": "Emoji Madness",
-    "tagline": "Decode emoji sequences into phrases.",
-    "description": "A decode-the-emoji game where tiny icons become movies, phrases, songs, or workplace jokes. It is colorful, fast, and easy for mixed groups to jump into.",
+    "tagline": "Decode strings of emojis to identify a word, phrase, or title.",
     "category": "collaborative",
     "heroColor": "#EC4899",
     "players": "6 - 200",
@@ -1640,18 +1750,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Read the emoji sequence",
-        "desc": "Read the emoji sequence"
+        "title": "Read the emoji sequence"
       },
       {
         "step": "2",
-        "title": "Translate it into the hidden answer",
-        "desc": "Translate it into the hidden answer"
+        "title": "Work out what the symbols mean together"
       },
       {
         "step": "3",
-        "title": "Submit before another team solves it",
-        "desc": "Submit before another team solves it"
+        "title": "Submit the word, phrase, or title"
       }
     ],
     "testimonials": [
@@ -1671,14 +1778,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "puzzles"
   },
   {
     "id": "memory_lane",
     "slug": "memory-lane",
     "title": "Memory Lane",
-    "tagline": "Repeat the color sequence.",
-    "description": "A sequence-memory game that gets harder round by round. Players repeat colors or patterns from memory, creating tense moments as streaks grow longer.",
+    "tagline": "Watch a sequence, then tap the items back in the order they appeared.",
     "category": "chill",
     "heroColor": "#6366F1",
     "players": "4 - 120",
@@ -1694,18 +1801,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Watch the sequence",
-        "desc": "Watch the sequence"
+        "title": "Watch the sequence"
       },
       {
         "step": "2",
-        "title": "Repeat it in the correct order",
-        "desc": "Repeat it in the correct order"
+        "title": "Remember the order"
       },
       {
         "step": "3",
-        "title": "Survive longer patterns for more points",
-        "desc": "Survive longer patterns for more points"
+        "title": "Tap the items back in order"
       }
     ],
     "testimonials": [
@@ -1725,14 +1829,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "puzzles"
   },
   {
     "id": "whats_the_link",
     "slug": "whats-the-link",
-    "title": "What's the Link",
-    "tagline": "Find the common link between clues.",
-    "description": "A clue-connection game where teams search for the common thread. It rewards lateral thinking as players connect people, places, phrases, or images that first seem unrelated.",
+    "title": "What’s the Link",
+    "tagline": "Find the one word that connects all the clues.",
     "category": "collaborative",
     "heroColor": "#8B5CF6",
     "players": "6 - 160",
@@ -1748,18 +1852,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Review the clue set",
-        "desc": "Review the clue set"
+        "title": "Review the clues"
       },
       {
         "step": "2",
-        "title": "Find the shared connection",
-        "desc": "Find the shared connection"
+        "title": "Look for a word they have in common"
       },
       {
         "step": "3",
-        "title": "Submit the link before hints appear",
-        "desc": "Submit the link before hints appear"
+        "title": "Submit the link"
       }
     ],
     "testimonials": [
@@ -1779,14 +1880,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "puzzles"
   },
   {
     "id": "treat_yourself",
     "slug": "treat-yourself",
     "title": "Treat Yourself",
-    "tagline": "Guess the candy from the clues!",
-    "description": "A candy-themed guessing game filled with clues, wordplay, and sweet nostalgia. It is light, quick, and perfect as a playful break during a longer event.",
+    "tagline": "Identify the candy or snack from an image or clue.",
     "category": "chill",
     "heroColor": "#EC4899",
     "players": "6 - 140",
@@ -1802,18 +1903,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Read the candy clue",
-        "desc": "Read the candy clue"
+        "title": "Study the image or clue"
       },
       {
         "step": "2",
-        "title": "Guess the treat",
-        "desc": "Guess the treat"
+        "title": "Think of the candy or snack"
       },
       {
         "step": "3",
-        "title": "Use hints if the sugar rush stalls",
-        "desc": "Use hints if the sugar rush stalls"
+        "title": "Submit your guess"
       }
     ],
     "testimonials": [
@@ -1833,14 +1931,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "media"
   },
   {
     "id": "quiet_on_the_set",
     "slug": "quiet-on-the-set",
     "title": "Quiet on the Set",
-    "tagline": "Identify the movie or TV show from the set.",
-    "description": "A movie and TV recognition game focused on sets, scenes, and visual context. Teams identify the title from partial clues before the full reveal hits the screen.",
+    "tagline": "Name the TV show from a picture of its set.",
     "category": "chill",
     "heroColor": "#8B5CF6",
     "players": "6 - 160",
@@ -1856,18 +1954,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Study the set image",
-        "desc": "Study the set image"
+        "title": "Study the set"
       },
       {
         "step": "2",
-        "title": "Name the movie or show",
-        "desc": "Name the movie or show"
+        "title": "Look for familiar details"
       },
       {
         "step": "3",
-        "title": "Score extra for early guesses",
-        "desc": "Score extra for early guesses"
+        "title": "Name the TV show"
       }
     ],
     "testimonials": [
@@ -1887,14 +1982,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "media"
   },
   {
     "id": "word_jam",
     "slug": "word-jam",
     "title": "Word Jam",
-    "tagline": "Your version of the popular Wordle game. Guess the word in 6 tries.",
-    "description": "A word-guessing challenge inspired by daily puzzle habits. Players use letter feedback, deduction, and team discussion to solve the hidden word in limited tries.",
+    "tagline": "Guess the hidden word using color feedback that shows which letters are correct and where they belong.",
     "category": "chill",
     "heroColor": "#10B981",
     "players": "4 - 120",
@@ -1910,18 +2005,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Enter your first word guess",
-        "desc": "Enter your first word guess"
+        "title": "Enter a guess"
       },
       {
         "step": "2",
-        "title": "Use letter feedback to narrow options",
-        "desc": "Use letter feedback to narrow options"
+        "title": "Read the color feedback"
       },
       {
         "step": "3",
-        "title": "Solve before the attempt limit runs out",
-        "desc": "Solve before the attempt limit runs out"
+        "title": "Use it to solve the hidden word"
       }
     ],
     "testimonials": [
@@ -1941,20 +2033,20 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "puzzles"
   },
   {
     "id": "eyeconic",
     "slug": "eyeconic",
     "title": "Eyeconic",
-    "tagline": "Navigate a grid of distorted celebrity faces and guess who they are before time runs out!",
-    "description": "A distorted-face recognition game for pop-culture fans. Teams navigate warped celebrity images and race to identify the person before the clues become obvious.",
+    "tagline": "Identify the celebrity from a close-up of their eyes.",
     "category": "creative",
     "heroColor": "#F59E0B",
     "players": "6 - 150",
     "time": "20 - 35 min",
     "vibe": "Laugh-Out-Loud Banter",
-    "skill": "Out-Of-The-Box",
+    "skill": "Celebrity recognition",
     "badge": "Imagination",
     "includes": [
       "No-download mobile controllers",
@@ -1964,18 +2056,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "View the distorted face",
-        "desc": "View the distorted face"
+        "title": "Study the close-up"
       },
       {
         "step": "2",
-        "title": "Guess the celebrity",
-        "desc": "Guess the celebrity"
+        "title": "Think of a familiar face"
       },
       {
         "step": "3",
-        "title": "Unlock clearer clues if needed",
-        "desc": "Unlock clearer clues if needed"
+        "title": "Name the celebrity"
       }
     ],
     "testimonials": [
@@ -1995,14 +2084,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "media"
   },
   {
     "id": "trivia",
     "slug": "trivia",
-    "title": "Standard Trivia",
-    "tagline": "Classic trivia game. Create custom questions with text, images, or audio.",
-    "description": "A clean, flexible trivia format that can use text, image, audio, or custom company questions. It is the dependable choice when you want familiar gameplay with professional hosting.",
+    "title": "Trivia",
+    "tagline": "Answer questions across themed categories, from general knowledge to company inside jokes.",
     "category": "competitive",
     "heroColor": "#8B5CF6",
     "players": "4 - 250",
@@ -2018,18 +2107,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Join the trivia round",
-        "desc": "Join the trivia round"
+        "title": "Join the trivia round"
       },
       {
         "step": "2",
-        "title": "Answer each question on your device",
-        "desc": "Answer each question on your device"
+        "title": "Read the category and question"
       },
       {
         "step": "3",
-        "title": "Track team scores through the finale",
-        "desc": "Track team scores through the finale"
+        "title": "Submit your answer"
       }
     ],
     "testimonials": [
@@ -2049,14 +2135,17 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "aliases": [
+      "Standard Trivia"
+    ],
+    "collection": "trivia"
   },
   {
     "id": "line_it_up",
     "slug": "line-it-up",
     "title": "Line It Up!",
-    "tagline": "Players arrange items in the correct sequential order (chronological, ranking, etc.) using drag-and-drop.",
-    "description": "A sequencing challenge where teams put items in the correct order. Rounds can cover timelines, rankings, prices, sizes, or custom business facts.",
+    "tagline": "Put a scrambled set of items in the correct order using the round’s clue.",
     "category": "collaborative",
     "heroColor": "#8B5CF6",
     "players": "6 - 160",
@@ -2072,18 +2161,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Review the items",
-        "desc": "Review the items"
+        "title": "Read the ordering clue"
       },
       {
         "step": "2",
-        "title": "Drag them into the right order",
-        "desc": "Drag them into the right order"
+        "title": "Move the items into sequence"
       },
       {
         "step": "3",
-        "title": "Submit the sequence for scoring",
-        "desc": "Submit the sequence for scoring"
+        "title": "Submit the order"
       }
     ],
     "testimonials": [
@@ -2103,14 +2189,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "puzzles"
   },
   {
     "id": "unjumble",
     "slug": "unjumble",
     "title": "Unjumble",
-    "tagline": "Unscramble letters or words to reveal the hidden phrase.",
-    "description": "A word scramble game that starts simple and ramps into trickier phrases. Teams work together to rearrange letters or words before the timer beats them.",
+    "tagline": "Build as many valid words as you can from a shared set of letters.",
     "category": "chill",
     "heroColor": "#F59E0B",
     "players": "4 - 140",
@@ -2126,18 +2212,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Read the scrambled letters",
-        "desc": "Read the scrambled letters"
+        "title": "Review the available letters"
       },
       {
         "step": "2",
-        "title": "Rearrange them into the answer",
-        "desc": "Rearrange them into the answer"
+        "title": "Build valid words"
       },
       {
         "step": "3",
-        "title": "Submit once the phrase clicks",
-        "desc": "Submit once the phrase clicks"
+        "title": "Submit as many words as you can"
       }
     ],
     "testimonials": [
@@ -2157,14 +2240,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "puzzles"
   },
   {
     "id": "survey_says",
     "slug": "survey-says",
     "title": "Survey Says",
-    "tagline": "Guess the most popular answers to survey questions.",
-    "description": "A survey-answer game where teams try to predict what most people said. It blends trivia instincts with people-reading, making every reveal feel social and suspenseful.",
+    "tagline": "Play the standalone version of Survey Showdown. Guess what people said and reveal the most popular answers on the board.",
     "category": "competitive",
     "heroColor": "#3B82F6",
     "players": "8 - 250",
@@ -2180,18 +2263,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Hear the survey question",
-        "desc": "Hear the survey question"
+        "title": "Hear the survey question"
       },
       {
         "step": "2",
-        "title": "Guess a top answer",
-        "desc": "Guess a top answer"
+        "title": "Guess a popular response"
       },
       {
         "step": "3",
-        "title": "Steal or secure points on the board",
-        "desc": "Steal or secure points on the board"
+        "title": "Reveal the answers on the board"
       }
     ],
     "testimonials": [
@@ -2211,14 +2291,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "trivia"
   },
   {
     "id": "sound_it_out",
     "slug": "sound-it-out",
-    "title": "Sound it Out!",
-    "tagline": "Decode visual rebus puzzles to find the hidden name or phrase.",
-    "description": "A rebus puzzle game where pictures, words, and sounds hide a familiar phrase. Teams decode each visual clue and race to say the answer out loud or submit it.",
+    "title": "Sound It Out!",
+    "tagline": "Say what you see in a series of pictures and combine the sounds to uncover a hidden name or phrase.",
     "category": "collaborative",
     "heroColor": "#6366F1",
     "players": "6 - 150",
@@ -2234,18 +2314,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Inspect the rebus puzzle",
-        "desc": "Inspect the rebus puzzle"
+        "title": "Name what you see in each picture"
       },
       {
         "step": "2",
-        "title": "Sound out the hidden phrase",
-        "desc": "Sound out the hidden phrase"
+        "title": "Say the words together"
       },
       {
         "step": "3",
-        "title": "Submit before the reveal",
-        "desc": "Submit before the reveal"
+        "title": "Identify the hidden name or phrase"
       }
     ],
     "testimonials": [
@@ -2265,20 +2342,20 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "media"
   },
   {
     "id": "fast_facts",
     "slug": "fast-facts",
     "title": "Fast Facts",
-    "tagline": "Rapid-fire trivia questions.",
-    "description": "A rapid-fire facts game for groups that want speed and momentum. Short questions, quick scoring, and streak bonuses make it ideal for energizing the room.",
+    "tagline": "Name as many valid answers in a category as you can before time runs out.",
     "category": "high-energy",
     "heroColor": "#EF4444",
     "players": "8 - 220",
     "time": "15 - 30 min",
     "vibe": "Electric & Energetic",
-    "skill": "Speed Recognition",
+    "skill": "Category recall",
     "badge": "Fast-Paced",
     "includes": [
       "No-download mobile controllers",
@@ -2288,18 +2365,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Read the quick question",
-        "desc": "Read the quick question"
+        "title": "Read the category"
       },
       {
         "step": "2",
-        "title": "Answer before the countdown ends",
-        "desc": "Answer before the countdown ends"
+        "title": "Think of valid answers"
       },
       {
         "step": "3",
-        "title": "Build a streak for bonus points",
-        "desc": "Build a streak for bonus points"
+        "title": "Submit as many as you can before time runs out"
       }
     ],
     "testimonials": [
@@ -2319,14 +2393,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "trivia"
   },
   {
     "id": "checkout_challenge",
     "slug": "checkout-challenge",
     "title": "Checkout Challenge",
-    "tagline": "Test your price knowledge in this exciting checkout game!",
-    "description": "A price-guessing game where everyday products become surprisingly competitive. Teams estimate costs, compare instincts, and try to get closest without overshooting.",
+    "tagline": "Guess the price of everyday items. The closest bid without going over wins.",
     "category": "competitive",
     "heroColor": "#059669",
     "players": "6 - 160",
@@ -2342,18 +2416,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "View the product",
-        "desc": "View the product"
+        "title": "Look at the item"
       },
       {
         "step": "2",
-        "title": "Estimate the checkout price",
-        "desc": "Estimate the checkout price"
+        "title": "Enter a price"
       },
       {
         "step": "3",
-        "title": "Win the round by landing closest",
-        "desc": "Win the round by landing closest"
+        "title": "Get closest without going over"
       }
     ],
     "testimonials": [
@@ -2373,14 +2444,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "trivia"
   },
   {
     "id": "icon_face_off",
     "slug": "icon-face-off",
     "title": "Unpixel It",
-    "tagline": "Identify the brand or character from the pixelated icon.",
-    "description": "A visual reveal game where pixelated icons sharpen over time. Teams earn more by identifying brands, characters, or objects while the image is still hard to read.",
+    "tagline": "Buzz in to identify a logo, celebrity, or character as a pixelated picture clears.",
     "category": "creative",
     "heroColor": "#8B5CF6",
     "players": "6 - 160",
@@ -2396,18 +2467,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Watch the pixelated image clear",
-        "desc": "Watch the pixelated image clear"
+        "title": "Watch the picture clear"
       },
       {
         "step": "2",
-        "title": "Guess as early as you dare",
-        "desc": "Guess as early as you dare"
+        "title": "Buzz in when you recognize it"
       },
       {
         "step": "3",
-        "title": "Score more for faster recognition",
-        "desc": "Score more for faster recognition"
+        "title": "Identify the subject"
       }
     ],
     "testimonials": [
@@ -2427,21 +2495,21 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "media"
   },
   {
     "id": "mystery_mosaic",
     "slug": "mystery-mosaic",
     "title": "Claim to Fame",
-    "tagline": "Reveal the image piece by piece.",
-    "description": "A gradual-reveal image game that turns recognition into suspense. Teams uncover pieces of a famous person, place, or object and decide when to lock in a guess.",
-    "category": "collaborative",
+    "tagline": "Share a surprising fact about yourself, then match everyone else’s facts to the people who submitted them.",
+    "category": "creative",
     "heroColor": "#06B6D4",
     "players": "6 - 160",
     "time": "20 - 35 min",
-    "vibe": "Puzzle & Team Solving",
-    "skill": "Logical Deduction",
-    "badge": "Cooperative",
+    "vibe": "Social",
+    "skill": "Listening and recall",
+    "badge": "Team icebreaker",
     "includes": [
       "No-download mobile controllers",
       "Live spectator scoreboard",
@@ -2450,18 +2518,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Reveal the image piece by piece",
-        "desc": "Reveal the image piece by piece"
+        "title": "Share a surprising fact"
       },
       {
         "step": "2",
-        "title": "Discuss who or what it might be",
-        "desc": "Discuss who or what it might be"
+        "title": "Read the other submissions"
       },
       {
         "step": "3",
-        "title": "Claim points with an early answer",
-        "desc": "Claim points with an early answer"
+        "title": "Match each fact to a person"
       }
     ],
     "testimonials": [
@@ -2481,14 +2546,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "creative"
   },
   {
     "id": "finish_the_lyric",
     "slug": "finish-the-lyric",
     "title": "Finish the Lyric",
-    "tagline": "Karaoke-style song reveal — players race to buzz in and complete the missing lyric.",
-    "description": "A music game where players complete missing lyrics from familiar songs. It brings karaoke energy without requiring anyone to sing solo unless they want to.",
+    "tagline": "Follow along with a song, then buzz in to finish the missing line when the music stops.",
     "category": "chill",
     "heroColor": "#8B5CF6",
     "players": "6 - 200",
@@ -2504,18 +2569,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Hear or read the lyric setup",
-        "desc": "Hear or read the lyric setup"
+        "title": "Follow along with the song"
       },
       {
         "step": "2",
-        "title": "Buzz in with the missing line",
-        "desc": "Buzz in with the missing line"
+        "title": "Buzz in when the music stops"
       },
       {
         "step": "3",
-        "title": "Earn bonuses for speed and accuracy",
-        "desc": "Earn bonuses for speed and accuracy"
+        "title": "Finish the missing line"
       }
     ],
     "testimonials": [
@@ -2535,14 +2597,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "media"
   },
   {
     "id": "the_hot_seat",
     "slug": "the-hot-seat",
     "title": "The Hot Seat",
-    "tagline": "60-second speed trivia sprint — color-choice answers with point decay. One wrong answer ends your streak!",
-    "description": "A high-pressure speed trivia sprint built around streaks and risk. One player or team takes the seat while the room watches the timer, point decay, and sudden misses.",
+    "tagline": "Keep a rapid-fire trivia streak alive. Fast correct answers earn more points, and a wrong answer ends the run.",
     "category": "high-energy",
     "heroColor": "#F59E0B",
     "players": "6 - 120",
@@ -2558,18 +2620,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Enter the timed hot seat",
-        "desc": "Enter the timed hot seat"
+        "title": "Take the hot seat"
       },
       {
         "step": "2",
-        "title": "Answer as many as possible",
-        "desc": "Answer as many as possible"
+        "title": "Answer quickly to earn more points"
       },
       {
         "step": "3",
-        "title": "Protect your streak from a wrong answer",
-        "desc": "Protect your streak from a wrong answer"
+        "title": "Keep the streak going"
       }
     ],
     "testimonials": [
@@ -2589,14 +2648,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "trivia"
   },
   {
     "id": "message_in_a_bottle",
     "slug": "message-in-a-bottle",
     "title": "Message in a Bottle",
-    "tagline": "Decipher the secret code hidden in the bottle cap before the time runs out.",
-    "description": "A code-breaking challenge wrapped in a playful mystery theme. Teams decipher symbols, clues, or hidden messages before the final hint makes the answer obvious.",
+    "tagline": "Decipher an encoded message and submit what it says.",
     "category": "competitive",
     "heroColor": "#3B82F6",
     "players": "6 - 140",
@@ -2612,18 +2671,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Inspect the coded clue",
-        "desc": "Inspect the coded clue"
+        "title": "Inspect the coded message"
       },
       {
         "step": "2",
-        "title": "Work out the hidden message",
-        "desc": "Work out the hidden message"
+        "title": "Work out the pattern"
       },
       {
         "step": "3",
-        "title": "Submit the solution before time runs out",
-        "desc": "Submit the solution before time runs out"
+        "title": "Submit the decoded message"
       }
     ],
     "testimonials": [
@@ -2643,14 +2699,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "puzzles"
   },
   {
     "id": "now_in_theatres",
     "slug": "now-in-theatres",
     "title": "Now in Theatres",
-    "tagline": "Guess the movie from the heavily redacted or blurred poster.",
-    "description": "A movie-poster guessing game where redaction and blur create the challenge. Film fans race to identify titles from colors, shapes, cast hints, and partial artwork.",
+    "tagline": "Guess the movie as visual and text clues appear. Earlier correct guesses score more.",
     "category": "creative",
     "heroColor": "#EF4444",
     "players": "6 - 160",
@@ -2666,18 +2722,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "View the obscured poster",
-        "desc": "View the obscured poster"
+        "title": "Study the first clue"
       },
       {
         "step": "2",
-        "title": "Guess the movie title",
-        "desc": "Guess the movie title"
+        "title": "Watch for new visual and text clues"
       },
       {
         "step": "3",
-        "title": "Use reveals if your team needs help",
-        "desc": "Use reveals if your team needs help"
+        "title": "Guess early to earn more points"
       }
     ],
     "testimonials": [
@@ -2697,14 +2750,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "media"
   },
   {
     "id": "count_me_in",
     "slug": "count-me-in",
     "title": "Count Me In",
-    "tagline": "Estimate the target number. The closest guess without going over takes the crown.",
-    "description": "An estimation game where the closest answer wins, as long as it does not go over. It creates fun debate because confident guesses can still lose to careful judgment.",
+    "tagline": "Estimate a number or quantity and try to get closest without going over.",
     "category": "competitive",
     "heroColor": "#8B5CF6",
     "players": "6 - 180",
@@ -2720,18 +2773,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Read the estimation prompt",
-        "desc": "Read the estimation prompt"
+        "title": "Read the estimation prompt"
       },
       {
         "step": "2",
-        "title": "Choose a number with your team",
-        "desc": "Choose a number with your team"
+        "title": "Submit a guess"
       },
       {
         "step": "3",
-        "title": "Win by getting closest without going over",
-        "desc": "Win by getting closest without going over"
+        "title": "Get closest without going over"
       }
     ],
     "testimonials": [
@@ -2751,14 +2801,14 @@
         "a": "Absolutely! Just screen share the live host stage and let players scan the QR code to join."
       }
     ],
-    "isOriginal": false
+    "isOriginal": false,
+    "collection": "trivia"
   },
   {
     "id": "ready-set-pitch",
     "slug": "ready-set-pitch",
     "title": "Ready, Set, Pitch!",
-    "tagline": "Spin the wheel, land a wild product, and pitch it like you mean it.",
-    "description": "Spin the wheel, land a wild product, and pitch it like you mean it. Professional MC hosting. Spin-the-wheel product assignments. Timed brainstorm huddles. Live voting, leaderboard & confetti",
+    "tagline": "Turn a surprise prompt into a pitch, present it live, and vote for the strongest idea.",
     "category": "creative",
     "heroColor": "#f59e0b",
     "players": "6 - 150+",
@@ -2775,18 +2825,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Spin for your product",
-        "desc": "The wheel assigns every team a hilariously unexpected product or idea to sell."
+        "title": "Read the surprise prompt"
       },
       {
         "step": "2",
-        "title": "Brainstorm on the clock",
-        "desc": "Teams huddle against a countdown to craft their angle, slogan, and big promises."
+        "title": "Build and present your pitch"
       },
       {
         "step": "3",
-        "title": "Pitch, vote & crown a winner",
-        "desc": "Each team delivers their pitch live, everyone votes for their favorite, and the champions get the confetti."
+        "title": "Vote for the strongest idea"
       }
     ],
     "testimonials": [],
@@ -2800,14 +2847,14 @@
         "a": "One or more teammates simply unmute and pitch live on Zoom, Teams, or Meet. The host hypes every pitch and runs the voting."
       }
     ],
-    "isOriginal": true
+    "isOriginal": true,
+    "collection": "creative"
   },
   {
     "id": "powerpoint-roulette",
     "slug": "powerpoint-roulette",
     "title": "PowerPoint Roulette",
-    "tagline": "Present a slide deck you've never seen. Comedy guaranteed.",
-    "description": "Present a slide deck you've never seen. Comedy guaranteed. Professional MC hosting. Surprise slide decks assigned by the wheel. Quick-prep huddle timer. Live voting, leaderboard & confetti",
+    "tagline": "Improvise a presentation as unfamiliar slides appear, then vote for your favorite presenter.",
     "category": "creative",
     "heroColor": "#0ea5e9",
     "players": "6 - 100+",
@@ -2824,18 +2871,15 @@
     "howToPlay": [
       {
         "step": "1",
-        "title": "Spin for a mystery deck",
-        "desc": "The wheel hands every team a slide deck they've never laid eyes on."
+        "title": "Take the virtual stage"
       },
       {
         "step": "2",
-        "title": "Huddle for a hot minute",
-        "desc": "A short prep timer lets teams pick their presenter and invent a game plan."
+        "title": "Improvise as the slides appear"
       },
       {
         "step": "3",
-        "title": "Present, laugh, vote",
-        "desc": "Presenters improvise through their slides live, the audience votes, and the smoothest talker takes the crown."
+        "title": "Vote for a favorite presenter"
       }
     ],
     "testimonials": [],
@@ -2849,6 +2893,7 @@
         "a": "In team mode a volunteer presents for the group, and teammates can jump in to help. Nobody is ever forced to present solo."
       }
     ],
-    "isOriginal": true
+    "isOriginal": true,
+    "collection": "creative"
   }
 ]

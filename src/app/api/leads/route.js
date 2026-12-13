@@ -7,6 +7,7 @@ import { hashKey, rateLimited } from "@/lib/server/rate-limit";
 import { verifyTurnstile } from "@/lib/server/turnstile";
 import { clean } from "@/lib/server/validation";
 import { HOST_LANGUAGES } from "@/lib/host-languages";
+import { STARTER_GAME_SHOW } from "@/lib/pricing";
 
 const SOURCES = new Set([
   "discover_free_game", "discover_live_host", "free_games_live_host", "live_host_enquiry",
@@ -85,6 +86,8 @@ export async function POST(request) {
   }
 
   const recommendation = getRecommendation(clean(body.vibe, 80));
+  const packageInterest = clean(body.packageInterest, 120);
+  const teamSize = clean(body.teamSize, 80);
   const preferredDate = optionalIsoDate(body.preferredEventDate);
   const alternateDate = optionalIsoDate(body.alternateEventDate);
   if ((body.preferredEventDate && !preferredDate) || (body.alternateEventDate && !alternateDate)
@@ -92,6 +95,11 @@ export async function POST(request) {
     return response(400, "INVALID_EVENT_DATE", "Please choose valid event dates, with the alternate date on or after your preferred date.");
   }
   const audienceType = FAMILY_SOURCES.has(source) ? "family" : "corporate";
+  if (packageInterest === STARTER_GAME_SHOW.packageInterest && (
+    audienceType !== "corporate" || !preferredDate || !/^[1-9]\d*$/.test(teamSize) || Number(teamSize) > STARTER_GAME_SHOW.maxPlayers
+  )) {
+    return response(400, "INVALID_STARTER_GAME_SHOW", `Please choose an event date and a group size of 1–${STARTER_GAME_SHOW.maxPlayers} players.`);
+  }
   // Provenance is server-authoritative. Callers may attach their own analytics
   // context, but certification/synthetic markers are stripped so public form
   // submissions always inherit production provenance at creation time.
@@ -117,7 +125,7 @@ export async function POST(request) {
     group_name: audienceType === "family" ? clean(body.groupName || body.company, 160) || null : null,
     audience_type: audienceType,
     phone: clean(body.phone, 40) || null,
-    team_size: clean(body.teamSize, 80) || null,
+    team_size: teamSize || null,
     vibe: clean(body.vibe, 80) || null,
     occasion: clean(body.occasion, 120) || null,
     recommendation_key: source === "event_quiz" ? recommendation.key : clean(body.recommendationKey, 80) || null,
@@ -141,7 +149,7 @@ export async function POST(request) {
     event_timezone: clean(body.timeZone, 80) || null,
     preferred_time: clean(body.preferredTime, 80) || null,
     budget_range: clean(body.budgetRange, 80) || null,
-    package_interest: clean(body.packageInterest, 120) || null,
+    package_interest: packageInterest || null,
     decision_timeline: clean(body.decisionTimeline, 80) || null,
   };
 

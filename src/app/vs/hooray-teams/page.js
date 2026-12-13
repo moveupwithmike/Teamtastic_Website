@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Check, X, Clock, Users, Mic } from "lucide-react";
-import { hostedStartingPriceCopy } from "@/lib/pricing";
+import { STARTER_GAME_SHOW, hostedStartingPriceCopy, starterGameShowSummary } from "@/lib/pricing";
 
 export const metadata = {
   alternates: {
@@ -64,8 +64,9 @@ export default function TeamtasticVsHoorayTeams() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="glassmorphism rounded-2xl p-6 border border-purple-500/20 bg-purple-500/5">
               <h3 className="text-lg font-bold text-white mb-2">Teamtastic</h3>
-              <p className="text-sm text-zinc-300 leading-relaxed">{hostedStartingPriceCopy()}</p>
-              <p className="text-sm text-zinc-400 mt-2">Review the starting price, then request a quote for your hosted event.</p>
+              <Link href={STARTER_GAME_SHOW.path} className="text-sm font-semibold text-purple-200 underline underline-offset-4">{STARTER_GAME_SHOW.name}</Link>
+              <p className="text-sm text-zinc-300 leading-relaxed">{starterGameShowSummary()}</p>
+              <p className="text-sm text-zinc-400 mt-2">{hostedStartingPriceCopy()}</p>
             </div>
             <div className="glassmorphism rounded-2xl p-6 border border-white/5">
               <h3 className="text-lg font-bold text-white mb-2">Hooray Teams</h3>

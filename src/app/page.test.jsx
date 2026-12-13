@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { screen, within } from "@testing-library/dom";
-import { HOSTED_PRICING, hostedStartingPriceCopy } from "@/lib/pricing";
+import { HOSTED_PRICING, STARTER_GAME_SHOW, hostedStartingPriceCopy, starterGameShowSummary } from "@/lib/pricing";
 import Home from "./page";
 
 vi.mock("@/components/Hero", () => ({ default: () => null }));
@@ -29,7 +29,11 @@ describe("homepage FAQ content and structured data", () => {
     const faq = document.getElementById("faq");
     expect(faq.textContent).toContain(hostedStartingPriceCopy());
     const data = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
-    expect(data.find(item => item["@type"] === "Service").offers).toMatchObject({ price: String(HOSTED_PRICING.corePerPerson), description: hostedStartingPriceCopy() });
+    expect(faq.textContent).toContain(`$${STARTER_GAME_SHOW.price} per group`);
+    expect(data.find(item => item["@type"] === "Service").offers).toMatchObject([
+      { price: String(STARTER_GAME_SHOW.price), description: starterGameShowSummary() },
+      { price: String(HOSTED_PRICING.corePerPerson), description: hostedStartingPriceCopy() },
+    ]);
   });
 
   it("asks for capacity confirmation and distinguishes self-hosted games from requested professional hosting", () => {

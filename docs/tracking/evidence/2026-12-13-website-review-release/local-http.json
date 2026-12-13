@@ -1,0 +1,42 @@
+[
+  {
+    "path": "/game-show",
+    "status": 200,
+    "has_249_offer": true
+  },
+  {
+    "path": "/pricing",
+    "status": 200,
+    "has_249_offer": true
+  },
+  {
+    "path": "/games",
+    "status": 200,
+    "has_59_catalogue": true
+  },
+  {
+    "path": "/games/buzz-showdown",
+    "status": 200,
+    "no_free_launch": true
+  },
+  {
+    "path": "/games/lock-it-in",
+    "status": 200,
+    "no_free_launch": true
+  },
+  {
+    "path": "/games/zoom-in-image",
+    "status": 200,
+    "no_free_launch": true
+  },
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "contains_new_route": true
+  },
+  {
+    "path": "/games/zoom-in",
+    "status": 308,
+    "location": "/games/zoom-in-image"
+  }
+]

@@ -1,6 +1,7 @@
 import gamesPool from "@/lib/gamesData.json";
 import { THEMES } from "@/lib/themes";
 import { POSTS } from "@/lib/blog-posts";
+import { STARTER_GAME_SHOW } from "@/lib/pricing";
 
 const BASE = "https://teamtastic.events";
 
@@ -25,6 +26,7 @@ export default function sitemap() {
     url("/virtual-team-building",            0.95, "weekly"),
     url("/pricing",                          0.9,  "weekly"),
     url("/games",                            0.9,  "weekly"),
+    url(STARTER_GAME_SHOW.path,                0.9,  "weekly"),
     url("/activities",                       0.7,  "monthly"),   // redirects → /games
     url("/team-experiences",                 0.85, "weekly"),
     url("/virtual-holiday-party",            0.95, "weekly"),
