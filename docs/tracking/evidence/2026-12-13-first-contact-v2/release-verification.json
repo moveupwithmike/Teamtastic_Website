@@ -1,0 +1,566 @@
+{
+  "date": "2026-12-13",
+  "status": "Published and live verified in tested scope",
+  "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/58",
+  "runtime_commit": "aa50e63138bd6936d5313f15d28572e786059c70",
+  "production_deployment_id": 8519794423,
+  "production_url": "https://vercel.com/accendo/teamtastic-website/BdVqjwA5yRDvxZUnDR5Nt3WZZLnq",
+  "ci": {
+    "pr": 49166416746,
+    "main": 49166730124,
+    "all_jobs": "success"
+  },
+  "settings": {
+    "exact_approved_match": true,
+    "v2_entries": [
+      {
+        "id": "827af013-1213-4eed-b200-000000000001",
+        "kind": "rule",
+        "label": "First-contact V2 strategy",
+        "body": "Warm, personable, fun, energetic, playful but professional, confident without aggression, conversational, creative, memorable, authentic and human. Sell professionally hosted, interactive game show and team-building experiences first: shared laughter, meaningful connection, friendly competition, camaraderie and a refreshing break from work. Introduce Michael as founder in first person. Use an engaging hook, experience-led description, confirmed customization opportunities and one low-pressure reply CTA. No meeting request, prices, quote/contract/package disclaimers, invented relationship, unverified host assignment, culture, remote work, milestones or buying intent. Use verified saved facts only. Do not copy one reference email for everyone. Short paragraphs; no bullets, excessive formatting, emojis or excessive exclamation marks. Official positioning and tagline must retain exact wording and punctuation. Include the approved Michael Glass signature. Propose additional subjects separately; only explicitly approved subject entries may be selected. Track prospect/subject ID and wording version for later delivery attribution, but previews never imply a send, delivery, response or positive engagement. Human review required; no save/send/schedule/enrichment/task changes.",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-guideline",
+          "min-words:100",
+          "max-words:150",
+          "subject-count:4"
+        ],
+        "sort_order": 121,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000002",
+        "kind": "phrase",
+        "label": "V2 experience introduction 1",
+        "body": "When was the last time your team got together simply to have fun?\n\nI'm Michael, founder of Teamtastic. We bring colleagues together through interactive, professionally hosted game show experiences designed around laughter, friendly competition and meaningful connections.\n\nPicture the team at {{company_name}} cheering each other on, discovering a colleague's competitive streak and sharing a story they'll still be smiling about afterwards. It's a refreshing break from the usual work routine, with a professional host guiding the experience.\n\nMore than games. An experience.\n\nImagine making it your own with company trivia, inside jokes, branded visuals or custom awards that reflect your team's personalities.",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-template"
+        ],
+        "sort_order": 122,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000003",
+        "kind": "phrase",
+        "label": "V2 experience introduction 2",
+        "body": "What would happen if your next team get-together came with a buzzer instead of an agenda?\n\nI'm Michael, founder of Teamtastic. I create interactive, professionally hosted game show experiences that give colleagues a playful way to laugh, compete and connect beyond everyday work conversations.\n\nFor a future gathering at {{company_name}}, think quick-thinking challenges, shared cheers and a little friendly rivalry, with a professional host keeping the energy moving. The fun comes from the people taking part together, with games setting the stage for those shared moments.\n\nMore than games. An experience.\n\nCompany trivia, inside jokes and custom awards can give us creative ways to put your team's personality in the spotlight.",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-template"
+        ],
+        "sort_order": 123,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000004",
+        "kind": "phrase",
+        "label": "V2 experience introduction 3",
+        "body": "Who on your team might reveal a surprisingly competitive side once the game begins?\n\nI'm Michael, founder of Teamtastic. Our interactive, professionally hosted game show experiences give colleagues space to share a laugh, cheer each other on and connect through a little friendly competition.\n\n{{role_connection}}\n\nImagine a get-together at {{company_name}} with playful challenges and opportunities to see familiar colleagues in a different light. A professional host guides the experience, leaving your team free to take part in the fun.\n\nMore than games. An experience.\n\nWe can explore company trivia, branded visuals and custom awards as creative ways to make the experience feel personal to your team.",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-template"
+        ],
+        "sort_order": 124,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000005",
+        "kind": "phrase",
+        "label": "V2 experience introduction 4",
+        "body": "Could your next team get-together use a little less small talk and a little more laughter?\n\nI'm Michael, founder of Teamtastic. We bring people together through interactive, professionally hosted game show experiences, with friendly competition and shared moments at the heart of the fun.\n\nFor the team at {{company_name}}, picture colleagues swapping everyday work conversations for playful challenges, cheering for a teammate and discovering a shared sense of humour. A professional host guides the experience so participants can focus on joining in.\n\nMore than games. An experience.\n\nCompany trivia, inside jokes, branded visuals and custom awards offer creative starting points for an experience that celebrates your team's personality.",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-template"
+        ],
+        "sort_order": 125,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000006",
+        "kind": "signature",
+        "label": "Approved Michael Glass founder signature",
+        "body": "Michael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-signature"
+        ],
+        "sort_order": 126,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000007",
+        "kind": "phrase",
+        "label": "Approved V2 subject 1",
+        "body": "Let's bring some fun to {{company_name}}",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-subject"
+        ],
+        "sort_order": 127,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000008",
+        "kind": "phrase",
+        "label": "Approved V2 subject 2",
+        "body": "Your team deserves a play break",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-subject"
+        ],
+        "sort_order": 128,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000009",
+        "kind": "phrase",
+        "label": "Approved V2 subject 3",
+        "body": "Ready to bring out your team's competitive side?",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-subject"
+        ],
+        "sort_order": 129,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000010",
+        "kind": "phrase",
+        "label": "Approved V2 subject 4",
+        "body": "Your next team event doesn't have to be ordinary",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-subject"
+        ],
+        "sort_order": 130,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000011",
+        "kind": "phrase",
+        "label": "Approved V2 CTA 1",
+        "body": "I'd love to share a few ideas for your next team get-together. Would you be open to exploring what that could look like?",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-cta"
+        ],
+        "sort_order": 131,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000012",
+        "kind": "phrase",
+        "label": "Approved V2 CTA 2",
+        "body": "Would you be interested in seeing how we could bring a little more fun to your team?",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-cta"
+        ],
+        "sort_order": 132,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000013",
+        "kind": "phrase",
+        "label": "Approved V2 CTA 3",
+        "body": "Would you be open to a few ideas for your next team event?",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-cta"
+        ],
+        "sort_order": 133,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000014",
+        "kind": "phrase",
+        "label": "Approved V2 CTA 4",
+        "body": "Can I send you a few examples of what a Teamtastic experience could look like for your team?",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-cta"
+        ],
+        "sort_order": 134,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000015",
+        "kind": "phrase",
+        "label": "Approved V2 CTA 5",
+        "body": "Would you be interested in learning how we can make your next team get-together a little less ordinary?",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-cta"
+        ],
+        "sort_order": 135,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000016",
+        "kind": "rule",
+        "label": "First-contact prohibited wording 1",
+        "body": "I hope this email finds you well.",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-avoid"
+        ],
+        "sort_order": 136,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000017",
+        "kind": "rule",
+        "label": "First-contact prohibited wording 2",
+        "body": "I wanted to reach out.",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-avoid"
+        ],
+        "sort_order": 137,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000018",
+        "kind": "rule",
+        "label": "First-contact prohibited wording 3",
+        "body": "I am reaching out to introduce our services.",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-avoid"
+        ],
+        "sort_order": 138,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000019",
+        "kind": "rule",
+        "label": "First-contact prohibited wording 4",
+        "body": "I'm reaching out to introduce",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-avoid"
+        ],
+        "sort_order": 139,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000020",
+        "kind": "rule",
+        "label": "First-contact prohibited wording 5",
+        "body": "Synergy",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-avoid"
+        ],
+        "sort_order": 140,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000021",
+        "kind": "rule",
+        "label": "First-contact prohibited wording 6",
+        "body": "Leverage",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-avoid"
+        ],
+        "sort_order": 141,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000022",
+        "kind": "rule",
+        "label": "First-contact prohibited wording 7",
+        "body": "Guaranteed results",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-avoid"
+        ],
+        "sort_order": 142,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000023",
+        "kind": "rule",
+        "label": "First-contact prohibited wording 8",
+        "body": "Your quote confirms",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-avoid"
+        ],
+        "sort_order": 143,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000024",
+        "kind": "rule",
+        "label": "First-contact prohibited wording 9",
+        "body": "Available options would be outlined in your event quote.",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-avoid"
+        ],
+        "sort_order": 144,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      },
+      {
+        "id": "827af013-1213-4eed-b200-000000000025",
+        "kind": "rule",
+        "label": "First-contact prohibited wording 10",
+        "body": "The kind of employee engagement we aim to create.",
+        "tags": [
+          "brand:teamtastic",
+          "channel:email",
+          "version:first-contact-v2",
+          "role:first-contact-avoid"
+        ],
+        "sort_order": 145,
+        "enabled": true,
+        "approved_by": "Owner approved V2 sample publication in Codex chat",
+        "approved_at": "2026-12-13 21:33:57.140824+00"
+      }
+    ],
+    "old_v1_entries_disabled": 5,
+    "unrelated_entries_unchanged": 27
+  },
+  "live_checks": [
+    {
+      "name": "Ngoc Tang",
+      "tab": "249424421",
+      "subject": "Let's bring some fun to Anju Software",
+      "body_digest": "8e9709e9",
+      "word_count": 128,
+      "body_matches_approved_sample": true,
+      "subject_matches": true,
+      "word_count_matches": true,
+      "signature_exact": true,
+      "no_confirm_actions": true
+    },
+    {
+      "name": "Alina Pakhucha",
+      "tab": "249424424",
+      "subject": "Your team deserves a play break",
+      "body_digest": "7134395e",
+      "word_count": 142,
+      "body_matches_approved_sample": true,
+      "subject_matches": true,
+      "word_count_matches": true,
+      "signature_exact": true,
+      "no_confirm_actions": true
+    },
+    {
+      "name": "Ashley Kelly",
+      "tab": "249424427",
+      "subject": "Ready to bring out your team's competitive side?",
+      "body_digest": "1a2e823e",
+      "word_count": 128,
+      "body_matches_approved_sample": true,
+      "subject_matches": true,
+      "word_count_matches": true,
+      "signature_exact": true,
+      "no_confirm_actions": true
+    },
+    {
+      "name": "Leah Knobler",
+      "tab": "249424430",
+      "subject": "Your next team event doesn't have to be ordinary",
+      "body_digest": "3bde783f",
+      "word_count": 132,
+      "body_matches_approved_sample": true,
+      "subject_matches": true,
+      "word_count_matches": true,
+      "signature_exact": true,
+      "no_confirm_actions": true
+    }
+  ],
+  "alina_alternative_retains_subject": true,
+  "unapproved_subject_holds_without_preview": true,
+  "safety": {
+    "before": {
+      "off": true,
+      "tasks": {
+        "4f18b9a4-81c1-4d72-9e21-40f6cc51d493": {
+          "hash": "f5b30ccb6643deb42fd1a0114983fcf0",
+          "status": "open"
+        },
+        "cd2794ed-b9e2-490c-9e1b-2c9da5287ceb": {
+          "hash": "93e5430a4e0deaf316299d9a455a0bad",
+          "status": "open"
+        },
+        "fb12248c-f8d3-4a88-8d42-5008d4ef06f0": {
+          "hash": "95c6b6445099690188f5d3b2d73b9680",
+          "status": "open"
+        }
+      },
+      "counts": {
+        "drafts": 0,
+        "messages": 0,
+        "enrichment_requests": 4
+      },
+      "contacts": {
+        "599f825f-f762-452d-a858-1b10f2da5780": "b005c940126921a28b281a4344b92b4d",
+        "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f": "5b7182f7997858751aa77f34c9fc2dc6",
+        "ee9926cf-e344-47c8-bde7-fcc5d9dca75e": "6cb148ad8463aa807996057c4c2dbf8f"
+      },
+      "companies": {
+        "1a049fc3-b5eb-4aac-9438-19be75cc02e2": "480611cfc3a6bcc71b0fd2d9c4d4bd6a",
+        "867ca66e-ef31-4a97-b201-911ccd6fcf7b": "a6f3f007f29d0abb9a6d92f134a9eb85",
+        "a348d333-1def-4954-b31d-501ea94b406e": "3d614eca395d3772ebaf4574ac08e624"
+      },
+      "config_hash": "16e2f55500654759268dd4f98e2e7739"
+    },
+    "after": {
+      "off": true,
+      "tasks": {
+        "4f18b9a4-81c1-4d72-9e21-40f6cc51d493": {
+          "hash": "f5b30ccb6643deb42fd1a0114983fcf0",
+          "status": "open"
+        },
+        "cd2794ed-b9e2-490c-9e1b-2c9da5287ceb": {
+          "hash": "93e5430a4e0deaf316299d9a455a0bad",
+          "status": "open"
+        },
+        "fb12248c-f8d3-4a88-8d42-5008d4ef06f0": {
+          "hash": "95c6b6445099690188f5d3b2d73b9680",
+          "status": "open"
+        }
+      },
+      "counts": {
+        "drafts": 0,
+        "messages": 0,
+        "enrichment_requests": 4
+      },
+      "contacts": {
+        "599f825f-f762-452d-a858-1b10f2da5780": "b005c940126921a28b281a4344b92b4d",
+        "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f": "5b7182f7997858751aa77f34c9fc2dc6",
+        "ee9926cf-e344-47c8-bde7-fcc5d9dca75e": "6cb148ad8463aa807996057c4c2dbf8f"
+      },
+      "companies": {
+        "1a049fc3-b5eb-4aac-9438-19be75cc02e2": "480611cfc3a6bcc71b0fd2d9c4d4bd6a",
+        "867ca66e-ef31-4a97-b201-911ccd6fcf7b": "a6f3f007f29d0abb9a6d92f134a9eb85",
+        "a348d333-1def-4954-b31d-501ea94b406e": "3d614eca395d3772ebaf4574ac08e624"
+      },
+      "config_hash": "16e2f55500654759268dd4f98e2e7739"
+    },
+    "before_extra": {
+      "v2_count": 0,
+      "leah_tasks": {},
+      "voice_hash": "bcd9315791137e6b3e4279663aaf5ff5",
+      "leah_company_hash": "83c60b3a8f8a928e6a303500222e842c",
+      "leah_contact_hash": "c052f3b3450da4543bcaca0a9b1af1be",
+      "unchanged_voice_hash": "049993fccb9e743f438b93c223342dd5"
+    },
+    "after_extra": {
+      "leah_tasks": {},
+      "leah_company_hash": "83c60b3a8f8a928e6a303500222e842c",
+      "leah_contact_hash": "c052f3b3450da4543bcaca0a9b1af1be",
+      "unrelated_voice_hash": "049993fccb9e743f438b93c223342dd5"
+    },
+    "checks": {
+      "contacts_companies_tasks_and_controls_unchanged": true,
+      "all_three_tasks_open": true,
+      "restricted_controls_off": true,
+      "leah_contact_company_tasks_unchanged": true,
+      "unrelated_27_voice_entries_unchanged": true,
+      "no_new_enrichment_messages_or_saved_outreach": true
+    }
+  },
+  "limits": "Owner approved the four draft bodies and library, not sending or task completion. Subject metadata/sample register exists; no persistent live assignment store or response analytics activated. Separate campaign, response and nurture paths remain unchanged; gameplay/server/Host and Stripe untouched."
+}

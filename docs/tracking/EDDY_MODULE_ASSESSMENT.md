@@ -1,5 +1,11 @@
 # Eddy module assessment
 
+## First-contact V2 release — December 13, 2026 (published and live verified)
+
+[PR58](https://github.com/moveupwithmike/Teamtastic_Website/pull/58) is merged; Production aa50e631 is live and all PR/main checks pass. Owner-approved25 V2 entries install four subjects, five CTAs, four experience-led body variants, exact Michael Glass signature and100–150-word rules. Only five V1 entries retired; other27 voice entries unchanged. Fresh Chrome previews match all four approved samples: Ngoc128/Alina142/Ashley128/Leah132words. Alina’s alternative retains the selected subject; an unapproved subject holds safely. [Release proof](evidence/2026-12-13-first-contact-v2/release-verification.json).
+
+All four contacts/companies and existing tasks unchanged; Alina/Ngoc/Ashley tasks remain open. Operating config, enrichment/message/outreach counts unchanged; all restrictions preserved. Subject metadata and sample assignment register do not activate persistent attribution or analytics. Separate campaign/reply/nurture paths remain unchanged. Next: separately align campaign introduction/follow-up drafts and implement subject/send attribution before any future sending beta. Copy approval is not suitability, task-completion or outreach approval. Earlier unpublished V2 notes below are historical and superseded; module counts unchanged.
+
 ## First-contact strategy V2 — December 13, 2026 (tested locally; unpublished)
 
 Owner V2 requirements replace the90-word floor, old subject format, short signature and quote-disclaimer copy. Local V2 uses four approved subjects, five approved CTAs, four experience-led body variants, exact Michael Glass signature and100–150-word checks including greeting. Four saved-contact samples (Ngoc/Alina/Ashley/Leah) pass at128/142/128/132words, with different hooks/subjects/CTAs and verified name/company plus optional saved role only.1195 Website tests/types/lint/build pass. [Review samples, conflicts and decisions](evidence/2026-12-13-first-contact-v2/README.md).
