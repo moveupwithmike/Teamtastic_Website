@@ -31,7 +31,8 @@
     "status_counts_as_of": "2026-12-11",
     "readiness_counts_note": "The readiness_counts below retain the dated November 29 consolidation categories. Current module statuses are counted in status_counts, refreshed December 11; this was a targeted owner-workflow check, not a fresh 50-module audit.",
     "latest_owner_workflow": "Five labelled fictional contacts passed actual rollback scoring and isolated Website lookup/preview tests for good/poor fit, missing data and duplicate first names. QA gates preserved. 1,135 tests/types/lint pass. Zero retained fictional records; Ashley/task/config/voice unchanged. No provider, sending or wider beta activation.",
-    "latest_controlled_apollo_beta": "December13 completed all3 original contacts sequentially within actual3-credit cap: Alina/Valor60, Ngoc/Anju50 saved with open owner tasks; Steph now Contexto Investments Argentina14 employees rejected/no capture. Bounded batch safeguard installed/23rollback+12Office+16worker checks pass; manual off, batch closed, Ashley unchanged. No outreach or wider acquisition activation."
+    "latest_controlled_apollo_beta": "December13 completed all3 original contacts sequentially within actual3-credit cap: Alina/Valor60, Ngoc/Anju50 saved with open owner tasks; Steph now Contexto Investments Argentina14 employees rejected/no capture. Bounded batch safeguard installed/23rollback+12Office+16worker checks pass; manual off, batch closed, Ashley unchanged. No outreach or wider acquisition activation.",
+    "latest_source_reconciliation": "December13 owner-approved PR49 reconciles the tested bounded Apollo safeguard, installed migration, tests and beta evidence. Live installed function bodies match source; manual/restricted controls off, batch closed,3 verified credits, Ashley hashes unchanged. Unrelated dirty shared checkout preserved. No provider call or database reapply."
   },
   "modules": [
     {

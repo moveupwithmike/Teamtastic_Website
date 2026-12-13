@@ -6,7 +6,7 @@ All three exact approved lookups ran sequentially: Alina/Valor score60 and Ngoc/
 
 Owner-approved bounded backend allowance is installed/live verified; default one-per-day guard remains outside explicit batches.23 rollback database checks,12 Office tests and16 worker tests pass. Batch closed; enrichment off; original config values restored and Ashley contact/company/task unchanged. [Full results](evidence/2026-12-13-apollo-batch-completion/README.md). Module counts unchanged: controlled proof is not unrestricted acquisition certification.
 
-Next: owner reviews Alina and Ngoc and unsent previews. No remaining lookup allowance; Steph is not an eligible captured lead. Migration/tests/evidence committed locally; no Website deployment/main merge. Earlier “remaining two held/later-day” instructions below are superseded.
+Next: owner reviews Alina and Ngoc and unsent previews. No remaining lookup allowance; Steph is not an eligible captured lead. Source/migration/evidence reconciliation: owner-approved [PR #49](https://github.com/moveupwithmike/Teamtastic_Website/pull/49); installed function bodies match source, controls remain off and Ashley hashes unchanged. No database reapply or Website application-code change. Earlier “remaining two held/later-day” instructions below are superseded.
 
 
 ## Controlled Apollo beta — December 13, 2026 (1 of 3 verified; remaining held)
