@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { startTransition, useCallback, useState } from "react";
 import { ArrowRight, Calendar, Check, Loader2 } from "lucide-react";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import { captureLead, createSubmissionId } from "@/lib/lead-client";
@@ -46,14 +46,17 @@ export default function CorporateLeadForm({
   defaultOccasion = "",
   holidayQualification = false,
   defaultTeamSize = "",
+  testRecipient = "",
+  sendTestConfirmationAction = null,
 } = {}) {
+  const testMode = starterGameShow && Boolean(sendTestConfirmationAction);
   const [form, setForm] = useState({
     ...initialForm,
     occasion: defaultOccasion,
     teamSize: defaultTeamSize,
     packageInterest: starterGameShow ? STARTER_GAME_SHOW.packageInterest : "",
   });
-  const [submissionId] = useState(() => createSubmissionId());
+  const [submissionId, setSubmissionId] = useState(() => createSubmissionId());
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileReset, setTurnstileReset] = useState(0);
   const [status, setStatus] = useState("idle");
@@ -81,6 +84,27 @@ export default function CorporateLeadForm({
       key, controls.has(key) ? String(controls.get(key)) : form[key],
     ]));
     setForm((current) => ({ ...current, ...submitted }));
+    if (testMode) {
+      if (status === "submitting") return;
+      setStatus("submitting");
+      setError("");
+      startTransition(async () => {
+        try {
+          const result = await sendTestConfirmationAction({
+            submissionId,
+            name: submitted.name,
+            preferredEventDate: submitted.preferredEventDate,
+            teamSize: submitted.teamSize,
+          });
+          setStatus(result.success ? "success" : "idle");
+          if (!result.success) setError(result.message);
+        } catch {
+          setError("The test confirmation could not be sent. Please try again.");
+          setStatus("idle");
+        }
+      });
+      return;
+    }
     if (!turnstileToken) {
       setError("Please complete secure verification.");
       return;
@@ -133,6 +157,19 @@ export default function CorporateLeadForm({
   }
 
   if (status === "success") {
+    if (testMode) {
+      return (
+        <div className="rounded-3xl border border-emerald-400/25 bg-emerald-500/5 p-7 sm:p-9">
+          <div role="status">
+            <h3 className="text-2xl font-extrabold text-white">Test confirmation sent</h3>
+            <p className="mt-2 text-sm text-zinc-300">Check {testRecipient} for the requested date and player count.</p>
+          </div>
+          <button type="button" onClick={() => { setSubmissionId(createSubmissionId()); setStatus("idle"); }} className="mt-5 rounded-xl border border-white/20 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">
+            Send another test
+          </button>
+        </div>
+      );
+    }
     return (
       <div className="rounded-3xl border border-emerald-400/25 bg-emerald-500/5 p-7 sm:p-9">
         <div className="flex items-start gap-4">
@@ -180,12 +217,16 @@ export default function CorporateLeadForm({
       <div className="mb-6">
         <p className="text-xs font-black uppercase tracking-[0.18em] text-brand-pink">{eyebrow}</p>
         <h3 className="mt-2 text-2xl font-extrabold text-white">{title}</h3>
-        <p className="mt-2 text-sm text-zinc-400">{starterGameShow ? starterGameShowSummary() : subtitle}</p>
+        <p className="mt-2 text-sm text-zinc-400">{testMode ? `Send a confirmation to ${testRecipient}.` : starterGameShow ? starterGameShowSummary() : subtitle}</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <input required name="name" value={form.name} onChange={update} placeholder="Your name" aria-label="Your name" className="h-12 rounded-xl border border-white/10 bg-white/5 px-4 text-white placeholder:text-zinc-500" />
-        <input required type="email" name="email" value={form.email} onChange={update} placeholder={isFamily ? "Email address" : "Work email"} aria-label={isFamily ? "Email address" : "Work email"} className="h-12 rounded-xl border border-white/10 bg-white/5 px-4 text-white placeholder:text-zinc-500" />
-        <input required={!isFamily} name="company" value={form.company} onChange={update} placeholder={isFamily ? "Family / group name (optional)" : "Company"} aria-label={isFamily ? "Family or group name" : "Company"} className="h-12 rounded-xl border border-white/10 bg-white/5 px-4 text-white placeholder:text-zinc-500" />
+        {!testMode && (
+          <>
+            <input required type="email" name="email" value={form.email} onChange={update} placeholder={isFamily ? "Email address" : "Work email"} aria-label={isFamily ? "Email address" : "Work email"} className="h-12 rounded-xl border border-white/10 bg-white/5 px-4 text-white placeholder:text-zinc-500" />
+            <input required={!isFamily} name="company" value={form.company} onChange={update} placeholder={isFamily ? "Family / group name (optional)" : "Company"} aria-label={isFamily ? "Family or group name" : "Company"} className="h-12 rounded-xl border border-white/10 bg-white/5 px-4 text-white placeholder:text-zinc-500" />
+          </>
+        )}
         {starterGameShow ? (
           <input required type="number" min="1" max={STARTER_GAME_SHOW.maxPlayers} name="teamSize" value={form.teamSize} onChange={update} aria-label="Number of players" placeholder={`Players (up to ${STARTER_GAME_SHOW.maxPlayers})`} className={fieldStyle} />
         ) : (
@@ -205,39 +246,43 @@ export default function CorporateLeadForm({
             )}
           </select>
         )}
-        <select required name="occasion" value={form.occasion} onChange={update} aria-label="Occasion" className="h-12 rounded-xl border border-white/10 bg-zinc-900 px-4 text-white">
-          {isFamily ? (
-            <>
-              <option value="">What are you planning?</option>
-              <option value="birthday">Birthday</option><option value="reunion">Reunion</option>
-              <option value="holiday">Holiday gathering</option><option value="anniversary">Anniversary</option>
-              <option value="graduation">Graduation</option><option value="long-distance">Long-distance family night</option>
-              <option value="multigenerational">Multigenerational family gathering</option>
-            </>
-          ) : (
-            <>
-              <option value="">What are you planning?</option>
-              <option value="social-hour">Team social</option><option value="holiday">Holiday event</option>
-              <option value="onboarding">Onboarding</option><option value="private-milestone">Milestone celebration</option>
-            </>
-          )}
-        </select>
-        <select name="vibe" value={form.vibe} onChange={update} aria-label="Preferred vibe (optional)" className="h-12 rounded-xl border border-white/10 bg-zinc-900 px-4 text-white">
-          {isFamily ? (
-            <>
-              <option value="">Preferred vibe (optional)</option>
-              <option value="high-energy">High-energy competition</option><option value="funny-casual">Funny and casual</option>
-              <option value="creative-silly">Creative and silly</option><option value="celebration">Celebration and awards</option>
-            </>
-          ) : (
-            <>
-              <option value="">Preferred vibe (optional)</option>
-              <option value="competitive">Competitive</option><option value="social">Funny and social</option>
-              <option value="collaborative">Collaborative</option><option value="icebreaker">Easy icebreaker</option>
-            </>
-          )}
-        </select>
-        <HostLanguageField value={form.hostLanguage} onChange={update} className="sm:col-span-2" />
+        {!testMode && (
+          <>
+            <select required name="occasion" value={form.occasion} onChange={update} aria-label="Occasion" className="h-12 rounded-xl border border-white/10 bg-zinc-900 px-4 text-white">
+              {isFamily ? (
+                <>
+                  <option value="">What are you planning?</option>
+                  <option value="birthday">Birthday</option><option value="reunion">Reunion</option>
+                  <option value="holiday">Holiday gathering</option><option value="anniversary">Anniversary</option>
+                  <option value="graduation">Graduation</option><option value="long-distance">Long-distance family night</option>
+                  <option value="multigenerational">Multigenerational family gathering</option>
+                </>
+              ) : (
+                <>
+                  <option value="">What are you planning?</option>
+                  <option value="social-hour">Team social</option><option value="holiday">Holiday event</option>
+                  <option value="onboarding">Onboarding</option><option value="private-milestone">Milestone celebration</option>
+                </>
+              )}
+            </select>
+            <select name="vibe" value={form.vibe} onChange={update} aria-label="Preferred vibe (optional)" className="h-12 rounded-xl border border-white/10 bg-zinc-900 px-4 text-white">
+              {isFamily ? (
+                <>
+                  <option value="">Preferred vibe (optional)</option>
+                  <option value="high-energy">High-energy competition</option><option value="funny-casual">Funny and casual</option>
+                  <option value="creative-silly">Creative and silly</option><option value="celebration">Celebration and awards</option>
+                </>
+              ) : (
+                <>
+                  <option value="">Preferred vibe (optional)</option>
+                  <option value="competitive">Competitive</option><option value="social">Funny and social</option>
+                  <option value="collaborative">Collaborative</option><option value="icebreaker">Easy icebreaker</option>
+                </>
+              )}
+            </select>
+            <HostLanguageField value={form.hostLanguage} onChange={update} className="sm:col-span-2" />
+          </>
+        )}
         {(starterGameShow || holidayQualification) && (
           <label className="text-xs font-semibold text-zinc-300">
             Preferred event date
@@ -290,18 +335,20 @@ export default function CorporateLeadForm({
           </>
         )}
       </div>
-      <div className="mt-5"><TurnstileWidget onToken={handleToken} resetKey={turnstileReset} /></div>
+      {!testMode && <div className="mt-5"><TurnstileWidget onToken={handleToken} resetKey={turnstileReset} /></div>}
       {error && <p role="alert" className="mt-3 text-sm text-rose-400">{error}</p>}
-      <button disabled={status === "submitting" || !turnstileToken} className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#D81B60] px-5 text-sm font-bold text-white hover:bg-pink-600 disabled:cursor-not-allowed disabled:opacity-40">
-        {status === "submitting" ? <><Loader2 className="h-4 w-4 animate-spin" /> Saving securely…</> : <>{submitLabel} <ArrowRight className="h-4 w-4" /></>}
+      <button disabled={status === "submitting" || (!testMode && !turnstileToken)} className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#D81B60] px-5 text-sm font-bold text-white hover:bg-pink-600 disabled:cursor-not-allowed disabled:opacity-40">
+        {status === "submitting" ? <><Loader2 className="h-4 w-4 animate-spin" /> {testMode ? "Sending test…" : "Saving securely…"}</> : <>{submitLabel} <ArrowRight className="h-4 w-4" /></>}
       </button>
-      <p className="mt-3 text-center text-xs text-zinc-500">
+      {!testMode && (
+        <p className="mt-3 text-center text-xs text-zinc-500">
           No obligation. We’ll reply within one business day. By submitting you agree to our{" "}
           <a href="/privacy" className="text-zinc-400 underline underline-offset-2 hover:text-white">privacy policy</a>{" "}
           and{" "}
           <a href="/terms" className="text-zinc-400 underline underline-offset-2 hover:text-white">terms</a>. We may
           email you about your inquiry and occasionally share event ideas — you can opt out anytime.
         </p>
+      )}
     </form>
   );
 }

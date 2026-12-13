@@ -11,7 +11,7 @@ import { HTTP_TIMEOUT_MS } from "@/lib/server/http";
  *   recipient: string | string[],
  *   from?: string,
  *   subject: string,
- *   text: string,
+ *   text?: string,
  *   html?: string,
  *   idempotencyKey: string,
  *   timeoutMs?: number,

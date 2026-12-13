@@ -5,9 +5,9 @@ import { getSupabaseAdmin } from "@/lib/server/supabase-admin";
 import { captureServerEvent } from "@/lib/server/posthog";
 import { hashKey, rateLimited } from "@/lib/server/rate-limit";
 import { verifyTurnstile } from "@/lib/server/turnstile";
-import { clean } from "@/lib/server/validation";
+import { clean, optionalIsoDate } from "@/lib/server/validation";
 import { HOST_LANGUAGES } from "@/lib/host-languages";
-import { STARTER_GAME_SHOW } from "@/lib/pricing";
+import { STARTER_GAME_SHOW, isStarterGameShowPlayerCount } from "@/lib/pricing";
 
 const SOURCES = new Set([
   "discover_free_game", "discover_live_host", "free_games_live_host", "live_host_enquiry",
@@ -34,13 +34,6 @@ function response(status, code, message, retryable = false) {
 
 function validEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
-}
-
-function optionalIsoDate(value) {
-  const date = typeof value === "string" ? value.trim() : "";
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
-  const parsed = new Date(`${date}T00:00:00Z`);
-  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date ? date : null;
 }
 
 export async function POST(request) {
@@ -96,7 +89,7 @@ export async function POST(request) {
   }
   const audienceType = FAMILY_SOURCES.has(source) ? "family" : "corporate";
   if (packageInterest === STARTER_GAME_SHOW.packageInterest && (
-    audienceType !== "corporate" || !preferredDate || !/^[1-9]\d*$/.test(teamSize) || Number(teamSize) > STARTER_GAME_SHOW.maxPlayers
+    audienceType !== "corporate" || !preferredDate || !isStarterGameShowPlayerCount(teamSize)
   )) {
     return response(400, "INVALID_STARTER_GAME_SHOW", `Please choose an event date and a group size of 1–${STARTER_GAME_SHOW.maxPlayers} players.`);
   }
