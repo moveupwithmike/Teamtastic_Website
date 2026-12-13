@@ -1,0 +1,454 @@
+{
+  "scope": "Offline actual Website function replay with read-only saved identity snapshots. No live settings, records, tasks or campaigns changed.",
+  "status": "proposed_drafts_for_human_review",
+  "samples": [
+    {
+      "name": "Ngoc Tang",
+      "role": "Head of People",
+      "company": "Anju Software",
+      "prospect_id": "599f825f-f762-452d-a858-1b10f2da5780",
+      "subject": "Let's bring some fun to Anju Software",
+      "body": "Hi Ngoc,\n\nWhen was the last time your team got together simply to have fun?\n\nI'm Michael, founder of Teamtastic. We bring colleagues together through interactive, professionally hosted game show experiences designed around laughter, friendly competition and meaningful connections.\n\nPicture the team at Anju Software cheering each other on, discovering a colleague's competitive streak and sharing a story they'll still be smiling about afterwards. It's a refreshing break from the usual work routine, with a professional host guiding the experience.\n\nMore than games. An experience.\n\nImagine making it your own with company trivia, inside jokes, branded visuals or custom awards that reflect your team's personalities.\n\nI'd love to share a few ideas for your next team get-together. Would you be open to exploring what that could look like?\n\nMichael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "word_count_excluding_signature": 128,
+      "subject_assignment": {
+        "prospect_id": "599f825f-f762-452d-a858-1b10f2da5780",
+        "subject_entry_id": "827af013-1213-4eed-b200-000000000007",
+        "subject": "Let's bring some fun to Anju Software",
+        "wording_version": "first-contact-v2",
+        "assignment_key": "first-contact-v2:599f825f-f762-452d-a858-1b10f2da5780:827af013-1213-4eed-b200-000000000007",
+        "selection": "requested_approved_subject",
+        "persisted": false,
+        "status": "preview_only",
+        "delivery_count": 0,
+        "response_rate": null
+      },
+      "voice_sources": [
+        {
+          "id": "827af013-1213-4eed-b200-000000000002",
+          "label": "V2 experience introduction 1"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000011",
+          "label": "Approved V2 CTA 1"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000007",
+          "label": "Approved V2 subject 1"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000006",
+          "label": "Approved Michael Glass founder signature"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000001",
+          "label": "First-contact V2 strategy"
+        },
+        {
+          "id": "dbf6c869-f3c0-4817-a4f3-b68b1cdabd2f",
+          "label": "Marketing guardrails"
+        },
+        {
+          "id": "99a59ce6-471d-4a9f-9591-2951d651d45a",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "fb2710e7-f63a-4d6b-a6da-f5102f9a557f",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "4f8875f0-bd97-493b-a74a-f1d702f8ecf4",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000016",
+          "label": "First-contact prohibited wording 1"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000017",
+          "label": "First-contact prohibited wording 2"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000018",
+          "label": "First-contact prohibited wording 3"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000019",
+          "label": "First-contact prohibited wording 4"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000020",
+          "label": "First-contact prohibited wording 5"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000021",
+          "label": "First-contact prohibited wording 6"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000022",
+          "label": "First-contact prohibited wording 7"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000023",
+          "label": "First-contact prohibited wording 8"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000024",
+          "label": "First-contact prohibited wording 9"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000025",
+          "label": "First-contact prohibited wording 10"
+        },
+        {
+          "id": "25c80322-9bd3-496f-a81b-c2de9b90c838",
+          "label": "Claims requiring evidence"
+        }
+      ],
+      "validation": {
+        "word_range": true,
+        "approved_subject": true,
+        "approved_signature": true,
+        "verified_saved_identity_only": true,
+        "no_quote_or_pricing_disclaimer": true,
+        "no_model_provider_or_writes": true,
+        "human_review_required": true
+      }
+    },
+    {
+      "name": "Alina Pakhucha",
+      "role": "People Operations Manager",
+      "company": "Valor Software",
+      "prospect_id": "ee9926cf-e344-47c8-bde7-fcc5d9dca75e",
+      "subject": "Your team deserves a play break",
+      "body": "Hi Alina,\n\nWho on your team might reveal a surprisingly competitive side once the game begins?\n\nI'm Michael, founder of Teamtastic. Our interactive, professionally hosted game show experiences give colleagues space to share a laugh, cheer each other on and connect through a little friendly competition.\n\nYour role as People Operations Manager made me think this might be an idea worth sharing.\n\nImagine a get-together at Valor Software with playful challenges and opportunities to see familiar colleagues in a different light. A professional host guides the experience, leaving your team free to take part in the fun.\n\nMore than games. An experience.\n\nWe can explore company trivia, branded visuals and custom awards as creative ways to make the experience feel personal to your team.\n\nCan I send you a few examples of what a Teamtastic experience could look like for your team?\n\nMichael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "word_count_excluding_signature": 142,
+      "subject_assignment": {
+        "prospect_id": "ee9926cf-e344-47c8-bde7-fcc5d9dca75e",
+        "subject_entry_id": "827af013-1213-4eed-b200-000000000008",
+        "subject": "Your team deserves a play break",
+        "wording_version": "first-contact-v2",
+        "assignment_key": "first-contact-v2:ee9926cf-e344-47c8-bde7-fcc5d9dca75e:827af013-1213-4eed-b200-000000000008",
+        "selection": "requested_approved_subject",
+        "persisted": false,
+        "status": "preview_only",
+        "delivery_count": 0,
+        "response_rate": null
+      },
+      "voice_sources": [
+        {
+          "id": "827af013-1213-4eed-b200-000000000004",
+          "label": "V2 experience introduction 3"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000014",
+          "label": "Approved V2 CTA 4"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000008",
+          "label": "Approved V2 subject 2"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000006",
+          "label": "Approved Michael Glass founder signature"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000001",
+          "label": "First-contact V2 strategy"
+        },
+        {
+          "id": "dbf6c869-f3c0-4817-a4f3-b68b1cdabd2f",
+          "label": "Marketing guardrails"
+        },
+        {
+          "id": "99a59ce6-471d-4a9f-9591-2951d651d45a",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "fb2710e7-f63a-4d6b-a6da-f5102f9a557f",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "4f8875f0-bd97-493b-a74a-f1d702f8ecf4",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000016",
+          "label": "First-contact prohibited wording 1"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000017",
+          "label": "First-contact prohibited wording 2"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000018",
+          "label": "First-contact prohibited wording 3"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000019",
+          "label": "First-contact prohibited wording 4"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000020",
+          "label": "First-contact prohibited wording 5"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000021",
+          "label": "First-contact prohibited wording 6"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000022",
+          "label": "First-contact prohibited wording 7"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000023",
+          "label": "First-contact prohibited wording 8"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000024",
+          "label": "First-contact prohibited wording 9"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000025",
+          "label": "First-contact prohibited wording 10"
+        },
+        {
+          "id": "25c80322-9bd3-496f-a81b-c2de9b90c838",
+          "label": "Claims requiring evidence"
+        }
+      ],
+      "validation": {
+        "word_range": true,
+        "approved_subject": true,
+        "approved_signature": true,
+        "verified_saved_identity_only": true,
+        "no_quote_or_pricing_disclaimer": true,
+        "no_model_provider_or_writes": true,
+        "human_review_required": true
+      }
+    },
+    {
+      "name": "Ashley Kelly",
+      "role": "Workplace & Employee Experience Manager",
+      "company": "CloudFit Software",
+      "prospect_id": "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f",
+      "subject": "Ready to bring out your team's competitive side?",
+      "body": "Hi Ashley,\n\nCould your next team get-together use a little less small talk and a little more laughter?\n\nI'm Michael, founder of Teamtastic. We bring people together through interactive, professionally hosted game show experiences, with friendly competition and shared moments at the heart of the fun.\n\nFor the team at CloudFit Software, picture colleagues swapping everyday work conversations for playful challenges, cheering for a teammate and discovering a shared sense of humour. A professional host guides the experience so participants can focus on joining in.\n\nMore than games. An experience.\n\nCompany trivia, inside jokes, branded visuals and custom awards offer creative starting points for an experience that celebrates your team's personality.\n\nWould you be interested in seeing how we could bring a little more fun to your team?\n\nMichael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "word_count_excluding_signature": 128,
+      "subject_assignment": {
+        "prospect_id": "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f",
+        "subject_entry_id": "827af013-1213-4eed-b200-000000000009",
+        "subject": "Ready to bring out your team's competitive side?",
+        "wording_version": "first-contact-v2",
+        "assignment_key": "first-contact-v2:6ce9661d-db77-4b4a-992e-7fe2af8d6a9f:827af013-1213-4eed-b200-000000000009",
+        "selection": "requested_approved_subject",
+        "persisted": false,
+        "status": "preview_only",
+        "delivery_count": 0,
+        "response_rate": null
+      },
+      "voice_sources": [
+        {
+          "id": "827af013-1213-4eed-b200-000000000005",
+          "label": "V2 experience introduction 4"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000012",
+          "label": "Approved V2 CTA 2"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000009",
+          "label": "Approved V2 subject 3"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000006",
+          "label": "Approved Michael Glass founder signature"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000001",
+          "label": "First-contact V2 strategy"
+        },
+        {
+          "id": "dbf6c869-f3c0-4817-a4f3-b68b1cdabd2f",
+          "label": "Marketing guardrails"
+        },
+        {
+          "id": "99a59ce6-471d-4a9f-9591-2951d651d45a",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "fb2710e7-f63a-4d6b-a6da-f5102f9a557f",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "4f8875f0-bd97-493b-a74a-f1d702f8ecf4",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000016",
+          "label": "First-contact prohibited wording 1"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000017",
+          "label": "First-contact prohibited wording 2"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000018",
+          "label": "First-contact prohibited wording 3"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000019",
+          "label": "First-contact prohibited wording 4"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000020",
+          "label": "First-contact prohibited wording 5"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000021",
+          "label": "First-contact prohibited wording 6"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000022",
+          "label": "First-contact prohibited wording 7"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000023",
+          "label": "First-contact prohibited wording 8"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000024",
+          "label": "First-contact prohibited wording 9"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000025",
+          "label": "First-contact prohibited wording 10"
+        },
+        {
+          "id": "25c80322-9bd3-496f-a81b-c2de9b90c838",
+          "label": "Claims requiring evidence"
+        }
+      ],
+      "validation": {
+        "word_range": true,
+        "approved_subject": true,
+        "approved_signature": true,
+        "verified_saved_identity_only": true,
+        "no_quote_or_pricing_disclaimer": true,
+        "no_model_provider_or_writes": true,
+        "human_review_required": true
+      }
+    },
+    {
+      "name": "Leah Knobler",
+      "role": "People & Talent Leader",
+      "company": "Help Scout",
+      "prospect_id": "aa0dfde5-1c33-47d0-8dd6-ea4025fb8894",
+      "subject": "Your next team event doesn't have to be ordinary",
+      "body": "Hi Leah,\n\nWhat would happen if your next team get-together came with a buzzer instead of an agenda?\n\nI'm Michael, founder of Teamtastic. I create interactive, professionally hosted game show experiences that give colleagues a playful way to laugh, compete and connect beyond everyday work conversations.\n\nFor a future gathering at Help Scout, think quick-thinking challenges, shared cheers and a little friendly rivalry, with a professional host keeping the energy moving. The fun comes from the people taking part together, with games setting the stage for those shared moments.\n\nMore than games. An experience.\n\nCompany trivia, inside jokes and custom awards can give us creative ways to put your team's personality in the spotlight.\n\nWould you be interested in learning how we can make your next team get-together a little less ordinary?\n\nMichael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "word_count_excluding_signature": 132,
+      "subject_assignment": {
+        "prospect_id": "aa0dfde5-1c33-47d0-8dd6-ea4025fb8894",
+        "subject_entry_id": "827af013-1213-4eed-b200-000000000010",
+        "subject": "Your next team event doesn't have to be ordinary",
+        "wording_version": "first-contact-v2",
+        "assignment_key": "first-contact-v2:aa0dfde5-1c33-47d0-8dd6-ea4025fb8894:827af013-1213-4eed-b200-000000000010",
+        "selection": "requested_approved_subject",
+        "persisted": false,
+        "status": "preview_only",
+        "delivery_count": 0,
+        "response_rate": null
+      },
+      "voice_sources": [
+        {
+          "id": "827af013-1213-4eed-b200-000000000003",
+          "label": "V2 experience introduction 2"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000015",
+          "label": "Approved V2 CTA 5"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000010",
+          "label": "Approved V2 subject 4"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000006",
+          "label": "Approved Michael Glass founder signature"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000001",
+          "label": "First-contact V2 strategy"
+        },
+        {
+          "id": "dbf6c869-f3c0-4817-a4f3-b68b1cdabd2f",
+          "label": "Marketing guardrails"
+        },
+        {
+          "id": "99a59ce6-471d-4a9f-9591-2951d651d45a",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "fb2710e7-f63a-4d6b-a6da-f5102f9a557f",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "4f8875f0-bd97-493b-a74a-f1d702f8ecf4",
+          "label": "Prohibited phrase"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000016",
+          "label": "First-contact prohibited wording 1"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000017",
+          "label": "First-contact prohibited wording 2"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000018",
+          "label": "First-contact prohibited wording 3"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000019",
+          "label": "First-contact prohibited wording 4"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000020",
+          "label": "First-contact prohibited wording 5"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000021",
+          "label": "First-contact prohibited wording 6"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000022",
+          "label": "First-contact prohibited wording 7"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000023",
+          "label": "First-contact prohibited wording 8"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000024",
+          "label": "First-contact prohibited wording 9"
+        },
+        {
+          "id": "827af013-1213-4eed-b200-000000000025",
+          "label": "First-contact prohibited wording 10"
+        },
+        {
+          "id": "25c80322-9bd3-496f-a81b-c2de9b90c838",
+          "label": "Claims requiring evidence"
+        }
+      ],
+      "validation": {
+        "word_range": true,
+        "approved_subject": true,
+        "approved_signature": true,
+        "verified_saved_identity_only": true,
+        "no_quote_or_pricing_disclaimer": true,
+        "no_model_provider_or_writes": true,
+        "human_review_required": true
+      }
+    }
+  ]
+}

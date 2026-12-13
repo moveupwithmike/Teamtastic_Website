@@ -1,65 +1,62 @@
 // @vitest-environment node
-import { afterAll, expect, it, vi } from "vitest";
-import { writeFileSync } from "node:fs";
-import settings from "../../../../docs/tracking/evidence/2026-12-13-first-contact-guidance/proposed-settings.json";
+import { expect, it, vi } from "vitest";
+import settings from "../../../../docs/tracking/evidence/2026-12-13-first-contact-v2/proposed-settings.json";
 import library from "@/test/fixtures/eddy-email-brand.json";
 import { groupVoiceEntries } from "./social-voice";
 import { buildFirstContactPreview } from "./first-contact-preview";
 vi.mock("server-only", () => ({}));
-function voice() {
- return groupVoiceEntries([...library.live_entries,...settings.entries.map((entry,i)=>({...entry,id:`qa-${i}`}))]);
-}
-it("keeps proposed live configuration explicitly unapproved and disabled",()=>{
- expect(settings.status).toBe("proposed_not_applied");
- expect(settings.entries.every(entry=>!entry.enabled&&!entry.approved_at&&!entry.approved_by)).toBe(true);
+const ID="599f825f-f762-452d-a858-1b10f2da5780";
+const roles=role=>settings.entries.filter(entry=>entry.tags.includes(`role:${role}`));
+function voice() {return groupVoiceEntries([...library.live_entries,...structuredClone(settings.entries)]);}
+const compose=(options={})=>buildFirstContactPreview({voice:voice(),companyName:"Anju Software",jobTitle:"Head of People",prospectId:ID,...options});
+it("keeps proposed settings disabled until publication approval",()=>{
+ expect(settings.status).toBe("proposed_not_applied");expect(settings.entries.every(entry=>!entry.enabled&&!entry.approved_at&&!entry.approved_by)).toBe(true);
 });
-it("offers three conversational openings with founder, one CTA, website and signature",()=>{
- const openings=[];
- for(let variation=0;variation<3;variation++){
-  const draft=buildFirstContactPreview({voice:voice(),companyName:"Valor Software",variation});
-  expect(draft.ok).toBe(true);expect(draft.word_count).toBeGreaterThanOrEqual(90);expect(draft.word_count).toBeLessThanOrEqual(150);
-  expect(draft.caption).toContain("Michael, founder of Teamtastic");expect(draft.caption).toContain("Valor Software");
-  expect(draft.caption).toContain("professionally hosted");expect(draft.caption).toContain("friendly competition");
-  expect(draft.caption).toContain("employee engagement");expect(draft.caption).toContain("https://www.teamtastic.events");
-  expect(draft.caption).toContain("Founder, Teamtastic");expect(draft.caption).toContain("Play. Connect. Celebrate!");
-  expect(draft.caption).not.toMatch(/guarantee|discount|Michael as (?:your |the )?host|limited time/i);
-  // An opening question and a single final reply invitation, no extra CTA.
-  expect(draft.caption.match(/\?/g)).toHaveLength(2);
-  openings.push(draft.caption.split("\n")[0]);
- }
- expect(new Set(openings).size).toBe(3);
+it.each([0,1,2,3])("uses approved subject %i, 100–150-word experience copy, CTA and exact signature",identityVariant=>{
+ const draft=compose({identityVariant});expect(draft.ok).toBe(true);
+ expect(draft.word_count).toBeGreaterThanOrEqual(100);expect(draft.word_count).toBeLessThanOrEqual(150);
+ expect(draft.subject).toBe(roles("first-contact-subject")[identityVariant].body.replace("{{company_name}}","Anju Software"));
+ expect(draft.caption).toContain("Michael, founder of Teamtastic");expect(draft.caption).toContain("Anju Software");
+ expect(draft.caption).toContain("professionally hosted");expect(draft.caption).toMatch(/company trivia/i);
+ expect(draft.caption).toContain("More than games. An experience.");
+ expect(draft.caption).toContain("Michael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!");
+ expect(draft.caption).not.toMatch(/quote|pricing|guarantee|discount|remote|hybrid|culture|Michael as (?:your |the )?host|limited time/i);
+ expect(roles("first-contact-cta").some(entry=>draft.caption.includes(entry.body))).toBe(true);
+ expect(draft.subject_assignment).toMatchObject({prospect_id:ID,subject:draft.subject,wording_version:"first-contact-v2",persisted:false,status:"preview_only",response_rate:null,delivery_count:0});
 });
-it.each(["first-contact-guideline","first-contact-template","first-contact-signature","brand-policy"])("holds instead of reverting to slogans when %s is missing",role=>{
- const v=voice();for(const key of Object.keys(v))v[key]=v[key].filter(entry=>!entry.tags.includes(`role:${role}`));
- expect(buildFirstContactPreview({voice:v,companyName:"Anju Software"}).ok).toBe(false);
+it.each(["first-contact-guideline","first-contact-template","first-contact-signature","first-contact-subject","first-contact-cta","brand-policy"])("holds when required %s is missing",role=>{
+ const v=voice();for(const key of Object.keys(v))v[key]=v[key].filter(entry=>!entry.tags.includes(`role:${role}`));expect(compose({voice:v}).ok).toBe(false);
 });
-it("rejects out-of-range bodies, unknown placeholders, missing website and invalid length config",()=>{
- for(const body of ["Too short.","word ".repeat(151),settings.entries[1].body+" {{unverified_claim}}"]){
-  const v=voice();v.phrases.find(entry=>entry.tags.includes("role:first-contact-template")).body=body;
-  expect(buildFirstContactPreview({voice:v,companyName:"Anju Software"}).ok).toBe(false);
- }
- const v=voice();v.signatures.find(entry=>entry.tags.includes("role:first-contact-signature")).body="Michael";
- expect(buildFirstContactPreview({voice:v,companyName:null}).ok).toBe(false);
- const invalid=voice();invalid.rules.find(entry=>entry.tags.includes("role:first-contact-guideline")).tags.push("max-words:invalid");
- invalid.rules.find(entry=>entry.tags.includes("role:first-contact-guideline")).tags=invalid.rules.find(entry=>entry.tags.includes("role:first-contact-guideline")).tags.filter(tag=>tag!=="max-words:150");
- expect(buildFirstContactPreview({voice:invalid,companyName:null}).ok).toBe(false);
+it("does not change subject assignment on an alternative or a database row reordering",()=>{
+ const first=compose(),next=compose({variation:1});expect(first.subject).toBe(next.subject);expect(first.subject_assignment.assignment_key).toBe(next.subject_assignment.assignment_key);expect(first.caption).not.toBe(next.caption);
+ const v=voice();v.phrases.reverse();expect(compose({voice:v}).subject_assignment).toEqual(first.subject_assignment);
 });
-it("uses a generic team reference when company is unknown, never an invented company",()=>{
- const result=buildFirstContactPreview({voice:voice(),companyName:null});
- expect(result.ok).toBe(true);expect(result.caption).toContain("your team");expect(result.caption).not.toContain("{{");
+it("accepts an explicitly requested approved subject and rejects proposed/unrecognized copy",()=>{
+ const requestedSubject="Your team deserves a play break";expect(compose({requestedSubject}).subject).toBe(requestedSubject);
+ expect(compose({requestedSubject:"Our guaranteed results for your remote team"}).ok).toBe(false);
+ const v=voice();v.phrases.push({...roles("first-contact-subject")[0],id:"unreviewed",body:"New automatic subject"});expect(compose({voice:v}).ok).toBe(false);
+});
+it("requires V2 guidance instead of using stale 90-word settings or V1 blocks",()=>{
+ const v=voice();v.rules.find(entry=>entry.tags.includes("role:first-contact-guideline")).tags=v.rules.find(entry=>entry.tags.includes("role:first-contact-guideline")).tags.map(tag=>tag==="min-words:100"?"min-words:90":tag);
+ expect(compose({voice:v}).ok).toBe(false);
+ for(const key of Object.keys(v))v[key]=v[key].map(entry=>({...entry,tags:entry.tags.filter(tag=>tag!=="version:first-contact-v2")}));expect(compose({voice:v}).ok).toBe(false);
+});
+it.each(["I hope this email finds you well.","I wanted to reach out.","I am reaching out to introduce our services.","Synergy","Leverage","Guaranteed results","Your quote confirms","Available options would be outlined in your event quote.","The kind of employee engagement we aim to create.","😀","🇺🇸","!!!","**Advertisement**","\n- Bullet point","{{invented_fact}}"])("rejects prohibited first-contact material: %s",body=>{
+ const v=voice();v.phrases.find(entry=>entry.tags.includes("role:first-contact-template")).body+="\n\n"+body;expect(compose({voice:v}).ok).toBe(false);
+});
+it("rejects unapproved signature punctuation, missing website and out-of-range body length",()=>{
+ for(const suffix of ["Play. connect. Celebrate!","Play. Connect. Celebrate."]){const v=voice();v.signatures.find(entry=>entry.tags.includes("role:first-contact-signature")).body="Michael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\n"+suffix;expect(compose({voice:v}).ok).toBe(false);}
+ for(const body of ["Too short.","word ".repeat(151)]){const v=voice();v.phrases.find(entry=>entry.tags.includes("role:first-contact-template")).body=body;expect(compose({voice:v}).ok).toBe(false);}
+ const v=voice();v.signatures.find(entry=>entry.tags.includes("role:first-contact-signature")).body="Michael Glass";expect(compose({voice:v}).ok).toBe(false);
+});
+it("uses a generic team reference when company and role are unknown",()=>{
+ const draft=compose({companyName:null,jobTitle:null,identityVariant:2});expect(draft.ok).toBe(true);expect(draft.caption).toContain("your team");expect(draft.caption).not.toMatch(/Head of People|{{|null|undefined/);
+});
+it("provides four distinct openings and CTA choices without changing the official tagline",()=>{
+ const drafts=[0,1,2,3].map(identityVariant=>compose({identityVariant}));expect(new Set(drafts.map(d=>d.caption.split("\n")[0])).size).toBe(4);
+ expect(new Set(drafts.map(d=>d.caption.split("\n\n").at(-3))).size).toBe(4);
 });
 
-it("varies the initial opening by saved contact without a counter write",()=>{
- const alina=buildFirstContactPreview({voice:voice(),companyName:"Valor Software",identityVariant:Number.parseInt("d9dca75e",16)});
- const ngoc=buildFirstContactPreview({voice:voice(),companyName:"Anju Software",identityVariant:Number.parseInt("f2da5780",16)});
- expect(alina.ok&&ngoc.ok).toBe(true);expect(alina.caption.split("\n")[0]).not.toBe(ngoc.caption.split("\n")[0]);
-});
-
-afterAll(()=>{
- if(process.env.EDDY_CAPTURE_FIRST_CONTACT!=="1")return;
- const previews=[{name:"Alina Pakhucha",company:"Valor Software",key:"d9dca75e"},{name:"Ngoc Tang",company:"Anju Software",key:"f2da5780"}].map(contact=>{
-  const draft=buildFirstContactPreview({voice:voice(),companyName:contact.company,identityVariant:Number.parseInt(contact.key,16)});
-  return {name:contact.name,subject:`Teamtastic for ${contact.company}`,body:`Hi ${contact.name.split(" ")[0]},\n\n${draft.caption}`,word_count_excluding_signature:draft.word_count};
- });
- writeFileSync("docs/tracking/evidence/2026-12-13-first-contact-guidance/sample-previews.json",JSON.stringify({scope:"Offline previews; proposed settings are not applied, no real records read or changed",previews},null,2)+"\n");
+it("requires the official positioning statement to retain its exact wording",()=>{
+ const v=voice();v.phrases.find(entry=>entry.tags.includes("role:first-contact-template")).body=v.phrases.find(entry=>entry.tags.includes("role:first-contact-template")).body.replace("More than games. An experience.","More Than Games: An Experience");expect(compose({voice:v}).ok).toBe(false);
 });
