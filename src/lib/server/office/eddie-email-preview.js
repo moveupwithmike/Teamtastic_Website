@@ -49,16 +49,20 @@ async function targetId(db, text) {
 export async function maybeContactEmailPreview(db, conversation) {
   const userTurns = conversation.filter(turn => turn.role === "user").map(turn => turn.content);
   const latest = userTurns.at(-1) || "";
-  const refinement = text => /\b(?:shorter|longer|rewrite|revise|reword|another|alternative|change (?:it|that))\b/i.test(text);
+  const subjectFrom = text => text.match(/(?:^|\n)\s*(?:use\s+)?subject(?:\s+line)?\s*:\s*([^\n]+)\s*$/im)?.[1]?.trim() || null;
+  const withoutSubject = text => text.replace(/(?:^|\n)\s*(?:use\s+)?subject(?:\s+line)?\s*:[^\n]*$/gim, "");
+  const refinement = text => /\b(?:shorter|longer|rewrite|revise|reword|another|alternative|change (?:it|that))\b|\bsubject(?:\s+line)?\s*:/i.test(text);
   if (isStoredMessageRequest(latest) || /^\s*(?:please\s+)?(?:do not|don't|never)\s+(?:draft|write|compose|generate|preview)/i.test(latest)) return null;
   let activeRequest = "";
+  let activeSubject = null;
   let variation = 0;
   for (const text of userTurns.slice(0, -1)) {
-    if (draftRequest(text)) { activeRequest = text; variation++; }
+    if (draftRequest(text)) { activeRequest = text; activeSubject = subjectFrom(text); variation++; }
     else if (activeRequest && refinement(text) && !isStoredMessageRequest(text)) {
-      if (/\b(?:for|to|about)\s+/i.test(text) || (text.match(UUIDS) || []).length) activeRequest = text;
+      if (/\b(?:for|to|about)\s+/i.test(withoutSubject(text)) || (withoutSubject(text).match(UUIDS) || []).length) { activeRequest = text; activeSubject = subjectFrom(text); }
+      else if (subjectFrom(text)) activeSubject = subjectFrom(text);
       variation++;
-    } else { activeRequest = ""; variation = 0; }
+    } else { activeRequest = ""; activeSubject = null; variation = 0; }
   }
   const previousAssistant = conversation.slice(0, -1).at(-1);
   const emailHistory = Boolean(activeRequest) || (previousAssistant?.role === "assistant" && looksLikeEmailDraft(previousAssistant.content));
@@ -66,7 +70,8 @@ export async function maybeContactEmailPreview(db, conversation) {
   if (!draftRequest(latest) && !continuation) return null;
   // Resolve a new target from the latest request; inherit only for revisions
   // that do not name a replacement. Ignore all assistant-supplied identities.
-  const request = continuation && !/\b(?:for|to|about)\s+/i.test(latest) && !(latest.match(UUIDS) || []).length ? activeRequest : latest;
+  const inheritsTarget = continuation && !/\b(?:for|to|about)\s+/i.test(withoutSubject(latest)) && !(withoutSubject(latest).match(UUIDS) || []).length;
+  const request = inheritsTarget ? activeRequest : latest;
   if (!request) return hold(targetHelp);
   if (/\b(?:draft|write|prepare|compose|show|preview)\b.{0,35}\b(?:reply|response|follow[- ]?up)\b/i.test(request) && !/\b(?:intro|introduction|introductory)\b/i.test(request)) {
     return hold("A response or follow-up needs verified conversation context. Use the saved inquiry in Respond, or ask for a review-only introduction. I will not invent a prior conversation or interest.");
@@ -95,10 +100,11 @@ export async function maybeContactEmailPreview(db, conversation) {
     if (!voice.avoid.length || !voice.needs_evidence.length || !voice.signatures.length || !voice.phrases.some(entry => hasVoiceTag(entry, "role:positioning"))) {
       return hold("Approved email-preview brand settings are incomplete. Review the voice library before drafting.");
     }
-    const draft = buildFirstContactPreview({ voice, companyName: company?.name || null, variation, identityVariant: Number.parseInt(id.slice(-8), 16),
-      personalization: /\b(?:customization|personalization|personalised|personalized)\b/i.test(latest) });
-    if (!draft.ok) return hold("Approved first-contact email-preview wording is unavailable or failed its brand checks. Review the first-contact templates, signature and email guidance in the voice library. No draft was saved or sent.");
-    const subject = company ? `Teamtastic for ${company.name}` : "A Teamtastic experience";
+    const draft = buildFirstContactPreview({ voice, companyName: company?.name || null,
+      jobTitle: safeLabel(person.job_title), prospectId: id, variation, identityVariant: Number.parseInt(id.slice(-8), 16),
+      requestedSubject: subjectFrom(latest) || (inheritsTarget ? activeSubject : null) });
+    if (!draft.ok) return hold("Approved first-contact V2 email-preview wording or subject is unavailable or failed its brand checks. Review the approved subjects, templates, signature and email guidance in the voice library. No draft was saved or sent.");
+    const subject = draft.subject;
     const body = `Hi ${person.full_name.split(/\s+/)[0]},\n\n${draft.caption}`;
     // Apply avoid/length rules to the entire assembled email, including names.
     const normalized = ` ${normalize(`${subject} ${body}`).replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
@@ -110,7 +116,7 @@ export async function maybeContactEmailPreview(db, conversation) {
     return {
       message: `Human review only. Not saved, sent or scheduled; no outreach is approved.\n\n---\nSubject: ${subject}\n\n${body}\n---\n\nSaved personalization: ${person.full_name}${company ? `; ${company.name}` : "; no company recorded"}. No company culture, workforce, needs or buying interest has been inferred.`,
       pendingAction: null,
-      draftPreview: { subject, body, prospect_id: id, company_id: person.company_id || null, voice_sources: draft.voice_sources, facts: { full_name: person.full_name, company_name: company?.name || null }, source: "Saved identity fields; no independent company research", human_review_required: true },
+      draftPreview: { subject, body, subject_assignment: draft.subject_assignment, prospect_id: id, company_id: person.company_id || null, voice_sources: draft.voice_sources, facts: { full_name: person.full_name, company_name: company?.name || null, job_title: safeLabel(person.job_title) }, source: "Saved identity fields; no independent company research", human_review_required: true },
     };
   } catch {
     return hold("The saved facts or approved voice library could not be loaded. Try again after checking the contact and brand settings. No draft was saved or sent.");

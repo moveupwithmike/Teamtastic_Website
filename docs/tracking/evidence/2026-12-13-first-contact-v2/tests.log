@@ -1,0 +1,12 @@
+
+ RUN  v4.1.12 /Users/moveupwithmike/.codex/worktrees/first-contact-v2-20261213/Teamtastic_Website
+
+(node:60881) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:61022) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  130 passed (130)
+      Tests  1195 passed (1195)
+   Start at  16:15:09
+   Duration  23.26s (transform 7.67s, setup 27.15s, import 19.14s, tests 33.11s, environment 52.33s)

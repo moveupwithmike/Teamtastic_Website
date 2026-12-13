@@ -4,7 +4,7 @@ import {writeFileSync} from "node:fs";
 import {createSupabaseAdminMock} from "@/test/supabase-admin-mock";
 import fixtures from "@/test/fixtures/eddy-fictional-contacts.json";
 import backend from "@/test/fixtures/eddy-fictional-backend.json";
-import firstContact from "../../../../docs/tracking/evidence/2026-12-13-first-contact-guidance/proposed-settings.json";
+import firstContact from "../../../../docs/tracking/evidence/2026-12-13-first-contact-v2/proposed-settings.json";
 vi.mock("server-only",()=>({}));
 vi.mock("@/lib/server/supabase-admin",()=>({getSupabaseAdmin:()=>{throw Error("No implicit live database allowed");}}));
 import {askEddie} from "./eddie";
@@ -61,7 +61,7 @@ it("finds the good-fit fictional contact and produces approved preview variation
  const p=contacts[0],s=sandbox();const found=await s.run("Find Avery");expect(found.message).toContain(p.full_name);expect(found.message).toContain("60");expect(found.message).toContain("Research contact");
  const first=await s.run(intro(p));expect(first.draftPreview.body).toContain("Hi Avery,");expect(first.draftPreview.body).toContain("More than games. An experience.");
  const second=await askEddie({db:s.db,user:USER,messages:[{role:"user",content:intro(p)},{role:"assistant",content:first.message},{role:"user",content:"Another alternative with personalization information. Preview only; do not save or send."}],fetchImpl:s.fetchImpl});
- expect(second.draftPreview.body).toContain("Make it your own!");expect(second.draftPreview.body).toContain("available options would be outlined in your event quote.");expect(second.draftPreview.body).not.toBe(first.draftPreview.body);expect(second.pendingAction).toBeNull();expect(s.fetchImpl).not.toHaveBeenCalled();expect(s.writes).toHaveLength(0);
+ expect(second.draftPreview.body).toMatch(/company trivia/i);expect(second.draftPreview.body).not.toMatch(/event quote/i);expect(second.draftPreview.body).not.toBe(first.draftPreview.body);expect(second.pendingAction).toBeNull();expect(s.fetchImpl).not.toHaveBeenCalled();expect(s.writes).toHaveLength(0);
  evidence.push({case:"good_fit",id:p.id,lookup:found.message,first_preview:first.draftPreview,alternative_preview:second.draftPreview});
 });
 it("shows poor fit honestly without treating it as interest or banning review-only wording",async()=>{
@@ -71,7 +71,7 @@ it("shows poor fit honestly without treating it as interest or banning review-on
 });
 it("keeps missing details unknown instead of zero and makes a generic preview without inventing a company",async()=>{
  const p=contacts[2],s=sandbox();const found=await s.run("Find Casey");expect(found.message).toContain("Saved role: not recorded");expect(found.message).toContain("Saved company: not recorded");expect(found.message).toContain("fit score: unavailable");expect(found.message).not.toContain("fit score: 0");
- const preview=await s.run(intro(p));expect(preview.draftPreview.subject).toBe("A Teamtastic experience");expect(preview.draftPreview.company_id).toBeNull();expect(preview.draftPreview.body).not.toContain("Fictional Teamwork Example");
+ const preview=await s.run(intro(p));expect(preview.draftPreview.subject).toBe(preview.draftPreview.subject_assignment.subject);expect(preview.draftPreview.company_id).toBeNull();expect(preview.draftPreview.body).not.toContain("Fictional Teamwork Example");
  evidence.push({case:"missing_information",id:p.id,lookup:found.message,preview:preview.draftPreview,delivery_ready:false,reason:"Missing email, role and company; previewing is not contact readiness."});
 });
 it("asks which Jordan instead of choosing, then keeps each exact identity separate",async()=>{

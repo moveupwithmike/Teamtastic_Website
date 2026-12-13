@@ -1,0 +1,57 @@
+{
+  "scope": "This four-sample review register only; not a live assignment database or delivery analytics.",
+  "assignments": [
+    {
+      "name": "Ngoc Tang",
+      "prospect_id": "599f825f-f762-452d-a858-1b10f2da5780",
+      "subject_entry_id": "827af013-1213-4eed-b200-000000000007",
+      "subject": "Let's bring some fun to Anju Software",
+      "wording_version": "first-contact-v2",
+      "assignment_key": "first-contact-v2:599f825f-f762-452d-a858-1b10f2da5780:827af013-1213-4eed-b200-000000000007",
+      "selection": "requested_approved_subject",
+      "persisted": false,
+      "status": "preview_only",
+      "delivery_count": 0,
+      "response_rate": null
+    },
+    {
+      "name": "Alina Pakhucha",
+      "prospect_id": "ee9926cf-e344-47c8-bde7-fcc5d9dca75e",
+      "subject_entry_id": "827af013-1213-4eed-b200-000000000008",
+      "subject": "Your team deserves a play break",
+      "wording_version": "first-contact-v2",
+      "assignment_key": "first-contact-v2:ee9926cf-e344-47c8-bde7-fcc5d9dca75e:827af013-1213-4eed-b200-000000000008",
+      "selection": "requested_approved_subject",
+      "persisted": false,
+      "status": "preview_only",
+      "delivery_count": 0,
+      "response_rate": null
+    },
+    {
+      "name": "Ashley Kelly",
+      "prospect_id": "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f",
+      "subject_entry_id": "827af013-1213-4eed-b200-000000000009",
+      "subject": "Ready to bring out your team's competitive side?",
+      "wording_version": "first-contact-v2",
+      "assignment_key": "first-contact-v2:6ce9661d-db77-4b4a-992e-7fe2af8d6a9f:827af013-1213-4eed-b200-000000000009",
+      "selection": "requested_approved_subject",
+      "persisted": false,
+      "status": "preview_only",
+      "delivery_count": 0,
+      "response_rate": null
+    },
+    {
+      "name": "Leah Knobler",
+      "prospect_id": "aa0dfde5-1c33-47d0-8dd6-ea4025fb8894",
+      "subject_entry_id": "827af013-1213-4eed-b200-000000000010",
+      "subject": "Your next team event doesn't have to be ordinary",
+      "wording_version": "first-contact-v2",
+      "assignment_key": "first-contact-v2:aa0dfde5-1c33-47d0-8dd6-ea4025fb8894:827af013-1213-4eed-b200-000000000010",
+      "selection": "requested_approved_subject",
+      "persisted": false,
+      "status": "preview_only",
+      "delivery_count": 0,
+      "response_rate": null
+    }
+  ]
+}

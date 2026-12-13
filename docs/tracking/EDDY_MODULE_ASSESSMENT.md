@@ -1,5 +1,11 @@
 # Eddy module assessment
 
+## First-contact strategy V2 — December 13, 2026 (tested locally; unpublished)
+
+Owner V2 requirements replace the90-word floor, old subject format, short signature and quote-disclaimer copy. Local V2 uses four approved subjects, five approved CTAs, four experience-led body variants, exact Michael Glass signature and100–150-word checks including greeting. Four saved-contact samples (Ngoc/Alina/Ashley/Leah) pass at128/142/128/132words, with different hooks/subjects/CTAs and verified name/company plus optional saved role only.1195 Website tests/types/lint/build pass. [Review samples, conflicts and decisions](evidence/2026-12-13-first-contact-v2/README.md).
+
+Code and25 proposed central entries are not published/applied; V1 remains live. Preview assignment metadata plus the four-sample register are prepared; system-wide persistent assignment history and delivery/positive-response attribution are still required before any sending beta. All contacts/companies/tasks/controls and live voice library unchanged; tasks open, all restrictions preserved. Module counts unchanged. Next: owner reviews bodies and authorizes coordinated publication; keep outbound/campaigns/enrichment off.
+
 ## Conversational first-contact release — December 13, 2026 (published/live verified)
 
 [PR55](https://github.com/moveupwithmike/Teamtastic_Website/pull/55) is merged and Production593b490 is live. Owner-approved guidance, three conversational templates and founder signature exactly match five installed central entries; existing27 voice entries are unchanged. Fresh Chrome Alina/Ngoc introductions and personalization alternatives pass:136/101words initially,114words for alternatives, correct saved identity and approved signature, no confirmation action or save/send/schedule.
