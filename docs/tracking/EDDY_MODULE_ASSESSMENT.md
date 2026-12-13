@@ -1,5 +1,12 @@
 # Eddy module assessment
 
+## Controlled Apollo beta — December 13, 2026 (1 of 3 verified; remaining held)
+
+Alina Pakhucha at Valor Software passed exact-ID enrichment, saved company/contact, score60 and one open owner-review task. Signed-in Apollo ledger confirms exactly1 credit; zero messages/outreach drafts. Manual enrichment restored off; Ashley contact/company/task unchanged. Ngoc and Steph remain unrun because the installed queue permits one contact per Eastern day. No guard bypass or runtime change. Complete three-contact acceptance remains pending; module counts unchanged. [Evidence](evidence/2026-12-13-three-contact-apollo-test/README.md).
+
+Next: resume the two exact remaining approved contacts on separate later days with fresh rate/ledger checks, within original 3-credit total. No future run scheduled. All restrictions preserved; Stripe untouched/simulated; gameplay/server/Host untouched. Earlier next-step statements below are historical.
+
+
 ## Fictional contact checks — December 12, 2026 (passed within tested scope)
 
 Five labelled fictional contacts cover good fit, poor fit, missing details and two people sharing a first name. **Actual installed scorer in a rolled-back QA transaction:** 60 for relevant company/role, 5 for poor fit, missing-email refusal with score unknown; no fake interest/signals or sales-total changes. **Isolated actual Website-function replay:** approved previews, unknown fields, duplicate-name hold/exact-ID resolution and all five QA lookup/preview exclusions pass. No live promotion of fictional records.

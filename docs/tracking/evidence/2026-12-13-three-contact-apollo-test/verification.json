@@ -1,0 +1,110 @@
+{
+  "request": {
+    "id": "74b1bdc4-f521-48a5-a484-a0f33a331e59",
+    "result": {
+      "id": "74b1bdc4-f521-48a5-a484-a0f33a331e59",
+      "score": {
+        "score": 60,
+        "scored": true,
+        "reasons": [
+          {
+            "points": 35,
+            "component": "company_fit"
+          },
+          {
+            "points": 25,
+            "component": "role_fit"
+          },
+          {
+            "points": 0,
+            "component": "signal_fit",
+            "strongest_signal": 0
+          },
+          {
+            "points": 0,
+            "component": "intent_fit"
+          }
+        ],
+        "role_fit": 25,
+        "intent_fit": 0,
+        "signal_fit": 0,
+        "company_fit": 35,
+        "scoring_version": "phase3-v1",
+        "qualification_threshold": 50
+      },
+      "status": "completed",
+      "matched": true,
+      "company_id": "1a049fc3-b5eb-4aac-9438-19be75cc02e2",
+      "prospect_id": "ee9926cf-e344-47c8-bde7-fcc5d9dca75e",
+      "send_enabled": false,
+      "research_only": true,
+      "actual_credits": null,
+      "review_task_id": "cd2794ed-b9e2-490c-9e1b-2c9da5287ceb",
+      "billing_verified": false,
+      "needs_human_review": true,
+      "maximum_reserved_credits": 1
+    },
+    "status": "completed",
+    "person_id": "65ff65d7a9ae5800063fb1ae",
+    "queued_at": "2026-12-13T11:59:19.755875+00:00",
+    "last_error": null,
+    "max_credits": 1,
+    "attempted_at": "2026-12-13T11:59:20.187403+00:00",
+    "candidate_id": "684a6887-d5be-4aa5-9f52-45fd1385f5ca",
+    "completed_at": "2026-12-13T11:59:20.874926+00:00"
+  },
+  "classifications": [
+    {
+      "record_id": "ee9926cf-e344-47c8-bde7-fcc5d9dca75e",
+      "record_type": "prospect",
+      "classification": "research_seed"
+    }
+  ],
+  "held_candidates": [
+    {
+      "id": "1c34d01f-03c0-4b0d-b865-7442e5358816",
+      "status": "discovered",
+      "first_name": "Steph",
+      "updated_at": "2026-12-10T20:05:24.206022+00:00"
+    },
+    {
+      "id": "6672317d-ccc5-48d2-b63b-9315bde6775f",
+      "status": "discovered",
+      "first_name": "Ngoc",
+      "updated_at": "2026-12-10T20:05:24.253567+00:00"
+    }
+  ],
+  "billing": {
+    "source": "Signed-in Apollo credit usage UI",
+    "date": "2026-12-13",
+    "baseline_available": 2499,
+    "after_available_region": 2498,
+    "baseline_cumulative_used": 1,
+    "after_cumulative_used": 2,
+    "new_itemized_charge": 1,
+    "new_itemized_time": "Dec 13, 2026 6:59 AM Eastern",
+    "note": "Overview footer temporarily displayed stale 2499 while available-credit region and itemized ledger updated. Worker billing fields remain null/false; independent ledger is proof."
+  },
+  "safety": {
+    "manual_enrichment": false,
+    "manual_credit_cost": null,
+    "manual_rate_verified_at": null,
+    "automatic_enrichment": false,
+    "outbound_mode": "off",
+    "prospecting": false,
+    "social": false,
+    "reddit_commercial_approval": false,
+    "ad_writes": false,
+    "ashley_contact_hash": "5b7182f7997858751aa77f34c9fc2dc6",
+    "ashley_company_hash": "3d614eca395d3772ebaf4574ac08e624",
+    "ashley_task_hash": "f5b30ccb6643deb42fd1a0114983fcf0",
+    "ashley_unchanged": true,
+    "new_contact_messages": 0,
+    "new_contact_outreach_drafts": 0,
+    "original_config_hash": "e0f45243ae62ecc41764774254c42189",
+    "final_config_hash": "c1f6c85bfd3628a61f7b52d92a2a0b74",
+    "config_difference": "updated_at changed by normal trigger; all configuration field values restored",
+    "stripe": "untouched/simulated",
+    "gameplay_server_host": "untouched"
+  }
+}
