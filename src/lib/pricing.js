@@ -23,3 +23,7 @@ export function starterGameShowSummary() {
   return `$${STARTER_GAME_SHOW.price} per group · ${STARTER_GAME_SHOW.minutes} minutes · Up to ${STARTER_GAME_SHOW.maxPlayers} players`;
 }
 
+export function isStarterGameShowPlayerCount(value) {
+  return /^[1-9]\d*$/.test(value) && Number(value) <= STARTER_GAME_SHOW.maxPlayers;
+}
+
