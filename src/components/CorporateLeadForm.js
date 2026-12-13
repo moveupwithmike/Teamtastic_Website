@@ -7,6 +7,9 @@ import { captureLead, createSubmissionId } from "@/lib/lead-client";
 import { track } from "@/lib/analytics";
 import CheckoutButton from "@/components/CheckoutButton";
 import HostLanguageField from "@/components/HostLanguageField";
+import { STARTER_GAME_SHOW, starterGameShowSummary } from "@/lib/pricing";
+
+const fieldStyle = "h-12 rounded-xl border border-white/10 bg-zinc-900 px-4 text-white";
 
 const initialForm = {
   name: "",
@@ -28,6 +31,7 @@ const initialForm = {
 
 export default function CorporateLeadForm({
   isFamily = false,
+  starterGameShow = false,
   source = isFamily ? "michael_family_concierge" : "michael_event_concierge",
   entryPoint = isFamily ? "family_landing_inline" : "corporate_landing_inline",
   eyebrow = isFamily ? "Fast family check" : "Fast event check",
@@ -43,7 +47,12 @@ export default function CorporateLeadForm({
   holidayQualification = false,
   defaultTeamSize = "",
 } = {}) {
-  const [form, setForm] = useState({ ...initialForm, occasion: defaultOccasion, teamSize: defaultTeamSize });
+  const [form, setForm] = useState({
+    ...initialForm,
+    occasion: defaultOccasion,
+    teamSize: defaultTeamSize,
+    packageInterest: starterGameShow ? STARTER_GAME_SHOW.packageInterest : "",
+  });
   const [submissionId] = useState(() => createSubmissionId());
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileReset, setTurnstileReset] = useState(0);
@@ -137,15 +146,17 @@ export default function CorporateLeadForm({
             </p>
           </div>
         </div>
-        <div className="mt-7 grid gap-3 sm:grid-cols-2">
-          <CheckoutButton
-            submissionId={submissionId}
-            paymentKind={isFamily ? "family_deposit" : "corporate_deposit"}
-            onClick={() => track("deposit_cta_clicked", { source: entryPoint })}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#D81B60] px-5 text-center text-sm font-bold text-white hover:bg-pink-600"
-          >
-            {depositLabel} <ArrowRight className="h-4 w-4" />
-          </CheckoutButton>
+        <div className={starterGameShow ? "mt-7" : "mt-7 grid gap-3 sm:grid-cols-2"}>
+          {!starterGameShow && (
+            <CheckoutButton
+              submissionId={submissionId}
+              paymentKind={isFamily ? "family_deposit" : "corporate_deposit"}
+              onClick={() => track("deposit_cta_clicked", { source: entryPoint })}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#D81B60] px-5 text-center text-sm font-bold text-white hover:bg-pink-600"
+            >
+              {depositLabel} <ArrowRight className="h-4 w-4" />
+            </CheckoutButton>
+          )}
           <a
             href={bookingUrl}
             onClick={() => track("booking_call_clicked", { source: entryPoint })}
@@ -154,10 +165,12 @@ export default function CorporateLeadForm({
             <Calendar className="h-4 w-4" /> Book a 15-minute call
           </a>
         </div>
-        <p className="mt-4 text-xs text-zinc-500">
-          Deposits reserve your date and are applied to your total. See our{" "}
-          <a href="/cancellation-policy" className="text-zinc-400 underline underline-offset-2 hover:text-white">cancellation &amp; refund policy</a>.
-        </p>
+        {!starterGameShow && (
+          <p className="mt-4 text-xs text-zinc-500">
+            Deposits reserve your date and are applied to your total. See our{" "}
+            <a href="/cancellation-policy" className="text-zinc-400 underline underline-offset-2 hover:text-white">cancellation &amp; refund policy</a>.
+          </p>
+        )}
       </div>
     );
   }
@@ -167,27 +180,31 @@ export default function CorporateLeadForm({
       <div className="mb-6">
         <p className="text-xs font-black uppercase tracking-[0.18em] text-brand-pink">{eyebrow}</p>
         <h3 className="mt-2 text-2xl font-extrabold text-white">{title}</h3>
-        <p className="mt-2 text-sm text-zinc-400">{subtitle}</p>
+        <p className="mt-2 text-sm text-zinc-400">{starterGameShow ? starterGameShowSummary() : subtitle}</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <input required name="name" value={form.name} onChange={update} placeholder="Your name" aria-label="Your name" className="h-12 rounded-xl border border-white/10 bg-white/5 px-4 text-white placeholder:text-zinc-500" />
         <input required type="email" name="email" value={form.email} onChange={update} placeholder={isFamily ? "Email address" : "Work email"} aria-label={isFamily ? "Email address" : "Work email"} className="h-12 rounded-xl border border-white/10 bg-white/5 px-4 text-white placeholder:text-zinc-500" />
         <input required={!isFamily} name="company" value={form.company} onChange={update} placeholder={isFamily ? "Family / group name (optional)" : "Company"} aria-label={isFamily ? "Family or group name" : "Company"} className="h-12 rounded-xl border border-white/10 bg-white/5 px-4 text-white placeholder:text-zinc-500" />
-        <select required name="teamSize" value={form.teamSize} onChange={update} aria-label={isFamily ? "Group size" : "Team size"} className="h-12 rounded-xl border border-white/10 bg-zinc-900 px-4 text-white">
-          {isFamily ? (
-            <>
-              <option value="">Group size</option>
-              <option value="under-10">Under 10</option><option value="10-25">10–25</option>
-              <option value="25-50">25–50</option><option value="50+">50+</option>
-            </>
-          ) : (
-            <>
-              <option value="">Team size</option>
-              <option value="under-15">Under 15</option><option value="15-50">15–50</option>
-              <option value="50-150">50–150</option><option value="150+">150+</option>
-            </>
-          )}
-        </select>
+        {starterGameShow ? (
+          <input required type="number" min="1" max={STARTER_GAME_SHOW.maxPlayers} name="teamSize" value={form.teamSize} onChange={update} aria-label="Number of players" placeholder={`Players (up to ${STARTER_GAME_SHOW.maxPlayers})`} className={fieldStyle} />
+        ) : (
+          <select required name="teamSize" value={form.teamSize} onChange={update} aria-label={isFamily ? "Group size" : "Team size"} className={fieldStyle}>
+            {isFamily ? (
+              <>
+                <option value="">Group size</option>
+                <option value="under-10">Under 10</option><option value="10-25">10–25</option>
+                <option value="25-50">25–50</option><option value="50+">50+</option>
+              </>
+            ) : (
+              <>
+                <option value="">Team size</option>
+                <option value="under-15">Under 15</option><option value="15-50">15–50</option>
+                <option value="50-150">50–150</option><option value="150+">150+</option>
+              </>
+            )}
+          </select>
+        )}
         <select required name="occasion" value={form.occasion} onChange={update} aria-label="Occasion" className="h-12 rounded-xl border border-white/10 bg-zinc-900 px-4 text-white">
           {isFamily ? (
             <>
@@ -221,12 +238,14 @@ export default function CorporateLeadForm({
           )}
         </select>
         <HostLanguageField value={form.hostLanguage} onChange={update} className="sm:col-span-2" />
+        {(starterGameShow || holidayQualification) && (
+          <label className="text-xs font-semibold text-zinc-300">
+            Preferred event date
+            <input required type="date" name="preferredEventDate" value={form.preferredEventDate} onChange={update} className="mt-1 h-12 w-full rounded-xl border border-white/10 bg-zinc-900 px-4 text-white [color-scheme:dark]" />
+          </label>
+        )}
         {holidayQualification && (
           <>
-            <label className="text-xs font-semibold text-zinc-300">
-              Preferred event date
-              <input required type="date" name="preferredEventDate" value={form.preferredEventDate} onChange={update} className="mt-1 h-12 w-full rounded-xl border border-white/10 bg-zinc-900 px-4 text-white [color-scheme:dark]" />
-            </label>
             <label className="text-xs font-semibold text-zinc-300">
               Alternate date <span className="font-normal text-zinc-500">(optional)</span>
               <input type="date" name="alternateEventDate" min={form.preferredEventDate || undefined} value={form.alternateEventDate} onChange={update} className="mt-1 h-12 w-full rounded-xl border border-white/10 bg-zinc-900 px-4 text-white [color-scheme:dark]" />

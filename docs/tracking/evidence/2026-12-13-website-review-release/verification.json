@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-13",
+  "base": "a51f338",
+  "scope": "Website marketing, catalogue and protected enquiry form only",
+  "source_sha256": {
+    "next.config.mjs": "1755fff88d528110de5dc3089a461c6a62c5dbb358f31026224649c0c3868f77",
+    "src/app/api/leads/route.js": "fced4d27e173cea094d8d1ac376998256c185056c7b6fba15c9a5d3433a597a5",
+    "src/app/api/leads/route.test.js": "8ac6f31bb0c7a3c9a095cce780234ae702d219bb3d77dbeaa5586b4680c7703f",
+    "src/app/game-show/page.js": "e210cd0c9dc1d9b42769cdabb5050c758ab642be334eb0e59eefbd6251b556bf",
+    "src/app/games/[slug]/page.js": "9cd05ff049d35941b5ef91fc132a2d352282a49bebd9c4957f5451e436cee901",
+    "src/app/games/page.js": "874b8283f491452be7c020dd74ef0db0b93ac77465fe82b6b2df0ec8acca3289",
+    "src/app/page.js": "7802026356b9af8d9550e9e2b44d95be3189c44c7fa8f8dcab869d0c092b90bb",
+    "src/app/page.test.jsx": "c0e2cdc761ff73254ba674876ffb8aca3c68d0263aef220bbbedeb63809cf73a",
+    "src/app/pricing/page.js": "b2ff69d378d9cf77199ca2f8f7fff613e26f1e7a7adb7c9f72c0f4253b73f517",
+    "src/app/sitemap.js": "a447cc69c4f0a9f8ab528d49ff1848e5cd5bee2955e6090dace48f469dfff4b9",
+    "src/app/virtual-team-building/page.js": "cef7f5d04219b0f180c0450a95fd93cc98be380f635cade9a9ba7730cf4b0e27",
+    "src/app/vs/hooray-teams/page.js": "397f79965a693ee1a47151d03818ada1bdc519e83937a9c1ef70d9ce7200d53e",
+    "src/components/CorporateLeadForm.js": "e3148683805e452fb1118fec1415dda583fc4765c7934cd034cdc41de691b0c0",
+    "src/components/CorporateLeadForm.test.jsx": "e3dcae4c8d7e17e9705c725e99892f24fc93901aab380b270421854c034d6804",
+    "src/components/GamesCatalog.js": "0e377c192d75f19e1cdaca7d852166dc8f6966d8fe2a539428bfb24e0c0afb07",
+    "src/components/GamesCatalog.test.jsx": "9298316c8a937e6802551a651a527e7bc798f44f8d719b70502f8fafc96c62d1",
+    "src/components/Hero.js": "e83792b72ba474610f334b8a41d6cde36133a923a2ef0266a69cacc2826438f4",
+    "src/components/Navbar.js": "9312787cbe49de2ead5ab2cad92e15fee0927453bd483962ce14e62e32702e0b",
+    "src/components/StarterGameShowCard.jsx": "c2a750ae5f04df99e02570d847f481257ed13dabc67da85f1ef80a3a49afa035",
+    "src/lib/gamesData.json": "8b4917f265ab592e47f9a41bca6af608e9ca9d4ea13751f3605e49534716175f",
+    "src/lib/pricing.js": "feb0d493e0977a5a5fc9851043242eed709de0c850608890cd67fcf881af2ce9",
+    "src/lib/pricing.test.js": "5a543d4968799527d15784c7d2853d4b0091a1c640357318717a55c04095acb2"
+  },
+  "checks": {
+    "website_tests": 1141,
+    "test_files": 129,
+    "production_build": "pass",
+    "normal_types": "pass",
+    "strict_types": "pass",
+    "lint_errors": 0,
+    "existing_lint_warnings": 1,
+    "catalogue_entries": 59,
+    "unique_ids_and_slugs": true,
+    "local_headcount_16_rejected": true,
+    "local_categories_and_alias_search": "pass with native browser controls",
+    "old_zoom_in_url": "308 to /games/zoom-in-image",
+    "hosted_only_launch_links_absent": true
+  },
+  "limits": "No valid live inquiry submission, email send, checkout or game execution. Local Turnstile site key absent: secure failure/disabled submit is expected; hosted verification checked after deploy. No operating-control, provider setting, schema, payment configuration, gameplay/server/Host changes.",
+  "ashley_hashes": {
+    "contact": "5b7182f7997858751aa77f34c9fc2dc6",
+    "company": "3d614eca395d3772ebaf4574ac08e624",
+    "task": "f5b30ccb6643deb42fd1a0114983fcf0"
+  }
+}

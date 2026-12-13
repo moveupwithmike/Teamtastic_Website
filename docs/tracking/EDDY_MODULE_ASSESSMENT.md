@@ -1,5 +1,10 @@
 # Eddy module assessment
 
+## Website review release — December 13, 2026
+
+Owner-approved Website offer/catalogue release: /game-show advertises $249/group,60minutes,up to15players; protected enquiry validates date/headcount/package and shows no starter deposit checkout.59-entry catalogue adds collections/alias search and hosted-only presentation; homepage/pricing/navigation/sitemap updated. Legacy /games/zoom-in redirects to its new route.1141 Website tests, types/build pass; no game/server/Host or operating-control change. [Release evidence](evidence/2026-12-13-website-review-release/README.md). No real enquiry/email/payment test; Ashley unchanged. This updates the Website marketing scope, not overall beta certification.
+
+
 ## Three-contact Apollo beta — December 13, 2026 (completed within original3-credit cap)
 
 All three exact approved lookups ran sequentially: Alina/Valor score60 and Ngoc/Anju score50 each saved a verified work research contact and one open michael review task. Steph's exact ID now returns Contexto Investments, Argentina/14 employees; eligibility filters rejected it, so no contact/score/task was created. Independent signed-in ledger confirms1 credit each,3 total. No retry/substitution, messages or outreach drafts.

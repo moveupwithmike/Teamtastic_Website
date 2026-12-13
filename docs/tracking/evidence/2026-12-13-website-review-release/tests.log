@@ -1,0 +1,16 @@
+
+> temp_next_app@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/moveupwithmike/.codex/worktrees/website-review-release-20261213/Teamtastic_Website
+
+(node:37112) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:37272) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  129 passed (129)
+      Tests  1141 passed (1141)
+   Start at  12:06:17
+   Duration  45.39s (transform 18.63s, setup 54.70s, import 36.89s, tests 68.08s, environment 89.56s)

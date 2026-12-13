@@ -28,7 +28,8 @@ export async function generateMetadata({ params }) {
   if (!game) return {};
 
   const title = `${game.title} — Virtual Team Building Game | Teamtastic`;
-  const description = `${game.tagline} Perfect for remote and hybrid teams. ${game.players} players · ${game.time}. Book a live-hosted Teamtastic event today.`;
+  const format = [game.players && `${game.players} players`, game.time].filter(Boolean).join(" · ");
+  const description = [game.tagline, format && `${format}.`, "Request a live-hosted Teamtastic event."].filter(Boolean).join(" ");
   const canonical = `https://teamtastic.events/games/${game.slug}`;
 
   return {
@@ -109,9 +110,7 @@ export default async function GamePage({ params }) {
                 <p className="text-xl font-bold text-zinc-300">
                   {game.tagline}
                 </p>
-                <p className="text-zinc-400 text-base leading-relaxed">
-                  {game.description}
-                </p>
+                {game.description && <p className="text-zinc-400 text-base leading-relaxed">{game.description}</p>}
 
                 {/* What's Included */}
                 {game.includes?.length > 0 && (
@@ -127,16 +126,20 @@ export default async function GamePage({ params }) {
 
                 {/* Metrics Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
-                  <div className="p-4 bg-zinc-900/50 border border-white/5 rounded-2xl">
-                    <Users className="h-5 w-5 text-purple-400 mb-2" />
-                    <span className="text-[10px] uppercase font-bold text-zinc-500 block">Squad Size</span>
-                    <span className="text-xs font-bold text-zinc-200">{game.players}</span>
-                  </div>
-                  <div className="p-4 bg-zinc-900/50 border border-white/5 rounded-2xl">
-                    <Clock className="h-5 w-5 text-orange-400 mb-2" />
-                    <span className="text-[10px] uppercase font-bold text-zinc-500 block">Duration</span>
-                    <span className="text-xs font-bold text-zinc-200">{game.time}</span>
-                  </div>
+                  {game.players && (
+                    <div className="p-4 bg-zinc-900/50 border border-white/5 rounded-2xl">
+                      <Users className="h-5 w-5 text-purple-400 mb-2" />
+                      <span className="text-[10px] uppercase font-bold text-zinc-500 block">Squad Size</span>
+                      <span className="text-xs font-bold text-zinc-200">{game.players}</span>
+                    </div>
+                  )}
+                  {game.time && (
+                    <div className="p-4 bg-zinc-900/50 border border-white/5 rounded-2xl">
+                      <Clock className="h-5 w-5 text-orange-400 mb-2" />
+                      <span className="text-[10px] uppercase font-bold text-zinc-500 block">Duration</span>
+                      <span className="text-xs font-bold text-zinc-200">{game.time}</span>
+                    </div>
+                  )}
                   <div className="p-4 bg-zinc-900/50 border border-white/5 rounded-2xl">
                     <Gamepad2 className="h-5 w-5 text-pink-400 mb-2" />
                     <span className="text-[10px] uppercase font-bold text-zinc-500 block">Lobby Vibe</span>
@@ -151,18 +154,20 @@ export default async function GamePage({ params }) {
 
                 {/* CTAs */}
                 <div className="flex flex-col sm:flex-row gap-4 pt-6">
-                  <a
-                    href={`https://teamtastic.games?launch=${slug}`}
-                    className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-lg shadow-purple-500/20 hover:shadow-purple-500/30 transition-all hover:-translate-y-0.5"
-                  >
-                    Launch Free Game Lobby
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
+                  {!game.hostedOnly && (
+                    <a
+                      href={`https://teamtastic.games?launch=${slug}`}
+                      className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-lg shadow-purple-500/20 hover:shadow-purple-500/30 transition-all hover:-translate-y-0.5"
+                    >
+                      Launch Free Game Lobby
+                      <ArrowRight className="h-4 w-4" />
+                    </a>
+                  )}
                   <Link
                     href="/#quiz"
                     className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-sm font-bold text-zinc-300 border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/10 transition-all hover:-translate-y-0.5"
                   >
-                    Find Custom Packages
+                    {game.hostedOnly ? "Request a hosted event" : "Find Custom Packages"}
                   </Link>
                 </div>
               </div>
@@ -178,9 +183,9 @@ export default async function GamePage({ params }) {
                     className="h-16 w-16 mb-4 animate-bounce" 
                     style={{ color: game.heroColor }}
                   />
-                  <span className="text-sm font-bold text-white tracking-wide uppercase">Simulated Lobby Stage</span>
+                  <span className="text-sm font-bold text-white tracking-wide uppercase">{game.hostedOnly ? "Live-hosted game" : "Simulated Lobby Stage"}</span>
                   <p className="text-xs text-zinc-500 text-center max-w-xs mt-2">
-                    Lobbies launch instantly in any modern web browser. Connect a shared screen and begin gameplay in under 30 seconds.
+                    {game.hostedOnly ? "Your host runs the game and shares instructions for joining." : "Lobbies launch instantly in any modern web browser. Connect a shared screen and begin gameplay in under 30 seconds."}
                   </p>
                 </div>
               </div>
@@ -195,9 +200,6 @@ export default async function GamePage({ params }) {
               <h2 className="text-2xl font-extrabold tracking-tight sm:text-4xl text-white">
                 How It Works
               </h2>
-              <p className="text-zinc-400 max-w-md mx-auto text-sm">
-                Three simple, low-friction steps to launch a fully customized game show on your terms.
-              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
@@ -210,7 +212,7 @@ export default async function GamePage({ params }) {
                     {item.step}
                   </span>
                   <h3 className="text-lg font-bold text-white pt-2">{item.title}</h3>
-                  <p className="text-xs text-zinc-400 leading-relaxed">{item.desc}</p>
+                  {item.desc && <p className="text-xs text-zinc-400 leading-relaxed">{item.desc}</p>}
                 </div>
               ))}
             </div>

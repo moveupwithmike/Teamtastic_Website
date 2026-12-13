@@ -1,18 +1,19 @@
 import Pricing from "@/components/Pricing";
-import { HOSTED_PRICING } from "@/lib/pricing";
+import StarterGameShowCard from "@/components/StarterGameShowCard";
+import { HOSTED_PRICING, STARTER_GAME_SHOW, hostedStartingPriceCopy, starterGameShowSummary } from "@/lib/pricing";
 import Link from "next/link";
 import { HelpCircle } from "lucide-react";
 
 export const metadata = {
   title: "Pricing — Virtual Team Building Plans for Every Team | Teamtastic",
   description:
-    `Not just a game. An experience. Live-hosted team events with high-energy MC facilitation, custom inside jokes, music, and virtual confetti. Pricing starts at $${HOSTED_PRICING.corePerPerson} per person with a $${HOSTED_PRICING.minimum} minimum.`,
+    `Compare the $${STARTER_GAME_SHOW.price} live Game Show for up to ${STARTER_GAME_SHOW.maxPlayers} players with custom hosted events and the free arcade.`,
   alternates: {
     canonical: "https://teamtastic.events/pricing",
   },
   openGraph: {
     title: "Teamtastic Pricing | Virtual Team Building Plans",
-    description: `Live-hosted virtual corporate events led by professional emcees. Rates start at $${HOSTED_PRICING.corePerPerson} per person with a $${HOSTED_PRICING.minimum} minimum for groups up to ${HOSTED_PRICING.minimumGroupSize}.`,
+    description: `Book a live Game Show for $${STARTER_GAME_SHOW.price} per group, or request a custom event quote.`,
     url: "https://teamtastic.events/pricing",
   },
 };
@@ -20,7 +21,7 @@ export const metadata = {
 const faqs = [
   { 
     q: "What if my team is small?", 
-    a: `We welcome groups of all sizes. Live-hosted events start at $${HOSTED_PRICING.corePerPerson} per person, with a $${HOSTED_PRICING.minimum} minimum for groups up to ${HOSTED_PRICING.minimumGroupSize}.`
+    a: `The ${STARTER_GAME_SHOW.name} is $${STARTER_GAME_SHOW.price} per group for up to ${STARTER_GAME_SHOW.maxPlayers} players. ${hostedStartingPriceCopy()}`
   },
   { 
     q: "Can you customize the games to our company?", 
@@ -50,19 +51,27 @@ export default function PricingPage() {
       "@type": "Organization",
       "name": "Teamtastic"
     },
-    "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "USD",
-      "lowPrice": "35",
-      "highPrice": "65",
-      "priceSpecification": [
-        {
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": STARTER_GAME_SHOW.name,
+        "priceCurrency": "USD",
+        "price": STARTER_GAME_SHOW.price,
+        "description": starterGameShowSummary(),
+        "url": `https://teamtastic.events${STARTER_GAME_SHOW.path}`
+      },
+      {
+        "@type": "Offer",
+        "name": "Custom hosted event",
+        "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": "35-65",
+          "priceCurrency": "USD",
+          "price": HOSTED_PRICING.corePerPerson,
           "unitText": "per person"
-        }
-      ]
-    }
+        },
+        "description": hostedStartingPriceCopy()
+      }
+    ]
   };
 
   return (
@@ -81,12 +90,14 @@ export default function PricingPage() {
             Simple, Transparent Pricing
           </h1>
           <p className="text-lg text-zinc-400 max-w-xl mx-auto leading-relaxed">
-            Pick a core package matching your event structure, then tailor it with fun, dynamic add-ons below. Every hosted session is run live by an energetic comedically-trained MC.
+            Choose a flat-rate Game Show for your small team or build a custom event with a live emcee.
           </p>
         </div>
       </section>
 
-      {/* Overhauled Pricing & Calculator Component */}
+      <StarterGameShowCard />
+
+      {/* Pricing calculator and custom packages */}
       <div className="pb-16">
         <Pricing />
       </div>
