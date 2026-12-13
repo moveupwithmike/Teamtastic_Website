@@ -3,6 +3,7 @@ import { expect, it, vi } from "vitest";
 import { createSupabaseAdminMock } from "@/test/supabase-admin-mock";
 import library from "@/test/fixtures/eddy-email-brand.json";
 import { maybeContactEmailPreview } from "./eddie-email-preview";
+import { askEddie } from "./eddie";
 vi.mock("server-only", () => ({}));
 const ID = "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f";
 const COMPANY = "a348d333-1def-4954-b31d-501ea94b406e";
@@ -103,3 +104,40 @@ it("keeps a replacement identity on later revisions and allows a company-free ge
  const generic=await maybeContactEmailPreview(fixture({person:{company_id:null}}).db,conversation(intro+" Use InventedCompany."));expect(generic.draftPreview.subject).toBe("A Teamtastic experience");expect(generic.draftPreview.body).not.toContain("InventedCompany");
 });
 it.each(["What needs attention?","Send the existing draft.","Show the saved email reply.","Don't draft an email; show status."])("leaves ordinary non-generation request unchanged: %s",async text=>{const {db}=fixture();expect(await maybeContactEmailPreview(db,conversation(text))).toBeNull();expect(db.from).not.toHaveBeenCalled();});
+
+// All records below are isolated mock snapshots; no live contact/task is changed.
+it.each([
+  { id: "ee9926cf-e344-47c8-bde7-fcc5d9dca75e", name: "Alina Pakhucha", companyId: "1a049fc3-b5eb-4aac-9438-19be75cc02e2", company: "Valor Software" },
+  { id: "599f825f-f762-452d-a858-1b10f2da5780", name: "Ngoc Tang", companyId: "867ca66e-ef31-4a97-b201-911ccd6fcf7b", company: "Anju Software" },
+  { id: ID, name: "Ashley Kelly", companyId: COMPANY, company: "CloudFit Software" },
+])("routes Preview wording for $name through saved facts without the generic model", async person => {
+  const {db,reads}=fixture({person:{id:person.id,full_name:person.name,company_id:person.companyId},company:{id:person.companyId,name:person.company}});
+  const fetchImpl=vi.fn(() => {throw Error("Generic model must not run");});
+  const result=await askEddie({db,user:{email:"owner@example.invalid"},messages:conversation(`Preview a corporate introduction email for ${person.name} at ${person.company}. Use approved Teamtastic brand wording and saved facts only. Human review only: do not save, send, schedule, enrich or change any task.`),fetchImpl});
+  expect(result.draftPreview.prospect_id).toBe(person.id);
+  expect(result.draftPreview.subject).toBe(`Teamtastic for ${person.company}`);
+  expect(result.draftPreview.body).toContain(`Hi ${person.name.split(" ")[0]},`);
+  expect(result.message).toContain("Not saved, sent or scheduled");
+  expect(result.pendingAction).toBeNull();expect(fetchImpl).not.toHaveBeenCalled();expect(db.rpc).not.toHaveBeenCalled();
+  expect(reads.every(r=>r.calls.every(c=>!["insert","update","delete","upsert"].includes(c.method)))).toBe(true);
+});
+it("keeps the saved identity for an alternative following a Preview request",async()=>{
+ const {db}=fixture();const first=await maybeContactEmailPreview(db,conversation("Please preview an introduction for Ashley."));
+ expect(first?.draftPreview).toBeDefined();
+ const next=await maybeContactEmailPreview(db,[...conversation("Please preview an introduction for Ashley."),{role:"assistant",content:first.message},{role:"user",content:"Another alternative with personalization information, please."}]);
+ expect(next.draftPreview.prospect_id).toBe(ID);expect(next.draftPreview.subject).toBe("Teamtastic for CloudFit Software");
+ expect(next.draftPreview.body).toContain("Make it your own!");expect(next.pendingAction).toBeNull();
+});
+it.each(["reply","response","follow-up"])("does not invent a prior conversation for Preview %s",async kind=>{
+ const {db}=fixture();const result=await maybeContactEmailPreview(db,conversation(`Preview a ${kind} email for Ashley.`));
+ expect(result?.message).toContain("verified conversation context");expect(result?.draftPreview).toBeUndefined();expect(db.from).not.toHaveBeenCalled();
+});
+it.each(["Preview the saved email reply.","Preview an existing draft for Ashley.","Do not preview an email; show status.","Please don't preview an introduction."])("does not generate new copy for stored-message or negated Preview requests: %s",async text=>{
+ const {db}=fixture();expect(await maybeContactEmailPreview(db,conversation(text))).toBeNull();expect(db.from).not.toHaveBeenCalled();
+});
+it("holds an ambiguous Preview target before any model or action can choose it",async()=>{
+ const {db}=fixture({directory:[{id:ID,full_name:"Ashley Kelly"},{id:"599f825f-f762-452d-a858-1b10f2da5780",full_name:"Ashley Smith"}]});
+ const fetchImpl=vi.fn(() => {throw Error("Generic model must not choose a contact");});
+ const result=await askEddie({db,user:{email:"owner@example.invalid"},messages:conversation("Preview an introduction email for Ashley."),fetchImpl});
+ expect(result.message).toContain("exact prospect ID");expect(result.draftPreview).toBeUndefined();expect(result.pendingAction).toBeNull();expect(fetchImpl).not.toHaveBeenCalled();
+});

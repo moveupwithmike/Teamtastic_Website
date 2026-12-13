@@ -9,14 +9,14 @@ const targetHelp = "Name one saved contact or paste its exact prospect ID for a 
 const normalize = value => String(value || "").normalize("NFKC").toLowerCase();
 
 export function isStoredMessageRequest(text) {
-  return /\b(?:show|read|quote)\b.{0,30}\b(?:existing|saved|received|inbound)\b.{0,30}\b(?:email|reply|message|draft)\b/i.test(text);
+  return /\b(?:show|read|quote|preview)\b.{0,30}\b(?:existing|saved|received|inbound)\b.{0,30}\b(?:email|reply|message|draft)\b/i.test(text);
 }
 
 function draftRequest(text) {
-  if (isStoredMessageRequest(text) || /^\s*(?:please\s+)?(?:do not|don't|never)\s+(?:draft|write|compose|generate)/i.test(text)) return false;
+  if (isStoredMessageRequest(text) || /^\s*(?:please\s+)?(?:do not|don't|never)\s+(?:draft|write|compose|generate|preview)/i.test(text)) return false;
   if (/^\s*(?:how|why|what does)\b/i.test(text)) return false;
   if (/\bcampaign\b/i.test(text) && !/\b(?:chat|preview|here only)\b/i.test(text)) return false;
-  return /\b(?:draft|write|compose|rewrite|revise|reword|generate|prepare|show)\b[\s\S]{0,160}\b(?:email|e-mail|introduction|intro|outreach)\b/i.test(text);
+  return /\b(?:draft|write|compose|rewrite|revise|reword|generate|prepare|show|preview)\b[\s\S]{0,160}\b(?:email|e-mail|introduction|intro|outreach)\b/i.test(text);
 }
 
 export function looksLikeEmailDraft(text) {
@@ -49,7 +49,7 @@ export async function maybeContactEmailPreview(db, conversation) {
   const userTurns = conversation.filter(turn => turn.role === "user").map(turn => turn.content);
   const latest = userTurns.at(-1) || "";
   const refinement = text => /\b(?:shorter|longer|rewrite|revise|reword|another|alternative|change (?:it|that))\b/i.test(text);
-  if (isStoredMessageRequest(latest) || /^\s*(?:please\s+)?(?:do not|don't|never)\s+(?:draft|write|compose|generate)/i.test(latest)) return null;
+  if (isStoredMessageRequest(latest) || /^\s*(?:please\s+)?(?:do not|don't|never)\s+(?:draft|write|compose|generate|preview)/i.test(latest)) return null;
   let activeRequest = "";
   let variation = 0;
   for (const text of userTurns.slice(0, -1)) {
@@ -67,7 +67,7 @@ export async function maybeContactEmailPreview(db, conversation) {
   // that do not name a replacement. Ignore all assistant-supplied identities.
   const request = continuation && !/\b(?:for|to|about)\s+/i.test(latest) && !(latest.match(UUIDS) || []).length ? activeRequest : latest;
   if (!request) return hold(targetHelp);
-  if (/\b(?:draft|write|prepare|compose|show)\b.{0,35}\b(?:reply|response|follow[- ]?up)\b/i.test(request) && !/\b(?:intro|introduction|introductory)\b/i.test(request)) {
+  if (/\b(?:draft|write|prepare|compose|show|preview)\b.{0,35}\b(?:reply|response|follow[- ]?up)\b/i.test(request) && !/\b(?:intro|introduction|introductory)\b/i.test(request)) {
     return hold("A response or follow-up needs verified conversation context. Use the saved inquiry in Respond, or ask for a review-only introduction. I will not invent a prior conversation or interest.");
   }
   try {
