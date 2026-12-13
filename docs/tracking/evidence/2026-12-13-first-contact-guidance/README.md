@@ -1,5 +1,11 @@
 # Conversational first-contact email guidance — December 13, 2026
 
+**Current status: published and live verified through [PR55](https://github.com/moveupwithmike/Teamtastic_Website/pull/55), runtime593b490, Production deployment8519115950.** Owner approved code and all five proposed settings/signature; exact matching entries are now enabled in the central voice library. Existing27 voice entries and all operating controls are unchanged. Alina136words/Ngoc101words plus114word alternatives pass live. [Actual live copy](live-previews.md), [release and protected-record checks](release-verification.json), [other email styles to review](EMAIL_TEMPLATE_REVIEW.md).
+
+All three contacts/companies/tasks unchanged; tasks open; zero messages/outreach drafts/new enrichment. No wider sending/content acceptance is implied. The original preparation notes below and `verification.json`/`proposed-settings.json` retain their historical pre-approval state; the current approval/application evidence is `approved-settings.sql` and `release-verification.json`.
+
+## Historical preparation record
+
 Status: implemented and tested locally, **not published or applied to live brand settings**. Owner rejected the former slogan-based introduction. The owner guidelines are approved; the implementation templates and exact founder signature below are proposed for review. This is a change to Eddy's configuration/composition rules, not model fine-tuning.
 
 ## What changes
