@@ -1,5 +1,11 @@
 # Eddy module assessment
 
+## First-contact email guidance — December 13, 2026 (tested locally; unpublished)
+
+Owner rejected the slogan-based first-contact draft and supplied conversational email guidelines. Local replacement uses centrally editable email templates/signature, 90–150-word bodies, founder introduction, verified name/company, varied opening questions and one low-pressure reply invitation. Missing/unapproved configuration holds; social drafting is unchanged. 1,162 Website tests, standard/strict types and scoped lint pass. [Review the proposed signature, wording and offline samples](evidence/2026-12-13-first-contact-guidance/README.md).
+
+Code and five proposed voice entries are **not published/applied**. Live Preview routing still works under PR51, but its former wording has not been accepted. Next: review proposed samples/signature before authorizing publication and live read-only verification. No live database/provider calls, sending, saved drafts or task changes. Alina/Ngoc tasks remain open; Ashley unchanged; all restrictions preserved. Module counts unchanged.
+
 ## Preview wording routing — December 13, 2026 (published and live verified)
 
 [PR #51](https://github.com/moveupwithmike/Teamtastic_Website/pull/51) is merged; Production runtime cf09d278 and all PR/main checks pass. Original Preview-leading requests now produce grounded introductions for Alina/Valor and Ngoc/Anju; personalization alternatives preserve each identity and approved customization language. No generic missing-email answer, action confirmation, saving/sending or task completion. [Live evidence](evidence/2026-12-13-preview-routing-fix/release-verification.json).

@@ -1,6 +1,7 @@
 import "server-only";
 import { buildVoiceContext } from "./social-voice";
-import { buildBrandDraft, hasVoiceTag } from "./social-brand-drafts";
+import { hasVoiceTag } from "./social-brand-drafts";
+import { buildFirstContactPreview } from "./first-contact-preview";
 
 const UUIDS = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi;
 const blocked = new Set(["suppressed", "disqualified", "not_interested"]);
@@ -94,11 +95,11 @@ export async function maybeContactEmailPreview(db, conversation) {
     if (!voice.avoid.length || !voice.needs_evidence.length || !voice.signatures.length || !voice.phrases.some(entry => hasVoiceTag(entry, "role:positioning"))) {
       return hold("Approved email-preview brand settings are incomplete. Review the voice library before drafting.");
     }
-    const objective = /\b(?:customization|personalization|personalised|personalized)\b/i.test(latest) ? "consideration" : /\bquote\b/i.test(latest) ? "conversion" : "awareness";
-    const draft = buildBrandDraft({ voice, channel: "email", audience: "corporate", objective, variation });
-    if (!draft.ok) return hold("Approved email-preview wording is unavailable or failed its brand checks. Review the email guidance, hooks and prohibited phrases in the voice library. No draft was saved or sent.");
+    const draft = buildFirstContactPreview({ voice, companyName: company?.name || null, variation, identityVariant: Number.parseInt(id.slice(-8), 16),
+      personalization: /\b(?:customization|personalization|personalised|personalized)\b/i.test(latest) });
+    if (!draft.ok) return hold("Approved first-contact email-preview wording is unavailable or failed its brand checks. Review the first-contact templates, signature and email guidance in the voice library. No draft was saved or sent.");
     const subject = company ? `Teamtastic for ${company.name}` : "A Teamtastic experience";
-    const body = `Hi ${person.full_name.split(/\s+/)[0]},\n\n${draft.caption}\n\nTeamtastic`;
+    const body = `Hi ${person.full_name.split(/\s+/)[0]},\n\n${draft.caption}`;
     // Apply avoid/length rules to the entire assembled email, including names.
     const normalized = ` ${normalize(`${subject} ${body}`).replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
     const guideline = voice.rules.find(entry => hasVoiceTag(entry, "role:channel-guideline") && hasVoiceTag(entry, "channel:email"));
