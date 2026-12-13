@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-13",
+  "status": "Tested locally; not pushed, merged or deployed",
+  "base": "a2f33f1462a9b6c43e4ded12750a03912248efc7",
+  "runtime_change": "Recognize Preview in guarded email composition, existing-message display, leading negations and reply-context checks. No model, mutation or approval bypass.",
+  "tests": {
+    "regressions_added": 12,
+    "new_failures_before_fix": 8,
+    "focused_tests_passed": 95,
+    "focused_files": 3,
+    "full_website_tests_passed": 1153,
+    "full_files": 129,
+    "production_build": "pass",
+    "standard_types": "pass",
+    "strict_types": "pass",
+    "lint_errors": 0,
+    "existing_unrelated_lint_warning": 1
+  },
+  "live_record_safety": {
+    "before": {
+      "off": true,
+      "tasks": {
+        "4f18b9a4-81c1-4d72-9e21-40f6cc51d493": {
+          "hash": "f5b30ccb6643deb42fd1a0114983fcf0",
+          "status": "open"
+        },
+        "cd2794ed-b9e2-490c-9e1b-2c9da5287ceb": {
+          "hash": "93e5430a4e0deaf316299d9a455a0bad",
+          "status": "open"
+        },
+        "fb12248c-f8d3-4a88-8d42-5008d4ef06f0": {
+          "hash": "95c6b6445099690188f5d3b2d73b9680",
+          "status": "open"
+        }
+      },
+      "contacts": {
+        "599f825f-f762-452d-a858-1b10f2da5780": "b005c940126921a28b281a4344b92b4d",
+        "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f": "5b7182f7997858751aa77f34c9fc2dc6",
+        "ee9926cf-e344-47c8-bde7-fcc5d9dca75e": "6cb148ad8463aa807996057c4c2dbf8f"
+      },
+      "companies": {
+        "1a049fc3-b5eb-4aac-9438-19be75cc02e2": "480611cfc3a6bcc71b0fd2d9c4d4bd6a",
+        "867ca66e-ef31-4a97-b201-911ccd6fcf7b": "a6f3f007f29d0abb9a6d92f134a9eb85",
+        "a348d333-1def-4954-b31d-501ea94b406e": "3d614eca395d3772ebaf4574ac08e624"
+      },
+      "config_hash": "16e2f55500654759268dd4f98e2e7739"
+    },
+    "after": {
+      "off": true,
+      "tasks": {
+        "4f18b9a4-81c1-4d72-9e21-40f6cc51d493": {
+          "hash": "f5b30ccb6643deb42fd1a0114983fcf0",
+          "status": "open"
+        },
+        "cd2794ed-b9e2-490c-9e1b-2c9da5287ceb": {
+          "hash": "93e5430a4e0deaf316299d9a455a0bad",
+          "status": "open"
+        },
+        "fb12248c-f8d3-4a88-8d42-5008d4ef06f0": {
+          "hash": "95c6b6445099690188f5d3b2d73b9680",
+          "status": "open"
+        }
+      },
+      "contacts": {
+        "599f825f-f762-452d-a858-1b10f2da5780": "b005c940126921a28b281a4344b92b4d",
+        "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f": "5b7182f7997858751aa77f34c9fc2dc6",
+        "ee9926cf-e344-47c8-bde7-fcc5d9dca75e": "6cb148ad8463aa807996057c4c2dbf8f"
+      },
+      "companies": {
+        "1a049fc3-b5eb-4aac-9438-19be75cc02e2": "480611cfc3a6bcc71b0fd2d9c4d4bd6a",
+        "867ca66e-ef31-4a97-b201-911ccd6fcf7b": "a6f3f007f29d0abb9a6d92f134a9eb85",
+        "a348d333-1def-4954-b31d-501ea94b406e": "3d614eca395d3772ebaf4574ac08e624"
+      },
+      "config_hash": "16e2f55500654759268dd4f98e2e7739"
+    },
+    "checks": {
+      "contacts_unchanged": true,
+      "companies_unchanged": true,
+      "tasks_unchanged": true,
+      "all_three_tasks_open": true,
+      "configuration_hash_unchanged": true,
+      "restricted_controls_off": true
+    }
+  },
+  "source_sha256": {
+    "src/lib/server/office/eddie-email-preview.js": "7de8246ad7eeaf6acd4954f79e0ff73c6aacd26ced22e033274ec4486b665cdc",
+    "src/lib/server/office/eddie-email-preview.test.js": "addd8d2fa70ba75a27536b8ba51bb150630c439a2b1999cd2196b52709a3dbf8"
+  },
+  "publication": "Owner requested report before publishing. No push/PR/deployment, migration, configuration or provider call. New code not live verified; next step requires publication approval."
+}

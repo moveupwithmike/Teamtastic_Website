@@ -1,0 +1,10 @@
+
+ RUN  v4.1.12 /Users/moveupwithmike/.codex/worktrees/preview-routing-fix-20261213/Teamtastic_Website
+
+(node:45212) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  3 passed (3)
+      Tests  95 passed (95)
+   Start at  14:56:09
+   Duration  1.26s (transform 396ms, setup 367ms, import 520ms, tests 1.11s, environment 0ms)

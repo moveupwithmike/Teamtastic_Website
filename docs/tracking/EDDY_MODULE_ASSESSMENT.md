@@ -1,5 +1,12 @@
 # Eddy module assessment
 
+## Preview wording routing — December 13, 2026 (tested locally; unpublished)
+
+Owner acceptance verified Alina/Ngoc saved details, My work links and two guarded previews each. A Preview-leading request instead fell through to generic model context and falsely claimed Alina's email was unavailable. The local fix recognizes Preview while preserving saved-message/negation/reply-context safeguards; ambiguous targets hold, no model or writes in guarded previews.8 original regression failures reproduced;12 new cases now pass;95 focused and1153 full Website tests/types/build pass. [Review the fix and safety proof](evidence/2026-12-13-preview-routing-fix/README.md).
+
+Publication/live verification pending owner approval. Alina, Ngoc and Ashley contact/company/task hashes and full configuration unchanged; all tasks open. All restrictions maintained. No module-status/count promotion or broader beta certification.
+
+
 ## Website review release — December 13, 2026
 
 Owner-approved Website offer/catalogue release: /game-show advertises $249/group,60minutes,up to15players; protected enquiry validates date/headcount/package and shows no starter deposit checkout.59-entry catalogue adds collections/alias search and hosted-only presentation; homepage/pricing/navigation/sitemap updated. Legacy /games/zoom-in redirects to its new route.1141 Website tests, types/build pass; no game/server/Host or operating-control change. [Release evidence](evidence/2026-12-13-website-review-release/README.md). No real enquiry/email/payment test; Ashley unchanged. This updates the Website marketing scope, not overall beta certification.
