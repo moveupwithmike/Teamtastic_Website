@@ -1,11 +1,13 @@
 # First-contact strategy V2 — review report
 
-Status: implemented and tested locally; not pushed, published or applied to live settings. Owner V2 strategy/subjects/CTAs/signature are the approved requirements; the four generated bodies await human review. V1 remains live until a coordinated V2 release is authorized. This is centrally managed instruction/template configuration, not model fine-tuning.
+Status: **published and live verified** through [PR58](https://github.com/moveupwithmike/Teamtastic_Website/pull/58), runtime aa50e631, Production deployment8519794423. Owner approved all four generated bodies, the subject library, signature and publication.25 V2 central entries are enabled/approved; only the five superseded V1 entries were retired. The other27 voice entries and all operating controls are unchanged. This is centrally managed instruction/template configuration, not model fine-tuning.
 
-## Instructions and configurations updated locally
+[Current release proof](release-verification.json) · [Verified live previews](live-previews.md). Original `verification.json`, `proposed-settings.json`, `sample-previews.json` and assignment register retain their historical offline/pre-approval labels; the current authorization and applied state are recorded in `approved-settings-application.sql` and `release-verification.json`.
+
+## Published instructions and configuration
 
 - First-contact-specific strategy/voice rule: experience-led, warm, playful, human, founder perspective; 100–150 words including greeting and excluding signature; no transactional disclaimers, pressure, emojis or unsupported personalization.
-- Four approved subject entries only, five approved CTA entries, four experience-led body variants, exact Michael Glass founder signature, ten first-contact-only prohibited phrases.25 proposed central entries with V2 role/version tags; all disabled/unapproved in the proposal file until release.
+- Four approved subject entries only, five approved CTA entries, four experience-led body variants, exact Michael Glass founder signature, ten first-contact-only prohibited phrases.25 V2 central entries are now approved/enabled; the proposal file remains an immutable historical fixture.
 - Subject selection is from approved entries only. Explicit `Subject: ...` requests must exactly match a rendered approved subject. Unknown subjects hold; missing/unapproved configuration holds; extra subjects cannot silently join the current four-entry library. Stable selection by saved prospect ID is unchanged by body alternatives or row ordering. Explicit approved subject changes survive later body revisions.
 - Each preview returns a prospect ID, subject entry UUID, subject text, wording version and assignment key. Four assignments are recorded in `subject-assignment-register.json`. This register is offline review evidence, not a live assignment table or a delivered-email performance event. No response rate is invented; it remains unknown.
 - Body copy uses saved names/linked company only and an optional safe saved job title. Company culture, remote/hybrid work, milestones, occasions, interests and authority are not inferred. Richer personalization remains unavailable unless separately verified and supported by the draft path.
@@ -19,7 +21,7 @@ Status: implemented and tested locally; not pushed, published or applied to live
 | “Michael” founder signature without surname | Exact Michael Glass signature and a blank line before the official tagline. |
 | “Available options would be outlined in your event quote.” | Removed from first-contact bodies; no quote/pricing/contract/package disclaimers in this stage. |
 | “The kind of employee engagement we aim to create.” / introduction-of-services language | Replaced with playful experience descriptions and hypothetical shared moments. |
-| V1 five central first-contact entries remain enabled live | Prepared atomic replacement disables only those five and inserts the25 V2 entries with a full voice-snapshot guard. Not run. |
+| V1 five central first-contact entries were enabled before release | Applied the approved snapshot-guarded replacement: only those five retired and25 V2 entries installed. |
 | General quote/customization facts qualify options in an event quote | Retained for later quote/response contexts; V2 preview does not assemble those generic blocks. The first-contact change does not remove actual package limitations or make unconfirmed customization promises. |
 | Other campaign initial drafts, nurturing and response templates | Separate paths still contain older host/seasonal/deposit wording. Not rewritten by V2, not authorized to send. Existing inventory remains applicable. |
 
@@ -27,25 +29,25 @@ Status: implemented and tested locally; not pushed, published or applied to live
 
 1,195 Website tests/130 files, standard and strict types, scoped lint and production build pass. Tests cover all four samples, version/approval gating, missing policy/signature/subjects/CTAs, the four-subject library, stable assignment, explicit subject refinement, saved-target identity, classification/suppression, unknown subjects, old/prohibited wording, official tagline/positioning, emojis/formatting, 100–150-word bounds, no generic-model fallback and no database mutation/action token.
 
-Before/after live readback: Alina/Ngoc/Ashley contacts, companies and tasks unchanged; all three tasks open. Leah's contact/company/tasks unchanged. Full operating config and the32-entry live voice library unchanged; enrichment/outbound/social/Reddit/ad writes remain off. Message/outreach-draft/enrichment-request counts unchanged. No emails, AI/provider calls or paid lookups were made. Stripe unchanged/simulated; gameplay, game server and host dashboard untouched. Existing send approval, reply/opt-out stop logic, unsubscribe/footer paths and caps remain unchanged.
+Before/after live readback: Alina/Ngoc/Ashley contacts, companies and tasks unchanged; all three tasks open. Leah's contact/company/tasks unchanged. Full operating config and the27 unrelated voice entries unchanged; five V1 entries retired and25 V2 entries installed exactly as approved; enrichment/outbound/social/Reddit/ad writes remain off. Message/outreach-draft/enrichment-request counts unchanged. No emails, AI/provider calls or paid lookups were made. Stripe unchanged/simulated; gameplay, game server and host dashboard untouched. Existing send approval, reply/opt-out stop logic, unsubscribe/footer paths and caps remain unchanged.
 
-These samples replay actual Website functions offline against saved read-only snapshots and a proposed-library mock. This is not live V2 browser verification, an A/B experiment, delivery proof or a broader beta certificate.
+The initial samples replayed actual Website functions offline against saved read-only snapshots. Subsequent live Chrome checks match all four approved bodies exactly at128/142/128/132words, with correct subjects/signature. Alina retains the selected subject on an alternative, and an unknown subject is held. PR and main Website/Edge/database checks all pass. No A/B experiment, delivery proof, task completion, suitability decision or broader beta certificate is implied.
 
-## Remaining decisions and publication plan
+## Scope and next steps
 
-1. Review the four generated bodies below. Subjects, CTA examples, strategy and exact signature already follow the owner's V2 instructions; generated body approval is still pending.
-2. Authorize coordinated Website publication and central settings application. `PROPOSED_settings_application.sql` is DML only and has not run. Its snapshot guard must be refreshed if the live library changes. After release, verify live read-only previews and unchanged records/tasks again.
-3. Before any future sending test, connect subject attribution to approved draft/send history. Preserve actual subject text/version at approval and join only verified delivery/reply events; positive engagement needs a defined reviewed classification. The current preview register does not provide system-wide persisted assignment history or response metrics. No live attribution store or schema change is included in this scoped draft-only update.
-4. Keep all sending, campaign activation, enrichment and publishing switches off regardless of copy approval. No task completion is authorized.
+1. Owner-approved V2 copy/settings are published and verified live. Tasks remain open; copy approval is not suitability, sending or completion approval.
+2. Before any future sending test, implement persistent subject attribution in approved draft/send history. Keep subject text/version and verified provider/reply events distinct from previews; positive engagement needs a reviewed definition. The current metadata and four-sample register are not a live assignment database or performance dashboard.
+3. Align the separate campaign-first-contact and follow-up composers with the approved voice in a separately scoped draft-only pass. Existing unsubscribe, reply/opt-out stops, review gates and sender controls are unchanged.
+4. Keep enrichment/outbound/social/Reddit/ad writes off and Stripe simulated; gameplay/server/Host untouched. No new sending permission is implied by publication.
 
 ## Four review samples and evaluation
 
 | Saved prospect | Company | Words excluding signature | Subject | Evaluation |
 |---|---|---:|---|---|
-| Ngoc Tang | Anju Software | 128 | Let's bring some fun to Anju Software | Passes length, subject, signature, saved-fact, prohibited-wording and no-action checks; human preference pending. |
-| Alina Pakhucha | Valor Software | 142 | Your team deserves a play break | Passes length, subject, signature, saved-fact, prohibited-wording and no-action checks; human preference pending. |
-| Ashley Kelly | CloudFit Software | 128 | Ready to bring out your team's competitive side? | Passes length, subject, signature, saved-fact, prohibited-wording and no-action checks; human preference pending. |
-| Leah Knobler | Help Scout | 132 | Your next team event doesn't have to be ordinary | Passes length, subject, signature, saved-fact, prohibited-wording and no-action checks; human preference pending. |
+| Ngoc Tang | Anju Software | 128 | Let's bring some fun to Anju Software | Pass; owner approved and exact live preview verified. |
+| Alina Pakhucha | Valor Software | 142 | Your team deserves a play break | Pass; owner approved and exact live preview verified. |
+| Ashley Kelly | CloudFit Software | 128 | Ready to bring out your team's competitive side? | Pass; owner approved and exact live preview verified. |
+| Leah Knobler | Help Scout | 132 | Your next team event doesn't have to be ordinary | Pass; owner approved and exact live preview verified. |
 
 ### Ngoc Tang — Anju Software
 

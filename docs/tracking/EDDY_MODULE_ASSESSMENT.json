@@ -36,7 +36,7 @@
     "latest_website_review_release": "December13: approved $249 starter Game Show, protected date/headcount enquiry,59-entry catalogue/collections/alias search/hosted-only display and Website navigation/SEO updates.1141 Website tests/types/build pass; old Zoom In route preserved by308. No controls, providers, gameplay/server/Host or Ashley changes. Publication/deployment tracked in release PR; no real inquiry/payment/send verification.",
     "latest_preview_routing_fix": "December13 PR51 published/live verified at cf09d278. Preview-leading Alina/Ngoc introductions and personalization alternatives use correct saved identity and approved wording; no missing-email fallback or action confirmation. All3 records/companies/tasks/config unchanged; tasks open, zero messages/drafts, enrichment requests4 unchanged.1153 tests and all PR/main checks pass. Owner acceptance remains pending.",
     "latest_first_contact_guidance": "December13 PR55 merged/live593b490. Exact five owner-approved central entries installed, existing27 voice entries unchanged. Alina136/Ngoc101word introductions and114word personalization alternatives verified live with founder signature, no actions/saving/sending. All3 contacts/companies/tasks/config unchanged; tasks open and zero new messages/drafts/enrichment. Separate campaign/response/nurture copy remains outside this wording release; see inventory.",
-    "latest_first_contact_v2": "December13 V2 prepared locally/unpublished: four approved subjects, five CTAs, full Michael Glass signature,100\u2013150words including greeting, no first-contact quote/contract copy. Four saved-snapshot samples128/142/128/132words pass;1195 tests/types/lint/build. Full live voice/config and all protected records/tasks unchanged. Metadata and sample assignment register only; persistent live assignment/delivery-response attribution still pending before future sending."
+    "latest_first_contact_v2": "December13 PR58 published/live aa50e631; all PR/main checks pass. Owner approved four bodies and exact25 V2 entries; only5 V1 entries retired, other27 unchanged. All four Chrome previews exactly match approved subjects/body/signature at128/142/128/132words; subject retained on alternative, unknown subject held. All records/tasks/operating config unchanged, tasks open, no messages/saved outreach/enrichment added. Persistent live assignment/response analytics and separate campaign composers remain outside this release."
   },
   "modules": [
     {
@@ -302,14 +302,15 @@
       "name": "Brand wording and social drafts",
       "plain_english": "Keeps approved language and tone, and prepares social posts for review.",
       "status": "Tested; live cycle unverified",
-      "current_findings": "Owner-approved wording, voice, hooks and guardrails saved as 26 centrally managed entries. Draft preview matches audience/objective/channel and offers alternative hooks; generated samples use verified live approved records, remain unapproved and create no database posts. Controlled tag-reapproval, forbidden wording and no-guideline checks pass. Remaining: scheduled generation and live public delivery are Off and unverified; every completed post still needs human review.",
+      "current_findings": "Owner-approved wording, voice, hooks and guardrails saved as 26 centrally managed entries. Draft preview matches audience/objective/channel and offers alternative hooks; generated samples use verified live approved records, remain unapproved and create no database posts. Controlled tag-reapproval, forbidden wording and no-guideline checks pass. Remaining: scheduled generation and live public delivery are Off and unverified; every completed post still needs human review. December13 PR58 installs owner-approved first-contact V2 email wording/subjects/CTAs/full signature in the central voice library; exact live previews pass for four saved contacts. Other27 voice entries and social publishing controls remain unchanged. This does not activate social publishing or rewrite separate campaign/nurture copy.",
       "readiness_class": "Tested; live cycle unverified",
       "operating_state": "Approved library; automatic generator OFF",
       "next_action": "Review sample drafts; no automatic generation/publication activation.",
       "assessment_as_of": "2026-11-29",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "brand_organic_evidence": "docs/tracking/evidence/2026-11-27-brand-organic-drafts/verification.json",
-      "brand_draft_setup_evidence": "docs/tracking/evidence/2026-11-29-brand-draft-setup/verification.json"
+      "brand_draft_setup_evidence": "docs/tracking/evidence/2026-11-29-brand-draft-setup/verification.json",
+      "first_contact_v2_release_evidence": "docs/tracking/evidence/2026-12-13-first-contact-v2/release-verification.json"
     },
     {
       "id": "M17",
@@ -424,10 +425,10 @@
       "name": "Sales reply drafts and approval",
       "plain_english": "Prepares a suggested reply and lets the owner review it before an external action.",
       "status": "Working",
-      "current_findings": "An approved QA reply reached the owned inbox; atomic history and recovery prevented resends. Remaining limit: Normal sending is disabled and broader customer delivery is not certified. December13 PR51 published/live verified: Preview-leading introductions and personalization alternatives pass for Alina/Valor and Ngoc/Anju. Correct saved facts/approved brand wording; no confirmation actions or missing-email fallback.1153 tests/CI pass; all3 contacts/companies/tasks/config unchanged, tasks open, zero messages/drafts and no new enrichment. December13 subsequent owner feedback rejects slogan-led first-contact wording; replacement conversational composer and five proposed voice entries pass1162offline tests/types/lint but are not published/applied. Technical Preview routing remains live; new content acceptance pending. Owner-approved PR55 now publishes the conversational first-contact preview composer and exact five central entries. Alina/Ngoc intros and alternatives verified live;136/101/114word bodies and founder signature pass. Existing voice/config/protected records unchanged; tasks open. Separate campaign, sales response and nurture composers are not automatically rewritten by this release. Subsequent owner V2 strategy is prepared locally, not published/applied: approved subject library, exact Michael Glass signature, conversational experience copy without quote disclaimers and100\u2013150words. Four saved-snapshot samples and1195regressions pass; all protected records/tasks/live settings unchanged. Subject metadata/sample register exists; system-wide persistent live attribution is unfinished.",
+      "current_findings": "Earlier owned-inbox QA reply delivery/recovery was verified; normal sending remains off. December13 PR58 publishes owner-approved first-contact V2 chat previews and installs25 exact central entries, retiring only5 V1 entries. Four live previews match approved samples at128/142/128/132words with approved subjects/full founder signature; alternative subject retention and unknown-subject hold pass.1195 Website tests, types/build and all PR/main jobs pass. Protected records/companies/tasks/config unchanged; tasks open, no new messages/saved outreach/enrichment. Separate campaign, response and nurture composers do not automatically inherit V2; persistent live subject attribution/response metrics are not implemented.",
       "readiness_class": "Working in tested scope",
       "operating_state": "Reply sender currently OFF",
-      "next_action": "Owner reviews four V2 bodies and authorizes coordinated code/settings publication; then verify live read-only. Keep tasks open/Ashley unchanged and all restricted switches off. Implement persistent subject/send attribution before any later sending beta; separate campaign copy remains a distinct follow-up.",
+      "next_action": "Keep existing tasks open and Ashley unchanged. Separately align campaign introduction/follow-up draft paths with approved voice and implement persistent subject/send attribution before a future sending beta. No sending, enrichment or campaign activation authorized.",
       "assessment_as_of": "2026-12-13",
       "reassessment_evidence": "docs/tracking/evidence/2026-12-13-preview-routing-fix/release-verification.json",
       "owner_workflow_evidence": "docs/tracking/evidence/2026-12-11-owner-workflow/verification.json",
@@ -441,7 +442,8 @@
       "first_contact_guidance_evidence": "docs/tracking/evidence/2026-12-13-first-contact-guidance/README.md",
       "first_contact_guidance_release_evidence": "docs/tracking/evidence/2026-12-13-first-contact-guidance/release-verification.json",
       "email_style_inventory": "docs/tracking/evidence/2026-12-13-first-contact-guidance/EMAIL_TEMPLATE_REVIEW.md",
-      "first_contact_v2_evidence": "docs/tracking/evidence/2026-12-13-first-contact-v2/verification.json"
+      "first_contact_v2_evidence": "docs/tracking/evidence/2026-12-13-first-contact-v2/verification.json",
+      "first_contact_v2_release_evidence": "docs/tracking/evidence/2026-12-13-first-contact-v2/release-verification.json"
     },
     {
       "id": "M25",
