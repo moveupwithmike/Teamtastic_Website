@@ -22,6 +22,24 @@ function customerEmail(lead: Record<string, unknown>) {
   const name = escapeHtml(lead.name);
   const source = String(lead.lead_source ?? "");
 
+  if (lead.package_interest === "starter-game-show") {
+    const eventDate = new Date(`${lead.preferred_event_date}T00:00:00Z`);
+    const requestedDate = Number.isNaN(eventDate.getTime())
+      ? "To be confirmed"
+      : new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(eventDate);
+    const players = escapeHtml(lead.team_size || "To be confirmed");
+    return {
+      subject: "We received your Teamtastic Game Show date request",
+      html: `<h1>We received your Game Show date request</h1>
+        <p>Thanks, ${name}!</p>
+        <dl>
+          <dt><strong>Requested date</strong></dt><dd>${requestedDate}</dd>
+          <dt><strong>Number of players</strong></dt><dd>${players}</dd>
+        </dl>
+        <p>Michael will follow up within one business day to confirm availability and share booking details.</p>`,
+    };
+  }
+
   if (source === "playable_demo") {
     return {
       subject: "Your Teamtastic free-game link",

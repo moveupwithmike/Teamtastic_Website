@@ -1,9 +1,9 @@
-import { assertEquals } from "jsr:@std/assert@1";
+import { assertEquals, assertStringIncludes } from "jsr:@std/assert@1";
 import { handleLeadNotification } from "../functions/notify-new-lead/handler.ts";
 
 const leadId = "11111111-1111-4111-8111-111111111111";
 type Row = Record<string, unknown>;
-type Options = { crmError?: boolean; classificationError?: boolean; prospectClass?: string; held?: boolean; synthetic?: boolean; sendFailure?: boolean; blocked?: boolean; hostLanguage?: string };
+type Options = { crmError?: boolean; classificationError?: boolean; prospectClass?: string; held?: boolean; synthetic?: boolean; sendFailure?: boolean; blocked?: boolean; hostLanguage?: string; lead?: Row };
 function fixture(options: Options = {}) {
   const rows: Row[] = [
     { id: "customer", lead_id: leadId, notification_type: "customer_confirmation", status: options.held ? "review_required" : "pending", attempts: 0 },
@@ -31,7 +31,7 @@ function fixture(options: Options = {}) {
       function resolve() {
         let data: unknown = null;
         let error: unknown = null;
-        if (table === "leads") data = { id: leadId, email: "owner@example.com", name: "Owner QA", created_at: new Date().toISOString(), context: { synthetic_test: options.synthetic, host_language: options.hostLanguage } };
+        if (table === "leads") data = { id: leadId, email: "owner@example.com", name: "Owner QA", created_at: new Date().toISOString(), context: { synthetic_test: options.synthetic, host_language: options.hostLanguage }, ...options.lead };
         if (table === "production_record_classification_status") {
           const recordType = filters.find(([k]) => k === "record_type")?.[1];
           data = { classification: recordType === "prospect" ? options.prospectClass || "production" : "production" };
@@ -72,9 +72,27 @@ Deno.test("new inquiry sends both notifications once even under concurrent retri
   assertEquals(f.messages.length, 2);
   const internal = f.sends.find(message => message.messageType === "internal_notification");
   assertEquals(String(internal?.html).includes("Preferred host language: Spanish"), true);
+  assertEquals(f.sends.find(message => message.messageType === "inbound_confirmation")?.subject, "Your Teamtastic recommendation is ready");
   assertEquals(f.rows.map(row => row.status), ["sent", "sent"]);
   await f.run();
   assertEquals(f.sends.length, 2);
+});
+Deno.test("Game Show inquiry confirmation includes the requested date and headcount", async () => {
+  Deno.env.set("INTERNAL_NOTIFICATION_EMAIL", "owner@example.com");
+  const f = fixture({
+    lead: {
+      lead_source: "virtual_team_building_money_page",
+      package_interest: "starter-game-show",
+      preferred_event_date: "2026-12-22",
+      team_size: "10",
+    },
+  });
+  assertEquals((await f.run()).status, 200);
+  const confirmation = f.sends.find(message => message.messageType === "inbound_confirmation");
+  assertEquals(confirmation?.subject, "We received your Teamtastic Game Show date request");
+  assertStringIncludes(String(confirmation?.html), "<strong>Requested date</strong></dt><dd>December 22, 2026</dd>");
+  assertStringIncludes(String(confirmation?.html), "<strong>Number of players</strong></dt><dd>10</dd>");
+  assertStringIncludes(String(confirmation?.html), "follow up within one business day to confirm availability");
 });
 Deno.test("CRM failure returns an error and sends nothing", async () => {
   const f = fixture({ crmError: true });
