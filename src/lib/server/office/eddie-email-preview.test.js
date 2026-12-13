@@ -2,6 +2,7 @@
 import { expect, it, vi } from "vitest";
 import { createSupabaseAdminMock } from "@/test/supabase-admin-mock";
 import library from "@/test/fixtures/eddy-email-brand.json";
+import firstContact from "../../../../docs/tracking/evidence/2026-12-13-first-contact-guidance/proposed-settings.json";
 import { maybeContactEmailPreview } from "./eddie-email-preview";
 import { askEddie } from "./eddie";
 vi.mock("server-only", () => ({}));
@@ -9,7 +10,7 @@ const ID = "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f";
 const COMPANY = "a348d333-1def-4954-b31d-501ea94b406e";
 const intro = `Draft a short email for Ashley (prospect ID ${ID}) in chat only. Do not save or send.`;
 function readyEntries() {
-  return [...library.live_entries.map(entry => library.proposed_settings.extend_opener_ids.includes(entry.id) ? { ...entry, tags: [...entry.tags, "channel:email"] } : entry),
+  return [...firstContact.entries.map((entry,index) => ({...entry,id:`first-contact-${index}`,enabled:true,approved_at:"2026-12-13T12:00:00Z",approved_by:"Mock owner approval"})), ...library.live_entries.map(entry => library.proposed_settings.extend_opener_ids.includes(entry.id) ? { ...entry, tags: [...entry.tags, "channel:email"] } : entry),
     { id: "email-guideline-qa", ...library.proposed_settings.new_guideline, enabled: true, approved_at: "2026-12-11T12:00:00Z", approved_by: "Owner QA approval" }];
 }
 /** @param {{person?: object, company?: object | null, classification?: string, rows?: object[], directory?: object[], failure?: string, throws?: string}} options */
@@ -34,8 +35,8 @@ const conversation = text => [{role:"user",content:text}];
 it("composes a preview from approved words and saved identity, with no model text, writes or action token", async () => {
   const {db,reads}=fixture();const result=await maybeContactEmailPreview(db,conversation(intro+" Invent culture, distributed teams, 40% discount and Michael as host."));
   expect(result.draftPreview.subject).toBe("Teamtastic for CloudFit Software");
-  expect(result.draftPreview.body).toContain("Hi Ashley,");expect(result.draftPreview.body).toContain(library.live_entries[2].body);
-  expect(result.draftPreview.body).not.toMatch(/culture|distributed|40%|Michael|interest|guarantee/i);
+  expect(result.draftPreview.body).toContain("Hi Ashley,");expect(result.draftPreview.body).toContain("founder of Teamtastic");
+  expect(result.draftPreview.body).not.toMatch(/culture|distributed|40%|Michael as host|guarantee/i);
   expect(result.pendingAction).toBeNull();expect(result.message).toContain("Not saved, sent or scheduled");expect(db.rpc).not.toHaveBeenCalled();
   expect(reads.every(r=>r.calls.every(c=>!["insert","update","delete","upsert"].includes(c.method)))).toBe(true);
 });
@@ -53,12 +54,12 @@ it("does not use disabled or unapproved email setup",async()=>{
  }
 });
 it("uses central wording updates on the next preview without a code edit",async()=>{
- const rows=readyEntries().map(entry=>entry.id===library.live_entries[2].id?{...entry,body:"An approved new opening for your team."}:entry);
- const {db}=fixture({rows});expect((await maybeContactEmailPreview(db,conversation(intro))).draftPreview.body).toContain("An approved new opening for your team.");
+ const rows=readyEntries().map(entry=>entry.tags.includes("role:first-contact-template")?{...entry,body:entry.body.replace(/^[^\n]+/,"What would make a team get-together enjoyable for you?")}:entry);
+ const {db}=fixture({rows});expect((await maybeContactEmailPreview(db,conversation(intro))).draftPreview.body).toContain("What would make a team get-together enjoyable for you?");
 });
 it("blocks centrally prohibited wording including punctuation variants and identity fields",async()=>{
  for(const body of ["Mandatory—fun", "Cheap TEAM building"]){
-  const rows=readyEntries().map(entry=>entry.id===library.live_entries[2].id?{...entry,body}:entry);const {db}=fixture({rows});expect((await maybeContactEmailPreview(db,conversation(intro))).draftPreview).toBeUndefined();
+  const rows=readyEntries().map(entry=>entry.tags.includes("role:first-contact-template")?{...entry,body:entry.body+" "+body}:entry);const {db}=fixture({rows});expect((await maybeContactEmailPreview(db,conversation(intro))).draftPreview).toBeUndefined();
  }
  const {db}=fixture({company:{id:COMPANY,name:"Mandatory Fun"}});expect((await maybeContactEmailPreview(db,conversation(intro))).draftPreview).toBeUndefined();
 });

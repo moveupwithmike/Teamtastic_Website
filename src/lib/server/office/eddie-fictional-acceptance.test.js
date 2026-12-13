@@ -4,6 +4,7 @@ import {writeFileSync} from "node:fs";
 import {createSupabaseAdminMock} from "@/test/supabase-admin-mock";
 import fixtures from "@/test/fixtures/eddy-fictional-contacts.json";
 import backend from "@/test/fixtures/eddy-fictional-backend.json";
+import firstContact from "../../../../docs/tracking/evidence/2026-12-13-first-contact-guidance/proposed-settings.json";
 vi.mock("server-only",()=>({}));
 vi.mock("@/lib/server/supabase-admin",()=>({getSupabaseAdmin:()=>{throw Error("No implicit live database allowed");}}));
 import {askEddie} from "./eddie";
@@ -34,7 +35,7 @@ function sandbox({classification="research_seed",overrides={}}={}){
   expect(calls).toContainEqual({method:"eq",args:["enabled",true]});
   expect(calls.some(c=>c.method==="not"&&c.args[0]==="approved_at")).toBe(true);
   expect(calls.some(c=>c.method==="not"&&c.args[0]==="approved_by")).toBe(true);
-  return {data:backend.voice,error:null};
+  return {data:[...backend.voice,...firstContact.entries.map((entry,index)=>({...entry,id:`new-email-qa-${index}`}))],error:null};
  }]))});
  const fetchImpl=vi.fn(()=>{throw Error("AI/provider access is forbidden in this acceptance replay");});
  const run=async text=>{
@@ -60,7 +61,7 @@ it("finds the good-fit fictional contact and produces approved preview variation
  const p=contacts[0],s=sandbox();const found=await s.run("Find Avery");expect(found.message).toContain(p.full_name);expect(found.message).toContain("60");expect(found.message).toContain("Research contact");
  const first=await s.run(intro(p));expect(first.draftPreview.body).toContain("Hi Avery,");expect(first.draftPreview.body).toContain("More than games. An experience.");
  const second=await askEddie({db:s.db,user:USER,messages:[{role:"user",content:intro(p)},{role:"assistant",content:first.message},{role:"user",content:"Another alternative with personalization information. Preview only; do not save or send."}],fetchImpl:s.fetchImpl});
- expect(second.draftPreview.body).toContain("Make it your own!");expect(second.draftPreview.body).toContain("Available customization options will be outlined in your event quote.");expect(second.draftPreview.body).not.toBe(first.draftPreview.body);expect(second.pendingAction).toBeNull();expect(s.fetchImpl).not.toHaveBeenCalled();expect(s.writes).toHaveLength(0);
+ expect(second.draftPreview.body).toContain("Make it your own!");expect(second.draftPreview.body).toContain("available options would be outlined in your event quote.");expect(second.draftPreview.body).not.toBe(first.draftPreview.body);expect(second.pendingAction).toBeNull();expect(s.fetchImpl).not.toHaveBeenCalled();expect(s.writes).toHaveLength(0);
  evidence.push({case:"good_fit",id:p.id,lookup:found.message,first_preview:first.draftPreview,alternative_preview:second.draftPreview});
 });
 it("shows poor fit honestly without treating it as interest or banning review-only wording",async()=>{

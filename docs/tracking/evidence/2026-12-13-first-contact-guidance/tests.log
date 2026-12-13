@@ -1,0 +1,13 @@
+(node:53967) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /Users/moveupwithmike/.codex/worktrees/first-contact-voice-20261213/Teamtastic_Website
+
+(node:54087) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  130 passed (130)
+      Tests  1162 passed (1162)
+   Start at  15:38:16
+   Duration  14.06s (transform 6.08s, setup 14.68s, import 12.29s, tests 16.70s, environment 33.16s)
+

@@ -1,0 +1,16 @@
+{
+  "status": "tested_locally_not_published",
+  "website_tests": 1162,
+  "test_files": 130,
+  "standard_types": "passed",
+  "strict_types_final": "passed",
+  "scoped_lint": "passed",
+  "production_build": "passed before final policy-presence guard; full tests and strict types pass after guard",
+  "live_configuration_applied": false,
+  "provider_calls": 0,
+  "database_calls": 0,
+  "contact_or_task_changes": 0,
+  "outbound_actions": 0,
+  "signature_status": "proposed for owner review",
+  "restrictions": "Enrichment/outbound/social/Reddit/ad writes off; Stripe unchanged/simulated; gameplay/server/Host untouched"
+}

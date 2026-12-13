@@ -1,0 +1,78 @@
+{
+  "status": "proposed_not_applied",
+  "requires_publication_and_signature_review": true,
+  "entries": [
+    {
+      "kind": "rule",
+      "label": "First-contact email guidance",
+      "body": "Warm, energetic, playful, personable, confident and professional. Start a genuine conversation, not a sale. Approximately 90\u2013150 words excluding signature. Introduce Michael as founder. Open with a question, verified observation or personal connection. Explain interactive, professionally hosted experiences, laughter, friendly competition, employee engagement and meaningful connections. Use verified saved facts only. One low-pressure reply CTA. Include the website and approved signature. Rotate openings; do not rely on slogans, generic corporate copy, aggressive sales, artificial compliments, guarantees, invented claims or excessive formality. No unconfirmed host assignment. Human review only; no saving, sending, scheduling or task changes.",
+      "tags": [
+        "brand:teamtastic",
+        "channel:email",
+        "role:first-contact-guideline",
+        "min-words:90",
+        "max-words:150"
+      ],
+      "enabled": false,
+      "approved_at": null,
+      "approved_by": null,
+      "source": "Owner first-contact guidelines, 2026-12-13; proposed implementation wording pending review"
+    },
+    {
+      "kind": "phrase",
+      "label": "Conversational introduction 1",
+      "body": "What kind of team get-together gets people laughing before anyone checks the clock?\n\nI'm Michael, founder of Teamtastic. I wanted to introduce myself and share an idea for {{company_name}}: an interactive, professionally hosted game show experience built around laughter, friendly competition and meaningful connections.\n\nWe bring the host, the questions and the playful energy; your team brings their personalities. The aim is to make employee engagement feel like a chance to connect, rather than another item on the calendar. More than games. An experience.\n\nWould you be open to me sharing a couple of ideas for a future team get-together?",
+      "tags": [
+        "brand:teamtastic",
+        "channel:email",
+        "role:first-contact-template"
+      ],
+      "enabled": false,
+      "approved_at": null,
+      "approved_by": null,
+      "source": "Owner first-contact guidelines, 2026-12-13; proposed implementation wording pending review"
+    },
+    {
+      "kind": "phrase",
+      "label": "Conversational introduction 2",
+      "body": "If you could trade one routine team meeting for an hour of laughter and friendly competition, what would you choose?\n\nI'm Michael, founder of Teamtastic. I'm reaching out to introduce our interactive, professionally hosted game show experiences as an option for a future get-together at {{company_name}}.\n\nThink shared laughs, a little friendly rivalry and opportunities for colleagues to connect beyond their usual work conversations. That's the kind of employee engagement we aim to create. More than games. An experience.\n\nMake it your own! Company trivia, branded visuals and custom awards are among the personalization options we can discuss; available options would be outlined in your event quote.\n\nWould a short overview be useful?",
+      "tags": [
+        "brand:teamtastic",
+        "channel:email",
+        "role:first-contact-template"
+      ],
+      "enabled": false,
+      "approved_at": null,
+      "approved_by": null,
+      "source": "Owner first-contact guidelines, 2026-12-13; proposed implementation wording pending review"
+    },
+    {
+      "kind": "phrase",
+      "label": "Conversational introduction 3",
+      "body": "What's your idea of a team event people would actually look forward to joining?\n\nI'm Michael, founder of Teamtastic, and I wanted to say hello to you at {{company_name}}. We create interactive, professionally hosted game show experiences that give colleagues space for laughter, friendly competition and meaningful connections.\n\nOur approach to employee engagement is personal and playful: give people something to take part in together, with a professional host guiding the experience. More than games. An experience. No need to have an event date or a plan in mind just to start a conversation.\n\nMake it your own! Company trivia, branded visuals and custom awards are among the personalization options we can discuss; available options would be outlined in your event quote.\n\nIs this the kind of experience you'd consider for a future team get-together?",
+      "tags": [
+        "brand:teamtastic",
+        "channel:email",
+        "role:first-contact-template"
+      ],
+      "enabled": false,
+      "approved_at": null,
+      "approved_by": null,
+      "source": "Owner first-contact guidelines, 2026-12-13; proposed implementation wording pending review"
+    },
+    {
+      "kind": "signature",
+      "label": "Proposed Michael founder signature",
+      "body": "Michael\nFounder, Teamtastic\nhttps://www.teamtastic.events\nPlay. Connect. Celebrate!",
+      "tags": [
+        "brand:teamtastic",
+        "channel:email",
+        "role:first-contact-signature"
+      ],
+      "enabled": false,
+      "approved_at": null,
+      "approved_by": null,
+      "source": "Owner first-contact guidelines, 2026-12-13; proposed implementation wording pending review"
+    }
+  ]
+}
