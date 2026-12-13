@@ -1,3 +1,5 @@
+> Historical intermediate result. Superseded by [completed three-contact test](../2026-12-13-apollo-batch-completion/README.md).
+
 # Three-contact Apollo beta test — December 13, 2026
 
 **Partial: 1 of 3 executed. Exactly 1 credit charged. Enrichment off.**

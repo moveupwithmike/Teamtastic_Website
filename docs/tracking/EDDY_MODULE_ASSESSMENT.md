@@ -1,5 +1,14 @@
 # Eddy module assessment
 
+## Three-contact Apollo beta — December 13, 2026 (completed within original3-credit cap)
+
+All three exact approved lookups ran sequentially: Alina/Valor score60 and Ngoc/Anju score50 each saved a verified work research contact and one open michael review task. Steph's exact ID now returns Contexto Investments, Argentina/14 employees; eligibility filters rejected it, so no contact/score/task was created. Independent signed-in ledger confirms1 credit each,3 total. No retry/substitution, messages or outreach drafts.
+
+Owner-approved bounded backend allowance is installed/live verified; default one-per-day guard remains outside explicit batches.23 rollback database checks,12 Office tests and16 worker tests pass. Batch closed; enrichment off; original config values restored and Ashley contact/company/task unchanged. [Full results](evidence/2026-12-13-apollo-batch-completion/README.md). Module counts unchanged: controlled proof is not unrestricted acquisition certification.
+
+Next: owner reviews Alina and Ngoc and unsent previews. No remaining lookup allowance; Steph is not an eligible captured lead. Migration/tests/evidence committed locally; no Website deployment/main merge. Earlier “remaining two held/later-day” instructions below are superseded.
+
+
 ## Controlled Apollo beta — December 13, 2026 (1 of 3 verified; remaining held)
 
 Alina Pakhucha at Valor Software passed exact-ID enrichment, saved company/contact, score60 and one open owner-review task. Signed-in Apollo ledger confirms exactly1 credit; zero messages/outreach drafts. Manual enrichment restored off; Ashley contact/company/task unchanged. Ngoc and Steph remain unrun because the installed queue permits one contact per Eastern day. No guard bypass or runtime change. Complete three-contact acceptance remains pending; module counts unchanged. [Evidence](evidence/2026-12-13-three-contact-apollo-test/README.md).
