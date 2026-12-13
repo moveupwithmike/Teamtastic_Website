@@ -1,5 +1,12 @@
 # Eddy module assessment
 
+## Preview wording routing — December 13, 2026 (published and live verified)
+
+[PR #51](https://github.com/moveupwithmike/Teamtastic_Website/pull/51) is merged; Production runtime cf09d278 and all PR/main checks pass. Original Preview-leading requests now produce grounded introductions for Alina/Valor and Ngoc/Anju; personalization alternatives preserve each identity and approved customization language. No generic missing-email answer, action confirmation, saving/sending or task completion. [Live evidence](evidence/2026-12-13-preview-routing-fix/release-verification.json).
+
+Alina/Ngoc/Ashley contact, company and task hashes plus full configuration hash are unchanged; all3 tasks open; zero messages/outreach drafts; no new enrichment request. All restrictions preserved; Stripe simulated; gameplay/server/Host untouched. Owner suitability/content acceptance remains pending. Prior unpublished notes below are historical; module counts unchanged.
+
+
 ## Preview wording routing — December 13, 2026 (tested locally; unpublished)
 
 Owner acceptance verified Alina/Ngoc saved details, My work links and two guarded previews each. A Preview-leading request instead fell through to generic model context and falsely claimed Alina's email was unavailable. The local fix recognizes Preview while preserving saved-message/negation/reply-context safeguards; ambiguous targets hold, no model or writes in guarded previews.8 original regression failures reproduced;12 new cases now pass;95 focused and1153 full Website tests/types/build pass. [Review the fix and safety proof](evidence/2026-12-13-preview-routing-fix/README.md).
