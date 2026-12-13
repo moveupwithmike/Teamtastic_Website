@@ -1,5 +1,11 @@
 # Eddy module assessment
 
+## Conversational first-contact release — December 13, 2026 (published/live verified)
+
+[PR55](https://github.com/moveupwithmike/Teamtastic_Website/pull/55) is merged and Production593b490 is live. Owner-approved guidance, three conversational templates and founder signature exactly match five installed central entries; existing27 voice entries are unchanged. Fresh Chrome Alina/Ngoc introductions and personalization alternatives pass:136/101words initially,114words for alternatives, correct saved identity and approved signature, no confirmation action or save/send/schedule.
+
+All three contacts/companies/tasks/config remain unchanged; all tasks open; zero messages/outreach drafts, enrichment requests4 unchanged. All restrictions preserved. [Live evidence](evidence/2026-12-13-first-contact-guidance/release-verification.json). Prior unpublished wording below is historical. No module-count promotion. Next: owner reviews live wording/suitability; separately align campaign introductions and follow-ups before any future sending. [Email-style inventory and priority](evidence/2026-12-13-first-contact-guidance/EMAIL_TEMPLATE_REVIEW.md).
+
 ## First-contact email guidance — December 13, 2026 (tested locally; unpublished)
 
 Owner rejected the slogan-based first-contact draft and supplied conversational email guidelines. Local replacement uses centrally editable email templates/signature, 90–150-word bodies, founder introduction, verified name/company, varied opening questions and one low-pressure reply invitation. Missing/unapproved configuration holds; social drafting is unchanged. 1,162 Website tests, standard/strict types and scoped lint pass. [Review the proposed signature, wording and offline samples](evidence/2026-12-13-first-contact-guidance/README.md).
