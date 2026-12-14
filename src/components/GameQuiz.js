@@ -7,6 +7,7 @@ import { captureLead, createSubmissionId } from "@/lib/lead-client";
 import { track } from "@/lib/analytics";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import CheckoutButton from "@/components/CheckoutButton";
+import BookingCallLink from "@/components/BookingCallLink";
 import HostLanguageField from "@/components/HostLanguageField";
 import { buildGameHandoffUrl } from "@/lib/game-handoff";
 import Link from "next/link";
@@ -437,16 +438,15 @@ export default function GameQuiz() {
                     <ArrowUpRight className="h-4 w-4" />
                   </CheckoutButton>
 
-                  <a
-                    href={`/book?${new URLSearchParams({ name: formData.name, email: formData.email, company: formData.company || "", submission_id: submissionId })}`}
+                  <BookingCallLink
+                    submissionId={submissionId}
+                    contact={formData}
                     onClick={() => track("booking_call_clicked", { source: "event_quiz", teamSize: formData.teamSize, vibe: formData.vibe, occasion: formData.occasion, recommendation: recommendation.key })}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="w-full flex h-12 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 text-sm font-semibold text-zinc-200 hover:bg-white/10 hover:border-white/20 transition-colors"
                   >
                     Book a 15-Minute Call
                     <ArrowUpRight className="h-4 w-4" />
-                  </a>
+                  </BookingCallLink>
 
                   <p className="text-[11px] leading-relaxed text-zinc-500">
                     Deposits reserve your date and are applied to your total. See our{" "}

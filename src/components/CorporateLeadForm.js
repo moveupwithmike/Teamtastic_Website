@@ -6,6 +6,7 @@ import TurnstileWidget from "@/components/TurnstileWidget";
 import { captureLead, createSubmissionId } from "@/lib/lead-client";
 import { track } from "@/lib/analytics";
 import CheckoutButton from "@/components/CheckoutButton";
+import BookingCallLink from "@/components/BookingCallLink";
 import HostLanguageField from "@/components/HostLanguageField";
 import { STARTER_GAME_SHOW, starterGameShowSummary } from "@/lib/pricing";
 
@@ -67,13 +68,6 @@ export default function CorporateLeadForm({
     const { name, value } = event.target;
     setForm((current) => ({ ...current, [name]: value }));
   };
-
-  const bookingUrl = `/book?${new URLSearchParams({
-    name: form.name,
-    email: form.email,
-    ...(isFamily ? {} : { company: form.company }),
-    submission_id: submissionId,
-  })}`;
 
   async function submit(event) {
     event.preventDefault();
@@ -194,13 +188,14 @@ export default function CorporateLeadForm({
               {depositLabel} <ArrowRight className="h-4 w-4" />
             </CheckoutButton>
           )}
-          <a
-            href={bookingUrl}
+          <BookingCallLink
+            submissionId={submissionId}
+            contact={{ name: form.name, email: form.email, company: isFamily ? "" : form.company }}
             onClick={() => track("booking_call_clicked", { source: entryPoint })}
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 text-center text-sm font-bold text-white hover:bg-white/10"
           >
             <Calendar className="h-4 w-4" /> Book a 15-minute call
-          </a>
+          </BookingCallLink>
         </div>
         {!starterGameShow && (
           <p className="mt-4 text-xs text-zinc-500">
