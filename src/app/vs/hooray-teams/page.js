@@ -4,7 +4,7 @@ import { STARTER_GAME_SHOW, hostedStartingPriceCopy, starterGameShowSummary } fr
 
 export const metadata = {
   alternates: {
-    canonical: "https://teamtastic.events/vs/hooray-teams",
+    canonical: "https://www.teamtastic.events/vs/hooray-teams",
   },
   title: "Teamtastic vs Hooray Teams | Virtual Team Building Compared",
   description:
@@ -13,7 +13,7 @@ export const metadata = {
     title: "Teamtastic vs Hooray Teams | Virtual Team Building Compared",
     description:
       "Compare published starting prices and event options, with links to the sources and details to confirm before booking.",
-    url: "https://teamtastic.events/vs/hooray-teams",
+    url: "https://www.teamtastic.events/vs/hooray-teams",
   },
 };
 

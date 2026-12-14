@@ -3,14 +3,14 @@ import { ArrowRight, Clock, User, Calendar } from "lucide-react";
 
 export const metadata = {
   alternates: {
-    canonical: "https://teamtastic.events/blog/virtual-team-building-ideas",
+    canonical: "https://www.teamtastic.events/blog/virtual-team-building-ideas",
   },
   title: "50 Virtual Team Building Ideas Your Team Will Actually Love | Teamtastic",
   description:
     "Looking for virtual team building ideas that actually work? Here are 50 proven activities — from live game shows to escape rooms — that get remote teams genuinely engaged.",
   openGraph: {
     title: "50 Virtual Team Building Ideas Your Team Will Actually Love",
-    url: "https://teamtastic.events/blog/virtual-team-building-ideas",
+    url: "https://www.teamtastic.events/blog/virtual-team-building-ideas",
   },
 };
 
@@ -139,7 +139,7 @@ export default function VirtualTeamBuildingIdeas() {
             datePublished: "2025-05-15",
             dateModified: "2025-05-15",
             author: { "@type": "Organization", name: "Teamtastic Events" },
-            publisher: { "@type": "Organization", name: "Teamtastic", url: "https://teamtastic.events" },
+            publisher: { "@type": "Organization", name: "Teamtastic", url: "https://www.teamtastic.events" },
           }),
         }}
       />

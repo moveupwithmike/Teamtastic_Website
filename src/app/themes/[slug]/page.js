@@ -11,7 +11,7 @@ export async function generateMetadata({ params }) {
   const theme = themeBySlug(slug);
   if (!theme) return {};
 
-  const canonical = `https://teamtastic.events/themes/${theme.slug}`;
+  const canonical = `https://www.teamtastic.events/themes/${theme.slug}`;
 
   return {
     title: theme.metaTitle,

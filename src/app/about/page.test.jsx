@@ -32,7 +32,7 @@ describe("Michael's public profile", () => {
   });
 
   it("sets page-specific share information and adds one canonical sitemap entry", () => {
-    expect(metadata.alternates.canonical).toBe("https://teamtastic.events/about");
+    expect(metadata.alternates.canonical).toBe("https://www.teamtastic.events/about");
     expect(metadata.openGraph.url).toBe(metadata.alternates.canonical);
     expect(metadata.twitter.title).toContain("Meet Michael");
     expect(metadata.openGraph.images[0].url).toBe("/teamtastic-og.png");

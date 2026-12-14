@@ -1,6 +1,6 @@
 export const metadata = {
   alternates: {
-    canonical: "https://teamtastic.events/resources/event-planning-guide",
+    canonical: "https://www.teamtastic.events/resources/event-planning-guide",
   },
   title: "Ultimate Virtual Event Planning Guide & Checklist | Teamtastic",
   description:
@@ -8,7 +8,7 @@ export const metadata = {
   openGraph: {
     title: "Event Planning Guide — Teamtastic Interactive Planner",
     description: "The interactive, step-by-step corporate event planning checklist.",
-    url: "https://teamtastic.events/resources/event-planning-guide",
+    url: "https://www.teamtastic.events/resources/event-planning-guide",
   },
 };
 
@@ -35,7 +35,7 @@ export default function EventPlanningLayout({ children }) {
               "name": "Teamtastic",
               "logo": {
                 "@type": "ImageObject",
-                "url": "https://teamtastic.events/logo-highfive.png"
+                "url": "https://www.teamtastic.events/logo-highfive.png"
               }
             }
           }),

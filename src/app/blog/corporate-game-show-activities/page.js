@@ -3,14 +3,14 @@ import { ArrowRight, Clock, User, Calendar, Sparkles } from "lucide-react";
 
 export const metadata = {
   alternates: {
-    canonical: "https://teamtastic.events/blog/corporate-game-show-activities",
+    canonical: "https://www.teamtastic.events/blog/corporate-game-show-activities",
   },
   title: "Corporate Game Show Ideas: Bring the Energy to Your Next Virtual Event | Teamtastic",
   description:
     "The corporate game show format is the most engaging virtual team event you can run. Here's how to do it right — and why Teamtastic's live emcee model outperforms every alternative.",
   openGraph: {
     title: "Corporate Game Show Ideas for Virtual Teams | Teamtastic",
-    url: "https://teamtastic.events/blog/corporate-game-show-activities",
+    url: "https://www.teamtastic.events/blog/corporate-game-show-activities",
   },
 };
 
@@ -162,7 +162,7 @@ export default function CorporateGameShow() {
             headline: "Corporate Game Show Ideas: Bring the Energy to Your Next Virtual Event",
             datePublished: "2025-04-14",
             author: { "@type": "Organization", name: "Teamtastic Events" },
-            publisher: { "@type": "Organization", name: "Teamtastic", url: "https://teamtastic.events" },
+            publisher: { "@type": "Organization", name: "Teamtastic", url: "https://www.teamtastic.events" },
           }),
         }}
       />

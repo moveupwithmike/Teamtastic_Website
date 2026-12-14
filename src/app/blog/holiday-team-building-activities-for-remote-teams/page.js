@@ -6,12 +6,12 @@ export const metadata = {
   description:
     "Use these holiday team building activities for remote teams to create connection, recognition, and end-of-year energy without another awkward video call.",
   alternates: {
-    canonical: "https://teamtastic.events/blog/holiday-team-building-activities-for-remote-teams",
+    canonical: "https://www.teamtastic.events/blog/holiday-team-building-activities-for-remote-teams",
   },
   openGraph: {
     title: "Holiday Team Building Activities for Remote Teams",
     description: "Remote-friendly holiday team building activities for work.",
-    url: "https://teamtastic.events/blog/holiday-team-building-activities-for-remote-teams",
+    url: "https://www.teamtastic.events/blog/holiday-team-building-activities-for-remote-teams",
   },
 };
 

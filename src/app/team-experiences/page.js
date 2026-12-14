@@ -38,12 +38,12 @@ export const metadata = {
   title: "Virtual Team Experiences & Live Hosted Game Shows | Teamtastic",
   description: "Live-hosted virtual team experiences for remote and hybrid teams, including custom trivia, game shows, and collaborative challenges.",
   alternates: {
-    canonical: "https://teamtastic.events/team-experiences",
+    canonical: "https://www.teamtastic.events/team-experiences",
   },
   openGraph: {
     title: "Virtual Team Experiences & Live Hosted Game Shows | Teamtastic",
     description: "Choose the virtual experience format that fits your team vibe. Discover live emcee-hosted game shows, custom trivia, and team-building events designed for remote and hybrid teams of any size.",
-    url: "https://teamtastic.events/team-experiences",
+    url: "https://www.teamtastic.events/team-experiences",
   },
 };
 
@@ -183,7 +183,7 @@ export default function TeamExperiences() {
       "@type": "Service",
       name: "Live-Hosted Virtual Team Experiences",
       serviceType: "Corporate virtual team building",
-      provider: { "@type": "Organization", name: "Teamtastic", url: "https://teamtastic.events" },
+      provider: { "@type": "Organization", name: "Teamtastic", url: "https://www.teamtastic.events" },
       areaServed: "Worldwide",
       offers: { "@type": "Offer", price: "35", priceCurrency: "USD", description: "$35 per person with a $350 minimum and a $200 reservation deposit" },
     },

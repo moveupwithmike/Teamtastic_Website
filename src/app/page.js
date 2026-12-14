@@ -5,6 +5,18 @@ import Pricing from "@/components/Pricing";
 import { Gamepad2, Sparkles, Users, ArrowRight, Zap, Target, Music } from "lucide-react";
 import Link from "next/link";
 import { HOSTED_PRICING, STARTER_GAME_SHOW, hostedStartingPriceCopy, starterGameShowSummary } from "@/lib/pricing";
+import { EVENTS_OPEN_GRAPH } from "@/lib/events-seo";
+import { SPANISH_HOST_COPY } from "@/lib/host-languages";
+
+const title = "Live Virtual Team Building Games | Teamtastic Events";
+const description = `Book a live virtual game show for your team with hosted trivia and team challenges. ${SPANISH_HOST_COPY}.`;
+
+export const metadata = {
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { ...EVENTS_OPEN_GRAPH, title, description, url: "/" },
+};
 
 const homeFaqs = [
   { question: "Do players need to download anything?", answer: "No. Teamtastic runs in a web browser and works alongside Zoom, Microsoft Teams, Google Meet, or Webex." },
@@ -122,18 +134,13 @@ export default function Home() {
       "@type": "Service",
       name: "Virtual Team Building Games",
       serviceType: "Live-hosted virtual team building events",
-      provider: { "@type": "Organization", name: "Teamtastic", url: "https://teamtastic.events" },
+      provider: { "@type": "Organization", name: "Teamtastic", url: "https://www.teamtastic.events" },
       areaServed: "Worldwide",
       offers: [
-        { "@type": "Offer", name: STARTER_GAME_SHOW.name, price: String(STARTER_GAME_SHOW.price), priceCurrency: "USD", url: `https://teamtastic.events${STARTER_GAME_SHOW.path}`, description: starterGameShowSummary() },
+        { "@type": "Offer", name: STARTER_GAME_SHOW.name, price: String(STARTER_GAME_SHOW.price), priceCurrency: "USD", url: `https://www.teamtastic.events${STARTER_GAME_SHOW.path}`, description: starterGameShowSummary() },
         { "@type": "Offer", name: "Custom hosted event", price: String(HOSTED_PRICING.corePerPerson), priceCurrency: "USD", description: hostedStartingPriceCopy() },
       ],
-      review: {
-        "@type": "Review",
-        author: { "@type": "Person", name: "Leah McCord" },
-        reviewBody: "The energy was amazing. Everyone was engaged and involved.",
-        reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-      },
+
     },
     {
       "@context": "https://schema.org",

@@ -6,12 +6,12 @@ export const metadata = {
   description:
     "Use these employee engagement activities for remote teams to build connection, morale, and participation without adding another awkward meeting.",
   alternates: {
-    canonical: "https://teamtastic.events/blog/employee-engagement-activities-remote-teams",
+    canonical: "https://www.teamtastic.events/blog/employee-engagement-activities-remote-teams",
   },
   openGraph: {
     title: "Employee Engagement Activities for Remote Teams",
     description: "19 practical ideas for remote employee engagement and team morale.",
-    url: "https://teamtastic.events/blog/employee-engagement-activities-remote-teams",
+    url: "https://www.teamtastic.events/blog/employee-engagement-activities-remote-teams",
   },
 };
 

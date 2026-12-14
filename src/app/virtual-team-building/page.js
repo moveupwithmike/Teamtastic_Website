@@ -2,19 +2,21 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle, Users, Zap, Award, ChevronDown } from "lucide-react";
 import CorporateLeadForm from "@/components/CorporateLeadForm";
 import StarterGameShowCard from "@/components/StarterGameShowCard";
+import { EVENTS_OPEN_GRAPH } from "@/lib/events-seo";
 
 export const metadata = {
   alternates: {
-    canonical: "https://teamtastic.events/virtual-team-building",
+    canonical: "https://www.teamtastic.events/virtual-team-building",
   },
   title: "Virtual Team Building Activities & Games for Remote Teams | Teamtastic",
   description:
     "Discover the best virtual team building activities for remote and hybrid teams. Live-hosted game shows, trivia, escape rooms & more for groups of 5–500+. Free to try.",
   openGraph: {
+    ...EVENTS_OPEN_GRAPH,
     title: "Virtual Team Building Activities & Games | Teamtastic",
     description:
       "Transform Zoom meetings into electric team events. Live emcee-hosted game shows, custom trivia, and interactive team tournaments for remote and hybrid teams.",
-    url: "https://teamtastic.events/virtual-team-building",
+    url: "https://www.teamtastic.events/virtual-team-building",
   },
 };
 

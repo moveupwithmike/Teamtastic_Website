@@ -6,12 +6,12 @@ export const metadata = {
   description:
     "Plan virtual trivia for work with better categories, pacing, team rules, and custom questions for remote employees.",
   alternates: {
-    canonical: "https://teamtastic.events/blog/virtual-trivia-for-work",
+    canonical: "https://www.teamtastic.events/blog/virtual-trivia-for-work",
   },
   openGraph: {
     title: "Virtual Trivia for Work",
     description: "A practical guide to running better online trivia for remote teams.",
-    url: "https://teamtastic.events/blog/virtual-trivia-for-work",
+    url: "https://www.teamtastic.events/blog/virtual-trivia-for-work",
   },
 };
 

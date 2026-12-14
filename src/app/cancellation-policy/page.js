@@ -6,7 +6,7 @@ export const metadata = {
   title: "Cancellation, Refund & Rescheduling Policy | Teamtastic",
   description: "Teamtastic’s hosted-event cancellation, refund, and rescheduling terms, including the 100%, 50%, 25%, and 0% refund tiers and how they are calculated.",
   alternates: {
-    canonical: "https://teamtastic.events/cancellation-policy",
+    canonical: "https://www.teamtastic.events/cancellation-policy",
   },
 };
 

@@ -3,18 +3,20 @@ import StarterGameShowCard from "@/components/StarterGameShowCard";
 import { HOSTED_PRICING, STARTER_GAME_SHOW, hostedStartingPriceCopy, starterGameShowSummary } from "@/lib/pricing";
 import Link from "next/link";
 import { HelpCircle } from "lucide-react";
+import { EVENTS_OPEN_GRAPH } from "@/lib/events-seo";
 
 export const metadata = {
   title: "Pricing — Virtual Team Building Plans for Every Team | Teamtastic",
   description:
     `Compare the $${STARTER_GAME_SHOW.price} live Game Show for up to ${STARTER_GAME_SHOW.maxPlayers} players with custom hosted events and the free arcade.`,
   alternates: {
-    canonical: "https://teamtastic.events/pricing",
+    canonical: "https://www.teamtastic.events/pricing",
   },
   openGraph: {
+    ...EVENTS_OPEN_GRAPH,
     title: "Teamtastic Pricing | Virtual Team Building Plans",
     description: `Book a live Game Show for $${STARTER_GAME_SHOW.price} per group, or request a custom event quote.`,
-    url: "https://teamtastic.events/pricing",
+    url: "https://www.teamtastic.events/pricing",
   },
 };
 
@@ -58,7 +60,7 @@ export default function PricingPage() {
         "priceCurrency": "USD",
         "price": STARTER_GAME_SHOW.price,
         "description": starterGameShowSummary(),
-        "url": `https://teamtastic.events${STARTER_GAME_SHOW.path}`
+        "url": `https://www.teamtastic.events${STARTER_GAME_SHOW.path}`
       },
       {
         "@type": "Offer",

@@ -4,7 +4,7 @@ import { POSTS } from "@/lib/blog-posts";
 
 export const metadata = {
   alternates: {
-    canonical: "https://teamtastic.events/blog",
+    canonical: "https://www.teamtastic.events/blog",
   },
   title: "Virtual Team Building Blog — Tips, Ideas & Guides | Teamtastic",
   description:
@@ -12,7 +12,7 @@ export const metadata = {
   openGraph: {
     title: "Teamtastic Blog — Virtual Team Building Ideas & Guides",
     description: "Expert tips for HR leaders, team managers, and event planners running virtual and hybrid team events.",
-    url: "https://teamtastic.events/blog",
+    url: "https://www.teamtastic.events/blog",
   },
 };
 

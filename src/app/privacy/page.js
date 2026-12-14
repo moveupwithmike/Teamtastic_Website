@@ -4,7 +4,7 @@ export const metadata = {
   title: "Privacy Policy | Teamtastic",
   description: "How Teamtastic collects, uses, and protects your information when you visit teamtastic.events, request an event quote, or book a hosted event.",
   alternates: {
-    canonical: "https://teamtastic.events/privacy",
+    canonical: "https://www.teamtastic.events/privacy",
   },
 };
 

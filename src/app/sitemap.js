@@ -2,15 +2,14 @@ import gamesPool from "@/lib/gamesData.json";
 import { THEMES } from "@/lib/themes";
 import { POSTS } from "@/lib/blog-posts";
 import { STARTER_GAME_SHOW } from "@/lib/pricing";
-
-const BASE = "https://teamtastic.events";
+import { EVENTS_ORIGIN } from "@/lib/events-seo";
 
 // lastModified is only ever set when we track a genuine content-update date.
 // Pages with no tracked date omit it entirely rather than fabricating "today"
 // on every build — an honest lastModified (or none) beats a fake one for both
 // classic SEO and AI-search crawlers.
 function url(route, priority, changeFrequency = "monthly", lastModified) {
-  const entry = { url: `${BASE}${route}`, changeFrequency, priority };
+  const entry = { url: `${EVENTS_ORIGIN}${route}`, changeFrequency, priority };
   if (lastModified) entry.lastModified = lastModified;
   return entry;
 }
@@ -22,12 +21,11 @@ function isoDateFromLabel(label) {
 
 export default function sitemap() {
   const staticRoutes = [
-    url("",                                  1.0, "daily"),
+    url("/",                                  1.0, "daily"),
     url("/virtual-team-building",            0.95, "weekly"),
     url("/pricing",                          0.9,  "weekly"),
     url("/games",                            0.9,  "weekly"),
     url(STARTER_GAME_SHOW.path,                0.9,  "weekly"),
-    url("/activities",                       0.7,  "monthly"),   // redirects → /games
     url("/team-experiences",                 0.85, "weekly"),
     url("/virtual-holiday-party",            0.95, "weekly"),
     url("/virtual-year-end-team-celebration", 0.92, "weekly"),
@@ -80,9 +78,9 @@ export default function sitemap() {
   // This prevents sitemap 404s when games are added or removed. No per-game
   // update date is tracked, so lastModified is intentionally omitted rather
   // than guessed.
-  const gameRoutes = gamesPool.map((g) =>
-    url(`/games/${g.slug}`, 0.75)
-  );
+  const gameRoutes = gamesPool
+    .filter((game) => game.slug !== "zoom-in") // Legacy route redirects to zoom-in-image.
+    .map((game) => url(`/games/${game.slug}`, 0.75));
 
   // De-duplicate: static featured entries take precedence over generated ones.
   const staticGameSlugs = new Set(

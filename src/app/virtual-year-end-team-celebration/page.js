@@ -5,11 +5,11 @@ export const revalidate = 3600;
 export const metadata = {
   title: "Virtual Year-End Team Celebration | Inclusive Company Event | Teamtastic",
   description: "Plan an inclusive virtual year-end celebration with company awards, custom year-in-review trivia, team games, and a live professional host.",
-  alternates: { canonical: "https://teamtastic.events/virtual-year-end-team-celebration" },
+  alternates: { canonical: "https://www.teamtastic.events/virtual-year-end-team-celebration" },
   openGraph: {
     title: "An Inclusive Virtual Year-End Celebration for Global Teams",
     description: "Recognition, year-in-review trivia, team games, and a live host—without centering one holiday tradition.",
-    url: "https://teamtastic.events/virtual-year-end-team-celebration",
+    url: "https://www.teamtastic.events/virtual-year-end-team-celebration",
   },
 };
 
