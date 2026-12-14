@@ -165,7 +165,7 @@ export default function GameQuiz() {
   };
 
   return (
-    <section id="quiz" className="py-20 md:py-28 relative">
+    <section id="quiz" className="relative scroll-mt-24 py-20 md:py-28">
       <div className="absolute inset-x-0 bottom-0 h-[400px] bg-gradient-to-t from-pink-900/5 via-transparent to-transparent pointer-events-none -z-10" />
 
       <div className="mx-auto max-w-3xl px-4 sm:px-6">

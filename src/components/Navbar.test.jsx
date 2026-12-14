@@ -53,9 +53,30 @@ describe("public Website navigation", () => {
     for (const link of screen.getAllByRole("link", { name: "About Michael" })) expect(link).toHaveAttribute("aria-current", "page");
   });
 
+  it("links directly to the Game Show and keeps the wizard available in the mobile menu", async () => {
+    await render();
+    expect(screen.getByRole("link", { name: "Game Show · $249" })).toHaveAttribute("href", "/game-show");
+    expect(screen.getByRole("link", { name: "Help me choose" })).toHaveAttribute("href", "/#quiz");
+
+    const button = screen.getByRole("button", { name: "Toggle Menu" });
+    await click(button);
+    const drawer = document.getElementById(button.getAttribute("aria-controls"));
+    const wizard = within(drawer).getByRole("link", { name: "Help me choose" });
+    expect(wizard).toHaveAttribute("href", "/#quiz");
+    await click(wizard);
+    expect(button).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("shows the wizard on the Game Show page without a link back to the same page", async () => {
+    await render("/game-show");
+    expect(screen.getByRole("link", { name: "Help me choose" })).toHaveAttribute("href", "/#quiz");
+    expect(screen.queryByRole("link", { name: "Game Show · $249" })).toBeNull();
+  });
+
   it("preserves the booking-page CTA protection and focused experiences layout", async () => {
     await render("/book"); await click(screen.getByRole("button", { name: "Toggle Menu" }));
-    expect(screen.queryByRole("link", { name: "Book an Event" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Game Show · $249" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Help me choose" })).toBeNull();
     await render("/team-experiences");
     expect(screen.queryByRole("button", { name: "Toggle Menu" })).toBeNull();
     expect(screen.queryByRole("navigation")).toBeNull();
