@@ -7,12 +7,12 @@ export const metadata = {
   title: "Virtual Team Building Games & Activities | Teamtastic",
   description:
     `Browse ${games.length} virtual team building games and activities, including live trivia, buzzer games, escape rooms, music rounds, and collaborative puzzles.`,
-  alternates: { canonical: "https://teamtastic.events/games" },
+  alternates: { canonical: "https://www.teamtastic.events/games" },
   openGraph: {
     title: "Virtual Team Building Games & Activities | Teamtastic",
     description:
       `Explore ${games.length} virtual games and activities for remote teams, from high-energy trivia to escape rooms and collaborative puzzles.`,
-    url: "https://teamtastic.events/games",
+    url: "https://www.teamtastic.events/games",
   },
 };
 

@@ -119,7 +119,7 @@ export default function FamilyGameNightPage() {
       "@type": "Service",
       name: "Live Virtual Family Game Night",
       serviceType: "Live-hosted virtual family entertainment",
-      provider: { "@type": "Organization", name: "Teamtastic", url: "https://teamtastic.events" },
+      provider: { "@type": "Organization", name: "Teamtastic", url: "https://www.teamtastic.events" },
       areaServed: "Worldwide",
       offers: { "@type": "Offer", price: "35", priceCurrency: "USD", description: "$35 per person with a $250 minimum and a $100 reservation deposit" },
     },

@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, HelpCircle, Map, FileText, Calendar } from "lucid
 
 export const metadata = {
   alternates: {
-    canonical: "https://teamtastic.events/resources",
+    canonical: "https://www.teamtastic.events/resources",
   },
   title: "Virtual Team Building Resources & Event Planning Guides | Teamtastic",
   description:
@@ -11,7 +11,7 @@ export const metadata = {
   openGraph: {
     title: "Resources — Teamtastic Event Planning Hub",
     description: "Everything you need to plan the perfect virtual team event. Guides, FAQs, platform integrations, and more.",
-    url: "https://teamtastic.events/resources",
+    url: "https://www.teamtastic.events/resources",
   },
 };
 

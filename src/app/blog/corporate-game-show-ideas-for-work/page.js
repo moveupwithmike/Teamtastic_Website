@@ -6,12 +6,12 @@ export const metadata = {
   description:
     "Use these corporate game show ideas for virtual team events, holiday parties, sales kickoffs, onboarding, and remote employee engagement.",
   alternates: {
-    canonical: "https://teamtastic.events/blog/corporate-game-show-ideas-for-work",
+    canonical: "https://www.teamtastic.events/blog/corporate-game-show-ideas-for-work",
   },
   openGraph: {
     title: "Corporate Game Show Ideas for Work",
     description: "12 game show formats for virtual and hybrid company events.",
-    url: "https://teamtastic.events/blog/corporate-game-show-ideas-for-work",
+    url: "https://www.teamtastic.events/blog/corporate-game-show-ideas-for-work",
   },
 };
 

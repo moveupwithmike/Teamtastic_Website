@@ -6,12 +6,12 @@ export const metadata = {
   description:
     "Plan virtual holiday parties for large remote teams with scalable games, team formats, breakout alternatives, and hosting tips for 50, 100, or 300+ employees.",
   alternates: {
-    canonical: "https://teamtastic.events/blog/virtual-holiday-party-ideas-for-large-teams",
+    canonical: "https://www.teamtastic.events/blog/virtual-holiday-party-ideas-for-large-teams",
   },
   openGraph: {
     title: "Virtual Holiday Party Ideas for Large Teams",
     description: "Scalable holiday party formats for large remote and hybrid teams.",
-    url: "https://teamtastic.events/blog/virtual-holiday-party-ideas-for-large-teams",
+    url: "https://www.teamtastic.events/blog/virtual-holiday-party-ideas-for-large-teams",
   },
 };
 

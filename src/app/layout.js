@@ -7,6 +7,7 @@ import { Toaster } from "sonner";
 import ConsentBanner from "@/components/ConsentBanner";
 import AdPixels from "@/components/AdPixels";
 import FunnelIntentTracker from "@/components/FunnelIntentTracker";
+import { EVENTS_OPEN_GRAPH, EVENTS_ORIGIN, EVENTS_SOCIAL_IMAGE } from "@/lib/events-seo";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -21,33 +22,13 @@ const caveat = Caveat({
 });
 
 export const metadata = {
-  title: "Virtual Team Building Activities & Online Games | Teamtastic",
-  description: "Live-hosted virtual team building games for remote and hybrid teams, with custom trivia, game shows, and zero downloads. Free to try.",
-  metadataBase: new URL("https://teamtastic.events"),
-  alternates: {
-    canonical: "https://teamtastic.events",
-  },
-  openGraph: {
-    title: "Virtual Team Building Activities & Online Games | Teamtastic",
-    description: "Virtual team building that teams actually love. 20+ live interactive games including trivia, escape rooms, and music rounds for remote/hybrid teams.",
-    url: "https://teamtastic.events",
-    siteName: "Teamtastic Events",
-    images: [
-      {
-        url: "/teamtastic-og.png",
-        width: 1200,
-        height: 630,
-        alt: "Teamtastic live-hosted virtual team building game show",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
+  title: "Teamtastic Events",
+  description: "Live virtual game shows and team building for remote and hybrid teams.",
+  metadataBase: new URL(EVENTS_ORIGIN),
+  openGraph: EVENTS_OPEN_GRAPH,
   twitter: {
     card: "summary_large_image",
-    title: "Virtual Team Building Activities & Online Games | Teamtastic",
-    description: "Virtual team building that teams actually love. 20+ live interactive games.",
-    images: ["/teamtastic-og.png"],
+    images: [EVENTS_SOCIAL_IMAGE.url],
   },
 };
 
@@ -69,10 +50,10 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              "@id": "https://teamtastic.events/#organization",
+              "@id": `${EVENTS_ORIGIN}/#organization`,
               name: "Teamtastic",
-              url: "https://teamtastic.events",
-              logo: "https://teamtastic.events/teamtastic-og.png",
+              url: EVENTS_ORIGIN,
+              logo: `${EVENTS_ORIGIN}${EVENTS_SOCIAL_IMAGE.url}`,
               knowsAbout: ["virtual team building", "remote team building", "online games", "corporate game shows", "virtual holiday parties"],
             }).replace(/</g, "\\u003c"),
           }}

@@ -2,11 +2,16 @@ import Link from "next/link";
 import { ArrowRight, Brain, Keyboard, Zap } from "lucide-react";
 import CorporateLeadForm from "@/components/CorporateLeadForm";
 import { STARTER_GAME_SHOW, hostedStartingPriceCopy, starterGameShowSummary } from "@/lib/pricing";
+import { EVENTS_OPEN_GRAPH } from "@/lib/events-seo";
+
+const title = "Live Virtual Game Show for Small Teams | Teamtastic Events";
+const description = `Book a ${STARTER_GAME_SHOW.minutes}-minute virtual game show with a live host for $${STARTER_GAME_SHOW.price} per group. Play three rounds of trivia, buzzer games, and other challenges with up to ${STARTER_GAME_SHOW.maxPlayers} players.`;
 
 export const metadata = {
-  title: "Live Virtual Game Show for Small Teams | Teamtastic",
-  description: `Book a ${STARTER_GAME_SHOW.minutes}-minute virtual game show with a live host for $${STARTER_GAME_SHOW.price} per group. Play three rounds of trivia, buzzer games, and other challenges with up to ${STARTER_GAME_SHOW.maxPlayers} players.`,
-  alternates: { canonical: `https://teamtastic.events${STARTER_GAME_SHOW.path}` },
+  title,
+  description,
+  alternates: { canonical: STARTER_GAME_SHOW.path },
+  openGraph: { ...EVENTS_OPEN_GRAPH, title, description, url: STARTER_GAME_SHOW.path },
 };
 
 const rounds = [
@@ -20,7 +25,7 @@ export default function GameShowPage() {
     "@context": "https://schema.org",
     "@type": "Service",
     name: STARTER_GAME_SHOW.name,
-    provider: { "@type": "Organization", name: "Teamtastic", url: "https://teamtastic.events" },
+    provider: { "@type": "Organization", name: "Teamtastic", url: "https://www.teamtastic.events" },
     offers: {
       "@type": "Offer",
       price: STARTER_GAME_SHOW.price,

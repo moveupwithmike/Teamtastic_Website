@@ -6,12 +6,12 @@ export const metadata = {
   description:
     "Plan team building for remote engineering teams with practical, low-cringe activities that fit developers, product teams, QA, and technical leaders.",
   alternates: {
-    canonical: "https://teamtastic.events/blog/team-building-for-remote-engineering-teams",
+    canonical: "https://www.teamtastic.events/blog/team-building-for-remote-engineering-teams",
   },
   openGraph: {
     title: "Team Building for Remote Engineering Teams",
     description: "Low-cringe team building ideas for remote engineering teams.",
-    url: "https://teamtastic.events/blog/team-building-for-remote-engineering-teams",
+    url: "https://www.teamtastic.events/blog/team-building-for-remote-engineering-teams",
   },
 };
 

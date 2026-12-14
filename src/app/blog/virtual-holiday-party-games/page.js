@@ -6,12 +6,12 @@ export const metadata = {
   description:
     "Plan a virtual holiday party employees will enjoy. Try these 15 online holiday games for Zoom, Teams, and remote company celebrations.",
   alternates: {
-    canonical: "https://teamtastic.events/blog/virtual-holiday-party-games",
+    canonical: "https://www.teamtastic.events/blog/virtual-holiday-party-games",
   },
   openGraph: {
     title: "Virtual Holiday Party Games for Work",
     description: "15 online holiday party games for remote and hybrid companies.",
-    url: "https://teamtastic.events/blog/virtual-holiday-party-games",
+    url: "https://www.teamtastic.events/blog/virtual-holiday-party-games",
   },
 };
 

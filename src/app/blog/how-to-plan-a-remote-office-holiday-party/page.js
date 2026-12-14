@@ -6,12 +6,12 @@ export const metadata = {
   description:
     "Plan a remote office holiday party with a simple timeline, agenda, inclusive game ideas, host tips, and a checklist for HR and event planners.",
   alternates: {
-    canonical: "https://teamtastic.events/blog/how-to-plan-a-remote-office-holiday-party",
+    canonical: "https://www.teamtastic.events/blog/how-to-plan-a-remote-office-holiday-party",
   },
   openGraph: {
     title: "How to Plan a Remote Office Holiday Party",
     description: "A practical holiday party planning guide for remote and hybrid companies.",
-    url: "https://teamtastic.events/blog/how-to-plan-a-remote-office-holiday-party",
+    url: "https://www.teamtastic.events/blog/how-to-plan-a-remote-office-holiday-party",
   },
 };
 

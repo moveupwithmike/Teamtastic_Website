@@ -11,9 +11,9 @@ const PLACEHOLDER_PATTERN = /(?:\bTODO\b|\bTBD\b|\[YOUR|\[Name|\[Company|\bLorem
 
 describe("policy pages", () => {
   const pages = [
-    { file: "src/app/privacy/page.js", canonical: "https://teamtastic.events/privacy", updated: "August 29, 2026" },
-    { file: "src/app/terms/page.js", canonical: "https://teamtastic.events/terms", updated: "December 12, 2026" },
-    { file: "src/app/cancellation-policy/page.js", canonical: "https://teamtastic.events/cancellation-policy", updated: "August 29, 2026" },
+    { file: "src/app/privacy/page.js", canonical: "https://www.teamtastic.events/privacy", updated: "August 29, 2026" },
+    { file: "src/app/terms/page.js", canonical: "https://www.teamtastic.events/terms", updated: "December 12, 2026" },
+    { file: "src/app/cancellation-policy/page.js", canonical: "https://www.teamtastic.events/cancellation-policy", updated: "August 29, 2026" },
   ];
 
   for (const page of pages) {

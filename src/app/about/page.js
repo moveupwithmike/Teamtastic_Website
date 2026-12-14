@@ -5,7 +5,7 @@ import { hostedStartingPriceCopy } from "@/lib/pricing";
 
 export const metadata = {
   alternates: {
-    canonical: "https://teamtastic.events/about",
+    canonical: "https://www.teamtastic.events/about",
   },
   title: "Meet Michael, Founder & Master Emcee | Teamtastic",
   description:
@@ -14,7 +14,7 @@ export const metadata = {
     title: "Meet Michael, Founder & Master Emcee | Teamtastic",
     description:
       "Meet Teamtastic's founder, explore his approach to hosted events, and confirm host availability when requesting a quote.",
-    url: "https://teamtastic.events/about",
+    url: "https://www.teamtastic.events/about",
     images: [{ url: "/teamtastic-og.png", width: 1200, height: 630, alt: "Teamtastic hosted events" }],
   },
   twitter: {

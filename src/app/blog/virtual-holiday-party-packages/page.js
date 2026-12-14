@@ -6,12 +6,12 @@ export const metadata = {
   description:
     "Compare virtual holiday party packages by group size, host support, customization, games, production needs, and pricing model.",
   alternates: {
-    canonical: "https://teamtastic.events/blog/virtual-holiday-party-packages",
+    canonical: "https://www.teamtastic.events/blog/virtual-holiday-party-packages",
   },
   openGraph: {
     title: "Virtual Holiday Party Packages for Work",
     description: "A pricing and package guide for remote company holiday parties.",
-    url: "https://teamtastic.events/blog/virtual-holiday-party-packages",
+    url: "https://www.teamtastic.events/blog/virtual-holiday-party-packages",
   },
 };
 

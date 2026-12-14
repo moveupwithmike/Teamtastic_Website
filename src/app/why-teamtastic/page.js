@@ -3,7 +3,7 @@ import { ArrowRight, Check, X, Star, Users, Zap, Shield, Heart } from "lucide-re
 
 export const metadata = {
   alternates: {
-    canonical: "https://teamtastic.events/why-teamtastic",
+    canonical: "https://www.teamtastic.events/why-teamtastic",
   },
   title: "Why Choose Teamtastic for Virtual Team Building | Teamtastic",
   description:
@@ -12,7 +12,7 @@ export const metadata = {
     title: "Why Teamtastic | The #1 Virtual Team Building Platform",
     description:
       "Teamtastic beats generic trivia platforms and expensive event agencies. See our competitive advantage and meet the Master Emcee behind the magic.",
-    url: "https://teamtastic.events/why-teamtastic",
+    url: "https://www.teamtastic.events/why-teamtastic",
   },
 };
 

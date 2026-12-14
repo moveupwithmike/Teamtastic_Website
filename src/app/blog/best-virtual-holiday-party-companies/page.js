@@ -6,12 +6,12 @@ export const metadata = {
   description:
     "Compare the main types of virtual holiday party companies for work, including hosted game shows, activity marketplaces, trivia providers, and DIY platforms.",
   alternates: {
-    canonical: "https://teamtastic.events/blog/best-virtual-holiday-party-companies",
+    canonical: "https://www.teamtastic.events/blog/best-virtual-holiday-party-companies",
   },
   openGraph: {
     title: "Best Virtual Holiday Party Companies for Work",
     description: "A practical buyer guide for choosing a virtual holiday party provider.",
-    url: "https://teamtastic.events/blog/best-virtual-holiday-party-companies",
+    url: "https://www.teamtastic.events/blog/best-virtual-holiday-party-companies",
   },
 };
 

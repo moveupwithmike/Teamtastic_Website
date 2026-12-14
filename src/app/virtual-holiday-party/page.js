@@ -25,13 +25,13 @@ export const metadata = {
   description:
     "Book a live-hosted virtual holiday party for remote and hybrid teams. Custom trivia, Name That Holiday Tune, Survey Showdown, winter games, and no downloads.",
   alternates: {
-    canonical: "https://teamtastic.events/virtual-holiday-party",
+    canonical: "https://www.teamtastic.events/virtual-holiday-party",
   },
   openGraph: {
     title: "The Virtual Holiday Party Your Remote Team Will Actually Show Up For",
     description:
       "Live-hosted online holiday party games for work, with custom trivia, music rounds, Survey Showdown, and a $200 date-hold deposit.",
-    url: "https://teamtastic.events/virtual-holiday-party",
+    url: "https://www.teamtastic.events/virtual-holiday-party",
   },
 };
 
@@ -110,7 +110,7 @@ export default async function VirtualHolidayParty({ searchParams }) {
       "@type": "Service",
       name: "Virtual Holiday Party for Work",
       serviceType: "Live-hosted virtual holiday party games",
-      provider: { "@type": "Organization", name: "Teamtastic", url: "https://teamtastic.events" },
+      provider: { "@type": "Organization", name: "Teamtastic", url: "https://www.teamtastic.events" },
       areaServed: "Worldwide",
       offers: {
         "@type": "Offer",

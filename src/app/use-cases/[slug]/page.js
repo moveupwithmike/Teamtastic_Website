@@ -70,7 +70,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const uc = useCasesData[slug];
   if (!uc) return {};
-  const url = `https://teamtastic.events/use-cases/${slug}`;
+  const url = `https://www.teamtastic.events/use-cases/${slug}`;
   return {
     title: `${uc.title} | Teamtastic`,
     description: uc.hook,

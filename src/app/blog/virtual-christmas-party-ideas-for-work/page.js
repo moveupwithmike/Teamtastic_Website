@@ -6,12 +6,12 @@ export const metadata = {
   description:
     "Plan a virtual Christmas party for work with remote-friendly games, trivia, music rounds, awards, and inclusive planning tips for distributed teams.",
   alternates: {
-    canonical: "https://teamtastic.events/blog/virtual-christmas-party-ideas-for-work",
+    canonical: "https://www.teamtastic.events/blog/virtual-christmas-party-ideas-for-work",
   },
   openGraph: {
     title: "Virtual Christmas Party Ideas for Work",
     description: "18 remote-friendly ideas for a company Christmas party people will actually enjoy.",
-    url: "https://teamtastic.events/blog/virtual-christmas-party-ideas-for-work",
+    url: "https://www.teamtastic.events/blog/virtual-christmas-party-ideas-for-work",
   },
 };
 

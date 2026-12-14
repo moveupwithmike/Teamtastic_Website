@@ -3,14 +3,14 @@ import { ArrowRight, Clock, User, Calendar, CheckCircle } from "lucide-react";
 
 export const metadata = {
   alternates: {
-    canonical: "https://teamtastic.events/blog/remote-team-engagement-tips",
+    canonical: "https://www.teamtastic.events/blog/remote-team-engagement-tips",
   },
   title: "How to Boost Remote Employee Engagement in 2025 | Teamtastic",
   description:
     "Remote employee engagement is declining globally. Here are the proven HR strategies — including live virtual events — that leading remote-first companies use to keep teams connected and motivated.",
   openGraph: {
     title: "How to Boost Remote Employee Engagement in 2025",
-    url: "https://teamtastic.events/blog/remote-team-engagement-tips",
+    url: "https://www.teamtastic.events/blog/remote-team-engagement-tips",
   },
 };
 
@@ -130,7 +130,7 @@ export default function RemoteEngagementTips() {
             headline: "How to Boost Remote Employee Engagement in 2025",
             datePublished: "2025-05-08",
             author: { "@type": "Organization", name: "Teamtastic Events" },
-            publisher: { "@type": "Organization", name: "Teamtastic", url: "https://teamtastic.events" },
+            publisher: { "@type": "Organization", name: "Teamtastic", url: "https://www.teamtastic.events" },
           }),
         }}
       />

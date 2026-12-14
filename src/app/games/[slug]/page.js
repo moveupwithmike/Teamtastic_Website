@@ -30,7 +30,7 @@ export async function generateMetadata({ params }) {
   const title = `${game.title} — Virtual Team Building Game | Teamtastic`;
   const format = [game.players && `${game.players} players`, game.time].filter(Boolean).join(" · ");
   const description = [game.tagline, format && `${format}.`, "Request a live-hosted Teamtastic event."].filter(Boolean).join(" ");
-  const canonical = `https://teamtastic.events/games/${game.slug}`;
+  const canonical = `https://www.teamtastic.events/games/${game.slug}`;
 
   return {
     title,
@@ -69,8 +69,8 @@ export default async function GamePage({ params }) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Games", item: "https://teamtastic.events/games" },
-        { "@type": "ListItem", position: 2, name: game.title, item: `https://teamtastic.events/games/${game.slug}` },
+        { "@type": "ListItem", position: 1, name: "Games", item: "https://www.teamtastic.events/games" },
+        { "@type": "ListItem", position: 2, name: game.title, item: `https://www.teamtastic.events/games/${game.slug}` },
       ],
     },
   ];

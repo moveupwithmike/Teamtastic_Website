@@ -4,7 +4,7 @@ import { THEME_CATEGORIES, themesByCategory } from "@/lib/themes";
 
 export const metadata = {
   alternates: {
-    canonical: "https://teamtastic.events/themes",
+    canonical: "https://www.teamtastic.events/themes",
   },
   title: "Seasonal & Themed Team Building Events | Teamtastic",
   description:
@@ -12,7 +12,7 @@ export const metadata = {
   openGraph: {
     title: "Seasonal & Themed Team Building Events | Teamtastic",
     description: "Fall, Halloween, holiday, and heritage-themed virtual events with live hosts for remote and hybrid teams.",
-    url: "https://teamtastic.events/themes",
+    url: "https://www.teamtastic.events/themes",
     images: [{ url: "/teamtastic-og.png", width: 1200, height: 630, alt: "Teamtastic themed team building events" }],
   },
   twitter: {
@@ -34,8 +34,8 @@ export default function ThemesPage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://teamtastic.events" },
-      { "@type": "ListItem", position: 2, name: "Seasonal & Themed Team Building", item: "https://teamtastic.events/themes" },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.teamtastic.events" },
+      { "@type": "ListItem", position: 2, name: "Seasonal & Themed Team Building", item: "https://www.teamtastic.events/themes" },
     ],
   };
 

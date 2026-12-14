@@ -6,12 +6,12 @@ export const metadata = {
   description:
     "Compare the main types of virtual team building companies and learn how to choose the best option for remote teams, HR events, onboarding, and company celebrations.",
   alternates: {
-    canonical: "https://teamtastic.events/blog/best-virtual-team-building-companies",
+    canonical: "https://www.teamtastic.events/blog/best-virtual-team-building-companies",
   },
   openGraph: {
     title: "Best Virtual Team Building Companies",
     description: "A practical buyer guide for choosing a virtual team building company.",
-    url: "https://teamtastic.events/blog/best-virtual-team-building-companies",
+    url: "https://www.teamtastic.events/blog/best-virtual-team-building-companies",
   },
 };
 

@@ -6,12 +6,12 @@ export const metadata = {
   description:
     "Planning Zoom team building games for work? Use these 17 remote-friendly games, facilitation tips, and formats to make your next online team event feel easy and fun.",
   alternates: {
-    canonical: "https://teamtastic.events/blog/zoom-team-building-games",
+    canonical: "https://www.teamtastic.events/blog/zoom-team-building-games",
   },
   openGraph: {
     title: "Zoom Team Building Games for Work",
     description: "17 remote-friendly team games for Zoom, Teams, and Google Meet.",
-    url: "https://teamtastic.events/blog/zoom-team-building-games",
+    url: "https://www.teamtastic.events/blog/zoom-team-building-games",
   },
 };
 

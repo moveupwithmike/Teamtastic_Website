@@ -5,7 +5,7 @@ export const metadata = {
   title: "Terms of Service | Teamtastic",
   description: "The terms that apply when you request a quote, book a hosted Teamtastic event, make a payment, or use teamtastic.events.",
   alternates: {
-    canonical: "https://teamtastic.events/terms",
+    canonical: "https://www.teamtastic.events/terms",
   },
 };
 

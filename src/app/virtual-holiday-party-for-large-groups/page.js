@@ -5,11 +5,11 @@ export const revalidate = 3600;
 export const metadata = {
   title: "Virtual Holiday Party for Large Groups | 75–300+ Employees | Teamtastic",
   description: "Host a virtual corporate holiday party for 75–300+ employees with team scoring, live production, custom content, and reliable large-group facilitation.",
-  alternates: { canonical: "https://teamtastic.events/virtual-holiday-party-for-large-groups" },
+  alternates: { canonical: "https://www.teamtastic.events/virtual-holiday-party-for-large-groups" },
   openGraph: {
     title: "Large Virtual Corporate Holiday Events That Stay Interactive",
     description: "A live-hosted holiday game show designed for 75–300+ employees, with team scoring and production support.",
-    url: "https://teamtastic.events/virtual-holiday-party-for-large-groups",
+    url: "https://www.teamtastic.events/virtual-holiday-party-for-large-groups",
   },
 };
 

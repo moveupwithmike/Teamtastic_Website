@@ -3,7 +3,7 @@ import { ArrowRight, Laptop, Users, Award, CheckCircle, Video, Star, Smile } fro
 
 export const metadata = {
   alternates: {
-    canonical: "https://teamtastic.events/resources/how-it-works",
+    canonical: "https://www.teamtastic.events/resources/how-it-works",
   },
   title: "How It Works — Plan & Host Your Virtual Event in 10 Mins | Teamtastic",
   description:
@@ -11,7 +11,7 @@ export const metadata = {
   openGraph: {
     title: "How It Works — Teamtastic Event Guide",
     description: "Launch your virtual event in under 10 minutes. Step-by-step visual onboarding guide.",
-    url: "https://teamtastic.events/resources/how-it-works",
+    url: "https://www.teamtastic.events/resources/how-it-works",
   },
 };
 
