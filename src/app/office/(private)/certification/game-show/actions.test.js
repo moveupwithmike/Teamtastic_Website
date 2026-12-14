@@ -63,6 +63,7 @@ it("uses the normal confirmation email and send controls with only the signed-in
   expect(message.html).toContain("Test &amp; &lt;Organizer&gt;");
   expect(message.html).toContain("<strong>Requested date</strong></dt><dd>December 17, 2026</dd>");
   expect(message.html).toContain("<strong>Number of players</strong></dt><dd>12</dd>");
+  expect(message.text).toContain("Thanks, Test & <Organizer>!\n\nRequested date: December 17, 2026\nNumber of players: 12\n\n");
 
   await sendGameShowTestConfirmation(request);
   expect(send.mock.calls[1][1].headers["Idempotency-Key"]).toBe(options.headers["Idempotency-Key"]);

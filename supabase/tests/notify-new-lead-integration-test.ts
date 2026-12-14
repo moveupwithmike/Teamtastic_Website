@@ -93,6 +93,7 @@ Deno.test("Game Show inquiry confirmation includes the requested date and headco
   assertStringIncludes(String(confirmation?.html), "<strong>Requested date</strong></dt><dd>December 22, 2026</dd>");
   assertStringIncludes(String(confirmation?.html), "<strong>Number of players</strong></dt><dd>10</dd>");
   assertStringIncludes(String(confirmation?.html), "follow up within one business day to confirm availability");
+  assertStringIncludes(String(confirmation?.text), "\nRequested date: December 22, 2026\nNumber of players: 10\n\n");
 });
 Deno.test("CRM failure returns an error and sends nothing", async () => {
   const f = fixture({ crmError: true });

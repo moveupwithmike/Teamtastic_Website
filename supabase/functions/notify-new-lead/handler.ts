@@ -146,6 +146,7 @@ export async function handleLeadNotification(request: Request, dependencies: Dep
         idempotencyKey: `lead-notification/${leadId}/${notification.type}`,
         from: Deno.env.get("RESEND_FROM_EMAIL"), to: notification.to,
         subject: notification.subject, html: notification.html,
+        text: "text" in notification ? notification.text : undefined,
       });
       const status = !result.reserved ? "pending" : result.sent ? "sent" : "failed";
       checked(await supabase.from("notification_deliveries").update({
