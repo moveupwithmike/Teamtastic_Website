@@ -101,23 +101,23 @@ describe("lead capture", () => {
     const response = await postLead(leadPayload({
       source: "virtual_team_building_money_page",
       packageInterest: "starter-game-show",
-      teamSize: "15",
+      teamSize: "20",
       preferredEventDate: "2026-12-17",
     }));
     expect(response.status).toBe(200);
     const insert = db.from.mock.results.map(result => result.value).find(query => query.insert.mock.calls.length);
     expect(insert.insert.mock.calls[0][0]).toMatchObject({
       package_interest: "starter-game-show",
-      team_size: "15",
+      team_size: "20",
       preferred_event_date: "2026-12-17",
     });
   });
 
-  it.each([{ teamSize: "16" }, { teamSize: "1.5" }, { preferredEventDate: "" }])("rejects ineligible Starter Game Show details %j", async overrides => {
+  it.each([{ teamSize: "21" }, { teamSize: "1.5" }, { preferredEventDate: "" }])("rejects ineligible Starter Game Show details %j", async overrides => {
     const response = await postLead(leadPayload({
       source: "virtual_team_building_money_page",
       packageInterest: "starter-game-show",
-      teamSize: "15",
+      teamSize: "20",
       preferredEventDate: "2026-12-17",
       ...overrides,
     }));

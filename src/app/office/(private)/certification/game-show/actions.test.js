@@ -11,7 +11,7 @@ const request = {
   submissionId: "11111111-1111-4111-8111-111111111111",
   name: "Test & <Organizer>",
   preferredEventDate: "2026-12-17",
-  teamSize: "12",
+  teamSize: "20",
 };
 const staff = { id: "office-test-staff", email: "Staff@example.com" };
 const rpc = vi.fn();
@@ -40,7 +40,7 @@ it("requires an authenticated Office user before calling the database or email p
 });
 
 it.each([
-  { preferredEventDate: "2026-02-31" }, { teamSize: "16" }, { teamSize: "1.5" }, { name: " " }, { submissionId: "invalid" },
+  { preferredEventDate: "2026-02-31" }, { teamSize: "21" }, { teamSize: "1.5" }, { name: " " }, { submissionId: "invalid" },
 ])("rejects invalid form inputs before reserving an email: %j", async (invalid) => {
   expect(await sendGameShowTestConfirmation({ ...request, ...invalid })).toMatchObject({ success: false });
   expect(getSupabaseAdmin).not.toHaveBeenCalled();
@@ -62,8 +62,8 @@ it("uses the normal confirmation email and send controls with only the signed-in
   });
   expect(message.html).toContain("Test &amp; &lt;Organizer&gt;");
   expect(message.html).toContain("<strong>Requested date</strong></dt><dd>December 17, 2026</dd>");
-  expect(message.html).toContain("<strong>Number of players</strong></dt><dd>12</dd>");
-  expect(message.text).toContain("Thanks, Test & <Organizer>!\n\nRequested date: December 17, 2026\nNumber of players: 12\n\n");
+  expect(message.html).toContain("<strong>Number of players</strong></dt><dd>20</dd>");
+  expect(message.text).toContain("Thanks, Test & <Organizer>!\n\nRequested date: December 17, 2026\nNumber of players: 20\n\n");
 
   await sendGameShowTestConfirmation(request);
   expect(send.mock.calls[1][1].headers["Idempotency-Key"]).toBe(options.headers["Idempotency-Key"]);

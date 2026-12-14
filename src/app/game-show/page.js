@@ -40,14 +40,20 @@ export default function GameShowPage() {
       <section className="border-b border-white/10 bg-gradient-to-br from-purple-950/60 via-zinc-950 to-pink-950/40 pb-16 pt-32 sm:pb-20 sm:pt-36">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="space-y-5">
-            <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl">{STARTER_GAME_SHOW.name}</h1>
-            <p className="text-lg font-semibold text-purple-200">{starterGameShowSummary()}</p>
+            <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl">Game Show</h1>
+            <div className="space-y-1 text-purple-200">
+              <p className="text-2xl font-extrabold">${STARTER_GAME_SHOW.price} <span className="text-base font-semibold">per group</span></p>
+              <p className="font-semibold">{STARTER_GAME_SHOW.minutes} minutes · Up to {STARTER_GAME_SHOW.maxPlayers} players</p>
+            </div>
             <p className="max-w-lg text-lg leading-relaxed text-zinc-300">
-              Get the team together for three rounds of friendly competition. Your live host runs the games, keeps score, and crowns the winner. Players join in their browsers.
+              Three rounds of friendly competition, led by a live host. Players join in their browsers.
             </p>
-            <Link href="#check-availability" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#D81B60] px-5 text-sm font-bold text-white hover:bg-pink-600">
-              Check availability <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
+            <div className="space-y-2">
+              <Link href="#check-availability" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#D81B60] px-5 text-sm font-bold text-white transition-colors hover:bg-[#be185d]">
+                Request a date <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+              <p className="text-sm text-zinc-300">Michael will reply within one business day.</p>
+            </div>
           </div>
           <div className="rounded-3xl border border-purple-300/20 bg-zinc-950/65 p-6 sm:p-8">
             <h2 className="text-2xl font-bold">Rounds you might play</h2>

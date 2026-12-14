@@ -6,7 +6,7 @@ import { SPANISH_HOST_COPY } from "@/lib/host-languages";
 import { STARTER_GAME_SHOW } from "@/lib/pricing";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Mic, MicOff, Video, MonitorUp, Smile, PhoneOff, Settings } from "lucide-react";
+import { ArrowRight, Sparkles, Mic, MicOff, Video, MonitorUp, Smile, PhoneOff, Settings } from "lucide-react";
 
 const chatMessages = [
   { id: 1, user: "Sarah (HR)", text: "So fun! 🎉" },
@@ -71,7 +71,33 @@ export default function Hero() {
         style={{ background: "rgba(236,72,153,0.06)" }} />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center text-center space-y-8">
+        <div className="grid items-center gap-8 md:grid-cols-2 lg:gap-14">
+          <div>
+            <h1 className="text-4xl font-extrabold leading-none tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Live game shows <span className="block text-purple-200">for remote teams.</span>
+            </h1>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-zinc-300 sm:text-lg">
+              Bring your team together for trivia, buzzer games, and fast-paced challenges with a live host.
+            </p>
+            <Link
+              href={STARTER_GAME_SHOW.path}
+              className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#D81B60] px-5 text-sm font-bold text-white shadow-[0_0_18px_rgba(216,27,96,0.25)] transition-colors hover:bg-[#be185d] sm:text-base"
+            >
+              Explore the Game Show <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+          </div>
+          <Image
+            src="/michael-host-emcee.png"
+            alt="Michael, Teamtastic’s host, waving"
+            width={1536}
+            height={1024}
+            sizes="(min-width: 1280px) 580px, (min-width: 768px) 48vw, 100vw"
+            fetchPriority="high"
+            className="h-auto w-full rounded-2xl border border-purple-300/30 shadow-2xl"
+          />
+        </div>
+
+        <div className="mt-16 flex flex-col items-center space-y-8 text-center sm:mt-24">
 
           <div className="inline-flex items-center gap-2 rounded-full border border-purple-400/50 bg-purple-950/80 px-4.5 py-2 text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] shadow-[0_0_20px_rgba(168,85,247,0.35)] backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5 text-amber-300 animate-pulse" />
@@ -444,38 +470,18 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Tagline */}
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl text-white pt-2 text-center">
-            <span className="block">Virtual Team Building Games</span>
-            <span className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-3xl sm:text-5xl">
-              <span>Play. Connect.</span>
-              <span className="font-script text-brand-pink neon-glow-pink text-5xl sm:text-7xl inline-block"
-                style={{ transform: "rotate(-2deg)" }}>
-                Celebrate.
-              </span>
-            </span>
-          </h1>
-
-          <p className="max-w-xl text-base text-zinc-400 font-medium leading-relaxed">
-            Transform dry Zoom calls into electric team game shows. Live emcee-hosted events, custom trivia, meme battles, and real-time tournaments — zero downloads required.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center gap-4">
+          <div className="flex flex-col flex-wrap items-center justify-center gap-3 sm:flex-row">
             <Link href="/#quiz"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-[0_0_25px_rgba(139,92,246,0.4)] hover:shadow-[0_0_40px_rgba(236,72,153,0.6)] transition-all duration-300 hover:-translate-y-1">
-              <Sparkles className="h-5 w-5 text-amber-300 animate-pulse" />
-              Book an Event
+              className="w-full sm:w-auto inline-flex min-h-11 items-center justify-center rounded-xl border border-purple-300/30 bg-purple-950/50 px-5 text-sm font-semibold text-purple-100 transition-colors hover:border-purple-300/70 hover:bg-purple-900/60">
+              Help me choose
             </Link>
             <a href="https://www.teamtastic.games/free-games"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-zinc-200 border border-white/10 hover:border-white/25 bg-white/5 hover:bg-white/10 hover:text-white transition-all duration-300 hover:-translate-y-1">
+              className="w-full sm:w-auto inline-flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 px-5 text-sm font-semibold text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/10 hover:text-white">
               Try a Free Game
             </a>
           </div>
           <Link href="/#quiz" className="text-sm font-semibold text-purple-300 underline underline-offset-4 hover:text-white">
             {SPANISH_HOST_COPY}
-          </Link>
-          <Link href={STARTER_GAME_SHOW.path} className="text-sm font-semibold text-purple-200 underline underline-offset-4 hover:text-white">
-            Live Game Show · ${STARTER_GAME_SHOW.price} per group · Up to {STARTER_GAME_SHOW.maxPlayers} players
           </Link>
 
         </div>
