@@ -12,7 +12,7 @@ export const STARTER_GAME_SHOW = {
   packageInterest: "starter-game-show",
   price: 249,
   minutes: 60,
-  maxPlayers: 15,
+  maxPlayers: 20,
 };
 
 export function hostedStartingPriceCopy() {

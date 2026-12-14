@@ -32,14 +32,14 @@ it("requests the fixed-price show with an exact headcount and offers follow-up a
     <CorporateLeadForm starterGameShow defaultOccasion="social-hour" successBody="Michael will follow up with booking details." />
   ));
   const headcount = container.querySelector('input[name="teamSize"]');
-  expect(headcount.max).toBe("15");
+  expect(headcount.max).toBe("20");
   expect(container.textContent).toContain("$249 per group");
-  headcount.value = "15";
+  headcount.value = "20";
   container.querySelector('input[name="preferredEventDate"]').value = "2026-12-17";
   await act(async () => container.querySelector("form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
   expect(captureLead).toHaveBeenCalledWith(expect.objectContaining({
     packageInterest: "starter-game-show",
-    teamSize: "15",
+    teamSize: "20",
     preferredEventDate: "2026-12-17",
     context: expect.objectContaining({ packageInterest: "starter-game-show" }),
   }));
