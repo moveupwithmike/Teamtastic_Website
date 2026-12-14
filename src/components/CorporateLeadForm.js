@@ -330,11 +330,19 @@ export default function CorporateLeadForm({
           </>
         )}
       </div>
-      {!testMode && <div className="mt-5"><TurnstileWidget onToken={handleToken} resetKey={turnstileReset} /></div>}
+      {!testMode && <div className="mt-5"><TurnstileWidget onToken={handleToken} resetKey={turnstileReset} allowRetry={starterGameShow} /></div>}
       {error && <p role="alert" className="mt-3 text-sm text-rose-400">{error}</p>}
       <button disabled={status === "submitting" || (!testMode && !turnstileToken)} className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#D81B60] px-5 text-sm font-bold text-white hover:bg-pink-600 disabled:cursor-not-allowed disabled:opacity-40">
         {status === "submitting" ? <><Loader2 className="h-4 w-4 animate-spin" /> {testMode ? "Sending test…" : "Saving securely…"}</> : <>{submitLabel} <ArrowRight className="h-4 w-4" /></>}
       </button>
+      {starterGameShow && !testMode && (
+        <p className="mt-2 text-center text-sm text-zinc-300">
+          Trouble with the form? Email{" "}
+          <a href="mailto:hello@teamtastic.events?subject=Game%20Show%20date%20request" className="inline-flex min-h-11 items-center font-semibold text-purple-200 underline underline-offset-4 hover:text-white">
+            hello@teamtastic.events
+          </a>
+        </p>
+      )}
       {!testMode && (
         <p className="mt-3 text-center text-xs text-zinc-500">
           No obligation. We’ll reply within one business day. By submitting you agree to our{" "}
