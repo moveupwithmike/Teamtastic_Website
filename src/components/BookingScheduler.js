@@ -5,6 +5,7 @@ import { ArrowRight, CalendarDays, CheckCircle2, Clock3, Loader2, ShieldCheck, S
 import TurnstileWidget from "@/components/TurnstileWidget";
 import useAvailability from "@/components/useAvailability";
 import AvailabilityVerification from "@/components/AvailabilityVerification";
+import { clearBookingPrefill, readBookingPrefill } from "@/lib/booking-prefill";
 
 const CONFIRM_ERROR_MESSAGES = {
   invalid_request: "Please check your name and email and try again.",
@@ -25,17 +26,6 @@ const CONFIRM_ERROR_MESSAGES = {
 
 function confirmErrorMessage(reason) {
   return CONFIRM_ERROR_MESSAGES[reason] || "Something went wrong. Please try again or email hello@teamtastic.events.";
-}
-
-function queryPrefill() {
-  if (typeof window === "undefined") return { name: "", email: "", company: "", submissionId: "" };
-  const params = new URLSearchParams(window.location.search);
-  return {
-    name: (params.get("name") || "").slice(0, 120),
-    email: (params.get("email") || "").slice(0, 254),
-    company: (params.get("company") || "").slice(0, 160),
-    submissionId: (params.get("submission_id") || "").slice(0, 36),
-  };
 }
 
 function dateInZone(date, timeZone) {
@@ -114,7 +104,7 @@ export function BookingConfirmation({ booking, email, timeZone }) {
 export default function BookingScheduler({ fallbackUrl }) {
   const [config, setConfig] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [prefill, setPrefill] = useState({ name: "", email: "", company: "", submissionId: "" });
+  const [submissionId, setSubmissionId] = useState("");
   const [selectedType, setSelectedType] = useState("intro-call-15");
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedSlot, setSelectedSlot] = useState(null);
@@ -137,19 +127,22 @@ export default function BookingScheduler({ fallbackUrl }) {
   const activeDate = selectedDate || dates[0] || "";
 
   useEffect(() => {
+    let active = true;
     fetch("/api/bookings/config", { cache: "no-store" })
       .then(async (response) => {
         if (!response.ok) throw new Error("configuration_unavailable");
         return response.json();
       })
       .then((nextConfig) => {
-        const nextPrefill = queryPrefill();
-        setPrefill(nextPrefill);
-        setContact({ name: nextPrefill.name, email: nextPrefill.email, company: nextPrefill.company });
+        if (!active) return;
+        const { submissionId: linkedSubmissionId, ...nextContact } = readBookingPrefill();
+        setSubmissionId(linkedSubmissionId);
+        setContact(nextContact);
         setConfig(nextConfig);
       })
-      .catch(() => setConfig({ ready: false, bookingTypes: [] }))
-      .finally(() => setLoading(false));
+      .catch(() => { if (active) setConfig({ ready: false, bookingTypes: [] }); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, []);
 
   async function confirmBooking() {
@@ -174,7 +167,7 @@ export default function BookingScheduler({ fallbackUrl }) {
           company: contact.company.trim(),
           visitorTimezone,
           startsAt: selectedSlot.startsAt,
-          submissionId: prefill.submissionId || undefined,
+          submissionId: submissionId || undefined,
           source: "book_page",
           turnstileToken,
         }),
@@ -186,6 +179,7 @@ export default function BookingScheduler({ fallbackUrl }) {
         setTurnstileReset((value) => value + 1);
         return;
       }
+      clearBookingPrefill(submissionId);
       setConfirmState({ status: "success", booking: data });
     } catch {
       setConfirmState({ status: "error", reason: "network_error" });
@@ -207,7 +201,7 @@ export default function BookingScheduler({ fallbackUrl }) {
               We’re connecting live calendar availability now. In the meantime, the current scheduler is still available so you can reserve a time without waiting.
             </p>
             <a
-              href={`${fallbackUrl}${fallbackUrl.includes("?") ? "&" : "?"}${new URLSearchParams({ name: prefill.name, email: prefill.email })}`}
+              href={fallbackUrl}
               className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-pink-600 px-5 text-sm font-bold text-white hover:bg-pink-500"
             >
               View available times <ArrowRight className="h-4 w-4" />

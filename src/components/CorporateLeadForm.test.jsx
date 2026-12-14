@@ -2,6 +2,7 @@ import React, { act, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { beforeEach, afterEach, it, expect, vi } from "vitest";
 import { track } from "@/lib/analytics";
+import { readBookingPrefill } from "@/lib/booking-prefill";
 import CorporateLeadForm from "./CorporateLeadForm";
 const captureLead = vi.fn(async (..._args) => ({ success: true }));
 vi.mock("@/lib/lead-client", () => ({ captureLead: (...args) => captureLead(...args), createSubmissionId: () => "11111111-1111-4111-8111-111111111111" }));
@@ -45,6 +46,34 @@ it("requests the fixed-price show with an exact headcount and offers follow-up a
   expect(track).toHaveBeenCalledWith("lead_captured", expect.any(Object));
   expect(container.textContent).toContain("Michael will follow up with booking details.");
   expect(container.textContent).not.toContain("$200 deposit");
+});
+
+it("hands off the Game Show inquiry to booking with a private in-tab prefill", async () => {
+  const previousUrl = window.location.href;
+  await act(async () => root.render(<CorporateLeadForm starterGameShow defaultOccasion="social-hour" />));
+  container.querySelector('input[name="name"]').value = "Morgan Lee";
+  container.querySelector('input[name="email"]').value = "morgan@example.com";
+  container.querySelector('input[name="company"]').value = "Example Events";
+  container.querySelector('input[name="teamSize"]').value = "12";
+  container.querySelector('input[name="preferredEventDate"]').value = "2026-12-17";
+  await act(async () => container.querySelector("form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+
+  const link = container.querySelector('a[href^="/book"]');
+  const path = link.getAttribute("href");
+  expect(path).toBe("/book?submission_id=11111111-1111-4111-8111-111111111111");
+  link.addEventListener("click", (event) => event.preventDefault());
+  try {
+    await act(async () => link.click());
+    window.history.replaceState(null, "", path);
+    expect(readBookingPrefill()).toEqual({
+      name: "Morgan Lee", email: "morgan@example.com", company: "Example Events",
+      submissionId: "11111111-1111-4111-8111-111111111111",
+    });
+    expect(track).toHaveBeenCalledWith("booking_call_clicked", { source: "corporate_landing_inline" });
+  } finally {
+    window.history.replaceState(null, "", previousUrl);
+    window.sessionStorage.clear();
+  }
 });
 
 it("sends a test confirmation without public lead capture, analytics, or a booking link", async () => {

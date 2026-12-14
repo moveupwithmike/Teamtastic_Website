@@ -10,6 +10,7 @@ import { track } from "@/lib/analytics";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import { getCorporateConciergeRecs, getFamilyConciergeRecs } from "@/lib/recommendations";
 import CheckoutButton from "@/components/CheckoutButton";
+import BookingCallLink from "@/components/BookingCallLink";
 import HostLanguageField from "@/components/HostLanguageField";
 
 export default function TalkToMichaelModal({ isOpen, onClose, isFamily = false }) {
@@ -125,13 +126,6 @@ export default function TalkToMichaelModal({ isOpen, onClose, isFamily = false }
       : getCorporateConciergeRecs(answers.preferences, answers.vibe);
 
   const depositAmount = isFamily ? "$100" : "$200";
-  const bookingUrl = `/book?${new URLSearchParams({
-    name: answers.name,
-    email: answers.email,
-    ...(isFamily ? {} : { company: answers.company || "" }),
-    submission_id: submissionId,
-  })}`;
-
   return (
     <AnimatePresence>
       {isOpen && (
@@ -498,13 +492,14 @@ export default function TalkToMichaelModal({ isOpen, onClose, isFamily = false }
                         >
                           Reserve with {depositAmount} deposit
                         </CheckoutButton>
-                        <a
-                          href={bookingUrl}
+                        <BookingCallLink
+                          submissionId={submissionId}
+                          contact={{ name: answers.name, email: answers.email, company: isFamily ? "" : answers.company }}
                           onClick={() => track("booking_call_clicked", { source: isFamily ? "family_concierge" : "corporate_concierge" })}
                           className="flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 text-center text-sm font-bold text-white hover:bg-white/10"
                         >
                           Book a planning call
-                        </a>
+                        </BookingCallLink>
                       </div>
                       <p className="text-[11px] leading-relaxed text-zinc-500">
                         Deposits reserve your date and are applied to your total. See our{" "}

@@ -1,5 +1,8 @@
 import posthog from "posthog-js";
+import { stripLegacyBookingContact } from "@/lib/booking-prefill";
 import { effectiveConsent } from "@/lib/consent";
+
+if (typeof window !== "undefined") stripLegacyBookingContact();
 
 // In opt-in regions effectiveConsent() remains denied until the visitor
 // explicitly accepts. In opt-out regions it resolves to granted by default.

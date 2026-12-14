@@ -45,7 +45,8 @@ describe("createSalesResponseDraft", () => {
     expect(result).toEqual({ ok: false, errorCode: "lead_missing" });
   });
 
-  it("creates a draft and its generation revision on success", async () => {
+  it.each(["availability", "discovery_call"])("creates a %s draft and its generation revision", async (type) => {
+    const draftInserts = [];
     const revisionInserts = [];
     const supabase = createSupabaseAdminMock({
       tables: {
@@ -53,7 +54,11 @@ describe("createSalesResponseDraft", () => {
         deals: () => ({ data: null, error: null }),
         event_capacity_holds: () => ({ data: null, error: null }),
         sales_response_drafts: ({ calls }) => {
-          if (calls.some((c) => c.method === "insert")) return { data: { id: "draft_1" }, error: null };
+          const insert = calls.find((call) => call.method === "insert");
+          if (insert) {
+            draftInserts.push(insert.args[0]);
+            return { data: { id: "draft_1" }, error: null };
+          }
           return { data: null, error: null };
         },
         sales_response_revisions: ({ calls }) => { revisionInserts.push(calls[0].args[0]); return { data: null, error: null }; },
@@ -63,9 +68,13 @@ describe("createSalesResponseDraft", () => {
     getSupabaseAdmin.mockReturnValue(supabase);
     const { createSalesResponseDraft } = await import("./sales-response");
 
-    const result = await createSalesResponseDraft(USER, formData({ lead_id: "lead_1", response_type: "availability" }));
+    const result = await createSalesResponseDraft(USER, formData({ lead_id: "lead_1", response_type: type }));
     expect(result).toEqual({ ok: true, errorCode: undefined });
     expect(revisionInserts[0]).toMatchObject({ response_id: "draft_1", revision_type: "generated" });
+    if (type === "discovery_call") {
+      expect(draftInserts[0].body_text).toContain("/book\n");
+      expect(draftInserts[0].body_text).not.toContain("jordan@example.com");
+    }
   });
 });
 

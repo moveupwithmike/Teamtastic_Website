@@ -38,7 +38,7 @@ export async function createSalesResponseDraft(user, formData) {
 
   const extras = {
     availability: ["Your Teamtastic holiday event request", `${capacity}\n\nBased on your ${lead.team_size || "team"} group and preferences, I recommend the ${pkg}.`],
-    discovery_call: ["Choose a time for your Teamtastic planning call", `The quickest next step is a 15-minute planning call. Choose a time here: ${site}/book?name=${encodeURIComponent(lead.name)}&email=${encodeURIComponent(lead.email)}&company=${encodeURIComponent(lead.company || "")}\n\n${capacity}`],
+    discovery_call: ["Choose a time for your Teamtastic planning call", `The quickest next step is a 15-minute planning call. Choose a time here: ${site}/book\n\n${capacity}`],
     proposal: [`Next steps for your ${pkg}`, `${capacity}\n\nThe ${pkg} is the strongest fit for your team. I can prepare exact scope and pricing once we confirm the final attendee count and customization.`],
     deposit_request: ["Reserve your Teamtastic event date", proposal?.deposit_url ? `${capacity}\n\nYou can secure the event using this private payment link: ${proposal.deposit_url}` : `${capacity}\n\nReply that you are ready to reserve the date and I will send the secure deposit link after the availability hold is confirmed.`],
   };
