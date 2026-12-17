@@ -1,0 +1,81 @@
+{
+  "scope": "Read-only Google Ads browser report and Website database reporting review; local documentation only",
+  "customer_id": "685-140-9318",
+  "source_base": "5e1bda2",
+  "browser": {
+    "checked_date": "2026-12-17",
+    "periods": [
+      "2026-12-10 through 2026-12-16",
+      "2016-01-01 through 2026-12-17 (All time)"
+    ],
+    "campaign_status_filter": "All",
+    "ad_group_status_filter": "All",
+    "displayed_campaign_rows": 0,
+    "limitations": [
+      "Empty visible view is not proof of zero lifetime campaigns or actual zero spend",
+      "Displayed $0.00/day is budget, not cost",
+      "Browser observation is not an Eddy API campaign collector/import test"
+    ],
+    "restored": {
+      "view": "All campaigns",
+      "original_status_filters": "Enabled, Paused",
+      "period": "Last 7 days, Dec 10\u201316, 2026"
+    },
+    "saved_view_or_columns": false
+  },
+  "database": {
+    "checked_at": "2026-12-17T19:33:01.108960Z",
+    "campaign_ad_spend_rows": 0,
+    "eddie_campaign_costs_rows": 0,
+    "advertising_campaign_controls_rows": 0,
+    "latest_google_snapshot": {
+      "fetched_at": "2026-12-17T12:05:04.009Z",
+      "error": "google_ads_search_403",
+      "metrics": {}
+    },
+    "roi_checked_at": "2026-12-17T19:33:45.361323Z",
+    "roi_summary": {
+      "visitors": 1396,
+      "leads": 15,
+      "qualified_leads": 5,
+      "discovery_calls": 0,
+      "proposals_sent": 0,
+      "deposits": 0,
+      "revenue": 0,
+      "spend_cents": 0,
+      "roas": null,
+      "waste_flags": 29
+    },
+    "roi_attribution_rows": 168,
+    "roi_zero_cost_meaning": "No costs recorded in ledger; not verified provider zero spending"
+  },
+  "preservation": {
+    "controls_hash": "9dc29ea16ece6787066b64d03bcb4573",
+    "incident_hash": "521e81843a00e6898a7009debb8a28d2",
+    "linked_task_aggregate_hash": "308e84f28920f143b0a78335ec4c87e7",
+    "incident_and_task": "open, unchanged",
+    "provider_audit_max_id": 18983,
+    "new_signed_diagnostics": 0,
+    "database_writes": 0
+  },
+  "tests": {
+    "command": "vitest run src/lib/server/office/advertising-report.test.js",
+    "tests_passed": 13,
+    "test_files_passed": 1,
+    "initial_attempt": "Vitest temporary-config write blocked by filesystem sandbox (EPERM); same command passed with local write permission",
+    "warning": "Node DEP0205 module.register deprecation",
+    "full_application_suite": "Not rerun; no application changes"
+  },
+  "readback_errors": [
+    "Initial SELECT referenced nonexistent system_incidents; corrected to production_incidents after metadata review",
+    "Initial task SELECT referenced nonexistent dedupe_key; corrected to fingerprint after metadata review",
+    "Single-row task hash differs from aggregate hash by serialization; final aggregate hash matches accepted baseline"
+  ],
+  "disposition": {
+    "M19": "Partial",
+    "M20": "Partial",
+    "fresh_browser_report": "Verified empty visible results for stated report views",
+    "fresh_eddy_google_report": "Pending next existing scheduled import",
+    "positive_cost_attribution": "Unverified; no costs or mappings recorded"
+  }
+}

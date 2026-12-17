@@ -33,6 +33,8 @@ docs/
 
 - [Post-reactivation Google Ads account-read PASS](tracking/evidence/2026-12-17-google-ads-reactivation-diagnostic/README.md) — single approved diagnostic and audit receipt, unchanged controls/incident/task; campaign reporting still pending.
 
+- [Current read-only Google campaign and cost review](tracking/evidence/2026-12-17-google-ads-campaign-report/README.md) — browser report checked, live ROI succeeds; empty ledgers and stale Eddy import keep M19/M20 Partial.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |
