@@ -1,0 +1,370 @@
+﻿2026-12-17T23:12:00.5046341Z Current runner version: '2.338.2'
+2026-12-17T23:12:00.5067825Z ##[group]Runner Image Provisioner
+2026-12-17T23:12:00.5068539Z Hosted Compute Agent
+2026-12-17T23:12:00.5069104Z Version: 20261111.635
+2026-12-17T23:12:00.5069662Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-17T23:12:00.5070237Z Build Date: 2026-11-11T01:49:01Z
+2026-12-17T23:12:00.5070859Z Worker ID: {f52b936d-fda9-4aec-bcb3-588d588e3611}
+2026-12-17T23:12:00.5071471Z Region: eastus2
+2026-12-17T23:12:00.5071960Z Cloud: Azure
+2026-12-17T23:12:00.5072459Z ##[endgroup]
+2026-12-17T23:12:00.5073525Z ##[group]Operating System
+2026-12-17T23:12:00.5074109Z Ubuntu
+2026-12-17T23:12:00.5074550Z 26.04.1
+2026-12-17T23:12:00.5075000Z LTS
+2026-12-17T23:12:00.5075731Z ##[endgroup]
+2026-12-17T23:12:00.5076198Z ##[group]Runner Image
+2026-12-17T23:12:00.5076753Z Image: ubuntu-26.04
+2026-12-17T23:12:00.5077260Z Version: 20261129.15.1
+2026-12-17T23:12:00.5078316Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-17T23:12:00.5079529Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-17T23:12:00.5080330Z ##[endgroup]
+2026-12-17T23:12:00.5081253Z ##[group]GITHUB_TOKEN Permissions
+2026-12-17T23:12:00.5083092Z Contents: read
+2026-12-17T23:12:00.5083586Z Metadata: read
+2026-12-17T23:12:00.5084096Z ##[endgroup]
+2026-12-17T23:12:00.5086788Z Secret source: Actions
+2026-12-17T23:12:00.5087540Z Cache mode: write
+2026-12-17T23:12:00.5088479Z Prepare workflow directory
+2026-12-17T23:12:00.5362106Z Prepare all required actions
+2026-12-17T23:12:00.5418112Z Getting action download info
+2026-12-17T23:12:00.7780788Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-17T23:12:00.8864768Z Download action repository 'supabase/setup-cli@v2' (SHA:afb1b15109756ea5cf9d8985a359d9095235ca2b)
+2026-12-17T23:12:01.0974386Z Getting action download info
+2026-12-17T23:12:01.2543484Z Download action repository 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+2026-12-17T23:12:01.4155863Z Complete job name: database-regression
+2026-12-17T23:12:01.4902738Z ##[group]Run actions/checkout@v4
+2026-12-17T23:12:01.4903442Z with:
+2026-12-17T23:12:01.4903852Z   repository: moveupwithmike/Teamtastic_Website
+2026-12-17T23:12:01.4907484Z   token: ***
+2026-12-17T23:12:01.4907857Z   ssh-strict: true
+2026-12-17T23:12:01.4908220Z   ssh-user: git
+2026-12-17T23:12:01.4908587Z   persist-credentials: true
+2026-12-17T23:12:01.4908982Z   clean: true
+2026-12-17T23:12:01.4909347Z   sparse-checkout-cone-mode: true
+2026-12-17T23:12:01.4909772Z   fetch-depth: 1
+2026-12-17T23:12:01.4910125Z   fetch-tags: false
+2026-12-17T23:12:01.4910492Z   show-progress: true
+2026-12-17T23:12:01.4910872Z   lfs: false
+2026-12-17T23:12:01.4911221Z   submodules: false
+2026-12-17T23:12:01.4911587Z   set-safe-directory: true
+2026-12-17T23:12:01.4912007Z   allow-unsafe-pr-checkout: false
+2026-12-17T23:12:01.4912626Z ##[endgroup]
+2026-12-17T23:12:01.8842195Z Syncing repository: moveupwithmike/Teamtastic_Website
+2026-12-17T23:12:01.8843789Z ##[group]Getting Git version info
+2026-12-17T23:12:01.8844593Z Working directory is '/home/runner/work/Teamtastic_Website/Teamtastic_Website'
+2026-12-17T23:12:01.8846244Z [command]/usr/bin/git version
+2026-12-17T23:12:01.8853420Z git version 2.56.1
+2026-12-17T23:12:01.8868892Z ##[endgroup]
+2026-12-17T23:12:01.8879996Z Temporarily overriding HOME='/home/runner/work/_temp/85b2a104-2e1e-4d45-98a0-92fe2b26f9b3' before making global git config changes
+2026-12-17T23:12:01.8882243Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-17T23:12:01.8884573Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Teamtastic_Website/Teamtastic_Website
+2026-12-17T23:12:01.9060592Z Deleting the contents of '/home/runner/work/Teamtastic_Website/Teamtastic_Website'
+2026-12-17T23:12:01.9063132Z ##[group]Initializing the repository
+2026-12-17T23:12:01.9067304Z [command]/usr/bin/git init /home/runner/work/Teamtastic_Website/Teamtastic_Website
+2026-12-17T23:12:01.9283045Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-17T23:12:01.9284457Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-17T23:12:01.9285965Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-17T23:12:01.9286992Z hint: call:
+2026-12-17T23:12:01.9287441Z hint:
+2026-12-17T23:12:01.9288046Z hint: 	git config --global init.defaultBranch <name>
+2026-12-17T23:12:01.9288838Z hint:
+2026-12-17T23:12:01.9289585Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-17T23:12:01.9291060Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-17T23:12:01.9292269Z hint:
+2026-12-17T23:12:01.9292896Z hint: 	git branch -m <name>
+2026-12-17T23:12:01.9293522Z hint:
+2026-12-17T23:12:01.9294394Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-17T23:12:01.9296394Z Initialized empty Git repository in /home/runner/work/Teamtastic_Website/Teamtastic_Website/.git/
+2026-12-17T23:12:01.9303360Z [command]/usr/bin/git remote add origin https://github.com/moveupwithmike/Teamtastic_Website
+2026-12-17T23:12:01.9351078Z ##[endgroup]
+2026-12-17T23:12:01.9351983Z ##[group]Disabling automatic garbage collection
+2026-12-17T23:12:01.9353714Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-17T23:12:01.9380876Z ##[endgroup]
+2026-12-17T23:12:01.9381691Z ##[group]Setting up auth
+2026-12-17T23:12:01.9386475Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T23:12:01.9415525Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T23:12:01.9783162Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T23:12:01.9811773Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T23:12:02.0040810Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T23:12:02.0070042Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T23:12:02.0298544Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-17T23:12:02.0332344Z ##[endgroup]
+2026-12-17T23:12:02.0333238Z ##[group]Fetching the repository
+2026-12-17T23:12:02.0342051Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a977dc559d94ead5bc534703cd356476d32cbe8c:refs/remotes/pull/74/merge
+2026-12-17T23:12:03.8781026Z From https://github.com/moveupwithmike/Teamtastic_Website
+2026-12-17T23:12:03.8782280Z  * [new ref]         a977dc559d94ead5bc534703cd356476d32cbe8c -> pull/74/merge
+2026-12-17T23:12:03.8787187Z ##[endgroup]
+2026-12-17T23:12:03.8787766Z ##[group]Determining the checkout info
+2026-12-17T23:12:03.8788248Z ##[endgroup]
+2026-12-17T23:12:03.8791514Z [command]/usr/bin/git sparse-checkout disable
+2026-12-17T23:12:03.8839186Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-17T23:12:03.8864635Z ##[group]Checking out the ref
+2026-12-17T23:12:03.8867264Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/74/merge
+2026-12-17T23:12:04.2627913Z Note: switching to 'refs/remotes/pull/74/merge'.
+2026-12-17T23:12:04.2628359Z 
+2026-12-17T23:12:04.2628703Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-17T23:12:04.2629291Z changes and commit them, and you can discard any commits you make in this
+2026-12-17T23:12:04.2629924Z state without impacting any branches by switching back to a branch.
+2026-12-17T23:12:04.2630758Z 
+2026-12-17T23:12:04.2631052Z If you want to create a new branch to retain commits you create, you may
+2026-12-17T23:12:04.2631658Z do so (now or later) by using -c with the switch command. Example:
+2026-12-17T23:12:04.2631985Z 
+2026-12-17T23:12:04.2632148Z   git switch -c <new-branch-name>
+2026-12-17T23:12:04.2632376Z 
+2026-12-17T23:12:04.2632535Z Or undo this operation with:
+2026-12-17T23:12:04.2632758Z 
+2026-12-17T23:12:04.2632893Z   git switch -
+2026-12-17T23:12:04.2633091Z 
+2026-12-17T23:12:04.2633396Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-17T23:12:04.2633829Z 
+2026-12-17T23:12:04.2634251Z HEAD is now at a977dc5 Merge 67c49b1fdc7ff31470d4fae1c9f78b2a8b3ceb60 into 8758b639203a4d71a0e8d095384937305c97a31c
+2026-12-17T23:12:04.2654542Z ##[endgroup]
+2026-12-17T23:12:04.2700519Z [command]/usr/bin/git log -1 --format=%H
+2026-12-17T23:12:04.2722510Z a977dc559d94ead5bc534703cd356476d32cbe8c
+2026-12-17T23:12:04.3066318Z ##[group]Run supabase/setup-cli@v2
+2026-12-17T23:12:04.3066619Z with:
+2026-12-17T23:12:04.3066830Z   version: latest
+2026-12-17T23:12:04.3067036Z ##[endgroup]
+2026-12-17T23:12:04.3112714Z ##[start-action display=Resolve Bun Download URL;id=__supabase_setup-cli.bun-download]
+2026-12-17T23:12:04.3152626Z ##[group]Run set -eu
+2026-12-17T23:12:04.3152965Z set -eu
+2026-12-17T23:12:04.3153214Z 
+2026-12-17T23:12:04.3153451Z if [ "${RUNNER_OS}" != "Linux" ]; then
+2026-12-17T23:12:04.3153734Z   exit 0
+2026-12-17T23:12:04.3153939Z fi
+2026-12-17T23:12:04.3154143Z 
+2026-12-17T23:12:04.3154542Z # setup-bun does not detect Linux musl yet, so Alpine-like containers need the musl asset explicitly.
+2026-12-17T23:12:04.3154963Z is_musl=false
+2026-12-17T23:12:04.3155356Z if [ -f /etc/alpine-release ]; then
+2026-12-17T23:12:04.3155623Z   is_musl=true
+2026-12-17T23:12:04.3156008Z elif command -v ldd >/dev/null 2>&1 && ldd --version 2>&1 | grep -qi musl; then
+2026-12-17T23:12:04.3156386Z   is_musl=true
+2026-12-17T23:12:04.3156601Z fi
+2026-12-17T23:12:04.3156788Z 
+2026-12-17T23:12:04.3156995Z if [ "${is_musl}" != "true" ]; then
+2026-12-17T23:12:04.3157248Z   exit 0
+2026-12-17T23:12:04.3157445Z fi
+2026-12-17T23:12:04.3157633Z 
+2026-12-17T23:12:04.3157842Z version="$(cat .bun-version)"
+2026-12-17T23:12:04.3158097Z case "$(uname -m)" in
+2026-12-17T23:12:04.3158336Z   x86_64) arch="x64" ;;
+2026-12-17T23:12:04.3158587Z   aarch64|arm64) arch="aarch64" ;;
+2026-12-17T23:12:04.3158841Z   *)
+2026-12-17T23:12:04.3159116Z     echo "Unsupported Linux musl architecture: $(uname -m)" >&2
+2026-12-17T23:12:04.3159439Z     exit 1
+2026-12-17T23:12:04.3159645Z     ;;
+2026-12-17T23:12:04.3159844Z esac
+2026-12-17T23:12:04.3160050Z 
+2026-12-17T23:12:04.3160514Z echo "url=https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-${arch}-musl.zip" >> "$GITHUB_OUTPUT"
+2026-12-17T23:12:04.3206619Z shell: /usr/bin/sh -e {0}
+2026-12-17T23:12:04.3206884Z ##[endgroup]
+2026-12-17T23:12:04.3311302Z ##[end-action id=__supabase_setup-cli.bun-download;outcome=success;conclusion=success;duration_ms=19]
+2026-12-17T23:12:04.3315899Z ##[start-action display=Install Alpine Runtime Dependencies;id=__supabase_setup-cli.__run]
+2026-12-17T23:12:04.3338333Z ##[group]Run set -eu
+2026-12-17T23:12:04.3338611Z set -eu
+2026-12-17T23:12:04.3338814Z 
+2026-12-17T23:12:04.3339034Z if [ "${RUNNER_OS}" != "Linux" ]; then
+2026-12-17T23:12:04.3339308Z   exit 0
+2026-12-17T23:12:04.3339509Z fi
+2026-12-17T23:12:04.3339704Z 
+2026-12-17T23:12:04.3339897Z is_musl=false
+2026-12-17T23:12:04.3340145Z if [ -f /etc/alpine-release ]; then
+2026-12-17T23:12:04.3340446Z   is_musl=true
+2026-12-17T23:12:04.3340944Z elif command -v ldd >/dev/null 2>&1 && ldd --version 2>&1 | grep -qi musl; then
+2026-12-17T23:12:04.3341307Z   is_musl=true
+2026-12-17T23:12:04.3341543Z fi
+2026-12-17T23:12:04.3341768Z 
+2026-12-17T23:12:04.3341978Z if [ "${is_musl}" != "true" ]; then
+2026-12-17T23:12:04.3342230Z   exit 0
+2026-12-17T23:12:04.3342435Z fi
+2026-12-17T23:12:04.3342622Z 
+2026-12-17T23:12:04.3342948Z # Bun's musl binary and the Supabase CLI shim both dynamically link libstdc++ and libgcc.
+2026-12-17T23:12:04.3343367Z if command -v apk >/dev/null 2>&1; then
+2026-12-17T23:12:04.3343653Z   missing_packages=""
+2026-12-17T23:12:04.3343910Z   for package in libstdc++ libgcc; do
+2026-12-17T23:12:04.3344231Z     if ! apk info -e "${package}" >/dev/null 2>&1; then
+2026-12-17T23:12:04.3344718Z       missing_packages="${missing_packages} ${package}"
+2026-12-17T23:12:04.3345189Z     fi
+2026-12-17T23:12:04.3345414Z   done
+2026-12-17T23:12:04.3345609Z 
+2026-12-17T23:12:04.3345844Z   if [ -z "${missing_packages}" ]; then
+2026-12-17T23:12:04.3346107Z     exit 0
+2026-12-17T23:12:04.3346309Z   fi
+2026-12-17T23:12:04.3346504Z 
+2026-12-17T23:12:04.3346707Z   if [ "$(id -u)" != "0" ]; then
+2026-12-17T23:12:04.3347359Z     echo "::error::Alpine/musl containers need${missing_packages} to run Supabase CLI. Add 'apk add --no-cache${missing_packages}' before supabase/setup-cli, or run this job container as root."
+2026-12-17T23:12:04.3347998Z     exit 1
+2026-12-17T23:12:04.3348202Z   fi
+2026-12-17T23:12:04.3348398Z 
+2026-12-17T23:12:04.3348612Z   apk add --no-cache ${missing_packages}
+2026-12-17T23:12:04.3348886Z   exit 0
+2026-12-17T23:12:04.3349086Z fi
+2026-12-17T23:12:04.3349288Z 
+2026-12-17T23:12:04.3349707Z echo "::error::Linux musl containers need libstdc++ and libgcc to run Supabase CLI. Install them before supabase/setup-cli."
+2026-12-17T23:12:04.3350160Z exit 1
+2026-12-17T23:12:04.3388624Z shell: /usr/bin/sh -e {0}
+2026-12-17T23:12:04.3388885Z ##[endgroup]
+2026-12-17T23:12:04.3460796Z ##[end-action id=__supabase_setup-cli.__run;outcome=success;conclusion=success;duration_ms=14]
+2026-12-17T23:12:04.3462797Z ##[start-action display=Setup Bun;id=__supabase_setup-cli.__oven-sh_setup-bun]
+2026-12-17T23:12:04.3548246Z ##[group]Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+2026-12-17T23:12:04.3548591Z with:
+2026-12-17T23:12:04.3548907Z   bun-version-file: /home/runner/work/_actions/supabase/setup-cli/v2/.bun-version
+2026-12-17T23:12:04.3549262Z   no-cache: false
+2026-12-17T23:12:04.3551420Z   token: ***
+2026-12-17T23:12:04.3551624Z ##[endgroup]
+2026-12-17T23:12:04.5128473Z Obtained version 1.3.10 from /home/runner/work/_actions/supabase/setup-cli/v2/.bun-version
+2026-12-17T23:12:04.6071631Z Cache hit for: bun-Ki+pY5x+JEo+hNxyfTQYMbDXy7M=
+2026-12-17T23:12:04.9280205Z Received 36196344 of 36196344 (100.0%), 130.3 MBs/sec
+2026-12-17T23:12:04.9280859Z Cache Size: ~35 MB (36196344 B)
+2026-12-17T23:12:04.9305894Z [command]/usr/bin/tar -xf /home/runner/work/_temp/418e6764-4b7a-451c-9374-e1d837b17864/cache.tzst -P -C /home/runner/work/Teamtastic_Website/Teamtastic_Website --use-compress-program unzstd
+2026-12-17T23:12:05.0803115Z Cache restored successfully
+2026-12-17T23:12:05.0823750Z [command]/home/runner/.bun/bin/bun --revision
+2026-12-17T23:12:05.0879930Z 1.3.10+30e609e08
+2026-12-17T23:12:05.0885227Z Using a cached version of Bun: 1.3.10+30e609e08
+2026-12-17T23:12:05.1031146Z ##[end-action id=__supabase_setup-cli.__oven-sh_setup-bun;outcome=success;conclusion=success;duration_ms=756]
+2026-12-17T23:12:05.1033399Z ##[start-action display=Install Action Dependencies;id=__supabase_setup-cli.__run_2]
+2026-12-17T23:12:05.1052118Z ##[group]Run bun install --frozen-lockfile --production
+2026-12-17T23:12:05.1052572Z bun install --frozen-lockfile --production
+2026-12-17T23:12:05.1097797Z shell: /usr/bin/sh -e {0}
+2026-12-17T23:12:05.1098013Z ##[endgroup]
+2026-12-17T23:12:05.1173534Z bun install v1.3.10 (30e609e0)
+2026-12-17T23:12:05.2022908Z 
+2026-12-17T23:12:05.2023609Z + @actions/core@3.0.1
+2026-12-17T23:12:05.2023984Z + @actions/tool-cache@4.0.0
+2026-12-17T23:12:05.2024162Z 
+2026-12-17T23:12:05.2024258Z 9 packages installed [85.00ms]
+2026-12-17T23:12:05.2043606Z ##[end-action id=__supabase_setup-cli.__run_2;outcome=success;conclusion=success;duration_ms=100]
+2026-12-17T23:12:05.2052383Z ##[start-action display=Setup Supabase CLI;id=__supabase_setup-cli.setup-cli]
+2026-12-17T23:12:05.2070667Z ##[group]Run bun src/main.ts
+2026-12-17T23:12:05.2070905Z bun src/main.ts
+2026-12-17T23:12:05.2115805Z shell: /usr/bin/sh -e {0}
+2026-12-17T23:12:05.2116013Z env:
+2026-12-17T23:12:05.2116185Z   INPUT_VERSION: latest
+2026-12-17T23:12:05.2116563Z   SUPABASE_CLI_GITHUB_TOKEN: 
+2026-12-17T23:12:05.2116779Z ##[endgroup]
+2026-12-17T23:12:05.6725767Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/4ac9b096-0a1a-486c-a348-ee3fd1b5695b -f /home/runner/work/_temp/b655bb3e-8f95-4f73-9fba-27b0c60044b0
+2026-12-17T23:12:06.5140764Z ##[end-action id=__supabase_setup-cli.setup-cli;outcome=success;conclusion=success;duration_ms=1308]
+2026-12-17T23:12:06.5188715Z ##[group]Run mv supabase/migrations supabase/migrations.full
+2026-12-17T23:12:06.5189081Z mv supabase/migrations supabase/migrations.full
+2026-12-17T23:12:06.5189357Z mkdir supabase/migrations
+2026-12-17T23:12:06.5189587Z supabase db start
+2026-12-17T23:12:06.5189789Z rmdir supabase/migrations
+2026-12-17T23:12:06.5190048Z mv supabase/migrations.full supabase/migrations
+2026-12-17T23:12:06.5237896Z shell: /usr/bin/bash -e {0}
+2026-12-17T23:12:06.5238126Z ##[endgroup]
+2026-12-17T23:12:06.9609235Z Starting database...
+2026-12-17T23:12:07.2746803Z 17.12.0.009: Pulling from supabase/postgres
+2026-12-17T23:12:07.4618806Z 74c614fb2c68: Pulling fs layer
+2026-12-17T23:12:07.4619654Z b6041f1af929: Pulling fs layer
+2026-12-17T23:12:07.4619874Z d94dd4cd97af: Pulling fs layer
+2026-12-17T23:12:07.4620081Z 9a52313b847c: Pulling fs layer
+2026-12-17T23:12:07.4620333Z 0009e99ae761: Pulling fs layer
+2026-12-17T23:12:07.4620660Z a0932dca762d: Pulling fs layer
+2026-12-17T23:12:07.4620866Z 5943ebf4fdd2: Pulling fs layer
+2026-12-17T23:12:07.4621110Z f3cfcfc8b9fc: Pulling fs layer
+2026-12-17T23:12:07.4621403Z 6c5e0fb6016c: Pulling fs layer
+2026-12-17T23:12:07.4621619Z f8e42ef8fefc: Pulling fs layer
+2026-12-17T23:12:07.4621813Z 8c20479714c5: Pulling fs layer
+2026-12-17T23:12:07.4622087Z 878be0eaa50d: Pulling fs layer
+2026-12-17T23:12:07.4622281Z 886a9b5d3184: Pulling fs layer
+2026-12-17T23:12:07.4622482Z bae15939471b: Pulling fs layer
+2026-12-17T23:12:07.4622715Z f9d2401e1e66: Pulling fs layer
+2026-12-17T23:12:07.4623008Z c87510f33767: Pulling fs layer
+2026-12-17T23:12:07.4623309Z ae624c7a721d: Pulling fs layer
+2026-12-17T23:12:07.4623613Z d590e6023021: Pulling fs layer
+2026-12-17T23:12:07.4623854Z 4b9196a78e18: Pulling fs layer
+2026-12-17T23:12:07.4624041Z f3dd2a9e4330: Pulling fs layer
+2026-12-17T23:12:07.4624228Z 497db5ee62fa: Pulling fs layer
+2026-12-17T23:12:07.4624437Z cbac69103adf: Pulling fs layer
+2026-12-17T23:12:07.4624652Z 60d0be18b236: Pulling fs layer
+2026-12-17T23:12:07.4624839Z 02d0212072db: Pulling fs layer
+2026-12-17T23:12:07.4625193Z 209fc1c56a06: Pulling fs layer
+2026-12-17T23:12:07.4625515Z c6c6fb95ec0a: Pulling fs layer
+2026-12-17T23:12:07.4625825Z 627879c19ab0: Pulling fs layer
+2026-12-17T23:12:07.4626025Z ff6463bc29d2: Pulling fs layer
+2026-12-17T23:12:07.5315516Z d94dd4cd97af: Download complete
+2026-12-17T23:12:07.5316218Z a0932dca762d: Download complete
+2026-12-17T23:12:07.6288911Z 02d0212072db: Download complete
+2026-12-17T23:12:07.6368769Z f3dd2a9e4330: Download complete
+2026-12-17T23:12:07.6369254Z 60d0be18b236: Download complete
+2026-12-17T23:12:07.6375714Z 886a9b5d3184: Download complete
+2026-12-17T23:12:07.6376262Z 209fc1c56a06: Download complete
+2026-12-17T23:12:07.6376726Z 627879c19ab0: Download complete
+2026-12-17T23:12:07.6377014Z d590e6023021: Download complete
+2026-12-17T23:12:07.6377282Z c6c6fb95ec0a: Download complete
+2026-12-17T23:12:07.6377537Z 497db5ee62fa: Download complete
+2026-12-17T23:12:07.6377815Z 44136fa355b3: Already exists
+2026-12-17T23:12:07.6378092Z 8c20479714c5: Download complete
+2026-12-17T23:12:07.6378359Z c87510f33767: Download complete
+2026-12-17T23:12:07.6402720Z f9d2401e1e66: Download complete
+2026-12-17T23:12:07.6409942Z 5943ebf4fdd2: Download complete
+2026-12-17T23:12:07.6417575Z 9a52313b847c: Download complete
+2026-12-17T23:12:07.6421408Z f3cfcfc8b9fc: Download complete
+2026-12-17T23:12:07.6427227Z 6c5e0fb6016c: Download complete
+2026-12-17T23:12:07.6430658Z ff6463bc29d2: Download complete
+2026-12-17T23:12:07.6437063Z 74c614fb2c68: Download complete
+2026-12-17T23:12:07.6440318Z b6041f1af929: Download complete
+2026-12-17T23:12:07.6443335Z 4b9196a78e18: Download complete
+2026-12-17T23:12:07.6448594Z cbac69103adf: Download complete
+2026-12-17T23:12:07.6451188Z 878be0eaa50d: Download complete
+2026-12-17T23:12:07.6454120Z ae624c7a721d: Download complete
+2026-12-17T23:12:07.6473361Z bae15939471b: Download complete
+2026-12-17T23:12:07.7296398Z f8e42ef8fefc: Download complete
+2026-12-17T23:12:07.7307577Z 71448b000c2e: Download complete
+2026-12-17T23:12:07.7576960Z 74c614fb2c68: Pull complete
+2026-12-17T23:12:07.9427802Z c87510f33767: Pull complete
+2026-12-17T23:12:07.9560403Z f8e42ef8fefc: Pull complete
+2026-12-17T23:12:13.0293034Z 0009e99ae761: Download complete
+2026-12-17T23:12:23.9486459Z 0009e99ae761: Pull complete
+2026-12-17T23:12:24.0317865Z a0932dca762d: Pull complete
+2026-12-17T23:12:24.0439383Z ff6463bc29d2: Pull complete
+2026-12-17T23:12:24.0444743Z b6041f1af929: Pull complete
+2026-12-17T23:12:24.2346252Z 627879c19ab0: Pull complete
+2026-12-17T23:12:24.2429590Z cbac69103adf: Pull complete
+2026-12-17T23:12:24.2436810Z 878be0eaa50d: Pull complete
+2026-12-17T23:12:24.2443069Z ae624c7a721d: Pull complete
+2026-12-17T23:12:24.3347806Z 497db5ee62fa: Pull complete
+2026-12-17T23:12:24.4327278Z 60d0be18b236: Pull complete
+2026-12-17T23:12:24.6301027Z f3dd2a9e4330: Pull complete
+2026-12-17T23:12:24.7315542Z 886a9b5d3184: Pull complete
+2026-12-17T23:12:24.7332356Z c6c6fb95ec0a: Pull complete
+2026-12-17T23:12:24.7348533Z f9d2401e1e66: Pull complete
+2026-12-17T23:12:24.8291039Z d94dd4cd97af: Pull complete
+2026-12-17T23:12:24.8316947Z 209fc1c56a06: Pull complete
+2026-12-17T23:12:24.9291625Z 02d0212072db: Pull complete
+2026-12-17T23:12:24.9341428Z 6c5e0fb6016c: Pull complete
+2026-12-17T23:12:25.0297170Z d590e6023021: Pull complete
+2026-12-17T23:12:25.2315725Z 5943ebf4fdd2: Pull complete
+2026-12-17T23:12:25.6313338Z 9a52313b847c: Pull complete
+2026-12-17T23:12:26.4326521Z 4b9196a78e18: Pull complete
+2026-12-17T23:12:26.5310754Z 8c20479714c5: Pull complete
+2026-12-17T23:12:26.5314307Z f3cfcfc8b9fc: Pull complete
+2026-12-17T23:12:26.5322513Z bae15939471b: Pull complete
+2026-12-17T23:12:26.8329051Z Digest: sha256:284152f16ba3f38a86092f53e7b9b7a42a32d01ef9f1f23d430413a1af3b22a5
+2026-12-17T23:12:26.8329761Z Status: Downloaded newer image for public.ecr.aws/supabase/postgres:17.12.0.009
+2026-12-17T23:12:26.8332178Z public.ecr.aws/supabase/postgres:17.12.0.009
+2026-12-17T23:12:34.3604608Z Stopping containers...
+2026-12-17T23:12:34.8394267Z failed to start docker container "supabase_db_Teamtastic_Website": Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint supabase_db_Teamtastic_Website (ec5586ca0dfd5b80b9fac561536fdef0ae8275022ec0699f347b8cfd14897c75): failed to bind host port 0.0.0.0:54322/tcp: address already in use
+2026-12-17T23:12:34.8396533Z failed to start containers: 00c37021b70f07e2da835202340b5e920f1d151b549d736774ab4517c3039e67
+2026-12-17T23:12:34.8397185Z Try rerunning the command with --debug to troubleshoot the error.
+2026-12-17T23:12:34.8501331Z ##[error]Process completed with exit code 1.
+2026-12-17T23:12:34.8611365Z Post job cleanup.
+2026-12-17T23:12:34.8614073Z ##[start-action display=Setup Bun;id=__0d8ad882-93b4-492f-baac-f230a363abe4.__oven-sh_setup-bun]
+2026-12-17T23:12:34.8616814Z ##[end-action id=__0d8ad882-93b4-492f-baac-f230a363abe4.__oven-sh_setup-bun;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-17T23:12:34.8670379Z Post job cleanup.
+2026-12-17T23:12:34.9365527Z [command]/usr/bin/git version
+2026-12-17T23:12:34.9398815Z git version 2.56.1
+2026-12-17T23:12:34.9426786Z Temporarily overriding HOME='/home/runner/work/_temp/a74b625b-a8f7-4ea8-8eb0-e35f652f8d44' before making global git config changes
+2026-12-17T23:12:34.9427772Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-17T23:12:34.9431422Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Teamtastic_Website/Teamtastic_Website
+2026-12-17T23:12:34.9461214Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T23:12:34.9514400Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T23:12:34.9749539Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T23:12:34.9769700Z http.https://github.com/.extraheader
+2026-12-17T23:12:34.9777944Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-17T23:12:34.9806324Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T23:12:35.0037439Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T23:12:35.0063802Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T23:12:35.0416996Z Cleaning up orphan processes
+2026-12-17T23:12:35.0780804Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

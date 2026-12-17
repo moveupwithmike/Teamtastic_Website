@@ -15,3 +15,5 @@ Production release `dpl_8BDj4U4kVJKU9YaxHykuqYF5LfA7` is READY and promoted to w
 Stripe remains simulated; enrichment, outbound/prospecting, social publishing, Reddit, ad writes and advertising monitoring remain off. Gameplay, server and host dashboard were untouched. The seven Phase 2 deferrals and five production safety findings remain OPEN.
 
 [Structured release and preservation evidence](verification.json). [Original local tests and tested rollback](../2026-12-17-historical-query-matching/README.md). Earlier local-only evidence is retained as dated history, superseded by this authorized publication. Rollback was tested locally and was not needed live.
+
+Documentation CI initially failed before database tests: the disposable runner could not bind port 54322 (already in use). Original failure logs are retained; this is infrastructure evidence, not a passing test. Fresh required checks must pass before merging the documentation. No application changes or weakened assertions were made.

@@ -165,5 +165,12 @@
     "inactive_foundation": "excluded from Website payload",
     "no_cost_payment_or_fixture_records_created": true
   },
-  "remaining": "Actual approved campaign costs, mappings and positive business ROI remain unverified. Unsupported/functional query keys and historical query-cost keys remain separate."
+  "remaining": "Actual approved campaign costs, mappings and positive business ROI remain unverified. Unsupported/functional query keys and historical query-cost keys remain separate.",
+  "documentation_ci_initial_failure": {
+    "run": 50180638887,
+    "job": 154752288212,
+    "classification": "Infrastructure startup failure before database assertions",
+    "cause": "Disposable CI runner port 54322 already in use; Supabase database could not start",
+    "test_result": "Not passed; original failure retained. Fresh required run pending on this evidence commit."
+  }
 }
