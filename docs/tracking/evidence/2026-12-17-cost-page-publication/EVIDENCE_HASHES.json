@@ -1,0 +1,10 @@
+{
+  "promotion.log.original.gz": "8cc68cb32475c4b7394737de274b041185d28b127c01b7302992b67a521f361b",
+  "exact-release-tests.log": "c2179cab1f48235d1d34abf741a1496dc723f32dbeeaff68eb2858d2026c410a",
+  "exact-release-tests.log.original.gz": "b23fb3b513b8d31a33066a788e2722553fdfb18e6184994e23d4b1871043a00c",
+  "cloud-build.log.original.gz": "648ebb1c3629a0ed3c3dc59fd64b2cbfe6417a15e76820a138c1040f516228b3",
+  "README.md": "5b218d0e52423f24d6e5bd3a011e69565d2f3e2d14e68068830b9642fcc652c9",
+  "promotion.log": "90aad04f3e113dd6afc62415f6fd83915f8d04c4b6e2eda5eaee6ec54b89b28d",
+  "cloud-build.log": "c0b88b694242ba1f1f5da725ec020bef4b4630d32890fac848a5b521eec2dcc3",
+  "verification.json": "fd14584d2c5bfc838b44a6b8e3815134ee61724bfba21475577b4b96b57893f6"
+}
