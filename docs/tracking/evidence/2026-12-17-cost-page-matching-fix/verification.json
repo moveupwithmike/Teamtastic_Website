@@ -1,0 +1,119 @@
+{
+  "scope": "Local Website cost matching repair; stop before publication",
+  "base": "ff679f2",
+  "issue": "ROI-LANDING-ALL",
+  "local_result": "PASS",
+  "production_status": "Not published; live default remains pending authorized release",
+  "changed_runtime_files": [
+    "src/app/office/(private)/roi/page.js",
+    "src/lib/server/office/growth-actions.js",
+    "src/lib/server/office/campaign-cost-page.js"
+  ],
+  "changed_test_files": [
+    "src/lib/server/office/campaign-cost-page.test.js",
+    "src/app/office/(private)/page.test.jsx"
+  ],
+  "file_hashes": {
+    "src/app/office/(private)/roi/page.js": "d78152ac797e6834a25f69ccfdee4399117ab4ce93f456d19577fe4e25926219",
+    "src/lib/server/office/growth-actions.js": "0e0d28cdb96abc9f92a498629091eaf2f433f8e8735fd41a311294acc206c2d5",
+    "src/lib/server/office/campaign-cost-page.js": "eef7c3ffed6b67b4350e92d2acc328c626d5f2b099c008e0c7de8c43d0ede40d",
+    "src/lib/server/office/campaign-cost-page.test.js": "e53bb729b6b5b640d36787c50f3c7814e20ffb652df55e0c0270485e2c647dd6",
+    "src/app/office/(private)/page.test.jsx": "c23fe9e62ad097e36716549737307594f0695122222d84e8ab20b6fcd0aad135"
+  },
+  "behavior": {
+    "explicit_exact_path_required": true,
+    "server_validation": true,
+    "required_browser_field": true,
+    "deduplicated_valid_report_page_suggestions": true,
+    "case_and_trailing_slash_preserved": true,
+    "rejects": [
+      "missing",
+      "all",
+      "wildcard",
+      "full URL",
+      "protocol-relative URL",
+      "query string",
+      "fragment",
+      "whitespace/backslash",
+      "dot-path normalization",
+      "overlong paths"
+    ],
+    "same_key_upsert": "date, source, medium, campaign, landing_page",
+    "legacy_rows": "not rewritten",
+    "multi_page_allocation": "not implemented; separate reviewed scope"
+  },
+  "tests": {
+    "focused": {
+      "passed": 104,
+      "files": 3
+    },
+    "full_website": {
+      "passed": 1586,
+      "files": 143,
+      "new_cases": 36
+    },
+    "normal_types": "PASS",
+    "configured_strict_types": "PASS",
+    "lint": "PASS, zero errors, one existing unrelated img warning",
+    "webpack_build": "PASS",
+    "sql_check": "SELECT-only fictional normalized two-page match; no inserts/updates",
+    "edge_database_suite": "Not rerun: no worker, SQL function, migration, policy, lock or dependency changes"
+  },
+  "fictional_sql": {
+    "page_1": {
+      "path": "/game-show",
+      "cost_cents": 12500,
+      "leads": 5,
+      "revenue": 500,
+      "cpl": 25,
+      "roas": 4
+    },
+    "page_2": {
+      "path": "/pricing",
+      "cost_cents": 2500,
+      "leads": 2,
+      "revenue": 50,
+      "cpl": 12.5,
+      "roas": 2
+    },
+    "total_cost_cents": 15000,
+    "matched_pages": 2,
+    "no_duplication": true,
+    "production_rows_written": 0,
+    "limitation": "Read-only reproduction of unchanged live join expressions with fictional VALUES; not real campaign ROI or a saved production transaction"
+  },
+  "before": {
+    "checked_at": "2026-12-17T20:11:59.832731Z",
+    "cost_rows": 0,
+    "legacy_all_cost_rows": 0
+  },
+  "after": {
+    "checked_at": "2026-12-17T20:13:45.096519Z",
+    "cost_rows": 0,
+    "controls_hash": "9dc29ea16ece6787066b64d03bcb4573",
+    "incident_hash": "521e81843a00e6898a7009debb8a28d2",
+    "linked_task_hash": "308e84f28920f143b0a78335ec4c87e7",
+    "roi_function_hash": "23dd5e0dfaba81314718515b1a81b526"
+  },
+  "restrictions": {
+    "production_writes": 0,
+    "provider_calls": 0,
+    "push_merge_deploy": false,
+    "guard_crons": "unchanged",
+    "stripe": "simulated",
+    "enrichment_outbound_social_reddit_ads_monitor": "off",
+    "game_server_host_named_prospects_tasks": "unchanged",
+    "phase2_deferrals": 7,
+    "production_safety_findings_open": 5
+  },
+  "warnings": [
+    "Existing distribution page img lint warning",
+    "Node DEP0205 module.register deprecation",
+    "Experimental localStorage warning in full tests"
+  ],
+  "disposition": {
+    "local_fix": "PASS",
+    "live_fix": "pending publication/verification",
+    "actual_cost_attribution": "Partial; actual campaign mapping, dated costs and outcomes still missing"
+  }
+}

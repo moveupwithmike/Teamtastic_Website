@@ -41,6 +41,8 @@ docs/
 
 - [Read-only campaign, budget and attribution review](tracking/evidence/2026-12-17-campaign-budget-attribution-review/README.md) — missing actual tracking/cost setup; confirmed unresolved all-page default mismatch; no source/production change.
 
+- [Tested local landing-page cost matching fix](tracking/evidence/2026-12-17-cost-page-matching-fix/README.md) — required exact path and server validation, 1,586 Website tests/types/lint/build PASS; publication withheld.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |

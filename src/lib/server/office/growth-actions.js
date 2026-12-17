@@ -7,6 +7,7 @@ import { requireOfficeUser } from "@/lib/server/office-auth";
 import * as growthExperiments from "@/lib/server/office/growth-experiments";
 import * as marketingRecommendations from "@/lib/server/office/marketing-recommendations";
 import { audit, clean, money } from "./shared";
+import { campaignCostPage } from "./campaign-cost-page";
 
 export async function refreshGrowthBrief() {
   const user = await requireOfficeUser();
@@ -20,9 +21,10 @@ export async function saveCampaignAdSpend(formData) {
   const spendDate=clean(formData.get("spend_date"),10),source=clean(formData.get("utm_source"),100).toLowerCase();
   const medium=clean(formData.get("utm_medium"),100).toLowerCase()||"paid";
   const campaign=clean(formData.get("utm_campaign"),200).toLowerCase()||"unattributed";
-  const landingPage=clean(formData.get("landing_page"),500)||"all";
+  const landingPage=campaignCostPage(formData.get("landing_page"));
   const amount=money(formData.get("amount"));
   if(!/^\d{4}-\d{2}-\d{2}$/.test(spendDate)||!source||amount===null)redirect("/office/roi?error=invalid_spend");
+  if(!landingPage)redirect("/office/roi?error=invalid_landing_page");
   const db=getSupabaseAdmin();
   const {data:normalized}=await db.rpc("normalize_campaign_value",{p_kind:"source",p_value:source});
   const {data:normalizedMedium}=await db.rpc("normalize_campaign_value",{p_kind:"medium",p_value:medium});
