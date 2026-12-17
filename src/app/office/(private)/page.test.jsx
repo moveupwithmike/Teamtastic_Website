@@ -160,3 +160,21 @@ it.each([
 ])("explains completion outcome %s without implying outreach approval",async(success,message)=>{
  const html=renderToStaticMarkup(await WorkPage({searchParams:Promise.resolve({success})}));expect(html).toContain(message);expect(html).not.toContain('>Saved.</p>');
 });
+
+it('requires an explicit exact cost page and explains replacement scope',async()=>{
+ const html=renderToStaticMarkup(await Roi(params));
+ const field=html.match(/<input[^>]*name="landing_page"[^>]*>/)?.[0];
+ expect(field).toBeDefined();expect(field).toContain('required');expect(field).toContain('list="cost-landing-pages"');expect(field).not.toContain('value="all"');
+ expect(html).toContain('Campaign-wide costs need a reviewed allocation');expect(html).toContain('source, medium, campaign and exact page');
+});
+it('explains invalid landing-page saves instead of displaying a generic success',async()=>{
+ const html=renderToStaticMarkup(await Roi({searchParams:Promise.resolve({error:'invalid_landing_page'})}));
+ expect(html).toContain('role="alert"');expect(html).toContain('Enter an exact landing-page path');expect(html).not.toContain('Advertising cost saved');
+});
+it('offers only exact paths from healthy report rows without suggesting the old all default',async()=>{
+ const summary={visitors:1,leads:1,qualified_leads:0,discovery_calls:0,proposals_sent:0,deposits:0,revenue:0,spend_cents:0};
+ const db=officeDb({rpc:{get_lead_source_roi:{data:{summary,campaigns:[{landing_page:'/game-show'},{landing_page:'/game-show'},{landing_page:'all'},{landing_page:'https://example.invalid/a'},{landing_page:'/Case-Sensitive/'}]},error:null}}});
+ getOfficeDb.mockResolvedValue({db});const html=renderToStaticMarkup(await Roi(params));
+ const options=html.match(/<datalist id="cost-landing-pages">(.*?)<\/datalist>/)?.[1];
+ expect(options).toContain('value="/game-show"');expect(options).toContain('value="/Case-Sensitive/"');expect(options.match(/value="\/game-show"/g)).toHaveLength(1);expect(options).not.toContain('value="all"');expect(options).not.toContain('example.invalid');
+});

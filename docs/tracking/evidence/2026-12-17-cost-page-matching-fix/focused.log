@@ -1,0 +1,10 @@
+
+ RUN  v4.1.12 /Users/moveupwithmike/.codex/worktrees/reporting-gmail-recovery-20261217/Teamtastic_Website
+
+(node:73289) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  3 passed (3)
+      Tests  104 passed (104)
+   Start at  15:11:26
+   Duration  1.94s (transform 228ms, setup 461ms, import 269ms, tests 1.60s, environment 0ms)

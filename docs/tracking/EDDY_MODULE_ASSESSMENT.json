@@ -37,7 +37,7 @@
     "latest_preview_routing_fix": "December13 PR51 published/live verified at cf09d278. Preview-leading Alina/Ngoc introductions and personalization alternatives use correct saved identity and approved wording; no missing-email fallback or action confirmation. All3 records/companies/tasks/config unchanged; tasks open, zero messages/drafts, enrichment requests4 unchanged.1153 tests and all PR/main checks pass. Owner acceptance remains pending.",
     "latest_first_contact_guidance": "December13 PR55 merged/live593b490. Exact five owner-approved central entries installed, existing27 voice entries unchanged. Alina136/Ngoc101word introductions and114word personalization alternatives verified live with founder signature, no actions/saving/sending. All3 contacts/companies/tasks/config unchanged; tasks open and zero new messages/drafts/enrichment. Separate campaign/response/nurture copy remains outside this wording release; see inventory.",
     "latest_first_contact_v2": "December13 PR58 published/live aa50e631; all PR/main checks pass. Owner approved four bodies and exact25 V2 entries; only5 V1 entries retired, other27 unchanged. All four Chrome previews exactly match approved subjects/body/signature at128/142/128/132words; subject retained on alternative, unknown subject held. All records/tasks/operating config unchanged, tasks open, no messages/saved outreach/enrichment added. Persistent live assignment/response analytics and separate campaign composers remain outside this release.",
-    "latest_scoped_review": "December 17 Google-only worker published; exactly one import succeeded and saved fresh exact-account seven-day empty activity report at 19:44:51 UTC. Google report failure resolved for this read. Overall M19/M20 Partial: costs/mappings/positive attribution unverified. Guard/Gmail incident/task and other provider snapshots unchanged."
+    "latest_scoped_review": "December 17 cost matching repair: exact required page, server validation, path suggestions and duplicate-safe replacement verified locally. 1,586 Website tests/types/lint/Webpack PASS. Not published; actual attribution and live fix remain pending. M20 Partial; guard/Gmail incident/task unchanged."
   },
   "modules": [
     {
@@ -344,10 +344,10 @@
       "name": "Advertising and spending controls",
       "plain_english": "Applies approval and spending limits to advertising activity.",
       "status": "Partial",
-      "current_findings": "Published Google-only reporting worker version 32 (same runtime verified in version 31). Exactly one Google-only import succeeded and saved current exact-account report at 19:44:51 UTC; no activity rows. Other provider snapshots and controls unchanged. Campaign/budget mappings and live positive-spend protection remain unverified; writes/monitor off.",
+      "current_findings": "Verified Google-only import remains successful and empty for seven-day activity. Fresh exact-account UI review shows empty shared-budget table; individual campaign budgets and IDs remain unverified. No advertising mappings exist. Shared-budget emptiness is not proof of no individual budgets or lifetime spend. Writes/monitor stay off.",
       "operating_state": "Ad writes/monitor OFF; selected-account read verified",
       "readiness": "Google and supported single-ad-set Meta safeguards tested and published; live mapped-campaign protection unverified, all writes/monitor Off.",
-      "next_action": "Identify intended existing campaign/budget and approved tracking dimensions; review actual historical costs read-only. No ad activation, write or monitoring authorization.",
+      "next_action": "Owner identifies intended existing campaign/account or confirms none. Read its budget ID/layout, amount, currency/time zone and sharing/reference count without activation. Budget caps must not be recorded as actual spend.",
       "readiness_review_date": "2026-11-27",
       "live_provider_evidence": "docs/tracking/evidence/2026-11-23-advertising-scheduler/verification.json",
       "readiness_class": "Partial",
@@ -364,17 +364,18 @@
       "post_reactivation_diagnostic_evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation-diagnostic/README.md",
       "campaign_cost_review_evidence": "docs/tracking/evidence/2026-12-17-google-ads-campaign-report/README.md",
       "google_only_import_repair_evidence": "docs/tracking/evidence/2026-12-17-google-only-report-import/README.md",
-      "google_only_publication_evidence": "docs/tracking/evidence/2026-12-17-google-only-import-publication/README.md"
+      "google_only_publication_evidence": "docs/tracking/evidence/2026-12-17-google-only-import-publication/README.md",
+      "campaign_budget_review_evidence": "docs/tracking/evidence/2026-12-17-campaign-budget-attribution-review/README.md"
     },
     {
       "id": "M20",
       "name": "Marketing costs and return",
       "plain_english": "Combines campaign activity, costs and revenue to show what marketing produces.",
       "status": "Partial",
-      "current_findings": "Fresh Google-only import PASS: HTTP 200, account 6851409318, seven-day window, saved error cleared at 19:44:51 UTC. Empty campaign activity with explicit bounded coverage; other provider snapshots unchanged. Both manual cost ledgers and campaign mappings remain empty. Positive actual cost/outcome attribution remains unverified, so overall status stays Partial.",
+      "current_findings": "Landing-page default mismatch fixed/tested locally: explicit required exact path and server validation reject all/URLs/query strings; valid page identity and duplicate-safe upsert preserved. 1,586 Website tests, normal/strict types, lint and Webpack build pass. Not published: live old default still pending release. Google import works, but real costs, campaign mappings and positive attribution remain absent/unverified.",
       "readiness_class": "Partial",
       "operating_state": "Reporting/calculations live",
-      "next_action": "Obtain owner-selected campaign/budget and matching UTM/landing-page details; reconcile actual dated costs under separately authorized data-entry scope, then verify cost per lead and return. Do not treat empty results as actual zero acquisition cost.",
+      "next_action": "Review/approve the five-file Website cost-page repair before publication; then verify guidance and rejected invalid paths live without fictional production cost entry. Actual cost reconciliation requires approved campaign/UTM/page mapping and dated cost data. No multi-page allocation or ad activation included.",
       "assessment_as_of": "2026-12-17",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
@@ -388,7 +389,9 @@
       "post_reactivation_diagnostic_evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation-diagnostic/README.md",
       "campaign_cost_review_evidence": "docs/tracking/evidence/2026-12-17-google-ads-campaign-report/README.md",
       "google_only_import_repair_evidence": "docs/tracking/evidence/2026-12-17-google-only-report-import/README.md",
-      "google_only_publication_evidence": "docs/tracking/evidence/2026-12-17-google-only-import-publication/README.md"
+      "google_only_publication_evidence": "docs/tracking/evidence/2026-12-17-google-only-import-publication/README.md",
+      "campaign_budget_review_evidence": "docs/tracking/evidence/2026-12-17-campaign-budget-attribution-review/README.md",
+      "cost_page_matching_fix_evidence": "docs/tracking/evidence/2026-12-17-cost-page-matching-fix/README.md"
     },
     {
       "id": "M21",
@@ -12611,5 +12614,23 @@
     "saved_report_at": "2026-12-17T19:44:51.670Z",
     "actual_positive_attribution": "unverified",
     "gmail_incident_task_controls": "unchanged"
+  },
+  "campaign_budget_attribution_review_2026_12_17": {
+    "evidence": "docs/tracking/evidence/2026-12-17-campaign-budget-attribution-review/README.md",
+    "scope": "read-only",
+    "confirmed_issue": "ROI-LANDING-ALL \u2014 OPEN",
+    "shared_budget_ui": "empty, not individual-budget inventory",
+    "actual_positive_attribution": "unverified",
+    "publication": "local only",
+    "gmail_incident_task_controls": "unchanged"
+  },
+  "cost_page_matching_fix_2026_12_17": {
+    "evidence": "docs/tracking/evidence/2026-12-17-cost-page-matching-fix/README.md",
+    "local_result": "PASS",
+    "live_status": "pending publication",
+    "issue": "ROI-LANDING-ALL fixed locally only",
+    "source_files": 5,
+    "production_writes": 0,
+    "publication": "withheld for owner review"
   }
 }
