@@ -1,0 +1,25 @@
+{
+  "owner_reported_reactivation": true,
+  "account_name": "Teamtastic",
+  "customer_id": "685-140-9318",
+  "ui_status_text": "Your account is active.",
+  "account_identity_confirmed_in_profile_popup": true,
+  "prior_browser_security_gate_no_longer_blocks_this_session": true,
+  "security_settings_not_inspected_or_changed": true,
+  "billing_banner": "Balance exhausted or nearly exhausted",
+  "billing_banner_not_proven_reporting_blocker": true,
+  "new_api_diagnostics": 0,
+  "database_readback": {
+    "checked_at": "2026-12-17T19:09:44.717368+00:00",
+    "controls_hash": "9dc29ea16ece6787066b64d03bcb4573",
+    "incident_hash": "521e81843a00e6898a7009debb8a28d2",
+    "incident_status": "open",
+    "linked_task_hash": "308e84f28920f143b0a78335ec4c87e7",
+    "latest_ads_snapshot": {
+      "error": "google_ads_search_403",
+      "fetched_at": "2026-12-17T12:05:04.009+00:00",
+      "snapshot_date": "2026-12-17"
+    },
+    "new_provider_receipts_since_release_baseline": 1
+  }
+}

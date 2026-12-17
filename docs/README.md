@@ -29,6 +29,8 @@ docs/
 
 - [Google Ads account-status review](tracking/evidence/2026-12-17-google-ads-account-status/README.md) — exact cancellation notice, separate two-step gate, unchanged restrictions; local read-only assessment.
 
+- [Google Ads owner-reactivation readback](tracking/evidence/2026-12-17-google-ads-reactivation/README.md) — exact account active in UI; API/report retest pending, no extra diagnostic or writes.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |

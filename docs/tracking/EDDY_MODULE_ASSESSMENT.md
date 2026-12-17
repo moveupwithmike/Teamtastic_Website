@@ -1,3 +1,11 @@
+## Google Ads reactivation — December 17, 2026 (local update)
+
+**Owner reactivation verified:** Google Ads shows **Teamtastic 685-140-9318 — active**. The old cancellation/CUSTOMER_NOT_ENABLED evidence predates reactivation. The account page is accessible again.
+
+M19/M20 remain Partial because a post-reactivation API/report result has not been checked. Latest saved report is the earlier 12:05 UTC failure. No new diagnostic/audit receipt was permitted or created. [Readback and next verification step](evidence/2026-12-17-google-ads-reactivation/README.md). Guard/restricted controls, Gmail incident and linked task remain unchanged. No account, billing, campaign, security or runtime change by the agent; nothing published.
+
+---
+
 ## Google Ads account-status review — December 17, 2026 (local update)
 
 **Blocker identified from account-specific evidence:** Google's December 7 notice says Teamtastic **685-140-9318 was canceled**. This fits daily 403 errors starting December 8 and the recent CUSTOMER_NOT_ENABLED response; OAuth/scope had passed. Who canceled it and why are not established.
