@@ -11,7 +11,7 @@
     "typecheck:strict": "next typegen && tsc --project tsconfig.strict.json --noEmit",
     "typecheck:edge": "deno check --no-lock --node-modules-dir=none supabase/functions/*/index.ts",
     "test": "vitest run",
-    "test:edge": "deno test --allow-env --allow-read=supabase/functions supabase/tests/*-test.ts",
+    "test:edge": "deno test --config=supabase/tests/deno.json --frozen --allow-env --allow-read=supabase/functions supabase/tests/*-test.ts",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "audit": "npm audit --audit-level=high",

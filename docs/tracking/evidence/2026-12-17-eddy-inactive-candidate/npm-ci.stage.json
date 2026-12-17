@@ -1,0 +1,24 @@
+{
+  "stage": "npm-ci",
+  "command": [
+    "node",
+    "/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js",
+    "ci",
+    "--prefer-offline",
+    "--no-audit",
+    "--fund=false"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 5.83,
+  "resourcesBefore": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 4193 \nPages purgeable: 2 \nPages purged: 242015530 \n\nSwap I/O:\nSwapins: 797148860 \nSwapouts: 810441697 \n\nPage Q counts:\nPages active: 211114 \nPages inactive: 209911 \nPages speculative: 408 \nPages throttled: 0 \nPages wired down: 213810 \n\nCompressor Stats:\nPages used by compressor: 372079 \nPages decompressed: 9501901451 \nPages compressed: 9750860490 \n\nFile I/O:\nPageins: 138138708 \nPageouts: 4044525 \n\nSystem-wide memory free percentage: 41%\n",
+    "swap": "vm.swapusage: total = 19456.00M  used = 18043.00M  free = 1413.00M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    37Gi    91%    3.3M  393M    1%   /System/Volumes/Data\n"
+  },
+  "resourcesAfter": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 66387 \nPages purgeable: 18 \nPages purged: 242023400 \n\nSwap I/O:\nSwapins: 797150292 \nSwapouts: 810444621 \n\nPage Q counts:\nPages active: 130584 \nPages inactive: 141879 \nPages speculative: 13270 \nPages throttled: 0 \nPages wired down: 210774 \n\nCompressor Stats:\nPages used by compressor: 448420 \nPages decompressed: 9502149964 \nPages compressed: 9751294077 \n\nFile I/O:\nPageins: 138152195 \nPageouts: 4045095 \n\nSystem-wide memory free percentage: 34%\n",
+    "swap": "vm.swapusage: total = 19456.00M  used = 18080.69M  free = 1375.31M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    37Gi    91%    3.4M  386M    1%   /System/Volumes/Data\n"
+  },
+  "environment": "Node24.24.0; no environment credential files copied; optional evidence-output flags unset; telemetry off"
+}

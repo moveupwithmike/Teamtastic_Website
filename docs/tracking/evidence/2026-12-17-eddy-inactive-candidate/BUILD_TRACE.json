@@ -1,0 +1,6 @@
+{
+  "traceFilesScanned": 116,
+  "newPassiveModuleReferences": [],
+  "productionImportEdges": [],
+  "note": "Static source graph plus available build traces; no production browser or server connection."
+}

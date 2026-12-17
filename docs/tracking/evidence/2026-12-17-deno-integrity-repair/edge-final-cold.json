@@ -1,0 +1,25 @@
+{
+  "command": [
+    "node",
+    "/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js",
+    "run",
+    "test:edge"
+  ],
+  "exitCode": 0,
+  "seconds": 4.19,
+  "DENO_DIR": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/eddy-deno-repaired-6h88k_5_",
+  "lockBefore": "fb55f195bf08c11e7b80bd852d5e2301a42046e55a7d34997b954297c217550a",
+  "lockAfter": "fb55f195bf08c11e7b80bd852d5e2301a42046e55a7d34997b954297c217550a",
+  "lockUnchanged": true,
+  "resourcesBefore": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 3204 \nPages purgeable: 0 \nPages purged: 247620634 \n\nSwap I/O:\nSwapins: 800204580 \nSwapouts: 813547589 \n\nPage Q counts:\nPages active: 159643 \nPages inactive: 144988 \nPages speculative: 13794 \nPages throttled: 0 \nPages wired down: 214675 \n\nCompressor Stats:\nPages used by compressor: 474714 \nPages decompressed: 9650817745 \nPages compressed: 9902788243 \n\nFile I/O:\nPageins: 140133711 \nPageouts: 4113467 \n\nSystem-wide memory free percentage: 31%\n",
+    "swap": "vm.swapusage: total = 19456.00M  used = 18396.06M  free = 1059.94M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   367Gi    36Gi    91%    3.4M  382M    1%   /System/Volumes/Data\n"
+  },
+  "resourcesAfter": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 26961 \nPages purgeable: 186 \nPages purged: 247628698 \n\nSwap I/O:\nSwapins: 800206260 \nSwapouts: 813566497 \n\nPage Q counts:\nPages active: 150893 \nPages inactive: 143998 \nPages speculative: 14895 \nPages throttled: 0 \nPages wired down: 210826 \n\nCompressor Stats:\nPages used by compressor: 464030 \nPages decompressed: 9651073519 \nPages compressed: 9903074153 \n\nFile I/O:\nPageins: 140142850 \nPageouts: 4113493 \n\nSystem-wide memory free percentage: 33%\n",
+    "swap": "vm.swapusage: total = 19456.00M  used = 18667.50M  free = 788.50M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   367Gi    36Gi    91%    3.4M  381M    1%   /System/Volumes/Data\n"
+  },
+  "runtimeProviderNetworkNotGranted": true
+}

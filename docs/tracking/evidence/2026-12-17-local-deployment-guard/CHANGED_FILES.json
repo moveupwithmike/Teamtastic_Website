@@ -1,0 +1,70 @@
+{
+  "baseline": "c29e63b1603c36d0e6b28ce212b27191279e551e",
+  "files": [
+    {
+      "path": "docs/tracking/EDDY_MODULE_ASSESSMENT.json",
+      "sha256": "6d2ca30478ef44dcf83d0d086e3d0e29cb37f3ba8b8793b2d9ac6868b410a207"
+    },
+    {
+      "path": "docs/tracking/EDDY_MODULE_ASSESSMENT.md",
+      "sha256": "18504895f003ed3afbbe04715e046b4f578ca1d346618c3df975d18c4f87c2fd"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-local-deployment-guard/CONFIG_VERIFICATION.json",
+      "sha256": "f91c217d545a2b9f2f9bdcc29ac31b6d0710aa6a4a33821b59b89da552405e85"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-local-deployment-guard/FULL_SCHEMA_COMPILATION.json",
+      "sha256": "c127d474bd8854046f8ac235aa796c2ea833c3aacbece4f5050bb4264f89989b"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-local-deployment-guard/INTEGRITY.json",
+      "sha256": "37311bc4e235c37e9709fa6d0112e6401c91ebd0449f35b30379899333fe8de9"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-local-deployment-guard/README.md",
+      "sha256": "8c59533d43b02d04a442a7d57895e1903782477695688c29efb00909f5585b1b"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-local-deployment-guard/SCHEMA_SOURCE.json",
+      "sha256": "547f3580211e318712c7a35df234645926a238ae43ab284ef756c4e99a53d704"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-local-deployment-guard/VALIDATOR_RECOVERY.json",
+      "sha256": "d55aadf6b73bed5ec122bf2676c9da5f448ec8c18c0ab09cd81b10770366d711"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-local-deployment-guard/applicable.schema.json",
+      "sha256": "1439aa8addd453e4b31f4a5de21864732d1728d220ca3a4ef9c1b8625c0a143f"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-local-deployment-guard/cron-guard.log",
+      "sha256": "7bfbdb37cbadb251581f6305463d4e45c357ce71f472e4ba967ca7d7b4201ed9"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-local-deployment-guard/cron-guard.stage.json",
+      "sha256": "b613443ac6338946e4b6331c726bda0c7b07bd781dd9f0e1af9bef68777b9003"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-local-deployment-guard/cron-tests.json",
+      "sha256": "1ff8400f247c48604f645b63e40fe71eeaeb63001d5e52cd3eed349dc47eaa64"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-local-deployment-guard/vercel.before.json",
+      "sha256": "b5c90dbd6f38e73878570eca53e3fa09743296c68b590be0d817e7f365f1d2d6"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-local-deployment-guard/vercel.schema.json",
+      "sha256": "60eca67d762358c3512e2682fbf51f0b37c6100e8cc994f0277a79830a3eda47"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-local-deployment-guard/verify-config.cjs",
+      "sha256": "a928b4bd3d8d6039e2bc6d271f3e29460035d259b1807adcfc6c472c615355db"
+    },
+    {
+      "path": "vercel.json",
+      "sha256": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c"
+    }
+  ],
+  "note": "Self manifest excluded; Git supplies complete tree integrity."
+}

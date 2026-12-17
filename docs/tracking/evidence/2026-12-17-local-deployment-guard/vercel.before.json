@@ -1,0 +1,16 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/social-morning",
+      "schedule": "10 12,13 * * *"
+    },
+    {
+      "path": "/api/cron/autopilot",
+      "schedule": "10 11,12 * * *"
+    },
+    {
+      "path": "/api/cron/search-console",
+      "schedule": "0 12 * * *"
+    }
+  ]
+}

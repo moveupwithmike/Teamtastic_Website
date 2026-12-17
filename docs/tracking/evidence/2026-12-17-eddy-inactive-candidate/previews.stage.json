@@ -1,0 +1,29 @@
+{
+  "stage": "previews",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "src/lib/server/office/eddie-email-preview.test.js",
+    "src/lib/server/office/eddie-fictional-acceptance.test.js",
+    "src/lib/server/office/eddie.test.js",
+    "src/lib/server/office/first-contact-preview.test.js",
+    "src/app/api/office/eddie",
+    "--maxWorkers=2",
+    "--reporter=json",
+    "--outputFile=docs/tracking/evidence/2026-12-17-eddy-inactive-candidate/previews.json"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 1.96,
+  "resourcesBefore": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 4679 \nPages purgeable: 74 \nPages purged: 241461578 \n\nSwap I/O:\nSwapins: 796845250 \nSwapouts: 810117117 \n\nPage Q counts:\nPages active: 160137 \nPages inactive: 156809 \nPages speculative: 2134 \nPages throttled: 0 \nPages wired down: 220277 \n\nCompressor Stats:\nPages used by compressor: 467588 \nPages decompressed: 9486321720 \nPages compressed: 9734865684 \n\nFile I/O:\nPageins: 137930579 \nPageouts: 4041598 \n\nSystem-wide memory free percentage: 31%\n",
+    "swap": "vm.swapusage: total = 18432.00M  used = 17720.50M  free = 711.50M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    39Gi    91%    3.3M  405M    1%   /System/Volumes/Data\n"
+  },
+  "resourcesAfter": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 24066 \nPages purgeable: 3133 \nPages purged: 241477587 \n\nSwap I/O:\nSwapins: 796845650 \nSwapouts: 810135061 \n\nPage Q counts:\nPages active: 153743 \nPages inactive: 154922 \nPages speculative: 2281 \nPages throttled: 0 \nPages wired down: 217019 \n\nCompressor Stats:\nPages used by compressor: 459446 \nPages decompressed: 9486421670 \nPages compressed: 9734985240 \n\nFile I/O:\nPageins: 137936153 \nPageouts: 4041621 \n\nSystem-wide memory free percentage: 33%\n",
+    "swap": "vm.swapusage: total = 18432.00M  used = 18000.88M  free = 431.12M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    39Gi    91%    3.3M  405M    1%   /System/Volumes/Data\n"
+  },
+  "environment": "Node24.24.0; no environment credential files copied; optional evidence-output flags unset; telemetry off"
+}

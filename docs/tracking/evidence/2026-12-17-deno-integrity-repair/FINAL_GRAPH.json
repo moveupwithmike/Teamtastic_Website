@@ -1,0 +1,22 @@
+{
+  "command": [
+    "deno",
+    "info",
+    "--config=supabase/tests/deno.json",
+    "--frozen",
+    "--json",
+    "supabase/tests/email-certification-test.ts"
+  ],
+  "moduleCount": 70,
+  "resolvedTslibModules": [
+    {
+      "kind": "npm",
+      "specifier": "npm:/tslib@2.8.1",
+      "npmPackage": "tslib@2.8.1"
+    }
+  ],
+  "failedCDNModulePresent": false,
+  "canonicalIntegrityMatchesVerifiedTarball": true,
+  "rootLockUnchanged": true,
+  "testLockSha256": "fb55f195bf08c11e7b80bd852d5e2301a42046e55a7d34997b954297c217550a"
+}

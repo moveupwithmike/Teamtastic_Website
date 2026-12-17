@@ -1,0 +1,9 @@
+{
+  "sourceCommit": "236c63939b0dd1ba1ff8c7aaa38ca47452df1410",
+  "sourcePath": "src/lib/server/draft-preview/service.test.js",
+  "excludedDeclarations": 3,
+  "excludedExpandedCases": 6,
+  "originalRetainedOnBranch": "codex/no-reply-voice-20261213",
+  "revisionAssertion": "Calls the same passive service directly; no assertion removed.",
+  "fixtureSplit": "Only previewFixture exported; unused local Office adapter retained on source branch."
+}

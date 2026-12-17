@@ -1,0 +1,47 @@
+{
+  "note": "Readable terminal-log whitespace only normalized; exact originals, including failed diagnostic probe, retained losslessly.",
+  "archives": [
+    {
+      "readable": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/tampered-integrity.log",
+      "originalArchive": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/tampered-integrity.log.original.gz",
+      "originalSha256": "d90b237ce113e872364b254e99af680cd9049e9853c0c2d25e21a10a70402b71",
+      "archiveSha256": "dd41190c5e1a20fd2d479c26a24fb813c30681fbdc1dead3266f2d408541a8c5"
+    },
+    {
+      "readable": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/resolve-canonical.log",
+      "originalArchive": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/resolve-canonical.log.original.gz",
+      "originalSha256": "164ef8cc4db6c0937d20dce9390d46d03ff936d8455897e9e12a1e8ae66fcdeb",
+      "archiveSha256": "627d849b3028dce1ee7fd47ae5e49f8f0884821134e080701c368ee92b1397d2"
+    },
+    {
+      "readable": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/edge-final-cold.log",
+      "originalArchive": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/edge-final-cold.log.original.gz",
+      "originalSha256": "3155af807597d5de91331826c97ff8e0e6df67fd1e655a4aa0b8d58a4d09d3ec",
+      "archiveSha256": "0defb3e67b32386d52ca935ccd8bd869be1b4ffcc4fdf5f4c49f42bf62a9d361"
+    },
+    {
+      "readable": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/before-cold.log",
+      "originalArchive": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/before-cold.log.original.gz",
+      "originalSha256": "f54fb4f55d97ce800ee3916a5e09366d5c4981c2d33842ecd19c115da6df4edb",
+      "archiveSha256": "7ef513ef5816ae0fe027e8bc98ec6b72dba22502c337d0e5b48334eea9a358bb"
+    },
+    {
+      "readable": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/edge-cold.log",
+      "originalArchive": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/edge-cold.log.original.gz",
+      "originalSha256": "9fd39acdf41877470b886e77c5b53077000be070d518a93bddca9e36f0b05cb6",
+      "archiveSha256": "59ad0b56a38e0d8113c0421595e269dc078b6d8c66ae9fe956d8e34055b86f26"
+    },
+    {
+      "readable": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/edge-final-cached.log",
+      "originalArchive": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/edge-final-cached.log.original.gz",
+      "originalSha256": "6fa7463b4bd29083c373926c5dbbbcca99751bac048b21ff0b339a44b28144cf",
+      "archiveSha256": "e9263ca2052d220c6d9e81ca614e85853778b0a55c7f34bd3e4ae519ca9edf78"
+    },
+    {
+      "readable": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/frozen-missing-run1.log",
+      "originalArchive": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/frozen-missing-run1.log.original.gz",
+      "originalSha256": "d19645328db175fb29258cf89d28d576a9a4b41f945739d90da1dfb21939f9e4",
+      "archiveSha256": "91bf6e1f58456bbef2b7389aaad27dcdf83f2500bd2d4dc464bebab97971cc3a"
+    }
+  ]
+}

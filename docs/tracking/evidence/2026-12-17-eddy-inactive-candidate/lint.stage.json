@@ -1,0 +1,21 @@
+{
+  "stage": "lint",
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "."
+  ],
+  "exitCode": 1,
+  "elapsedSeconds": 10.25,
+  "resourcesBefore": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 4277 \nPages purgeable: 0 \nPages purged: 241723106 \n\nSwap I/O:\nSwapins: 796887374 \nSwapouts: 810161197 \n\nPage Q counts:\nPages active: 165402 \nPages inactive: 163256 \nPages speculative: 1477 \nPages throttled: 0 \nPages wired down: 223023 \n\nCompressor Stats:\nPages used by compressor: 453833 \nPages decompressed: 9491177082 \nPages compressed: 9739841839 \n\nFile I/O:\nPageins: 138005043 \nPageouts: 4042683 \n\nSystem-wide memory free percentage: 32%\n",
+    "swap": "vm.swapusage: total = 18432.00M  used = 17745.25M  free = 686.75M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    39Gi    91%    3.3M  404M    1%   /System/Volumes/Data\n"
+  },
+  "resourcesAfter": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 48859 \nPages purgeable: 2 \nPages purged: 241744918 \n\nSwap I/O:\nSwapins: 796889336 \nSwapouts: 810186997 \n\nPage Q counts:\nPages active: 138048 \nPages inactive: 149067 \nPages speculative: 4724 \nPages throttled: 0 \nPages wired down: 213899 \n\nCompressor Stats:\nPages used by compressor: 456573 \nPages decompressed: 9491867617 \nPages compressed: 9740618720 \n\nFile I/O:\nPageins: 138013449 \nPageouts: 4042756 \n\nSystem-wide memory free percentage: 33%\n",
+    "swap": "vm.swapusage: total = 18432.00M  used = 18140.38M  free = 291.62M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    39Gi    91%    3.3M  404M    1%   /System/Volumes/Data\n"
+  },
+  "environment": "Node24.24.0; no environment credential files copied; optional evidence-output flags unset; telemetry off"
+}

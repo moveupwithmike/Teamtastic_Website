@@ -1,0 +1,27 @@
+{
+  "stage": "focused",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "src/lib/server/conversation-context",
+    "src/lib/server/draft-policy",
+    "src/lib/server/draft-preview",
+    "--maxWorkers=2",
+    "--reporter=json",
+    "--outputFile=docs/tracking/evidence/2026-12-17-eddy-inactive-candidate/focused.json"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 1.57,
+  "resourcesBefore": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 3847 \nPages purgeable: 0 \nPages purged: 241355566 \n\nSwap I/O:\nSwapins: 796802454 \nSwapouts: 810068949 \n\nPage Q counts:\nPages active: 160300 \nPages inactive: 148311 \nPages speculative: 11093 \nPages throttled: 0 \nPages wired down: 224466 \n\nCompressor Stats:\nPages used by compressor: 462451 \nPages decompressed: 9484350550 \nPages compressed: 9732853283 \n\nFile I/O:\nPageins: 137896541 \nPageouts: 4040867 \n\nSystem-wide memory free percentage: 31%\n",
+    "swap": "vm.swapusage: total = 18432.00M  used = 17647.94M  free = 784.06M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    39Gi    91%    3.3M  404M    1%   /System/Volumes/Data\n"
+  },
+  "resourcesAfter": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 11469 \nPages purgeable: 26 \nPages purged: 241365983 \n\nSwap I/O:\nSwapins: 796802538 \nSwapouts: 810068949 \n\nPage Q counts:\nPages active: 167657 \nPages inactive: 156032 \nPages speculative: 11206 \nPages throttled: 0 \nPages wired down: 203607 \n\nCompressor Stats:\nPages used by compressor: 461467 \nPages decompressed: 9484419945 \nPages compressed: 9732921213 \n\nFile I/O:\nPageins: 137902576 \nPageouts: 4040903 \n\nSystem-wide memory free percentage: 34%\n",
+    "swap": "vm.swapusage: total = 18432.00M  used = 17639.94M  free = 792.06M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    39Gi    91%    3.3M  404M    1%   /System/Volumes/Data\n"
+  },
+  "environment": "Node24.24.0; no environment credential files copied; optional evidence-output flags unset; telemetry off"
+}

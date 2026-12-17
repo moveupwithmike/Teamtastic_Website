@@ -1,0 +1,26 @@
+{
+  "stage": "cron-guard",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "src/app/api/cron",
+    "src/lib/server/office/cron-windows.test.js",
+    "--maxWorkers=2",
+    "--reporter=json",
+    "--outputFile=docs/tracking/evidence/2026-12-17-local-deployment-guard/cron-tests.json"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 0.9,
+  "resourcesBefore": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 5161 \nPages purgeable: 26 \nPages purged: 246155621 \n\nSwap I/O:\nSwapins: 799682141 \nSwapouts: 812998525 \n\nPage Q counts:\nPages active: 165477 \nPages inactive: 163278 \nPages speculative: 1335 \nPages throttled: 0 \nPages wired down: 214592 \n\nCompressor Stats:\nPages used by compressor: 461490 \nPages decompressed: 9613663606 \nPages compressed: 9864931968 \n\nFile I/O:\nPageins: 139779591 \nPageouts: 4098419 \n\nSystem-wide memory free percentage: 33%\n",
+    "swap": "vm.swapusage: total = 19456.00M  used = 17969.12M  free = 1486.88M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   367Gi    36Gi    91%    3.4M  382M    1%   /System/Volumes/Data\n"
+  },
+  "resourcesAfter": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 12588 \nPages purgeable: 2 \nPages purged: 246155825 \n\nSwap I/O:\nSwapins: 799683461 \nSwapouts: 812998525 \n\nPage Q counts:\nPages active: 157803 \nPages inactive: 155416 \nPages speculative: 1845 \nPages throttled: 0 \nPages wired down: 210031 \n\nCompressor Stats:\nPages used by compressor: 473464 \nPages decompressed: 9613678134 \nPages compressed: 9864969793 \n\nFile I/O:\nPageins: 139781859 \nPageouts: 4098421 \n\nSystem-wide memory free percentage: 32%\n",
+    "swap": "vm.swapusage: total = 19456.00M  used = 17945.12M  free = 1510.88M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   367Gi    36Gi    91%    3.4M  382M    1%   /System/Volumes/Data\n"
+  },
+  "environment": "Node24.24.0; no environment credential files copied; optional evidence-output flags unset; telemetry off"
+}

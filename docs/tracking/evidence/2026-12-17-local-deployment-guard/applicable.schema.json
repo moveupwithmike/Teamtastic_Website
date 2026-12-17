@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "git": {
+      "type": "object",
+      "properties": {
+        "deploymentEnabled": {
+          "description": "Specifies the branches that will not trigger an auto-deployment when committing to them. Any non specified branch is `true` by default.",
+          "example": {
+            "main": false
+          },
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "boolean"
+              }
+            }
+          ]
+        },
+        "exclusivity": {
+          "private": true,
+          "type": "object",
+          "description": "If specified, the git repository will be exclusive to the specificed Team IDs. Teams that are not specified in the list will not be able to link new projects or create new deployments.",
+          "properties": {
+            "teams": {
+              "type": "array",
+              "description": "A list of allowed Team IDs.",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10,
+              "minItems": 1
+            }
+          }
+        },
+        "skipUnaffectedProjects": {
+          "private": true,
+          "type": "object",
+          "description": "Configures how skipping unaffected projects treats changed files. Only read from the repository root `vercel.json`.",
+          "additionalProperties": false,
+          "properties": {
+            "ignorePaths": {
+              "description": "Glob patterns, relative to the repository root, for changed files that should not cause any project to be affected. Supports `*`, `**` and `?`. Extglobs, braces, character classes and escapes are not supported.",
+              "example": [
+                ".github/**",
+                "**/*.md",
+                "**/*.test.ts"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^[^!]"
+              },
+              "maxItems": 64
+            }
+          }
+        }
+      }
+    },
+    "crons": {
+      "description": "An array of cron jobs that should be created for production Deployments.",
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": [
+          "schedule",
+          "path"
+        ],
+        "properties": {
+          "schedule": {
+            "type": "string",
+            "minLength": 9,
+            "maxLength": 256
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 512,
+            "pattern": "^/.*"
+          }
+        }
+      }
+    }
+  }
+}

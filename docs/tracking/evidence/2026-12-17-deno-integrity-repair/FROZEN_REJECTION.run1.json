@@ -1,0 +1,14 @@
+{
+  "command": [
+    "deno",
+    "cache",
+    "--config=supabase/tests/deno.json",
+    "--lock=/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/eddy-deno-frozen-udqbyx58/missing.lock",
+    "--frozen",
+    "--cached-only",
+    "supabase/tests/email-certification-test.ts"
+  ],
+  "ownedFixture": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/eddy-deno-frozen-udqbyx58",
+  "exitCode": 1,
+  "missingEntryRejectedWithoutUpdatingLock": false
+}

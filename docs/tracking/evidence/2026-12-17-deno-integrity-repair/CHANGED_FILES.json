@@ -1,0 +1,178 @@
+{
+  "baseline": "2ea5f403e15c21a96124125e6ef012a991488484",
+  "files": [
+    {
+      "path": "docs/tracking/EDDY_MODULE_ASSESSMENT.json",
+      "sha256": "66d10af68a167b101394ed6391223ea65d0b344cb84f698f54ba0876ac519812"
+    },
+    {
+      "path": "docs/tracking/EDDY_MODULE_ASSESSMENT.md",
+      "sha256": "5bb12c238298f0beefb0ba77519c7bf4121237f71a3cdd0ec0c5ff089dafba12"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/BEFORE.json",
+      "sha256": "0d0a3e0cae021b92a0f38729a7bf42fef73a3baa774fc4e1a531b35c04841327"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/CLEANUP.json",
+      "sha256": "d358da9b91c1972ab4454d0050acbe22f21f15d3bc51f6143446258a85c01889"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/FINAL_GRAPH.json",
+      "sha256": "b0413b535fb8a17bd90167a029fa42f0cf3af58f2099809afddb1023e2afe088"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/FINAL_INTEGRITY.json",
+      "sha256": "9beff46eec86c2b095519b97edc1373919f8775785463ada5d5eae3e5d630d4c"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/FROZEN_REJECTION.json",
+      "sha256": "4d6241b29db78a59a8f0cc6367e719f1e0e91e12c7eb0ca26d81c80a63b628db"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/FROZEN_REJECTION.run1.json",
+      "sha256": "0b853780aa6fcdbdc9cacd4bc7eb1b9d54c68fa38b12be8b16821996fa1847d8"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/HEADER_VARIANTS.json",
+      "sha256": "287e0e039262c3c061a3fd80446495c8f3afa981b0f34aa99b535d7ad3052381"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/LOSSLESS_LOG_ARCHIVES.json",
+      "sha256": "49abf1ed1a755652556eab0f363ce30155ef12145168a88918298545736d5048"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/NPM_PROVENANCE.json",
+      "sha256": "f10e1793fe902c74e8c00a87b225de9a346e6d9bd13d5bc56a6653084d901d6d"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/OWNED_CACHE.json",
+      "sha256": "3f041483e640dd14d381320760bad762a420732a9ca6588ec32e9ee4641da6cc"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/README.md",
+      "sha256": "b009609f3e6ee5e748c9e9213e3d8ce0474da383d44ee652fd6bd3dc033da6b5"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/REPAIRED_CACHE.json",
+      "sha256": "c867b7a2f9387f0f80695ae1ee5a1306ca67abf4b2e610effa45cd4488f1a84d"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/RESULTS.json",
+      "sha256": "79ec9ded41fcfb7358d119da3da4fdebbe2e36637099643c601346540b8ed987"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/TAMPER_REJECTION.json",
+      "sha256": "2d244e0320dbe36c29ed79d35c4b8cf6e7303305016d69bf18fe35c20bf1be33"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/before-cold.json",
+      "sha256": "d46a9ad790246900340ffb4bba17d9cfde87043e3f4389bdf8dbb59e2ce83454"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/before-cold.log",
+      "sha256": "ba34edf8db6f86c5c382ec99d08e6e3867c703de6551cb61efe73cc73b3649e2"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/before-cold.log.original.gz",
+      "sha256": "7ef513ef5816ae0fe027e8bc98ec6b72dba22502c337d0e5b48334eea9a358bb"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/edge-cold.json",
+      "sha256": "29f4f0a928d477f3c5911f40e3494635eda62c0e6cdbfed4b7e2d2dc246205d3"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/edge-cold.log",
+      "sha256": "12b5a874c55ce69ec75681ebf06a4630d7f29bb66cac89190ccb7954b6f9e11f"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/edge-cold.log.original.gz",
+      "sha256": "59ad0b56a38e0d8113c0421595e269dc078b6d8c66ae9fe956d8e34055b86f26"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/edge-final-cached.json",
+      "sha256": "b767b2660f0bebb4ba84c48e66a2c2104ab87c45d6faa0a993060314cdd8bed0"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/edge-final-cached.log",
+      "sha256": "1dd8d7dac36f2b2f3a2153b2b3f692aed477b14aced664680971748d91735591"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/edge-final-cached.log.original.gz",
+      "sha256": "e9263ca2052d220c6d9e81ca614e85853778b0a55c7f34bd3e4ae519ca9edf78"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/edge-final-cold.json",
+      "sha256": "19ea45049e93e6ec27eda832194d87a77092458087d5f3acaf5ce4e6aa687b75"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/edge-final-cold.log",
+      "sha256": "d59e2592222fd88e85ec78e063c289f20304d026c0554514d7af44536bcedd0b"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/edge-final-cold.log.original.gz",
+      "sha256": "0defb3e67b32386d52ca935ccd8bd869be1b4ffcc4fdf5f4c49f42bf62a9d361"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/frozen-missing-run1.log",
+      "sha256": "75fd6c40bff881a41365c169baabb301959267985e943ca3a6585edb3f0d2a3b"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/frozen-missing-run1.log.original.gz",
+      "sha256": "91bf6e1f58456bbef2b7389aaad27dcdf83f2500bd2d4dc464bebab97971cc3a"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/frozen-missing.log",
+      "sha256": "225daef64367697e8e45cc21f60f95aa641480f205050d5b3f7a42e219dcb3f9"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/resolve-canonical.json",
+      "sha256": "549b93a42a49ddfa28d4f5014fa1efcc5d2930f722dd72dcf739f148cd7ba1b9"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/resolve-canonical.log",
+      "sha256": "f0e353ed383928941d5455eb24d7685e94fda369c4f7be2c31e81c865c528a49"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/resolve-canonical.log.original.gz",
+      "sha256": "627d849b3028dce1ee7fd47ae5e49f8f0884821134e080701c368ee92b1397d2"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/tampered-integrity.log",
+      "sha256": "c4399da03cdc32fce20f032ea6aca381888cd2ac806c46f4bb60821e25852fe7"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/tampered-integrity.log.original.gz",
+      "sha256": "dd41190c5e1a20fd2d479c26a24fb813c30681fbdc1dead3266f2d408541a8c5"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/tslib.ci-deno.mjs.txt",
+      "sha256": "c38da5dd6da6281964435002ce204cd586634fe3bdfb24a0ee116f48cf3292e9"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/tslib.current.mjs.txt",
+      "sha256": "c38da5dd6da6281964435002ce204cd586634fe3bdfb24a0ee116f48cf3292e9"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/tslib.deno.mjs.txt",
+      "sha256": "c38da5dd6da6281964435002ce204cd586634fe3bdfb24a0ee116f48cf3292e9"
+    },
+    {
+      "path": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/verify-integrity.cjs",
+      "sha256": "b635250a5f0b17336611956a8654bf802f7c0f74fb931b76a59163561a13428c"
+    },
+    {
+      "path": "package.json",
+      "sha256": "a87e716e3d3ea6130ddc99086f37753da4f850426ed7cc24cd48ba6e101fadf6"
+    },
+    {
+      "path": "supabase/tests/deno.json",
+      "sha256": "109890cae51acf6dce69b942a59a80ec2ccc5d0ec5c149f2f8fbd2826aa4c183"
+    },
+    {
+      "path": "supabase/tests/deno.lock",
+      "sha256": "fb55f195bf08c11e7b80bd852d5e2301a42046e55a7d34997b954297c217550a"
+    }
+  ],
+  "note": "Self manifest excluded; Git supplies full tree integrity."
+}

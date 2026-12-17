@@ -1,0 +1,21 @@
+{
+  "stage": "types-final",
+  "command": [
+    "node",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 2.18,
+  "resourcesBefore": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 29724 \nPages purgeable: 2 \nPages purged: 241895498 \n\nSwap I/O:\nSwapins: 797028082 \nSwapouts: 810322569 \n\nPage Q counts:\nPages active: 151700 \nPages inactive: 147890 \nPages speculative: 6112 \nPages throttled: 0 \nPages wired down: 209289 \n\nCompressor Stats:\nPages used by compressor: 466794 \nPages decompressed: 9497266456 \nPages compressed: 9746159929 \n\nFile I/O:\nPageins: 138095797 \nPageouts: 4043366 \n\nSystem-wide memory free percentage: 33%\n",
+    "swap": "vm.swapusage: total = 19456.00M  used = 18069.69M  free = 1386.31M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   365Gi    38Gi    91%    3.3M  397M    1%   /System/Volumes/Data\n"
+  },
+  "resourcesAfter": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 30018 \nPages purgeable: 2 \nPages purged: 241896853 \n\nSwap I/O:\nSwapins: 797029246 \nSwapouts: 810335525 \n\nPage Q counts:\nPages active: 155579 \nPages inactive: 146664 \nPages speculative: 8575 \nPages throttled: 0 \nPages wired down: 219415 \n\nCompressor Stats:\nPages used by compressor: 450949 \nPages decompressed: 9497440213 \nPages compressed: 9746338105 \n\nFile I/O:\nPageins: 138099161 \nPageouts: 4043393 \n\nSystem-wide memory free percentage: 33%\n",
+    "swap": "vm.swapusage: total = 19456.00M  used = 18256.12M  free = 1199.88M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   365Gi    38Gi    91%    3.3M  397M    1%   /System/Volumes/Data\n"
+  },
+  "environment": "Node24.24.0; no environment credential files copied; optional evidence-output flags unset; telemetry off"
+}

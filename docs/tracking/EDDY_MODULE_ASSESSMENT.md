@@ -1,3 +1,39 @@
+## Local Deno integrity repair — December 17, 2026
+
+**Affected Edge test phase PASS locally; unpublished.** Exact test-only npm `tslib@2.8.1` is integrity-pinned in a dedicated frozen test lock. Final cold and cached-only runs each pass **328 tests / 33 files**; wrong-checksum and missing-lock probes reject. Production function source/locks, root lock, Website dependencies, deployment guard and cron settings are unchanged.
+
+The historical CDN checksum difference is not reproducible now; its exact original cause remains unconfirmed. The failed remote job is not silently cleared. A future guarded PR still needs all required GitHub checks green and separate publication authorization. [Repair evidence](evidence/2026-12-17-deno-integrity-repair/README.md). All restrictions, seven deferrals and five production safety findings remain unchanged.
+
+---
+
+## Local deployment guard — December 17, 2026
+
+**PASS for local preparation; unpublished.** The inactive candidate now sets `git.deploymentEnabled` to boolean `false`. All three cron entries are preserved exactly. Seventeen existing mocked cron checks pass, and the official schema constraints for all fields used by this configuration pass. The full vendor schema has an unrelated metadata inconsistency; this is retained as a validation limitation rather than reported as a full-schema PASS.
+
+Hosted Vercel settings remain unchanged. The guard must be present in the published branch and merged head; it does not cancel existing work, stop current cron jobs, or prevent manual deployments. No push, merge, deployment or activation is authorized. [Guard evidence](evidence/2026-12-17-local-deployment-guard/README.md). All operational restrictions and open safety findings remain unchanged.
+
+---
+
+## Current local candidate — December 17, 2026
+
+**Local inactive candidate: PASS; human review pending. Not merged, deployed or activated.** This dated entry adds to current-main status rather than copying the local branch's historical status replacements.
+
+| Area | Status |
+|---|---|
+| Passive conversation context / drafting policy / candidate libraries | 335 new tests pass; production routes and composers do not import them |
+| Current live Office previews | Main bytes preserved; 150 focused preview checks pass; all 1,215 existing main tests pass |
+| Production reader, local SQL and Office hook replacements | Excluded; retained on the accepted local branch |
+| Mixed service test | Pure service checks separated; six hook-specific cases preserved locally |
+| Seven Phase 2 deferrals / five production findings | OPEN; no activation acceptance implied |
+| V01/V02 historical causes | Unconfirmed; controlled mechanisms do not establish old root causes |
+| Main promotion | On hold for owner review and separate authorization |
+
+Final fresh-install Website: **1,550 tests / 142 files passed**. Normal/configured strict/new-TypeScript strict, lint and Webpack pass. High-severity audit gate passes; one moderate semver advisory, one image warning and optional expanded-strict legacy-JS diagnostics remain documented.
+
+[Candidate report](evidence/2026-12-17-eddy-inactive-candidate/README.md). Stripe simulated; enrichment, outbound, social, Reddit and ad writes off. No production/provider/record/task/schedule changes; gameplay/server/host excluded. Earlier dated assessments below retain their original scope.
+
+---
+
 # Eddy module assessment
 
 ## First-contact V2 release — December 13, 2026 (published and live verified)

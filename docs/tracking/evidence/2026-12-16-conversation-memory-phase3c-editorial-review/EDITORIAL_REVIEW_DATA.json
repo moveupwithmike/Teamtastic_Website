@@ -1,0 +1,559 @@
+{
+  "status": "ALL_EIGHT_WORDING_APPROVED_REPLY_AMENDMENT_AND_LOCAL_IMPLEMENTATION_AUTHORIZED",
+  "created_utc": "2026-12-16T09:45:33.555141+00:00",
+  "mode": "Manually authored editorial examples and fictional history branches; no composer/policy/model/provider invocation",
+  "account": "fictional-3c-account",
+  "tenant": "fictional-3c-tenant-documentary-only",
+  "people": {
+    "A": {
+      "name": "Rowan Example",
+      "company": "Fictional Lantern Co",
+      "email": "rowan@lantern.example.invalid"
+    },
+    "B": {
+      "name": "Avery Example",
+      "company": "Fictional Harbor Co",
+      "email": "avery@harbor.example.invalid"
+    }
+  },
+  "baseline_conditions": "Independent fictional branches only. No runtime family settings, composer integration or provider connections installed. All eight subjects/reference bodies have owner wording approval; actual candidates remain unapproved and unsaved.",
+  "branching_rule": "Each example uses an independent fictional history branch containing only its listed sources. In final-note branches an earlier proposed body is reused as a simulated prior original; this does not approve it or claim a real send. Inbound branches do not coexist with the no-reply branches.",
+  "count_rule": "Whitespace-delimited words; include greeting; exclude subject and exact signature. Hashes are editorial traceability only, not PostgreSQL canonical hashes or authority.",
+  "originals": {
+    "A-INTRO": {
+      "id": "A-INTRO",
+      "person": "A",
+      "direction": "outbound",
+      "subject": "Your team deserves a play break",
+      "text": "Hi Rowan,\n\nWhen was the last time your team got together simply to have fun?\n\nI'm Michael, founder of Teamtastic. We bring colleagues together through interactive, professionally hosted game show experiences designed around laughter, friendly competition and meaningful connections.\n\nPicture the team at Fictional Lantern Co cheering each other on, discovering a colleague's competitive streak and sharing a story they'll still be smiling about afterwards. It's a refreshing break from the usual work routine, with a professional host guiding the experience.\n\nMore than games. An experience.\n\nImagine making it your own with company trivia, inside jokes, branded visuals or custom awards that reflect your team's personalities.\n\nWould you be open to a few ideas for your next team event?\n\nMichael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "editorial_text_sha256": "af5291a3d200180098b1225e8e5ffecd3a1bb6a7f9997af930f7cd10e9579deb",
+      "simulation_only": true,
+      "hypothetical_state": "confirmed_delivered_with_exact_approval_and_scoped_binding",
+      "historical_template_entry": "827af013-1213-4eed-b200-000000000002",
+      "historical_cta_entry": "827af013-1213-4eed-b200-000000000013",
+      "primary_angle": "experience_introduction",
+      "hook": "opening_question",
+      "cta": "invite_ideas"
+    },
+    "B-INTRO": {
+      "id": "B-INTRO",
+      "person": "B",
+      "direction": "outbound",
+      "subject": "Let's bring some fun to Fictional Harbor Co",
+      "text": "Hi Avery,\n\nCould your next team get-together use a little less small talk and a little more laughter?\n\nI'm Michael, founder of Teamtastic. We bring people together through interactive, professionally hosted game show experiences, with friendly competition and shared moments at the heart of the fun.\n\nFor the team at Fictional Harbor Co, picture colleagues swapping everyday work conversations for playful challenges, cheering for a teammate and discovering a shared sense of humour. A professional host guides the experience so participants can focus on joining in.\n\nMore than games. An experience.\n\nCompany trivia, inside jokes, branded visuals and custom awards offer creative starting points for an experience that celebrates your team's personality.\n\nCan I send you a few examples of what a Teamtastic experience could look like for your team?\n\nMichael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "editorial_text_sha256": "34d1c63149825f24685a8aedea0ae91aec4b6d582cc18516f76c88d0bf10ebd9",
+      "simulation_only": true,
+      "hypothetical_state": "confirmed_delivered_with_exact_approval_and_scoped_binding",
+      "historical_template_entry": "827af013-1213-4eed-b200-000000000005",
+      "historical_cta_entry": "827af013-1213-4eed-b200-000000000014",
+      "primary_angle": "experience_introduction",
+      "hook": "opening_question",
+      "cta": "offer_examples"
+    },
+    "A-FOLLOWUP": {
+      "id": "A-FOLLOWUP",
+      "person": "A",
+      "direction": "outbound",
+      "subject": "A little friendly competition for Fictional Lantern Co",
+      "text": "Hi Rowan,\n\nPicture the colleague who says they're only here for fun, then suddenly takes the scoreboard very seriously.\n\nThere's a place for the organizer in that picture, too. A professional Teamtastic game show host guides the experience, so if you're the person organizing it, you can join in rather than run every round yourself.\n\nThere may still be planning decisions to make, but hosting the entertainment doesn't have to sit on your shoulders. It gives you a chance to share the laughter with everyone else.\n\nIs there a future occasion at Fictional Lantern Co where that could fit?\n\nMichael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "editorial_text_sha256": "0a910f20b53529ecae65aa3111f3152ef642f485a7aee45a4fdb179a51774168",
+      "simulation_only": true,
+      "hypothetical_state": "confirmed_delivered_with_exact_approval_and_scoped_binding",
+      "body_from_editorial_example": "F2-A",
+      "primary_angle": "organizer_participation",
+      "hook": "imagined_scoreboard",
+      "cta": "identify_possible_occasion",
+      "v2_note": "Independent fictional final-note branch; reuses this v2 proposed friendly body as a simulated earlier original. No real history or approved original was changed."
+    },
+    "B-FOLLOWUP": {
+      "id": "B-FOLLOWUP",
+      "person": "B",
+      "direction": "outbound",
+      "subject": "An idea for playing on the same team",
+      "text": "Hi Avery,\n\nSometimes the fun starts when everyone brings a different idea.\n\nPicture colleagues comparing approaches, sharing a laugh and working through a challenge together. A collaborative activity can create room for different perspectives and a shared sense of participation.\n\nFor a future get-together at Fictional Harbor Co, that's a direction to explore alongside the friendly competition I mentioned. A professional Teamtastic game show host would guide the experience, with the format and scope agreed for the event.\n\nWould your team prefer working through a challenge together or a little trivia rivalry?\n\nMichael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "editorial_text_sha256": "92137cfff91fb1ea5d44593d677ac6c0336c7f3645af66d979baac7e2d853e75",
+      "simulation_only": true,
+      "hypothetical_state": "confirmed_delivered_with_exact_approval_and_scoped_binding",
+      "body_from_editorial_example": "F2-B",
+      "primary_angle": "collaborative_participation",
+      "hook": "different_ideas",
+      "cta": "choose_collaboration_or_trivia",
+      "v2_note": "Independent fictional final-note branch; reuses this v2 proposed friendly body as a simulated earlier original. No real history or approved original was changed."
+    },
+    "A-IN-CONVERSATION": {
+      "id": "A-IN-CONVERSATION",
+      "person": "A",
+      "direction": "inbound",
+      "subject": "A possible team event",
+      "text": "Sounds fun. Could we have a quick conversation about a possible team event? What details would you need?",
+      "editorial_text_sha256": "a0ad94ed808f5992713cd11fa609f24308092e75598761f2a44b67c02c88184b",
+      "simulation_only": true,
+      "hypothetical_state": "latest_received_exact_original_human_reviewed_question",
+      "supported_reported_facts": [
+        "An explicit request to discuss a possible event; no agreed call time, event date or headcount."
+      ]
+    },
+    "B-IN-IDEAS": {
+      "id": "B-IN-IDEAS",
+      "person": "B",
+      "direction": "inbound",
+      "subject": "Ideas for 25 colleagues",
+      "text": "We have 25 colleagues joining from different locations. We want something playful, not a long presentation. Could you suggest a couple of ideas?",
+      "editorial_text_sha256": "94444ad08be3c9b99a723bff6687af6163acdb16b07e5ad3761a1f0b25782c86",
+      "simulation_only": true,
+      "hypothetical_state": "latest_received_exact_original_human_reviewed_question",
+      "supported_reported_facts": [
+        "25 colleagues",
+        "different locations",
+        "playful rather than a long presentation",
+        "explicit request for ideas"
+      ]
+    },
+    "A-IN-PRICE": {
+      "id": "A-IN-PRICE",
+      "person": "A",
+      "direction": "inbound",
+      "subject": "Price and date question",
+      "text": "Could you give me a price for 30 people online on 20 February 2027? We haven't chosen a time yet.",
+      "editorial_text_sha256": "fb56740c06e49c0834a14897c58baddb711a4e5ffa55260cfe58a7441a7d7d7a",
+      "simulation_only": true,
+      "hypothetical_state": "latest_received_exact_original_human_reviewed_question",
+      "supported_reported_facts": [
+        "30 people",
+        "online",
+        "requested date 20 February 2027",
+        "time not chosen"
+      ],
+      "authoritative_teamtastic_price": null,
+      "authoritative_capacity": null
+    },
+    "B-IN-CUSTOM": {
+      "id": "B-IN-CUSTOM",
+      "person": "B",
+      "direction": "inbound",
+      "subject": "Personalization and host",
+      "text": "Can we add company trivia, our logo and custom awards? Is Michael the host?",
+      "editorial_text_sha256": "aeed862561e182b013fba0d0fb91aa8e78bf76e3d17f69a184398b4b9fb4c59b",
+      "simulation_only": true,
+      "hypothetical_state": "latest_received_exact_original_human_reviewed_question",
+      "supported_reported_facts": [
+        "question about company trivia, logo and awards",
+        "question about host"
+      ],
+      "confirmed_inclusions": null,
+      "confirmed_host": null
+    }
+  },
+  "examples": [
+    {
+      "id": "F2-A",
+      "person": "A",
+      "purpose": "first_no_reply_followup",
+      "subject": "A little friendly competition for Fictional Lantern Co",
+      "text_without_signature": "Hi Rowan,\n\nPicture the colleague who says they're only here for fun, then suddenly takes the scoreboard very seriously.\n\nThere's a place for the organizer in that picture, too. A professional Teamtastic game show host guides the experience, so if you're the person organizing it, you can join in rather than run every round yourself.\n\nThere may still be planning decisions to make, but hosting the entertainment doesn't have to sit on your shoulders. It gives you a chance to share the laughter with everyone else.\n\nIs there a future occasion at Fictional Lantern Co where that could fit?",
+      "signature": "Michael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "full_text": "Hi Rowan,\n\nPicture the colleague who says they're only here for fun, then suddenly takes the scoreboard very seriously.\n\nThere's a place for the organizer in that picture, too. A professional Teamtastic game show host guides the experience, so if you're the person organizing it, you can join in rather than run every round yourself.\n\nThere may still be planning decisions to make, but hosting the entertainment doesn't have to sit on your shoulders. It gives you a chance to share the laughter with everyone else.\n\nIs there a future occasion at Fictional Lantern Co where that could fit?\n\nMichael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "words_including_greeting_excluding_signature": 99,
+      "prior_source_ids": [
+        "A-INTRO"
+      ],
+      "primary_angle": "organizer_participation",
+      "hook_id": "imagined_scoreboard",
+      "cta_id": "identify_possible_occasion",
+      "why_this_copy": "Earlier introduction already covered broad experience and customization. Develop organizer participation instead of repeating its ideas invitation. The competitive colleague is imagined, not a recorded company fact.",
+      "status": "REFERENCE_BODY_WORDING_APPROVED_AS_WRITTEN_NOT_APPROVAL_TO_SEND",
+      "runtime_policy_evaluated": false,
+      "persisted_draft": false,
+      "approved_message": false,
+      "thread_assigned": false,
+      "subject_review_id": "S1",
+      "editorial_length_rule": {
+        "target_words": [
+          80,
+          130
+        ],
+        "kind": "target_not_new_runtime_validation"
+      },
+      "subject_wording_decision": "APPROVED_AS_WRITTEN",
+      "runtime_enabled": false,
+      "integration_eligible": false,
+      "body_wording_decision": "APPROVED_AS_WRITTEN",
+      "approved_reference_body_sha256": "0a910f20b53529ecae65aa3111f3152ef642f485a7aee45a4fdb179a51774168"
+    },
+    {
+      "id": "F2-B",
+      "person": "B",
+      "purpose": "first_no_reply_followup",
+      "subject": "An idea for playing on the same team",
+      "text_without_signature": "Hi Avery,\n\nSometimes the fun starts when everyone brings a different idea.\n\nPicture colleagues comparing approaches, sharing a laugh and working through a challenge together. A collaborative activity can create room for different perspectives and a shared sense of participation.\n\nFor a future get-together at Fictional Harbor Co, that's a direction to explore alongside the friendly competition I mentioned. A professional Teamtastic game show host would guide the experience, with the format and scope agreed for the event.\n\nWould your team prefer working through a challenge together or a little trivia rivalry?",
+      "signature": "Michael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "full_text": "Hi Avery,\n\nSometimes the fun starts when everyone brings a different idea.\n\nPicture colleagues comparing approaches, sharing a laugh and working through a challenge together. A collaborative activity can create room for different perspectives and a shared sense of participation.\n\nFor a future get-together at Fictional Harbor Co, that's a direction to explore alongside the friendly competition I mentioned. A professional Teamtastic game show host would guide the experience, with the format and scope agreed for the event.\n\nWould your team prefer working through a challenge together or a little trivia rivalry?\n\nMichael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "words_including_greeting_excluding_signature": 92,
+      "prior_source_ids": [
+        "B-INTRO"
+      ],
+      "primary_angle": "collaborative_participation",
+      "hook_id": "different_ideas",
+      "cta_id": "choose_collaboration_or_trivia",
+      "why_this_copy": "B-INTRO already covered broad competition/customization. Develop collaborative participation as a new benefit, not repeat its customization list. This is a supported possible format, not a promise of improved teamwork or a confirmed package.",
+      "status": "REFERENCE_BODY_WORDING_APPROVED_AS_WRITTEN_NOT_APPROVAL_TO_SEND",
+      "runtime_policy_evaluated": false,
+      "persisted_draft": false,
+      "approved_message": false,
+      "thread_assigned": false,
+      "subject_review_id": "S2",
+      "editorial_length_rule": {
+        "target_words": [
+          80,
+          130
+        ],
+        "kind": "target_not_new_runtime_validation"
+      },
+      "subject_wording_decision": "APPROVED_AS_WRITTEN",
+      "runtime_enabled": false,
+      "integration_eligible": false,
+      "body_wording_decision": "APPROVED_AS_WRITTEN",
+      "approved_reference_body_sha256": "92137cfff91fb1ea5d44593d677ac6c0336c7f3645af66d979baac7e2d853e75"
+    },
+    {
+      "id": "F3-A",
+      "person": "A",
+      "purpose": "final_no_reply_followup",
+      "subject": "A little something to keep in mind",
+      "text_without_signature": "Hi Rowan,\n\nScoreboards get cleared. A shared laugh is still a pretty good reason to bring people together.\n\nIf a future celebration or chance to reconnect comes up at Fictional Lantern Co, keep Teamtastic in mind as one possible way to bring a little playfulness into the day.\n\nNo reply needed. You're welcome to get in touch whenever you'd like to explore an idea for your team.\n\nAll the best to you and the team!",
+      "signature": "Michael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "full_text": "Hi Rowan,\n\nScoreboards get cleared. A shared laugh is still a pretty good reason to bring people together.\n\nIf a future celebration or chance to reconnect comes up at Fictional Lantern Co, keep Teamtastic in mind as one possible way to bring a little playfulness into the day.\n\nNo reply needed. You're welcome to get in touch whenever you'd like to explore an idea for your team.\n\nAll the best to you and the team!\n\nMichael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "words_including_greeting_excluding_signature": 75,
+      "prior_source_ids": [
+        "A-INTRO",
+        "A-FOLLOWUP"
+      ],
+      "primary_angle": "future_brand_recall",
+      "hook_id": "scoreboards_and_shared_laugh",
+      "cta_id": "open_door_no_response",
+      "why_this_copy": "Two prior cold messages are simulated as delivered. Remove the feature inventory and questions; close with recall rather than another calendar request. No fourth cold draft is proposed.",
+      "status": "REFERENCE_BODY_WORDING_APPROVED_AS_WRITTEN_NOT_APPROVAL_TO_SEND",
+      "runtime_policy_evaluated": false,
+      "persisted_draft": false,
+      "approved_message": false,
+      "thread_assigned": false,
+      "subject_review_id": "S3",
+      "editorial_length_rule": {
+        "target_words": [
+          60,
+          100
+        ],
+        "kind": "target_not_new_runtime_validation"
+      },
+      "subject_wording_decision": "APPROVED_AS_WRITTEN",
+      "runtime_enabled": false,
+      "integration_eligible": false,
+      "body_wording_decision": "APPROVED_AS_WRITTEN",
+      "approved_reference_body_sha256": "b55d9d97c62a475e8e5f8fa303ea7371622cc36d462e8cb6831fe66dcd39e058"
+    },
+    {
+      "id": "F3-B",
+      "person": "B",
+      "purpose": "final_no_reply_followup",
+      "subject": "When your team is ready to play",
+      "text_without_signature": "Hi Avery,\n\nA team get-together can be a chance to step out of work mode and see familiar colleagues in a different light.\n\nWhenever Fictional Harbor Co has a reason to celebrate or reconnect, Teamtastic is an option to keep in mind for a shared experience with a little personality.\n\nNo reply needed. I'll leave the idea with you, and you're welcome to explore it whenever it feels useful.\n\nHere's to finding more reasons to play together!",
+      "signature": "Michael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "full_text": "Hi Avery,\n\nA team get-together can be a chance to step out of work mode and see familiar colleagues in a different light.\n\nWhenever Fictional Harbor Co has a reason to celebrate or reconnect, Teamtastic is an option to keep in mind for a shared experience with a little personality.\n\nNo reply needed. I'll leave the idea with you, and you're welcome to explore it whenever it feels useful.\n\nHere's to finding more reasons to play together!\n\nMichael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "words_including_greeting_excluding_signature": 77,
+      "prior_source_ids": [
+        "B-INTRO",
+        "B-FOLLOWUP"
+      ],
+      "primary_angle": "future_brand_recall",
+      "hook_id": "step_out_of_work_mode",
+      "cta_id": "leave_idea_no_response",
+      "why_this_copy": "Prior introduction and collaborative-participation follow-up are not repeated as a feature list. Future occasions remain hypothetical; the final note asks for no response.",
+      "status": "REFERENCE_BODY_WORDING_APPROVED_AS_WRITTEN_NOT_APPROVAL_TO_SEND",
+      "runtime_policy_evaluated": false,
+      "persisted_draft": false,
+      "approved_message": false,
+      "thread_assigned": false,
+      "subject_review_id": "S4",
+      "editorial_length_rule": {
+        "target_words": [
+          60,
+          100
+        ],
+        "kind": "target_not_new_runtime_validation"
+      },
+      "subject_wording_decision": "APPROVED_AS_WRITTEN",
+      "runtime_enabled": false,
+      "integration_eligible": false,
+      "body_wording_decision": "APPROVED_AS_WRITTEN",
+      "approved_reference_body_sha256": "eae25a4408ef0304bf9d1700f6678c6109d7f2651643f087f7aff887d21c8c19"
+    },
+    {
+      "id": "R-INTEREST-A",
+      "person": "A",
+      "purpose": "response_to_reviewed_question",
+      "subject": "Talking about a possible team event",
+      "text_without_signature": "Hi Rowan,\n\nI'd love to hear what you have in mind for Fictional Lantern Co.\n\nThe helpful starting points are a rough headcount, a preferred date or date range, and whether everyone would be joining online.\n\nWhat times and time zone would work for a short conversation?",
+      "signature": "Michael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "full_text": "Hi Rowan,\n\nI'd love to hear what you have in mind for Fictional Lantern Co.\n\nThe helpful starting points are a rough headcount, a preferred date or date range, and whether everyone would be joining online.\n\nWhat times and time zone would work for a short conversation?\n\nMichael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "words_including_greeting_excluding_signature": 47,
+      "prior_source_ids": [
+        "A-INTRO",
+        "A-IN-CONVERSATION"
+      ],
+      "primary_angle": "answer_requested_conversation",
+      "hook_id": "respond_to_explicit_request",
+      "cta_id": "ask_call_preferences",
+      "why_this_copy": "The prospect explicitly asked for a conversation and preparation details. Ask for preferences; no calendar booking, promised call slot or assumed event requirements. Interest comes from the actual fictional request, not delivery.",
+      "status": "REFERENCE_BODY_WORDING_APPROVED_AS_WRITTEN_NOT_APPROVAL_TO_SEND",
+      "runtime_policy_evaluated": false,
+      "persisted_draft": false,
+      "approved_message": false,
+      "thread_assigned": false,
+      "subject_review_id": "S5",
+      "editorial_length_rule": {
+        "kind": "concise_and_natural",
+        "mandatory_word_count": null
+      },
+      "subject_wording_decision": "APPROVED_AS_WRITTEN",
+      "runtime_enabled": false,
+      "integration_eligible": false,
+      "body_wording_decision": "APPROVED_AS_WRITTEN",
+      "approved_reference_body_sha256": "5ab844e9ab29437f80d33fd4bb79d2303fa2fd9e4261fa6fde0ae70fc65de159"
+    },
+    {
+      "id": "R-INTEREST-B",
+      "person": "B",
+      "purpose": "response_to_reviewed_question",
+      "subject": "Ideas for your team get-together",
+      "text_without_signature": "Hi Avery,\n\nFor 25 colleagues joining from different locations, two directions to explore are a hosted trivia-style experience or a collaborative challenge.\n\nTrivia offers a little friendly rivalry; a shared challenge puts the focus on working through something together. We'd need to agree the format and scope before recommending a specific event.\n\nWhich direction sounds more like what you have in mind?",
+      "signature": "Michael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "full_text": "Hi Avery,\n\nFor 25 colleagues joining from different locations, two directions to explore are a hosted trivia-style experience or a collaborative challenge.\n\nTrivia offers a little friendly rivalry; a shared challenge puts the focus on working through something together. We'd need to agree the format and scope before recommending a specific event.\n\nWhich direction sounds more like what you have in mind?\n\nMichael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "words_including_greeting_excluding_signature": 62,
+      "prior_source_ids": [
+        "B-INTRO",
+        "B-IN-IDEAS"
+      ],
+      "primary_angle": "answer_requested_format_ideas",
+      "hook_id": "two_directions_from_reported_needs",
+      "cta_id": "choose_between_two_directions",
+      "why_this_copy": "Headcount, locations and preference are exact prospect-reported statements. The ideas are generic supported formats, not independently verified company facts, inventory promises or a strongest-fit claim.",
+      "status": "REFERENCE_BODY_WORDING_APPROVED_AS_WRITTEN_NOT_APPROVAL_TO_SEND",
+      "runtime_policy_evaluated": false,
+      "persisted_draft": false,
+      "approved_message": false,
+      "thread_assigned": false,
+      "subject_review_id": "S6",
+      "editorial_length_rule": {
+        "kind": "concise_and_natural",
+        "mandatory_word_count": null
+      },
+      "subject_wording_decision": "APPROVED_AS_WRITTEN",
+      "runtime_enabled": false,
+      "integration_eligible": false,
+      "body_wording_decision": "APPROVED_AS_WRITTEN",
+      "approved_reference_body_sha256": "4a347f7ab44eb94cc4197607d9d34b2eeb2453ac1e7cde3f8d3026ddbc0ca619"
+    },
+    {
+      "id": "R-PRICE",
+      "person": "A",
+      "purpose": "response_to_reviewed_pricing_question",
+      "subject": "Pricing for a possible team event",
+      "text_without_signature": "Hi Rowan,\n\nThanks for sharing the headcount and the date you're considering!\n\nFor 30 people joining online, we can put together a personalized quote that outlines the experience, pricing, and what's included.\n\nWe'd also need to confirm availability for February 20, 2027, before making any commitments.\n\nWhat time and time zone are you considering? And is there anything you'd like us to customize for your team?",
+      "signature": "Michael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "full_text": "Hi Rowan,\n\nThanks for sharing the headcount and the date you're considering!\n\nFor 30 people joining online, we can put together a personalized quote that outlines the experience, pricing, and what's included.\n\nWe'd also need to confirm availability for February 20, 2027, before making any commitments.\n\nWhat time and time zone are you considering? And is there anything you'd like us to customize for your team?\n\nMichael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "words_including_greeting_excluding_signature": 66,
+      "prior_source_ids": [
+        "A-INTRO",
+        "A-IN-PRICE"
+      ],
+      "primary_angle": "prospective_quote_and_availability_confirmation",
+      "hook_id": "acknowledge_requested_headcount_and_date",
+      "cta_id": "ask_time_zone_and_customization",
+      "why_this_copy": "Exact owner-approved replacement, not assistant revision. Proposes preparing a quote; does not assert an existing quote, a price or confirmed availability. Fictional names/headcount/date are never defaults.",
+      "status": "REFERENCE_BODY_WORDING_APPROVED_EXACT_REPLACEMENT_NOT_APPROVAL_TO_SEND",
+      "runtime_policy_evaluated": false,
+      "persisted_draft": false,
+      "approved_message": false,
+      "thread_assigned": false,
+      "subject_review_id": "S7",
+      "editorial_length_rule": {
+        "kind": "concise_and_natural",
+        "mandatory_word_count": null
+      },
+      "subject_wording_decision": "APPROVED_AS_WRITTEN",
+      "runtime_enabled": false,
+      "integration_eligible": false,
+      "body_wording_decision": "REVISED_EXACT_REPLACEMENT_APPROVED_BY_OWNER",
+      "approved_reference_body_sha256": "a4c86af8719596cbcdb11b983f2794842e9c9f2d498cdd19414ac26c4b663ba5",
+      "superseded_body_location": "docs/tracking/evidence/2026-12-16-conversation-memory-phase3c-editorial-review/history/review-v2/EDITORIAL_REVIEW_DATA.json#R-PRICE",
+      "replacement_text_required": false,
+      "no_previous_body_fallback": true,
+      "owner_signature_representation": "Markdown visible website label/URL and escaped signature line breaks normalized to the already-approved plain-text signature; all email words/punctuation/paragraphs retained."
+    },
+    {
+      "id": "R-CUSTOM",
+      "person": "B",
+      "purpose": "response_to_reviewed_customization_question",
+      "subject": "Personalizing a possible Teamtastic event",
+      "text_without_signature": "Hi Avery,\n\nWe can explore company trivia, branded visuals and custom awards. The options included would be confirmed in your event quote.\n\nI'm the founder of Teamtastic, but I'm not confirmed as your event host. My availability would need separate confirmation; otherwise, we'd discuss a professional Teamtastic game show host.\n\nWhich personalization idea matters most to your team?",
+      "signature": "Michael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "full_text": "Hi Avery,\n\nWe can explore company trivia, branded visuals and custom awards. The options included would be confirmed in your event quote.\n\nI'm the founder of Teamtastic, but I'm not confirmed as your event host. My availability would need separate confirmation; otherwise, we'd discuss a professional Teamtastic game show host.\n\nWhich personalization idea matters most to your team?\n\nMichael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "words_including_greeting_excluding_signature": 58,
+      "prior_source_ids": [
+        "B-INTRO",
+        "B-IN-CUSTOM"
+      ],
+      "primary_angle": "answer_customization_and_host_question",
+      "hook_id": "options_to_explore",
+      "cta_id": "prioritize_customization",
+      "why_this_copy": "Capabilities come from the approved brand wording. No logo asset, customization inclusion, free extra, Michael availability or host assignment is asserted. Founder signature does not confirm hosting.",
+      "status": "REFERENCE_BODY_WORDING_APPROVED_AS_WRITTEN_NOT_APPROVAL_TO_SEND",
+      "runtime_policy_evaluated": false,
+      "persisted_draft": false,
+      "approved_message": false,
+      "thread_assigned": false,
+      "subject_review_id": "S8",
+      "editorial_length_rule": {
+        "kind": "concise_and_natural",
+        "mandatory_word_count": null
+      },
+      "subject_wording_decision": "APPROVED_AS_WRITTEN",
+      "runtime_enabled": false,
+      "integration_eligible": false,
+      "body_wording_decision": "APPROVED_AS_WRITTEN",
+      "approved_reference_body_sha256": "2edfa0260191e30b551d2ca7ecb503cf941e130fcbb8bee01c4760c5cb4ece13"
+    }
+  ],
+  "signature": "Michael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+  "actual_candidate_generation": false,
+  "all_source_records_fictional": true,
+  "version": "3c-owner-wording-record-v5",
+  "approval_state": {
+    "general_policies": "APPROVED_SUBJECT_TO_OWNER_REQUIREMENTS",
+    "exact_subject_library": "S1_THROUGH_S8_APPROVED_AS_WRITTEN",
+    "seven_example_bodies": "SEVEN_AS_WRITTEN_APPROVALS_PRESERVED",
+    "R_PRICE": "EXACT_REVISED_REPLACEMENT_APPROVED_AND_RECORDED",
+    "unchanged_founder_signature": "APPROVED_UNCHANGED",
+    "first_contact_v2": "APPROVED_UNCHANGED",
+    "composer_integration": "AUTHORIZED_LOCAL_DRAFT_ONLY_NO_LIVE_BINDINGS",
+    "installed_settings": false,
+    "neutral_standalone_approach": "APPROVED_IN_PRINCIPLE_NO_THREADING_AUTHORIZATION",
+    "all_eight_reference_bodies": "WORDING_APPROVED"
+  },
+  "inbound_length_policy": "Concise and natural; no mandatory word count. Counts, where retained for audit, are descriptive only.",
+  "business_information_policy": "Use authoritative approved business information when available through a permitted verified path; never invent or treat prospect budget/date as business price/availability. No new access or adapter is authorized. These fictional examples have no confirmed quote or availability.",
+  "prior_version": {
+    "commit": "182b8c78b8fbe84c872059ccd77b4862490dbce4",
+    "path": "docs/tracking/evidence/2026-12-15-conversation-memory-phase3c-preparation/REVIEW_FIXTURES.json",
+    "sha256": "ca8a13e6b74fc52db9f3f6204e1cac2d5256e4c4007fa8d9a51126d725fa87c5"
+  },
+  "revision_note": "Authorization/status metadata reconciled. Eight bodies/subjects and founder signature remain byte-identical to approved v4; example runtime/message flags remain false.",
+  "recorded_utc": "2026-12-16T11:24:25.477718+00:00",
+  "approval_source": {
+    "kind": "owner_exact_R_PRICE_wording_plus_subsequent_explicit_reply_amendment_and_local_implementation_authorization",
+    "scope": "Reference wording and local draft-only implementation; never individual draft approval or dispatch authority"
+  },
+  "prior_editorial_version": {
+    "version": "3c-owner-editorial-v2",
+    "commit": "2929c8a7074c66d98179c98b2a323351bb5347b2",
+    "history_path": "docs/tracking/evidence/2026-12-16-conversation-memory-phase3c-editorial-review/history/review-v2",
+    "previous_data_sha256": "1a56bda92e3054c9ce90608d52229d717886611b96bb291ad2eaea5b0c1d785b"
+  },
+  "pricing_recording_status": "EXACT_OWNER_REPLACEMENT_RECORDED",
+  "runtime_enabled": false,
+  "policy_requirements": {
+    "first_followup_words": [
+      80,
+      130
+    ],
+    "first_followup_angle": "One relevant new benefit, warm/playful/professional, one low-pressure question",
+    "final_followup_words": [
+      60,
+      100
+    ],
+    "final_followup": "Friendly closing, no urgency/guilt/response pressure; end after third total cold email including introduction",
+    "inbound_replies": "Concise/conversational; no mandatory word count",
+    "business_information": "Use authoritative approved business information when available through permitted verified access; never invent pricing, availability, commitments or customization capabilities",
+    "facts": "Fictional names/dates/headcounts are scenario data, never defaults",
+    "holds_and_authorization": "Preserve all accepted holds and boundaries",
+    "subject_S1_substitution": "Verified company name only; no other subject variants approved",
+    "R_PRICE": "Must not imply an existing quote; preserve S7 and exact approved signature"
+  },
+  "approved_subjects": [
+    {
+      "subject_id": "S1",
+      "email_id": "F2-A",
+      "text": "A little friendly competition for Fictional Lantern Co",
+      "owner_wording_decision": "APPROVED_AS_WRITTEN",
+      "permitted_substitution": "Verified company name only",
+      "runtime_enabled": false
+    },
+    {
+      "subject_id": "S2",
+      "email_id": "F2-B",
+      "text": "An idea for playing on the same team",
+      "owner_wording_decision": "APPROVED_AS_WRITTEN",
+      "permitted_substitution": null,
+      "runtime_enabled": false
+    },
+    {
+      "subject_id": "S3",
+      "email_id": "F3-A",
+      "text": "A little something to keep in mind",
+      "owner_wording_decision": "APPROVED_AS_WRITTEN",
+      "permitted_substitution": null,
+      "runtime_enabled": false
+    },
+    {
+      "subject_id": "S4",
+      "email_id": "F3-B",
+      "text": "When your team is ready to play",
+      "owner_wording_decision": "APPROVED_AS_WRITTEN",
+      "permitted_substitution": null,
+      "runtime_enabled": false
+    },
+    {
+      "subject_id": "S5",
+      "email_id": "R-INTEREST-A",
+      "text": "Talking about a possible team event",
+      "owner_wording_decision": "APPROVED_AS_WRITTEN",
+      "permitted_substitution": null,
+      "runtime_enabled": false
+    },
+    {
+      "subject_id": "S6",
+      "email_id": "R-INTEREST-B",
+      "text": "Ideas for your team get-together",
+      "owner_wording_decision": "APPROVED_AS_WRITTEN",
+      "permitted_substitution": null,
+      "runtime_enabled": false
+    },
+    {
+      "subject_id": "S7",
+      "email_id": "R-PRICE",
+      "text": "Pricing for a possible team event",
+      "owner_wording_decision": "APPROVED_AS_WRITTEN",
+      "permitted_substitution": null,
+      "runtime_enabled": false
+    },
+    {
+      "subject_id": "S8",
+      "email_id": "R-CUSTOM",
+      "text": "Personalizing a possible Teamtastic event",
+      "owner_wording_decision": "APPROVED_AS_WRITTEN",
+      "permitted_substitution": null,
+      "runtime_enabled": false
+    }
+  ],
+  "implementation_authorization": {
+    "status": "LOCAL_DRAFT_ONLY_AUTHORIZED_ACCEPTANCE_PENDING",
+    "source": "Owner Reply Contract Amendment and Implementation Authorization",
+    "prerequisites_verified": true,
+    "not_started": false,
+    "active_for_local_only_integration": true,
+    "live_integration_or_activation": false,
+    "scope": "Disconnected read-only local preview implementation only; stop at human 3C acceptance",
+    "prerequisite_evidence": "docs/tracking/evidence/2026-12-16-conversation-memory-phase3c-implementation/contract-focused.log",
+    "business_information_boundary": "Existing approved brand/reference read only; no new numeric price, availability, capacity or host source; unsupported/mixed requests held"
+  }
+}

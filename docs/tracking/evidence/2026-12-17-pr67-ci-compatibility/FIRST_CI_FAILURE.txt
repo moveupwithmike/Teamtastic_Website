@@ -1,0 +1,12 @@
+2026-12-17T17:06:46.7103444Z error: The lockfile is out of date. Run `deno install --frozen=false`, or rerun with `--frozen=false` to update it.
+2026-12-17T17:06:46.7104128Z changes:
+2026-12-17T17:06:46.7105137Z 25 | +    "https://esm.sh/@supabase/phoenix@%5E0.4.2?target=denonext": "https://esm.sh/@supabase/phoenix@0.4.5?target=denonext",
+2026-12-17T17:06:46.7105980Z    | ...
+2026-12-17T17:06:46.7106917Z 27 | +    "https://esm.sh/iceberg-js@%5E0.8.1?target=denonext": "https://esm.sh/iceberg-js@0.8.1?target=denonext",
+2026-12-17T17:06:46.7300509Z ##[error]Process completed with exit code 1.
+2026-12-17T17:06:46.7371015Z Post job cleanup.
+2026-12-17T17:06:46.8217686Z Caching is not enabled. Caching is skipped.
+2026-12-17T17:06:46.8319334Z Post job cleanup.
+2026-12-17T17:06:46.8936919Z [command]/usr/bin/git version
+2026-12-17T17:06:46.8963414Z git version 2.56.1
+2026-12-17T17:06:46.8987775Z Temporarily overriding HOME='/home/runner/work/_temp/e3d0bdc7-73cc-4f25-b86e-370e66cc0883' before making global git config changes

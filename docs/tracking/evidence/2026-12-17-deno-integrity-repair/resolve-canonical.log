@@ -1,0 +1,5 @@
+Download https://registry.npmjs.org/tslib
+Download https://registry.npmjs.org/tslib/-/tslib-2.8.1.tgz
+
+Dependencies:
++ npm:tslib 2.8.1

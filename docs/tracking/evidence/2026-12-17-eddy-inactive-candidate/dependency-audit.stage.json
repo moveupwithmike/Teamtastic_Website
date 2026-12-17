@@ -1,0 +1,23 @@
+{
+  "stage": "dependency-audit",
+  "command": [
+    "node",
+    "/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js",
+    "audit",
+    "--json",
+    "--audit-level=high"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 1.04,
+  "resourcesBefore": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 3971 \nPages purgeable: 0 \nPages purged: 241992141 \n\nSwap I/O:\nSwapins: 797142703 \nSwapouts: 810441697 \n\nPage Q counts:\nPages active: 197696 \nPages inactive: 196041 \nPages speculative: 1179 \nPages throttled: 0 \nPages wired down: 227386 \n\nCompressor Stats:\nPages used by compressor: 385107 \nPages decompressed: 9501564133 \nPages compressed: 9750546988 \n\nFile I/O:\nPageins: 138133602 \nPageouts: 4044387 \n\nSystem-wide memory free percentage: 39%\n",
+    "swap": "vm.swapusage: total = 19456.00M  used = 18147.00M  free = 1309.00M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    37Gi    91%    3.3M  393M    1%   /System/Volumes/Data\n"
+  },
+  "resourcesAfter": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 8396 \nPages purgeable: 4354 \nPages purged: 241994064 \n\nSwap I/O:\nSwapins: 797142959 \nSwapouts: 810441697 \n\nPage Q counts:\nPages active: 193219 \nPages inactive: 189380 \nPages speculative: 3088 \nPages throttled: 0 \nPages wired down: 218724 \n\nCompressor Stats:\nPages used by compressor: 398523 \nPages decompressed: 9501596261 \nPages compressed: 9750601763 \n\nFile I/O:\nPageins: 138137047 \nPageouts: 4044387 \n\nSystem-wide memory free percentage: 38%\n",
+    "swap": "vm.swapusage: total = 19456.00M  used = 18139.00M  free = 1317.00M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    37Gi    91%    3.3M  393M    1%   /System/Volumes/Data\n"
+  },
+  "environment": "Node24.24.0; no environment credential files copied; optional evidence-output flags unset; telemetry off"
+}

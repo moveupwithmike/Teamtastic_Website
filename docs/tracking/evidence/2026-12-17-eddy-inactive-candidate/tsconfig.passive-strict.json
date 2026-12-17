@@ -1,0 +1,18 @@
+{
+  "extends": "../../../../tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "incremental": false,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "../../../../src/lib/server/conversation-context/*.ts",
+    "../../../../src/lib/server/draft-policy/*.ts",
+    "../../../../src/lib/server/draft-preview/*.ts"
+  ],
+  "exclude": [
+    "../../../../node_modules"
+  ]
+}

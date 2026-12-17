@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "baseline": "2ea5f403e15c21a96124125e6ef012a991488484",
+  "protectedExistingFilesUnchanged": 801,
+  "packageOnlyTestScriptChanged": true,
+  "rootLockUnchanged": true,
+  "existingRemoteAndJsrHashesUnchanged": true,
+  "canonicalNpmIntegrityVerified": true,
+  "guardAndCronsUnchanged": true,
+  "testLockUnchangedByVerification": true,
+  "productionFunctionsAndTheirLocksUnchanged": true
+}

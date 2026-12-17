@@ -1,0 +1,53 @@
+{
+  "baseline": "9644207d685f21fada1e3c12a132cae4ed945a36",
+  "pinnedFiles": [
+    {
+      "path": "src/lib/server/office/eddie.js",
+      "sha256": "eda34c8d7d2f098639e554661a376354f4ee4f665e5dbf879918a089d640ede9",
+      "matchesPinnedMain": true
+    },
+    {
+      "path": "src/lib/server/office/eddie-email-preview.js",
+      "sha256": "805b2b440754427cea6df114858664e8dcbda837b90753433f88652cf3bd75b3",
+      "matchesPinnedMain": true
+    },
+    {
+      "path": "src/lib/server/office/eddie-email-preview.test.js",
+      "sha256": "59f364fa1598670979ee68fc135365433011ad2319bde02caed4636d1a972e40",
+      "matchesPinnedMain": true
+    },
+    {
+      "path": "src/lib/server/office/eddie-fictional-acceptance.test.js",
+      "sha256": "fb9d741ca2109aad42bf25a52a107cf264282cd4c9b6f39a6ca1badc4f55d600",
+      "matchesPinnedMain": true
+    },
+    {
+      "path": "src/lib/server/office/first-contact-preview.js",
+      "sha256": "e5aff271385a801ea29ae31ffc5a4448ef92eb07146dc7bf21cb10e105b2b4ec",
+      "matchesPinnedMain": true
+    },
+    {
+      "path": "src/app/api/office/eddie/route.js",
+      "sha256": "d36156d240d3b2dc49c32ac12c32e9f1a43e82c5a24df73ae81b032a1702e04b",
+      "matchesPinnedMain": true
+    },
+    {
+      "path": "package.json",
+      "sha256": "2d2288db7ee08f65d77d79361c788fcb5f26d03849d8fd6dd59de83177ac0bd4",
+      "matchesPinnedMain": true
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "7215336d8021e34e9c57ce17601a9305a5115da0eec2a5df51dabd626d8dd9a7",
+      "matchesPinnedMain": true
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "46d8283e70dbafd28dc02d46f69f98c5cab4d55f6091543cf7754386526078f5",
+      "matchesPinnedMain": true
+    }
+  ],
+  "allPreexistingRuntimeTestsSqlToolsAndCIUnchanged": true,
+  "changedExistingPaths": [],
+  "liveBrowserCheckPerformed": false
+}

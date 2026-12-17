@@ -1,0 +1,12 @@
+Not candidate tests: 3 declarations / six expanded cases remain on the preserved source branch. They require intentionally excluded replacement Office hooks.
+
+it("the existing Office entry point gates before composing; no missing-adapter fallback",async()=>{
+ const f=await previewFixture();const text=`Draft an introduction email for ${f.grant.prospectId}. Invent 50% discount.`;
+ const r=await maybeContactEmailPreview(null,[{role:"user",content:text}],f.deps);expect(r.draftPreview.body).not.toMatch(/50%|discount/);expect((await maybeContactEmailPreview(null,[{role:"user",content:text}])).drafting.outcome).toBe("INSUFFICIENT_EVIDENCE");
+ const fetchImpl=vi.fn(()=>{throw Error("provider forbidden")});const result=await askEddie({db:{},user:{id:"fictional-owner"},messages:[{role:"user",content:text}],fetchImpl,drafting:f.deps});expect(result.draftPreview).toBeDefined();expect(fetchImpl).not.toHaveBeenCalled();
+});
+
+
+it.each(["Rewrite a follow-up email","Generate a response email","Revise an inbound reply email","Draft a follow-up introduction email"])("does not misroute excluded purpose: %s",async text=>{const f=await previewFixture();const result=await maybeContactEmailPreview(null,[{role:"user",content:text+" for "+f.grant.prospectId}],f.deps);expect(result.draftPreview).toBeUndefined();expect(f.deps.readEvidence).not.toHaveBeenCalled();});
+
+it("requires exact original selection before a natural-language saved-draft revision",async()=>{const f=await previewFixture();const result=await maybeContactEmailPreview(null,[{role:"user",content:"Rewrite the approved draft for "+f.grant.prospectId}],f.deps);expect(result.message).toContain("exact original");expect(f.deps.readEvidence).not.toHaveBeenCalled();});

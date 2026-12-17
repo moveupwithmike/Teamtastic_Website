@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "officialSchemaApplicableFieldsPassed": true,
+  "fullSchemaCompilation": "BLOCKED_SCHEMA_METADATA",
+  "schemaDialect": "http://json-schema.org/draft-04/schema#",
+  "validator": "ajv 6.15.0",
+  "guard": {
+    "deploymentEnabled": false,
+    "scope": "All Git branches, per official Vercel contract"
+  },
+  "existingValuesUnchanged": true,
+  "existingBytesUnchangedExceptGuardInsertion": true,
+  "cronEntries": [
+    {
+      "path": "/api/cron/social-morning",
+      "schedule": "10 12,13 * * *"
+    },
+    {
+      "path": "/api/cron/autopilot",
+      "schedule": "10 11,12 * * *"
+    },
+    {
+      "path": "/api/cron/search-console",
+      "schedule": "0 12 * * *"
+    }
+  ],
+  "cronCount": 3,
+  "configSha256": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c",
+  "notTested": "No hosted deployment-trigger experiment; Vercel dashboard unchanged. Manual CLI/API/deploy-hook activity is outside this Git guard."
+}

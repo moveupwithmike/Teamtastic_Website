@@ -1,0 +1,18 @@
+[
+  {
+    "requestUserAgent": "Deno/2.9.5",
+    "sha256": "c38da5dd6da6281964435002ce204cd586634fe3bdfb24a0ee116f48cf3292e9",
+    "bytes": 11226,
+    "responseVary": "Accept-Encoding",
+    "responseContentType": "application/javascript; charset=utf-8",
+    "responseETag": null
+  },
+  {
+    "requestUserAgent": "Deno/2.9.0",
+    "sha256": "c38da5dd6da6281964435002ce204cd586634fe3bdfb24a0ee116f48cf3292e9",
+    "bytes": 11226,
+    "responseVary": "Accept-Encoding",
+    "responseContentType": "application/javascript; charset=utf-8",
+    "responseETag": null
+  }
+]

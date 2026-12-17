@@ -1,0 +1,23 @@
+{
+  "stage": "types-passive-ts-strict-final",
+  "command": [
+    "node",
+    "node_modules/typescript/bin/tsc",
+    "--project",
+    "docs/tracking/evidence/2026-12-17-eddy-inactive-candidate/tsconfig.passive-ts-strict.json",
+    "--noEmit"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 0.74,
+  "resourcesBefore": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 4439 \nPages purgeable: 2 \nPages purged: 241790981 \n\nSwap I/O:\nSwapins: 796914530 \nSwapouts: 810193469 \n\nPage Q counts:\nPages active: 164599 \nPages inactive: 162667 \nPages speculative: 1307 \nPages throttled: 0 \nPages wired down: 217370 \n\nCompressor Stats:\nPages used by compressor: 460839 \nPages decompressed: 9493526021 \nPages compressed: 9742269666 \n\nFile I/O:\nPageins: 138036299 \nPageouts: 4042969 \n\nSystem-wide memory free percentage: 32%\n",
+    "swap": "vm.swapusage: total = 18432.00M  used = 17833.50M  free = 598.50M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   365Gi    39Gi    91%    3.3M  408M    1%   /System/Volumes/Data\n"
+  },
+  "resourcesAfter": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 21669 \nPages purgeable: 3586 \nPages purged: 241792258 \n\nSwap I/O:\nSwapins: 796914650 \nSwapouts: 810195301 \n\nPage Q counts:\nPages active: 151893 \nPages inactive: 150115 \nPages speculative: 2588 \nPages throttled: 0 \nPages wired down: 210152 \n\nCompressor Stats:\nPages used by compressor: 474904 \nPages decompressed: 9493540034 \nPages compressed: 9742315679 \n\nFile I/O:\nPageins: 138039946 \nPageouts: 4042970 \n\nSystem-wide memory free percentage: 32%\n",
+    "swap": "vm.swapusage: total = 18432.00M  used = 17862.12M  free = 569.88M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   365Gi    39Gi    91%    3.3M  408M    1%   /System/Volumes/Data\n"
+  },
+  "environment": "Node24.24.0; no environment credential files copied; optional evidence-output flags unset; telemetry off"
+}
