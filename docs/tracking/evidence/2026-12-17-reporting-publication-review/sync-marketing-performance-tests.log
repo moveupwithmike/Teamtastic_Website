@@ -1,0 +1,51 @@
+Check tests/marketing-performance-sync-test.ts
+Check tests/marketing-report-receipts-test.ts
+Check tests/google-ads-error-test.ts
+Check tests/google-ads-read-test.ts
+Check tests/google-ads-inventory-test.ts
+running 18 tests from ./tests/marketing-performance-sync-test.ts
+syncGoogleAnalytics returns null (not connected) when GOOGLE_ANALYTICS_PROPERTY_ID is unset ... ok (372µs)
+syncGoogleAnalytics returns shaped channel metrics on a well-formed response ... ok (10ms)
+syncGoogleAnalytics throws (never returns fabricated data) on a non-2xx report response ... ok (590µs)
+syncSearchConsole returns null when GOOGLE_SEARCH_CONSOLE_SITE_URL is unset ... ok (194µs)
+syncSearchConsole returns shaped query metrics on a well-formed response ... ok (584µs)
+syncSearchConsole throws on a non-2xx query response ... ok (160µs)
+syncGoogleAds skips missing customer and reports without a retired developer token ... ok (390µs)
+syncGoogleAds omits retired developer token, pins version and shapes campaign metrics ... ok (291µs)
+syncGoogleAds sends login-customer-id only when configured for an MCC-managed account ... ok (122µs)
+syncGoogleAds throws on a non-2xx search response ... ok (895µs)
+Google Ads reporting normalizes customer and manager display IDs ... ok (215µs)
+Google Ads reporting rejects malformed customer IDs before network access ... ok (357µs)
+syncMetaAds returns null when ad account id or access token is unset ... ok (103µs)
+syncMetaAds returns shaped campaign metrics on a well-formed response, using a plain GET (read-only) ... ok (383µs)
+syncMetaAds throws on a non-2xx insights response ... ok (253µs)
+getGoogleMarketingAccessToken throws when credentials are not fully configured ... ok (131µs)
+getGoogleMarketingAccessToken throws on a failed token exchange ... ok (109µs)
+Google Ads 403 retains only recognized provider reason codes, never raw details ... ok (935µs)
+running 5 tests from ./tests/marketing-report-receipts-test.ts
+report sync checks save receipts and isolates provider failures ... ok (34ms)
+unauthorized sync never constructs a database client or calls a provider ... ok (164µs)
+disabled sync never fetches reports and does not overwrite Search Console ... ok (105µs)
+dedicated Search Console snapshot cannot be overwritten by generic sync ... ok (146µs)
+safe Ads denial reason survives the failure receipt without becoming a successful report ... ok (202µs)
+running 3 tests from ./tests/google-ads-error-test.ts
+Ads diagnostics fail safely for malformed and oversized provider bodies ... ok (4ms)
+Ads diagnostics choose a deterministic allowlisted reason without raw metadata ... ok (499µs)
+Ads account diagnostics and inventory retain the same safe denial without retrying or mutating ... ok (816µs)
+running 9 tests from ./tests/google-ads-read-test.ts
+Google Ads IDs accept normal display formatting and reject unrelated characters ... ok (242µs)
+Google Ads read access: missing_ads ... ok (8ms)
+Google Ads read access: scope_missing ... ok (96µs)
+Google Ads read access: scope_unknown ... ok (105µs)
+Google Ads read access: oauth_failure ... ok (198µs)
+Google Ads read access: selected_account ... ok (102µs)
+Google Ads read access: wrong_account ... ok (93µs)
+Google Ads read access: invalid_id ... ok (58µs)
+Google Ads read access: provider_failure ... ok (780µs)
+running 4 tests from ./tests/google-ads-inventory-test.ts
+Google campaign inventory: success ... ok (9ms)
+Google campaign inventory: wrong_account ... ok (89µs)
+Google campaign inventory: provider_failure ... ok (862µs)
+Google campaign inventory: missing_setup ... ok (25µs)
+
+ok | 39 passed | 0 failed (191ms)

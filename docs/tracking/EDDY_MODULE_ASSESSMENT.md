@@ -1,3 +1,11 @@
+## Reporting/Gmail publication review — December 17, 2026
+
+**Prepared; not published or activated.** Three exact worker profiles preserve their current deployed authorization code and pass frozen entrypoints plus 48 Gmail / 39 reporting / 30 diagnostic tests (shared checks overlap). [Review the exact publication list and Google-only diagnostic plan](evidence/2026-12-17-reporting-publication-review/REVIEW.md). One future diagnostic would perform at most one OAuth refresh/account read and save one explicit internal audit receipt; it requires separate approval.
+
+M19/M20 remain Partial for the live Ads denial; M26 retains its dated healthy-polling evidence; M46's incident/task remain unchanged. Guard/restrictions preserved. No push, merge, deployment, provider invocation or production-data change. Remote main confirmed `48076ed` during preparation.
+
+---
+
 ## Function-lock verification follow-up — December 17, 2026
 
 **Local PASS; unpublished. The previously blocked function-entrypoint check is now resolved.** Gmail ingestion, marketing reporting and the provider diagnostic function each pass with complete frozen locks. Existing dependency versions/checksums are preserved. Wrong-checksum and missing-entry probes correctly reject; all 341 Edge tests pass.

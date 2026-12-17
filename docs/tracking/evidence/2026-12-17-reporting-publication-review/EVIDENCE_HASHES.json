@@ -1,0 +1,19 @@
+{
+  "check-website-provider-access-tests.log.original.gz": "8a0a1d2383826d2dd851e97ecc8c89d7411514645b7c9c4d509d2ba2bc3c2109",
+  "sync-marketing-performance-entrypoint.log": "fd1eed79beb010e85d0946a3829a11aee0827ff6ec4cbe9647fe853f7b02f2cf",
+  "sync-marketing-performance-tests.log": "1db224ff84364d241dd00a814604ccd9319177b1326b679d0b523a3d5e707c80",
+  "sync-marketing-performance-entrypoint.log.original.gz": "88426a26cf48c6119c4045f492a53dbd79f5c301198ff25bbcd93b014ed51861",
+  "ingest-gmail-replies-tests.log.original.gz": "6c0fcac80c43f6cd171c39b77b2198e2b5e099ee64dbf10a955206097a91c58a",
+  "ingest-gmail-replies-entrypoint.log": "fd1eed79beb010e85d0946a3829a11aee0827ff6ec4cbe9647fe853f7b02f2cf",
+  "LOSSLESS_LOGS.json": "8b575b2a25f606171b22fa8e3745a88d39141d4eb6c091179e2f255366722243",
+  "PUBLICATION_MANIFEST.json": "2f24b5854f33d65009e295828294185bcb3ed90440e1e6d945d9f14cc485d86b",
+  "check-website-provider-access-tests.log": "eac143155571ff0b0e3a0a7b493a9a11fd2d1956ec4ad93749862381c3005041",
+  "ingest-gmail-replies-tests.log": "6838c9d37ef4e7c30771055ce88cdce76417c50e62b915759c6476223847c284",
+  "check-website-provider-access-entrypoint.log.original.gz": "88426a26cf48c6119c4045f492a53dbd79f5c301198ff25bbcd93b014ed51861",
+  "check-website-provider-access-entrypoint.log": "fd1eed79beb010e85d0946a3829a11aee0827ff6ec4cbe9647fe853f7b02f2cf",
+  "VERIFICATION_RESULTS.json": "89822eda879b412853b8a4385db852c9645b41061d10e9fe77b1afa27932a054",
+  "REVIEW.md": "e2bc62ff3c85283aa5c4cc705bad2958deeb563e4afb34f62be780f9ef83a6d5",
+  "GOOGLE_ADS_REQUEST_SPEC.json": "c52e698691c0db3487cb7c9570f7deafb54b4495823aadae04652e51e7c64de4",
+  "sync-marketing-performance-tests.log.original.gz": "f107d1234072a74917b986625b8881d5e5e6eb1f965976073628f4e7da62b580",
+  "ingest-gmail-replies-entrypoint.log.original.gz": "88426a26cf48c6119c4045f492a53dbd79f5c301198ff25bbcd93b014ed51861"
+}

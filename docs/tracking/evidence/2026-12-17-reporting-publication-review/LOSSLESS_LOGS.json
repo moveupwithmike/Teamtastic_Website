@@ -1,0 +1,26 @@
+{
+  "sync-marketing-performance-entrypoint.log": {
+    "raw_sha256": "fd1eed79beb010e85d0946a3829a11aee0827ff6ec4cbe9647fe853f7b02f2cf",
+    "archive": "sync-marketing-performance-entrypoint.log.original.gz"
+  },
+  "sync-marketing-performance-tests.log": {
+    "raw_sha256": "a9fc6c39f3794b4b4def7917020172a91c7fa46b9db888a5da880aaa1ec228b9",
+    "archive": "sync-marketing-performance-tests.log.original.gz"
+  },
+  "ingest-gmail-replies-entrypoint.log": {
+    "raw_sha256": "fd1eed79beb010e85d0946a3829a11aee0827ff6ec4cbe9647fe853f7b02f2cf",
+    "archive": "ingest-gmail-replies-entrypoint.log.original.gz"
+  },
+  "check-website-provider-access-tests.log": {
+    "raw_sha256": "f83b9551029d78c830b25fb035d0812549cefa85f07f3a73a0db7688c8daa349",
+    "archive": "check-website-provider-access-tests.log.original.gz"
+  },
+  "ingest-gmail-replies-tests.log": {
+    "raw_sha256": "0e7d2da5234030073522c694c6d7431e1019c92f51cb93410409838f931fa2c3",
+    "archive": "ingest-gmail-replies-tests.log.original.gz"
+  },
+  "check-website-provider-access-entrypoint.log": {
+    "raw_sha256": "fd1eed79beb010e85d0946a3829a11aee0827ff6ec4cbe9647fe853f7b02f2cf",
+    "archive": "check-website-provider-access-entrypoint.log.original.gz"
+  }
+}

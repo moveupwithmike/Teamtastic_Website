@@ -12463,5 +12463,40 @@
     "production_provider_calls": 0,
     "production_data_or_controls_changed": false,
     "all_phase2_deferrals_and_production_findings": "OPEN"
+  },
+  "reporting_gmail_publication_review_2026_12_17": {
+    "status": "PREPARED; awaiting owner authorization; no publication or invocation",
+    "evidence": "docs/tracking/evidence/2026-12-17-reporting-publication-review/REVIEW.md",
+    "source_commit": "a19475071e5be0dc0b87d17133af7d668aaa7e2b",
+    "remote_main_verified": "48076ed531512d0362ec23566845a615f763c366",
+    "workers": {
+      "ingest-gmail-replies": {
+        "live_version": 48,
+        "prepared_tests_passed": 48
+      },
+      "sync-marketing-performance": {
+        "live_version": 29,
+        "prepared_tests_passed": 39
+      },
+      "check-website-provider-access": {
+        "live_version": 15,
+        "prepared_tests_passed": 30
+      }
+    },
+    "live_auth_code_preserved": true,
+    "website_deployment_required": false,
+    "database_migration_required": false,
+    "proposed_diagnostic": {
+      "providers": [
+        "google_ads"
+      ],
+      "maximum_invocations": 1,
+      "oauth_refresh_max": 1,
+      "account_query_max": 1,
+      "audit_receipts": 1,
+      "requires_separate_explicit_approval": true
+    },
+    "incident_or_task_resolution_included": false,
+    "deployment_guard_preserved": true
   }
 }

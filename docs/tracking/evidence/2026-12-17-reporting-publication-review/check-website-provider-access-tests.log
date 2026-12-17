@@ -1,0 +1,40 @@
+Check tests/website-provider-access-test.ts
+Check tests/google-ads-error-test.ts
+Check tests/google-ads-read-test.ts
+Check tests/google-ads-inventory-test.ts
+running 14 tests from ./tests/website-provider-access-test.ts
+Meta configured spend read is bounded and does not expose account or token ... ok (13ms)
+Website provider access: auth ... ok (370µs)
+Website provider access: stripe ... ok (72µs)
+Website provider access: apollo ... ok (1ms)
+Website provider access: reddit ... ok (71µs)
+Website provider access: missing ... ok (101µs)
+Website provider access: gmail ... ok (879µs)
+Website provider access: ai ... ok (140µs)
+Website provider access: failure ... ok (295µs)
+Website provider access: save_error ... ok (152µs)
+Meta probe uses the Website adapter version without a new configuration requirement ... ok (212µs)
+provider probe diagnoses restricted voice keys and permits only Meta read access ... ok (204µs)
+explicit Meta inventory route stays authenticated, bounded and read-only ... ok (256µs)
+news diagnostic reports temporary outage separately from rate limiting ... ok (987µs)
+running 3 tests from ./tests/google-ads-error-test.ts
+Ads diagnostics fail safely for malformed and oversized provider bodies ... ok (4ms)
+Ads diagnostics choose a deterministic allowlisted reason without raw metadata ... ok (262µs)
+Ads account diagnostics and inventory retain the same safe denial without retrying or mutating ... ok (813µs)
+running 9 tests from ./tests/google-ads-read-test.ts
+Google Ads IDs accept normal display formatting and reject unrelated characters ... ok (288µs)
+Google Ads read access: missing_ads ... ok (9ms)
+Google Ads read access: scope_missing ... ok (89µs)
+Google Ads read access: scope_unknown ... ok (117µs)
+Google Ads read access: oauth_failure ... ok (207µs)
+Google Ads read access: selected_account ... ok (113µs)
+Google Ads read access: wrong_account ... ok (85µs)
+Google Ads read access: invalid_id ... ok (54µs)
+Google Ads read access: provider_failure ... ok (767µs)
+running 4 tests from ./tests/google-ads-inventory-test.ts
+Google campaign inventory: success ... ok (9ms)
+Google campaign inventory: wrong_account ... ok (95µs)
+Google campaign inventory: provider_failure ... ok (862µs)
+Google campaign inventory: missing_setup ... ok (25µs)
+
+ok | 30 passed | 0 failed (118ms)

@@ -23,6 +23,8 @@ docs/
 
 - [Reporting/Gmail function-lock repair](tracking/evidence/2026-12-17-reporting-function-lock-repair/README.md) — resolves the local frozen entrypoint blocker without changing existing pins or bypassing integrity; unpublished.
 
+- [Reporting/Gmail publication review](tracking/evidence/2026-12-17-reporting-publication-review/REVIEW.md) — exact three-worker bundles, preserved live auth, tests and a separately scoped Google-only diagnostic/audit receipt; no publication authorized.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |
