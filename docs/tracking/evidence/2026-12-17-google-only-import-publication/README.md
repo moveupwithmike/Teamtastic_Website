@@ -32,4 +32,4 @@ Next: owner identifies the intended existing campaign/budget and its approved UT
 
 Fresh operating-control, Gmail incident and linked-task hashes exactly match their accepted baseline. Gmail incident and task remain open and unchanged. Stripe simulated; enrichment, outbound, social publishing, Reddit, ad writes and monitor off. Guard `git.deploymentEnabled=false` and all three crons unchanged. Gameplay/server/host and named prospects/tasks untouched. Seven deferrals and five production safety findings remain OPEN. No migration, permission, secret, provider-account or scheduling change.
 
-[Structured deployment, request, saved-report and preservation evidence](verification.json). Source/status Git publication is tracked separately below; no Website runtime deployment is authorized.
+[Structured deployment, request, saved-report and preservation evidence](verification.json). Source/status publication: [PR #70](https://github.com/moveupwithmike/Teamtastic_Website/pull/70), with final required-check results recorded there. No Website runtime deployment is authorized.

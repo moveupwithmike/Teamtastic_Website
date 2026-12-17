@@ -113,5 +113,11 @@
     "functions/_shared/google-ads-error.ts": "0a0d47fc89a277f50c38d8958ce81e19f8f534a2224e7d699c71903d67be609f",
     "functions/_shared/runtime.ts": "5bec63bac86c98323ee4e400cb30a0288f7cfcd514aa4e1442541c7ba503b381",
     "functions/_shared/advertising-report.js": "1b694817805671e3fc3a2f1b023906338728335739925c8e894b1db120a1a5b8"
+  },
+  "git_publication": {
+    "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/70",
+    "guard_preserved": true,
+    "website_deployment_records_for_head": 0,
+    "required_checks": "See PR checks for final authoritative status"
   }
 }
