@@ -1,0 +1,16 @@
+
+> temp_next_app@0.1.0 test
+> vitest run
+
+(node:77801) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /Users/moveupwithmike/.codex/worktrees/reporting-gmail-recovery-20261217/Teamtastic_Website
+
+(node:77895) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  143 passed (143)
+      Tests  1587 passed (1587)
+   Start at  17:48:52
+   Duration  11.94s (transform 5.30s, setup 13.00s, import 11.01s, tests 13.88s, environment 24.59s)
