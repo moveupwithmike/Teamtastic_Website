@@ -344,10 +344,10 @@
       "name": "Advertising and spending controls",
       "plain_english": "Applies approval and spending limits to advertising activity.",
       "status": "Partial",
-      "current_findings": "Verified Google-only import remains successful and empty for seven-day activity. Fresh exact-account UI review shows empty shared-budget table; individual campaign budgets and IDs remain unverified. No advertising mappings exist. Shared-budget emptiness is not proof of no individual budgets or lifetime spend. Writes/monitor stay off.",
+      "current_findings": "Owner confirms no paid campaign has run. Latest saved Google seven-day activity report successful/empty; zero advertising mappings and both cost ledgers empty. Individual budget/live mapped-campaign protection remain unverified, not required to invent or activate a campaign. Writes/monitor OFF.",
       "operating_state": "Ad writes/monitor OFF; selected-account read verified",
       "readiness": "Google and supported single-ad-set Meta safeguards tested and published; live mapped-campaign protection unverified, all writes/monitor Off.",
-      "next_action": "Owner identifies intended existing campaign/account or confirms none. Read its budget ID/layout, amount, currency/time zone and sharing/reference count without activation. Budget caps must not be recorded as actual spend.",
+      "next_action": "Keep advertising inactive. Before any separately approved paid campaign, verify account/campaign/budget IDs, currency/time zone, caps and destination tracking; then reconcile actual dated cost. No historic paid-campaign reconciliation applicable yet.",
       "readiness_review_date": "2026-11-27",
       "live_provider_evidence": "docs/tracking/evidence/2026-11-23-advertising-scheduler/verification.json",
       "readiness_class": "Partial",
@@ -365,17 +365,18 @@
       "campaign_cost_review_evidence": "docs/tracking/evidence/2026-12-17-google-ads-campaign-report/README.md",
       "google_only_import_repair_evidence": "docs/tracking/evidence/2026-12-17-google-only-report-import/README.md",
       "google_only_publication_evidence": "docs/tracking/evidence/2026-12-17-google-only-import-publication/README.md",
-      "campaign_budget_review_evidence": "docs/tracking/evidence/2026-12-17-campaign-budget-attribution-review/README.md"
+      "campaign_budget_review_evidence": "docs/tracking/evidence/2026-12-17-campaign-budget-attribution-review/README.md",
+      "actual_cost_outcome_review_evidence": "docs/tracking/evidence/2026-12-17-actual-cost-outcome-review/README.md"
     },
     {
       "id": "M20",
       "name": "Marketing costs and return",
       "plain_english": "Combines campaign activity, costs and revenue to show what marketing produces.",
       "status": "Partial",
-      "current_findings": "Historical tracking-query fix published and live verified: eleven inquiries normalized read-time, three split rows collapsed (168 to 165), business totals unchanged. Original page/UTM, costs, controls and Gmail incident/task hashes preserved. Exact two-function bodies and owner explanation verified. Required CI and narrow Website build PASS; actual positive costs/outcome attribution remains unverified.",
+      "current_findings": "Read-only outcome/cost reconciliation PASS. Owner confirms no paid campaign has run; actual positive paid ROI DEFERRED. Both cost ledgers/mappings empty. Website 30-day report: 15 classified inquiries, 5 qualified by linked deal signals, no completed calls/proposals/payments; all 15 lack campaign tags. Counts independently reconcile; ROAS null. Matching fixes live. Gmail/task/controls unchanged.",
       "readiness_class": "Partial",
       "operating_state": "Reporting/calculations live",
-      "next_action": "Reconcile approved actual campaign costs, mappings and outcomes before claiming business ROI. Keep functional/unknown queries and legacy query-cost entries separate for explicit review; no automatic allocation.",
+      "next_action": "No paid activation needed for draft-only beta. Defer actual paid ROI until a separately approved campaign has real dated costs, exact UTM/page mapping and eligible outcomes. Apollo/subscription cost requires authoritative monetary records and deliberate allocation.",
       "assessment_as_of": "2026-12-17",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
@@ -394,7 +395,8 @@
       "cost_page_matching_fix_evidence": "docs/tracking/evidence/2026-12-17-cost-page-matching-fix/README.md",
       "cost_page_publication_evidence": "docs/tracking/evidence/2026-12-17-cost-page-publication/README.md",
       "historical_query_matching_fix_evidence": "docs/tracking/evidence/2026-12-17-historical-query-matching/README.md",
-      "historical_query_publication_evidence": "docs/tracking/evidence/2026-12-17-historical-query-publication/README.md"
+      "historical_query_publication_evidence": "docs/tracking/evidence/2026-12-17-historical-query-publication/README.md",
+      "actual_cost_outcome_review_evidence": "docs/tracking/evidence/2026-12-17-actual-cost-outcome-review/README.md"
     },
     {
       "id": "M21",
@@ -12660,5 +12662,12 @@
     "collapsed_rows": 3,
     "gmail_incident_task_controls": "unchanged",
     "module_status": "Partial: actual business ROI unverified"
+  },
+  "actual_cost_outcome_review_2026_12_17": {
+    "evidence": "docs/tracking/evidence/2026-12-17-actual-cost-outcome-review/README.md",
+    "result": "PASS for read-only reconciliation",
+    "owner_confirmation": "No paid campaign has run yet",
+    "positive_paid_roi": "DEFERRED until applicable approved campaign",
+    "production_mutations": 0
   }
 }
