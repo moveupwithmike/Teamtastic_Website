@@ -37,6 +37,8 @@ docs/
 
 - [Google-only import local repair and publication review](tracking/evidence/2026-12-17-google-only-report-import/README.md) — isolated selector/receipt tests pass; fresh live import and actual attribution remain pending.
 
+- [Published Google-only worker and fresh saved report](tracking/evidence/2026-12-17-google-only-import-publication/README.md) — one successful isolated import, other reports/Gmail controls unchanged; actual positive attribution still unverified.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |
