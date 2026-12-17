@@ -358,3 +358,23 @@ Deno.test("getGoogleMarketingAccessToken throws on a failed token exchange", asy
     );
   });
 });
+
+Deno.test('Google Ads 403 retains only recognized provider reason codes, never raw details',async()=>{
+ const cases=[
+  {body:{error:{details:[{'@type':'type.googleapis.com/google.ads.googleads.v25.errors.GoogleAdsFailure',errors:[{errorCode:{authorizationError:'USER_PERMISSION_DENIED'},message:'secret customer payload'}]}]}},suffix:'__user_permission_denied'},
+  {body:{error:{details:[{'@type':'type.googleapis.com/google.rpc.ErrorInfo',reason:'ACCESS_TOKEN_SCOPE_INSUFFICIENT',metadata:{private:'secret'}}]}},suffix:'__access_token_scope_insufficient'},
+  {body:{error:{details:[{'@type':'type.googleapis.com/google.rpc.ErrorInfo',reason:'SERVICE_DISABLED'}]}},suffix:'__service_disabled'},
+  {body:{error:{details:[{'@type':'type.googleapis.com/google.rpc.ErrorInfo',reason:'SECRET_CUSTOMER_PAYLOAD'}]}},suffix:''},
+  {body:{error:{details:[{'@type':'untrusted',reason:'SERVICE_DISABLED'}]}},suffix:''},
+  {body:{error:{details:'corrupt',message:'secret customer payload'}},suffix:''},
+ ];
+ for(const c of cases)await withEnv({...GOOGLE_CREDS,GOOGLE_ADS_CUSTOMER_ID:'1234567890'},async()=>{
+  let calls=0;
+  await withStubbedFetch(tokenThenApi(()=>{calls++;return Response.json(c.body,{status:403});}),async()=>{
+   let message='';try{await syncGoogleAds();}catch(e){message=(e as Error).message;}
+   assert(message===`google_ads_search_403${c.suffix}`,`safe diagnosis ${message}`);
+   assert(calls===1,'403 must not be blindly retried');
+   assert(!message.includes('secret'),'raw provider data is excluded');
+  });
+ });
+});

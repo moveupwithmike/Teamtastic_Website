@@ -1,0 +1,53 @@
+error: The lockfile is out of date. Run `deno install --frozen=false`, or rerun with `--frozen=false` to update it.
+changes:
+  6 | +    "npm:openai@^4.52.5": "4.104.0",
+    | ...
+ 18 | +    },
+ 19 | +    "@supabase/functions-js@2.111.0": {
+ 20 | +      "integrity": "6714657239e73db50c4d6a65cb7e99e36301289b9d180062755e5c081e3b62b5"
+    | ...
+ 24 | +    "@types/node-fetch@2.6.13": {
+ 25 | +      "integrity": "sha512-QGpRVpzSaUs30JBSGPjOg4Uveu384erbHBoT1zeONvyCfwQxIkUshLAOqN/k9EjGviPRmWTTe6aH2qySWKTVSw==",
+ 26 | +      "dependencies": [
+ 27 | +        "@types/node",
+ 28 | +        "form-data"
+ 29 | +      ]
+ 30 | +    },
+ 31 | +    "@types/node@18.19.130": {
+ 32 | +      "integrity": "sha512-GRaXQx6jGfL8sKfaIDD6OupbIHBr9jv7Jnaml9tB7l4v068PAOXqfcujMMo5PhbIs6ggR1XODELqahT2R8v0fg==",
+ 33 | +      "dependencies": [
+ 34 | +        "undici-types"
+ 35 | +      ]
+ 36 | +    },
+ 37 | +    "abort-controller@3.0.0": {
+ 38 | +      "integrity": "sha512-h8lQ8tacZYnR3vNQTgibj+tODHI5/+l06Au2Pcriv/Gmet0eaj4TwWH41sO9wnHDiQsEj19q0drzdWdeAHtweg==",
+ 39 | +      "dependencies": [
+ 40 | +        "event-target-shim"
+ 41 | +      ]
+ 42 | +    },
+ 43 | +    "agentkeepalive@4.6.0": {
+ 44 | +      "integrity": "sha512-kja8j7PjmncONqaTsB8fQ+wE2mSU2DJ9D4XKoJ5PFWIdRMa6SLSN1ff4mOr4jCbfRSsxR4keIiySJU0N9T5hIQ==",
+ 45 | +      "dependencies": [
+ 46 | +        "humanize-ms"
+ 47 | +      ]
+ 48 | +    },
+ 49 | +    "asynckit@0.4.0": {
+ 50 | +      "integrity": "sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q=="
+ 51 | +    },
+ 52 | +    "call-bind-apply-helpers@1.0.2": {
+ 53 | +      "integrity": "sha512-Sp1ablJ0ivDkSzjcaJdxEunN5/XvksFJ2sMBFfq6x0ryhQV/2b/KwFe21cMpmHtPOSij8K99/wSfoEuTObmuMQ==",
+ 54 | +      "dependencies": [
+ 55 | +        "es-errors",
+ 56 | +        "function-bind"
+ 57 | +      ]
+ 58 | +    },
+ 59 | +    "combined-stream@1.0.8": {
+ 60 | +      "integrity": "sha512-FQN4MRfuJeHf7cBbBMJFXhKSDq+2kAArBlmRBvcvFE5BB1HZKXtSFASDhdlz9zOYwxh8lDdnvmMOe/+5cdoEdg==",
+ 61 | +      "dependencies": [
+ 62 | +        "delayed-stream"
+ 63 | +      ]
+ 64 | +    },
+ 65 | +    "delayed-stream@1.0.0": {
+ 66 | +      "integrity": "sha512-ZySD7Nf91aLB0RxL4KGrKHBXl7Eds1DAmEdcoVawXnLD7SDhpNgtuII2aAkg7a7QS41jxPSZ17p4VdGnMHk3MQ=="
+ 67 | +    },
+... 159 more lines omitted ...

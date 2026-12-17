@@ -23,3 +23,10 @@ Deno.test('dedicated Search Console snapshot cannot be overwritten by generic sy
  const r=await handleMarketingSync(new Request('https://example.invalid',{method:'POST'}),{authorize:async()=>null,createClient:()=>({from:()=>({select:()=>({eq:()=>({single:async()=>({data:{master_enabled:true,marketing_reporting_sync_enabled:true}})})})})}) as any,syncers:[{platform:'google_search_console',sync:async()=>{called=true;return {};}}],now:()=>new Date()});
  assert((await r.json()).results.google_search_console==='dedicated_collector' && !called,'separate collector');
 });
+
+Deno.test('safe Ads denial reason survives the failure receipt without becoming a successful report',async()=>{
+ let saved:any;
+ const db={from:(table:string)=>{const q:any={select:()=>q,eq:()=>q,upsert:(v:any)=>{saved=v;return q;},single:async()=>table==='system_config'?{data:{master_enabled:true,marketing_reporting_sync_enabled:true}}:{data:{id:'fictional'}}};return q;}};
+ const response=await handleMarketingSync(new Request('https://example.invalid',{method:'POST'}),{authorize:async()=>null,createClient:()=>db as any,syncers:[{platform:'google_ads',sync:async()=>{throw Error('google_ads_search_403__service_disabled');}}],now:()=>new Date('2026-12-17T18:00:00Z')});
+ const body=await response.json();assert(response.status===503&&!body.synced,'failure remains failure');assert(saved.error==='google_ads_search_403__service_disabled','reason retained');assert(JSON.stringify(saved.metrics)==='{}','no invented cost or successful account report');
+});

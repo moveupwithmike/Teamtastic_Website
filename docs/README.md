@@ -18,6 +18,9 @@ docs/
 
 ---
 
+- [December 17 reporting/Gmail local repair review](tracking/evidence/2026-12-17-reporting-gmail-recovery/README.md) — saved Ads denial, recovered Gmail polling, local fixes/tests and explicit publication limits.
+- [Proposed historical Gmail recovery note](tracking/evidence/2026-12-17-reporting-gmail-recovery/PROPOSED_RECOVERY_NOTE.md) — review only; no incident/task update applied.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |

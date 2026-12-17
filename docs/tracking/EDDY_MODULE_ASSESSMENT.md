@@ -1,3 +1,20 @@
+## Reporting and Gmail scoped review — December 17, 2026
+
+**Local fixes tested; unpublished. Live Ads access remains unresolved.** PR #67 is merged into main with its deployment guard; older candidate/guard/Deno headings below retain their dated pre-merge scope. No new push, merge, deployment or activation occurred in this review.
+
+| Module | What works | What remains |
+|---|---|---|
+| M19 Advertising controls | Existing tested safeguards stay off; local safe Ads denial diagnostics pass | Google Ads reports fail with 403 since December 8; exact reason not retained; provider access not fixed |
+| M20 Costs and return | Existing calculation/reporting checks | Partial: missing Ads feed and unproven positive cost/outcome attribution |
+| M26 Gmail replies | Current polling healthy; local bounded GET server-error recovery passes | Local fix unpublished; inherited complete function-lock verification blocked; no fresh delivered reply test |
+| M46 Incidents | Original failure and later recovery evidence preserved | Partial: historical incident still open; resolution would complete one owner task and has not been applied |
+
+**Verification:** 341 Edge and 1,550 Website tests pass; normal/configured strict types, Website lint/audit gate and Webpack pass. Three old Deno lint findings and an inherited frozen function-entrypoint lock gap remain documented, not bypassed. Protected prospect/company/task and operating-control hashes match. [Full evidence and next steps](evidence/2026-12-17-reporting-gmail-recovery/README.md). [Proposed recovery note, not applied](evidence/2026-12-17-reporting-gmail-recovery/PROPOSED_RECOVERY_NOTE.md).
+
+Stripe simulated; enrichment, outbound, social, Reddit and ad writes remain off. No provider calls, production-data/task changes or gameplay/server/host work. Seven deferrals and five production findings remain OPEN. Other module rows retain their historical verification dates.
+
+---
+
 ## Local Deno integrity repair — December 17, 2026
 
 **Affected Edge test phase PASS locally; unpublished.** Exact test-only npm `tslib@2.8.1` is integrity-pinned in a dedicated frozen test lock. Final cold and cached-only runs each pass **328 tests / 33 files**; wrong-checksum and missing-lock probes reject. Production function source/locks, root lock, Website dependencies, deployment guard and cron settings are unchanged.

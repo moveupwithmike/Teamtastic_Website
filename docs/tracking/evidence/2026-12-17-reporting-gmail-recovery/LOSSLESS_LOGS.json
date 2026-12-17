@@ -1,0 +1,62 @@
+{
+  "gmail-entrypoint.log": {
+    "raw_sha256": "177bcd1057bd0502e40a82e043dee2b959d7179bf13e453ff7bdf0c3df066b94",
+    "raw_bytes": 1958,
+    "archive": "gmail-entrypoint.log.original.gz"
+  },
+  "gmail-entrypoint-baseline.log": {
+    "raw_sha256": "177bcd1057bd0502e40a82e043dee2b959d7179bf13e453ff7bdf0c3df066b94",
+    "raw_bytes": 1958,
+    "archive": "gmail-entrypoint-baseline.log.original.gz"
+  },
+  "deno-lint.log": {
+    "raw_sha256": "1b46ca82240fa212284faecf77b9c33744d3f062332e1fa1d88acba7ef287e86",
+    "raw_bytes": 2190,
+    "archive": "deno-lint.log.original.gz"
+  },
+  "strict.log": {
+    "raw_sha256": "31d992f7317840779686dce579bcd4439677d9fe6f4f574c53212522ab775112",
+    "raw_bytes": 162,
+    "archive": "strict.log.original.gz"
+  },
+  "edge-types.log": {
+    "raw_sha256": "7eab595100a4e2e8fbc95cda77c27338b0ee168657d49a2aa5190f786b8aafa8",
+    "raw_bytes": 138,
+    "archive": "edge-types.log.original.gz"
+  },
+  "lint-baseline.log": {
+    "raw_sha256": "dac2890463a6ce502823db32e3f4e636d219621be7f129b8cfa659ac68fd0c20",
+    "raw_bytes": 1889,
+    "archive": "lint-baseline.log.original.gz"
+  },
+  "check.log": {
+    "raw_sha256": "a1ddb434a74095a5013951b087325bef72afbeee774a2cdb859ce63c982e52c3",
+    "raw_bytes": 2301,
+    "archive": "check.log.original.gz"
+  },
+  "before.log": {
+    "raw_sha256": "04487d753d3a1acc24c443caa1d18ffc776161d44a5a93e26cc063cc057d8e50",
+    "raw_bytes": 8450,
+    "archive": "before.log.original.gz"
+  },
+  "entrypoints.log": {
+    "raw_sha256": "2e6d496e227a4239adcb9bb23b6c8214a08227c08c997ddf1540eb0296645adb",
+    "raw_bytes": 2309,
+    "archive": "entrypoints.log.original.gz"
+  },
+  "edge.log": {
+    "raw_sha256": "1288d21b7f302ba05cafab9e145072edd0b33ac02db307379ed2e19270ee3ff9",
+    "raw_bytes": 28103,
+    "archive": "edge.log.original.gz"
+  },
+  "after.log": {
+    "raw_sha256": "90e9955b460a787a29990129b28bdc796d51e610f25c7993b72d93c010084cb9",
+    "raw_bytes": 4521,
+    "archive": "after.log.original.gz"
+  },
+  "build.log": {
+    "raw_sha256": "4b4caa87c739e09593a75069febde877b1dba5b5057674949e023cc897219ca4",
+    "raw_bytes": 5197,
+    "archive": "build.log.original.gz"
+  }
+}
