@@ -1,3 +1,13 @@
+## Google Ads account-status review — December 17, 2026 (local update)
+
+**Blocker identified from account-specific evidence:** Google's December 7 notice says Teamtastic **685-140-9318 was canceled**. This fits daily 403 errors starting December 8 and the recent CUSTOMER_NOT_ENABLED response; OAuth/scope had passed. Who canceled it and why are not established.
+
+M19/M20 remain **Partial**. A separate two-step verification gate prevents detailed Ads UI inspection; its target identity and causal relationship to the API denial are unverified. No security setting, account, billing or campaign changed. No new API probe. Gmail incident/task hashes still match and remain unchanged; guard/restrictions preserved.
+
+[Account evidence, limits and safe next steps](evidence/2026-12-17-google-ads-account-status/README.md). Documentation-only update, not published. Earlier runtime release remains on main/live as recorded below.
+
+---
+
 ## Reporting/Gmail release — December 17, 2026 (published)
 
 **PR #68 merged; three workers deployed and source/auth verified.** Diagnostics v16, reporting v30, Gmail v49; all reject unsigned requests. Guard/crons unchanged; no Vercel deployment.

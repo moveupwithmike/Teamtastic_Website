@@ -27,6 +27,8 @@ docs/
 
 - [Published reporting/Gmail release and single Ads diagnostic](tracking/evidence/2026-12-17-reporting-gmail-publication/README.md) — three deployed workers, CUSTOMER_NOT_ENABLED account blocker, natural Gmail poll, unchanged incident/task and controls.
 
+- [Google Ads account-status review](tracking/evidence/2026-12-17-google-ads-account-status/README.md) — exact cancellation notice, separate two-step gate, unchanged restrictions; local read-only assessment.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |
