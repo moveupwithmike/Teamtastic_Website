@@ -49,6 +49,8 @@ docs/
 
 - [Historical query-string matching publication and live verification](tracking/evidence/2026-12-17-historical-query-publication/README.md) — approved migration/UI release, preserved originals/controls/Gmail; actual ROI still Partial.
 
+- [Actual campaign cost/outcome review](tracking/evidence/2026-12-17-actual-cost-outcome-review/README.md) — owner confirms no paid campaign; recorded outcomes reconcile; actual positive paid ROI deferred.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |
