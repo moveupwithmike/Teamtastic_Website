@@ -1,0 +1,35 @@
+{
+  "note": "Trailing whitespace and terminal carriage returns normalized only for readable logs; complete original bytes preserved losslessly. Test outcomes unchanged.",
+  "archives": [
+    {
+      "readable_log": "docs/tracking/evidence/2026-12-17-eddy-inactive-candidate/lint.log",
+      "original_archive": "docs/tracking/evidence/2026-12-17-eddy-inactive-candidate/lint.log.original.gz",
+      "original_sha256": "753ac345e91d1424cc33fe7946f648133216a167a7162445ad53b0edd7dbb282",
+      "archive_sha256": "27ee5b1ca03d8663f57e677299a2677e7c6dc7b6f194ad30b82a8a95af799953"
+    },
+    {
+      "readable_log": "docs/tracking/evidence/2026-12-17-eddy-inactive-candidate/webpack-build.log",
+      "original_archive": "docs/tracking/evidence/2026-12-17-eddy-inactive-candidate/webpack-build.log.original.gz",
+      "original_sha256": "7607b471921bdb59c91fc7662270fabaaa3f7fb9e1028dc1629ce85954dd705b",
+      "archive_sha256": "280e7bd3083e0fd92a135da2a294a5a66873533d3e65bfff52b25532a3f62a9a"
+    },
+    {
+      "readable_log": "docs/tracking/evidence/2026-12-17-eddy-inactive-candidate/lint-locked.log",
+      "original_archive": "docs/tracking/evidence/2026-12-17-eddy-inactive-candidate/lint-locked.log.original.gz",
+      "original_sha256": "32865d7e79df849d80122ae6e1a32e6e284e260c96353c0aff5a6e8d1da138ce",
+      "archive_sha256": "9d7bfbb3d44409b37f644e2e2c88072198fa0d78f0dad7931344fffeebbbf7a7"
+    },
+    {
+      "readable_log": "docs/tracking/evidence/2026-12-17-eddy-inactive-candidate/lint-final.log",
+      "original_archive": "docs/tracking/evidence/2026-12-17-eddy-inactive-candidate/lint-final.log.original.gz",
+      "original_sha256": "32865d7e79df849d80122ae6e1a32e6e284e260c96353c0aff5a6e8d1da138ce",
+      "archive_sha256": "9d7bfbb3d44409b37f644e2e2c88072198fa0d78f0dad7931344fffeebbbf7a7"
+    },
+    {
+      "readable_log": "docs/tracking/evidence/2026-12-17-eddy-inactive-candidate/webpack-locked.log",
+      "original_archive": "docs/tracking/evidence/2026-12-17-eddy-inactive-candidate/webpack-locked.log.original.gz",
+      "original_sha256": "66248ccba1e8d5da02f184b5abe065f8117e8a5ab5de619cae31b44f08a2555d",
+      "archive_sha256": "d3bd555928919f2c33d513286ff086f9d5010c82f0eb80dc4cb5707c827e5c45"
+    }
+  ]
+}

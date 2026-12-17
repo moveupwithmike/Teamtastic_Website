@@ -62,3 +62,5 @@ The Markdown status table and JSON status records add a current dated inactive-c
 The next step is owner review of this candidate's exact diff, limitations and evidence. No merge, push, PR, deployment or activation is performed. Confirm hosting triggers and refresh main before any separately authorized promotion; main changes invalidate the assumption that this candidate is still based on the current release.
 
 Stripe remains simulated. Enrichment, outbound/prospecting, social publishing, Reddit and ad writes remain off. No business-provider calls, sending, scheduling, named prospect/task changes or production operations occurred. Gameplay, game server and host dashboard were not changed. No 3D, 3E, Phase 6 or unrelated implementation began.
+
+Readable command logs normalize terminal carriage returns/trailing whitespace for Git checks. Complete original bytes are retained in `.original.gz` archives indexed and hashed in [LOSSLESS_LOG_ARCHIVES.json](LOSSLESS_LOG_ARCHIVES.json). No failed result was removed. This final adjustment changes documentation/evidence only.

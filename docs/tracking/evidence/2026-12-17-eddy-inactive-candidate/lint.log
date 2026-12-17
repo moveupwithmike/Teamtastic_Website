@@ -6,4 +6,3 @@
   1:25  error  'fixtureBrand' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
 
 ✖ 2 problems (1 error, 1 warning)
-
