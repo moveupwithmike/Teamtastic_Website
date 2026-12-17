@@ -1,0 +1,93 @@
+{
+  "scope": "Read-only Google campaign/shared-budget review and Website attribution inspection; local documentation only",
+  "source_base": "58eaf1ef74408ba45a1d4bf18f92c356fe9c1d56",
+  "account": {
+    "name": "Teamtastic",
+    "customer_id": "685-140-9318",
+    "identity": "confirmed selected in Chrome Google account popup"
+  },
+  "browser": {
+    "reviewed_date": "2026-12-17",
+    "campaign_view": "All campaigns; last seven days Dec 10\u201316; enabled/paused filters, 0 rows in view",
+    "shared_budget_view": "Tools / Budgets and bidding / Shared budgets",
+    "shared_budget_rows_visible": 0,
+    "shared_budget_table_columns": [
+      "Name",
+      "Daily budget",
+      "# Campaigns",
+      "Cost"
+    ],
+    "limitations": [
+      "Shared-budget view is not inventory of individual campaign budgets",
+      "Filtered campaign view and empty seven-day activity do not prove absence of all historical campaigns/spend",
+      "No campaign ID, individual budget ID or actual cost is available from reviewed views"
+    ],
+    "no_saved_settings_changed": true,
+    "no_billing_actions": true
+  },
+  "live": {
+    "checked_at": "2026-12-17T19:54:29.546818Z",
+    "latest_google_report": {
+      "id": "7d9556c6-08cb-483d-b981-414b5c4caf26",
+      "fetched_at": "2026-12-17T19:44:51.670Z",
+      "error": null,
+      "customer_id": "6851409318",
+      "campaign_rows": 0,
+      "lookback_days": 7,
+      "coverage": "complete activity sample, cap 20; not campaign inventory"
+    },
+    "campaign_control_rows": 0,
+    "website_cost_rows": 0,
+    "eddy_cost_rows": 0
+  },
+  "roi_read": {
+    "checked_at": "2026-12-17T19:54:47.025266Z",
+    "days": 30,
+    "visitors": 1396,
+    "production_inquiries": 15,
+    "qualified_leads": 5,
+    "recorded_revenue": 0,
+    "recorded_spend_cents": 0,
+    "roas": null,
+    "google_attribution_rows": 0,
+    "paid_attribution_rows": 0,
+    "paid_attributed_leads": 0,
+    "live_function_md5": "23dd5e0dfaba81314718515b1a81b526"
+  },
+  "confirmed_issue": {
+    "id": "ROI-LANDING-ALL",
+    "status": "OPEN, not fixed in read-only scope",
+    "severity": "Medium \u2014 attribution/report accuracy",
+    "description": "Cost form defaults landing_page to all; live ROI joins on exact landing_page and does not implement all as wildcard/roll-up. Costs and leads can remain separate despite matching campaign dimensions.",
+    "source_evidence": [
+      "src/app/office/(private)/roi/page.js:24",
+      "src/lib/server/office/growth-actions.js:23",
+      "supabase/migrations/20261121155005_restore_live_sales_records.sql:238"
+    ],
+    "read_only_fictional_checks": {
+      "normalized_source_medium_campaign_match": true,
+      "default_all_landing_page_matches": false,
+      "exact_page_would_match": true,
+      "production_rows_written": 0
+    },
+    "normalization_note": "cpc and paid both normalize to paid; mismatch persists solely because all is not /game-show. Preliminary raw-value check was superseded by normalized check.",
+    "observed_actual_affected_costs": 0,
+    "recommended_next_scope": "Require/select an exact tracked page, explain the scope and validate normalized matching dimensions; define and separately approve allocation before supporting campaign-wide multi-page costs. No duplicate/all-to-every-page allocation."
+  },
+  "preservation": {
+    "controls_hash": "9dc29ea16ece6787066b64d03bcb4573",
+    "incident_hash": "521e81843a00e6898a7009debb8a28d2",
+    "linked_task_hash": "308e84f28920f143b0a78335ec4c87e7",
+    "guard_crons": "unchanged",
+    "provider_worker_invocations": 0,
+    "production_writes": 0,
+    "source_changes": 0,
+    "push_merge_deploy": false
+  },
+  "disposition": {
+    "fresh_google_import": "Working for verified import",
+    "M19": "Partial",
+    "M20": "Partial; confirmed landing-page default issue plus missing actual data",
+    "next_fix": "ROI-LANDING-ALL, after separately authorized implementation scope"
+  }
+}

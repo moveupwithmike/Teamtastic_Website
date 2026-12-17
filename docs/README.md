@@ -39,6 +39,8 @@ docs/
 
 - [Published Google-only worker and fresh saved report](tracking/evidence/2026-12-17-google-only-import-publication/README.md) — one successful isolated import, other reports/Gmail controls unchanged; actual positive attribution still unverified.
 
+- [Read-only campaign, budget and attribution review](tracking/evidence/2026-12-17-campaign-budget-attribution-review/README.md) — missing actual tracking/cost setup; confirmed unresolved all-page default mismatch; no source/production change.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |
