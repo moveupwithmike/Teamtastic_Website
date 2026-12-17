@@ -1,0 +1,169 @@
+{
+  "result": "PASS for authorized publication and live matching; M20 remains Partial overall",
+  "source_pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/73",
+  "source_commit": "b78598150193311e2abcaf079203a64b3639a1bb",
+  "merge_commit": "8758b639203a4d71a0e8d095384937305c97a31c",
+  "ci": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/50179283169",
+  "required_checks": [
+    "check PASS",
+    "edge-functions-typecheck PASS",
+    "database-regression PASS"
+  ],
+  "migration": {
+    "project": "cutcpkegxwhnafrvfbcd",
+    "name": "normalize_website_roi_tracking_pages",
+    "sha256": "cc3a2502c5f35c25b16f03a9a7a0254cbceb95516119069848e3165f409ff3fa",
+    "applied": true,
+    "final_bodies_match_exact_tested_sql": true
+  },
+  "live": {
+    "before": {
+      "summary": {
+        "roas": null,
+        "leads": 15,
+        "revenue": 0,
+        "deposits": 0,
+        "visitors": 1398,
+        "spend_cents": 0,
+        "waste_flags": 29,
+        "proposals_sent": 0,
+        "discovery_calls": 0,
+        "qualified_leads": 5
+      },
+      "checked_at": "2026-12-17T23:03:17.535289+00:00",
+      "costs_hash": "d751713988987e9331980363e24189ce",
+      "query_rows": 3,
+      "report_acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "campaign_rows": 168,
+      "controls_hash": "9dc29ea16ece6787066b64d03bcb4573",
+      "helper_exists": false,
+      "incident_hash": "521e81843a00e6898a7009debb8a28d2",
+      "linked_task_hash": "308e84f28920f143b0a78335ec4c87e7",
+      "roi_function_hash": "23dd5e0dfaba81314718515b1a81b526",
+      "historical_lead_pages_hash": "3c9d6779b25ef7eb8e947a11358d7c4e"
+    },
+    "after_migration": {
+      "summary": {
+        "roas": null,
+        "leads": 15,
+        "revenue": 0,
+        "deposits": 0,
+        "visitors": 1398,
+        "spend_cents": 0,
+        "waste_flags": 28,
+        "proposals_sent": 0,
+        "discovery_calls": 0,
+        "qualified_leads": 5
+      },
+      "functions": [
+        {
+          "acl": "{postgres=X/postgres,service_role=X/postgres}",
+          "hash": "67d575e7da9a4ba2718b0e88fa0a8368",
+          "name": "get_lead_source_roi",
+          "search_path": [
+            "search_path=\"\""
+          ],
+          "anon_execute": false,
+          "service_execute": true,
+          "security_definer": false,
+          "authenticated_execute": false
+        },
+        {
+          "acl": "{postgres=X/postgres,service_role=X/postgres}",
+          "hash": "9c0e765df858feef0f800cbdfa9e02bc",
+          "name": "website_roi_page_key",
+          "search_path": [
+            "search_path=\"\""
+          ],
+          "anon_execute": false,
+          "service_execute": true,
+          "security_definer": false,
+          "authenticated_execute": false
+        }
+      ],
+      "checked_at": "2026-12-17T23:04:16.469168+00:00",
+      "costs_hash": "d751713988987e9331980363e24189ce",
+      "query_rows": 0,
+      "campaign_rows": 165,
+      "controls_hash": "9dc29ea16ece6787066b64d03bcb4573",
+      "incident_hash": "521e81843a00e6898a7009debb8a28d2",
+      "matching_policy": {
+        "version": "tracking_only_v1",
+        "normalized_leads": 11,
+        "cost_keys_unchanged": true,
+        "originals_unchanged": true,
+        "retained_query_rows": 0
+      },
+      "linked_task_hash": "308e84f28920f143b0a78335ec4c87e7",
+      "historical_lead_pages_hash": "3c9d6779b25ef7eb8e947a11358d7c4e"
+    },
+    "final": {
+      "bodies": {
+        "get_lead_source_roi": "ba7a35919eef8fd66d0b48cef4336d4f",
+        "website_roi_page_key": "2f7b1d11d564526667c0fd3dfbb6f2fc"
+      },
+      "checked_at": "2026-12-17T23:10:36.642091+00:00",
+      "costs_hash": "d751713988987e9331980363e24189ce",
+      "controls_hash": "9dc29ea16ece6787066b64d03bcb4573",
+      "incident_hash": "521e81843a00e6898a7009debb8a28d2",
+      "linked_task_hash": "308e84f28920f143b0a78335ec4c87e7",
+      "historical_lead_pages_hash": "3c9d6779b25ef7eb8e947a11358d7c4e"
+    }
+  },
+  "release_manifest": {
+    "previous_deployment": "dpl_3eXSnakw6UtwA4AysvpcnTYQ52Vz",
+    "base_archive_commit": "9644207d685f21fada1e3c12a132cae4ed945a36",
+    "previous_scoped_release_commit": "41c48b06cdc6e20c04805905ef6ddcebf9f2a057",
+    "changes_from_previous_live": [
+      {
+        "path": "src/app/office/(private)/roi/page.js",
+        "previous_sha256": "d78152ac797e6834a25f69ccfdee4399117ab4ce93f456d19577fe4e25926219",
+        "new_sha256": "4d1b800512efdf42fa13fa822ed779b07dccca2e97e392eaf372171f3cf5a1d2"
+      },
+      {
+        "path": "src/app/office/(private)/page.test.jsx",
+        "previous_sha256": "c23fe9e62ad097e36716549737307594f0695122222d84e8ab20b6fcd0aad135",
+        "new_sha256": "23b294051a09cc0cafd64059e348f418329ec9123ac9477ba9e0cd3076f87741"
+      }
+    ],
+    "guard_crons_and_dependencies": "preserved exactly",
+    "inactive_foundation_not_included": true,
+    "unchanged_base_files_verified": 2401
+  },
+  "deployment": {
+    "id": "dpl_8BDj4U4kVJKU9YaxHykuqYF5LfA7",
+    "url": "teamtastic-website-qbqt62l4i-accendo.vercel.app",
+    "state": "READY",
+    "production_domain": "https://www.teamtastic.events"
+  },
+  "browser": {
+    "owner_page": "https://www.teamtastic.events/office/roi",
+    "new_version_gated_explanation_visible": true,
+    "public_rows": {
+      "/virtual-holiday-party": {
+        "visitors": 18,
+        "leads": 8,
+        "qualified": 3
+      },
+      "/virtual-family-game-night": {
+        "visitors": 3,
+        "leads": 2,
+        "qualified": 0
+      }
+    },
+    "no_forms_submitted": true
+  },
+  "tests": {
+    "prior_sql_assertions": 103,
+    "prior_website_tests": 1587,
+    "exact_release_focused_tests": 105,
+    "normal_strict_types_lint_webpack": "PASS"
+  },
+  "preservation": {
+    "original_page_utm_cost_controls_gmail_hashes": "PASS",
+    "guard_crons": "unchanged",
+    "inactive_foundation": "excluded from Website payload",
+    "no_cost_payment_or_fixture_records_created": true
+  },
+  "remaining": "Actual approved campaign costs, mappings and positive business ROI remain unverified. Unsupported/functional query keys and historical query-cost keys remain separate."
+}
