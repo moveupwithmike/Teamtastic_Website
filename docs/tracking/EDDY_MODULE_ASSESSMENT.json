@@ -37,7 +37,7 @@
     "latest_preview_routing_fix": "December13 PR51 published/live verified at cf09d278. Preview-leading Alina/Ngoc introductions and personalization alternatives use correct saved identity and approved wording; no missing-email fallback or action confirmation. All3 records/companies/tasks/config unchanged; tasks open, zero messages/drafts, enrichment requests4 unchanged.1153 tests and all PR/main checks pass. Owner acceptance remains pending.",
     "latest_first_contact_guidance": "December13 PR55 merged/live593b490. Exact five owner-approved central entries installed, existing27 voice entries unchanged. Alina136/Ngoc101word introductions and114word personalization alternatives verified live with founder signature, no actions/saving/sending. All3 contacts/companies/tasks/config unchanged; tasks open and zero new messages/drafts/enrichment. Separate campaign/response/nurture copy remains outside this wording release; see inventory.",
     "latest_first_contact_v2": "December13 PR58 published/live aa50e631; all PR/main checks pass. Owner approved four bodies and exact25 V2 entries; only5 V1 entries retired, other27 unchanged. All four Chrome previews exactly match approved subjects/body/signature at128/142/128/132words; subject retained on alternative, unknown subject held. All records/tasks/operating config unchanged, tasks open, no messages/saved outreach/enrichment added. Persistent live assignment/response analytics and separate campaign composers remain outside this release.",
-    "latest_scoped_review": "2026-12-17 owner reactivation confirmed: exact Teamtastic account active in Google Ads UI; earlier cancellation/API denial are historical. No fresh API/report check or audit receipt; M19/M20 remain Partial pending verification. Guard, restrictions and Gmail incident/task preserved."
+    "latest_scoped_review": "2026-12-17 post-reactivation check: one new approved Google-only selected-account read PASS with one audit receipt. OAuth/scope and account read verified; campaign report/cost/ROI remain pending. Guard, restrictions, protected records and Gmail incident/task unchanged; other module scopes/dates preserved."
   },
   "modules": [
     {
@@ -344,10 +344,10 @@
       "name": "Advertising and spending controls",
       "plain_english": "Applies approval and spending limits to advertising activity.",
       "status": "Partial",
-      "current_findings": "Owner reported reactivation. Fresh read-only Google Ads UI confirms Teamtastic 685-140-9318 is active; earlier security gate no longer blocks this session. Existing writes/monitor remain off. The earlier CUSTOMER_NOT_ENABLED denial predates reactivation; no new diagnostic approved/run. Account/API/report recovery remains pending verification; current billing balance banner is not proved to block reporting.",
-      "operating_state": "Ad writes/monitor OFF; account active in UI; API retest pending",
+      "current_findings": "Owner-reactivated Teamtastic 685-140-9318 is active in UI, and one newly approved Google-only diagnostic now passes OAuth, Ads scope and selected-account read (HTTP 200, USD, America/New_York; audit 18983). The earlier CUSTOMER_NOT_ENABLED is historical. No ad mutations or other providers. Broader campaign/budget/protection and positive-cost evidence remain incomplete; writes/monitor remain off.",
+      "operating_state": "Ad writes/monitor OFF; selected-account read verified",
       "readiness": "Google and supported single-ad-set Meta safeguards tested and published; live mapped-campaign protection unverified, all writes/monitor Off.",
-      "next_action": "Obtain approval for one new Google-only read diagnostic with one audit receipt, or observe the next permitted scheduled report. No billing, campaign or permission change.",
+      "next_action": "Observe the next already-permitted scheduled campaign-report snapshot. Extra manual campaign diagnostics need separate approval; do not activate ads or monitoring.",
       "readiness_review_date": "2026-11-27",
       "live_provider_evidence": "docs/tracking/evidence/2026-11-23-advertising-scheduler/verification.json",
       "readiness_class": "Partial",
@@ -360,17 +360,18 @@
       "function_lock_repair_evidence": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/README.md",
       "reporting_gmail_publication_evidence": "docs/tracking/evidence/2026-12-17-reporting-gmail-publication/README.md",
       "account_status_evidence": "docs/tracking/evidence/2026-12-17-google-ads-account-status/README.md",
-      "reactivation_evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation/README.md"
+      "reactivation_evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation/README.md",
+      "post_reactivation_diagnostic_evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation-diagnostic/README.md"
     },
     {
       "id": "M20",
       "name": "Marketing costs and return",
       "plain_english": "Combines campaign activity, costs and revenue to show what marketing produces.",
       "status": "Partial",
-      "current_findings": "Owner-reactivated account is active in the UI. Latest saved Ads report still contains the earlier pre-reactivation 12:05 UTC 403; no fresh post-reactivation account/campaign report exists yet. Existing calculation evidence remains dated; positive spend/ROI attribution unproven.",
+      "current_findings": "Fresh post-reactivation Google selected-account access passed at 19:20 UTC. Campaign performance/cost import has not yet been rerun: latest saved snapshot is the pre-reactivation 12:05 UTC 403. Existing calculations remain tested, but current campaign costs/positive attribution and business ROI remain unverified.",
       "readiness_class": "Partial",
       "operating_state": "Reporting/calculations live",
-      "next_action": "Verify post-reactivation account-bound reporting via separately approved single diagnostic and/or next existing report. Keep cost/ROI Partial until current evidence exists.",
+      "next_action": "Check the next existing scheduled account-bound report read-only. Keep Partial until fresh reporting/cost attribution evidence exists; do not force all-provider sync or fabricate metrics.",
       "assessment_as_of": "2026-12-17",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
@@ -380,7 +381,8 @@
       "function_lock_repair_evidence": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/README.md",
       "reporting_gmail_publication_evidence": "docs/tracking/evidence/2026-12-17-reporting-gmail-publication/README.md",
       "account_status_evidence": "docs/tracking/evidence/2026-12-17-google-ads-account-status/README.md",
-      "reactivation_evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation/README.md"
+      "reactivation_evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation/README.md",
+      "post_reactivation_diagnostic_evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation-diagnostic/README.md"
     },
     {
       "id": "M21",
@@ -12556,6 +12558,27 @@
     "new_diagnostic_invocations": 0,
     "audit_receipts_added": 0,
     "gmail_incident_task_controls": "unchanged",
+    "publication": "local only"
+  },
+  "google_ads_post_reactivation_diagnostic_2026_12_17": {
+    "status": "PASS for selected-account read; campaign reporting pending",
+    "evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation-diagnostic/README.md",
+    "checked_at": "2026-12-17T19:20:06.698Z",
+    "customer_id": "685-140-9318",
+    "worker_version": 16,
+    "signed_invocations": 1,
+    "request_id": 77526,
+    "new_audit_receipt_id": 18983,
+    "oauth_passed": true,
+    "ads_scope_present": true,
+    "account_read_passed": true,
+    "account_http": 200,
+    "currency": "USD",
+    "time_zone": "America/New_York",
+    "ad_mutations": 0,
+    "other_providers_called": 0,
+    "campaign_reporting_retested": false,
+    "controls_protected_records_incident_and_task": "unchanged; hashes match",
     "publication": "local only"
   }
 }

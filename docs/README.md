@@ -31,6 +31,8 @@ docs/
 
 - [Google Ads owner-reactivation readback](tracking/evidence/2026-12-17-google-ads-reactivation/README.md) — exact account active in UI; API/report retest pending, no extra diagnostic or writes.
 
+- [Post-reactivation Google Ads account-read PASS](tracking/evidence/2026-12-17-google-ads-reactivation-diagnostic/README.md) — single approved diagnostic and audit receipt, unchanged controls/incident/task; campaign reporting still pending.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |

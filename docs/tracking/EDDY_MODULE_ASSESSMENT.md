@@ -1,3 +1,13 @@
+## Google Ads access restored — December 17, 2026 (local update)
+
+**Fresh account-read PASS:** one approved Google-only diagnostic returned OAuth/scope PASS and selected-account HTTP 200, USD / America/New_York. One new audit receipt: **18983**. No retries, other providers, ad changes, messages or contact/task writes.
+
+M19's selected-account access is verified; broader advertising readiness remains Partial. M20 remains Partial until a fresh campaign/cost report arrives. Latest saved report is still the pre-reactivation 12:05 UTC failure; it has not been replaced with fake metrics. [Evidence and remaining limits](evidence/2026-12-17-google-ads-reactivation-diagnostic/README.md).
+
+Guard, all restrictions, protected records and Gmail incident/task hashes unchanged. Documentation updated locally; no push, merge or deployment. Earlier cancellation/failed-access entries below retain historical scope.
+
+---
+
 ## Google Ads reactivation — December 17, 2026 (local update)
 
 **Owner reactivation verified:** Google Ads shows **Teamtastic 685-140-9318 — active**. The old cancellation/CUSTOMER_NOT_ENABLED evidence predates reactivation. The account page is accessible again.
