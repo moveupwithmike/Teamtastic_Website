@@ -10,7 +10,7 @@ export default function StarterGameShowCard() {
           <h2 className="text-2xl font-extrabold text-white">{STARTER_GAME_SHOW.name}</h2>
           <p className="mt-2 text-sm font-semibold text-purple-200">{starterGameShowSummary()}</p>
           <p className="mt-2 text-sm text-zinc-300">
-            A live host leads three rounds that may include Trivia, Buzz In, and Last Key Standing.
+            {STARTER_GAME_SHOW.format}
           </p>
         </div>
         <Link
