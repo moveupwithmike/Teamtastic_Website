@@ -18,6 +18,13 @@ docs/
 
 ---
 
+- [December 17 reporting/Gmail local repair review](tracking/evidence/2026-12-17-reporting-gmail-recovery/README.md) — saved Ads denial, recovered Gmail polling, local fixes/tests and explicit publication limits.
+- [Proposed historical Gmail recovery note](tracking/evidence/2026-12-17-reporting-gmail-recovery/PROPOSED_RECOVERY_NOTE.md) — review only; no incident/task update applied.
+
+- [Reporting/Gmail function-lock repair](tracking/evidence/2026-12-17-reporting-function-lock-repair/README.md) — resolves the local frozen entrypoint blocker without changing existing pins or bypassing integrity; unpublished.
+
+- [Reporting/Gmail publication review](tracking/evidence/2026-12-17-reporting-publication-review/REVIEW.md) — exact three-worker bundles, preserved live auth, tests and a separately scoped Google-only diagnostic/audit receipt; no publication authorized.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |

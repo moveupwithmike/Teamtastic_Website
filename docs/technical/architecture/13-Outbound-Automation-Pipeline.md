@@ -90,3 +90,7 @@ Campaign: `/office/campaigns?id=2db3bb98-3d4d-4156-bd22-5d0b639bae37`. Sourcing 
 ### November 22, 2026: control repairs, outbound remains off
 
 The legacy lead-email worker now uses the same central eligibility, suppression, reservation and cap controls as the current pipeline. Manual nudges cannot bypass nurture being off. The marketing schema repair does not install or activate a sending schedule. Live checks retain `prospecting_enabled=false`, `outbound_mode=off`, `phase4_email_enabled=false`, `sequence_followups_enabled=false`, and `nurture_enabled=false`. Social/ad writes and the new review-only generator/autopilot switches are also off. See the module assessment repair follow-up for evidence and remaining external-journey checks.
+
+## December 17, 2026 scoped Gmail read-recovery candidate — unpublished
+
+The dated Gmail description above is historical. Current polling uses a verified mailbox checkpoint and persisted pagination, with suppression/reply controls downstream. This local candidate adds bounded retries only for temporary Gmail GET server errors; it changes no sender, scheduler, mailbox identity, database trigger or operating switch. Persistent failures remain errors and no automatic incident/task closure is added. [Current evidence and limitations](../../tracking/evidence/2026-12-17-reporting-gmail-recovery/README.md).

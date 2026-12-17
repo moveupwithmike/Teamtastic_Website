@@ -1,3 +1,4 @@
+import { googleAdsReadError } from "./google-ads-error.ts";
 import { GOOGLE_ADS_API_VERSION, googleAdsCustomerId, googleAdsReadHeaders } from "./google-ads-read.ts";
 import { googleCampaignReport, metaCampaignReport } from "./advertising-report.js";
 export {GOOGLE_ADS_API_VERSION} from "./google-ads-read.ts";
@@ -136,7 +137,7 @@ export async function syncGoogleAds(): Promise<Record<string, unknown> | null> {
       signal: AbortSignal.timeout(20_000),
     },
   );
-  if (!response.ok) throw new Error(`google_ads_search_${response.status}`);
+  if (!response.ok) throw await googleAdsReadError(response);
   const data = await response.json();
   return { lookback_days: LOOKBACK_DAYS, customer_id: customerId, ...googleCampaignReport(data, customerId) };
 }

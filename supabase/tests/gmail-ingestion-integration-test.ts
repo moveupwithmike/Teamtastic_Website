@@ -2,10 +2,10 @@ import {assertEquals,assert} from 'jsr:@std/assert@1';
 import {handleGmailRequest,replyText} from '../functions/ingest-gmail-replies/handler.ts';
 type MailPart = { mimeType: string; filename?: string; body?: { data: string }; parts?: MailPart[] };
 const encoded = (text: string) => btoa(String.fromCharCode(...new TextEncoder().encode(text)));
-function fixture(failInsert=false, options:{body?:string;automated?:boolean;paginated?:boolean;payload?:MailPart;tokenStatuses?:number[];mailbox?:string;stateFailure?:boolean;enabled?:boolean}={}){
+function fixture(failInsert=false, options:{body?:string;automated?:boolean;paginated?:boolean;payload?:MailPart;tokenStatuses?:number[];apiFailures?:{match:string;statuses:number[]};mailbox?:string;stateFailure?:boolean;enabled?:boolean}={}){
  for(const key of ['GMAIL_CLIENT_ID','GMAIL_CLIENT_SECRET','GMAIL_REFRESH_TOKEN'])Deno.env.set(key,'test');
  if(options.mailbox)Deno.env.set('GMAIL_MAILBOX',options.mailbox);else Deno.env.delete('GMAIL_MAILBOX');
- const inserts:Record<string,unknown>[]=[];let state:Record<string,unknown>|null=null;const requests:string[]=[];const stateWrites:Array<{mailbox:unknown;mutation:Record<string,unknown>}>=[];const logs:Record<string,unknown>[]=[];const sleeps:number[]=[];let tokenAttempt=0;
+ const inserts:Record<string,unknown>[]=[];let state:Record<string,unknown>|null=null;const requests:string[]=[];const stateWrites:Array<{mailbox:unknown;mutation:Record<string,unknown>}>=[];const logs:Record<string,unknown>[]=[];const sleeps:number[]=[];let tokenAttempt=0;let apiAttempt=0;
  const client={from(table:string){
   const filters:Record<string,unknown>={};let mutation:Record<string,unknown>|null=null;
   const q={select(){return q;},eq(k:string,v:unknown){filters[k]=v;return q;},in(){return q;},limit(){return q;},insert(v:Record<string,unknown>){mutation=v;return q;},update(v:Record<string,unknown>){mutation=v;return q;},upsert(v:Record<string,unknown>){mutation=v;return q;},single(){return resolve();},maybeSingle(){return resolve();},then(f:(r:unknown)=>unknown){return resolve().then(f);}};
@@ -23,6 +23,7 @@ function fixture(failInsert=false, options:{body?:string;automated?:boolean;pagi
  }};
  const fetcher=async(input:string|URL|Request)=>{const url=String(input);requests.push(url);let data:unknown={};
   if(url.includes('oauth2')){const status=options.tokenStatuses?.[tokenAttempt++]||200;if(status!==200)return Response.json({error:status===400?'invalid_grant':'internal_failure'},{status});data={access_token:'test-access'};}
+  else if(options.apiFailures && url.includes(options.apiFailures.match) && (options.apiFailures.statuses[apiAttempt++]||200)!==200){return Response.json({error:{message:'untrusted provider body'}},{status:options.apiFailures.statuses[apiAttempt-1]});}
   else if(url.endsWith('/profile'))data={emailAddress:'owner@example.com'};
   else if(url.includes('format=full'))data={id:'gmail-1',internalDate:String(Date.now()),payload:{...(options.payload || {mimeType:'text/plain',body:{data:encoded(options.body||'Please unsubscribe me.')}}),headers:[{name:'From',value:'Buyer <buyer@example.com>'},{name:'Subject',value:'Re: game show'},...(options.automated?[{name:'Auto-Submitted',value:'auto-replied'}]:[])]}};
   else data={messages:[{id:'gmail-1'}],...(options.paginated&&!url.includes('pageToken=')?{nextPageToken:'page-two'}:{})};
@@ -119,4 +120,35 @@ Deno.test('disabled ingestion leaves provider and mailbox state untouched',async
 });
 Deno.test('unsigned requests cannot reach the database or provider',async()=>{
  const response=await handleGmailRequest(new Request('https://example.test/gmail',{method:'POST'}),{authorize:async()=>new Response('Unauthorized',{status:401}),serviceAuthorized:async()=>false,createClient:()=>{throw Error('Database must not be reached');},fetcher:()=>{throw Error('Provider must not be reached');}} as never);assertEquals(response.status,401);
+});
+
+for(const match of ['/profile','messages?','format=full']){
+ Deno.test(`transient Gmail read errors recover with bounded retries: ${match}`,async()=>{
+  const f=fixture(false,{apiFailures:{match,statuses:[500,503,200]}});
+  assertEquals((await f.run()).status,200);assertEquals(f.sleeps,[1000,2000]);
+  assertEquals(f.requests.filter(url=>url.includes(match)).length,3);
+  assertEquals(f.inserts.length,1);assertEquals(f.state()?.status,'healthy');
+  assertEquals(f.logs.filter(log=>log.outcome==='failed').length,0);
+  assert(f.requests.every(url=>url.includes('oauth2')||url.includes('/profile')||url.includes('/messages')));
+ });
+}
+for(const status of [401,403,404,429]){
+ Deno.test(`non-transient Gmail read rejection is not retried: ${status}`,async()=>{
+  const f=fixture(false,{apiFailures:{match:'messages?',statuses:[status]}});
+  assertEquals((await f.run()).status,500);assertEquals(f.sleeps,[]);
+  assertEquals(f.requests.filter(url=>url.includes('messages?')).length,1);
+  assertEquals(f.inserts.length,0);assertEquals(f.state()?.status,'error');
+  assertEquals(f.state()?.last_synced_at,undefined);
+  assertEquals(f.logs[0].error,`Gmail API HTTP ${status}`);
+ });
+}
+Deno.test('exhausted Gmail reads preserve failure and recover on a later poll without duplicates',async()=>{
+ const f=fixture(false,{apiFailures:{match:'format=full',statuses:[503,503,503]}});
+ assertEquals((await f.run()).status,500);assertEquals(f.sleeps,[1000,2000]);
+ assertEquals(f.requests.filter(url=>url.includes('format=full')).length,3);
+ assertEquals(f.inserts.length,0);assertEquals(f.state()?.status,'error');
+ assertEquals(f.state()?.last_synced_at,undefined);assertEquals(f.logs[0].error,'Gmail API HTTP 503');
+ assertEquals((await f.run()).status,200);assertEquals(f.inserts.length,1);
+ assertEquals((await f.run()).status,200);assertEquals(f.inserts.length,1);
+ assertEquals(f.state()?.status,'healthy');assertEquals(f.logs[0].outcome,'failed');
 });

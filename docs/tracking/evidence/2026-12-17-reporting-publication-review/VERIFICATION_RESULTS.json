@@ -1,0 +1,32 @@
+[
+  {
+    "function": "ingest-gmail-replies",
+    "check": "frozen_entrypoint",
+    "exit_code": 0
+  },
+  {
+    "function": "ingest-gmail-replies",
+    "check": "exact_bundle_regression",
+    "exit_code": 0
+  },
+  {
+    "function": "sync-marketing-performance",
+    "check": "frozen_entrypoint",
+    "exit_code": 0
+  },
+  {
+    "function": "sync-marketing-performance",
+    "check": "exact_bundle_regression",
+    "exit_code": 0
+  },
+  {
+    "function": "check-website-provider-access",
+    "check": "frozen_entrypoint",
+    "exit_code": 0
+  },
+  {
+    "function": "check-website-provider-access",
+    "check": "exact_bundle_regression",
+    "exit_code": 0
+  }
+]

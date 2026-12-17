@@ -1,0 +1,61 @@
+
+> temp_next_app@0.1.0 check
+> npm run lint && npm run typecheck && npm test && npm run audit
+
+
+> temp_next_app@0.1.0 lint
+> eslint
+
+
+/Users/moveupwithmike/.codex/worktrees/reporting-gmail-recovery-20261217/Teamtastic_Website/src/app/office/(private)/distribution/page.js
+  315:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+✖ 1 problem (0 errors, 1 warning)
+
+
+> temp_next_app@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+> temp_next_app@0.1.0 test
+> vitest run
+
+(node:63250) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /Users/moveupwithmike/.codex/worktrees/reporting-gmail-recovery-20261217/Teamtastic_Website
+
+(node:63365) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  142 passed (142)
+      Tests  1550 passed (1550)
+   Start at  13:05:09
+   Duration  11.12s (transform 5.10s, setup 12.74s, import 10.44s, tests 14.47s, environment 20.59s)
+
+
+> temp_next_app@0.1.0 audit
+> npm audit --audit-level=high
+
+# npm audit report
+
+semver  6.0.0 - 6.3.1 || 7.0.0 - 7.8.5
+Severity: moderate
+node-semver has Regular Expression Denial of Service (ReDoS) in range parsing - https://github.com/advisories/GHSA-rfgr-cjwv-66j6
+node-semver has Regular Expression Denial of Service (ReDoS) in range parsing - https://github.com/advisories/GHSA-rfgr-cjwv-66j6
+fix available via `npm audit fix`
+node_modules/is-bun-module/node_modules/semver
+node_modules/make-dir/node_modules/semver
+node_modules/semver
+
+1 moderate severity vulnerability
+
+To address all issues, run:
+  npm audit fix
+npm notice
+npm notice New major version of npm available! 11.19.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

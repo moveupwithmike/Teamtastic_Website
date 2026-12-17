@@ -1,0 +1,469 @@
+{
+  "source_commit": "a19475071e5be0dc0b87d17133af7d668aaa7e2b",
+  "remote_main_verified": "48076ed531512d0362ec23566845a615f763c366",
+  "project_id": "cutcpkegxwhnafrvfbcd",
+  "provider_invocations": 0,
+  "deployments": 0,
+  "functions": {
+    "ingest-gmail-replies": {
+      "live_version": 48,
+      "verify_jwt": false,
+      "live_bundle_hash": "96810f2fe70548e124a58275d6d9c1cd719ac38b1a2c85c9aad99344698aaced",
+      "request_sha256": "17140076160e5c67dbbd6416295408c1e3a244d9e8ee1ab1aa5b2adc0810205e",
+      "files": [
+        {
+          "name": "functions/_shared/gmail-classification.ts",
+          "sha256": "18ddf0bdef2e8031a9d06f1ee69dd2b1d925ac77d138c8d230288588dd60d7fd",
+          "change_vs_live": "unchanged"
+        },
+        {
+          "name": "functions/_shared/runtime.ts",
+          "sha256": "2e20649bf3b1e0d33be9ed707ecbeb5a425e9c993144ec288030a2b64ca8939e",
+          "change_vs_live": "unchanged"
+        },
+        {
+          "name": "functions/ingest-gmail-replies/deno.json",
+          "sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537",
+          "change_vs_live": "unchanged"
+        },
+        {
+          "name": "functions/ingest-gmail-replies/deno.lock",
+          "sha256": "1789c34a5b993f4e481db48b6bfb00659807cb367fa623fe27d26d66ab8c6d2d",
+          "change_vs_live": "added"
+        },
+        {
+          "name": "functions/ingest-gmail-replies/handler.ts",
+          "sha256": "9a569eb21ea634d53a430e12cb412a7216f82a7025e1c0de806a077b2198e55c",
+          "change_vs_live": "modified"
+        },
+        {
+          "name": "functions/ingest-gmail-replies/index.ts",
+          "sha256": "f48af624c4dd054f70b9841c92c499a5ee9f0cecb636055d8acb11f9d8fb473c",
+          "change_vs_live": "unchanged"
+        }
+      ],
+      "runtime_matches_live": true,
+      "rollback_source_archive": {
+        "path": "/Users/moveupwithmike/.codex/visualizations/2026/11/21/01a1fed7-a958-7ff0-beee-0bcfd9a6982d/eddy-reporting-publication-review-2026-12-17/rollback/ingest-gmail-replies.json.gz",
+        "sha256": "8d892dd57c2a7a89b3cf04956fff312469fb117ee6a181d666b6a6adba133d20"
+      }
+    },
+    "sync-marketing-performance": {
+      "live_version": 29,
+      "verify_jwt": false,
+      "live_bundle_hash": "9377c5892fcf45d018034819876d97e8d3481a0701b41fed1f076d95b57cb86e",
+      "request_sha256": "2ed3152783809b50ce627983d3b16eb2fbb2a32d16c44960e55239c65bfb5941",
+      "files": [
+        {
+          "name": "functions/_shared/advertising-report.js",
+          "sha256": "98b23092932259ed172b5799a99a0a1290f7053c23c5bf7acdf638f481e77ab3",
+          "change_vs_live": "unchanged"
+        },
+        {
+          "name": "functions/_shared/google-ads-error.ts",
+          "sha256": "ab18739dda239fb3584f49ac6c8f9ec7bb538ba788ac3b321db60e694aceb2e5",
+          "change_vs_live": "added"
+        },
+        {
+          "name": "functions/_shared/google-ads-read.ts",
+          "sha256": "72831d4973bd60572e3027a6b8631c0d6167dd2643a9c2c47617989862bcba44",
+          "change_vs_live": "modified"
+        },
+        {
+          "name": "functions/_shared/marketing-performance.ts",
+          "sha256": "c34a05bd0cde592c25300667daf1952ca93b8a52b13a72db54ab75a6f2440510",
+          "change_vs_live": "modified"
+        },
+        {
+          "name": "functions/_shared/runtime.ts",
+          "sha256": "2e8e4e85f99b4656f876490adf5bdfc96a6ca561a995ab602dd7630a932d5ac0",
+          "change_vs_live": "unchanged"
+        },
+        {
+          "name": "functions/sync-marketing-performance/deno.json",
+          "sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537",
+          "change_vs_live": "unchanged"
+        },
+        {
+          "name": "functions/sync-marketing-performance/deno.lock",
+          "sha256": "1789c34a5b993f4e481db48b6bfb00659807cb367fa623fe27d26d66ab8c6d2d",
+          "change_vs_live": "added"
+        },
+        {
+          "name": "functions/sync-marketing-performance/handler.ts",
+          "sha256": "d7ac98b07798728639892b02fd57d9dd81726bcc707d98edcb885a1087fc07fc",
+          "change_vs_live": "unchanged"
+        },
+        {
+          "name": "functions/sync-marketing-performance/index.ts",
+          "sha256": "1c82b3d7023fb0084f0230c67e0bef10be1869f8346b7d5256c409a37577ecf4",
+          "change_vs_live": "unchanged"
+        }
+      ],
+      "runtime_matches_live": true,
+      "rollback_source_archive": {
+        "path": "/Users/moveupwithmike/.codex/visualizations/2026/11/21/01a1fed7-a958-7ff0-beee-0bcfd9a6982d/eddy-reporting-publication-review-2026-12-17/rollback/sync-marketing-performance.json.gz",
+        "sha256": "d1a2cc4e0377153e37266c4db6a00a15b92584da27ec0fbf168c0533ae1509e3"
+      }
+    },
+    "check-website-provider-access": {
+      "live_version": 15,
+      "verify_jwt": false,
+      "live_bundle_hash": "14c7ba70a1f2f624cf1366ac9bc7ffa6e7bdb6fab924f2a45b2d49d58ffc28bf",
+      "request_sha256": "569e245e60e8627ab77e714737e6301cb506599a7562c26756a3ec4c77af60fd",
+      "files": [
+        {
+          "name": "functions/_shared/google-ads-error.ts",
+          "sha256": "ab18739dda239fb3584f49ac6c8f9ec7bb538ba788ac3b321db60e694aceb2e5",
+          "change_vs_live": "added"
+        },
+        {
+          "name": "functions/_shared/google-ads-read.ts",
+          "sha256": "72831d4973bd60572e3027a6b8631c0d6167dd2643a9c2c47617989862bcba44",
+          "change_vs_live": "modified"
+        },
+        {
+          "name": "functions/_shared/meta-ads-read.js",
+          "sha256": "7a55bf64d110bc5c0a260401910c9fd61be84ca4931871f34ebc84084d342a35",
+          "change_vs_live": "unchanged"
+        },
+        {
+          "name": "functions/_shared/news-provider.ts",
+          "sha256": "34084b16bf5159be0e452328ba8f0f66173fa7df6fdeb06435a7f96fc3383416",
+          "change_vs_live": "unchanged"
+        },
+        {
+          "name": "functions/_shared/runtime.ts",
+          "sha256": "2e20649bf3b1e0d33be9ed707ecbeb5a425e9c993144ec288030a2b64ca8939e",
+          "change_vs_live": "unchanged"
+        },
+        {
+          "name": "functions/check-website-provider-access/deno.json",
+          "sha256": "ba8f022b49605d495b2de6a3ba014cfb9945e23db0e7fb13a36203dbadb337bd",
+          "change_vs_live": "unchanged"
+        },
+        {
+          "name": "functions/check-website-provider-access/deno.lock",
+          "sha256": "a6408f2adb0cb42b98f6a3b301f9c380a0a868819c0bb6a80446972f4c7d7248",
+          "change_vs_live": "added"
+        },
+        {
+          "name": "functions/check-website-provider-access/handler.ts",
+          "sha256": "2c01973d3c4127a9765146cfca05c0a1532268b6695fe57707e6da84dfddc895",
+          "change_vs_live": "unchanged"
+        },
+        {
+          "name": "functions/check-website-provider-access/index.ts",
+          "sha256": "54092c3d6a1e1d1fbb83ae2b21a936443e83a40d6837079e3b358ce4c4afc0ac",
+          "change_vs_live": "unchanged"
+        }
+      ],
+      "runtime_matches_live": true,
+      "rollback_source_archive": {
+        "path": "/Users/moveupwithmike/.codex/visualizations/2026/11/21/01a1fed7-a958-7ff0-beee-0bcfd9a6982d/eddy-reporting-publication-review-2026-12-17/rollback/check-website-provider-access.json.gz",
+        "sha256": "f4fc14b821128d4487ba4197d88976ca5daf6fbcf96f3c2195c4484345fa40a0"
+      }
+    }
+  },
+  "publication_file_count": 24,
+  "source_delta": [
+    {
+      "status": "M",
+      "path": "docs/README.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/technical/architecture/13-Outbound-Automation-Pipeline.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/technical/architecture/14-Lifecycle-Emails-and-Deliverability.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/tracking/EDDY_MODULE_ASSESSMENT.json"
+    },
+    {
+      "status": "M",
+      "path": "docs/tracking/EDDY_MODULE_ASSESSMENT.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/CLEANUP.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/EVIDENCE_HASHES.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/FROZEN_RESULTS.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/GENERATION_RESULTS.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/INTEGRITY.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/LOCK_COMPARISON.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/LOSSLESS_LOGS.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/NEGATIVE_RESULTS.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/README.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/check-website-provider-access-frozen.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/check-website-provider-access-frozen.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/check-website-provider-access-generation.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/check-website-provider-access-generation.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/edge-regression.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/edge-regression.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/ingest-gmail-replies-frozen.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/ingest-gmail-replies-frozen.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/ingest-gmail-replies-generation.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/ingest-gmail-replies-generation.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/missing-entry.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/missing-entry.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/sync-marketing-performance-frozen.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/sync-marketing-performance-frozen.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/sync-marketing-performance-generation.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/sync-marketing-performance-generation.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/tampered-checksum.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/tampered-checksum.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/ADS_SAVED_HISTORY.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/EVIDENCE_HASHES.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/LIVE_READ_ONLY.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/LOSSLESS_LOGS.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/PROPOSED_RECOVERY_NOTE.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/README.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/SOURCE_HASHES.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/after.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/after.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/before.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/before.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/build.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/build.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/check.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/check.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/deno-lint.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/deno-lint.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/edge-types.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/edge-types.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/edge.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/edge.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/entrypoints.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/entrypoints.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/gmail-entrypoint-baseline.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/gmail-entrypoint-baseline.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/gmail-entrypoint.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/gmail-entrypoint.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/lint-baseline.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/lint-baseline.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/strict.log"
+    },
+    {
+      "status": "A",
+      "path": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/strict.log.original.gz"
+    },
+    {
+      "status": "A",
+      "path": "supabase/functions/_shared/google-ads-error.ts"
+    },
+    {
+      "status": "M",
+      "path": "supabase/functions/_shared/google-ads-read.ts"
+    },
+    {
+      "status": "M",
+      "path": "supabase/functions/_shared/marketing-performance.ts"
+    },
+    {
+      "status": "A",
+      "path": "supabase/functions/check-website-provider-access/deno.lock"
+    },
+    {
+      "status": "M",
+      "path": "supabase/functions/ingest-gmail-replies/deno.lock"
+    },
+    {
+      "status": "M",
+      "path": "supabase/functions/ingest-gmail-replies/handler.ts"
+    },
+    {
+      "status": "M",
+      "path": "supabase/functions/sync-marketing-performance/deno.lock"
+    },
+    {
+      "status": "M",
+      "path": "supabase/tests/gmail-ingestion-integration-test.ts"
+    },
+    {
+      "status": "A",
+      "path": "supabase/tests/google-ads-error-test.ts"
+    },
+    {
+      "status": "M",
+      "path": "supabase/tests/marketing-performance-sync-test.ts"
+    },
+    {
+      "status": "M",
+      "path": "supabase/tests/marketing-report-receipts-test.ts"
+    }
+  ],
+  "artifact_directory": "/Users/moveupwithmike/.codex/visualizations/2026/11/21/01a1fed7-a958-7ff0-beee-0bcfd9a6982d/eddy-reporting-publication-review-2026-12-17",
+  "scope": "Publication review only; no push/merge/deploy/provider invocation authorized or performed."
+}

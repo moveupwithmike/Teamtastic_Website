@@ -1,0 +1,11 @@
+{
+  "supabase/functions/_shared/google-ads-error.ts": "ab18739dda239fb3584f49ac6c8f9ec7bb538ba788ac3b321db60e694aceb2e5",
+  "supabase/functions/_shared/google-ads-read.ts": "72831d4973bd60572e3027a6b8631c0d6167dd2643a9c2c47617989862bcba44",
+  "supabase/functions/_shared/marketing-performance.ts": "c34a05bd0cde592c25300667daf1952ca93b8a52b13a72db54ab75a6f2440510",
+  "supabase/functions/ingest-gmail-replies/handler.ts": "9a569eb21ea634d53a430e12cb412a7216f82a7025e1c0de806a077b2198e55c",
+  "vercel.json": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c",
+  "package.json": "a87e716e3d3ea6130ddc99086f37753da4f850426ed7cc24cd48ba6e101fadf6",
+  "package-lock.json": "7215336d8021e34e9c57ce17601a9305a5115da0eec2a5df51dabd626d8dd9a7",
+  "supabase/tests/deno.json": "109890cae51acf6dce69b942a59a80ec2ccc5d0ec5c149f2f8fbd2826aa4c183",
+  "supabase/tests/deno.lock": "c49dc44399430a27d2f00cbb01a051a8b4497899e3d03bfbbb8d40d100af1f4d"
+}

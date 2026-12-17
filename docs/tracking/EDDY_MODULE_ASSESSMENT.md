@@ -1,3 +1,43 @@
+## Reporting/Gmail publication review — December 17, 2026
+
+**Prepared; not published or activated.** Three exact worker profiles preserve their current deployed authorization code and pass frozen entrypoints plus 48 Gmail / 39 reporting / 30 diagnostic tests (shared checks overlap). [Review the exact publication list and Google-only diagnostic plan](evidence/2026-12-17-reporting-publication-review/REVIEW.md). One future diagnostic would perform at most one OAuth refresh/account read and save one explicit internal audit receipt; it requires separate approval.
+
+M19/M20 remain Partial for the live Ads denial; M26 retains its dated healthy-polling evidence; M46's incident/task remain unchanged. Guard/restrictions preserved. No push, merge, deployment, provider invocation or production-data change. Remote main confirmed `48076ed` during preparation.
+
+---
+
+## Function-lock verification follow-up — December 17, 2026
+
+**Local PASS; unpublished. The previously blocked function-entrypoint check is now resolved.** Gmail ingestion, marketing reporting and the provider diagnostic function each pass with complete frozen locks. Existing dependency versions/checksums are preserved. Wrong-checksum and missing-entry probes correctly reject; all 341 Edge tests pass.
+
+| Area | Current position |
+|---|---|
+| Function dependency-lock gap | Fixed and verified locally; no runtime source or version change |
+| M19/M20 Google Ads reporting | Still partial: live saved 403 unresolved; safe diagnostics await publication and permitted read-only test |
+| M26 Gmail replies | Prior current polling evidence healthy; proposed retry improvement and lock repair unpublished |
+| M46 Historical Gmail incident | Still open; recovery note and linked task consequence await explicit owner decision |
+
+[Lock-repair evidence and verification](evidence/2026-12-17-reporting-function-lock-repair/README.md). Prior failed logs and maintenance warnings remain preserved. Previous 1,550 Website tests/types/lint/build are reused under unchanged source/dependency hashes, not rerun. Main, deployment guard and crons unchanged; no push, merge, deployment, provider activity or production-data/control/task change. All restrictions remain in place.
+
+---
+
+## Reporting and Gmail scoped review — December 17, 2026
+
+**Local fixes tested; unpublished. Live Ads access remains unresolved.** PR #67 is merged into main with its deployment guard; older candidate/guard/Deno headings below retain their dated pre-merge scope. No new push, merge, deployment or activation occurred in this review.
+
+| Module | What works | What remains |
+|---|---|---|
+| M19 Advertising controls | Existing tested safeguards stay off; local safe Ads denial diagnostics pass | Google Ads reports fail with 403 since December 8; exact reason not retained; provider access not fixed |
+| M20 Costs and return | Existing calculation/reporting checks | Partial: missing Ads feed and unproven positive cost/outcome attribution |
+| M26 Gmail replies | Current polling healthy; local bounded GET server-error recovery passes | Local fix unpublished; inherited complete function-lock verification blocked; no fresh delivered reply test |
+| M46 Incidents | Original failure and later recovery evidence preserved | Partial: historical incident still open; resolution would complete one owner task and has not been applied |
+
+**Verification:** 341 Edge and 1,550 Website tests pass; normal/configured strict types, Website lint/audit gate and Webpack pass. Three old Deno lint findings and an inherited frozen function-entrypoint lock gap remain documented, not bypassed. Protected prospect/company/task and operating-control hashes match. [Full evidence and next steps](evidence/2026-12-17-reporting-gmail-recovery/README.md). [Proposed recovery note, not applied](evidence/2026-12-17-reporting-gmail-recovery/PROPOSED_RECOVERY_NOTE.md).
+
+Stripe simulated; enrichment, outbound, social, Reddit and ad writes remain off. No provider calls, production-data/task changes or gameplay/server/host work. Seven deferrals and five production findings remain OPEN. Other module rows retain their historical verification dates.
+
+---
+
 ## Local Deno integrity repair — December 17, 2026
 
 **Affected Edge test phase PASS locally; unpublished.** Exact test-only npm `tslib@2.8.1` is integrity-pinned in a dedicated frozen test lock. Final cold and cached-only runs each pass **328 tests / 33 files**; wrong-checksum and missing-lock probes reject. Production function source/locks, root lock, Website dependencies, deployment guard and cron settings are unchanged.

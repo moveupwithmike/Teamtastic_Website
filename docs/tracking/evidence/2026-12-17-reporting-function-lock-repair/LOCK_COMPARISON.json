@@ -1,0 +1,44 @@
+{
+  "ingest-gmail-replies": {
+    "existing_lock": true,
+    "existing_pins_preserved": true,
+    "old_remote_count": 1,
+    "new_remote_count": 12,
+    "remote_hashes_match_accepted_test_lock": true,
+    "redirects": {
+      "https://esm.sh/@supabase/phoenix@%5E0.4.2?target=denonext": "https://esm.sh/@supabase/phoenix@0.4.5?target=denonext",
+      "https://esm.sh/@supabase/phoenix@^0.4.2?target=denonext": "https://esm.sh/@supabase/phoenix@0.4.5?target=denonext",
+      "https://esm.sh/iceberg-js@%5E0.8.1?target=denonext": "https://esm.sh/iceberg-js@0.8.1?target=denonext",
+      "https://esm.sh/iceberg-js@^0.8.1?target=denonext": "https://esm.sh/iceberg-js@0.8.1?target=denonext"
+    },
+    "lock_sha256": "1789c34a5b993f4e481db48b6bfb00659807cb367fa623fe27d26d66ab8c6d2d"
+  },
+  "sync-marketing-performance": {
+    "existing_lock": true,
+    "existing_pins_preserved": true,
+    "old_remote_count": 1,
+    "new_remote_count": 12,
+    "remote_hashes_match_accepted_test_lock": true,
+    "redirects": {
+      "https://esm.sh/@supabase/phoenix@%5E0.4.2?target=denonext": "https://esm.sh/@supabase/phoenix@0.4.5?target=denonext",
+      "https://esm.sh/@supabase/phoenix@^0.4.2?target=denonext": "https://esm.sh/@supabase/phoenix@0.4.5?target=denonext",
+      "https://esm.sh/iceberg-js@%5E0.8.1?target=denonext": "https://esm.sh/iceberg-js@0.8.1?target=denonext",
+      "https://esm.sh/iceberg-js@^0.8.1?target=denonext": "https://esm.sh/iceberg-js@0.8.1?target=denonext"
+    },
+    "lock_sha256": "1789c34a5b993f4e481db48b6bfb00659807cb367fa623fe27d26d66ab8c6d2d"
+  },
+  "check-website-provider-access": {
+    "existing_lock": false,
+    "existing_pins_preserved": true,
+    "old_remote_count": 0,
+    "new_remote_count": 12,
+    "remote_hashes_match_accepted_test_lock": true,
+    "redirects": {
+      "https://esm.sh/@supabase/phoenix@%5E0.4.2?target=denonext": "https://esm.sh/@supabase/phoenix@0.4.5?target=denonext",
+      "https://esm.sh/@supabase/phoenix@^0.4.2?target=denonext": "https://esm.sh/@supabase/phoenix@0.4.5?target=denonext",
+      "https://esm.sh/iceberg-js@%5E0.8.1?target=denonext": "https://esm.sh/iceberg-js@0.8.1?target=denonext",
+      "https://esm.sh/iceberg-js@^0.8.1?target=denonext": "https://esm.sh/iceberg-js@0.8.1?target=denonext"
+    },
+    "lock_sha256": "a6408f2adb0cb42b98f6a3b301f9c380a0a868819c0bb6a80446972f4c7d7248"
+  }
+}

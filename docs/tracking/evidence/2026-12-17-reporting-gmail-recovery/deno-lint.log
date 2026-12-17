@@ -1,0 +1,32 @@
+error[no-explicit-any]: `any` type is not allowed
+  --> /Users/moveupwithmike/.codex/worktrees/reporting-gmail-recovery-20261217/Teamtastic_Website/supabase/functions/_shared/google-ads-read.ts:31:42
+   |
+31 |  const setup=googleAdsSetup(env),results:any[]=[{provider:'google_ads',check:'hosted_configuration',...setup,requests_made:0}];
+   |                                          ^^^
+   = hint: Use a specific type other than `any`
+
+  docs: https://docs.deno.com/lint/rules/no-explicit-any
+
+
+error[no-explicit-any]: `any` type is not allowed
+  --> /Users/moveupwithmike/.codex/worktrees/reporting-gmail-recovery-20261217/Teamtastic_Website/supabase/functions/_shared/google-ads-read.ts:57:34
+   |
+57 |  if(rows.length>10||rows.some((v:any)=>String(v.customer?.id)!==customer))return{passed:false,reason:'unexpected_inventory_account_or_bound',mappings_saved:0};
+   |                                  ^^^
+   = hint: Use a specific type other than `any`
+
+  docs: https://docs.deno.com/lint/rules/no-explicit-any
+
+
+error[no-explicit-any]: `any` type is not allowed
+  --> /Users/moveupwithmike/.codex/worktrees/reporting-gmail-recovery-20261217/Teamtastic_Website/supabase/functions/_shared/google-ads-read.ts:58:157
+   |
+58 |  return{passed:true,http:r.status,requires_owner_review:true,mappings_saved:0,more_results:Boolean(b.nextPageToken)||rows.length===10,campaigns:rows.map((v:any)=>({campaign_id:String(v.campaign?.id||''),name:String(v.campaign?.name||'').slice(0,250),status:v.campaign?.status||null,budget_id:v.campaignBudget?.id?String(v.campaignBudget.id):null,daily_budget_micros:v.campaignBudget?.amountMicros??null,shared_budget:typeof v.campaignBudget?.explicitlyShared==='boolean'?v.campaignBudget.explicitlyShared:null,budget_reference_count:v.campaignBudget?.referenceCount??null,currency:v.customer?.currencyCode||null,time_zone:v.customer?.timeZone||null}))};
+   |                                                                                                                                                             ^^^
+   = hint: Use a specific type other than `any`
+
+  docs: https://docs.deno.com/lint/rules/no-explicit-any
+
+
+Found 3 problems
+Checked 4 files

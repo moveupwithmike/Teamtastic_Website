@@ -1,0 +1,47 @@
+{
+  "check-website-provider-access-generation.log": {
+    "raw_sha256": "1217a43c58e18ad999cedab05130450c6f76c41496d3482dbc5f70c9b8733da5",
+    "raw_bytes": 163,
+    "archive": "check-website-provider-access-generation.log.original.gz"
+  },
+  "sync-marketing-performance-generation.log": {
+    "raw_sha256": "cf2ea056ae8559cf21974b861ef3dd6bb6a2f6fce1fa9278648dcd4a31b6a8f4",
+    "raw_bytes": 160,
+    "archive": "sync-marketing-performance-generation.log.original.gz"
+  },
+  "check-website-provider-access-frozen.log": {
+    "raw_sha256": "fd1eed79beb010e85d0946a3829a11aee0827ff6ec4cbe9647fe853f7b02f2cf",
+    "raw_bytes": 15,
+    "archive": "check-website-provider-access-frozen.log.original.gz"
+  },
+  "missing-entry.log": {
+    "raw_sha256": "facca3b158d53939213a51fb046fad16becd2293567043f50d6fef7f7334e0cf",
+    "raw_bytes": 252,
+    "archive": "missing-entry.log.original.gz"
+  },
+  "sync-marketing-performance-frozen.log": {
+    "raw_sha256": "fd1eed79beb010e85d0946a3829a11aee0827ff6ec4cbe9647fe853f7b02f2cf",
+    "raw_bytes": 15,
+    "archive": "sync-marketing-performance-frozen.log.original.gz"
+  },
+  "tampered-checksum.log": {
+    "raw_sha256": "12fdb85c3cb8c2aaf5500e9e90f91b750b47c6ebbcce8a8c4eb5118cb867a786",
+    "raw_bytes": 563,
+    "archive": "tampered-checksum.log.original.gz"
+  },
+  "ingest-gmail-replies-frozen.log": {
+    "raw_sha256": "fd1eed79beb010e85d0946a3829a11aee0827ff6ec4cbe9647fe853f7b02f2cf",
+    "raw_bytes": 15,
+    "archive": "ingest-gmail-replies-frozen.log.original.gz"
+  },
+  "ingest-gmail-replies-generation.log": {
+    "raw_sha256": "26d999c324568856d2746e71735d374942325cfd4e8bac5291d1b82254132a22",
+    "raw_bytes": 154,
+    "archive": "ingest-gmail-replies-generation.log.original.gz"
+  },
+  "edge-regression.log": {
+    "raw_sha256": "4936f273cfa9ed8791f46d02526668a301f71f1adff470da17cd8654f97714f6",
+    "raw_bytes": 28117,
+    "archive": "edge-regression.log.original.gz"
+  }
+}

@@ -120,13 +120,25 @@ function isAutomatedSystemMessage(sender: string, subject: string, headers: Reco
   );
 }
 
-async function gmailFetch(path: string, accessToken: string, fetcher: typeof fetch) {
-  const response = await fetcher(`https://gmail.googleapis.com/gmail/v1/users/me/${path}`, {
-    headers: { Authorization: `Bearer ${accessToken}` },
-    signal: AbortSignal.timeout(15_000),
-  });
-  if (!response.ok) throw new Error(`Gmail API HTTP ${response.status}`);
-  return response.json();
+async function gmailFetch(path: string, accessToken: string, dependencies: Dependencies) {
+  const pause = dependencies.sleep || ((milliseconds: number) => new Promise<void>(resolve => setTimeout(resolve, milliseconds)));
+  // Only idempotent Gmail reads are retried. Authorization, missing resources,
+  // rate limits, parsing errors and failed database writes stay visible.
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const response = await dependencies.fetcher(`https://gmail.googleapis.com/gmail/v1/users/me/${path}`, {
+      method: "GET",
+      headers: { Authorization: `Bearer ${accessToken}` },
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (response.ok) return response.json();
+    await response.body?.cancel();
+    if (attempt < 2 && [500, 502, 503, 504].includes(response.status)) {
+      await pause(1000 * 2 ** attempt);
+      continue;
+    }
+    throw new Error(`Gmail API HTTP ${response.status}`);
+  }
+  throw new Error("Gmail API retry limit reached");
 }
 
 type Dependencies = { createClient: typeof serviceClient; fetcher: typeof fetch; authorize: typeof authorizeWebhook; serviceAuthorized: typeof authorizeServiceRole; sleep?: (milliseconds: number) => Promise<void> };
@@ -188,7 +200,7 @@ export async function handleGmailRequest(request: Request, dependencies: Depende
   try {
     const accessToken = await refreshAccessToken(clientId, clientSecret, refreshToken, dependencies);
 
-    const profile = await gmailFetch("profile", accessToken, dependencies.fetcher);
+    const profile = await gmailFetch("profile", accessToken, dependencies);
     if (!profile.emailAddress) throw new Error("Gmail profile identity missing");
     if (MAILBOX!=="unverified" && MAILBOX!==profile.emailAddress.toLowerCase()) throw new Error("Gmail mailbox identity mismatch");
     MAILBOX=profile.emailAddress.toLowerCase();
@@ -198,7 +210,7 @@ export async function handleGmailRequest(request: Request, dependencies: Depende
     const scanQuery=previousMeta.next_page_token && previousMeta.scan_query ? previousMeta.scan_query : `after:${Math.floor(since/1000)} -in:spam -in:trash -from:${MAILBOX}`;
     const page=previousMeta.next_page_token ? `&pageToken=${encodeURIComponent(previousMeta.next_page_token)}` : "";
     checked(await supabase.from("mailbox_sync_state").upsert({mailbox:MAILBOX,provider:"gmail",status:"syncing",last_error:null},{onConflict:"mailbox"}));
-    const listing = await gmailFetch(`messages?maxResults=50&q=${encodeURIComponent(scanQuery)}${page}`,accessToken,dependencies.fetcher);
+    const listing = await gmailFetch(`messages?maxResults=50&q=${encodeURIComponent(scanQuery)}${page}`,accessToken,dependencies);
     const summaries: Array<{ id: string }> = listing.messages || [];
     const fullMessages: GmailMessage[] = [];
     for (const summary of summaries) {
@@ -209,7 +221,7 @@ export async function handleGmailRequest(request: Request, dependencies: Depende
         .eq("provider_message_id", summary.id)
         .maybeSingle();
       if (existingError) throw existingError;
-      if (!existing) fullMessages.push(await gmailFetch(`messages/${summary.id}?format=full`, accessToken, dependencies.fetcher));
+      if (!existing) fullMessages.push(await gmailFetch(`messages/${summary.id}?format=full`, accessToken, dependencies));
     }
     fullMessages.sort((a, b) => Number(a.internalDate || 0) - Number(b.internalDate || 0));
 

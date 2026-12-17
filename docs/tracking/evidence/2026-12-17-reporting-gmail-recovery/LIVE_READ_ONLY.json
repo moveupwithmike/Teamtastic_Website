@@ -1,0 +1,52 @@
+{
+  "before": {
+    "checked_at": "2026-12-17T18:03:25.76248+00:00",
+    "controls_hash": "9dc29ea16ece6787066b64d03bcb4573",
+    "incident_source": {
+      "id": 15012,
+      "error": "Gmail API HTTP 500",
+      "outcome": "failed",
+      "created_at": "2026-12-05T02:45:08.32111+00:00",
+      "mailbox_matches_current": true
+    },
+    "protected_tasks": "dcc5bdad87c45ffbc6597fa55999ee5b",
+    "protected_companies": "1229148f0d62426e2527ad17634c7a51",
+    "protected_prospects": "0f2d82249157c64d3a787532e926aeaf",
+    "restricted_controls": {
+      "reddit": false,
+      "social": false,
+      "ad_monitor": false,
+      "enrichment": false,
+      "prospecting": false,
+      "outbound_mode": "off",
+      "meta_ads_write": false,
+      "google_ads_write": false
+    },
+    "linked_incident_tasks": 1
+  },
+  "after": {
+    "mailbox": [
+      {
+        "status": "healthy",
+        "last_error": null,
+        "last_synced_at": "2026-12-17T18:05:02.93+00:00"
+      }
+    ],
+    "checked_at": "2026-12-17T18:06:42.337175+00:00",
+    "controls_hash": "9dc29ea16ece6787066b64d03bcb4573",
+    "protected_tasks": "dcc5bdad87c45ffbc6597fa55999ee5b",
+    "gmail_since_failure": [
+      {
+        "count": 3639,
+        "last_at": "2026-12-17T18:05:03.218906+00:00",
+        "outcome": "completed",
+        "first_at": "2026-12-05T02:50:03.039452+00:00"
+      }
+    ],
+    "incident_still_open": true,
+    "protected_companies": "1229148f0d62426e2527ad17634c7a51",
+    "protected_prospects": "0f2d82249157c64d3a787532e926aeaf",
+    "ads_account_matches_owner_selection": true,
+    "collector_has_gmail_specific_recovery": false
+  }
+}

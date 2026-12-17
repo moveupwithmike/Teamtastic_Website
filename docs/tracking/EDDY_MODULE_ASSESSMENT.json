@@ -6,8 +6,8 @@
     "conclusion": "The inbound Website and client-servicing pieces have substantial passing evidence. The whole autonomous lead-to-paid-game-delivery system is not yet proven or launch-approved.",
     "module_count": 50,
     "status_counts": {
-      "Working": 36,
-      "Partial": 5,
+      "Working": 34,
+      "Partial": 7,
       "Off": 6,
       "Tested; live cycle unverified": 1,
       "Setup missing": 1,
@@ -36,7 +36,8 @@
     "latest_website_review_release": "December13: approved $249 starter Game Show, protected date/headcount enquiry,59-entry catalogue/collections/alias search/hosted-only display and Website navigation/SEO updates.1141 Website tests/types/build pass; old Zoom In route preserved by308. No controls, providers, gameplay/server/Host or Ashley changes. Publication/deployment tracked in release PR; no real inquiry/payment/send verification.",
     "latest_preview_routing_fix": "December13 PR51 published/live verified at cf09d278. Preview-leading Alina/Ngoc introductions and personalization alternatives use correct saved identity and approved wording; no missing-email fallback or action confirmation. All3 records/companies/tasks/config unchanged; tasks open, zero messages/drafts, enrichment requests4 unchanged.1153 tests and all PR/main checks pass. Owner acceptance remains pending.",
     "latest_first_contact_guidance": "December13 PR55 merged/live593b490. Exact five owner-approved central entries installed, existing27 voice entries unchanged. Alina136/Ngoc101word introductions and114word personalization alternatives verified live with founder signature, no actions/saving/sending. All3 contacts/companies/tasks/config unchanged; tasks open and zero new messages/drafts/enrichment. Separate campaign/response/nurture copy remains outside this wording release; see inventory.",
-    "latest_first_contact_v2": "December13 PR58 published/live aa50e631; all PR/main checks pass. Owner approved four bodies and exact25 V2 entries; only5 V1 entries retired, other27 unchanged. All four Chrome previews exactly match approved subjects/body/signature at128/142/128/132words; subject retained on alternative, unknown subject held. All records/tasks/operating config unchanged, tasks open, no messages/saved outreach/enrichment added. Persistent live assignment/response analytics and separate campaign composers remain outside this release."
+    "latest_first_contact_v2": "December13 PR58 published/live aa50e631; all PR/main checks pass. Owner approved four bodies and exact25 V2 entries; only5 V1 entries retired, other27 unchanged. All four Chrome previews exactly match approved subjects/body/signature at128/142/128/132words; subject retained on alternative, unknown subject held. All records/tasks/operating config unchanged, tasks open, no messages/saved outreach/enrichment added. Persistent live assignment/response analytics and separate campaign composers remain outside this release.",
+    "latest_scoped_review": "2026-12-17: M19/M20/M26/M46 refresh plus local function-lock follow-up. Three frozen entrypoints and all 341 Edge tests now pass. Local candidate unpublished; live Ads denial and historical Gmail incident remain unresolved review items. All other module dates/scopes unchanged."
   },
   "modules": [
     {
@@ -343,33 +344,37 @@
       "name": "Advertising and spending controls",
       "plain_english": "Applies approval and spending limits to advertising activity.",
       "status": "Off",
-      "current_findings": "Read-only Google/Meta account access, USD/New York settings and fresh activity imports verified. Both bounded campaign inventories returned zero campaigns; no mappings/change requests exist. Supported Google unshared daily and Meta single-ad-set daily safety checks pass simulations. Remaining: owner-selected real campaign/budget, positive spend/stop/recovery and monitor execution remain unverified. Advertising writes and monitor Off.",
+      "current_findings": "December 17 saved report review: Google Ads daily imports fail with HTTP 403 from December 8 onward; last success December 7 matches the selected account. Exact denial reason was discarded. Local safe-reason reporting/diagnostics fix passes mocked tests but is unpublished. Existing safeguards remain tested; no campaign writes, monitor execution or positive spend attribution certified.",
       "operating_state": "Advertising writes/monitor OFF",
       "readiness": "Google and supported single-ad-set Meta safeguards tested and published; live mapped-campaign protection unverified, all writes/monitor Off.",
-      "next_action": "Review an intended existing campaign read-only against the supported setup; retain writes Off. Real activation/positive protection needs separate authorization and evidence.",
+      "next_action": "Review publication of the locally verified reporting/diagnostic candidate, then separately authorize a read-only Ads diagnostic to identify the actual denial. Function-lock verification now passes; keep writes and monitor OFF.",
       "readiness_review_date": "2026-11-27",
       "live_provider_evidence": "docs/tracking/evidence/2026-11-23-advertising-scheduler/verification.json",
       "readiness_class": "Partial",
-      "assessment_as_of": "2026-11-27",
+      "assessment_as_of": "2026-12-17",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
       "meta_advertising_evidence": "docs/tracking/evidence/2026-11-27-meta-advertising-safety/verification.json",
-      "advertising_readonly_evidence": "docs/tracking/evidence/2026-11-29-advertising-readonly/verification.json"
+      "advertising_readonly_evidence": "docs/tracking/evidence/2026-11-29-advertising-readonly/verification.json",
+      "reporting_gmail_recovery_evidence": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/README.md",
+      "function_lock_repair_evidence": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/README.md"
     },
     {
       "id": "M20",
       "name": "Marketing costs and return",
       "plain_english": "Combines campaign activity, costs and revenue to show what marketing produces.",
-      "status": "Working",
-      "current_findings": "Provider reports now retain account currency/identity, reject invalid or missing metrics, keep Meta action types separate and label bounded activity coverage; deployed and fresh imports passed. Manual USD ROI cost ledger remains separate and contains zero records. Remaining: no positive provider cost, actual business ROI or outcome attribution proof. Website clarity wording published and verified live.",
-      "readiness_class": "Working in tested scope",
+      "status": "Partial",
+      "current_findings": "Reporting/calculation features retain their prior evidence, but fresh December 17 saved Google Ads snapshots contain 403 errors, not verified costs. Other reporting success does not repair this missing source. Local safe denial diagnostics are tested/unpublished; positive cost/outcome attribution remains unproven.",
+      "readiness_class": "Partial",
       "operating_state": "Reporting/calculations live",
-      "next_action": "Retain freshness/error checks and verify real cost/outcome attribution before claiming ROI.",
-      "assessment_as_of": "2026-11-29",
+      "next_action": "Recover the Google Ads read feed after approved diagnostics and verify real account-bound costs before claiming complete ROI.",
+      "assessment_as_of": "2026-12-17",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
       "reporting_daily_operations_evidence": "docs/tracking/evidence/2026-11-29-reporting-daily-operations/verification.json",
-      "advertising_readonly_evidence": "docs/tracking/evidence/2026-11-29-advertising-readonly/verification.json"
+      "advertising_readonly_evidence": "docs/tracking/evidence/2026-11-29-advertising-readonly/verification.json",
+      "reporting_gmail_recovery_evidence": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/README.md",
+      "function_lock_repair_evidence": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/README.md"
     },
     {
       "id": "M21",
@@ -467,18 +472,20 @@
       "name": "Incoming Gmail replies",
       "plain_english": "Reads replies, matches them to the right lead or conversation, and updates the sales work.",
       "status": "Working",
-      "current_findings": "Gmail worker repaired and deployed: only verified identities get sync rows; temporary OAuth server errors receive bounded retries. Forty tests/types and rollback reply/opt-out controls pass. Unsigned rejection and authenticated live poll pass; next five-minute scheduled poll completed. Real mailbox healthy; false unverified row archived/removed and did not return. No new email sent; fresh reply delivery remains separately dated.",
+      "current_findings": "Prior fresh December 17 read-only evidence: mailbox healthy, no last error, 3,639 completed polls after the December 5 API 500 and no later failed poll. No new reply sent/injected. Local Gmail GET retry repair and complete frozen entrypoint verification now pass; three function locks reconciled without changing existing versions/checksums. All 341 Edge tests pass. Unpublished; no new production/provider access in lock follow-up.",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
       "readiness": "Working within recorded Gmail polling/recovery scope",
-      "next_action": "Keep the existing inbound poll schedule; persistent provider/authorization errors remain visible for operator review. No outbound activation.",
+      "next_action": "Owner reviews publication of the locally tested Gmail retry/lock candidate; verify the next permitted poll only after approval. Keep inbound schedule unchanged and outbound OFF.",
       "readiness_review_date": "2026-11-27",
       "live_provider_evidence": "docs/tracking/evidence/2026-11-23-live-provider-checks/verification.json",
       "readiness_class": "Working in tested scope",
       "operating_state": "Gmail polling enabled",
-      "assessment_as_of": "2026-11-27",
+      "assessment_as_of": "2026-12-17",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
-      "gmail_polling_recovery_evidence": "docs/tracking/evidence/2026-11-27-gmail-polling-recovery/verification.json"
+      "gmail_polling_recovery_evidence": "docs/tracking/evidence/2026-11-27-gmail-polling-recovery/verification.json",
+      "reporting_gmail_recovery_evidence": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/README.md",
+      "function_lock_repair_evidence": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/README.md"
     },
     {
       "id": "M27",
@@ -810,16 +817,18 @@
       "id": "M46",
       "name": "Health checks and incident handling",
       "plain_english": "Finds operational problems, records incidents and supports recovery.",
-      "status": "Working",
-      "current_findings": "November 25 Gmail OAuth server failure recovered on the next poll; reviewed and resolved the stale incident with audit history after fresh live/scheduled proof. Its owner task completed. Open incidents now zero; health advisory check clear. Broader automatic agent-incident recovery remains unapplied and was not broadened in this scoped repair.",
-      "readiness_class": "Working in tested scope",
+      "status": "Partial",
+      "current_findings": "December 5 Gmail API 500 incident remains open although polling recovered at the next five-minute cycle and remains healthy. Collector does not auto-resolve Gmail agent incidents. Prepared a source-matched recovery note; no production incident/task changed. Closing it would also complete one linked owner task, requiring separate explicit approval.",
+      "readiness_class": "Partial",
       "operating_state": "Health/incident monitoring active",
-      "next_action": "Continue incident monitoring and explicit recovery review. Next assessment work: permitted positive search/contact capture, enrichment, news and warm-queue checks; no outbound activation.",
-      "assessment_as_of": "2026-11-27",
+      "next_action": "Review historical recovery note and explicitly authorize any production incident resolution/linked task completion; recheck evidence immediately beforehand. Do not infer current outage or close unrelated findings.",
+      "assessment_as_of": "2026-12-17",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "readiness": "Working within recorded Gmail polling/recovery scope",
       "readiness_review_date": "2026-11-27",
-      "gmail_polling_recovery_evidence": "docs/tracking/evidence/2026-11-27-gmail-polling-recovery/verification.json"
+      "gmail_polling_recovery_evidence": "docs/tracking/evidence/2026-11-27-gmail-polling-recovery/verification.json",
+      "reporting_gmail_recovery_evidence": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/README.md",
+      "function_lock_repair_evidence": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/README.md"
     },
     {
       "id": "M47",
@@ -12423,5 +12432,71 @@
       "evidence": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/README.md",
       "nextStep": "Separate authorization for guarded PR publication; all three required GitHub checks must pass without bypass"
     }
+  },
+  "reporting_gmail_recovery_2026_12_17": {
+    "status": "Local repairs tested; unpublished. Inherited function-lock blocker resolved by separately evidenced follow-up.",
+    "evidence": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/README.md",
+    "provider_calls": 0,
+    "production_writes": 0,
+    "incident_closed": false,
+    "tests": {
+      "edge": 341,
+      "website": 1550
+    },
+    "restrictions": "Deployment guard preserved; Stripe simulated; enrichment/outbound/social/Reddit/ad writes off; gameplay/server/host excluded; seven Phase2 deferrals and five production findings OPEN.",
+    "initial_status": "Local repairs tested; unpublished; inherited frozen entrypoint limitation OPEN"
+  },
+  "function_lock_repair_2026_12_17": {
+    "status": "PASS locally; unpublished",
+    "evidence": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/README.md",
+    "functions": [
+      "ingest-gmail-replies",
+      "sync-marketing-performance",
+      "check-website-provider-access"
+    ],
+    "frozen_entrypoints_passed": 3,
+    "tampered_checksum_rejected": true,
+    "missing_entry_rejected": true,
+    "existing_pins_preserved": true,
+    "edge_tests_passed": 341,
+    "website_1550_checks": "Previous passing evidence reused under unchanged source, tests and dependency manifests; not rerun.",
+    "production_provider_calls": 0,
+    "production_data_or_controls_changed": false,
+    "all_phase2_deferrals_and_production_findings": "OPEN"
+  },
+  "reporting_gmail_publication_review_2026_12_17": {
+    "status": "PREPARED; awaiting owner authorization; no publication or invocation",
+    "evidence": "docs/tracking/evidence/2026-12-17-reporting-publication-review/REVIEW.md",
+    "source_commit": "a19475071e5be0dc0b87d17133af7d668aaa7e2b",
+    "remote_main_verified": "48076ed531512d0362ec23566845a615f763c366",
+    "workers": {
+      "ingest-gmail-replies": {
+        "live_version": 48,
+        "prepared_tests_passed": 48
+      },
+      "sync-marketing-performance": {
+        "live_version": 29,
+        "prepared_tests_passed": 39
+      },
+      "check-website-provider-access": {
+        "live_version": 15,
+        "prepared_tests_passed": 30
+      }
+    },
+    "live_auth_code_preserved": true,
+    "website_deployment_required": false,
+    "database_migration_required": false,
+    "proposed_diagnostic": {
+      "providers": [
+        "google_ads"
+      ],
+      "maximum_invocations": 1,
+      "oauth_refresh_max": 1,
+      "account_query_max": 1,
+      "audit_receipts": 1,
+      "requires_separate_explicit_approval": true
+    },
+    "incident_or_task_resolution_included": false,
+    "deployment_guard_preserved": true
   }
 }

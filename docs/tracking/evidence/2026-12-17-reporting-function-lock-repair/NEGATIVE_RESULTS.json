@@ -1,0 +1,14 @@
+[
+  {
+    "case": "tampered-checksum",
+    "exit_code": 10,
+    "expected_error": "Integrity check failed",
+    "expected_denial_verified": true
+  },
+  {
+    "case": "missing-entry",
+    "exit_code": 1,
+    "expected_error": "lockfile is out of date",
+    "expected_denial_verified": true
+  }
+]

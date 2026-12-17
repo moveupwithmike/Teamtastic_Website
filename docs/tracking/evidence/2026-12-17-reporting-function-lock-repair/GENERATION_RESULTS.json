@@ -1,0 +1,53 @@
+[
+  {
+    "function": "ingest-gmail-replies",
+    "command": [
+      "deno",
+      "test",
+      "--no-run",
+      "--cached-only",
+      "--node-modules-dir=none",
+      "--config",
+      "/Users/moveupwithmike/.codex/worktrees/reporting-gmail-recovery-20261217/Teamtastic_Website/supabase/functions/ingest-gmail-replies/deno.json",
+      "--lock",
+      "/tmp/eddy-function-lock-repair.2hgXfe/ingest-gmail-replies.lock",
+      "--frozen=false",
+      "/Users/moveupwithmike/.codex/worktrees/reporting-gmail-recovery-20261217/Teamtastic_Website/supabase/functions/ingest-gmail-replies/index.ts"
+    ],
+    "exit_code": 0
+  },
+  {
+    "function": "sync-marketing-performance",
+    "command": [
+      "deno",
+      "test",
+      "--no-run",
+      "--cached-only",
+      "--node-modules-dir=none",
+      "--config",
+      "/Users/moveupwithmike/.codex/worktrees/reporting-gmail-recovery-20261217/Teamtastic_Website/supabase/functions/sync-marketing-performance/deno.json",
+      "--lock",
+      "/tmp/eddy-function-lock-repair.2hgXfe/sync-marketing-performance.lock",
+      "--frozen=false",
+      "/Users/moveupwithmike/.codex/worktrees/reporting-gmail-recovery-20261217/Teamtastic_Website/supabase/functions/sync-marketing-performance/index.ts"
+    ],
+    "exit_code": 0
+  },
+  {
+    "function": "check-website-provider-access",
+    "command": [
+      "deno",
+      "test",
+      "--no-run",
+      "--cached-only",
+      "--node-modules-dir=none",
+      "--config",
+      "/Users/moveupwithmike/.codex/worktrees/reporting-gmail-recovery-20261217/Teamtastic_Website/supabase/functions/check-website-provider-access/deno.json",
+      "--lock",
+      "/tmp/eddy-function-lock-repair.2hgXfe/check-website-provider-access.lock",
+      "--frozen=false",
+      "/Users/moveupwithmike/.codex/worktrees/reporting-gmail-recovery-20261217/Teamtastic_Website/supabase/functions/check-website-provider-access/index.ts"
+    ],
+    "exit_code": 0
+  }
+]

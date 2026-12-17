@@ -1,0 +1,36 @@
+{
+  "status": "PROPOSED_ONLY_NOT_EXECUTED",
+  "function": "check-website-provider-access",
+  "project_id": "cutcpkegxwhnafrvfbcd",
+  "method": "POST",
+  "body": {
+    "providers": [
+      "google_ads"
+    ]
+  },
+  "expected_owner_customer_id": "6851409318",
+  "authentication": "Existing server-side x-webhook-secret; never printed or copied into this review.",
+  "maximum_invocations": 1,
+  "maximum_google_oauth_token_requests": 1,
+  "maximum_google_ads_account_queries": 1,
+  "query": "SELECT customer.id, customer.currency_code, customer.time_zone FROM customer LIMIT 1",
+  "automatic_retry": false,
+  "audit_side_effect": "One agent_log receipt is inserted by the existing diagnostic; separate explicit approval required.",
+  "excluded_providers": [
+    "ads (broad alias)",
+    "google_ads_campaigns",
+    "meta_ads_campaigns",
+    "apollo",
+    "resend",
+    "gdelt",
+    "reddit",
+    "gmail",
+    "ai"
+  ],
+  "stop_conditions": [
+    "Unverified target project/account/secret handling",
+    "OAuth or permission failure: report without permission changes",
+    "Generic or unrecognized denial: report unresolved; no raw credential dump or repeat loop",
+    "Successful account read alone: do not certify campaign reporting/ROI"
+  ]
+}
