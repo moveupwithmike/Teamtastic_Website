@@ -1,0 +1,85 @@
+{
+  "scope": "Local repair of Google-only reporting selection; read-only live status review; publication withheld",
+  "base": "bda6982",
+  "changed_code_files": [
+    "supabase/functions/sync-marketing-performance/handler.ts",
+    "supabase/tests/marketing-google-only-sync-test.ts"
+  ],
+  "code_hashes": {
+    "supabase/functions/sync-marketing-performance/handler.ts": "33bf53ffa73183eaedc122d79a04ee612ac7f28a135036e5ec584d5deb25f4dd",
+    "supabase/tests/marketing-google-only-sync-test.ts": "46a3175ebf6f9efe93fd0ef181f2b2f0a1e94a0567db32b9d5c3b26613c932bf"
+  },
+  "live_before": {
+    "checked_at": "2026-12-17T19:36:32.734535Z",
+    "google_snapshot_at": "2026-12-17T12:05:04.009Z",
+    "error": "google_ads_search_403",
+    "website_cost_rows": 0,
+    "eddy_cost_rows": 0,
+    "campaign_control_rows": 0
+  },
+  "live_after": {
+    "checked_at": "2026-12-17T19:39:23.877630Z",
+    "google_snapshot_at": "2026-12-17T12:05:04.009Z",
+    "error": "google_ads_search_403",
+    "metrics": {},
+    "controls_hash": "9dc29ea16ece6787066b64d03bcb4573",
+    "incident_hash": "521e81843a00e6898a7009debb8a28d2",
+    "linked_task_hash": "308e84f28920f143b0a78335ec4c87e7"
+  },
+  "schedule": {
+    "jobid": 56,
+    "cron": "5 12 * * *",
+    "active": true,
+    "latest_run_at": "2026-12-17T12:05:00.445936Z",
+    "cron_result": "succeeded (enqueue only, not proof of report success)",
+    "next_expected_if_unchanged": "2026-12-18T12:05:00Z",
+    "modified": false
+  },
+  "tests": {
+    "full_edge": {
+      "passed": 349,
+      "failed": 0,
+      "files": 35,
+      "network_permission": false,
+      "frozen_cached_only": true
+    },
+    "focused_selection_receipt_collector": 31,
+    "new_google_only_cases": 8,
+    "cost_parser": {
+      "passed": 13,
+      "failed": 0
+    },
+    "changed_files_lint": "PASS, 2 files",
+    "complete_worker_entrypoint": "PASS, frozen cached-only no-run type-check",
+    "test_lint_first_attempt": "13 require-await issues in new mock functions; corrected with Promise.resolve/reject, no disabled rules; full Edge suite rerun PASS",
+    "warning": "Node DEP0205 deprecation in Vitest",
+    "website_full_types_build": "Not rerun; Website source/config/dependencies unchanged from prior accepted verification"
+  },
+  "fictional_positive_cost": {
+    "campaign": "FICTIONAL QA campaign",
+    "account_id": "1234567890",
+    "cost_micros": 12500000,
+    "expected_usd": 12.5,
+    "provider_requests": "two mocked calls (OAuth and search); zero live calls",
+    "saved": "one mocked Google snapshot, no actual database receipt or ledger write",
+    "business_roi": "not inferred"
+  },
+  "restrictions": {
+    "guard": "unchanged, deploymentEnabled false",
+    "crons": "unchanged",
+    "production_writes": 0,
+    "provider_invocations": 0,
+    "push_merge_deploy": false,
+    "gmail_incident_task": "unchanged",
+    "stripe": "simulated",
+    "enrichment_outbound_social_reddit_ad_writes_monitor": "off",
+    "game_server_host_named_prospects": "untouched"
+  },
+  "disposition": {
+    "local_fix": "PASS, ready for publication review",
+    "fresh_live_google_import": "PENDING, no newer scheduled result yet; local selector not deployed",
+    "positive_actual_attribution": "UNVERIFIED, no real costs/mappings",
+    "M19": "Partial",
+    "M20": "Partial"
+  }
+}

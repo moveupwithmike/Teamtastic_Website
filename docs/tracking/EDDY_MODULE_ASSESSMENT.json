@@ -37,7 +37,7 @@
     "latest_preview_routing_fix": "December13 PR51 published/live verified at cf09d278. Preview-leading Alina/Ngoc introductions and personalization alternatives use correct saved identity and approved wording; no missing-email fallback or action confirmation. All3 records/companies/tasks/config unchanged; tasks open, zero messages/drafts, enrichment requests4 unchanged.1153 tests and all PR/main checks pass. Owner acceptance remains pending.",
     "latest_first_contact_guidance": "December13 PR55 merged/live593b490. Exact five owner-approved central entries installed, existing27 voice entries unchanged. Alina136/Ngoc101word introductions and114word personalization alternatives verified live with founder signature, no actions/saving/sending. All3 contacts/companies/tasks/config unchanged; tasks open and zero new messages/drafts/enrichment. Separate campaign/response/nurture copy remains outside this wording release; see inventory.",
     "latest_first_contact_v2": "December13 PR58 published/live aa50e631; all PR/main checks pass. Owner approved four bodies and exact25 V2 entries; only5 V1 entries retired, other27 unchanged. All four Chrome previews exactly match approved subjects/body/signature at128/142/128/132words; subject retained on alternative, unknown subject held. All records/tasks/operating config unchanged, tasks open, no messages/saved outreach/enrichment added. Persistent live assignment/response analytics and separate campaign composers remain outside this release.",
-    "latest_scoped_review": "2026-12-17 read-only campaign/cost review: Google UI campaign rows empty; live ROI function succeeds, costs/mappings empty. Eddy saved Google report still pre-reactivation 403. M19/M20 remain Partial; no invented zero-spend or ROI claim. Guard/Gmail incident/task unchanged."
+    "latest_scoped_review": "December 17 19:39 UTC: no newer Google import. Local Google-only selection/receipt repair passes 349 Edge tests, 13 parser tests, changed-file lint and frozen entrypoint. Unpublished; actual costs/mappings empty and M19/M20 Partial. Guard, restrictions and Gmail incident/task unchanged."
   },
   "modules": [
     {
@@ -344,10 +344,10 @@
       "name": "Advertising and spending controls",
       "plain_english": "Applies approval and spending limits to advertising activity.",
       "status": "Partial",
-      "current_findings": "Selected Google account API read passed after owner reactivation. Fresh read-only Google browser campaign views (last seven days and all time, all statuses) show no campaign rows; not proof of zero spend or full inventory. No campaign/budget mappings exist. Writes/monitor remain off; live protection and positive-cost proof incomplete.",
+      "current_findings": "Selected Google account API read passed after owner reactivation. Fresh read-only Google browser campaign views (last seven days and all time, all statuses) show no campaign rows; not proof of zero spend or full inventory. No campaign/budget mappings exist. Writes/monitor remain off; live protection and positive-cost proof incomplete. Local Google-only selection repair now passes 349 Edge tests and 13 parser tests; not published. No newer live import or actual positive attribution verified at 19:39 UTC.",
       "operating_state": "Ad writes/monitor OFF; selected-account read verified",
       "readiness": "Google and supported single-ad-set Meta safeguards tested and published; live mapped-campaign protection unverified, all writes/monitor Off.",
-      "next_action": "Read next existing scheduled Google report without changing controls; verify freshness/account/currency/coverage. Then identify intended campaign/budget and reconcile actual dated costs with matching UTM/landing-page outcomes under separately authorized scope. No forced multi-provider sync or ad activation.",
+      "next_action": "Observe December 18 existing scheduled import, or separately approve publishing the tested Google-only worker repair and one Google-only import with its saved snapshot receipt. Then reconcile actual costs and owner-selected campaign/UTM mappings. No activation or forced all-provider sync.",
       "readiness_review_date": "2026-11-27",
       "live_provider_evidence": "docs/tracking/evidence/2026-11-23-advertising-scheduler/verification.json",
       "readiness_class": "Partial",
@@ -362,17 +362,18 @@
       "account_status_evidence": "docs/tracking/evidence/2026-12-17-google-ads-account-status/README.md",
       "reactivation_evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation/README.md",
       "post_reactivation_diagnostic_evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation-diagnostic/README.md",
-      "campaign_cost_review_evidence": "docs/tracking/evidence/2026-12-17-google-ads-campaign-report/README.md"
+      "campaign_cost_review_evidence": "docs/tracking/evidence/2026-12-17-google-ads-campaign-report/README.md",
+      "google_only_import_repair_evidence": "docs/tracking/evidence/2026-12-17-google-only-report-import/README.md"
     },
     {
       "id": "M20",
       "name": "Marketing costs and return",
       "plain_english": "Combines campaign activity, costs and revenue to show what marketing produces.",
       "status": "Partial",
-      "current_findings": "Live Website ROI calculation returns successfully, but both cost ledgers and advertising mappings are empty. Fresh browser report views have no campaign rows. Eddy latest saved Google snapshot remains the pre-reactivation 12:05 UTC 403; current campaign import and positive cost/outcome attribution remain unverified. No-cost ledger results do not prove free acquisition.",
+      "current_findings": "Live Website ROI calculation returns successfully, but both cost ledgers and advertising mappings are empty. Fresh browser report views have no campaign rows. Eddy latest saved Google snapshot remains the pre-reactivation 12:05 UTC 403; current campaign import and positive cost/outcome attribution remain unverified. No-cost ledger results do not prove free acquisition. Local Google-only selection repair now passes 349 Edge tests and 13 parser tests; not published. No newer live import or actual positive attribution verified at 19:39 UTC.",
       "readiness_class": "Partial",
       "operating_state": "Reporting/calculations live",
-      "next_action": "Read next existing scheduled Google report without changing controls; verify freshness/account/currency/coverage. Then identify intended campaign/budget and reconcile actual dated costs with matching UTM/landing-page outcomes under separately authorized scope. No forced multi-provider sync or ad activation.",
+      "next_action": "Observe December 18 existing scheduled import, or separately approve publishing the tested Google-only worker repair and one Google-only import with its saved snapshot receipt. Then reconcile actual costs and owner-selected campaign/UTM mappings. No activation or forced all-provider sync.",
       "assessment_as_of": "2026-12-17",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
@@ -384,7 +385,8 @@
       "account_status_evidence": "docs/tracking/evidence/2026-12-17-google-ads-account-status/README.md",
       "reactivation_evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation/README.md",
       "post_reactivation_diagnostic_evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation-diagnostic/README.md",
-      "campaign_cost_review_evidence": "docs/tracking/evidence/2026-12-17-google-ads-campaign-report/README.md"
+      "campaign_cost_review_evidence": "docs/tracking/evidence/2026-12-17-google-ads-campaign-report/README.md",
+      "google_only_import_repair_evidence": "docs/tracking/evidence/2026-12-17-google-only-report-import/README.md"
     },
     {
       "id": "M21",
@@ -12589,5 +12591,13 @@
     "publication": "local only",
     "runtime_changes": 0,
     "gmail_incident_task_controls": "unchanged"
+  },
+  "google_only_import_repair_2026_12_17": {
+    "evidence": "docs/tracking/evidence/2026-12-17-google-only-report-import/README.md",
+    "local_result": "PASS",
+    "live_result": "Pending fresh import",
+    "publication": "withheld for owner review",
+    "runtime_files": 1,
+    "new_test_files": 1
   }
 }

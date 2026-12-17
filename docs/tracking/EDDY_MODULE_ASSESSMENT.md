@@ -1,3 +1,13 @@
+## Google-only import repair — December 17, 2026 (not published)
+
+**Local repair PASS; live import and actual attribution remain Partial.** No newer Google snapshot at 19:39 UTC. Next existing daily reporting run is expected December 18 at 7:05 AM Eastern, with no schedule change.
+
+Prepared one-worker repair so an authorized manual check can fetch Google alone. Existing scheduled behavior/auth/control gates preserved; malformed scope fails closed. **349 Edge tests, 13 cost-parser tests, changed-file lint and frozen worker type-check PASS.** Fictional USD 12.50 cost-to-receipt integration passes without live provider calls or cost-ledger writes.
+
+[Exact changes, evidence and publication/verification plan](evidence/2026-12-17-google-only-report-import/README.md). Before any manual live check, publish only after separate approval; the current worker does not yet honor Google-only requests. No new actual costs/mappings, import or business ROI proven. Guard, restrictions and Gmail incident/task unchanged. No push, merge, deployment or activation.
+
+---
+
 ## Current campaign reporting and cost attribution — December 17, 2026
 
 **M19 and M20 remain Partial.** Fresh Google Ads browser views show no campaign rows for December 10–16 or All time, including all statuses. The account API read previously passed after reactivation; Eddy's saved campaign report is still the pre-reactivation 12:05 UTC 403.

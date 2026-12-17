@@ -35,6 +35,8 @@ docs/
 
 - [Current read-only Google campaign and cost review](tracking/evidence/2026-12-17-google-ads-campaign-report/README.md) — browser report checked, live ROI succeeds; empty ledgers and stale Eddy import keep M19/M20 Partial.
 
+- [Google-only import local repair and publication review](tracking/evidence/2026-12-17-google-only-report-import/README.md) — isolated selector/receipt tests pass; fresh live import and actual attribution remain pending.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |
