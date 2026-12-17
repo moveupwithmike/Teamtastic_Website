@@ -43,6 +43,8 @@ docs/
 
 - [Tested local landing-page cost matching fix](tracking/evidence/2026-12-17-cost-page-matching-fix/README.md) — required exact path and server validation, 1,586 Website tests/types/lint/build PASS; publication withheld.
 
+- [Published exact-page cost entry and live verification](tracking/evidence/2026-12-17-cost-page-publication/README.md) — narrow Website release, invalid all rejected with no cost writes; historical query-page matching remains open.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |

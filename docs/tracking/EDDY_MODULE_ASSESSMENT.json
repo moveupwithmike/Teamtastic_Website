@@ -37,7 +37,7 @@
     "latest_preview_routing_fix": "December13 PR51 published/live verified at cf09d278. Preview-leading Alina/Ngoc introductions and personalization alternatives use correct saved identity and approved wording; no missing-email fallback or action confirmation. All3 records/companies/tasks/config unchanged; tasks open, zero messages/drafts, enrichment requests4 unchanged.1153 tests and all PR/main checks pass. Owner acceptance remains pending.",
     "latest_first_contact_guidance": "December13 PR55 merged/live593b490. Exact five owner-approved central entries installed, existing27 voice entries unchanged. Alina136/Ngoc101word introductions and114word personalization alternatives verified live with founder signature, no actions/saving/sending. All3 contacts/companies/tasks/config unchanged; tasks open and zero new messages/drafts/enrichment. Separate campaign/response/nurture copy remains outside this wording release; see inventory.",
     "latest_first_contact_v2": "December13 PR58 published/live aa50e631; all PR/main checks pass. Owner approved four bodies and exact25 V2 entries; only5 V1 entries retired, other27 unchanged. All four Chrome previews exactly match approved subjects/body/signature at128/142/128/132words; subject retained on alternative, unknown subject held. All records/tasks/operating config unchanged, tasks open, no messages/saved outreach/enrichment added. Persistent live assignment/response analytics and separate campaign composers remain outside this release.",
-    "latest_scoped_review": "December 17 cost matching repair: exact required page, server validation, path suggestions and duplicate-safe replacement verified locally. 1,586 Website tests/types/lint/Webpack PASS. Not published; actual attribution and live fix remain pending. M20 Partial; guard/Gmail incident/task unchanged."
+    "latest_scoped_review": "December 17 exact-page cost fix published and verified live with no cost/audit write. Source PR71 checks pass; scoped Website deployment preserves live baseline, guard/crons and inactive foundation separation. M20 Partial for actual attribution plus newly identified historical query-page keys. Gmail incident/task/control hashes unchanged."
   },
   "modules": [
     {
@@ -372,10 +372,10 @@
       "name": "Marketing costs and return",
       "plain_english": "Combines campaign activity, costs and revenue to show what marketing produces.",
       "status": "Partial",
-      "current_findings": "Landing-page default mismatch fixed/tested locally: explicit required exact path and server validation reject all/URLs/query strings; valid page identity and duplicate-safe upsert preserved. 1,586 Website tests, normal/strict types, lint and Webpack build pass. Not published: live old default still pending release. Google import works, but real costs, campaign mappings and positive attribution remain absent/unverified.",
+      "current_findings": "Published exact-page cost-entry repair, READY production dpl_3eXSnakw6UtwA4AysvpcnTYQ52Vz. Live required blank field/suggestions and server rejection of all verified with zero cost/audit writes; local 1,586 tests and exact-bundle 104 tests pass. Fresh Google import works. Overall Partial: actual costs/mappings/outcomes still absent, and separate OPEN historical query-page issue affects three report keys/eleven inquiries; no original record changed.",
       "readiness_class": "Partial",
       "operating_state": "Reporting/calculations live",
-      "next_action": "Review/approve the five-file Website cost-page repair before publication; then verify guidance and rejected invalid paths live without fictional production cost entry. Actual cost reconciliation requires approved campaign/UTM/page mapping and dated cost data. No multi-page allocation or ad activation included.",
+      "next_action": "Review read-time historical query/path normalization and collisions without rewriting original evidence; then obtain intended campaign/UTM/page mapping and approved actual dated costs. No cost allocation, backfill, ad activation or provider action authorized.",
       "assessment_as_of": "2026-12-17",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
@@ -391,7 +391,8 @@
       "google_only_import_repair_evidence": "docs/tracking/evidence/2026-12-17-google-only-report-import/README.md",
       "google_only_publication_evidence": "docs/tracking/evidence/2026-12-17-google-only-import-publication/README.md",
       "campaign_budget_review_evidence": "docs/tracking/evidence/2026-12-17-campaign-budget-attribution-review/README.md",
-      "cost_page_matching_fix_evidence": "docs/tracking/evidence/2026-12-17-cost-page-matching-fix/README.md"
+      "cost_page_matching_fix_evidence": "docs/tracking/evidence/2026-12-17-cost-page-matching-fix/README.md",
+      "cost_page_publication_evidence": "docs/tracking/evidence/2026-12-17-cost-page-publication/README.md"
     },
     {
       "id": "M21",
@@ -12632,5 +12633,13 @@
     "source_files": 5,
     "production_writes": 0,
     "publication": "withheld for owner review"
+  },
+  "cost_page_publication_2026_12_17": {
+    "evidence": "docs/tracking/evidence/2026-12-17-cost-page-publication/README.md",
+    "result": "Published, live invalid-page rejection PASS",
+    "source_pr": 71,
+    "deployment": "dpl_3eXSnakw6UtwA4AysvpcnTYQ52Vz",
+    "historical_query_page_issue": "OPEN \u2014 three keys/eleven inquiries",
+    "gmail_incident_task_controls": "unchanged"
   }
 }

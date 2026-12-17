@@ -1,0 +1,131 @@
+{
+  "scope": "Owner-authorized five-file Website fix publication and non-writing live invalid-page verification",
+  "source_pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/71",
+  "source_head": "41c48b06cdc6e20c04805905ef6ddcebf9f2a057",
+  "merge_commit": "c87e928641359fbe3371cb831535194e74d2850f",
+  "required_github_checks": "all three PASS on source PR",
+  "ci_run": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/50171673263",
+  "manual_deployment": {
+    "id": "dpl_3eXSnakw6UtwA4AysvpcnTYQ52Vz",
+    "url": "teamtastic-website-an4oxf34l-accendo.vercel.app",
+    "target": "production",
+    "readyState": "READY",
+    "createdAt": 1797546245167
+  },
+  "production_alias_verified": "https://www.teamtastic.events",
+  "release_manifest": {
+    "baseline": "9644207d685f21fada1e3c12a132cae4ed945a36",
+    "previous_deployment": "dpl_2Z7F9M6dCvdo5dowPAFMn1veyGAF",
+    "changes": [
+      {
+        "path": "src/app/office/(private)/roi/page.js",
+        "before_sha256": "8e50ee4dde67df23713503eedc394f9e2a7bf0cbf3ba97a1c31a6c91aaf137b4",
+        "after_sha256": "d78152ac797e6834a25f69ccfdee4399117ab4ce93f456d19577fe4e25926219"
+      },
+      {
+        "path": "src/lib/server/office/growth-actions.js",
+        "before_sha256": "071cf52f5938e0311194900a1c91290ede518c502257fb33ab0c5b81f8457286",
+        "after_sha256": "0e0d28cdb96abc9f92a498629091eaf2f433f8e8735fd41a311294acc206c2d5"
+      },
+      {
+        "path": "src/lib/server/office/campaign-cost-page.js",
+        "before_sha256": null,
+        "after_sha256": "eef7c3ffed6b67b4350e92d2acc328c626d5f2b099c008e0c7de8c43d0ede40d"
+      },
+      {
+        "path": "src/lib/server/office/campaign-cost-page.test.js",
+        "before_sha256": null,
+        "after_sha256": "e53bb729b6b5b640d36787c50f3c7814e20ffb652df55e0c0270485e2c647dd6"
+      },
+      {
+        "path": "src/app/office/(private)/page.test.jsx",
+        "before_sha256": "0d4fde8ef999a1746e7617266d938384b2e5eab9be288836ca6a37baccff161c",
+        "after_sha256": "c23fe9e62ad097e36716549737307594f0695122222d84e8ab20b6fcd0aad135"
+      },
+      {
+        "path": "vercel.json",
+        "before_sha256": "b5c90dbd6f38e73878570eca53e3fa09743296c68b590be0d817e7f365f1d2d6",
+        "after_sha256": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c"
+      }
+    ],
+    "inactive_phase_source_not_added": true,
+    "package_manifests_preserved": true,
+    "packaging_note": "System Python lacks tarfile filter argument; explicit member/link containment checked against resolved /private/tmp root before extracting trusted git archive.",
+    "unchanged_baseline_files_verified": 2401
+  },
+  "runtime_scope": "Current live baseline plus three runtime fix files, two tests and preserved guard; no inactive Phase foundation files added",
+  "tests": {
+    "exact_release_focused": 104,
+    "full_website_source_pr": 1586,
+    "normal_strict_types_lint_webpack": "PASS, prior local evidence plus required CI",
+    "remote_build": "READY; completed successfully, default project build settings unchanged"
+  },
+  "live_browser": {
+    "url": "https://www.teamtastic.events/office/roi",
+    "existing_owner_session": true,
+    "required_blank_page": true,
+    "maxlength": 500,
+    "valid_page_suggestions": 160,
+    "game_show_suggestion": true,
+    "all_suggestion": false,
+    "rejected_submission": {
+      "date": "2026-12-17",
+      "amount": "0.01",
+      "source": "google",
+      "medium": "paid",
+      "campaign": "qa-invalid-page-only",
+      "landing_page": "all",
+      "result_url": "https://www.teamtastic.events/office/roi?error=invalid_landing_page",
+      "message": "Enter an exact landing-page path, such as /game-show. Do not use all, a full URL or a query string.",
+      "cost_record_created": false,
+      "audit_record_created": false
+    },
+    "form_restored": true,
+    "valid_cost_save": "Not attempted against production; local fictional action/SQL verification retained"
+  },
+  "before": {
+    "checked_at": "2026-12-17T22:19:34.610351Z",
+    "cost_rows": 0
+  },
+  "after": {
+    "cost_rows": 0,
+    "checked_at": "2026-12-17T22:26:34.069997+00:00",
+    "controls_hash": "9dc29ea16ece6787066b64d03bcb4573",
+    "incident_hash": "521e81843a00e6898a7009debb8a28d2",
+    "linked_task_hash": "308e84f28920f143b0a78335ec4c87e7",
+    "roi_function_hash": "23dd5e0dfaba81314718515b1a81b526",
+    "legacy_all_cost_rows": 0,
+    "query_bearing_report_rows": 3,
+    "query_bearing_report_leads": 11,
+    "cost_save_audits_during_verification": 0
+  },
+  "remaining_issue": {
+    "id": "ROI-HISTORICAL-QUERY-PAGES",
+    "status": "OPEN; not remediated under this five-file publication",
+    "evidence": "Read-only ROI rows contain three query-bearing page keys with eleven production-classified inquiries",
+    "risk": "Path-only cost entries cannot exactly join these legacy query-bearing page keys; same-page visits can be split from inquiries",
+    "required_scope": "Separately reviewed read-time normalization and collision/attribution policy; no historical record rewrite/backfill authorized",
+    "actual_paid_cost_or_roi": "Still unverified; ledgers empty"
+  },
+  "guard_and_crons": "exact reviewed guard preserved; no automatic Git deployment for source merge (zero deployment records); deliberate manual release only",
+  "restrictions": {
+    "stripe": "simulated",
+    "enrichment_outbound_social_reddit_ad_writes_monitor": "off",
+    "gmail_incident_task": "unchanged",
+    "game_server_host_named_records": "unchanged",
+    "database_worker_env_secret_changes": false,
+    "cost_or_protected_record_writes": 0,
+    "phase2_deferrals": 7,
+    "production_safety_findings_open": 5
+  },
+  "packaging_incidents": [
+    "First extraction helper used unsupported Python tarfile filter argument; no source extracted.",
+    "Containment check initially compared /tmp and /private/tmp; corrected to resolved root, then verified every member/link and unchanged tracked file.",
+    "First exact-bundle Vitest run hit sandbox EPERM writing linked node_modules temp config; identical scoped tests passed with local write permission.",
+    "Vercel explicit personal scope rejected read-only list; default existing project link verified by project ID, no account/config change."
+  ],
+  "disposition": {
+    "ROI-LANDING-ALL": "Published; exact-entry guidance and live server rejection PASS",
+    "overall_M20": "Partial; actual positive cost/outcome attribution and historical query-page normalization unverified"
+  }
+}
