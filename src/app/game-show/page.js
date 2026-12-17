@@ -61,7 +61,7 @@ export default function GameShowPage() {
     <main className="min-h-screen bg-zinc-950 text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <section className="border-b border-white/10 bg-gradient-to-br from-purple-950/60 via-zinc-950 to-pink-950/40 pb-16 pt-32 sm:pb-20 sm:pt-36">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10 lg:px-8">
           <div className="space-y-5">
             <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl">Game Show</h1>
             <div className="space-y-1 text-purple-200">
@@ -71,7 +71,8 @@ export default function GameShowPage() {
             <p className="max-w-lg text-lg leading-relaxed text-zinc-300">
               {STARTER_GAME_SHOW.format}
             </p>
-            <div className="space-y-2">
+            <p className="text-sm text-zinc-300">Players join in their browser. No downloads needed.</p>
+            <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                 <Link href="#check-availability" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#D81B60] px-5 text-sm font-bold text-white transition-colors hover:bg-[#be185d]">
                   Request a date <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -80,21 +81,31 @@ export default function GameShowPage() {
                   See the agenda <ArrowDown aria-hidden="true" className="h-4 w-4" />
                 </Link>
               </div>
-              <p className="text-sm text-zinc-300">Michael will reply within one business day.</p>
+              <div className="flex items-center gap-2.5">
+                <Image
+                  src="/michael-host-emcee.png"
+                  alt=""
+                  width={36}
+                  height={36}
+                  className="size-9 shrink-0 rounded-full object-cover object-[48%_32%]"
+                />
+                <p className="text-sm text-zinc-300">Michael will reply within one business day.</p>
+              </div>
             </div>
           </div>
-          <figure className="relative overflow-hidden rounded-3xl border border-purple-300/20 bg-zinc-950">
+          <figure>
             <Image
-              src="/michael-host-emcee.png"
-              alt="Michael hosting onstage with a microphone"
-              width={1536}
-              height={1024}
-              sizes="(min-width: 1152px) 524px, (min-width: 1024px) 46vw, 100vw"
+              src="/game-show-trivia-broadcast.webp"
+              alt="Trivia Challenge on a bright game-show stage with instructions to listen, answer on your device, and score points."
+              width={1200}
+              height={675}
+              sizes="(min-width: 1152px) 566px, (min-width: 768px) 50vw, calc(100vw - 32px)"
               loading="eager"
-              className="aspect-[3/2] w-full object-cover"
+              className="h-auto w-full rounded-2xl border border-purple-300/30 bg-zinc-950 shadow-2xl"
             />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-5 pb-4 pt-10 text-sm font-semibold sm:px-6">
-              Michael · Your Game Show host
+            <figcaption className="mt-3 flex flex-col gap-0.5 text-sm">
+              <strong>A look inside the Teamtastic Game Show</strong>
+              <span className="text-zinc-300">Trivia round intro · Shared screen</span>
             </figcaption>
           </figure>
         </div>
