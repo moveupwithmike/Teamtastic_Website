@@ -13,6 +13,7 @@ export const STARTER_GAME_SHOW = {
   price: 249,
   minutes: 60,
   maxPlayers: 20,
+  format: "Four live-hosted game rounds, an optional Lightning Round, and an Olympic-style podium reveal.",
 };
 
 export function hostedStartingPriceCopy() {

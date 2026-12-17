@@ -1,11 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Brain, Keyboard, Zap } from "lucide-react";
+import { ArrowDown, ArrowRight, Brain, Keyboard, Zap } from "lucide-react";
 import CorporateLeadForm from "@/components/CorporateLeadForm";
 import { STARTER_GAME_SHOW, hostedStartingPriceCopy, starterGameShowSummary } from "@/lib/pricing";
 import { EVENTS_OPEN_GRAPH } from "@/lib/events-seo";
 
 const title = "Live Virtual Game Show for Small Teams | Teamtastic Events";
-const description = `Book a ${STARTER_GAME_SHOW.minutes}-minute virtual game show with a live host for $${STARTER_GAME_SHOW.price} per group. Play three rounds of trivia, buzzer games, and other challenges with up to ${STARTER_GAME_SHOW.maxPlayers} players.`;
+const description = `Book a ${STARTER_GAME_SHOW.minutes}-minute virtual game show with a live host for $${STARTER_GAME_SHOW.price} per group. Four rounds plus an optional Lightning Round for up to ${STARTER_GAME_SHOW.maxPlayers} players.`;
 
 export const metadata = {
   title,
@@ -20,6 +21,28 @@ const rounds = [
   { title: "Last Key Standing", description: "Type quickly and accurately to stay in the running.", icon: Keyboard, href: "/games/last-key-standing" },
 ];
 
+const agenda = [
+  { time: "0–5 min", title: "Welcome & Icebreakers", description: "Michael greets players as they log in and gets the group talking." },
+  { time: "5–10 min", title: "Housekeeping", description: "Michael covers how to play, the ground rules, and scoring." },
+  { time: "10–20 min", title: "Round 1", description: "Introduce the game and play." },
+  { time: "20–30 min", title: "Round 2", description: "Introduce the next game and play." },
+  { time: "30–40 min", title: "Round 3", description: "Introduce the next game and play." },
+  { time: "40–50 min", title: "Round 4", description: "Introduce the final full-length game and play." },
+  {
+    time: "50–55 min",
+    title: "Round 5 · Lightning Round",
+    description: "A quick bonus game if time allows.",
+    optional: true,
+    className: "border-l-yellow-300 bg-yellow-300/5",
+  },
+  {
+    time: "55–60 min",
+    title: "Olympic-Style Podium Reveal",
+    description: "Michael reveals the final standings and celebrates the winners.",
+    className: "border-l-purple-400 bg-purple-400/10",
+  },
+];
+
 export default function GameShowPage() {
   const schema = {
     "@context": "https://schema.org",
@@ -30,7 +53,7 @@ export default function GameShowPage() {
       "@type": "Offer",
       price: STARTER_GAME_SHOW.price,
       priceCurrency: "USD",
-      description: starterGameShowSummary(),
+      description: `${starterGameShowSummary()}. ${STARTER_GAME_SHOW.format}`,
     },
   };
 
@@ -46,31 +69,70 @@ export default function GameShowPage() {
               <p className="font-semibold">{STARTER_GAME_SHOW.minutes} minutes · Up to {STARTER_GAME_SHOW.maxPlayers} players</p>
             </div>
             <p className="max-w-lg text-lg leading-relaxed text-zinc-300">
-              Three rounds of friendly competition, led by a live host. Players join in their browsers.
+              {STARTER_GAME_SHOW.format}
             </p>
             <div className="space-y-2">
-              <Link href="#check-availability" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#D81B60] px-5 text-sm font-bold text-white transition-colors hover:bg-[#be185d]">
-                Request a date <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <Link href="#check-availability" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#D81B60] px-5 text-sm font-bold text-white transition-colors hover:bg-[#be185d]">
+                  Request a date <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </Link>
+                <Link href="#sample-agenda" className="inline-flex min-h-12 items-center gap-2 text-sm font-bold text-purple-200 underline underline-offset-4 hover:text-white">
+                  See the agenda <ArrowDown aria-hidden="true" className="h-4 w-4" />
+                </Link>
+              </div>
               <p className="text-sm text-zinc-300">Michael will reply within one business day.</p>
             </div>
           </div>
-          <div className="rounded-3xl border border-purple-300/20 bg-zinc-950/65 p-6 sm:p-8">
-            <h2 className="text-2xl font-bold">Rounds you might play</h2>
-            <ul className="mt-3 divide-y divide-white/10">
-              {rounds.map(({ title, description, icon: Icon, href }) => (
-                <li key={title} className="flex gap-3 py-4">
-                  <Icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-purple-300" />
-                  <div>
-                    <Link href={href} className="font-semibold text-white underline decoration-purple-400/60 underline-offset-4 hover:text-purple-200">{title}</Link>
-                    <p className="mt-1 text-sm leading-relaxed text-zinc-300">{description}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-1 text-sm text-zinc-400">The lineup varies by show.</p>
-          </div>
+          <figure className="relative overflow-hidden rounded-3xl border border-purple-300/20 bg-zinc-950">
+            <Image
+              src="/michael-host-emcee.png"
+              alt="Michael hosting onstage with a microphone"
+              width={1536}
+              height={1024}
+              sizes="(min-width: 1152px) 524px, (min-width: 1024px) 46vw, 100vw"
+              loading="eager"
+              className="aspect-[3/2] w-full object-cover"
+            />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-5 pb-4 pt-10 text-sm font-semibold sm:px-6">
+              Michael · Your Game Show host
+            </figcaption>
+          </figure>
         </div>
+      </section>
+
+      <section id="sample-agenda" aria-labelledby="sample-agenda-heading" className="mx-auto grid max-w-6xl scroll-mt-24 items-start gap-8 px-4 pt-14 sm:px-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:px-8">
+        <div>
+          <h2 id="sample-agenda-heading" className="text-3xl font-extrabold">Sample {STARTER_GAME_SHOW.minutes}-minute agenda</h2>
+          <ol role="list" className="mt-5 divide-y divide-white/10 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03]">
+            {agenda.map(({ time, title, description, optional, className = "border-l-transparent" }) => (
+              <li key={title} className={`grid grid-cols-[4.75rem_minmax(0,1fr)] gap-3 border-l-4 px-3 py-3 sm:grid-cols-[6rem_minmax(0,1fr)] sm:px-5 ${className}`}>
+                <span className="pt-0.5 text-sm font-semibold tabular-nums text-purple-200">{time}</span>
+                <div>
+                  <h3 className="flex flex-wrap items-center gap-x-2 gap-y-1 font-bold">
+                    {title}
+                    {optional && <span className="rounded-full border border-yellow-300/40 bg-yellow-300/10 px-2 py-0.5 text-xs font-bold text-yellow-200">Optional</span>}
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-zinc-300">{description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <aside aria-labelledby="game-rounds-heading" className="rounded-3xl border border-purple-300/20 bg-zinc-950/65 p-6 sm:p-8">
+          <h2 id="game-rounds-heading" className="text-2xl font-bold">Rounds you might play</h2>
+          <ul className="mt-3 divide-y divide-white/10">
+            {rounds.map(({ title, description, icon: Icon, href }) => (
+              <li key={title} className="flex gap-3 py-4">
+                <Icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-purple-300" />
+                <div>
+                  <Link href={href} className="font-semibold text-white underline decoration-purple-400/60 underline-offset-4 hover:text-purple-200">{title}</Link>
+                  <p className="mt-1 text-sm leading-relaxed text-zinc-300">{description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-1 text-sm text-zinc-400">The lineup varies by show.</p>
+        </aside>
       </section>
 
       <section id="check-availability" aria-labelledby="availability-heading" className="mx-auto grid max-w-6xl scroll-mt-24 gap-8 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:items-start lg:px-8">
