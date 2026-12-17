@@ -1,0 +1,15 @@
+{
+  "command": [
+    "node",
+    "/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js",
+    "run",
+    "test:edge"
+  ],
+  "exitCode": 0,
+  "seconds": 4.57,
+  "summary": [
+    "328 passed | 0 failed (1s)"
+  ],
+  "ownedCacheRemoved": true,
+  "frozenIntegrityEnforced": true
+}

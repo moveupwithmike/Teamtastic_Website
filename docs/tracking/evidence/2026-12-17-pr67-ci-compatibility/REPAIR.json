@@ -1,0 +1,12 @@
+{
+  "failedRun": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/50109308299",
+  "failure": "Frozen lock missing URL-encoded aliases requested by CI",
+  "addedEquivalentRedirects": {
+    "https://esm.sh/@supabase/phoenix@%5E0.4.2?target=denonext": "https://esm.sh/@supabase/phoenix@0.4.5?target=denonext",
+    "https://esm.sh/iceberg-js@%5E0.8.1?target=denonext": "https://esm.sh/iceberg-js@0.8.1?target=denonext"
+  },
+  "existingChecksumsUnchanged": true,
+  "guardPreserved": true,
+  "rootAndProductionFunctionLocksUnchanged": true,
+  "scope": "Lock metadata only; no code, version, checksums or CI integrity flags changed"
+}
