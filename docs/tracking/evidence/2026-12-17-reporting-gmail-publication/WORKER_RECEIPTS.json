@@ -1,0 +1,246 @@
+{
+  "check-website-provider-access": {
+    "before": {
+      "version": 15,
+      "ezbr_sha256": "14c7ba70a1f2f624cf1366ac9bc7ffa6e7bdb6fab924f2a45b2d49d58ffc28bf",
+      "verify_jwt": false
+    },
+    "after": {
+      "version": 16,
+      "ezbr_sha256": "c8ba179f6ed712522f34abb3260a9b460d7beecc4e31e166e83a6899e26d58f8",
+      "verify_jwt": false,
+      "updated_at": 1797532735284
+    },
+    "source_comparison": [
+      {
+        "name": "functions/_shared/google-ads-error.ts",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "ab18739dda239fb3584f49ac6c8f9ec7bb538ba788ac3b321db60e694aceb2e5"
+      },
+      {
+        "name": "functions/_shared/google-ads-read.ts",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "72831d4973bd60572e3027a6b8631c0d6167dd2643a9c2c47617989862bcba44"
+      },
+      {
+        "name": "functions/_shared/meta-ads-read.js",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "7a55bf64d110bc5c0a260401910c9fd61be84ca4931871f34ebc84084d342a35"
+      },
+      {
+        "name": "functions/_shared/news-provider.ts",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "34084b16bf5159be0e452328ba8f0f66173fa7df6fdeb06435a7f96fc3383416"
+      },
+      {
+        "name": "functions/_shared/runtime.ts",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "2e20649bf3b1e0d33be9ed707ecbeb5a425e9c993144ec288030a2b64ca8939e"
+      },
+      {
+        "name": "functions/check-website-provider-access/deno.json",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "ba8f022b49605d495b2de6a3ba014cfb9945e23db0e7fb13a36203dbadb337bd"
+      },
+      {
+        "name": "functions/check-website-provider-access/deno.lock",
+        "exported": false,
+        "note": "Lock supplied in reviewed upload and locally frozen-verified; source export omits lockfiles."
+      },
+      {
+        "name": "functions/check-website-provider-access/handler.ts",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "2c01973d3c4127a9765146cfca05c0a1532268b6695fe57707e6da84dfddc895"
+      },
+      {
+        "name": "functions/check-website-provider-access/index.ts",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "54092c3d6a1e1d1fbb83ae2b21a936443e83a40d6837079e3b358ce4c4afc0ac"
+      }
+    ],
+    "unsigned_http": 401,
+    "initial_attempt": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"error\":{\"name\":\"InternalServerErrorException\",\"message\":\"Function deploy failed due to an internal error\"}}"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "UNAVAILABLE"
+      },
+      "isError": true
+    },
+    "retry": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"id\":\"3e1f078a-3659-4231-917d-d975523ec3d9\",\"slug\":\"check-website-provider-access\",\"name\":\"check-website-provider-access\",\"status\":\"ACTIVE\",\"version\":16,\"created_at\":1795428948517,\"updated_at\":1797532735284,\"verify_jwt\":false,\"import_map\":true,\"entrypoint_path\":\"file:///tmp/user_fn_cutcpkegxwhnafrvfbcd_3e1f078a-3659-4231-917d-d975523ec3d9_16/source/functions/check-website-provider-access/index.ts\",\"import_map_path\":\"file:///tmp/user_fn_cutcpkegxwhnafrvfbcd_3e1f078a-3659-4231-917d-d975523ec3d9_16/source/functions/check-website-provider-access/deno.json\",\"ezbr_sha256\":\"c8ba179f6ed712522f34abb3260a9b460d7beecc4e31e166e83a6899e26d58f8\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "sync-marketing-performance": {
+    "before": {
+      "version": 29,
+      "ezbr_sha256": "9377c5892fcf45d018034819876d97e8d3481a0701b41fed1f076d95b57cb86e",
+      "verify_jwt": false
+    },
+    "after": {
+      "version": 30,
+      "ezbr_sha256": "8b1d9cd1aa71128ba277d80f6f072c199fec06f42c03ec483fa0fdb10b12fc0d",
+      "verify_jwt": false,
+      "updated_at": 1797532783558
+    },
+    "source_comparison": [
+      {
+        "name": "functions/_shared/advertising-report.js",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "98b23092932259ed172b5799a99a0a1290f7053c23c5bf7acdf638f481e77ab3"
+      },
+      {
+        "name": "functions/_shared/google-ads-error.ts",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "ab18739dda239fb3584f49ac6c8f9ec7bb538ba788ac3b321db60e694aceb2e5"
+      },
+      {
+        "name": "functions/_shared/google-ads-read.ts",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "72831d4973bd60572e3027a6b8631c0d6167dd2643a9c2c47617989862bcba44"
+      },
+      {
+        "name": "functions/_shared/marketing-performance.ts",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "c34a05bd0cde592c25300667daf1952ca93b8a52b13a72db54ab75a6f2440510"
+      },
+      {
+        "name": "functions/_shared/runtime.ts",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "2e8e4e85f99b4656f876490adf5bdfc96a6ca561a995ab602dd7630a932d5ac0"
+      },
+      {
+        "name": "functions/sync-marketing-performance/deno.json",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537"
+      },
+      {
+        "name": "functions/sync-marketing-performance/deno.lock",
+        "exported": false,
+        "note": "Lock supplied in reviewed upload and locally frozen-verified; source export omits lockfiles."
+      },
+      {
+        "name": "functions/sync-marketing-performance/handler.ts",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "d7ac98b07798728639892b02fd57d9dd81726bcc707d98edcb885a1087fc07fc"
+      },
+      {
+        "name": "functions/sync-marketing-performance/index.ts",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "1c82b3d7023fb0084f0230c67e0bef10be1869f8346b7d5256c409a37577ecf4"
+      }
+    ],
+    "unsigned_http": 401,
+    "initial_attempt": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"error\":{\"name\":\"InternalServerErrorException\",\"message\":\"Function deploy failed due to an internal error\"}}"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "UNAVAILABLE"
+      },
+      "isError": true
+    },
+    "retry": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"id\":\"a22fcf9d-b6da-414f-a9cd-cb593d6546d3\",\"slug\":\"sync-marketing-performance\",\"name\":\"sync-marketing-performance\",\"status\":\"ACTIVE\",\"version\":30,\"created_at\":1788661178247,\"updated_at\":1797532783558,\"verify_jwt\":false,\"import_map\":true,\"entrypoint_path\":\"file:///tmp/user_fn_cutcpkegxwhnafrvfbcd_a22fcf9d-b6da-414f-a9cd-cb593d6546d3_30/source/functions/sync-marketing-performance/index.ts\",\"import_map_path\":\"file:///tmp/user_fn_cutcpkegxwhnafrvfbcd_a22fcf9d-b6da-414f-a9cd-cb593d6546d3_30/source/functions/sync-marketing-performance/deno.json\",\"ezbr_sha256\":\"8b1d9cd1aa71128ba277d80f6f072c199fec06f42c03ec483fa0fdb10b12fc0d\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "ingest-gmail-replies": {
+    "before": {
+      "version": 48,
+      "ezbr_sha256": "96810f2fe70548e124a58275d6d9c1cd719ac38b1a2c85c9aad99344698aaced",
+      "verify_jwt": false
+    },
+    "after": {
+      "version": 49,
+      "ezbr_sha256": "4bee74ad1c19133974c71bc1a2097754ffde0853540bd82eb3ca78f323f910f0",
+      "verify_jwt": false,
+      "updated_at": 1797532813030
+    },
+    "source_comparison": [
+      {
+        "name": "functions/_shared/gmail-classification.ts",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "18ddf0bdef2e8031a9d06f1ee69dd2b1d925ac77d138c8d230288588dd60d7fd"
+      },
+      {
+        "name": "functions/_shared/runtime.ts",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "2e20649bf3b1e0d33be9ed707ecbeb5a425e9c993144ec288030a2b64ca8939e"
+      },
+      {
+        "name": "functions/ingest-gmail-replies/deno.json",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537"
+      },
+      {
+        "name": "functions/ingest-gmail-replies/deno.lock",
+        "exported": false,
+        "note": "Lock supplied in reviewed upload and locally frozen-verified; source export omits lockfiles."
+      },
+      {
+        "name": "functions/ingest-gmail-replies/handler.ts",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "9a569eb21ea634d53a430e12cb412a7216f82a7025e1c0de806a077b2198e55c"
+      },
+      {
+        "name": "functions/ingest-gmail-replies/index.ts",
+        "exported": true,
+        "matches_reviewed_sha256": true,
+        "sha256": "f48af624c4dd054f70b9841c92c499a5ee9f0cecb636055d8acb11f9d8fb473c"
+      }
+    ],
+    "unsigned_http": 401,
+    "initial_attempt": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"id\":\"05e1bf8a-0ac6-44df-b81a-5aedb1ccb79a\",\"slug\":\"ingest-gmail-replies\",\"name\":\"ingest-gmail-replies\",\"status\":\"ACTIVE\",\"version\":49,\"created_at\":1784395173374,\"updated_at\":1797532813030,\"verify_jwt\":false,\"import_map\":true,\"entrypoint_path\":\"file:///tmp/user_fn_cutcpkegxwhnafrvfbcd_05e1bf8a-0ac6-44df-b81a-5aedb1ccb79a_49/source/functions/ingest-gmail-replies/index.ts\",\"import_map_path\":\"file:///tmp/user_fn_cutcpkegxwhnafrvfbcd_05e1bf8a-0ac6-44df-b81a-5aedb1ccb79a_49/source/functions/ingest-gmail-replies/deno.json\",\"ezbr_sha256\":\"4bee74ad1c19133974c71bc1a2097754ffde0853540bd82eb3ca78f323f910f0\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "retry": null
+  }
+}

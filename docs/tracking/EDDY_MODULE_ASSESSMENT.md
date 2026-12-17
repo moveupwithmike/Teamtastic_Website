@@ -1,3 +1,20 @@
+## Reporting/Gmail release — December 17, 2026 (published)
+
+**PR #68 merged; three workers deployed and source/auth verified.** Diagnostics v16, reporting v30, Gmail v49; all reject unsigned requests. Guard/crons unchanged; no Vercel deployment.
+
+| Area | Actual result |
+|---|---|
+| Google OAuth and Ads scope | Passed |
+| Google Ads account read | **403 CUSTOMER_NOT_ENABLED**; account status/setup review needed; reporting remains Partial |
+| Approved diagnostic | Exactly one invocation and one audit receipt (18975); no ad/provider retry or external email |
+| Gmail polling | Natural post-release poll 18976 passed; mailbox healthy |
+| Gmail incident/task | Unchanged and incident still open |
+| Protected records/controls | Before/after hashes match; all restrictions preserved |
+
+[Published evidence and remaining account blocker](evidence/2026-12-17-reporting-gmail-publication/README.md). No account/billing/credential/campaign change, Stripe operation, gameplay/server/host action or additional phase work. Seven deferrals and five production findings remain OPEN. Earlier local-only headings below are dated preparation history, superseded in publication status by this entry.
+
+---
+
 ## Reporting/Gmail publication review — December 17, 2026
 
 **Prepared; not published or activated.** Three exact worker profiles preserve their current deployed authorization code and pass frozen entrypoints plus 48 Gmail / 39 reporting / 30 diagnostic tests (shared checks overlap). [Review the exact publication list and Google-only diagnostic plan](evidence/2026-12-17-reporting-publication-review/REVIEW.md). One future diagnostic would perform at most one OAuth refresh/account read and save one explicit internal audit receipt; it requires separate approval.

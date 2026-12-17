@@ -25,6 +25,8 @@ docs/
 
 - [Reporting/Gmail publication review](tracking/evidence/2026-12-17-reporting-publication-review/REVIEW.md) — exact three-worker bundles, preserved live auth, tests and a separately scoped Google-only diagnostic/audit receipt; no publication authorized.
 
+- [Published reporting/Gmail release and single Ads diagnostic](tracking/evidence/2026-12-17-reporting-gmail-publication/README.md) — three deployed workers, CUSTOMER_NOT_ENABLED account blocker, natural Gmail poll, unchanged incident/task and controls.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |
