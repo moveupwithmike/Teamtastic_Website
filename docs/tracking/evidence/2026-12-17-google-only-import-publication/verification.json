@@ -1,0 +1,123 @@
+{
+  "deployment": {
+    "id": "a22fcf9d-b6da-414f-a9cd-cb593d6546d3",
+    "slug": "sync-marketing-performance",
+    "name": "sync-marketing-performance",
+    "status": "ACTIVE",
+    "version": 31,
+    "created_at": 1788661178247,
+    "updated_at": 1797536655412,
+    "verify_jwt": false,
+    "import_map": true,
+    "entrypoint_path": "file:///tmp/user_fn_cutcpkegxwhnafrvfbcd_a22fcf9d-b6da-414f-a9cd-cb593d6546d3_31/source/functions/sync-marketing-performance/index.ts",
+    "import_map_path": "file:///tmp/user_fn_cutcpkegxwhnafrvfbcd_a22fcf9d-b6da-414f-a9cd-cb593d6546d3_31/source/functions/sync-marketing-performance/deno.json",
+    "ezbr_sha256": "847be45694e570827dcd13601b569285b1eaeabedd33a020bbef81426743de5c"
+  },
+  "source_base": "2852996",
+  "request": {
+    "id": 77535,
+    "content": "{\"synced\":true,\"snapshot_date\":\"2026-12-17\",\"results\":{\"google_ads\":\"synced\"}}",
+    "created": "2026-12-17T19:44:50.074979+00:00",
+    "error_msg": null,
+    "timed_out": false,
+    "status_code": 200
+  },
+  "checked_at": "2026-12-17T19:45:02.318816+00:00",
+  "google_report": {
+    "id": "7d9556c6-08cb-483d-b981-414b5c4caf26",
+    "error": null,
+    "metrics": {
+      "coverage": {
+        "scope": "campaign activity in reporting window; not campaign inventory",
+        "complete": true,
+        "has_more": false,
+        "row_limit": 20
+      },
+      "campaigns": [],
+      "customer_id": "6851409318",
+      "lookback_days": 7,
+      "currency_conversion": "none"
+    },
+    "platform": "google_ads",
+    "row_hash": "04839f993296484b095c3c2af72cf3b7",
+    "fetched_at": "2026-12-17T19:44:51.67+00:00"
+  },
+  "other_snapshots": [
+    {
+      "id": "9b207256-7e68-4c76-a7e4-6dcb7d07ad4a",
+      "error": null,
+      "platform": "google_analytics",
+      "row_hash": "6af5222dc7ba7e65db6fcf4a073c4c05",
+      "fetched_at": "2026-12-17T12:05:03.618+00:00"
+    },
+    {
+      "id": "cbb41077-74c7-4c3e-bda7-0414b527c726",
+      "error": null,
+      "platform": "google_search_console",
+      "row_hash": "fc218337935873cf990873ca85782ebc",
+      "fetched_at": "2026-12-17T12:00:11.477+00:00"
+    },
+    {
+      "id": "88eb5380-01ab-4e3f-90bb-f9a8d5b025b6",
+      "error": null,
+      "platform": "meta_ads",
+      "row_hash": "520aeab5b4aea1d9c93f70f9ef3a0fbd",
+      "fetched_at": "2026-12-17T12:05:05.03+00:00"
+    }
+  ],
+  "preservation": {
+    "controls_hash": "9dc29ea16ece6787066b64d03bcb4573",
+    "incident_hash": "521e81843a00e6898a7009debb8a28d2",
+    "linked_task_hash": "308e84f28920f143b0a78335ec4c87e7"
+  },
+  "cost_rows": 0,
+  "eddy_cost_rows": 0,
+  "ad_mappings": 0,
+  "invocations": 1,
+  "retries": 0,
+  "unsigned_http": 401,
+  "deployed_source_equal": true,
+  "changed_runtime_files": [
+    "functions/sync-marketing-performance/handler.ts"
+  ],
+  "preserved_runtime_files": 7,
+  "focused_exact_bundle_tests": 31,
+  "frozen_entrypoint": "PASS",
+  "final_deployment": {
+    "id": "a22fcf9d-b6da-414f-a9cd-cb593d6546d3",
+    "slug": "sync-marketing-performance",
+    "name": "sync-marketing-performance",
+    "status": "ACTIVE",
+    "version": 32,
+    "created_at": 1788661178247,
+    "updated_at": 1797536752554,
+    "verify_jwt": false,
+    "import_map": true,
+    "entrypoint_path": "file:///tmp/user_fn_cutcpkegxwhnafrvfbcd_a22fcf9d-b6da-414f-a9cd-cb593d6546d3_32/source/functions/sync-marketing-performance/index.ts",
+    "import_map_path": "file:///tmp/user_fn_cutcpkegxwhnafrvfbcd_a22fcf9d-b6da-414f-a9cd-cb593d6546d3_32/source/functions/sync-marketing-performance/deno.json",
+    "ezbr_sha256": "655006c30e15ba20020e9f54eccace2e05e46f937c8b53a2d0294e6279b03007"
+  },
+  "packaging_correction": "Version 31 source deployed and one import verified; final version 32 adds the preserved frozen dependency lock, with identical non-lock runtime source. No second import.",
+  "other_snapshot_baseline_hashes": {
+    "google_analytics": "6af5222dc7ba7e65db6fcf4a073c4c05",
+    "google_search_console": "fc218337935873cf990873ca85782ebc",
+    "meta_ads": "520aeab5b4aea1d9c93f70f9ef3a0fbd"
+  },
+  "manifest": {
+    "functions/sync-marketing-performance/deno.json": "429826b0fd8bc627c54648f69b791353f9eb16f4229926f21ff81977697a368c",
+    "functions/sync-marketing-performance/deno.lock": "1789c34a5b993f4e481db48b6bfb00659807cb367fa623fe27d26d66ab8c6d2d",
+    "functions/sync-marketing-performance/index.ts": "928ea14030a63baa015a9272f2177e5dd7aea83547c029d6e2e9c98444542dd3",
+    "functions/sync-marketing-performance/handler.ts": "fc4ce99a93175672af56c0d3412ab6d19f0cb1b32d83b1b16a11b93e68b4cc51",
+    "functions/_shared/google-ads-read.ts": "4b4bec51199fd1baa46724c2b9cb8c13e277a77b2bad99c8f49b17a12eed7a93",
+    "functions/_shared/marketing-performance.ts": "579dc753138f1266277d3c08d6590d31b800db00f05e81fc552da922880e4352",
+    "functions/_shared/google-ads-error.ts": "0a0d47fc89a277f50c38d8958ce81e19f8f534a2224e7d699c71903d67be609f",
+    "functions/_shared/runtime.ts": "5bec63bac86c98323ee4e400cb30a0288f7cfcd514aa4e1442541c7ba503b381",
+    "functions/_shared/advertising-report.js": "1b694817805671e3fc3a2f1b023906338728335739925c8e894b1db120a1a5b8"
+  },
+  "git_publication": {
+    "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/70",
+    "guard_preserved": true,
+    "website_deployment_records_for_head": 0,
+    "required_checks": "See PR checks for final authoritative status"
+  }
+}

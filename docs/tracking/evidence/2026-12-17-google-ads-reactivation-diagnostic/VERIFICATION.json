@@ -1,0 +1,94 @@
+{
+  "before": {
+    "checked_at": "2026-12-17T19:19:46.568813+00:00",
+    "controls_hash": "9dc29ea16ece6787066b64d03bcb4573",
+    "incident_hash": "521e81843a00e6898a7009debb8a28d2",
+    "incident_status": "open",
+    "protected_tasks": "dcc5bdad87c45ffbc6597fa55999ee5b",
+    "linked_task_hash": "308e84f28920f143b0a78335ec4c87e7",
+    "protected_companies": "1229148f0d62426e2527ad17634c7a51",
+    "protected_prospects": "0f2d82249157c64d3a787532e926aeaf",
+    "server_secret_count": 1,
+    "provider_audit_max_id": 18975
+  },
+  "after": {
+    "checked_at": "2026-12-17T19:20:40.31163+00:00",
+    "controls_hash": "9dc29ea16ece6787066b64d03bcb4573",
+    "incident_hash": "521e81843a00e6898a7009debb8a28d2",
+    "incident_status": "open",
+    "protected_tasks": "dcc5bdad87c45ffbc6597fa55999ee5b",
+    "linked_task_hash": "308e84f28920f143b0a78335ec4c87e7",
+    "latest_ads_snapshot": {
+      "error": "google_ads_search_403",
+      "fetched_at": "2026-12-17T12:05:04.009+00:00",
+      "snapshot_date": "2026-12-17"
+    },
+    "protected_companies": "1229148f0d62426e2527ad17634c7a51",
+    "protected_prospects": "0f2d82249157c64d3a787532e926aeaf",
+    "new_provider_audit_count": 1
+  },
+  "diagnostic": {
+    "checked_at": "2026-12-17T19:20:09.885258+00:00",
+    "http_response": {
+      "id": 77526,
+      "content": "{\"checked_at\":\"2026-12-17T19:20:06.698Z\",\"read_only\":true,\"provider_pacing_state_updated\":false,\"results\":[{\"provider\":\"google_ads\",\"check\":\"hosted_configuration\",\"missing_settings\":[],\"invalid_settings\":[],\"credentials_configured\":true,\"manager_id_configured\":false,\"requests_made\":0},{\"provider\":\"google_ads\",\"check\":\"oauth_refresh\",\"passed\":true,\"http\":200,\"ads_scope_present\":true},{\"provider\":\"google_ads\",\"check\":\"selected_account_read\",\"http\":200,\"passed\":true,\"account_currency\":\"USD\",\"account_time_zone\":\"America/New_York\",\"ad_mutations\":0}],\"stripe\":\"not_called\",\"enrichment_executed\":false,\"external_messages\":0,\"prospect_records_saved\":0}",
+      "created": "2026-12-17T19:20:05.602698+00:00",
+      "error_msg": null,
+      "timed_out": false,
+      "status_code": 200
+    },
+    "audit_receipts": [
+      {
+        "id": 18983,
+        "error": null,
+        "outcome": "completed",
+        "decision": {
+          "stripe": "not_called",
+          "results": [
+            {
+              "check": "hosted_configuration",
+              "provider": "google_ads",
+              "requests_made": 0,
+              "invalid_settings": [],
+              "missing_settings": [],
+              "manager_id_configured": false,
+              "credentials_configured": true
+            },
+            {
+              "http": 200,
+              "check": "oauth_refresh",
+              "passed": true,
+              "provider": "google_ads",
+              "ads_scope_present": true
+            },
+            {
+              "http": 200,
+              "check": "selected_account_read",
+              "passed": true,
+              "provider": "google_ads",
+              "ad_mutations": 0,
+              "account_currency": "USD",
+              "account_time_zone": "America/New_York"
+            }
+          ],
+          "read_only": true,
+          "checked_at": "2026-12-17T19:20:06.698Z",
+          "external_messages": 0,
+          "enrichment_executed": false,
+          "prospect_records_saved": 0,
+          "provider_pacing_state_updated": false
+        },
+        "created_at": "2026-12-17T19:20:06.767996+00:00"
+      }
+    ]
+  },
+  "request_id": 77526,
+  "maximum_signed_invocations": 1,
+  "actual_signed_invocations": 1,
+  "retries": 0,
+  "diagnostic_worker_version": 16,
+  "account_id": "685-140-9318",
+  "source_base": "8fc624c",
+  "scope": "Owner-approved single Google-only account-read diagnostic with one audit receipt; local status update.",
+  "secret_handling": "Existing secret used server-side in Vault/pg_net request; no decrypted secret or request headers retrieved or written locally."
+}

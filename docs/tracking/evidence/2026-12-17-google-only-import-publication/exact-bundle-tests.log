@@ -1,0 +1,39 @@
+Check file:///tmp/eddy-google-only-release-20261217/tests/marketing-google-only-sync-test.ts
+Check file:///tmp/eddy-google-only-release-20261217/tests/marketing-performance-sync-test.ts
+Check file:///tmp/eddy-google-only-release-20261217/tests/marketing-report-receipts-test.ts
+running 8 tests from ../../../tmp/eddy-google-only-release-20261217/tests/marketing-google-only-sync-test.ts
+Google-only read calls and saves Google once, never calls other adapters or cost ledgers ... ok (38ms)
+existing empty-body and {} schedule keeps all existing adapters and dedicated Search Console skip ... ok (558µs)
+malformed, misspelled, expanded and oversized selections cannot fall back to all providers ... ok (1ms)
+auth denial happens before body consumption or client construction ... ok (662µs)
+Google-only request respects existing disabled reporting gate ... ok (100µs)
+missing or duplicate Google adapters fail closed without database construction ... ok (117µs)
+Google-only provider denial remains failure with one error receipt and no invented metrics ... ok (249µs)
+fictional Google search to saved receipt preserves positive costs, currency and bounded coverage ... ok (721µs)
+running 18 tests from ../../../tmp/eddy-google-only-release-20261217/tests/marketing-performance-sync-test.ts
+syncGoogleAnalytics returns null (not connected) when GOOGLE_ANALYTICS_PROPERTY_ID is unset ... ok (350µs)
+syncGoogleAnalytics returns shaped channel metrics on a well-formed response ... ok (10ms)
+syncGoogleAnalytics throws (never returns fabricated data) on a non-2xx report response ... ok (334µs)
+syncSearchConsole returns null when GOOGLE_SEARCH_CONSOLE_SITE_URL is unset ... ok (91µs)
+syncSearchConsole returns shaped query metrics on a well-formed response ... ok (188µs)
+syncSearchConsole throws on a non-2xx query response ... ok (169µs)
+syncGoogleAds skips missing customer and reports without a retired developer token ... ok (366µs)
+syncGoogleAds omits retired developer token, pins version and shapes campaign metrics ... ok (260µs)
+syncGoogleAds sends login-customer-id only when configured for an MCC-managed account ... ok (116µs)
+syncGoogleAds throws on a non-2xx search response ... ok (817µs)
+Google Ads reporting normalizes customer and manager display IDs ... ok (125µs)
+Google Ads reporting rejects malformed customer IDs before network access ... ok (200µs)
+syncMetaAds returns null when ad account id or access token is unset ... ok (65µs)
+syncMetaAds returns shaped campaign metrics on a well-formed response, using a plain GET (read-only) ... ok (216µs)
+syncMetaAds throws on a non-2xx insights response ... ok (125µs)
+getGoogleMarketingAccessToken throws when credentials are not fully configured ... ok (88µs)
+getGoogleMarketingAccessToken throws on a failed token exchange ... ok (72µs)
+Google Ads 403 retains only recognized provider reason codes, never raw details ... ok (660µs)
+running 5 tests from ../../../tmp/eddy-google-only-release-20261217/tests/marketing-report-receipts-test.ts
+report sync checks save receipts and isolates provider failures ... ok (12ms)
+unauthorized sync never constructs a database client or calls a provider ... ok (160µs)
+disabled sync never fetches reports and does not overwrite Search Console ... ok (118µs)
+dedicated Search Console snapshot cannot be overwritten by generic sync ... ok (171µs)
+safe Ads denial reason survives the failure receipt without becoming a successful report ... ok (290µs)
+
+ok | 31 passed | 0 failed (153ms)

@@ -27,6 +27,18 @@ docs/
 
 - [Published reporting/Gmail release and single Ads diagnostic](tracking/evidence/2026-12-17-reporting-gmail-publication/README.md) — three deployed workers, CUSTOMER_NOT_ENABLED account blocker, natural Gmail poll, unchanged incident/task and controls.
 
+- [Google Ads account-status review](tracking/evidence/2026-12-17-google-ads-account-status/README.md) — exact cancellation notice, separate two-step gate, unchanged restrictions; local read-only assessment.
+
+- [Google Ads owner-reactivation readback](tracking/evidence/2026-12-17-google-ads-reactivation/README.md) — exact account active in UI; API/report retest pending, no extra diagnostic or writes.
+
+- [Post-reactivation Google Ads account-read PASS](tracking/evidence/2026-12-17-google-ads-reactivation-diagnostic/README.md) — single approved diagnostic and audit receipt, unchanged controls/incident/task; campaign reporting still pending.
+
+- [Current read-only Google campaign and cost review](tracking/evidence/2026-12-17-google-ads-campaign-report/README.md) — browser report checked, live ROI succeeds; empty ledgers and stale Eddy import keep M19/M20 Partial.
+
+- [Google-only import local repair and publication review](tracking/evidence/2026-12-17-google-only-report-import/README.md) — isolated selector/receipt tests pass; fresh live import and actual attribution remain pending.
+
+- [Published Google-only worker and fresh saved report](tracking/evidence/2026-12-17-google-only-import-publication/README.md) — one successful isolated import, other reports/Gmail controls unchanged; actual positive attribution still unverified.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |

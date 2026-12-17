@@ -1,0 +1,70 @@
+{
+  "reviewed_at": "2026-12-17T18:56:13.207354+00:00",
+  "scope": "Read-only Google Ads account-status review; local documentation update only",
+  "account": {
+    "name": "Teamtastic",
+    "customer_id": "685-140-9318"
+  },
+  "notice": {
+    "message_id": "1a252896ff126764",
+    "display_url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a252896ff126764",
+    "sender": "Google Ads <ads-account-noreply@google.com>",
+    "subject": "Your Google Ads account was canceled (Teamtastic)",
+    "sent_at": "2026-12-07T22:04:27+00:00",
+    "canceled_on": "2026-12-07",
+    "body_names_exact_account": true,
+    "authentication_headers": {
+      "dkim_google_pass": true,
+      "spf_pass": true,
+      "dmarc_google_pass": true
+    },
+    "cancellation_actor": "not established",
+    "cancellation_reason": "not established"
+  },
+  "mail_review": {
+    "mailbox": "accendollc@gmail.com",
+    "searches": [
+      {
+        "query": "from:(google.com) {\"685-140-9318\" \"6851409318\"} {canceled cancelled deactivated suspended \"account status\" \"not enabled\"}",
+        "results": 2,
+        "older_2018_notice_not_used_to_infer_current_cause": true
+      },
+      {
+        "query": "from:(google.com) after:2026/12/07 {\"685-140-9318\" \"6851409318\"}",
+        "results": 1,
+        "next_page_token": null
+      }
+    ],
+    "limitation": "Search of available matching messages; not proof that no external/deleted notice or later state change exists.",
+    "mailbox_mutations": 0
+  },
+  "browser": {
+    "signed_in_identity": "accendollc@gmail.com",
+    "observed_gate": "2-Step Verification required to access this Google Ads account",
+    "page": "https://ads.google.com/nav/multifactorauthalert",
+    "target_customer_identity_not_confirmed_on_gate": true,
+    "account_settings_or_status_page_not_reached": true,
+    "setup_button_not_clicked": true,
+    "security_changes": 0,
+    "gate_not_proven_cause_of_api_error": true
+  },
+  "prior_api": {
+    "checked_at": "2026-12-17T18:42:19.827Z",
+    "audit_id": 18975,
+    "oauth_passed": true,
+    "ads_scope_present": true,
+    "account_http": 403,
+    "reason": "CUSTOMER_NOT_ENABLED",
+    "additional_signed_diagnostics_this_review": 0
+  },
+  "integrity": {
+    "controls_hash": "9dc29ea16ece6787066b64d03bcb4573",
+    "incident_hash": "521e81843a00e6898a7009debb8a28d2",
+    "linked_task_hash": "308e84f28920f143b0a78335ec4c87e7",
+    "matches_published_release_baseline": true,
+    "incident_status": "open",
+    "provider_receipts_since_previous_baseline": 1,
+    "guard_unchanged": true
+  },
+  "conclusion": "Cancellation of the exact account is documented December 7 and fits reporting failure from December 8 plus December 17 CUSTOMER_NOT_ENABLED. Current detailed Ads UI state/actor/reason remain unverified behind the 2-step gate. No reactivation or security/account/billing/campaign change made."
+}

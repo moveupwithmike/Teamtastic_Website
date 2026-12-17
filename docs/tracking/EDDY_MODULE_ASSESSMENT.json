@@ -37,7 +37,7 @@
     "latest_preview_routing_fix": "December13 PR51 published/live verified at cf09d278. Preview-leading Alina/Ngoc introductions and personalization alternatives use correct saved identity and approved wording; no missing-email fallback or action confirmation. All3 records/companies/tasks/config unchanged; tasks open, zero messages/drafts, enrichment requests4 unchanged.1153 tests and all PR/main checks pass. Owner acceptance remains pending.",
     "latest_first_contact_guidance": "December13 PR55 merged/live593b490. Exact five owner-approved central entries installed, existing27 voice entries unchanged. Alina136/Ngoc101word introductions and114word personalization alternatives verified live with founder signature, no actions/saving/sending. All3 contacts/companies/tasks/config unchanged; tasks open and zero new messages/drafts/enrichment. Separate campaign/response/nurture copy remains outside this wording release; see inventory.",
     "latest_first_contact_v2": "December13 PR58 published/live aa50e631; all PR/main checks pass. Owner approved four bodies and exact25 V2 entries; only5 V1 entries retired, other27 unchanged. All four Chrome previews exactly match approved subjects/body/signature at128/142/128/132words; subject retained on alternative, unknown subject held. All records/tasks/operating config unchanged, tasks open, no messages/saved outreach/enrichment added. Persistent live assignment/response analytics and separate campaign composers remain outside this release.",
-    "latest_scoped_review": "2026-12-17 publication: PR68/three workers released, single Google diagnostic identifies CUSTOMER_NOT_ENABLED, post-release Gmail poll passed; incident/task and protected hashes unchanged. All restrictions/guard preserved. Other module dates/scopes unchanged."
+    "latest_scoped_review": "December 17 Google-only worker published; exactly one import succeeded and saved fresh exact-account seven-day empty activity report at 19:44:51 UTC. Google report failure resolved for this read. Overall M19/M20 Partial: costs/mappings/positive attribution unverified. Guard/Gmail incident/task and other provider snapshots unchanged."
   },
   "modules": [
     {
@@ -344,10 +344,10 @@
       "name": "Advertising and spending controls",
       "plain_english": "Applies approval and spending limits to advertising activity.",
       "status": "Partial",
-      "current_findings": "Published reviewed reporting/diagnostic workers. One approved selected-account read returned CUSTOMER_NOT_ENABLED for account 685-140-9318, while OAuth and Ads scope passed. No ad changes. Actual account status/setup requires separate read-only review; billing, activation, campaign protection and positive-spend proof are not certified.",
-      "operating_state": "Ad writes/monitor OFF; Google account read denied",
+      "current_findings": "Published Google-only reporting worker version 32 (same runtime verified in version 31). Exactly one Google-only import succeeded and saved current exact-account report at 19:44:51 UTC; no activity rows. Other provider snapshots and controls unchanged. Campaign/budget mappings and live positive-spend protection remain unverified; writes/monitor off.",
+      "operating_state": "Ad writes/monitor OFF; selected-account read verified",
       "readiness": "Google and supported single-ad-set Meta safeguards tested and published; live mapped-campaign protection unverified, all writes/monitor Off.",
-      "next_action": "Review the selected Google Ads account status/setup read-only. Do not reactivate, change billing/permissions or retry diagnostics without separate authorization.",
+      "next_action": "Identify intended existing campaign/budget and approved tracking dimensions; review actual historical costs read-only. No ad activation, write or monitoring authorization.",
       "readiness_review_date": "2026-11-27",
       "live_provider_evidence": "docs/tracking/evidence/2026-11-23-advertising-scheduler/verification.json",
       "readiness_class": "Partial",
@@ -358,17 +358,23 @@
       "advertising_readonly_evidence": "docs/tracking/evidence/2026-11-29-advertising-readonly/verification.json",
       "reporting_gmail_recovery_evidence": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/README.md",
       "function_lock_repair_evidence": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/README.md",
-      "reporting_gmail_publication_evidence": "docs/tracking/evidence/2026-12-17-reporting-gmail-publication/README.md"
+      "reporting_gmail_publication_evidence": "docs/tracking/evidence/2026-12-17-reporting-gmail-publication/README.md",
+      "account_status_evidence": "docs/tracking/evidence/2026-12-17-google-ads-account-status/README.md",
+      "reactivation_evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation/README.md",
+      "post_reactivation_diagnostic_evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation-diagnostic/README.md",
+      "campaign_cost_review_evidence": "docs/tracking/evidence/2026-12-17-google-ads-campaign-report/README.md",
+      "google_only_import_repair_evidence": "docs/tracking/evidence/2026-12-17-google-only-report-import/README.md",
+      "google_only_publication_evidence": "docs/tracking/evidence/2026-12-17-google-only-import-publication/README.md"
     },
     {
       "id": "M20",
       "name": "Marketing costs and return",
       "plain_english": "Combines campaign activity, costs and revenue to show what marketing produces.",
       "status": "Partial",
-      "current_findings": "Reporting diagnostics now published and verified; the single Google account read fails with CUSTOMER_NOT_ENABLED despite valid OAuth scope. Last scheduled Ads snapshot still contains pre-release 403. No forced multi-provider sync; positive spend/business ROI attribution remains unproven.",
+      "current_findings": "Fresh Google-only import PASS: HTTP 200, account 6851409318, seven-day window, saved error cleared at 19:44:51 UTC. Empty campaign activity with explicit bounded coverage; other provider snapshots unchanged. Both manual cost ledgers and campaign mappings remain empty. Positive actual cost/outcome attribution remains unverified, so overall status stays Partial.",
       "readiness_class": "Partial",
       "operating_state": "Reporting/calculations live",
-      "next_action": "Resolve the account-state blocker within separately approved scope; observe a fresh account-bound automatic report before claiming restored Ads reporting or ROI.",
+      "next_action": "Obtain owner-selected campaign/budget and matching UTM/landing-page details; reconcile actual dated costs under separately authorized data-entry scope, then verify cost per lead and return. Do not treat empty results as actual zero acquisition cost.",
       "assessment_as_of": "2026-12-17",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json",
       "reporting_advertising_evidence": "docs/tracking/evidence/2026-11-27-reporting-advertising/verification.json",
@@ -376,7 +382,13 @@
       "advertising_readonly_evidence": "docs/tracking/evidence/2026-11-29-advertising-readonly/verification.json",
       "reporting_gmail_recovery_evidence": "docs/tracking/evidence/2026-12-17-reporting-gmail-recovery/README.md",
       "function_lock_repair_evidence": "docs/tracking/evidence/2026-12-17-reporting-function-lock-repair/README.md",
-      "reporting_gmail_publication_evidence": "docs/tracking/evidence/2026-12-17-reporting-gmail-publication/README.md"
+      "reporting_gmail_publication_evidence": "docs/tracking/evidence/2026-12-17-reporting-gmail-publication/README.md",
+      "account_status_evidence": "docs/tracking/evidence/2026-12-17-google-ads-account-status/README.md",
+      "reactivation_evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation/README.md",
+      "post_reactivation_diagnostic_evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation-diagnostic/README.md",
+      "campaign_cost_review_evidence": "docs/tracking/evidence/2026-12-17-google-ads-campaign-report/README.md",
+      "google_only_import_repair_evidence": "docs/tracking/evidence/2026-12-17-google-only-report-import/README.md",
+      "google_only_publication_evidence": "docs/tracking/evidence/2026-12-17-google-only-import-publication/README.md"
     },
     {
       "id": "M21",
@@ -12529,5 +12541,75 @@
     "guard_and_crons_unchanged": true,
     "vercel_deployment_started": false,
     "automatic_review_rejection": "Credential-file proposal rejected and not executed; server-resident secret used for approved request instead."
+  },
+  "google_ads_account_status_2026_12_17": {
+    "status": "Cancellation documented; detailed UI review blocked by security gate; local evidence only",
+    "evidence": "docs/tracking/evidence/2026-12-17-google-ads-account-status/README.md",
+    "customer_id": "685-140-9318",
+    "cancellation_notice_date": "2026-12-07",
+    "message_id": "1a252896ff126764",
+    "google_authentication_headers_pass": true,
+    "cancellation_actor_or_reason": "not established",
+    "browser_2_step_gate_target_identity": "unconfirmed",
+    "new_signed_diagnostics": 0,
+    "gmail_incident_and_task": "unchanged; hashes match",
+    "security_or_account_changes": 0,
+    "publication": "not pushed, merged or deployed"
+  },
+  "google_ads_owner_reactivation_2026_12_17": {
+    "status": "Active in exact-account UI; API/report retest pending",
+    "evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation/README.md",
+    "customer_id": "685-140-9318",
+    "owner_reactivation_confirmed_in_ui": true,
+    "new_diagnostic_invocations": 0,
+    "audit_receipts_added": 0,
+    "gmail_incident_task_controls": "unchanged",
+    "publication": "local only"
+  },
+  "google_ads_post_reactivation_diagnostic_2026_12_17": {
+    "status": "PASS for selected-account read; campaign reporting pending",
+    "evidence": "docs/tracking/evidence/2026-12-17-google-ads-reactivation-diagnostic/README.md",
+    "checked_at": "2026-12-17T19:20:06.698Z",
+    "customer_id": "685-140-9318",
+    "worker_version": 16,
+    "signed_invocations": 1,
+    "request_id": 77526,
+    "new_audit_receipt_id": 18983,
+    "oauth_passed": true,
+    "ads_scope_present": true,
+    "account_read_passed": true,
+    "account_http": 200,
+    "currency": "USD",
+    "time_zone": "America/New_York",
+    "ad_mutations": 0,
+    "other_providers_called": 0,
+    "campaign_reporting_retested": false,
+    "controls_protected_records_incident_and_task": "unchanged; hashes match",
+    "publication": "local only"
+  },
+  "google_ads_campaign_cost_review_2026_12_17": {
+    "evidence": "docs/tracking/evidence/2026-12-17-google-ads-campaign-report/README.md",
+    "status": "Partial: browser report reviewed; Eddy import and positive attribution pending",
+    "publication": "local only",
+    "runtime_changes": 0,
+    "gmail_incident_task_controls": "unchanged"
+  },
+  "google_only_import_repair_2026_12_17": {
+    "evidence": "docs/tracking/evidence/2026-12-17-google-only-report-import/README.md",
+    "local_result": "PASS",
+    "live_result": "Pending fresh import",
+    "publication": "withheld for owner review",
+    "runtime_files": 1,
+    "new_test_files": 1
+  },
+  "google_only_import_publication_2026_12_17": {
+    "evidence": "docs/tracking/evidence/2026-12-17-google-only-import-publication/README.md",
+    "live_import": "PASS",
+    "worker_version": 32,
+    "request_id": 77535,
+    "authenticated_imports": 1,
+    "saved_report_at": "2026-12-17T19:44:51.670Z",
+    "actual_positive_attribution": "unverified",
+    "gmail_incident_task_controls": "unchanged"
   }
 }

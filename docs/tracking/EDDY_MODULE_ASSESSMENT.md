@@ -1,3 +1,61 @@
+## Fresh Google-only import verified — December 17, 2026
+
+**Published and verified:** one Google-only import succeeded and saved account 6851409318's report at **2:44 PM Eastern**, with the old error cleared. Empty seven-day campaign activity; no other provider snapshot changed. Worker version 32 preserves the existing auth/helper profile and frozen dependency lock. No second import/retry.
+
+**M19/M20 remain Partial overall:** current Google import now works; actual cost attribution, mapped campaigns and positive-spend protection remain unverified. Both cost ledgers/mappings remain empty. Next: identify the owner's intended existing campaign/budget and UTM/landing-page tracking, then reconcile actual costs under separately approved data-entry scope.
+
+[Deployment, saved report and preservation evidence](evidence/2026-12-17-google-only-import-publication/README.md). Guard/controls, Gmail incident/task and other-provider hashes unchanged. Stripe simulated and all restricted actions remain off. Prior dated sections below are preserved history.
+
+---
+
+## Google-only import repair — December 17, 2026 (not published)
+
+**Local repair PASS; live import and actual attribution remain Partial.** No newer Google snapshot at 19:39 UTC. Next existing daily reporting run is expected December 18 at 7:05 AM Eastern, with no schedule change.
+
+Prepared one-worker repair so an authorized manual check can fetch Google alone. Existing scheduled behavior/auth/control gates preserved; malformed scope fails closed. **349 Edge tests, 13 cost-parser tests, changed-file lint and frozen worker type-check PASS.** Fictional USD 12.50 cost-to-receipt integration passes without live provider calls or cost-ledger writes.
+
+[Exact changes, evidence and publication/verification plan](evidence/2026-12-17-google-only-report-import/README.md). Before any manual live check, publish only after separate approval; the current worker does not yet honor Google-only requests. No new actual costs/mappings, import or business ROI proven. Guard, restrictions and Gmail incident/task unchanged. No push, merge, deployment or activation.
+
+---
+
+## Current campaign reporting and cost attribution — December 17, 2026
+
+**M19 and M20 remain Partial.** Fresh Google Ads browser views show no campaign rows for December 10–16 or All time, including all statuses. The account API read previously passed after reactivation; Eddy's saved campaign report is still the pre-reactivation 12:05 UTC 403.
+
+The live Website ROI calculation works, but both cost ledgers and advertising mappings are empty. Recorded zero costs do not establish actual zero spending or business ROI. Next: observe the next existing scheduled report, then identify the intended campaign/budget and reconcile actual costs with matching UTM/landing-page results. No forced sync, ad activity or invented metrics.
+
+[Checks, limitations and next steps](evidence/2026-12-17-google-ads-campaign-report/README.md). Thirteen parser tests pass. Guard/controls and Gmail incident/task hashes unchanged; local documentation only. Earlier dated sections below are historical, not current status.
+
+---
+
+## Google Ads access restored — December 17, 2026 (local update)
+
+**Fresh account-read PASS:** one approved Google-only diagnostic returned OAuth/scope PASS and selected-account HTTP 200, USD / America/New_York. One new audit receipt: **18983**. No retries, other providers, ad changes, messages or contact/task writes.
+
+M19's selected-account access is verified; broader advertising readiness remains Partial. M20 remains Partial until a fresh campaign/cost report arrives. Latest saved report is still the pre-reactivation 12:05 UTC failure; it has not been replaced with fake metrics. [Evidence and remaining limits](evidence/2026-12-17-google-ads-reactivation-diagnostic/README.md).
+
+Guard, all restrictions, protected records and Gmail incident/task hashes unchanged. Documentation updated locally; no push, merge or deployment. Earlier cancellation/failed-access entries below retain historical scope.
+
+---
+
+## Google Ads reactivation — December 17, 2026 (local update)
+
+**Owner reactivation verified:** Google Ads shows **Teamtastic 685-140-9318 — active**. The old cancellation/CUSTOMER_NOT_ENABLED evidence predates reactivation. The account page is accessible again.
+
+M19/M20 remain Partial because a post-reactivation API/report result has not been checked. Latest saved report is the earlier 12:05 UTC failure. No new diagnostic/audit receipt was permitted or created. [Readback and next verification step](evidence/2026-12-17-google-ads-reactivation/README.md). Guard/restricted controls, Gmail incident and linked task remain unchanged. No account, billing, campaign, security or runtime change by the agent; nothing published.
+
+---
+
+## Google Ads account-status review — December 17, 2026 (local update)
+
+**Blocker identified from account-specific evidence:** Google's December 7 notice says Teamtastic **685-140-9318 was canceled**. This fits daily 403 errors starting December 8 and the recent CUSTOMER_NOT_ENABLED response; OAuth/scope had passed. Who canceled it and why are not established.
+
+M19/M20 remain **Partial**. A separate two-step verification gate prevents detailed Ads UI inspection; its target identity and causal relationship to the API denial are unverified. No security setting, account, billing or campaign changed. No new API probe. Gmail incident/task hashes still match and remain unchanged; guard/restrictions preserved.
+
+[Account evidence, limits and safe next steps](evidence/2026-12-17-google-ads-account-status/README.md). Documentation-only update, not published. Earlier runtime release remains on main/live as recorded below.
+
+---
+
 ## Reporting/Gmail release — December 17, 2026 (published)
 
 **PR #68 merged; three workers deployed and source/auth verified.** Diagnostics v16, reporting v30, Gmail v49; all reject unsigned requests. Guard/crons unchanged; no Vercel deployment.
@@ -541,8 +599,8 @@ This reassessment combines the recorded tests with fresh read-only code-inventor
 | M16 Brand wording and social drafts — Keeps approved language and tone, and prepares social posts for review. | Tested; live cycle unverified | Approved draft library; generator OFF | Owner-approved wording, voice, hooks and guardrails saved as 26 centrally managed entries. Draft preview matches audience/objective/channel and offers alternative hooks; generated samples use verified live approved records, remain unapproved and create no database posts. Controlled tag-reapproval, forbidden wording and no-guideline checks pass. Remaining: scheduled generation and live public delivery are Off and unverified; every completed post still needs human review. |
 | M17 Social accounts and publishing — Connects social accounts and manages approved posts and publishing outcomes. | Setup/approval missing | Disconnected manual destination; publishing OFF | One approved Teamtastic LinkedIn company-page destination saved disconnected, manual-only, write-disabled and credential-free. The public URL/provider identity remain unconfirmed. No publishing attempted and all writes remain Off. Remaining: owner supplies exact public page URL; provider authentication/public delivery and non-LinkedIn automatic adapters remain deferred. |
 | M18 Marketing video and media — Prepares media and video production work, including recording, uploads and configured rendering. | Working in tested scope | Manual browser-video workflow | A real QA MP4 was recorded, uploaded, attached and played to completion. **Remaining:** Unattended external rendering and public publishing were not exercised. |
-| M19 Advertising and spending controls — Applies approval and spending limits to advertising activity. | Partial | Advertising writes/monitor OFF | Read-only Google/Meta account access, USD/New York settings and fresh activity imports verified. Both bounded campaign inventories returned zero campaigns; no mappings/change requests exist. Supported Google unshared daily and Meta single-ad-set daily safety checks pass simulations. Remaining: owner-selected real campaign/budget, positive spend/stop/recovery and monitor execution remain unverified. Advertising writes and monitor Off. |
-| M20 Marketing costs and return — Combines campaign activity, costs and revenue to show what marketing produces. | Working in tested scope | Reporting/calculations live | Provider reports now retain account currency/identity, reject invalid or missing metrics, keep Meta action types separate and label bounded activity coverage; deployed and fresh imports passed. Manual USD ROI cost ledger remains separate and contains zero records. Remaining: no positive provider cost, actual business ROI or outcome attribution proof. Website clarity wording published and verified live. |
+| M19 Advertising and spending controls — Applies approval and spending limits to advertising activity. | Partial | Ad writes/monitor OFF | Post-reactivation account API read passed. Fresh Google browser report views show no campaign rows; no saved campaign/budget mappings. Positive-spend protection remains unverified. See latest December 17 cost review above. |
+| M20 Marketing costs and return — Combines campaign activity, costs and revenue to show what marketing produces. | Partial | Fresh Google-only import verified; actual attribution pending | Saved Google report refreshed successfully at 19:44:51 UTC for account 6851409318; empty activity, explicit coverage, other providers unchanged. Both cost ledgers/mappings empty; positive actual cost/outcome attribution remains unverified. |
 | M21 Customer records and sales pipeline — Keeps prospects, companies and deals together and tracks each sale’s stage. | Working in tested scope | CRM available | Connected QA inquiry/prospect/deal/proposal/payment/client links, replay protection and payer attribution passed the real rollback journey. **Remaining:** No live autonomous cold acquisition or external message cycle. |
 | M22 Daily work list and overdue actions — Shows what needs attention next and flags leads or tasks that have waited too long. | Working in tested scope | Work queue live | Live My work page shows the current 24-action queue without load alerts. Real rollback-only tasks proved queue ordering, in-progress inclusion and removal after completion/cancellation; zero QA rows remain. **Remaining:** Rollback backend completion is verified; no real customer action was marked complete and no human operator workflow was certified. |
 | M23 Talk to Eddy — Lets the owner ask questions and request supported actions through text or spoken conversation. | Working in tested scope | Manual voice; scheduled briefs OFF | Typed/spoken replies and an owner-confirmed microphone conversation passed earlier. **Remaining:** No fresh speech session today; restricted account-read permissions do not prove speech is broken. |
@@ -1402,8 +1460,8 @@ All 50 modules are recorded below in inventory order. “Pass within tested scop
 | M16 Brand wording and social drafts | Tested; live cycle unverified | Approved draft library; generator OFF | Owner-approved wording, voice, hooks and guardrails saved as 26 centrally managed entries. Draft preview matches audience/objective/channel and offers alternative hooks; generated samples use verified live approved records, remain unapproved and create no database posts. Controlled tag-reapproval, forbidden wording and no-guideline checks pass. Remaining: scheduled generation and live public delivery are Off and unverified; every completed post still needs human review. | Restore the reviewed schema with all publishing switches off, then test draft-only work. |
 | M17 Social accounts and publishing | Setup/approval missing | Disconnected manual destination; publishing OFF | One approved Teamtastic LinkedIn company-page destination saved disconnected, manual-only, write-disabled and credential-free. The public URL/provider identity remain unconfirmed. No publishing attempted and all writes remain Off. Remaining: owner supplies exact public page URL; provider authentication/public delivery and non-LinkedIn automatic adapters remain deferred. | Restore storage contracts first; leave publishing off. Treat other channels as manual or unfinished. |
 | M18 Marketing video and media | Broken branch | Video queue/upload validation tests passed; the private media bucket exists with file restrictions. | The live social_video_renders queue table is missing. A completed render was not produced. | Restore queue/schema, then test a private media upload and recording without publishing. |
-| M19 Advertising and spending controls | Broken | Advertising command validation and spending-control tests passed. | Live advertising_campaign_controls and advertising_control_requests are missing. | Restore controls and test provider simulations before allowing spending. |
-| M20 Marketing costs and return | Partly works | Campaign cost/revenue and refund calculations passed real database tests. | The social measurement refresh function is missing; live marketing attribution was not verified. | Repair social measurement separately and reconcile one known campaign against source receipts. |
+| M19 Advertising and spending controls — Applies approval and spending limits to advertising activity. | Partial | Ad writes/monitor OFF | Post-reactivation account API read passed. Fresh Google browser report views show no campaign rows; no saved campaign/budget mappings. Positive-spend protection remains unverified. See latest December 17 cost review above. |
+| M20 Marketing costs and return — Combines campaign activity, costs and revenue to show what marketing produces. | Partial | Fresh Google-only import verified; actual attribution pending | Saved Google report refreshed successfully at 19:44:51 UTC for account 6851409318; empty activity, explicit coverage, other providers unchanged. Both cost ledgers/mappings empty; positive actual cost/outcome attribution remains unverified. |
 | M21 Customer records and sales pipeline | Partly works | CRM workspace, enquiry linking and payment-linked deal tests passed. | The sales cancellation and no-show actions call the missing record_hosted_event_cancellation function. | Restore and test cancellation/no-show bookkeeping before relying on those actions. |
 | M22 Daily work list and overdue actions | Pass within tested scope | Queue tests passed; a real database reply fixture appeared in the daily queue and cancelled its conditional cold-follow-up task. | An entire owner workday and every SLA branch were not tested live. | No blocking defect found in the tested enquiry/reply queue path. |
 | M23 Talk to Eddy | Partly works | Chat/action/voice code tests passed; the live endpoint rejected anonymous use. | Several optional marketing context sources are missing; no fresh spoken provider conversation was run. | Repair missing context sources, then check an authenticated text and voice exchange. |
