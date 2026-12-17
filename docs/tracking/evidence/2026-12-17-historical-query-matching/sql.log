@@ -1,0 +1,216 @@
+29.7.2
+Before SQL: 59.2MiB / 384MiB / 0.07%
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 7
+UPDATE 1
+UPDATE 1
+INSERT 0 6
+INSERT 0 3
+INSERT 0 2
+INSERT 0 1
+INSERT 0 4
+INSERT 0 5
+INSERT 0 3
+CREATE FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE FUNCTION
+SELECT 1
+CREATE FUNCTION
+NOTICE:  PASS: Baseline reproduces split query-bearing inquiries
+ qa_assert
+-----------
+
+(1 row)
+
+BEGIN
+CREATE FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+NOTICE:  PASS: Page key: null
+NOTICE:  PASS: Page key: empty
+NOTICE:  PASS: Page key: plain
+NOTICE:  PASS: Page key: tracking
+NOTICE:  PASS: Page key: root
+NOTICE:  PASS: Page key: case and slash
+NOTICE:  PASS: Page key: repeated tracking
+NOTICE:  PASS: Page key: empty query
+NOTICE:  PASS: Page key: empty tracking value
+NOTICE:  PASS: Page key: upper key
+NOTICE:  PASS: Page key: functional
+NOTICE:  PASS: Page key: unknown tracking
+NOTICE:  PASS: Page key: encoded key
+NOTICE:  PASS: Page key: absolute
+NOTICE:  PASS: Page key: foreign authority
+NOTICE:  PASS: Page key: fragment
+NOTICE:  PASS: Page key: fragment before query
+NOTICE:  PASS: Page key: malformed empty key
+NOTICE:  PASS: Page key: missing equals
+NOTICE:  PASS: Page key: dot path
+NOTICE:  PASS: Page key: encoded dot
+NOTICE:  PASS: Page key: encoded value
+NOTICE:  PASS: Page key: unsupported selector
+NOTICE:  PASS: Page key: overlong
+NOTICE:  PASS: Page key: too many tags
+DO
+NOTICE:  PASS: Tracking and plain inquiries join the exact cost page
+NOTICE:  PASS: Duplicate session variants do not inflate visitors
+NOTICE:  PASS: Same-prospect revenue counted once, old and unclassified payments excluded
+NOTICE:  PASS: Existing call/proposal/deposit signals preserved
+NOTICE:  PASS: Exact-page cost counted once and ratios accurate
+NOTICE:  PASS: QA and unclassified inquiries excluded
+NOTICE:  PASS: Total actual ledger cost conserved
+NOTICE:  PASS: Total revenue conserved
+NOTICE:  PASS: Campaigns never cross-attribute
+NOTICE:  PASS: Legacy query cost remains explicit and unmatched
+NOTICE:  PASS: Functional query inquiry is not merged
+NOTICE:  PASS: Functional query visit is not guessed
+NOTICE:  PASS: Version and normalization scope transparent
+NOTICE:  PASS: Complete original rows preserved
+NOTICE:  PASS: Existing report permissions preserved
+NOTICE:  PASS: Both functions remain invoker
+NOTICE:  PASS: Helper private to server
+NOTICE:  PASS: Helper immutable and empty search path
+DO
+SET
+NOTICE:  PASS: Permitted server report can execute
+ qa_assert
+-----------
+
+(1 row)
+
+RESET
+SET
+NOTICE:  PASS: Anonymous report denied
+NOTICE:  PASS: Anonymous helper denied
+DO
+RESET
+SET
+NOTICE:  PASS: Authenticated report denied
+NOTICE:  PASS: Authenticated helper denied
+DO
+RESET
+CREATE FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+NOTICE:  PASS: Page key: null
+NOTICE:  PASS: Page key: empty
+NOTICE:  PASS: Page key: plain
+NOTICE:  PASS: Page key: tracking
+NOTICE:  PASS: Page key: root
+NOTICE:  PASS: Page key: case and slash
+NOTICE:  PASS: Page key: repeated tracking
+NOTICE:  PASS: Page key: empty query
+NOTICE:  PASS: Page key: empty tracking value
+NOTICE:  PASS: Page key: upper key
+NOTICE:  PASS: Page key: functional
+NOTICE:  PASS: Page key: unknown tracking
+NOTICE:  PASS: Page key: encoded key
+NOTICE:  PASS: Page key: absolute
+NOTICE:  PASS: Page key: foreign authority
+NOTICE:  PASS: Page key: fragment
+NOTICE:  PASS: Page key: fragment before query
+NOTICE:  PASS: Page key: malformed empty key
+NOTICE:  PASS: Page key: missing equals
+NOTICE:  PASS: Page key: dot path
+NOTICE:  PASS: Page key: encoded dot
+NOTICE:  PASS: Page key: encoded value
+NOTICE:  PASS: Page key: unsupported selector
+NOTICE:  PASS: Page key: overlong
+NOTICE:  PASS: Page key: too many tags
+DO
+NOTICE:  PASS: Tracking and plain inquiries join the exact cost page
+NOTICE:  PASS: Duplicate session variants do not inflate visitors
+NOTICE:  PASS: Same-prospect revenue counted once, old and unclassified payments excluded
+NOTICE:  PASS: Existing call/proposal/deposit signals preserved
+NOTICE:  PASS: Exact-page cost counted once and ratios accurate
+NOTICE:  PASS: QA and unclassified inquiries excluded
+NOTICE:  PASS: Total actual ledger cost conserved
+NOTICE:  PASS: Total revenue conserved
+NOTICE:  PASS: Campaigns never cross-attribute
+NOTICE:  PASS: Legacy query cost remains explicit and unmatched
+NOTICE:  PASS: Functional query inquiry is not merged
+NOTICE:  PASS: Functional query visit is not guessed
+NOTICE:  PASS: Version and normalization scope transparent
+NOTICE:  PASS: Complete original rows preserved
+NOTICE:  PASS: Existing report permissions preserved
+NOTICE:  PASS: Both functions remain invoker
+NOTICE:  PASS: Helper private to server
+NOTICE:  PASS: Helper immutable and empty search path
+DO
+SET
+NOTICE:  PASS: Permitted server report can execute
+ qa_assert
+-----------
+
+(1 row)
+
+RESET
+SET
+DO
+NOTICE:  PASS: Anonymous report denied
+NOTICE:  PASS: Anonymous helper denied
+RESET
+SET
+DO
+NOTICE:  PASS: Authenticated report denied
+NOTICE:  PASS: Authenticated helper denied
+RESET
+CREATE FUNCTION
+DROP FUNCTION
+ qa_assert
+-----------
+
+(1 row)
+
+NOTICE:  PASS: Manual rollback restores report definition
+NOTICE:  PASS: Manual rollback removes helper
+ qa_assert
+-----------
+
+(1 row)
+
+NOTICE:  PASS: Manual rollback preserves source rows
+ qa_assert
+-----------
+
+(1 row)
+
+ROLLBACK
+NOTICE:  PASS: Rollback restores report definition
+ qa_assert
+-----------
+
+(1 row)
+
+NOTICE:  PASS: Rollback removes new helper
+ qa_assert
+-----------
+
+(1 row)
+
+NOTICE:  PASS: Rollback preserves complete original rows
+ qa_assert
+-----------
+
+(1 row)
+
+After SQL: 61.51MiB / 384MiB / 0.07%
+PASS: fictional database, migration replay, denied/permitted access, original integrity and rollback

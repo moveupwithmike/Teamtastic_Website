@@ -1,0 +1,136 @@
+{
+  "scope": "Local historical tracking-query report-key fix; stop before publication",
+  "base": "965c68c78e065523b6055d8f2724856e4ccc1759",
+  "issue": "ROI-HISTORICAL-QUERY-PAGES",
+  "result": "PASS locally; production remains unchanged",
+  "changed_source_support_files": [
+    "supabase/migrations/20261217224340_normalize_website_roi_tracking_pages.sql",
+    "src/app/office/(private)/roi/page.js",
+    "src/app/office/(private)/page.test.jsx",
+    "supabase/tests/roi-tracking-pages-fixture.sql",
+    "supabase/tests/roi-tracking-pages.sql",
+    "scripts/test-roi-tracking-pages.sh"
+  ],
+  "file_hashes": {
+    "supabase/migrations/20261217224340_normalize_website_roi_tracking_pages.sql": "cc3a2502c5f35c25b16f03a9a7a0254cbceb95516119069848e3165f409ff3fa",
+    "src/app/office/(private)/roi/page.js": "4d1b800512efdf42fa13fa822ed779b07dccca2e97e392eaf372171f3cf5a1d2",
+    "src/app/office/(private)/page.test.jsx": "23b294051a09cc0cafd64059e348f418329ec9123ac9477ba9e0cd3076f87741",
+    "supabase/tests/roi-tracking-pages-fixture.sql": "f569d5ad34c107286fbdc341b7c0b754978d6de98f89efca180233f1242792bd",
+    "supabase/tests/roi-tracking-pages.sql": "bb4188e71065278fd96e0b5e26dc3ff3e97121f4832fa41e600ede2de7ca4e92",
+    "scripts/test-roi-tracking-pages.sh": "d61c9b8e445f9ae5b6d1039972aeb112f5a856d643f691246c8006d96b329afc"
+  },
+  "runtime_scope": {
+    "database": "One proposed migration creates private pure website_roi_page_key(text) and replaces existing get_lead_source_roi(integer) read logic; no table/row mutation",
+    "website": "One version-gated explanatory paragraph on ROI page",
+    "existing_roi_body": "Only visit/inquiry page-key expressions and explicit policy metadata differ; filters, ranking, costs, payment signals, joins/ratios otherwise unchanged",
+    "existing_reader_permissions": "Preserved, both functions invoker, empty search_path; helper execute limited to service_role/DB owner"
+  },
+  "normalization": {
+    "policy": "tracking_only_v1",
+    "allowed_query_keys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term",
+      "utm_id",
+      "gclid",
+      "dclid",
+      "gbraid",
+      "wbraid",
+      "msclkid",
+      "fbclid"
+    ],
+    "source_fields": "Not changed or inferred from query strings",
+    "cost_keys": "Not normalized or rewritten; historical query-cost rows stay separate/unmatched",
+    "retained_for_review": [
+      "functional or unknown query keys",
+      "encoded query keys",
+      "fragments",
+      "absolute/protocol-relative URLs",
+      "dot/ambiguous paths",
+      "malformed/oversized queries"
+    ],
+    "bounds": {
+      "maximum_input_characters_for_normalization": 2048,
+      "maximum_parameters": 32
+    },
+    "path_case_trailing_slash": "preserved"
+  },
+  "verification": {
+    "sql_assertion_passes": 103,
+    "sql_plan": "Baseline defect reproduced; 48 candidate assertions run twice including replay; exact manual rollback and transaction rollback verified",
+    "database": "postgres:17-alpine cached image; disposable isolated container, --network none, no ports, 384 MiB cap, 1 CPU",
+    "sql_resource_samples": "Before 59.64 MiB on first run; final after 61.51 MiB, below 384 MiB cap",
+    "cleanup": "No container with owned ROI test label remains",
+    "full_website": {
+      "tests": 1587,
+      "files": 143,
+      "passed": true
+    },
+    "normal_types": "PASS",
+    "configured_strict_types": "PASS",
+    "lint": "PASS (zero errors, existing unrelated img warning)",
+    "webpack_build": "PASS",
+    "shell_syntax": "PASS",
+    "prior_edge_suite": "Not relabelled fresh: no Edge runtime, provider or dependency change"
+  },
+  "fictional_database_proofs": {
+    "plain_and_tracking_inquiries_joined": 3,
+    "distinct_page_sessions": 2,
+    "main_page_cost_cents": 10000,
+    "main_page_cpl": 33.33,
+    "main_page_revenue": 600,
+    "main_page_roas": 6,
+    "all_ledger_cost_cents": 15000,
+    "legacy_query_cost_cents": 3000,
+    "legacy_query_cost": "Separate unmatched row, no guessed allocation",
+    "cross_campaign_cost_cents": 2000,
+    "qa_unclassified_old_payments": "excluded",
+    "original_rows": "hash unchanged",
+    "unauthorized_anon_authenticated": "both reader and helper denied",
+    "authorized_service_role": "report succeeds"
+  },
+  "read_only_live_projection": {
+    "checked_at": "2026-12-17T22:49:27.671314Z",
+    "eligible_page_keys": 3,
+    "eligible_inquiries": 11,
+    "matching_existing_visit_dimensions": 3,
+    "limitation": "Projection of existing report rows, not deployment of candidate or a live positive-cost proof"
+  },
+  "preservation": {
+    "before": "2026-12-17T22:43:09.930615Z",
+    "after": "2026-12-17T22:52:15.164252Z",
+    "fixed_historical_cutoff": "2026-12-17T22:32:02Z",
+    "historical_lead_page_utm_hash": "3c9d6779b25ef7eb8e947a11358d7c4e",
+    "empty_costs_hash": "d751713988987e9331980363e24189ce",
+    "controls_hash": "9dc29ea16ece6787066b64d03bcb4573",
+    "incident_hash": "521e81843a00e6898a7009debb8a28d2",
+    "linked_task_hash": "308e84f28920f143b0a78335ec4c87e7",
+    "live_roi_function_hash": "23dd5e0dfaba81314718515b1a81b526",
+    "new_helper_exists_live": false
+  },
+  "restrictions": {
+    "production_migration": false,
+    "production_row_changes": false,
+    "business_provider_actions": 0,
+    "push_merge_deploy": false,
+    "guard_crons": "unchanged",
+    "stripe": "simulated",
+    "enrichment_outbound_social_reddit_ad_writes_monitor": "off",
+    "game_server_host_named_records": "untouched",
+    "phase2_deferrals": 7,
+    "production_safety_findings_open": 5
+  },
+  "publication_required": {
+    "database": "Review/apply exact two-function migration only after approval",
+    "website": "Reviewed ROI page explanation; hidden until policy version present, compatible with old report",
+    "data_backfill": "None",
+    "rollback": "Exact ROLLBACK.sql restores reader first and removes helper; tested with originals and ACL preserved"
+  },
+  "remaining_limits": [
+    "Functional/unknown query and legacy query-cost keys deliberately remain separate",
+    "Absolute URL conversion, trailing-slash/case folding and historical rewrites excluded",
+    "Actual campaign costs, mapped outcomes and positive business ROI remain unverified"
+  ]
+}

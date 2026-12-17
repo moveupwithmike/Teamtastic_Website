@@ -45,6 +45,8 @@ docs/
 
 - [Published exact-page cost entry and live verification](tracking/evidence/2026-12-17-cost-page-publication/README.md) — narrow Website release, invalid all rejected with no cost writes; historical query-page matching remains open.
 
+- [Tested local historical tracking-query matching](tracking/evidence/2026-12-17-historical-query-matching/README.md) — original-preserving read-time page keys, 103 SQL assertions and 1,587 Website tests/types/lint/build PASS; publication withheld.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |
