@@ -47,6 +47,8 @@ docs/
 
 - [Tested local historical tracking-query matching](tracking/evidence/2026-12-17-historical-query-matching/README.md) — original-preserving read-time page keys, 103 SQL assertions and 1,587 Website tests/types/lint/build PASS; publication withheld.
 
+- [Historical query-string matching publication and live verification](tracking/evidence/2026-12-17-historical-query-publication/README.md) — approved migration/UI release, preserved originals/controls/Gmail; actual ROI still Partial.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |
