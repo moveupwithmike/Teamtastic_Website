@@ -1,0 +1,236 @@
+{
+  "before": {
+    "tasks": [
+      {
+        "id": "4f18b9a4-81c1-4d72-9e21-40f6cc51d493",
+        "hash": "f5b30ccb6643deb42fd1a0114983fcf0",
+        "title": "Review individually enriched research contact",
+        "source": "manual_apollo_enrichment",
+        "status": "open",
+        "assigned_to": "michael",
+        "prospect_id": "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f"
+      },
+      {
+        "id": "cd2794ed-b9e2-490c-9e1b-2c9da5287ceb",
+        "hash": "93e5430a4e0deaf316299d9a455a0bad",
+        "title": "Review individually enriched research contact",
+        "source": "manual_apollo_enrichment",
+        "status": "open",
+        "assigned_to": "michael",
+        "prospect_id": "ee9926cf-e344-47c8-bde7-fcc5d9dca75e"
+      },
+      {
+        "id": "fb12248c-f8d3-4a88-8d42-5008d4ef06f0",
+        "hash": "95c6b6445099690188f5d3b2d73b9680",
+        "title": "Review individually enriched research contact",
+        "source": "manual_apollo_enrichment",
+        "status": "open",
+        "assigned_to": "michael",
+        "prospect_id": "599f825f-f762-452d-a858-1b10f2da5780"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "599f825f-f762-452d-a858-1b10f2da5780",
+        "hash": "b005c940126921a28b281a4344b92b4d",
+        "name": "Ngoc Tang",
+        "role": "Head of People",
+        "score": 50,
+        "status": "qualified",
+        "company": {
+          "id": "867ca66e-ef31-4a97-b201-911ccd6fcf7b",
+          "hash": "a6f3f007f29d0abb9a6d92f134a9eb85",
+          "name": "Anju Software",
+          "website": "http://www.anjusoftware.com",
+          "industry": "information technology & services",
+          "employees": 140
+        },
+        "last_inbound": null,
+        "email_present": true,
+        "last_outbound": null,
+        "score_reasons": [
+          {
+            "points": 35,
+            "component": "company_fit"
+          },
+          {
+            "points": 15,
+            "component": "role_fit"
+          },
+          {
+            "points": 0,
+            "component": "signal_fit",
+            "strongest_signal": 0
+          },
+          {
+            "points": 0,
+            "component": "intent_fit"
+          }
+        ]
+      },
+      {
+        "id": "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f",
+        "hash": "5b7182f7997858751aa77f34c9fc2dc6",
+        "name": "Ashley Kelly",
+        "role": "Workplace & Employee Experience Manager",
+        "score": 60,
+        "status": "qualified",
+        "company": {
+          "id": "a348d333-1def-4954-b31d-501ea94b406e",
+          "hash": "3d614eca395d3772ebaf4574ac08e624",
+          "name": "CloudFit Software",
+          "website": "http://www.cloudfitsoftware.com",
+          "industry": "information technology & services",
+          "employees": 280
+        },
+        "last_inbound": null,
+        "email_present": true,
+        "last_outbound": null,
+        "score_reasons": [
+          {
+            "points": 35,
+            "component": "company_fit"
+          },
+          {
+            "points": 25,
+            "component": "role_fit"
+          },
+          {
+            "points": 0,
+            "component": "signal_fit",
+            "strongest_signal": 0
+          },
+          {
+            "points": 0,
+            "component": "intent_fit"
+          }
+        ]
+      },
+      {
+        "id": "ee9926cf-e344-47c8-bde7-fcc5d9dca75e",
+        "hash": "6cb148ad8463aa807996057c4c2dbf8f",
+        "name": "Alina Pakhucha",
+        "role": "People Operations Manager",
+        "score": 60,
+        "status": "qualified",
+        "company": {
+          "id": "1a049fc3-b5eb-4aac-9438-19be75cc02e2",
+          "hash": "480611cfc3a6bcc71b0fd2d9c4d4bd6a",
+          "name": "Valor Software",
+          "website": "http://www.valor-software.com",
+          "industry": "information technology & services",
+          "employees": 75
+        },
+        "last_inbound": null,
+        "email_present": true,
+        "last_outbound": null,
+        "score_reasons": [
+          {
+            "points": 35,
+            "component": "company_fit"
+          },
+          {
+            "points": 25,
+            "component": "role_fit"
+          },
+          {
+            "points": 0,
+            "component": "signal_fit",
+            "strongest_signal": 0
+          },
+          {
+            "points": 0,
+            "component": "intent_fit"
+          }
+        ]
+      }
+    ],
+    "checked_at": "2026-12-17T23:36:04.109529+00:00",
+    "draft_count": 0,
+    "drafts_hash": "d751713988987e9331980363e24189ce",
+    "controls_hash": "9dc29ea16ece6787066b64d03bcb4573",
+    "incident_hash": "521e81843a00e6898a7009debb8a28d2",
+    "message_count": 0,
+    "messages_hash": "d751713988987e9331980363e24189ce",
+    "incident_task_hash": "308e84f28920f143b0a78335ec4c87e7"
+  },
+  "after": {
+    "tasks": {
+      "4f18b9a4-81c1-4d72-9e21-40f6cc51d493": "f5b30ccb6643deb42fd1a0114983fcf0",
+      "cd2794ed-b9e2-490c-9e1b-2c9da5287ceb": "93e5430a4e0deaf316299d9a455a0bad",
+      "fb12248c-f8d3-4a88-8d42-5008d4ef06f0": "95c6b6445099690188f5d3b2d73b9680"
+    },
+    "contacts": {
+      "599f825f-f762-452d-a858-1b10f2da5780": "b005c940126921a28b281a4344b92b4d",
+      "6ce9661d-db77-4b4a-992e-7fe2af8d6a9f": "5b7182f7997858751aa77f34c9fc2dc6",
+      "ee9926cf-e344-47c8-bde7-fcc5d9dca75e": "6cb148ad8463aa807996057c4c2dbf8f"
+    },
+    "companies": {
+      "1a049fc3-b5eb-4aac-9438-19be75cc02e2": "480611cfc3a6bcc71b0fd2d9c4d4bd6a",
+      "867ca66e-ef31-4a97-b201-911ccd6fcf7b": "a6f3f007f29d0abb9a6d92f134a9eb85",
+      "a348d333-1def-4954-b31d-501ea94b406e": "3d614eca395d3772ebaf4574ac08e624"
+    },
+    "checked_at": "2026-12-17T23:39:14.720109+00:00",
+    "draft_count": 0,
+    "drafts_hash": "d751713988987e9331980363e24189ce",
+    "task_states": {
+      "4f18b9a4-81c1-4d72-9e21-40f6cc51d493": "open",
+      "cd2794ed-b9e2-490c-9e1b-2c9da5287ceb": "open",
+      "fb12248c-f8d3-4a88-8d42-5008d4ef06f0": "open"
+    },
+    "controls_hash": "9dc29ea16ece6787066b64d03bcb4573",
+    "incident_hash": "521e81843a00e6898a7009debb8a28d2",
+    "message_count": 0,
+    "messages_hash": "d751713988987e9331980363e24189ce",
+    "incident_task_hash": "308e84f28920f143b0a78335ec4c87e7"
+  },
+  "protected_comparisons": "PASS",
+  "scope": "Owner-only signed-in Website browser walkthrough; saved Ashley/Alina/Ngoc; no mutations",
+  "recommendation": "PASS for tested existing owner review and unsaved first-contact previews only",
+  "source_main": "27635dbb3d30a8896f2f9985eff59948eaa9153b",
+  "checks": {
+    "saved_contact_company_details": "PASS, three pages match saved database fields",
+    "suitability_review": "PASS for evidence-based shortlist assessment; no fresh owner decision recorded",
+    "my_work": "PASS, three separate Research reviews; michael assignments, scores and exact contact links",
+    "first_contact_previews": "PASS, three correct identities, approved distinct subjects, V2 wording, exact founder signature",
+    "alina_alternative": "PASS, selected approved subject preserved, supported facts only, 134 words",
+    "candidate_only_notice": "PASS, not saved/sent/scheduled and no outreach approved",
+    "confirm_action_buttons": 0,
+    "protected_records_tasks_controls_gmail": "PASS, exact hashes unchanged",
+    "messages_and_saved_drafts": "zero before and after"
+  },
+  "previews": [
+    {
+      "contact": "Ashley Kelly",
+      "company": "CloudFit Software",
+      "subject": "Your next team event doesn't have to be ordinary",
+      "words_excluding_signature": 128
+    },
+    {
+      "contact": "Alina Pakhucha",
+      "company": "Valor Software",
+      "subject": "Ready to bring out your team's competitive side?",
+      "words_excluding_signature": 142
+    },
+    {
+      "contact": "Ngoc Tang",
+      "company": "Anju Software",
+      "subject": "Let's bring some fun to Anju Software",
+      "words_excluding_signature": 128
+    }
+  ],
+  "browser_limitations": [
+    {
+      "observation": "Existing Ngoc tab did not open Ask Eddie after initial click and one reload; DOM root reported width=0,height=0",
+      "disposition": "Interaction BLOCKED in that tab; fresh visible tab width1446,height678 produced correct preview. No application cause established. Original observation retained.",
+      "other_tooling": "Initial My work wait requested a heading named My work; page labels it as a paragraph and heading What needs your attention. Corrected selector/read showed queue normally; not a product failure."
+    }
+  ],
+  "not_assessed": [
+    "New conversation-aware library activation/integration (inactive)",
+    "Fresh external verification of employment or purchasing authority",
+    "Owner suitability approval or task completion",
+    "Dispatch, delivery, sequences, reply handling, provider actions, payments and gameplay"
+  ],
+  "restrictions": "Guard/crons unchanged; Stripe simulated; enrichment/outbound/prospecting/social/Reddit/ad writes/monitor off. Gmail incident/task and named records unchanged. Seven Phase2 deferrals and five production findings remain OPEN. No push/merge/deploy."
+}

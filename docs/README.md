@@ -51,6 +51,8 @@ docs/
 
 - [Actual campaign cost/outcome review](tracking/evidence/2026-12-17-actual-cost-outcome-review/README.md) — owner confirms no paid campaign; recorded outcomes reconcile; actual positive paid ROI deferred.
 
+- [Owner-only saved-contact beta walkthrough](tracking/evidence/2026-12-17-owner-only-beta/README.md) — three saved contacts, My work and unsaved previews verified; protected records/tasks unchanged.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |

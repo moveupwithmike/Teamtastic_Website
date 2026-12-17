@@ -1,3 +1,11 @@
+## Owner-only saved-contact beta — December 17, 2026
+
+**PASS in the tested current workflow:** Ashley/Alina/Ngoc details match saved records; all three open review tasks appear in My work. Three unsaved V2 introductions and Alina alternative pass identity/approved wording/signature/length checks with no action confirmations. Exact record/company/task/message/draft/control/Gmail hashes unchanged.
+
+One existing zero-viewport Ngoc tab could not open the panel; a fresh visible tab passed. Retained as a browser limitation, no application cause established. No new owner suitability decision, task completion, outreach or inactive conversation-aware activation. [Evidence and boundaries](evidence/2026-12-17-owner-only-beta/README.md). Module statuses/counts unchanged; local documentation only.
+
+---
+
 ## Actual cost/outcome review — December 17, 2026
 
 **Read-only checks PASS. Owner confirms no paid campaign has run yet.** Actual positive paid-campaign ROI is deferred until there is an approved applicable campaign, rather than a broken-module finding. Both cost ledgers and advertising mappings are empty. Website counts reconcile: 15 classified inquiries, five qualified by linked-deal rules, no completed calls/sent proposals/revenue. All 15 lack campaign tags; ROAS remains unknown.
