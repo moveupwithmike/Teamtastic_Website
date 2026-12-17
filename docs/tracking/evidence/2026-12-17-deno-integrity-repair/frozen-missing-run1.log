@@ -1,0 +1,5 @@
+error: unexpected argument '--cached-only' found
+
+  tip: to pass '--cached-only' as a value, use '-- --cached-only'
+
+Usage: deno cache --config <FILE> --lock [<FILE>] --frozen[=<BOOLEAN>] [file]...

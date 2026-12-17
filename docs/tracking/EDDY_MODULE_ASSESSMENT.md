@@ -1,3 +1,11 @@
+## Local Deno integrity repair — December 17, 2026
+
+**Affected Edge test phase PASS locally; unpublished.** Exact test-only npm `tslib@2.8.1` is integrity-pinned in a dedicated frozen test lock. Final cold and cached-only runs each pass **328 tests / 33 files**; wrong-checksum and missing-lock probes reject. Production function source/locks, root lock, Website dependencies, deployment guard and cron settings are unchanged.
+
+The historical CDN checksum difference is not reproducible now; its exact original cause remains unconfirmed. The failed remote job is not silently cleared. A future guarded PR still needs all required GitHub checks green and separate publication authorization. [Repair evidence](evidence/2026-12-17-deno-integrity-repair/README.md). All restrictions, seven deferrals and five production safety findings remain unchanged.
+
+---
+
 ## Local deployment guard — December 17, 2026
 
 **PASS for local preparation; unpublished.** The inactive candidate now sets `git.deploymentEnabled` to boolean `false`. All three cron entries are preserved exactly. Seventeen existing mocked cron checks pass, and the official schema constraints for all fields used by this configuration pass. The full vendor schema has an unrelated metadata inconsistency; this is retained as a validation limitation rather than reported as a full-schema PASS.

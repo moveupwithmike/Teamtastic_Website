@@ -1,0 +1,12 @@
+error: The lockfile is out of date. Run `deno install --frozen=false`, or rerun with `--frozen=false` to update it.
+changes:
+ 5 | -    "jsr:@std/internal@^1.0.12": "1.0.14"
+ 5 | +    "jsr:@std/internal@^1.0.12": "1.0.14",
+ 6 | +    "npm:tslib@2.8.1": "2.8.1"
+   | ...
+18 | -  "npm": {},
+19 | +  "npm": {
+20 | +    "tslib@2.8.1": {
+21 | +      "integrity": "sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w=="
+22 | +    }
+23 | +  },

@@ -1,0 +1,13 @@
+{
+  "recommendation": "PASS_LOCAL_TEST_DEPENDENCY_REPAIR",
+  "coldEdgeTests": 328,
+  "cachedOnlyEdgeTests": 328,
+  "testFiles": 33,
+  "canonicalTarballVerified": true,
+  "tamperedChecksumRejected": true,
+  "frozenMissingEntryRejected": true,
+  "historicalMismatchReproducedNow": false,
+  "historicalRootCause": "UNCONFIRMED",
+  "remoteCIReplayed": false,
+  "noPushMergeDeployActivation": true
+}

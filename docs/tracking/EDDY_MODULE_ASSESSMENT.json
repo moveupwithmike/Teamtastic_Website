@@ -12408,6 +12408,20 @@
       "schemaLimitation": "Full downloaded vendor schema meta-compilation blocked by unrelated unused trigger definitions; preserved and documented",
       "evidence": "docs/tracking/evidence/2026-12-17-local-deployment-guard/README.md",
       "nextStep": "Separate publication authorization; do not push an unguarded branch or merged head; no manual deployment or activation"
+    },
+    "deno_integrity_repair": {
+      "state": "PASS locally; unpublished; remote required check still needs fresh CI",
+      "finding": "Historical CI downloaded a different tslib CDN checksum; current cold original replay passes, exact original transport cause unconfirmed",
+      "repair": "Exact test-only npm tslib 2.8.1 pin with verified SHA-512, dedicated frozen test lock and explicit test config; production/root locks unchanged",
+      "freshTests": {
+        "cold": 328,
+        "cachedOnly": 328,
+        "testFiles": 33,
+        "badChecksumRejected": true,
+        "missingFrozenEntryRejected": true
+      },
+      "evidence": "docs/tracking/evidence/2026-12-17-deno-integrity-repair/README.md",
+      "nextStep": "Separate authorization for guarded PR publication; all three required GitHub checks must pass without bypass"
     }
   }
 }
