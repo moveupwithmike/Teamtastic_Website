@@ -1,0 +1,439 @@
+Check supabase/tests/advertising-safety-test.ts
+Check supabase/tests/apollo-workers-test.ts
+Check supabase/tests/approved-website-enrichment-test.ts
+Check supabase/tests/booking-reminders-test.ts
+Check supabase/tests/campaign-research-test.ts
+Check supabase/tests/contact-capture-journey-test.ts
+Check supabase/tests/email-certification-test.ts
+Check supabase/tests/email-test.ts
+Check supabase/tests/event-signals-test.ts
+Check supabase/tests/followup-drafting-test.ts
+Check supabase/tests/gmail-classification-injection-test.ts
+Check supabase/tests/gmail-classification-llm-failure-modes-test.ts
+Check supabase/tests/gmail-ingestion-integration-test.ts
+Check supabase/tests/google-ads-error-test.ts
+Check supabase/tests/google-ads-inventory-test.ts
+Check supabase/tests/google-ads-read-test.ts
+Check supabase/tests/lead-notifications-test.ts
+Check supabase/tests/manual-apollo-enrichment-test.ts
+Check supabase/tests/marketing-delivery-test.ts
+Check supabase/tests/marketing-entrypoints-test.ts
+Check supabase/tests/marketing-performance-sync-test.ts
+Check supabase/tests/marketing-report-receipts-test.ts
+Check supabase/tests/meta-advertising-safety-test.ts
+Check supabase/tests/news-provider-test.ts
+Check supabase/tests/news-warm-journey-test.ts
+Check supabase/tests/notify-new-lead-integration-test.ts
+Check supabase/tests/nurture-test.ts
+Check supabase/tests/outreach-history-gates-test.ts
+Check supabase/tests/outreach-test.ts
+Check supabase/tests/research-collectors-test.ts
+Check supabase/tests/runtime-test.ts
+Check supabase/tests/send-nurture-emails-integration-test.ts
+Check supabase/tests/voice-brief-test.ts
+Check supabase/tests/website-provider-access-test.ts
+running 18 tests from ./supabase/tests/advertising-safety-test.ts
+ad safety: auth ... ok (19ms)
+ad safety: off ... ok (348µs)
+ad safety: config_error ... ok (90µs)
+ad safety: global_off ... ok (20ms)
+ad safety: within ... ok (308µs)
+ad safety: cap ... ok (603µs)
+ad safety: tracking_error ... ok (475µs)
+ad safety: missing_metric ... ok (199µs)
+ad safety: invalid_json ... ok (161µs)
+ad safety: pause_denied ... ok (216µs)
+ad safety: unconfirmed_pause ... ok (175µs)
+ad safety: spend_save_error ... ok (130µs)
+ad safety: spend_save_throw ... ok (150µs)
+ad safety: pause_receipt_error ... ok (125µs)
+ad safety: invalid_id ... ok (151µs)
+ad safety: invalid_schedule ... ok (194µs)
+ad safety: meta_tracking_error ... ok (549µs)
+ad safety: meta_unconfirmed ... ok (223µs)
+running 31 tests from ./supabase/tests/apollo-workers-test.ts
+Apollo discovery: auth ... ok (12ms)
+Apollo discovery: off ... ok (364µs)
+Apollo discovery: normal ... ok (766µs)
+Apollo discovery: limit_one ... ok (575µs)
+Apollo discovery: busy ... ok (112µs)
+Apollo discovery: claim_error ... ok (125µs)
+Apollo discovery: http_error ... ok (481µs)
+Apollo discovery: timeout ... ok (203µs)
+Apollo discovery: malformed ... ok (182µs)
+Apollo discovery: receipt_error ... ok (177µs)
+Apollo discovery: finalize_error ... ok (198µs)
+Apollo discovery: recover_off ... ok (46µs)
+Apollo discovery: recovery_error ... ok (63µs)
+Apollo discovery: followon_error ... ok (162µs)
+Apollo enrichment: auth ... ok (127µs)
+Apollo enrichment: off ... ok (34µs)
+Apollo enrichment: normal ... ok (160µs)
+Apollo enrichment: limit_one ... ok (87µs)
+Apollo enrichment: busy ... ok (70µs)
+Apollo enrichment: claim_error ... ok (51µs)
+Apollo enrichment: http_error ... ok (153µs)
+Apollo enrichment: timeout ... ok (63µs)
+Apollo enrichment: malformed ... ok (67µs)
+Apollo enrichment: receipt_error ... ok (83µs)
+Apollo enrichment: finalize_error ... ok (55µs)
+Apollo enrichment: recover_off ... ok (26µs)
+Apollo enrichment: recovery_error ... ok (28µs)
+Apollo enrichment: followon_error ... ok (64µs)
+manual approved search: bounded ... ok (269µs)
+manual approved search: run_receipt_error ... ok (162µs)
+manual approved search: search_receipt_error ... ok (153µs)
+running 6 tests from ./supabase/tests/approved-website-enrichment-test.ts
+approved one-shot enrichment: auth ... ok (12ms)
+approved one-shot enrichment: wrong_contact ... ok (1ms)
+approved one-shot enrichment: claim_failure ... ok (140µs)
+approved one-shot enrichment: success ... ok (328µs)
+approved one-shot enrichment: uncertain ... ok (281µs)
+approved one-shot enrichment: save_failure ... ok (75µs)
+running 3 tests from ./supabase/tests/booking-reminders-test.ts
+booking reminder windows overlap a fifteen-minute cron cadence ... ok (162µs)
+24-hour reminder includes localized time and join link ... ok (443µs)
+one-hour reminder omits a missing join link ... ok (163µs)
+running 7 tests from ./supabase/tests/campaign-research-test.ts
+campaign research cannot start without owner approval and the exact active campaign ... ok (162µs)
+discovery uses the selected audience and the remaining lifetime candidate allowance ... ok (246µs)
+cold copy does not fabricate growth, remote status, prior interest, price or availability ... ok (100µs)
+campaign industry keywords reach discovery without changing the result cap ... ok (69µs)
+company exclusions match the intended domain and subdomains without suffix collisions ... ok (252µs)
+verified remote employers can be targeted by their exact domains ... ok (44µs)
+automatic search respects per-run limits including zero and fractional values ... ok (75µs)
+running 1 test from ./supabase/tests/contact-capture-journey-test.ts
+realistic search result maps into an enrichment receipt without invented contact details ... ok (13ms)
+running 6 tests from ./supabase/tests/email-certification-test.ts
+owner inbox certification rejects unauthenticated requests without sending ... ok (11ms)
+owner inbox certification cannot become an arbitrary mail relay ... ok (514µs)
+owner inbox certification refuses an unverified sender domain ... ok (128µs)
+reply evidence requires the expected monitored mailbox ... ok (411µs)
+certification provider acceptance records the receipt without claiming delivery ... ok (205µs)
+certification provider acceptance reports an unrecorded receipt ... ok (81µs)
+running 4 tests from ./supabase/tests/email-test.ts
+sendViaResend reserves, sends idempotently, and records success ... ok (3ms)
+sendViaResend never calls Resend when reservation is blocked ... ok (7ms)
+sendViaResend records provider failures ... ok (210µs)
+sendViaResend requires idempotency before reserving ... ok (43µs)
+running 1 test from ./supabase/tests/event-signals-test.ts
+event evidence requires a company headline match and never assumes purchasing intent ... ok (453µs)
+running 12 tests from ./supabase/tests/followup-drafting-test.ts
+follow-up drafting: draft ... ok (12ms)
+follow-up drafting: final_draft ... ok (196µs)
+follow-up drafting: step_error ... ok (280µs)
+follow-up drafting: missing_step ... ok (63µs)
+follow-up drafting: outstanding_error ... ok (67µs)
+follow-up drafting: suppression_error ... ok (55µs)
+follow-up drafting: reply_error ... ok (48µs)
+follow-up drafting: suppressed ... ok (48µs)
+follow-up drafting: replied ... ok (380µs)
+follow-up drafting: stop_error ... ok (75µs)
+follow-up drafting: draft_error ... ok (99µs)
+follow-up drafting: off ... ok (27µs)
+running 5 tests from ./supabase/tests/gmail-classification-injection-test.ts
+hostile inbound text always resolves to a known, closed-set label — never an injected/free-form one ... ok (2ms)
+classification result is always a plain data object — never contains callable/executable content ... ok (172µs)
+no hostile phrase classifies as an administrative/privileged label (none exist to select) ... ok (48µs)
+the LLM system prompt is a fixed template with no placeholder for interpolated email content ... ok (32µs)
+the model's output is structurally constrained to the closed enum via forced tool-use, not free text ... ok (58µs)
+running 11 tests from ./supabase/tests/gmail-classification-llm-failure-modes-test.ts
+classifyWithLLM throws when ANTHROPIC_API_KEY is not configured ... ok (328µs)
+classifyReply falls back to regex on a provider error (non-2xx response) ...
+------- post-test output -------
+gmail-reply LLM classification failed, falling back to regex: Error: Anthropic 429: rate limited
+----- post-test output end -----
+classifyReply falls back to regex on a provider error (non-2xx response) ... ok (11ms)
+classifyReply falls back to regex on a request timeout / network failure ...
+------- post-test output -------
+gmail-reply LLM classification failed, falling back to regex: AbortError: The signal has been aborted
+----- post-test output end -----
+classifyReply falls back to regex on a request timeout / network failure ... ok (410µs)
+classifyReply falls back to regex on malformed (non-JSON) response body ...
+------- post-test output -------
+gmail-reply LLM classification failed, falling back to regex: SyntaxError: Unexpected token 'o', "not json{{{" is not valid JSON
+----- post-test output end -----
+classifyReply falls back to regex on malformed (non-JSON) response body ... ok (584µs)
+classifyReply falls back to regex when the model returns an out-of-enum label ...
+------- post-test output -------
+gmail-reply LLM classification failed, falling back to regex: Error: Anthropic returned an unusable classification: {"classification":"closed_won","confidence":0.9,"reason":"hallucinated"}
+----- post-test output end -----
+classifyReply falls back to regex when the model returns an out-of-enum label ... ok (145µs)
+classifyReply falls back to regex when the model omits a numeric confidence ...
+------- post-test output -------
+gmail-reply LLM classification failed, falling back to regex: Error: Anthropic returned an unusable classification: {"classification":"interested","confidence":"high","reason":"vibes"}
+----- post-test output end -----
+classifyReply falls back to regex when the model omits a numeric confidence ... ok (124µs)
+classifyReply falls back to regex when confidence is out of the valid [0,1] range ...
+------- post-test output -------
+gmail-reply LLM classification failed, falling back to regex: Error: Anthropic returned an unusable classification: {"classification":"interested","confidence":1.5,"reason":"overconfident"}
+----- post-test output end -----
+classifyReply falls back to regex when confidence is out of the valid [0,1] range ... ok (71µs)
+classifyReply falls back to regex when no tool_use block is present at all ...
+------- post-test output -------
+gmail-reply LLM classification failed, falling back to regex: Error: Anthropic returned an unusable classification: undefined
+----- post-test output end -----
+classifyReply falls back to regex when no tool_use block is present at all ... ok (145µs)
+classifyReply never reaches the LLM for hard-stop content, regardless of llmEnabled ... ok (35µs)
+classifyReply skips the LLM entirely and uses regex directly when llmEnabled is false ... ok (36µs)
+classifyReply succeeds via LLM when the model returns a well-formed, in-enum response ... ok (61µs)
+running 32 tests from ./supabase/tests/gmail-ingestion-integration-test.ts
+Gmail identity, real parsing, opt-out classification, and duplicate receipt handling ... ok (14ms)
+Gmail persistence failure is visible and does not report a healthy checkpoint ... ok (934µs)
+quoted unsubscribe footers do not override the actual new reply ... ok (39µs)
+out-of-office replies still enter reply controls ... ok (251µs)
+Gmail pagination persists its cursor and completes before marking healthy ... ok (213µs)
+HTML Gmail quotes do not turn a new pricing reply into an opt-out ... ok (737µs)
+HTML Outlook quoted history keeps its line boundaries for reply extraction ... ok (399µs)
+a real opt-out below a quoted block is retained ... ok (141µs)
+nested plain reply wins over an earlier HTML alternative ... ok (316µs)
+text attachments are not mistaken for the customer reply ... ok (124µs)
+HTML numeric entities preserve a real opt-out and a non-ASCII name ... ok (556µs)
+forwarded email attachments do not override the new HTML reply ... ok (95µs)
+nested quote blocks and void tags do not swallow a new reply after the quote ... ok (142µs)
+unverified identity never creates or updates a pretend syncing mailbox ... ok (96µs)
+transient OAuth server errors recover within the same bounded poll ... ok (172µs)
+exhausted OAuth retries record a failure without inventing a mailbox ... ok (148µs)
+invalid refresh authorization is not retried and remains visible ... ok (81µs)
+configured identity mismatch never scans or marks a different mailbox healthy ... ok (255µs)
+verified sync-state persistence failure cannot report a completed poll ... ok (74µs)
+missing OAuth configuration is visible without writing a fictitious mailbox ... ok (41µs)
+a configured mailbox reports missing OAuth configuration on its own row ... ok (61µs)
+Google throttling is not retried immediately ... ok (61µs)
+disabled ingestion leaves provider and mailbox state untouched ... ok (41µs)
+unsigned requests cannot reach the database or provider ... ok (60µs)
+transient Gmail read errors recover with bounded retries: /profile ... ok (406µs)
+transient Gmail read errors recover with bounded retries: messages? ... ok (110µs)
+transient Gmail read errors recover with bounded retries: format=full ... ok (96µs)
+non-transient Gmail read rejection is not retried: 401 ... ok (123µs)
+non-transient Gmail read rejection is not retried: 403 ... ok (62µs)
+non-transient Gmail read rejection is not retried: 404 ... ok (69µs)
+non-transient Gmail read rejection is not retried: 429 ... ok (69µs)
+exhausted Gmail reads preserve failure and recover on a later poll without duplicates ... ok (175µs)
+running 3 tests from ./supabase/tests/google-ads-error-test.ts
+Ads diagnostics fail safely for malformed and oversized provider bodies ... ok (4ms)
+Ads diagnostics choose a deterministic allowlisted reason without raw metadata ... ok (297µs)
+Ads account diagnostics and inventory retain the same safe denial without retrying or mutating ... ok (788µs)
+running 4 tests from ./supabase/tests/google-ads-inventory-test.ts
+Google campaign inventory: success ... ok (10ms)
+Google campaign inventory: wrong_account ... ok (125µs)
+Google campaign inventory: provider_failure ... ok (927µs)
+Google campaign inventory: missing_setup ... ok (21µs)
+running 9 tests from ./supabase/tests/google-ads-read-test.ts
+Google Ads IDs accept normal display formatting and reject unrelated characters ... ok (260µs)
+Google Ads read access: missing_ads ... ok (9ms)
+Google Ads read access: scope_missing ... ok (125µs)
+Google Ads read access: scope_unknown ... ok (95µs)
+Google Ads read access: oauth_failure ... ok (207µs)
+Google Ads read access: selected_account ... ok (116µs)
+Google Ads read access: wrong_account ... ok (76µs)
+Google Ads read access: invalid_id ... ok (56µs)
+Google Ads read access: provider_failure ... ok (758µs)
+running 7 tests from ./supabase/tests/lead-notifications-test.ts
+production classification allows delivery ... ok (163µs)
+absent classification defaults to production delivery ... ok (26µs)
+test_qa classification suppresses delivery ... ok (16µs)
+certification classification suppresses delivery ... ok (17µs)
+unresolved classification fails closed ... ok (27µs)
+caller-supplied provenance flags cannot bypass or force classification ... ok (137µs)
+edge boundary agrees with database classification semantics ... ok (29µs)
+running 16 tests from ./supabase/tests/manual-apollo-enrichment-test.ts
+manual one-contact worker: auth ... ok (11ms)
+manual one-contact worker: bad_id ... ok (185µs)
+manual one-contact worker: no_key ... ok (106µs)
+manual one-contact worker: claim_error ... ok (138µs)
+manual one-contact worker: claim_denied ... ok (65µs)
+manual one-contact worker: success ... ok (508µs)
+manual one-contact worker: unmatched ... ok (132µs)
+manual one-contact worker: timeout ... ok (305µs)
+manual one-contact worker: http_error ... ok (120µs)
+manual one-contact worker: malformed ... ok (138µs)
+manual one-contact worker: wrong_identity ... ok (421µs)
+manual one-contact worker: extra_person ... ok (104µs)
+manual one-contact worker: receipt_error ... ok (81µs)
+manual one-contact worker: finalize_error ... ok (106µs)
+manual one-contact worker: hold_error ... ok (103µs)
+manual one-contact worker: parallel ... ok (84µs)
+running 12 tests from ./supabase/tests/marketing-delivery-test.ts
+marketing delivery: normal ... ok (281µs)
+marketing delivery: claim_error ... ok (25µs)
+marketing delivery: pending ... ok (19µs)
+marketing delivery: uncertain ... ok (18µs)
+marketing delivery: recorded ... ok (20µs)
+marketing delivery: accepted ... ok (15µs)
+marketing delivery: reservation_denied ... ok (25µs)
+marketing delivery: timeout ... ok (27µs)
+marketing delivery: throw ... ok (98µs)
+marketing delivery: receipt_error ... ok (26µs)
+marketing delivery: history_error ... ok (19µs)
+marketing recovery records accepted receipts without sending or reserving ... ok (76µs)
+running 7 tests from ./supabase/tests/marketing-entrypoints-test.ts
+marketing entrypoint passes only the request: discover-apollo-candidates ... ok (4ms)
+marketing entrypoint passes only the request: process-apollo-enrichment ... ok (7ms)
+marketing entrypoint passes only the request: collect-phase3-signals ... ok (382µs)
+marketing entrypoint passes only the request: collect-organic-opportunities ... ok (298µs)
+marketing entrypoint passes only the request: send-approved-outreach ... ok (323µs)
+marketing entrypoint passes only the request: draft-sequence-followups ... ok (158µs)
+marketing entrypoint passes only the request: send-nurture-emails ... ok (226µs)
+running 18 tests from ./supabase/tests/marketing-performance-sync-test.ts
+syncGoogleAnalytics returns null (not connected) when GOOGLE_ANALYTICS_PROPERTY_ID is unset ... ok (282µs)
+syncGoogleAnalytics returns shaped channel metrics on a well-formed response ... ok (11ms)
+syncGoogleAnalytics throws (never returns fabricated data) on a non-2xx report response ... ok (326µs)
+syncSearchConsole returns null when GOOGLE_SEARCH_CONSOLE_SITE_URL is unset ... ok (85µs)
+syncSearchConsole returns shaped query metrics on a well-formed response ... ok (207µs)
+syncSearchConsole throws on a non-2xx query response ... ok (159µs)
+syncGoogleAds skips missing customer and reports without a retired developer token ... ok (379µs)
+syncGoogleAds omits retired developer token, pins version and shapes campaign metrics ... ok (269µs)
+syncGoogleAds sends login-customer-id only when configured for an MCC-managed account ... ok (114µs)
+syncGoogleAds throws on a non-2xx search response ... ok (840µs)
+Google Ads reporting normalizes customer and manager display IDs ... ok (123µs)
+Google Ads reporting rejects malformed customer IDs before network access ... ok (210µs)
+syncMetaAds returns null when ad account id or access token is unset ... ok (61µs)
+syncMetaAds returns shaped campaign metrics on a well-formed response, using a plain GET (read-only) ... ok (210µs)
+syncMetaAds throws on a non-2xx insights response ... ok (119µs)
+getGoogleMarketingAccessToken throws when credentials are not fully configured ... ok (80µs)
+getGoogleMarketingAccessToken throws on a failed token exchange ... ok (72µs)
+Google Ads 403 retains only recognized provider reason codes, never raw details ... ok (599µs)
+running 5 tests from ./supabase/tests/marketing-report-receipts-test.ts
+report sync checks save receipts and isolates provider failures ... ok (12ms)
+unauthorized sync never constructs a database client or calls a provider ... ok (212µs)
+disabled sync never fetches reports and does not overwrite Search Console ... ok (112µs)
+dedicated Search Console snapshot cannot be overwritten by generic sync ... ok (205µs)
+safe Ads denial reason survives the failure receipt without becoming a successful report ... ok (269µs)
+running 11 tests from ./supabase/tests/meta-advertising-safety-test.ts
+Meta safety worker: within ... ok (13ms)
+Meta safety worker: cap ... ok (682µs)
+Meta safety worker: currency ... ok (284µs)
+Meta safety worker: timezone ... ok (119µs)
+Meta safety worker: owner ... ok (583µs)
+Meta safety worker: multiple ... ok (124µs)
+Meta safety worker: budget ... ok (110µs)
+Meta safety worker: expired ... ok (230µs)
+Meta safety worker: missing_spend ... ok (175µs)
+Meta safety worker: readback ... ok (316µs)
+Meta safety worker: receipt ... ok (171µs)
+running 15 tests from ./supabase/tests/news-provider-test.ts
+news Retry-After respects seconds, dates and safe fallback ... ok (229µs)
+news request: 429 ... ok (3ms)
+news request: persist_error ... ok (5ms)
+news request: reserve_error ... ok (34µs)
+news request: cooldown ... ok (45µs)
+news request: spacing ... ok (97µs)
+news request: articles ... ok (38µs)
+news request: invalid_receipt ... ok (25µs)
+news outage pauses subsequent requests: 408 ... ok (173µs)
+news outage pauses subsequent requests: 500 ... ok (80µs)
+news outage pauses subsequent requests: 502 ... ok (95µs)
+news outage pauses subsequent requests: 503 ... ok (74µs)
+news outage pauses subsequent requests: 504 ... ok (72µs)
+news outage pauses subsequent requests: network ... ok (67µs)
+news outage pauses subsequent requests: timeout ... ok (78µs)
+running 1 test from ./supabase/tests/news-warm-journey-test.ts
+successful news capture maps relevant company/event evidence and deduplicates syndicated stories ... ok (13ms)
+running 8 tests from ./supabase/tests/notify-new-lead-integration-test.ts
+new inquiry sends both notifications once even under concurrent retries ... ok (13ms)
+Game Show inquiry confirmation includes the requested date and headcount ... ok (780µs)
+CRM failure returns an error and sends nothing ... ok (390µs)
+classification lookup failure fails closed ... ok (121µs)
+newly linked non-production prospect suppresses first inquiry notifications ... ok (120µs)
+held customer confirmation stays held when internal alert retries ... ok (111µs)
+provider failures are recorded and reported as retryable errors ... ok (126µs)
+disabled sending remains pending without consuming attempts ... ok (157µs)
+running 3 tests from ./supabase/tests/nurture-test.ts
+nurture steps remain ordered and do not skip prerequisites ... ok (243µs)
+nurture email uses canonical recommendation data and escapes names ... ok (268µs)
+family nurture uses its own timing, copy, and reservation amount ... ok (125µs)
+running 6 tests from ./supabase/tests/outreach-history-gates-test.ts
+outreach history and send gates: auth ... ok (12ms)
+outreach history and send gates: off ... ok (200µs)
+outreach history and send gates: prospecting_disabled ... ok (81µs)
+outreach history and send gates: master_off ... ok (41µs)
+outreach history and send gates: recovery ... ok (75µs)
+outreach history and send gates: recovery_error ... ok (65µs)
+running 2 tests from ./supabase/tests/outreach-test.ts
+outreach sending window follows Eastern business hours ... ok (439µs)
+emailDomain normalizes valid domains and rejects malformed addresses ... ok (35µs)
+running 31 tests from ./supabase/tests/research-collectors-test.ts
+organic collector: auth ... ok (11ms)
+organic collector: off ... ok (223µs)
+organic collector: approval_off ... ok (55µs)
+organic collector: source_off ... ok (87µs)
+organic collector: source_missing ... ok (75µs)
+organic collector: fresh ... ok (1ms)
+organic collector: draft_error ... ok (667µs)
+organic collector: unconfirmed_draft ... ok (252µs)
+organic collector: recover_duplicate ... ok (175µs)
+organic collector: recovery_error ... ok (80µs)
+organic collector: zero_cap ... ok (48µs)
+organic collector: count_error ... ok (54µs)
+organic collector: oauth_429 ... ok (94µs)
+organic collector: search_429 ... ok (362µs)
+organic collector: run_receipt_error ... ok (181µs)
+news collector: auth ... ok (304µs)
+news collector: off ... ok (100µs)
+news collector: source_off ... ok (35µs)
+news collector: source_missing ... ok (65µs)
+news collector: article ... ok (481µs)
+news collector: 429 ... ok (683µs)
+news collector: provider_error ... ok (221µs)
+news collector: network_error ... ok (142µs)
+news collector: pause_save_error ... ok (188µs)
+news collector: held_cooldown ... ok (103µs)
+news collector: invalid_payload ... ok (261µs)
+news collector: run_receipt_error ... ok (343µs)
+news collector: company_receipt_error ... ok (133µs)
+news collector: company_receipt_missing ... ok (127µs)
+news collector: substring_company ... ok (103µs)
+news collector: nonword_company ... ok (151µs)
+running 11 tests from ./supabase/tests/runtime-test.ts
+authorizeWebhook rejects unsupported methods before reading secrets ... ok (11ms)
+authorizeWebhook rejects missing and incorrect credentials ... ok (450µs)
+authorizeWebhook accepts the configured credential ... ok (101µs)
+runtime error helpers preserve safe error information ... ok (174µs)
+new named Supabase secret keys take precedence over the legacy key ... ok (58µs)
+service authorization accepts a modern key on apikey ... ok (159µs)
+named website authority works without admitting the retired legacy key ... ok (275µs)
+service authorization accepts each modern key using either supported header ... ok (698µs)
+service authorization fails closed for malformed modern key configuration ... ok (174µs)
+service authorization supports a legacy-only installation ... ok (107µs)
+service authorization never admits empty or non-string key values ... ok (415µs)
+running 10 tests from ./supabase/tests/send-nurture-emails-integration-test.ts
+send-nurture-emails handles an authenticated due lead end to end ... ok (11ms)
+send-nurture-emails routes a family lead into the private-event sequence ... ok (228µs)
+nurture handler fails closed: nurture_disabled ... ok (136µs)
+nurture handler fails closed: replied ... ok (47µs)
+nurture handler fails closed: suppressed ... ok (69µs)
+nurture handler fails closed: stop_error ... ok (163µs)
+nurture handler fails closed: paid_error ... ok (75µs)
+nurture handler fails closed: delivery_history_error ... ok (55µs)
+nurture handler fails closed: receipt_error ... ok (90µs)
+nurture handler fails closed: finalize_error ... ok (353µs)
+running 11 tests from ./supabase/tests/voice-brief-test.ts
+reportDate returns a YYYY-MM-DD string ... ok (272µs)
+Eddie voice direction is expressive without changing the spoken report ... ok (88µs)
+Eddie voice direction treats blockers seriously ... ok (61µs)
+generateSummary returns the model's text on a well-formed response ... ok (10ms)
+generateSummary throws (never silently returns empty) on a non-2xx response ... ok (237µs)
+generateSummary throws on a request timeout / network failure ... ok (193µs)
+generateSummary throws when the response has no text content block ... ok (72µs)
+generateSummary throws when the response body is not valid JSON ... ok (92µs)
+generateSummary tells the model plainly when no marketing platforms are connected ... ok (67µs)
+generateSummary includes marketing snapshots in the prompt when present ... ok (75µs)
+generateSummary includes review-only morning social results ... ok (63µs)
+running 14 tests from ./supabase/tests/website-provider-access-test.ts
+Meta configured spend read is bounded and does not expose account or token ... ok (12ms)
+Website provider access: auth ... ok (356µs)
+Website provider access: stripe ... ok (76µs)
+Website provider access: apollo ... ok (509µs)
+Website provider access: reddit ... ok (172µs)
+Website provider access: missing ... ok (61µs)
+Website provider access: gmail ... ok (159µs)
+Website provider access: ai ... ok (492µs)
+Website provider access: failure ... ok (255µs)
+Website provider access: save_error ... ok (160µs)
+Meta probe uses the Website adapter version without a new configuration requirement ... ok (229µs)
+provider probe diagnoses restricted voice keys and permits only Meta read access ... ok (215µs)
+explicit Meta inventory route stays authenticated, bounded and read-only ... ok (277µs)
+news diagnostic reports temporary outage separately from rate limiting ... ok (769µs)
+
+ok | 341 passed | 0 failed (1s)

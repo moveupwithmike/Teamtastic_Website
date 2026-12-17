@@ -1,0 +1,41 @@
+[
+  {
+    "function": "ingest-gmail-replies",
+    "command": [
+      "deno",
+      "test",
+      "--no-run",
+      "--cached-only",
+      "--frozen",
+      "--node-modules-dir=none",
+      "index.ts"
+    ],
+    "exit_code": 0
+  },
+  {
+    "function": "sync-marketing-performance",
+    "command": [
+      "deno",
+      "test",
+      "--no-run",
+      "--cached-only",
+      "--frozen",
+      "--node-modules-dir=none",
+      "index.ts"
+    ],
+    "exit_code": 0
+  },
+  {
+    "function": "check-website-provider-access",
+    "command": [
+      "deno",
+      "test",
+      "--no-run",
+      "--cached-only",
+      "--frozen",
+      "--node-modules-dir=none",
+      "index.ts"
+    ],
+    "exit_code": 0
+  }
+]

@@ -1,3 +1,18 @@
+## Function-lock verification follow-up — December 17, 2026
+
+**Local PASS; unpublished. The previously blocked function-entrypoint check is now resolved.** Gmail ingestion, marketing reporting and the provider diagnostic function each pass with complete frozen locks. Existing dependency versions/checksums are preserved. Wrong-checksum and missing-entry probes correctly reject; all 341 Edge tests pass.
+
+| Area | Current position |
+|---|---|
+| Function dependency-lock gap | Fixed and verified locally; no runtime source or version change |
+| M19/M20 Google Ads reporting | Still partial: live saved 403 unresolved; safe diagnostics await publication and permitted read-only test |
+| M26 Gmail replies | Prior current polling evidence healthy; proposed retry improvement and lock repair unpublished |
+| M46 Historical Gmail incident | Still open; recovery note and linked task consequence await explicit owner decision |
+
+[Lock-repair evidence and verification](evidence/2026-12-17-reporting-function-lock-repair/README.md). Prior failed logs and maintenance warnings remain preserved. Previous 1,550 Website tests/types/lint/build are reused under unchanged source/dependency hashes, not rerun. Main, deployment guard and crons unchanged; no push, merge, deployment, provider activity or production-data/control/task change. All restrictions remain in place.
+
+---
+
 ## Reporting and Gmail scoped review — December 17, 2026
 
 **Local fixes tested; unpublished. Live Ads access remains unresolved.** PR #67 is merged into main with its deployment guard; older candidate/guard/Deno headings below retain their dated pre-merge scope. No new push, merge, deployment or activation occurred in this review.

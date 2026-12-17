@@ -1,0 +1,11 @@
+error: Integrity check failed for remote specifier. The source code is invalid, as it does not match the expected hash in the lock file.
+
+  Specifier: https://esm.sh/@supabase/supabase-js@2.106.1
+  Actual: 1b378cc89620ed0bf3e646b946b593e75d8e8ac0e43a4e07db6b71516ca757ec
+  Expected: 0000000000000000000000000000000000000000000000000000000000000000
+
+This could be caused by:
+  * the lock file may be corrupt
+  * the source itself may be corrupt
+
+Investigate the lockfile; delete it to regenerate the lockfile or --reload to reload the source code from the server.

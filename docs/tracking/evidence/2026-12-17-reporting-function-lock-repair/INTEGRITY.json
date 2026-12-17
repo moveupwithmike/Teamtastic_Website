@@ -1,0 +1,29 @@
+{
+  "base_commit": "457fc02e4da4d6ac52ad9ccb72a68ce31bc13d98",
+  "source_handlers_website_tests_migrations_manifests_ci_guard_unchanged": true,
+  "deployment_guard_disabled": true,
+  "cron_count": 3,
+  "crons": [
+    {
+      "path": "/api/cron/social-morning",
+      "schedule": "10 12,13 * * *"
+    },
+    {
+      "path": "/api/cron/autopilot",
+      "schedule": "10 11,12 * * *"
+    },
+    {
+      "path": "/api/cron/search-console",
+      "schedule": "0 12 * * *"
+    }
+  ],
+  "business_provider_calls": 0,
+  "production_database_calls": 0,
+  "send_schedule_or_task_changes": 0,
+  "locks": {
+    "supabase/functions/ingest-gmail-replies/deno.lock": "1789c34a5b993f4e481db48b6bfb00659807cb367fa623fe27d26d66ab8c6d2d",
+    "supabase/functions/sync-marketing-performance/deno.lock": "1789c34a5b993f4e481db48b6bfb00659807cb367fa623fe27d26d66ab8c6d2d",
+    "supabase/functions/check-website-provider-access/deno.lock": "a6408f2adb0cb42b98f6a3b301f9c380a0a868819c0bb6a80446972f4c7d7248"
+  },
+  "website_prior_1550_test_evidence_reused_not_rerun": true
+}

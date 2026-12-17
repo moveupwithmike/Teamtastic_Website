@@ -1,0 +1,9 @@
+{
+  "owned_temporary_directory": "/tmp/eddy-function-lock-repair.2hgXfe",
+  "removed": true,
+  "temporary_lock_variants_removed": true,
+  "original_logs_preserved_losslessly": true,
+  "shared_deno_cache_removed": false,
+  "production_or_database_fixture_created": false,
+  "canonical_locks_retained": true
+}
