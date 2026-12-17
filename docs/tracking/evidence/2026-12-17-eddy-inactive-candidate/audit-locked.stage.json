@@ -1,0 +1,23 @@
+{
+  "stage": "audit-locked",
+  "command": [
+    "node",
+    "/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js",
+    "audit",
+    "--json",
+    "--audit-level=high"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 0.91,
+  "resourcesBefore": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 42936 \nPages purgeable: 2 \nPages purged: 242234795 \n\nSwap I/O:\nSwapins: 797268320 \nSwapouts: 810581282 \n\nPage Q counts:\nPages active: 172209 \nPages inactive: 181128 \nPages speculative: 2594 \nPages throttled: 0 \nPages wired down: 219540 \n\nCompressor Stats:\nPages used by compressor: 392907 \nPages decompressed: 9507243224 \nPages compressed: 9756567231 \n\nFile I/O:\nPageins: 138240182 \nPageouts: 4046255 \n\nSystem-wide memory free percentage: 39%\n",
+    "swap": "vm.swapusage: total = 19456.00M  used = 18223.75M  free = 1232.25M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    37Gi    91%    3.4M  385M    1%   /System/Volumes/Data\n"
+  },
+  "resourcesAfter": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 28331 \nPages purgeable: 115 \nPages purged: 242234795 \n\nSwap I/O:\nSwapins: 797268439 \nSwapouts: 810581282 \n\nPage Q counts:\nPages active: 188832 \nPages inactive: 184200 \nPages speculative: 4114 \nPages throttled: 0 \nPages wired down: 219327 \n\nCompressor Stats:\nPages used by compressor: 386321 \nPages decompressed: 9507261666 \nPages compressed: 9756567231 \n\nFile I/O:\nPageins: 138240448 \nPageouts: 4046255 \n\nSystem-wide memory free percentage: 40%\n",
+    "swap": "vm.swapusage: total = 19456.00M  used = 18215.75M  free = 1240.25M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    37Gi    91%    3.4M  385M    1%   /System/Volumes/Data\n"
+  },
+  "environment": "Node24.24.0; no environment credential files copied; optional evidence-output flags unset; telemetry off"
+}

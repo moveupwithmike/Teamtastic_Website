@@ -1,0 +1,146 @@
+[
+  {
+    "path": "docs/tracking/evidence/2026-12-16-conversation-memory-phase3c-editorial-review/EDITORIAL_REVIEW_DATA.json",
+    "source_sha256": "455da55ad656b2cf3c803135a7ad828d31fa579f0abc369ee46259dc827f8484",
+    "candidate_sha256": "455da55ad656b2cf3c803135a7ad828d31fa579f0abc369ee46259dc827f8484",
+    "unchanged": true
+  },
+  {
+    "path": "src/lib/server/conversation-context/acceptance.test.js",
+    "source_sha256": "c5c02136d7aece98f51f535249c17612a0254f64a80d922d175ed377832a2480",
+    "candidate_sha256": "c5c02136d7aece98f51f535249c17612a0254f64a80d922d175ed377832a2480",
+    "unchanged": true
+  },
+  {
+    "path": "src/lib/server/conversation-context/scale.test.js",
+    "source_sha256": "337ded37e7f30c2011dc50cb6f54c12882e77c6fc046db1530b0c34e65bc3da8",
+    "candidate_sha256": "337ded37e7f30c2011dc50cb6f54c12882e77c6fc046db1530b0c34e65bc3da8",
+    "unchanged": true
+  },
+  {
+    "path": "src/lib/server/conversation-context/service.test.js",
+    "source_sha256": "85bdedd35efe60a6d8f3c0ea2b12c6b4a92e734b9955d1e02cd4af1e3f9188f9",
+    "candidate_sha256": "85bdedd35efe60a6d8f3c0ea2b12c6b4a92e734b9955d1e02cd4af1e3f9188f9",
+    "unchanged": true
+  },
+  {
+    "path": "src/lib/server/conversation-context/service.ts",
+    "source_sha256": "6511e917a2709e24784b5834e1f9d33277351d20f277e8827a0a8f45f8f1b1b5",
+    "candidate_sha256": "6511e917a2709e24784b5834e1f9d33277351d20f277e8827a0a8f45f8f1b1b5",
+    "unchanged": true
+  },
+  {
+    "path": "src/lib/server/conversation-context/snapshot.test.js",
+    "source_sha256": "98b3c5f13414b166e40b2779fa0adf6b5487040f58658375f6bbaba519de495c",
+    "candidate_sha256": "98b3c5f13414b166e40b2779fa0adf6b5487040f58658375f6bbaba519de495c",
+    "unchanged": true
+  },
+  {
+    "path": "src/lib/server/conversation-context/snapshot.ts",
+    "source_sha256": "d8d6223edfe306d3533260f9cfff4537e6d9a08d337f17baf6fff067d515bd0c",
+    "candidate_sha256": "d8d6223edfe306d3533260f9cfff4537e6d9a08d337f17baf6fff067d515bd0c",
+    "unchanged": true
+  },
+  {
+    "path": "src/lib/server/conversation-context/sources.test.js",
+    "source_sha256": "331a7a6e8bf9f88ebfa32ec44b17c337ebe002ff382bc3a030e685a2d27931a0",
+    "candidate_sha256": "331a7a6e8bf9f88ebfa32ec44b17c337ebe002ff382bc3a030e685a2d27931a0",
+    "unchanged": true
+  },
+  {
+    "path": "src/lib/server/conversation-context/sources.ts",
+    "source_sha256": "f01251fab8dc180c3efb627b2585fd4b4ccae783902912de252362967fd2ddc3",
+    "candidate_sha256": "f01251fab8dc180c3efb627b2585fd4b4ccae783902912de252362967fd2ddc3",
+    "unchanged": true
+  },
+  {
+    "path": "src/lib/server/conversation-context/types.ts",
+    "source_sha256": "de582e9d41caa04f39456512327681a1d2a1d6a116ddffcac3ee37abed36d87b",
+    "candidate_sha256": "de582e9d41caa04f39456512327681a1d2a1d6a116ddffcac3ee37abed36d87b",
+    "unchanged": true
+  },
+  {
+    "path": "src/lib/server/draft-policy/brand.ts",
+    "source_sha256": "18eb1f8bb5b0333348857d7696f7370af7155f60183bacf4379ba2bd1b11cd65",
+    "candidate_sha256": "18eb1f8bb5b0333348857d7696f7370af7155f60183bacf4379ba2bd1b11cd65",
+    "unchanged": true
+  },
+  {
+    "path": "src/lib/server/draft-policy/contracts.ts",
+    "source_sha256": "8b5ca506dbfdc0e2ad71ef258455422343a5ed41981b60db3eb609316d9a8a5c",
+    "candidate_sha256": "8b5ca506dbfdc0e2ad71ef258455422343a5ed41981b60db3eb609316d9a8a5c",
+    "unchanged": true
+  },
+  {
+    "path": "src/lib/server/draft-policy/policy.test.js",
+    "source_sha256": "8680f67c38bd00091935267dcde1453a525d98662368341e65d9ef8d089d66db",
+    "candidate_sha256": "8680f67c38bd00091935267dcde1453a525d98662368341e65d9ef8d089d66db",
+    "unchanged": true
+  },
+  {
+    "path": "src/lib/server/draft-policy/policy.ts",
+    "source_sha256": "3ce2404be3204f40cf017ad9ba75b54390bcd8cab95b6eabcb2390eca79a2974",
+    "candidate_sha256": "3ce2404be3204f40cf017ad9ba75b54390bcd8cab95b6eabcb2390eca79a2974",
+    "unchanged": true
+  },
+  {
+    "path": "src/lib/server/draft-policy/reply-length.test.js",
+    "source_sha256": "457fec8e33329f7d3a67c7bcb3c746e87f067adedf2a07916ef65301b29196a2",
+    "candidate_sha256": "457fec8e33329f7d3a67c7bcb3c746e87f067adedf2a07916ef65301b29196a2",
+    "unchanged": true
+  },
+  {
+    "path": "src/lib/server/draft-preview/approved-3c-copy.json",
+    "source_sha256": "9c86943f9e8a78a1a141aa301800d7f00c448c48d6af88f35c5771cf4cb2589c",
+    "candidate_sha256": "9c86943f9e8a78a1a141aa301800d7f00c448c48d6af88f35c5771cf4cb2589c",
+    "unchanged": true
+  },
+  {
+    "path": "src/lib/server/draft-preview/conversation-preview.test.js",
+    "source_sha256": "7e1111399a6d411c30a4613f62939713c89bda7ab1667d09b95ab80a896535f2",
+    "candidate_sha256": "7e1111399a6d411c30a4613f62939713c89bda7ab1667d09b95ab80a896535f2",
+    "unchanged": true
+  },
+  {
+    "path": "src/lib/server/draft-preview/conversation-preview.ts",
+    "source_sha256": "a02c0ab2cbe889ae9f05c58e0ef743b9b03242ebbc061c58058c218e7544e37f",
+    "candidate_sha256": "a02c0ab2cbe889ae9f05c58e0ef743b9b03242ebbc061c58058c218e7544e37f",
+    "unchanged": true
+  },
+  {
+    "path": "src/lib/server/draft-preview/service.test.js",
+    "source_sha256": "06c0c63dc345ecec4a6cdf4c7cdd5b4d70d112e3da8d8cad49ca75ab2a5c3dd0",
+    "candidate_sha256": "181a85274a015624eaaa4bea916d084a19b5a5fb75bf4de26ffce9d0e00310ab",
+    "unchanged": false
+  },
+  {
+    "path": "src/lib/server/draft-preview/service.ts",
+    "source_sha256": "140a1c1b39185731ad0c90450e524db1926b13fbb48e6320a3bd15907c04c26d",
+    "candidate_sha256": "454920167322d627ef2ee305f1b8f84574339891237f8347ecc26dc6a2d40029",
+    "unchanged": false
+  },
+  {
+    "path": "src/test/conversation-context-fixtures.js",
+    "source_sha256": "50176f604f24cdaca39dd97aea5a93258ea5a712a5182d2e9553c57bc986fa63",
+    "candidate_sha256": "50176f604f24cdaca39dd97aea5a93258ea5a712a5182d2e9553c57bc986fa63",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/conversation-preview-fixtures.js",
+    "source_sha256": "1cd3589d5ff6e245d491c98c86137e7e1fce39f96aa9cff527c952d7c7db81ce",
+    "candidate_sha256": "1cd3589d5ff6e245d491c98c86137e7e1fce39f96aa9cff527c952d7c7db81ce",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/draft-policy-fixtures.js",
+    "source_sha256": "bf7a6fe8ac67b47ca2b93e35d5288159e2cccb69cdbf824a9864ec1ac8aa7c69",
+    "candidate_sha256": "bf7a6fe8ac67b47ca2b93e35d5288159e2cccb69cdbf824a9864ec1ac8aa7c69",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/draft-preview-fixtures.js",
+    "source_sha256": "97b11e557c29b2be9e287b969e737c2d4255c5fd9e1e20415614479262c14e60",
+    "candidate_sha256": "a07094d4793782cf6fb74119036c6a8edade99164a992421de7f33ca1654b884",
+    "unchanged": false
+  }
+]

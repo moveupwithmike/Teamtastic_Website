@@ -1,0 +1,63 @@
+{
+  "version": "3c-owner-editorial-v1",
+  "referenceOnly": true,
+  "signature": "Michael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+  "items": [
+    {
+      "id": "F2-A",
+      "subjectId": "S1",
+      "subject": "A little friendly competition for {company}",
+      "body": "Hi {first_name},\n\nPicture the colleague who says they're only here for fun, then suddenly takes the scoreboard very seriously.\n\nThere's a place for the organizer in that picture, too. A professional Teamtastic game show host guides the experience, so if you're the person organizing it, you can join in rather than run every round yourself.\n\nThere may still be planning decisions to make, but hosting the entertainment doesn't have to sit on your shoulders. It gives you a chance to share the laughter with everyone else.\n\nIs there a future occasion at {company} where that could fit?",
+      "referenceHash": "0a910f20b53529ecae65aa3111f3152ef642f485a7aee45a4fdb179a51774168"
+    },
+    {
+      "id": "F2-B",
+      "subjectId": "S2",
+      "subject": "An idea for playing on the same team",
+      "body": "Hi {first_name},\n\nSometimes the fun starts when everyone brings a different idea.\n\nPicture colleagues comparing approaches, sharing a laugh and working through a challenge together. A collaborative activity can create room for different perspectives and a shared sense of participation.\n\nFor a future get-together at {company}, that's a direction to explore alongside the friendly competition I mentioned. A professional Teamtastic game show host would guide the experience, with the format and scope agreed for the event.\n\nWould your team prefer working through a challenge together or a little trivia rivalry?",
+      "referenceHash": "92137cfff91fb1ea5d44593d677ac6c0336c7f3645af66d979baac7e2d853e75"
+    },
+    {
+      "id": "F3-A",
+      "subjectId": "S3",
+      "subject": "A little something to keep in mind",
+      "body": "Hi {first_name},\n\nScoreboards get cleared. A shared laugh is still a pretty good reason to bring people together.\n\nIf a future celebration or chance to reconnect comes up at {company}, keep Teamtastic in mind as one possible way to bring a little playfulness into the day.\n\nNo reply needed. You're welcome to get in touch whenever you'd like to explore an idea for your team.\n\nAll the best to you and the team!",
+      "referenceHash": "b55d9d97c62a475e8e5f8fa303ea7371622cc36d462e8cb6831fe66dcd39e058"
+    },
+    {
+      "id": "F3-B",
+      "subjectId": "S4",
+      "subject": "When your team is ready to play",
+      "body": "Hi {first_name},\n\nA team get-together can be a chance to step out of work mode and see familiar colleagues in a different light.\n\nWhenever {company} has a reason to celebrate or reconnect, Teamtastic is an option to keep in mind for a shared experience with a little personality.\n\nNo reply needed. I'll leave the idea with you, and you're welcome to explore it whenever it feels useful.\n\nHere's to finding more reasons to play together!",
+      "referenceHash": "eae25a4408ef0304bf9d1700f6678c6109d7f2651643f087f7aff887d21c8c19"
+    },
+    {
+      "id": "R-INTEREST-A",
+      "subjectId": "S5",
+      "subject": "Talking about a possible team event",
+      "body": "Hi {first_name},\n\nI'd love to hear what you have in mind for {company}.\n\nThe helpful starting points are a rough headcount, a preferred date or date range, and whether everyone would be joining online.\n\nWhat times and time zone would work for a short conversation?",
+      "referenceHash": "5ab844e9ab29437f80d33fd4bb79d2303fa2fd9e4261fa6fde0ae70fc65de159"
+    },
+    {
+      "id": "R-INTEREST-B",
+      "subjectId": "S6",
+      "subject": "Ideas for your team get-together",
+      "body": "Hi {first_name},\n\nFor {headcount} colleagues joining from {locations}, two directions to explore are a hosted trivia-style experience or a collaborative challenge.\n\nTrivia offers a little friendly rivalry; a shared challenge puts the focus on working through something together. We'd need to agree the format and scope before recommending a specific event.\n\nWhich direction sounds more like what you have in mind?",
+      "referenceHash": "4a347f7ab44eb94cc4197607d9d34b2eeb2453ac1e7cde3f8d3026ddbc0ca619"
+    },
+    {
+      "id": "R-PRICE",
+      "subjectId": "S7",
+      "subject": "Pricing for a possible team event",
+      "body": "Hi {first_name},\n\nThanks for sharing the headcount and the date you're considering!\n\nFor {headcount} people joining online, we can put together a personalized quote that outlines the experience, pricing, and what's included.\n\nWe'd also need to confirm availability for {event_date}, before making any commitments.\n\nWhat time and time zone are you considering? And is there anything you'd like us to customize for your team?",
+      "referenceHash": "a4c86af8719596cbcdb11b983f2794842e9c9f2d498cdd19414ac26c4b663ba5"
+    },
+    {
+      "id": "R-CUSTOM",
+      "subjectId": "S8",
+      "subject": "Personalizing a possible Teamtastic event",
+      "body": "Hi {first_name},\n\nWe can explore company trivia, branded visuals and custom awards. The options included would be confirmed in your event quote.\n\nI'm the founder of Teamtastic, but I'm not confirmed as your event host. My availability would need separate confirmation; otherwise, we'd discuss a professional Teamtastic game show host.\n\nWhich personalization idea matters most to your team?",
+      "referenceHash": "2edfa0260191e30b551d2ca7ecb503cf941e130fcbb8bee01c4760c5cb4ece13"
+    }
+  ]
+}

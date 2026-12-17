@@ -1,0 +1,23 @@
+{
+  "stage": "types-strict-final",
+  "command": [
+    "node",
+    "node_modules/typescript/bin/tsc",
+    "--project",
+    "tsconfig.strict.json",
+    "--noEmit"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 0.87,
+  "resourcesBefore": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 30594 \nPages purgeable: 2 \nPages purged: 241896853 \n\nSwap I/O:\nSwapins: 797029250 \nSwapouts: 810335525 \n\nPage Q counts:\nPages active: 155941 \nPages inactive: 146909 \nPages speculative: 8492 \nPages throttled: 0 \nPages wired down: 219399 \n\nCompressor Stats:\nPages used by compressor: 449942 \nPages decompressed: 9497440665 \nPages compressed: 9746338105 \n\nFile I/O:\nPageins: 138099182 \nPageouts: 4043393 \n\nSystem-wide memory free percentage: 33%\n",
+    "swap": "vm.swapusage: total = 19456.00M  used = 18256.12M  free = 1199.88M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   365Gi    38Gi    91%    3.3M  397M    1%   /System/Volumes/Data\n"
+  },
+  "resourcesAfter": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 27539 \nPages purgeable: 2 \nPages purged: 241900152 \n\nSwap I/O:\nSwapins: 797030409 \nSwapouts: 810335525 \n\nPage Q counts:\nPages active: 169609 \nPages inactive: 162135 \nPages speculative: 6974 \nPages throttled: 0 \nPages wired down: 203175 \n\nCompressor Stats:\nPages used by compressor: 441771 \nPages decompressed: 9497459300 \nPages compressed: 9746342075 \n\nFile I/O:\nPageins: 138099422 \nPageouts: 4043395 \n\nSystem-wide memory free percentage: 36%\n",
+    "swap": "vm.swapusage: total = 19456.00M  used = 18240.12M  free = 1215.88M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   365Gi    38Gi    91%    3.3M  397M    1%   /System/Volumes/Data\n"
+  },
+  "environment": "Node24.24.0; no environment credential files copied; optional evidence-output flags unset; telemetry off"
+}

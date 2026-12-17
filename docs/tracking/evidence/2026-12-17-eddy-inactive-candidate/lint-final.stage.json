@@ -1,0 +1,21 @@
+{
+  "stage": "lint-final",
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "."
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 9.52,
+  "resourcesBefore": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 21135 \nPages purgeable: 2 \nPages purged: 241900152 \n\nSwap I/O:\nSwapins: 797030449 \nSwapouts: 810335525 \n\nPage Q counts:\nPages active: 174593 \nPages inactive: 166782 \nPages speculative: 6984 \nPages throttled: 0 \nPages wired down: 203195 \n\nCompressor Stats:\nPages used by compressor: 439009 \nPages decompressed: 9497468917 \nPages compressed: 9746342075 \n\nFile I/O:\nPageins: 138099443 \nPageouts: 4043395 \n\nSystem-wide memory free percentage: 36%\n",
+    "swap": "vm.swapusage: total = 19456.00M  used = 18240.12M  free = 1215.88M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   365Gi    38Gi    91%    3.3M  397M    1%   /System/Volumes/Data\n"
+  },
+  "resourcesAfter": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 63691 \nPages purgeable: 2 \nPages purged: 241919331 \n\nSwap I/O:\nSwapins: 797043156 \nSwapouts: 810356645 \n\nPage Q counts:\nPages active: 131016 \nPages inactive: 148225 \nPages speculative: 2117 \nPages throttled: 0 \nPages wired down: 208226 \n\nCompressor Stats:\nPages used by compressor: 458042 \nPages decompressed: 9498100530 \nPages compressed: 9747061796 \n\nFile I/O:\nPageins: 138103801 \nPageouts: 4043599 \n\nSystem-wide memory free percentage: 34%\n",
+    "swap": "vm.swapusage: total = 19456.00M  used = 18386.12M  free = 1069.88M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   365Gi    38Gi    91%    3.3M  397M    1%   /System/Volumes/Data\n"
+  },
+  "environment": "Node24.24.0; no environment credential files copied; optional evidence-output flags unset; telemetry off"
+}

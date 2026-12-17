@@ -1,0 +1,24 @@
+{
+  "stage": "website",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "--maxWorkers=2",
+    "--reporter=json",
+    "--outputFile=docs/tracking/evidence/2026-12-17-eddy-inactive-candidate/website.json"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 18.93,
+  "resourcesBefore": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 2741 \nPages purgeable: 0 \nPages purged: 241578214 \n\nSwap I/O:\nSwapins: 796856355 \nSwapouts: 810135061 \n\nPage Q counts:\nPages active: 178423 \nPages inactive: 174161 \nPages speculative: 3352 \nPages throttled: 0 \nPages wired down: 220588 \n\nCompressor Stats:\nPages used by compressor: 431758 \nPages decompressed: 9487769886 \nPages compressed: 9736294119 \n\nFile I/O:\nPageins: 137955564 \nPageouts: 4042009 \n\nSystem-wide memory free percentage: 35%\n",
+    "swap": "vm.swapusage: total = 18432.00M  used = 17824.88M  free = 607.12M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    39Gi    91%    3.3M  404M    1%   /System/Volumes/Data\n"
+  },
+  "resourcesAfter": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 30912 \nPages purgeable: 148 \nPages purged: 241617463 \n\nSwap I/O:\nSwapins: 796860294 \nSwapouts: 810148461 \n\nPage Q counts:\nPages active: 147595 \nPages inactive: 145066 \nPages speculative: 6087 \nPages throttled: 0 \nPages wired down: 223477 \n\nCompressor Stats:\nPages used by compressor: 457938 \nPages decompressed: 9488603209 \nPages compressed: 9737222301 \n\nFile I/O:\nPageins: 137981777 \nPageouts: 4042122 \n\nSystem-wide memory free percentage: 32%\n",
+    "swap": "vm.swapusage: total = 18432.00M  used = 17978.25M  free = 453.75M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    39Gi    91%    3.3M  404M    1%   /System/Volumes/Data\n"
+  },
+  "environment": "Node24.24.0; no environment credential files copied; optional evidence-output flags unset; telemetry off"
+}

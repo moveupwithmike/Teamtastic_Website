@@ -1,0 +1,120 @@
+{
+  "baseline": "9644207d685f21fada1e3c12a132cae4ed945a36",
+  "productionFilesScanned": 287,
+  "newPassiveModules": [
+    "src/lib/server/conversation-context/service.ts",
+    "src/lib/server/conversation-context/snapshot.ts",
+    "src/lib/server/conversation-context/sources.ts",
+    "src/lib/server/conversation-context/types.ts",
+    "src/lib/server/draft-policy/brand.ts",
+    "src/lib/server/draft-policy/contracts.ts",
+    "src/lib/server/draft-policy/policy.ts",
+    "src/lib/server/draft-preview/conversation-preview.ts",
+    "src/lib/server/draft-preview/service.ts"
+  ],
+  "existingToNewEdges": [],
+  "newModuleUnresolvedLocalImports": [],
+  "allLocalImports": [
+    {
+      "from": "src/lib/server/conversation-context/service.ts",
+      "to": "src/lib/server/conversation-context/snapshot.ts",
+      "type": "static"
+    },
+    {
+      "from": "src/lib/server/conversation-context/service.ts",
+      "to": "src/lib/server/conversation-context/snapshot.ts",
+      "type": "type"
+    },
+    {
+      "from": "src/lib/server/conversation-context/service.ts",
+      "to": "src/lib/server/conversation-context/types.ts",
+      "type": "static"
+    },
+    {
+      "from": "src/lib/server/conversation-context/service.ts",
+      "to": "src/lib/server/conversation-context/types.ts",
+      "type": "type"
+    },
+    {
+      "from": "src/lib/server/conversation-context/snapshot.ts",
+      "to": "src/lib/server/conversation-context/sources.ts",
+      "type": "static"
+    },
+    {
+      "from": "src/lib/server/conversation-context/snapshot.ts",
+      "to": "src/lib/server/conversation-context/types.ts",
+      "type": "type"
+    },
+    {
+      "from": "src/lib/server/conversation-context/sources.ts",
+      "to": "src/lib/server/conversation-context/types.ts",
+      "type": "type"
+    },
+    {
+      "from": "src/lib/server/conversation-context/types.ts",
+      "to": "src/lib/server/conversation-context/snapshot.ts",
+      "type": "type"
+    },
+    {
+      "from": "src/lib/server/draft-policy/brand.ts",
+      "to": "src/lib/server/draft-policy/contracts.ts",
+      "type": "type"
+    },
+    {
+      "from": "src/lib/server/draft-policy/contracts.ts",
+      "to": "src/lib/server/conversation-context/types.ts",
+      "type": "type"
+    },
+    {
+      "from": "src/lib/server/draft-policy/policy.ts",
+      "to": "src/lib/server/draft-policy/brand.ts",
+      "type": "static"
+    },
+    {
+      "from": "src/lib/server/draft-policy/policy.ts",
+      "to": "src/lib/server/draft-policy/contracts.ts",
+      "type": "static"
+    },
+    {
+      "from": "src/lib/server/draft-policy/policy.ts",
+      "to": "src/lib/server/draft-policy/contracts.ts",
+      "type": "type"
+    },
+    {
+      "from": "src/lib/server/draft-policy/policy.ts",
+      "to": "src/lib/server/conversation-context/types.ts",
+      "type": "type"
+    },
+    {
+      "from": "src/lib/server/draft-preview/conversation-preview.ts",
+      "to": "src/lib/server/draft-policy/policy.ts",
+      "type": "static"
+    },
+    {
+      "from": "src/lib/server/draft-preview/conversation-preview.ts",
+      "to": "src/lib/server/draft-policy/contracts.ts",
+      "type": "type"
+    },
+    {
+      "from": "src/lib/server/draft-preview/conversation-preview.ts",
+      "to": "src/lib/server/draft-preview/approved-3c-copy.json",
+      "type": "static"
+    },
+    {
+      "from": "src/lib/server/draft-preview/service.ts",
+      "to": "src/lib/server/draft-policy/policy.ts",
+      "type": "static"
+    },
+    {
+      "from": "src/lib/server/draft-preview/service.ts",
+      "to": "src/lib/server/draft-policy/contracts.ts",
+      "type": "type"
+    },
+    {
+      "from": "src/lib/server/draft-preview/service.ts",
+      "to": "src/lib/server/office/first-contact-preview.js",
+      "type": "static"
+    }
+  ],
+  "passed": true
+}

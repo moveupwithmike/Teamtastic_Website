@@ -1,0 +1,18 @@
+{
+  "groups": {
+    "unchanged_main_tests": {
+      "files": 133,
+      "tests": 1215,
+      "passed": 1215
+    },
+    "new_passive_library_tests": {
+      "files": 9,
+      "tests": 335,
+      "passed": 335
+    }
+  },
+  "previewFocusedTests": 150,
+  "countsOverlap": true,
+  "databaseTestsRun": false,
+  "reason": "No candidate database functions, migrations or hosted adapter. Earlier isolated database results remain historical and are not counted as candidate verification."
+}

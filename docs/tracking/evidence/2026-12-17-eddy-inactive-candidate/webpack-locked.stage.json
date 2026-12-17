@@ -1,0 +1,24 @@
+{
+  "stage": "webpack-locked",
+  "command": [
+    "env",
+    "NODE_OPTIONS=--max-old-space-size=4096",
+    "node",
+    "node_modules/next/dist/bin/next",
+    "build",
+    "--webpack"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 44.52,
+  "resourcesBefore": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 52451 \nPages purgeable: 10 \nPages purged: 242162125 \n\nSwap I/O:\nSwapins: 797246620 \nSwapouts: 810530314 \n\nPage Q counts:\nPages active: 129319 \nPages inactive: 146121 \nPages speculative: 4564 \nPages throttled: 0 \nPages wired down: 218744 \n\nCompressor Stats:\nPages used by compressor: 460085 \nPages decompressed: 9505022220 \nPages compressed: 9754255201 \n\nFile I/O:\nPageins: 138211239 \nPageouts: 4045787 \n\nSystem-wide memory free percentage: 32%\n",
+    "swap": "vm.swapusage: total = 18432.00M  used = 17747.38M  free = 684.62M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    38Gi    91%    3.4M  396M    1%   /System/Volumes/Data\n"
+  },
+  "resourcesAfter": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 46547 \nPages purgeable: 2 \nPages purged: 242234795 \n\nSwap I/O:\nSwapins: 797268280 \nSwapouts: 810581282 \n\nPage Q counts:\nPages active: 167307 \nPages inactive: 181133 \nPages speculative: 2453 \nPages throttled: 0 \nPages wired down: 219537 \n\nCompressor Stats:\nPages used by compressor: 394786 \nPages decompressed: 9507238461 \nPages compressed: 9756567231 \n\nFile I/O:\nPageins: 138240078 \nPageouts: 4046255 \n\nSystem-wide memory free percentage: 39%\n",
+    "swap": "vm.swapusage: total = 19456.00M  used = 18223.75M  free = 1232.25M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    37Gi    91%    3.4M  385M    1%   /System/Volumes/Data\n"
+  },
+  "environment": "Node24.24.0; no environment credential files copied; optional evidence-output flags unset; telemetry off"
+}

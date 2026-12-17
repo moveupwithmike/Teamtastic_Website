@@ -1,0 +1,4034 @@
+{
+  "recommendation": "PASS_LOCAL_INACTIVE_ONLY",
+  "baseline": "9644207d685f21fada1e3c12a132cae4ed945a36",
+  "requiredStages": [
+    "npm-ci",
+    "website-locked",
+    "types-locked",
+    "types-strict-locked",
+    "types-passive-strict-locked",
+    "lint-locked",
+    "webpack-locked",
+    "audit-locked"
+  ],
+  "protectedExistingFiles": 802,
+  "changedExistingRuntimeOrTestPaths": [],
+  "protectedFiles": [
+    {
+      "path": ".github/dependabot.yml",
+      "baseline_sha256": "2c14fcee5bacd2787c316ee9572a5909b39203fa28e01bf5180a86fc0348c1ef",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "baseline_sha256": "46d8283e70dbafd28dc02d46f69f98c5cab4d55f6091543cf7754386526078f5",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/dependency-audit.yml",
+      "baseline_sha256": "9ab41540716a87422623a2576139aa09905cd0f86ba15a6a2293c7210e831f98",
+      "unchanged": true
+    },
+    {
+      "path": "AGENTS.md",
+      "baseline_sha256": "063098f6cb31bb44c6f8fbea25b3876de7ee1e5f7d00a50dbab506f6415eb7f0",
+      "unchanged": true
+    },
+    {
+      "path": "eslint.config.mjs",
+      "baseline_sha256": "dfebf3e3b4311dee919c440891e6f77e2c54d52f20bc64642e07dfb962692724",
+      "unchanged": true
+    },
+    {
+      "path": "next.config.mjs",
+      "baseline_sha256": "1755fff88d528110de5dc3089a461c6a62c5dbb358f31026224649c0c3868f77",
+      "unchanged": true
+    },
+    {
+      "path": "package-lock.json",
+      "baseline_sha256": "7215336d8021e34e9c57ce17601a9305a5115da0eec2a5df51dabd626d8dd9a7",
+      "unchanged": true
+    },
+    {
+      "path": "package.json",
+      "baseline_sha256": "2d2288db7ee08f65d77d79361c788fcb5f26d03849d8fd6dd59de83177ac0bd4",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/get-google-calendar-token.mjs",
+      "baseline_sha256": "012ffa47514d29217dd2ad867df63048a4e8a662c25b0d1b5199b9b37e55332d",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/verify-booking-credentials.mjs",
+      "baseline_sha256": "42809b257f04af61d5c40a20d5bdbe66953788bc5d4cfa501cb34a556df56b35",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/about/page.js",
+      "baseline_sha256": "0fabe2bdde7023971da6fd7c837249ae74c85f9c798959fe4932b4c2d45ede6c",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/about/page.test.jsx",
+      "baseline_sha256": "38121d9cb019cea1749187a97e64f7fe8f9787b6d93994f44ec195845f0e3866",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/activities/page.js",
+      "baseline_sha256": "48803adce3d47056fe8535053390839df15a9f3ced9ec01f9c88e424bc0364f2",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/bookings/availability-access/route.js",
+      "baseline_sha256": "d651a3e3af0ed46cf94c23f4f2d5ce1348f86d79264e1678282f85b1dff76416",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/bookings/availability-access/route.test.js",
+      "baseline_sha256": "d99f6286f31a8e8274f5a27105e86c9e61c0aaaa604d839b1e6d989a9261fa85",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/bookings/availability/route.js",
+      "baseline_sha256": "bc63692aa42c55722bcd707dab5ebf1ce47cf9c261df69d7985cad6e79f26b0d",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/bookings/availability/route.test.js",
+      "baseline_sha256": "fb4a2fe26ae2e21a282e3b6017781fc250f0a591c06863cdd6cb20508cba9a1b",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/bookings/cancel/route.js",
+      "baseline_sha256": "cc71cd089108fe82cb38abdfc6b552fe6919528de6a1ce021f79c675cb2c7498",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/bookings/cancel/route.test.js",
+      "baseline_sha256": "c452499fef0b1b7af617fdd5685754f84618451dd0f64bb7f207d2767d0b6d20",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/bookings/config/route.js",
+      "baseline_sha256": "78bcdbfaf63f3a85be548778aeecec3f8a17902ffacbf9219bf41cc1eaaf90d2",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/bookings/config/route.test.js",
+      "baseline_sha256": "d69b3d47976e5919c1f323ff540470cf10ab7a38eaef524be7ea4c31ea0c0b61",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/bookings/confirm/route.js",
+      "baseline_sha256": "61c165e5a0a055880681ad11dc62a3ab79e506626bf2465e1e487f63aedf89f7",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/bookings/confirm/route.test.js",
+      "baseline_sha256": "4ee72bc6f603787ca6982499d6347ee713ce981ddb6e8e6db410a08fa6db2cef",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/bookings/reschedule/route.js",
+      "baseline_sha256": "d380f307cfc208b7db5c52054a3cc0e71d9507ead94318043fac976f34f0f900",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/bookings/reschedule/route.test.js",
+      "baseline_sha256": "d160704aa168dcf884a5a12222441c9511ef063ad2bdd16b2dc953e81c09b02f",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/cron/autopilot/route.js",
+      "baseline_sha256": "452cf4b48aa3c51a2ab5232c2fb51bcdf61318bffff31ba70d1a4052ac4f09b3",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/cron/autopilot/route.test.js",
+      "baseline_sha256": "0921dbfc202afa7eecd5ec2a1a620f67f071fe58c97ca57c2213346f97bd7b77",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/cron/search-console/route.js",
+      "baseline_sha256": "92119470bac718872b740977f113c175fc2815a5bfef9c472228c9d8384f1d9a",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/cron/search-console/route.test.js",
+      "baseline_sha256": "691bbe13c0d40e474d02aead19696c02be53b73887ff71d1190481063fbc0d6a",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/cron/social-morning/route.js",
+      "baseline_sha256": "0bc1e5d232a209fed346dbb4bf5b39a46192ef8b06092a42be5f1dd531fe5b71",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/cron/social-morning/route.test.js",
+      "baseline_sha256": "1591787aec7d32f359ffdaeb6ad2357f58236e6259a0033195feb4291292ea2f",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/funnel-events/route.js",
+      "baseline_sha256": "b4e7b46807ff78b60c69083cc2fd260412109e89e288bafc656731f98a184cc5",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/funnel-events/route.test.js",
+      "baseline_sha256": "0e036cd7b8b7707bf8065467a05635ffb8b5494c6a21198e403bf0d26b32dec9",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/intake-verification/route.js",
+      "baseline_sha256": "f0ef55c74b1127bd9e31636835fc756651eea437bb816505b191491878ef4e4d",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/intake-verification/route.test.js",
+      "baseline_sha256": "f8a80d07eeb4c37a7eb66d3b3378146493445d1d3e9d411e8b65e7b0987ace8f",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/leads/route.js",
+      "baseline_sha256": "83c5ec59c9bc0c23671cab77a26c94e0cdcedee015641a91fbfaa459ab64bae9",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/leads/route.test.js",
+      "baseline_sha256": "8f7861bc1daafb58ebee825a1e807fb3186b8c104d5f79ddd4a7bc1834a0d05d",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/marketing-intake/route.js",
+      "baseline_sha256": "68a13e066bfead75515c12cb684c83bc92151626534e737b7d263d6af22cf484",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/marketing-intake/route.test.js",
+      "baseline_sha256": "1f91552895de8c0e59f69fd4b3df6249a37911c88ebb0c239baccdc5ca44282f",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/office/eddie/realtime/route.js",
+      "baseline_sha256": "6640735c4cd0554a0ac51df2887b657d9718bdfcb0d06c0981f2ac9f32561931",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/office/eddie/realtime/route.test.js",
+      "baseline_sha256": "c68676ac2ff6f94779837ebafe5a90f87993b474ab7d3cc5032a5b798971c359",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/office/eddie/route.js",
+      "baseline_sha256": "d36156d240d3b2dc49c32ac12c32e9f1a43e82c5a24df73ae81b032a1702e04b",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/office/eddie/route.test.js",
+      "baseline_sha256": "903f7ca6c74fd302c8aacf34e9c778f33b2ff4b5c4103b300dcf35e6dafb1ed9",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/office/eddie/speech/route.js",
+      "baseline_sha256": "763eb51a3e13195e4785f3d27038e498a1d379b9b5ac630e21798fd0004548b9",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/office/eddie/speech/route.test.js",
+      "baseline_sha256": "7b59e4486e1af4cd0266c015dd3570ef4519b116401756349eb428bb996e8a6f",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/resend/webhook/route.js",
+      "baseline_sha256": "2a79099de5b3b1a4ab6f4d6fcedeb7220a710b4c59da6d841154dc62aec80b46",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/resend/webhook/route.test.js",
+      "baseline_sha256": "1ab3ff29df7504db26f8640d9ad4105c7f51f43009b4673ce15dcf1deb18e90d",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/stripe/checkout-status/route.js",
+      "baseline_sha256": "ef12f65fef3248ca437127ab3bc643b27b2f17bbd9541af3977dc2aa19c8c795",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/stripe/checkout-status/route.test.js",
+      "baseline_sha256": "dc5a4d056daddb584b77d2814d6bf54b4c7600092afa26825f1da9e84b87dc79",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/stripe/checkout/route.js",
+      "baseline_sha256": "b28928c1ce5ed79941309f62350d41ed17976ef38f8cb10ae44256d9b5e1803e",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/stripe/checkout/route.test.js",
+      "baseline_sha256": "f43d3b257abc611630e4a088da8589885eb3db6962a2b7659e4ee9debe31e98e",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/stripe/proposal-checkout/route.js",
+      "baseline_sha256": "e5d82dfaa70b22f74b0749352f017194e19784561f6b9716c58ee7f90ec3af28",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/stripe/proposal-checkout/route.test.js",
+      "baseline_sha256": "1f2f54034bc477f922e1c73c6efbceabc86f238ee89f4cb11705b4f20ad7a3d2",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/stripe/webhook/route.js",
+      "baseline_sha256": "10f317ca3bd6fddf726c01847c24a663a71ac96f8720fbe53b432f69ebb88f94",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/stripe/webhook/route.test.js",
+      "baseline_sha256": "beb66311f330ddf7695e914bb569150ab2355e6487ad6b78dbedc23ec2c44a52",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/api/stripe/webhook/signature.test.js",
+      "baseline_sha256": "8758c1db55af62cdf25b7d3f4a2fb3cf6724b01680ad55d58a580e68d85d8c32",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/auth/callback/route.js",
+      "baseline_sha256": "2463134c7066b2261c64cb7aa8788beeb1064ce30250bc69e8718a64df3b3b97",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/blog/best-virtual-holiday-party-companies/page.js",
+      "baseline_sha256": "d599faf220c9afab708a8f768bee997f10473ef337d515ba61fc542f759cbcb1",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/blog/best-virtual-team-building-companies/page.js",
+      "baseline_sha256": "940023f80f726e54f3bd59f86ef7d3fe2fd7693beb6c2f72b6477c2126b0e50f",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/blog/corporate-game-show-activities/page.js",
+      "baseline_sha256": "91740e43891b42132754c75fe4e1ea4d7a8d01ba69c01b32f04ac07ee3ecc541",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/blog/corporate-game-show-ideas-for-work/page.js",
+      "baseline_sha256": "03573f5fd79c54f3c607fc6ba90d921b4a85ff829fbd7155253e4d9abd9227d8",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/blog/employee-engagement-activities-remote-teams/page.js",
+      "baseline_sha256": "f23f55743913ccf83997435d0aae32694c597fdfbbe2fc530a483f48cd6d7bfd",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/blog/holiday-team-building-activities-for-remote-teams/page.js",
+      "baseline_sha256": "f5a3a3cab91bc12a8d4fcf1ceeabeb73212b1a8bff1444affa1bdcf058660f76",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/blog/how-to-plan-a-remote-office-holiday-party/page.js",
+      "baseline_sha256": "eacef9640bede019317dc7359d2b85f4c7d14afb8ceee8967ac46421d4afd3e2",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/blog/page.js",
+      "baseline_sha256": "f8e2a1aeb7144825a66bd0d10c55da298224504ac99fa5681e6fb44f1c282164",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/blog/remote-team-engagement-tips/page.js",
+      "baseline_sha256": "a7e6c932a105d35ada975d7c67927d34e8e47b8b80cd2b9bb1e283ac0a154e0a",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/blog/team-building-for-remote-engineering-teams/page.js",
+      "baseline_sha256": "8527130b9cd287fbb3557692acc75d0b1a8074e4ea00cd0c5c9766d3c724afea",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/blog/virtual-christmas-party-ideas-for-work/page.js",
+      "baseline_sha256": "350dda9147370a90a5d7d40945e46eb6adf41336c2256b2f055530c0a8be5ae3",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/blog/virtual-holiday-party-games/page.js",
+      "baseline_sha256": "79c5b640177f8130b2a752cbf7e76797c1c0721317de1effcb057c4c34d0cd7f",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/blog/virtual-holiday-party-ideas-for-large-teams/page.js",
+      "baseline_sha256": "5c13ab801c49c13ece74dbc3fff683d72a2db5203ba945c154cb30d0cf3e1fe5",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/blog/virtual-holiday-party-packages/page.js",
+      "baseline_sha256": "719900ad32a3f6eecd11075a1e23567e752b9f750f609748882b207546093a12",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/blog/virtual-icebreaker-games/page.js",
+      "baseline_sha256": "45bd94bed53121fded2a4bb5f5c88f572c9fbf11389011a83c764538a4251a17",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/blog/virtual-team-building-ideas/page.js",
+      "baseline_sha256": "0998c69f4579ba597b24c5ab379cc96c118501e165669dfc6ecd1b14ea7a8781",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/blog/virtual-trivia-for-work/page.js",
+      "baseline_sha256": "09e6ce78411571aee2bd733b7e02bcaba77728ddc0cefc3931dfef7945e8106d",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/blog/zoom-team-building-games/page.js",
+      "baseline_sha256": "39f014d72aa0cc763ff54df1f65c503c89524790d374496a02cad40a3aebc6f8",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/book/manage/[token]/page.js",
+      "baseline_sha256": "90e12507441ed2c4c6a0c10f5e747c7b53facf23f380053ff5d3b3763887b9b7",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/book/page.js",
+      "baseline_sha256": "a8f2568062b071be94dbe620a9be26f4fff9bbd49c4c6a679936d1b6cde7277d",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/cancellation-policy/page.js",
+      "baseline_sha256": "59b6f6c5721ebfc56b911b06c70782a175416efb93fec63c76cbf0336fd11256",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/family-trivia-starter/layout.js",
+      "baseline_sha256": "3933754ac205fc6df840259861285d8244c939bc7920bae73d371fe85c0bb0a8",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/family-trivia-starter/page.js",
+      "baseline_sha256": "1ce1e92479b676eaaec3b70664bf0b316fe247494dc48e8f9309d827ef3659cc",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/game-show/page.js",
+      "baseline_sha256": "b77f7a602547c1655bb76ca4b3ed09b5f925c97f50304a15e6e5fe70575994cd",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/games/[slug]/page.js",
+      "baseline_sha256": "b03300634d6011b402eff040f368c2ec5a4c9b322cf64f8b03818335a6bb266a",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/games/page.js",
+      "baseline_sha256": "b7dbb1d9322c370ce4495c30b95c4b3fe37d2783b78935c9435f1f433cb0ffa5",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/globals.css",
+      "baseline_sha256": "b485eaf1bae93e32ed2abd202a84198690af47b1760e1ed7e1921256f6e2ae23",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/how-to-plan-a-virtual-family-reunion/layout.js",
+      "baseline_sha256": "10b253cd456c0e2edf5f04d5d8660d8a4030e4d8203b30059ad954fd95167a21",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/how-to-plan-a-virtual-family-reunion/page.js",
+      "baseline_sha256": "e1dd8a46f88d6dabf6d9c8f640f2cf5797305d3ee57bea7031b670be5d969b90",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/icon.svg",
+      "baseline_sha256": "9889b9975644aa3d50313a7a83398ba83d44ebeeb4c55e0719ea0df040d959b7",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/layout.js",
+      "baseline_sha256": "ce37b42a1d84351cc989297343264d6c35f98007b3004703e2720f0ee08cd69a",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/long-distance-family-game-night/layout.js",
+      "baseline_sha256": "541940bf4827d06a332547b12f598ed7e9f2e4d89ce1305fdc4bf10ea328ddb7",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/long-distance-family-game-night/page.js",
+      "baseline_sha256": "fffe635bbe28232c3d4fd7a65b2729832f70e2206f2c56f9a84c91244d7e8e59",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/multigenerational-family-games/layout.js",
+      "baseline_sha256": "f2e2d6a90378b13e1cd51ba18da7afc602113fcdc668d205a04297d63bf620c1",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/multigenerational-family-games/page.js",
+      "baseline_sha256": "009ec31a113c59a5a6125efdd41f8a48dfaeda2e006586d183e5dde9b7ab2018",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/activation/page.js",
+      "baseline_sha256": "f75e60a847255e0f977a828fb87645f2db12a5043a6627632de3fed0580a61d1",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/activity/page.js",
+      "baseline_sha256": "aef03cfbaf8ca57e3c9372665523a040cd5ed521e17d64bdc09bf194acc0cd5b",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/appointments/page.js",
+      "baseline_sha256": "dcef3066a2b7fc6345ccafb2cc4843724d09fd7ea37798807d69bd54c5fa77bc",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/audience/page.js",
+      "baseline_sha256": "379cf71d80ddeaedd308ce089d20c812cc4db98e5b0cc31c927af0ab5af020dc",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/brand-setup.test.jsx",
+      "baseline_sha256": "84e490713406b3a93acb0e2548c8c7dbcf162ac2cc8bb7b13192008c8e05a88d",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/campaigns/actions.js",
+      "baseline_sha256": "cb8461fe46f91416d234cc49cbe00a547471979da3743b496ddfce9d9bbf686d",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/campaigns/actions.test.js",
+      "baseline_sha256": "03b1c55acb2c3ae047142a68c7085db02c789a282bdd50113b5c1edb35a24af8",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/campaigns/campaign-button.jsx",
+      "baseline_sha256": "6848f5ad8713d34ce77eb9a1d616345a419ad2de9ce719083c46d25af52225c3",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/campaigns/outreach-evidence.jsx",
+      "baseline_sha256": "34c7fb0f3dd69688241e4fd14598111359da2a7b117adc225d2c8560f673949f",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/campaigns/page.js",
+      "baseline_sha256": "4e66d3d94f127054e16929945ad6d5cb56ead8d3d02888cba66199585c180ecd",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/campaigns/page.test.jsx",
+      "baseline_sha256": "cad366a99bdbdd6ab26ab0d61f1dc3f0b16400727d20b1aa2d349fdfea39da33",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/campaigns/sales-actions.js",
+      "baseline_sha256": "5824d97084d97be29c83b506f66ce7dbccba8ae3ac676bbd1fa87e0accf05c0b",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/campaigns/sales-actions.test.js",
+      "baseline_sha256": "7f4248ebb6929998c4df7f8f75392c1b9ae85141babe382131164f98f53ce923",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/campaigns/sales-roi.jsx",
+      "baseline_sha256": "8140132021c63cfc0306693f7ab2bb6d8e8e0ce12ef136da42f314e7e5377941",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/campaigns/sales-workspace.jsx",
+      "baseline_sha256": "6b8b6e602ae3cdb4381d033623b5b516d1ab452704632229714d50cc30468fb7",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/campaigns/sales-workspace.test.jsx",
+      "baseline_sha256": "a2703cf7a844280f819f0c1bf82dbd4aea2cdd169b84cfbf4da263c9b031241c",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/capacity/page.js",
+      "baseline_sha256": "87448dbb02c2ede1b4726ec42783bd7d13f629fde8c72ed550233749521a5bdf",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/certification/game-show/actions.js",
+      "baseline_sha256": "4b4cad484cf56815bc8e4200be71dd01cba00ac3301618201e2ca4ab4b0eae14",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/certification/game-show/actions.test.js",
+      "baseline_sha256": "de7550c1eaddac524c812a7b8c7924e57e3a18ce5e3a1b2e4fbc0c6ec4ff41c6",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/certification/game-show/page.js",
+      "baseline_sha256": "c0efe641d6d648b672558f8ab42f662d3d4985ef0f67e18597b2ded1df7b1f64",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/certification/page.js",
+      "baseline_sha256": "838c8da52090a2f0bd23ba91dbb5d06300807c533d58d2da6245047c0b71b1ba",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/command-center/command-center-controls.jsx",
+      "baseline_sha256": "ac21610bc551ded3f95afb5c764f3044baae7fc78dc7d8aa41cf86cc8e818aa9",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/command-center/page.js",
+      "baseline_sha256": "04c4d398649aab8042ffa4cb5b616deeb06af2a80626b03192ebbb65966b9e58",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/deliverability/page.js",
+      "baseline_sha256": "5881f5166ee1f03fc96b7b2c368c7c4549d38e70cf4cc37a04d4a84d4842e777",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/distribution/page.js",
+      "baseline_sha256": "fba8bb427da0616e2fed728bbd4ca5cf7b4f5725b21809d6efe7c0e0040265af",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/distribution/page.test.jsx",
+      "baseline_sha256": "e5ab1dcb88835a29020b7c9417c2e1820435c76fe69743e436ef99b8ebc5d682",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/distribution/render-video-recorder.jsx",
+      "baseline_sha256": "c7e407a6dacfb6865370cb657dc93d75fa231797f1caca7fe68d7914af189023",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/distribution/social-media-field.js",
+      "baseline_sha256": "d4dc28a9153cfbdcf58c1eedfb71cc60e1002f22ee08bc49c1dd68f0d7f1ac42",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/eddie-widget.jsx",
+      "baseline_sha256": "12861c7a8ef5136b2b8f085ea78edc5eb3309b50db1dfcd15b85b36a0be9ed2e",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/eddie-widget.test.jsx",
+      "baseline_sha256": "52dbd06af026a933df8187c609007f3dda776d534d6832a363efafd8550e770f",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/final-certification/actions.js",
+      "baseline_sha256": "d19b92f160df8bf32d4212bb55864d01ababf0c52cfd763b875a742ca5882f90",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/final-certification/page.js",
+      "baseline_sha256": "558bebeb065bf275c2144b4dceddefdbde96628c19ed39879e1366064a5a9436",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/growth/page.js",
+      "baseline_sha256": "a0e7b82d557354cf1f37fa2e5f57c5f5247dc01d5d0a7053e8ec709536511189",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/health/page.js",
+      "baseline_sha256": "634b595ded14f63bc2c65a0b6515523c6ba6e709c5d5009cd097bf0e3fa85a50",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/health/page.test.jsx",
+      "baseline_sha256": "dfb32fb8eba5333c2b30fda7bcfe201a99c649d9f9e02ee9d3a01d6131d80f25",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/incidents/page.js",
+      "baseline_sha256": "75db41ae96db815f29870451fdb4bcbe17b9fc8fa0e3acbd259b405d192d30a0",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/launch/page.js",
+      "baseline_sha256": "3bd3c57001bda7889404ddd22e071f1516e9176e3c967a587c8687ad23ec840d",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/layout.js",
+      "baseline_sha256": "0ac08b629af8df4eaedec74d4346b8af95b8c2abff337e3f0c8e8559c2549d91",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/morning-brief/eddie-chat-errors.test.jsx",
+      "baseline_sha256": "e66e422cd4c10499a6977f5e9ed7de16543c48cdc17e3e86fc6309f9d5136489",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/morning-brief/eddie-chat.jsx",
+      "baseline_sha256": "f28bff0a74bf2cecbf623c02a7641e27cc562f9f8544db091a2574af6b3c28a0",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/morning-brief/eddie-chat.module.css",
+      "baseline_sha256": "a477fe02b80e168e2eb872d4eb5e0d06c6cfe865f0332629db04c112b66eaade",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/morning-brief/page.js",
+      "baseline_sha256": "a8c5e2a7e44e2500c9b3023275b229c53a7f81068ac7ddfa59bf2ca1e89acce6",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/morning-brief/page.test.jsx",
+      "baseline_sha256": "faa2d82f4c2a2448a874ac0e3a71558a4befd9f797e88b5b957f3090a01b0d60",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/office-navigation.jsx",
+      "baseline_sha256": "beff8a29e2eca66efd3d20d5bc9f7df63fe620dbcf953de3193bea244a7c691c",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/organic/page.js",
+      "baseline_sha256": "4ecfe759dac3287c875834f7ded5749cb0d7ff082447d1eea048491403f93240",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/page.js",
+      "baseline_sha256": "dd2b589cb6da7f35232a47a483f35b60e77f951d26c0aebfc13075d4e29298c9",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/page.test.jsx",
+      "baseline_sha256": "0d4fde8ef999a1746e7617266d938384b2e5eab9be288836ca6a37baccff161c",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/prospects/[id]/ask-eddie-actions.jsx",
+      "baseline_sha256": "3c82490b5ae583bdd147e1e1dbc6ce93397f425dae3c73a7fd2b76ebcf1a20b0",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/prospects/[id]/ask-eddie-actions.test.jsx",
+      "baseline_sha256": "a4f3f8cfe8ef75741a39d967955bec0a2e3c63317f4cf988a82cc3cfcea8ade9",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/prospects/[id]/page.js",
+      "baseline_sha256": "a2635ac085db0aadef52954cf49ffb5e4a7cb9bd83806742c184848ec046dc97",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/prospects/[id]/page.test.jsx",
+      "baseline_sha256": "4281c96e4a51a82d45ecd784d478aad557ac46e2fea9143943c8256a53e4cc3e",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/prospects/page.js",
+      "baseline_sha256": "70e77cac7d6421c645cdce95717e25d03e86a6bedd0c42036e356aba29e755e5",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/respond/page.js",
+      "baseline_sha256": "5fccbb32aa40a98d421e514570b3fa41b33ad2a4b458777d47cd16019bbcc155",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/respond/page.test.jsx",
+      "baseline_sha256": "367328cff84643b3328c6f34c3413519f345581bc5f3af6877a5594d915d7890",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/roadmap/page.js",
+      "baseline_sha256": "5d70eb054034f5594a8f0567a2fd9495f2da8a7b59efb511db77671bf1442d93",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/roi/page.js",
+      "baseline_sha256": "8e50ee4dde67df23713503eedc394f9e2a7bf0cbf3ba97a1c31a6c91aaf137b4",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/scoring/page.js",
+      "baseline_sha256": "94fbefa35f3e2d033b5a4309d662daf89be3d0e256dd0086f173d7796f9a5393",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/search/actions.js",
+      "baseline_sha256": "5ad82ad1fe86ffd97611ab8678d25d801f714a32c40d438fc64f06db24677ab3",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/search/actions.test.js",
+      "baseline_sha256": "08b69872a2b22c876b0e6fed3a8c19d91cd9e9d6bc569f7d20dc875c1ed7b97a",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/search/page.js",
+      "baseline_sha256": "30586a9cd9f143276839362fbbe955b6ae741e02c18790e0ca1ac53e0c017682",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/settings/page.js",
+      "baseline_sha256": "df8d1e315ea4822131980a8a41b9d1d49bcf10b4614160fb6d26631a4288c4e9",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/sla/page.js",
+      "baseline_sha256": "91af4c64fc91167b3f7db7d76dfb6bbfc34d3cd4d0da1e76ba90f879ac3d4327",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/social-accounts/page.js",
+      "baseline_sha256": "cad4fd8e61806d5e5d66761f352277cf00fcd845a90b9f38c99fc545041c4608",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/voice/page.js",
+      "baseline_sha256": "ec3945ff77109b7636f4ba4684c028b3a1361c0170722d4b26fc32807fb5381c",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/warm-signals/page.js",
+      "baseline_sha256": "d668751a7d20e9ea142e046b6a6540ccb5b9b2fa03c76fc78cc3f3d73c436b0a",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/(private)/warm-signals/page.test.jsx",
+      "baseline_sha256": "b8c026b4273441dc25f5ec3e028353a9afc9f253d47d5bdd61d9d9bc33b20383",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/actions.js",
+      "baseline_sha256": "f036cc180fabc9ad65138fc61541b710e8ed6332a095060291a5a354903b7c89",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/layout.js",
+      "baseline_sha256": "ff3bcad2196d2af258f93f7ab9c2086b16272822cc64fda843524a093b542c88",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/login/page.js",
+      "baseline_sha256": "083172803c0874e0a311f261f5a30c445978ae632e1a1bcec55430b5a93789f8",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/office/office-ui.js",
+      "baseline_sha256": "64855a0806eac4058cd2d55084db22dca6c949cbd191ad18bed573f0291df64c",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/page.js",
+      "baseline_sha256": "097a81245d9a0b253f50f818f5b82a67204fac4c696e3d2b006f40f58d3a420d",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/page.test.jsx",
+      "baseline_sha256": "c0e2cdc761ff73254ba674876ffb8aca3c68d0263aef220bbbedeb63809cf73a",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/payment/return/page.js",
+      "baseline_sha256": "29c8ad5099e7f7a5afa1db541398c4fce9ae1cdfc6f875ac85f8995af4ab0505",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/policy-pages.test.js",
+      "baseline_sha256": "e800c10c8b4e1abda5938dc33e93a1cc60ee4636df85f827b289a9e76d5ad933",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/pricing/page.js",
+      "baseline_sha256": "9974ebc9297a8216137952429b1d31dfe214de090fd424b90a3c1eb2b0f6e3c9",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/privacy/page.js",
+      "baseline_sha256": "2a8725f498fa291ba2c391696c1c0bfd3049e42a130d75c0d48cdcc30a4b6688",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/resources/event-planning-guide/layout.js",
+      "baseline_sha256": "58d43e7a6bcf55f97915db579a37c3bde69c350ac30be29f8a1473f5d4ac48ed",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/resources/event-planning-guide/page.js",
+      "baseline_sha256": "4dd16eea6181830eeb7eba3544c10e4e1dceb5d6a475130df91eb0c3c67bb361",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/resources/faq/page.js",
+      "baseline_sha256": "23914ca3633b716032c131b2c2d14654573439e82251d740392d0e3d2c9dc669",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/resources/how-it-works/page.js",
+      "baseline_sha256": "cf2832a12efbfde984d770847b3a49b4fdb12c7a1621849c9b3c18df4e14dbe6",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/resources/page.js",
+      "baseline_sha256": "6d68f6c12125e3746ecbe12c08c8ecfe3b12eea193d8a0a47d059e716044f0eb",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/robots.js",
+      "baseline_sha256": "9e0030e340dcfb6ad224ef457128b28f5ab9cfb88ce025e88f79401d90c921ff",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/sitemap.js",
+      "baseline_sha256": "6ce03684c78d4757e4b7bd1235a1d9dd1edde23576ab991ded411020f1c62036",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/sitemap.test.js",
+      "baseline_sha256": "c8951d3d67c248376b0cac34bde4375b4bcdb9ebc20141518f72ef8a219c9a2d",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/structured-data.test.js",
+      "baseline_sha256": "35ce50c7d0524256efeb28be9d9a5e4ea3a057116fec431bc181880e2ff121c9",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/team-experiences/page.js",
+      "baseline_sha256": "6a2b319afe30687a09fd1aff80286bb628549f084133a124064837dc494c42cc",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/terms/page.js",
+      "baseline_sha256": "2fd4e5c36286859b42f00b57dc4679477073d495c79b425434456f3f07ec0edc",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/themes/[slug]/page.js",
+      "baseline_sha256": "a869606d8c18eea11c84984bf98d7afbbade81c2e9af0a98e7dc436750d5e439",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/themes/page.js",
+      "baseline_sha256": "22cd53866442570dfbc1e93de7cb67d0a7f2572a99079af3181faa5f9daac578",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/use-cases/[slug]/page.js",
+      "baseline_sha256": "8e3642b4931530e2985a8a7e1376cf72f06e53e04ba3d1250181affc57a6e907",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/virtual-anniversary-party/layout.js",
+      "baseline_sha256": "bf73cea8ef858a299465a2d56ddc310b126d1accd55baff869ddc4705e381b81",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/virtual-anniversary-party/page.js",
+      "baseline_sha256": "fdb4d2e09741cb4d648583793ca6bbe38a50b8d78ac6a180ec44329b25de1f82",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/virtual-birthday-game-show/layout.js",
+      "baseline_sha256": "4d068cba1579acd4cc398a42fbb8828688409af31a29389d4e5f4aa0e2fe4ad4",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/virtual-birthday-game-show/page.js",
+      "baseline_sha256": "fd710635fd45857eea5044c8bf53b6c7dd81b799f393eda21fd8f7255884b8ba",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/virtual-family-game-night/layout.js",
+      "baseline_sha256": "a6b38aa3dc77bfcae752eec62783c2755bf9a3f06ffcab4d090766a2163eb106",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/virtual-family-game-night/page.js",
+      "baseline_sha256": "01d4199f8dcb313ff5fd7ff53a781377da6a2971b893d3f3800eabf0018b1009",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/virtual-family-reunion-game-show/layout.js",
+      "baseline_sha256": "460ac04155c9b8c9dce436a8203ee78b0d3cc40ef51e3a23f826bf60fd9a3b13",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/virtual-family-reunion-game-show/page.js",
+      "baseline_sha256": "04e81962cc46ab7ebad4481945a47d4c06d0312db1b350c288756a972ef7604f",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/virtual-graduation-party/layout.js",
+      "baseline_sha256": "d77c4970293a78f5bce555de2ea1f3f8d1df5e9b70d4cdb8f282ba469baa9eca",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/virtual-graduation-party/page.js",
+      "baseline_sha256": "3b608a0493374a20bf762297636dfaa445599fc5996d43cf7fd04497361820dd",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/virtual-holiday-party-for-large-groups/page.js",
+      "baseline_sha256": "4a649d1b44db89eba1c0ba0e2697e18a6b65f6b0cdac10a877d7e020e6a8d724",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/virtual-holiday-party/page.js",
+      "baseline_sha256": "850e0b35f46427534ab4b7b70220d7cb94c6ab5ee42e1762a89db340b218fb28",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/virtual-team-building/page.js",
+      "baseline_sha256": "7a06c8ab3dfc1a62c82b225c11bc1d1c04265b32f442b78eacc2db602156a38f",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/virtual-year-end-team-celebration/page.js",
+      "baseline_sha256": "9c800e57f693c2d1f5f68f62c030d3b963dd6c939aefe7749b89b3ac92aac4a9",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/vs/hooray-teams/page.js",
+      "baseline_sha256": "a8de584c32e327a15d83690cf7c1e3ef2cfa296e0c4de7936f698dc8ff356bbe",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/vs/hooray-teams/page.test.jsx",
+      "baseline_sha256": "4ffa45e720da176519a4164c18ca1114bdc2d47ea80cd3afc083edaea0b9aba6",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/why-teamtastic/page.js",
+      "baseline_sha256": "efb7ada4bb1ee4baec9bbbf72e35466ec01a1513b0f52d515735c816d3424f72",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/AdPixels.js",
+      "baseline_sha256": "f2342674219daff7a65b6937156da0747a45cd3cde802e260b8fcf0a99b21eec",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/AvailabilityVerification.js",
+      "baseline_sha256": "3a83a1bb84f86f30cd755c0594283985dff0f2c1ea1fbdbe5a681a9c8bad4549",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/BookingCallLink.js",
+      "baseline_sha256": "22786f7e709e9af9a6c87f05804e7da45859b3648ba13548589be5c94ee3bf2f",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/BookingManage.js",
+      "baseline_sha256": "13fa044b7a9f365d02a41012134c2bcf0f854f38e984cd7b2778193a544ecbbd",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/BookingScheduler.js",
+      "baseline_sha256": "e801721b947eb128e39b79d8163592c066642e3e42bbc53828c47e0786af5c5d",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/BookingScheduler.test.jsx",
+      "baseline_sha256": "e2962410a96bc95bd3bd8ea1f461a53c945665dd48d70e48b15f87b566386620",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/CheckoutButton.js",
+      "baseline_sha256": "ac05e40cc1dac0545214d326736a08ab26381fe5fc661544fa940bd514f215cc",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/ConsentBanner.js",
+      "baseline_sha256": "c19fd9f4ae63f3d8508bc87e4defe7092a1fcdb86fa59a9dfed4848fb3347795",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/CorporateLeadForm.js",
+      "baseline_sha256": "4eb3d216a9ca5bf80e8032c5eb4905cf866364d82177629ab4d1b3cafb637394",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/CorporateLeadForm.test.jsx",
+      "baseline_sha256": "a1e1903c4c8b5b593d1475f30badb63b8c7a8ca73dc0444d756e5d01350af363",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/CtaBannerWithModal.js",
+      "baseline_sha256": "5d6cea246f361ff94384fcbffa6a0d44a7976fae01738055cda35c7dcd195f9b",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/CustomIdeaSection.js",
+      "baseline_sha256": "735a6e9fd7dfded8ef27aaa8b2040d266bb3dd3703492d17b17e568eced9714c",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/FamilyDateCheckLink.jsx",
+      "baseline_sha256": "ff7d360b9a0e7b978981b82874c287ed6b5b3f4866efe292dc114ba5a3ada8e5",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/FamilyOccasionPage.jsx",
+      "baseline_sha256": "99a2fa448d2bd0e1edbdf710b363ca7dbb39e9c6c911f568909ad7afa707e94d",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/FamilyTriviaStarter.jsx",
+      "baseline_sha256": "0eeff952e1dc5d53598fcb520eb4b8b116e9133f5e1084e37d48ec165a39ef5a",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/FamilyTriviaStarter.test.jsx",
+      "baseline_sha256": "c865e81067ac0c49acc2dd04f3c8836992ca97a6ce95e7a2f3a0da63d18c5503",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/FaqSection.js",
+      "baseline_sha256": "c74556a17b0fa1b53adb8cf9cbc2567d7b3dd123e8be796b645922d164663927",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/Footer.js",
+      "baseline_sha256": "9866d995f173971e012d174505d9f22f92be3f13a15c857fe7eb75c4ad432fad",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/Footer.test.jsx",
+      "baseline_sha256": "634d707497424f05d2d193499464ea5e5b88894689d75ae6b07081f2b840ff74",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/FooterCtaBanner.js",
+      "baseline_sha256": "738fb523030c146f35338f08d7cecb9e3b25cc84a9f23eb1d0b7918f94d39898",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/FunnelIntentTracker.js",
+      "baseline_sha256": "65d208b396cc7cd78b7d5f11d43ca16ea2aa2431854c4cc10d4878d5c9843e37",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/GameQuiz.js",
+      "baseline_sha256": "24b75600f5b9c9a4eac37a5d81e257e0aa4f76b1e5b1f4e82104e716d8d56daa",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/GamesCatalog.js",
+      "baseline_sha256": "0e377c192d75f19e1cdaca7d852166dc8f6966d8fe2a539428bfb24e0c0afb07",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/GamesCatalog.test.jsx",
+      "baseline_sha256": "9298316c8a937e6802551a651a527e7bc798f44f8d719b70502f8fafc96c62d1",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/Hero.js",
+      "baseline_sha256": "a309c11cd6eb3705a3731f8348919d7e0b229ad5a073eee2da6a86884578d58f",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/HolidayChecklistForm.js",
+      "baseline_sha256": "5261a4fad6a895102d69e9787603675b967f7170bd34c1760445ac4721e0520b",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/HolidayConversionPage.js",
+      "baseline_sha256": "2d3c31e78b9756d4a719ad422fd667709f85a9f377d25198e160ad821363c8ca",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/HostLanguageField.js",
+      "baseline_sha256": "c712098c7d008ac30c2f57018e823268e30b49ada0c7585507b082441da490a3",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/Navbar.js",
+      "baseline_sha256": "0093a7c0f974fc3184ca9057844a34fea5c8398d955b58072e00c906d26e96b3",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/Navbar.test.jsx",
+      "baseline_sha256": "c295f738e29195d147af3b796de921840abe74b0cc0c79e472f52271365fcf86",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/PaymentReturn.js",
+      "baseline_sha256": "238d60bb4c7193b77a649af547b976ba937dac6b043faef93d5b254efd22854d",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/PaymentReturn.test.js",
+      "baseline_sha256": "1e2f898f5012d766bd55879fda2a64a80a91462b6bcaae8116536afb2325e85c",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/PolicyShell.js",
+      "baseline_sha256": "86bd916949560398603172bc581e3c8bd16bd111ccb6810c75402c1324441e5d",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/PostHogProvider.js",
+      "baseline_sha256": "761781fa4acd623918c4d9c4d2c756da0bece4eeeec70397962c8c6f39a3c4e3",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/Pricing.js",
+      "baseline_sha256": "28459a2ec9f1b982dbb8bca733e4a32ca1a73620a8cd559bebb29d9a2f91c5cb",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/SoloDemo.js",
+      "baseline_sha256": "a419f46686f9c2120ea13916d5fadc9911f29bbfefc11c6aadacdb9d01f95699",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/StarterGameShowCard.jsx",
+      "baseline_sha256": "652ffbbcfa1391dedd0c0922acb93a676be400b0db5b83d7d2b1d0a45537c06c",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/TalkToMichaelModal.js",
+      "baseline_sha256": "ddd46e97de89274e03131941cb4737c70c6a02895c368d79a72c36760ed73a68",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/TestimonialsCarousel.js",
+      "baseline_sha256": "2aee0e6bca032b2053774c17ca923f66a8075309601e00f062488dfe94fa464b",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/ThemePage.js",
+      "baseline_sha256": "5f4eff5325594321c5ef01a6f0497e6d8e9d00cd37cce5e4ce147ac5a0297c8e",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/TurnstileWidget.js",
+      "baseline_sha256": "e9446485cc9a8c21d44d84ee1b14debd16459cdee6038fa32334341ed583ff47",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/TurnstileWidget.test.jsx",
+      "baseline_sha256": "448e6bfe0830031515b8c2be7e8087eb503e9c1ccbaf0f656cb06f7cc6a47e27",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/useAvailability.js",
+      "baseline_sha256": "990d5eb1571d849f76a3fe92bbcec007a99fce2ef4a682ec77e39689c42b146d",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/useAvailability.test.jsx",
+      "baseline_sha256": "148a15094c47358e702dcf93ebb7887634149d992f0b0aaeba568db23b97b031",
+      "unchanged": true
+    },
+    {
+      "path": "src/instrumentation-client.js",
+      "baseline_sha256": "dc2bf389fad84098251ea550e0c9098f2260888b908c23e1d0f7532d1d138719",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/analytics.js",
+      "baseline_sha256": "75bf96599968400c8746819849dceebdd575f861bb933cba07dc892f9fb0697d",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/blog-posts.js",
+      "baseline_sha256": "533c018881edc9f060c10db162fd5868b53e185a65b6f109c09b16e32e2e3a56",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/booking-prefill.js",
+      "baseline_sha256": "00b790706e74b02a0eaca579673aea95152f0690034e0f6426a925dc3d02d161",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/booking-prefill.test.js",
+      "baseline_sha256": "ebaaafa3c480e27728f22f6b6e71f651b164b02bc1c8435bfb8e7b0a9c5c5e85",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/cancellation-policy.js",
+      "baseline_sha256": "9a897397afaced05edaecd4b5236b3994fcf1aaa5f134eef0ec522a01479e015",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/cancellation-policy.test.js",
+      "baseline_sha256": "fcc68bb9471571cdf1600626c5936d4805abada96f5c9cedd08587474435d100",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/client-analytics.test.js",
+      "baseline_sha256": "9db42ad1c6600951dc0905d7d084b134d1e9baa2a80fa3479bedc732c1bb6fb7",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/consent.js",
+      "baseline_sha256": "fc8324801f4bc27804b8fff95bc4afc948e460608f7eccc20e95e0e2dbedfc98",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/core-utilities.test.js",
+      "baseline_sha256": "cd65ceadd420d8c4e17a5881a0c1a3bd659160a994970c8394f668aace37f0c8",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/corporate-faqs.js",
+      "baseline_sha256": "12b355c4355f5cc5e4d61dd6f2ed6eaecbc250d1c5af12f3e672e501f93d6469",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/events-seo.js",
+      "baseline_sha256": "08091bd7afb7960c6025a10d23b72c5900748194981a71139ae9a999d4796c6e",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/family-demand-report.js",
+      "baseline_sha256": "8cf80a9a43c675f51317d9808824be8f587bb245e3cfb3c891820081c46ad747",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/family-demand-report.test.js",
+      "baseline_sha256": "0072a71d9e17735fa46740808b5271c99bc7de2ffde15846bf4636c072fc1f8c",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/family-demand.js",
+      "baseline_sha256": "2d0d6311b95ab2e45f332ed51605f6de5d51ce7cf1e80511d44e7c958145d46b",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/family-demand.test.js",
+      "baseline_sha256": "75de0f4d40e1e03e7cbb8c2312428b8863b84e6c2d567a60812f9da73a22a719",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/family-trivia.js",
+      "baseline_sha256": "fa86d083368674d7c67d2f85258eb43b4b10df025f613007b6e6047c5c7ee2df",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/family-trivia.test.js",
+      "baseline_sha256": "5cea616feba6b4ac4d380eb60942f957a1732514fcc08447f6b2a37f87c4e85b",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/family-voice-brief.test.js",
+      "baseline_sha256": "a2badafb5ea90b74548d2b37f57dda660c7133e7a37ab63b5b499fcc3e3aa26d",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/game-handoff.js",
+      "baseline_sha256": "3628008adca8e469d610179a134ecdc77477643c9549af34b7a872568257451c",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/game-handoff.test.js",
+      "baseline_sha256": "64813eac05225894babc983b308799df76192ee51a896c03e112419e2bd3880a",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/gamesData.json",
+      "baseline_sha256": "8b4917f265ab592e47f9a41bca6af608e9ca9d4ea13751f3605e49534716175f",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/holiday-campaign.js",
+      "baseline_sha256": "53d980864482b2ccfd005618385679ec4e9a786cc278117683699444c3e5aa77",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/host-languages.js",
+      "baseline_sha256": "0dbf8c06aade4bdb56c3be10872466e372f3b19eb9e12e15ee5077a97da9d05d",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/lead-client.js",
+      "baseline_sha256": "b3d6a989c25aab00167228273da266601d2d3999d71ea93d2edaf7310b0a6fa5",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/lead-client.test.js",
+      "baseline_sha256": "ee57d0f5ca2d3dc9ae848ff385e1fd9d35a473ce2be3a217b9546f6804c871fe",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/marketing-intake-origins.js",
+      "baseline_sha256": "075f3cb37d124868d5d0b72d83bcccfa846cbab026990c761e6e6c47d39505c8",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/payment-status.js",
+      "baseline_sha256": "cd4261cad9e380f978701ab86c3a291b4383ee1aa765f5b7ca9af88746bddbeb",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/payment-status.test.js",
+      "baseline_sha256": "bddb993a2cb890c013789ba3da6383c4bbf942ccfaf4a51b43f962fe0f8e85ea",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/pricing.js",
+      "baseline_sha256": "3c7e2f2d2d76d26f548bcd998f0538c0df2f4cd1a1a5bafb4b3938ec75cfeef1",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/pricing.test.js",
+      "baseline_sha256": "5a543d4968799527d15784c7d2853d4b0091a1c640357318717a55c04095acb2",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/products.js",
+      "baseline_sha256": "6f0c62712411fb7c1e6a0fa62dc84e82204744824cdd7ea85a188e2548e26228",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/products.test.js",
+      "baseline_sha256": "2ff558d0a1c44cba65bbfea281a5fb8e8b35defece22fea953e8ed5411c789c2",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/recommendations.js",
+      "baseline_sha256": "4533114b0c9dcf8eb447e1b48ee4579be50b3b31df475d6a1d83e16340ae6665",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/recommendations.test.js",
+      "baseline_sha256": "bd6277dfaeac0e243824c0e3817b4a9ab3adbd1abeb8c7a2b2ec576449d8f908",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/availability-access.js",
+      "baseline_sha256": "a5bc943aa32a6a636a0510fb1a2b9616625de5ee24348a6508d6a6ab4711a133",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/booking-calendar.js",
+      "baseline_sha256": "715193ea3eb7f5f0747c3d5912dc6ec0fc72e0615a5c6d3b40078123ff819e8f",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/booking-calendar.test.js",
+      "baseline_sha256": "2adfa35cde84c3de6b5b63ba839802af0bda2409bfbacb4c1f19e150b5470c40",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/booking-cleanup.js",
+      "baseline_sha256": "81b64b8c3afe1f43bf94ac7b575c65abec220b0525302b1aee1891a880a76387",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/booking-cleanup.test.js",
+      "baseline_sha256": "bad98f05e193b5de6efec745716e6781c4e502b2469380f3d1b370987be68c55",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/booking-manage.js",
+      "baseline_sha256": "e5e10ae5444b07783937d2a1e69b03682d2f47ead2768533263f2603994a8f2e",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/booking-manage.test.js",
+      "baseline_sha256": "d3ce5e1c52e2a3ab1e1353c2289245db4dcffaec456cf77fd2de43f824f4a144",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/booking-time.js",
+      "baseline_sha256": "fc26b9782256861c0585b259685261c359643c82180e0816a7667acdb74627c9",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/booking-time.test.js",
+      "baseline_sha256": "5defa7696e822369b9ef9ed18c97c33b8c802061350dc084e670dc462cba59ce",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/checkout-request.js",
+      "baseline_sha256": "f0de4fa077edc5445fece1f7b51d88fbd118302a720ae336c602693e6fab6d5e",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/checkout-request.test.js",
+      "baseline_sha256": "d9d9d2b07ce9614652c428a10c0516baec77829b581193adf96b8cd6a8ae65f2",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/email.js",
+      "baseline_sha256": "2abacdad1caa4b1c53276464d6919317b66d59636253e50fed49e3b6a03686bd",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/email.test.js",
+      "baseline_sha256": "14aa9d6e37c8bea57029dd1b23c3076f79f9d9b8eb1e5c576c229f2ee684a92f",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/external-services.test.js",
+      "baseline_sha256": "b87d87b3b2cb9d7c5b88f26e74524659157ccfb148326efe90a443a99e7a4d17",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/google-calendar.js",
+      "baseline_sha256": "c75bf2e7d7f9aec7d276a784451d188de7cc94435034f20f375ac8d732764105",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/google-calendar.test.js",
+      "baseline_sha256": "c261e83dba9975d4f614a05b43be2668184541260212ff050c81532e5f9d8d9d",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/http.js",
+      "baseline_sha256": "72174be11ef11cc769f969cf40e976fac501f6718ff342e610b472859392fb31",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office-auth.js",
+      "baseline_sha256": "5993ae24b92349b401c4fe96994039f65f5e49fa31b592a8d04cef9040ff9327",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office-auth.test.js",
+      "baseline_sha256": "4137411f820f33fe8868bb0fd0627711dbc557c7d68b61f5345c98176ede9b32",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office-errors.js",
+      "baseline_sha256": "ad04abd1673ab99cac57baac4257d91503e6d0c0f916f8e818e883eb4efb8a8c",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/README.md",
+      "baseline_sha256": "5c1ac15af87c68f84577308ce33dda278a6da63923cb5623834ad2a08bc2ac4e",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/action-queue.js",
+      "baseline_sha256": "3a973089a4e78aa20642df824e2fc2b23541fc1219c489314753bb4f4471eb09",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/action-queue.test.js",
+      "baseline_sha256": "cc07feb418ce1cba96a1edb8498d4a5b1b444088d8e0196d1a942ff9cb9ce80c",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/activity-feed.js",
+      "baseline_sha256": "048901d7850aefcade3c395741c87aa891b5546f193db5f91830112789845f63",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/activity-feed.test.js",
+      "baseline_sha256": "82e0358ed6a21b5c33fd43eec76bcb05c3614c82927b0971f3044ae377cb2f7c",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/advertising-controls.js",
+      "baseline_sha256": "d20a1bd8c5bde9d3da5fbf26dcf1bda45e2627ebedbc1c047431734aeec543db",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/advertising-controls.test.js",
+      "baseline_sha256": "bfad86db8530833115bcc87eabd93d923d40545a18262e265f37cb4bd0e7b519",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/advertising-preflight.test.js",
+      "baseline_sha256": "a0729e500b7d85a79c9625f29d7e357cf7d01bbf62b0df0bcfca3bd658c969dd",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/advertising-report.test.js",
+      "baseline_sha256": "8a676e4dc36b07921e0233aa2cba872269fa142a8f95da809ab64da6fa6675aa",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/authentication.js",
+      "baseline_sha256": "637bc6c8be797770dabce2140f5c087db7641ea807aa8cf990278c80b8a5c416",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/authentication.test.js",
+      "baseline_sha256": "d7a2011bce5a63d170cee31961f3fba91ed5700f8df842fbfe38ac1463acdf06",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/autopilot.js",
+      "baseline_sha256": "a0aef0084f51789bc4085886ee1564ad938c86b767274a92cb9a478a565b05b1",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/autopilot.test.js",
+      "baseline_sha256": "a9900aa7d1ec0c7c413d2dfcf4caf3823c16086e7a6928d9a21d5f38067b68cc",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/brand-organic-journey.test.js",
+      "baseline_sha256": "805ca2de9712ad5181fd2e7396151380b5c69a0feca648bf710b87d7da67b094",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/brand-setup-actions.test.js",
+      "baseline_sha256": "a8f3e977731ad3830388e66df41dfc0b9297df0472c9e66168bf8b4b19cc218d",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/campaigns.js",
+      "baseline_sha256": "ed89964b3fcc38700599ac1f8997553e21354859c1cc4ae49df6d37af0304465",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/campaigns.test.js",
+      "baseline_sha256": "f702ad22b6cd768797bb033bbf715d847ecbf47f7015c33a5147062752aeb9b6",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/capacity.js",
+      "baseline_sha256": "b633e4589897facf2a8da2bf66adfd5ebb119321544fbc1c89ba7f1a9be75c51",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/certification.js",
+      "baseline_sha256": "5f79c37b13ed989e7a4fad12bf64f4ec5daa8b730b5dfef73e74f4d279869097",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/certification.test.js",
+      "baseline_sha256": "ceadda4fca350e7caae82f5f65ca0729afe0a18f3f9d771f99a0909126d2b561",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/configuration.js",
+      "baseline_sha256": "dc83157c09671118f016d51df6548eb5528f499512a34a626ed26d1d68511168",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/configuration.test.js",
+      "baseline_sha256": "31d8dc054a8a6a38ed4584b39a3f7ab72577e29dbe4ebbd1f718b5e45877d540",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/coverage-actions.test.js",
+      "baseline_sha256": "1267be3ef1fd40d5e6763c92e91f24ac2a3af3b1732bb83647b186049f0d359f",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/cron-windows.js",
+      "baseline_sha256": "178025a1fde196364f702d461595068a99505c496bfe2616c57a13b424a482d5",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/deal-events.js",
+      "baseline_sha256": "f04167c1f8162a905fdf8f389087f0b357a537a4226df9147130b78dea423123",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/deliverability.js",
+      "baseline_sha256": "d911c20c603b3e6b31d3281bbcb1c6ab93d99bd21f1c2865105ea266c6fb5a52",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/distribution.js",
+      "baseline_sha256": "34c34ad0260b4b11af0f8a5cb1ceff6e2f25fcb17cfa668dfb85bfe6f6a7d320",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/distribution.test.js",
+      "baseline_sha256": "c52feba9e24b8b490b89a0b73275a45156f2a1c21969f9e354383359c48776ba",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/eddie-contact-lookup.js",
+      "baseline_sha256": "55c7d93f65a7b4bc6bf0612a30a7ca5223ec847875f156619ffa6029f5362625",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/eddie-contact-lookup.test.js",
+      "baseline_sha256": "18d3dbb92f2ce49fb84525bc124059c8298d462ee4611022ab3d79bca56bd74a",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/eddie-email-preview.js",
+      "baseline_sha256": "805b2b440754427cea6df114858664e8dcbda837b90753433f88652cf3bd75b3",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/eddie-email-preview.test.js",
+      "baseline_sha256": "59f364fa1598670979ee68fc135365433011ad2319bde02caed4636d1a972e40",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/eddie-enrichment.js",
+      "baseline_sha256": "bb204c35d5d047c6abe97c4c1c361600053b657d6996dff0f1bc2c15541a8e1c",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/eddie-enrichment.test.js",
+      "baseline_sha256": "d14a63f31b157e1d3c61dca4e9b89a1c4218324c89666250047574e9af49b1ee",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/eddie-error.js",
+      "baseline_sha256": "abdd6cba4c7ac81f380fd7478849b24f68902075787ae7677a37bb0f90f1486a",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/eddie-fictional-acceptance.test.js",
+      "baseline_sha256": "fb9d741ca2109aad42bf25a52a107cf264282cd4c9b6f39a6ca1badc4f55d600",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/eddie-lead-search.js",
+      "baseline_sha256": "995eb3bed55608f98719a71df97608abc643e61a5b93bcb806fa5bc814b1953a",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/eddie-lead-search.test.js",
+      "baseline_sha256": "429ec1681c1e7221a9f6d5d499133a4779680fb5a82f878ab72433cbef14e1e4",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/eddie-social.js",
+      "baseline_sha256": "52179734a7bdde25b13d9dbc67519f376fe0ea9f7706b2e6853cf6d865d570c9",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/eddie-social.test.js",
+      "baseline_sha256": "81f5faa871bfe7faf9c55760e65caa90075075a23a20fb46210bb1ef1b0b056d",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/eddie.js",
+      "baseline_sha256": "eda34c8d7d2f098639e554661a376354f4ee4f665e5dbf879918a089d640ede9",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/eddie.test.js",
+      "baseline_sha256": "f55b5cbfd0207f06e5dd13e42567281cc9c6b5029f2df9d0aa0eaa41d5243a2d",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/elevenlabs-speech.js",
+      "baseline_sha256": "85dbf0b7e13a57d5eda151da59df07bba899eb436ee45ca0d1a1a23439a36703",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/elevenlabs-speech.test.js",
+      "baseline_sha256": "d2b76adf69fbeb09e5b2b04ce0163bf0f8bc5c3086e9eac61907567f43d1b04b",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/first-contact-preview.js",
+      "baseline_sha256": "e5aff271385a801ea29ae31ffc5a4448ef92eb07146dc7bf21cb10e105b2b4ec",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/first-contact-preview.test.js",
+      "baseline_sha256": "29119a16e5a448c83bc2647bc8cfdda65ab6ea7d62df4feed1d1aa1d3eb1d4f7",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/google-ads-reporting.js",
+      "baseline_sha256": "7f7a0d39c726056ff4f3ba3a6d819c629eecc7184840eb48c05e1bd3b440e896",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/growth-actions.js",
+      "baseline_sha256": "071cf52f5938e0311194900a1c91290ede518c502257fb33ab0c5b81f8457286",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/growth-experiments.js",
+      "baseline_sha256": "be239fab54203e415b4696a0707790f83baf2e75e5951d87661dfbc4dbce344b",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/growth-experiments.test.js",
+      "baseline_sha256": "74b690187ceb54be1499fdd88340d74ffa0ef334c260ac1b2b9c8950e6829dc2",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/hot-lead.js",
+      "baseline_sha256": "0a76c54801d31a521cb21128b992a3d0d8a7a5cfcdcd79da26b4f25c8b550482",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/hot-lead.test.js",
+      "baseline_sha256": "eac5ba7802d12f55a946fd59b7b8e25befe05bd1facd4c9e8709ff1d7d38d2b9",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/incidents.js",
+      "baseline_sha256": "e94f496a243a75d7863459a268c9a106bfaeed82cf8e7b4b036e4722a30aef4a",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/intelligence.js",
+      "baseline_sha256": "1627f8e6fac46413107cf041a1db4af2d7479dab4c1baa27ee33eebb4d3d032b",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/launch.js",
+      "baseline_sha256": "38da98c3a7f3a7ed4a663c2113b139995244096b56390bc4b3e23c5caee0fa81",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/launch.test.js",
+      "baseline_sha256": "0b75d5bebe90e039e5a7259815c932b0319007fd974c6f03da929b3a4349b21a",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/live-records.js",
+      "baseline_sha256": "7c2f2eb0efb509bf003baee092367636b0d15471fa248f30f7b55bef561ecf61",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/live-records.test.js",
+      "baseline_sha256": "372e56e6fdfec0d92c1d101a56ce68f6b649c3b7b7c6c4290a3185e67bfe7621",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/marketing-recommendations.js",
+      "baseline_sha256": "affdf00c0c897775dc1eb6f8f2a37f14fd50c0bf8eb062910ad8b12668302371",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/marketing-recommendations.test.js",
+      "baseline_sha256": "284b0d99a043eb5ff35b01d9240753dc2c3ab24361a2ba8ea2e16699aaeceb7a",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/meta-ads-read.test.js",
+      "baseline_sha256": "cb843c650ae715669e06697da08bb89e94cb06831ff782dd04781e67736f5bb4",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/meta-advertising.test.js",
+      "baseline_sha256": "6de901515f2747853100ef998fe8b28551ce16f6e0aa86ea6c6a60eb6836cd58",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/organic-discovery.js",
+      "baseline_sha256": "ebbec221ff9fa7f95307c31242754d3e0fa58764cc1fbddff558823505cdf987",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/organic-discovery.test.js",
+      "baseline_sha256": "c51c95cc81544c1e6bac4ede805fcec770a2afd1c148c770ec2910d74b2d2de1",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/organic-write-recovery.test.js",
+      "baseline_sha256": "43156fc8af572e391eeee26bbf026a331408f7007b6ccc316fdad21f10bddd8e",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/organic.js",
+      "baseline_sha256": "63b0b5ca32c568a4bdcff40c284fdb90708908f0a6b327383a90fba6c2392e07",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/outreach.js",
+      "baseline_sha256": "dcccec63dc04fce81301fea63d84be87787c54dfb318a11d78b8280a851f5c63",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/proposals.js",
+      "baseline_sha256": "a5f4839d798dcd792c2dcafd3966adc2836d0b3aedc709463d0bcb3ddd7fdd68",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/proposals.test.js",
+      "baseline_sha256": "5e5706cc30684c685c106d094718c9cba7dd36894bcc333bdad4e905eb1501c8",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/relationship-signals.js",
+      "baseline_sha256": "2979c3e51bfabf649c08460a1fc35316bcab8110662940d50d09d0f4191f1d0d",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/relationship-signals.test.js",
+      "baseline_sha256": "bc207fffdc1341e64e3a086ee2cbd4d9701fcf92202ee2cae7c520749e88660e",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/remaining-success-paths.test.js",
+      "baseline_sha256": "7e79b713ba2a6177abdc9ee1fb803cf84d74e9d2291ab7007c598a1f2f1417ba",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/reporting-freshness.test.js",
+      "baseline_sha256": "f0261d777dd012d0bcbd212ed15f44bd0693904f8d85b87912448ec4789f3b93",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/research-review-actions.js",
+      "baseline_sha256": "ce4a7b1a7f6e47192e7b580470855f993f2c55dc1385640546fffea578aef84c",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/research-review-actions.test.js",
+      "baseline_sha256": "66ad3e2eaac5e64fb0deb07456f1c278346040a268ff5672027f3b89c293d649",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/research-reviews.js",
+      "baseline_sha256": "a679c73ff6b0fa1f8393899b3f2216b902bed2c4a9f13fc0637a9e2025ecf080",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/research-reviews.test.js",
+      "baseline_sha256": "8b79f8f6c1e286b3e9ee15829d0cf59fd42789ed6f35d9a7905f2cd55bbe3773",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/roi-report.js",
+      "baseline_sha256": "0dffd110bf260aaf69c9a698a6dec4e6b0a65b6b5c9abd751c8f777898e19712",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/sales-response-actions.js",
+      "baseline_sha256": "c7a901654509d4a0ce40104700db30e345ae881bbbeeb926606aabcc7a992c1b",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/sales-response-actions.test.js",
+      "baseline_sha256": "50aa78ee309c01d6ed99e2c892965c7a610c76858f2874e21e608bdfc5d42116",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/sales-response.js",
+      "baseline_sha256": "6ee4c5fa4a118891c2ebe56f1a968a2af9b4966cec4a17e8817fd6cb2cc8f215",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/sales-response.test.js",
+      "baseline_sha256": "85d19fdcd27cd675d8abbd16888973c7b3ceed48cc71f14251249b45a6f1f123",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/sales-workspace.js",
+      "baseline_sha256": "7e7b7290d87a0e40d9f2a59cf6d814e0de566a8077d747ef1eec4f3577c2e470",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/sales-workspace.test.js",
+      "baseline_sha256": "38af98cf07ad1cf6bbfc737c1482856afcef15f3b22776ec88cb690e5137bf43",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/search-console.js",
+      "baseline_sha256": "078ccf14fb4018a19d3d79c25a560bb4990e56c9051c829b33e6f0cbe37b38e1",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/search-console.test.js",
+      "baseline_sha256": "e23644b8311fd5323904433aba8ef87d7aa13848fbac68d344ba0c020a57c1cd",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/search-pages.js",
+      "baseline_sha256": "a0cd89b28c60b3cb0afd84369509822c918495fc29768df6bdb0b508bc54aee6",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/shared.js",
+      "baseline_sha256": "608975158750d0b585bbdfb184f43975166cfcf2b4bebe015405009864622732",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/shared.test.js",
+      "baseline_sha256": "30894329b8ba07c81530c5486ae0bf5fd27916056e3021db4618b112e73d85b9",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/sla.js",
+      "baseline_sha256": "72d63307a75ef20433671f60e3c789dba1b4a9ba108fd76f66051036b8023468",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/social-accounts.js",
+      "baseline_sha256": "451953ec29ab5ae853e9067317573c8307cd57f9c0ee40260d4f4c03582f25a5",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/social-accounts.test.js",
+      "baseline_sha256": "fc8720c238d0f4a29a4057274ee9910d2b4f661553013c2439b5d6a782889646",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/social-brand-drafts.js",
+      "baseline_sha256": "0e17f9c6b2af434a8dda584f2abfafc8132957825dbd2ba520a0f5e61587376a",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/social-brand-drafts.test.js",
+      "baseline_sha256": "72e397cd1a2583c683591a7d4eedc9c79a8f2692ab7cd9ad0e16d9670b0e887e",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/social-desk.js",
+      "baseline_sha256": "c2beac7f18a9e89b0b7afe175847a22df1c774cc3c435bc6cbf75e2a9f89d65d",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/social-events.js",
+      "baseline_sha256": "f63ed83bb7f80ef8335360764e5a006469828d03a592ffd9c8706b3f40d738e1",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/social-generator.js",
+      "baseline_sha256": "fe9c68e24447803b6ba8d1ec5d7fe1a09b440da5d1558c6f5465a99db5a65a21",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/social-generator.test.js",
+      "baseline_sha256": "8e3a639f7d860bbf7d86f83824d9e352081bf430dd4d47515f036934a2cfd7f2",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/social-measurement.js",
+      "baseline_sha256": "03b72c8c3a4953cd3a0bd872aaa10ac12bd2bdcd053963cf43bd1c7d33a99763",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/social-measurement.test.js",
+      "baseline_sha256": "457f01d05af94d91c740a7a8c558dd496093d0774a2950a70831d4fcc3c8ef4e",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/social-publish.js",
+      "baseline_sha256": "316e63c79a6bd1f85707816cbbc11135f243b4b34490ec8a0c1a4105c05f0354",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/social-publish.test.js",
+      "baseline_sha256": "d25e782b11b70e98c5ebb2d36f2b6f7ddf138c61a11d1ebc953d9cc24510f4d5",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/social-publishers.js",
+      "baseline_sha256": "a365a2fedbc17b9d1c2cedc929c0bb0648e353f6e60364852e9f374aa4b2441a",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/social-publishers.test.js",
+      "baseline_sha256": "4f95bf2354e987d170e0eb1ad3b1d5217adbb2bcd175ea5673f6128c89872761",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/social-shared.js",
+      "baseline_sha256": "e76773946acd817638e5e45e4187709b4a8be2924fac6f23c8b7c1f9c7155513",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/social-shared.test.js",
+      "baseline_sha256": "7975a5f39a491dbf919586897ac89c333f3d97b0738647454441b455adc3f0e5",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/social-voice.js",
+      "baseline_sha256": "504fb92190def44dc97fe657abe3c36b343819e832eea82d29dd76ab1a9b388f",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/social-voice.test.js",
+      "baseline_sha256": "c48b40a6b07168ee230ac823e83e4423d96a978c9e01dd6eb8c86d32529a92fe",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/video-render.js",
+      "baseline_sha256": "c0ed75562633fa501310b1b3af377502bacf108573297705bf065cafde2a151c",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/video-render.test.js",
+      "baseline_sha256": "4e96beaca85bda8edca491d1dcc90606c61837cff29c43107ee0e9244d1a06f4",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/office/voice-actions.js",
+      "baseline_sha256": "147fdcc0ba3826d993c313fe61f9a77ab901457a50a09f23dcf81f13e3496af7",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/organic-intent.js",
+      "baseline_sha256": "59f7613f15ade6dd03635818aefd0d3e19ddad1b4721bc0f5f774cc1bbc81b48",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/posthog.js",
+      "baseline_sha256": "98a42f5d1f785a43bd9f9468725f9e7f202f48461a548acf933074444596f6d0",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/pricing.js",
+      "baseline_sha256": "0763fcb7a3f37c09038618701f83ae31e00321cbf33fdb3c3595cc319c1d4fc3",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/pricing.test.js",
+      "baseline_sha256": "00e977de694b56317edb9e324bccf9a42ca91499d9182db9350fe353a2cc8d4f",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/rate-limit.js",
+      "baseline_sha256": "4e413b484f4b4e5c571caf57b0458820be92d1abea844f9245801dd5205d0183",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/supabase-admin.js",
+      "baseline_sha256": "8e44d67a59a17363f9eafc9b347daa0c574d4479faf952f1eabd4f7cb3db9a92",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/turnstile.js",
+      "baseline_sha256": "5566446556762899c743a0161ecaddb97ad1e0b5ece827b299c58d0b5f18f88a",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/validation.js",
+      "baseline_sha256": "86d0b0c3be70810b8f3bac1b90fe6e21891205be3e6ec1b0097eef5ed9e07645",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/validation.test.js",
+      "baseline_sha256": "e924ffe1cb844a2c47fc88ee0853fe019b68854d5ab52ce59c23711e1fb6da57",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/zoom.js",
+      "baseline_sha256": "14584179073218847d613a0f70a4f06ef4fef0091249acbd157175bc443a3cdb",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/stripe.js",
+      "baseline_sha256": "4e14d2aedc06160a77295babf0a4dfad1d9663cd8d6bf9819e7b448f49f7c2ec",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/supabase/server.js",
+      "baseline_sha256": "83e218095414725e1645168202010b608599638ee9c36efb7a06e568cd4edb9f",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/themes.js",
+      "baseline_sha256": "3eef5e922b3509ec2dbc337ee7ec7a6e0a99e0a7b2b3243fba19f4a296405313",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/themes.test.js",
+      "baseline_sha256": "2ac59ec8919072b253d72aff718d30356a1369d5fd0d6551706bbc8ecaf12545",
+      "unchanged": true
+    },
+    {
+      "path": "src/proxy.js",
+      "baseline_sha256": "a625bb79e05450dfe13f911f050b799da858b73883dc675a409e2a52fbc8433d",
+      "unchanged": true
+    },
+    {
+      "path": "src/test/fixtures/eddy-email-brand.json",
+      "baseline_sha256": "6f6be880febdc9b9f12934c74ca871f7faef8c731a400e5c31d366ac9bc709cf",
+      "unchanged": true
+    },
+    {
+      "path": "src/test/fixtures/eddy-fictional-backend.json",
+      "baseline_sha256": "0e02bcc87f11cafa54b35afe74ae851c687069bd216308ecf22cec1a072d23d8",
+      "unchanged": true
+    },
+    {
+      "path": "src/test/fixtures/eddy-fictional-contacts.json",
+      "baseline_sha256": "7e3f15f0ffab394dd717809df67ec1b22e4c10cacac3ed13ec02ccc968cdfa0c",
+      "unchanged": true
+    },
+    {
+      "path": "src/test/supabase-admin-mock.js",
+      "baseline_sha256": "cb09ba4851bc0e9ebe6d6206ddf979de42850c71f483a996a4714899176e0dfb",
+      "unchanged": true
+    },
+    {
+      "path": "src/test/website-client-journey.test.js",
+      "baseline_sha256": "29bd9a2cdb32a3c5e0aa4d353c870cf0efed1ac0b1378177d3123d3e2a6900be",
+      "unchanged": true
+    },
+    {
+      "path": "src/types/globals.d.ts",
+      "baseline_sha256": "19ec518a4092f64e90d998e727b3c2b47b29645d9c4d728747cb6d3d6a983251",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/config.toml",
+      "baseline_sha256": "7ad9c372bb9684e1e5e752335e71e4601ed5a8b9813a32a866c18b3a77ffcff2",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/advertising-report.js",
+      "baseline_sha256": "98b23092932259ed172b5799a99a0a1290f7053c23c5bf7acdf638f481e77ab3",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/apollo-recovery.ts",
+      "baseline_sha256": "98aba42ca2c134752e6f408f054e3fbc8dd92dcf4d61360325d669e7d735825e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/booking-reminders.ts",
+      "baseline_sha256": "6611811dec5b23769a56a66ba8b5fb84e3e89403607734c676554ce5938239df",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/campaign.ts",
+      "baseline_sha256": "795dc792db99eeb0903d05c854ead0f75b8c34558f4b21924ff4588131a63292",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/eddie-speech.ts",
+      "baseline_sha256": "8a496366e842b8ec302f86208c8a2b3d67fc6cbd2fe4801cc808f711247a8fb3",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/email.ts",
+      "baseline_sha256": "eb55732d279b06059a41c919dedd2819b979ba2707147ee97379768936ff0f1f",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/event-signals.ts",
+      "baseline_sha256": "776e1125d075129714a2014a29dad00d12d3c194849f7fa8d856796cb2ebf266",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/family-demand.ts",
+      "baseline_sha256": "23a103618b053c62e00fdd036e1f55b3de9cbe2f9f3fd026e53779e245a97a65",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/game-show-confirmation.ts",
+      "baseline_sha256": "0fbfa915d1a625479388eeb6df42b658980a59d19735b89129054e682d4eaff5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/gmail-classification.ts",
+      "baseline_sha256": "18ddf0bdef2e8031a9d06f1ee69dd2b1d925ac77d138c8d230288588dd60d7fd",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/google-ads-read.ts",
+      "baseline_sha256": "b9dc65fc6ba15c84f8746ed4f1de62ba7e3c59a2a3f237926863740c3083b57d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/lead-notifications.ts",
+      "baseline_sha256": "2c09f285a83a6ea0103a4c43e2ba0d80db81e57855e02f2a9aff4afad55918cc",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/marketing-delivery.ts",
+      "baseline_sha256": "e46f8dbbcfe9aad10e72424554bb02cc92e9681e25f5899633d5cbb39a236751",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/marketing-performance.ts",
+      "baseline_sha256": "d8a48794fedbbb101a63e12f546a066d883cd9bebde8970406cb8761b0940d4d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/meta-ads-read.js",
+      "baseline_sha256": "7a55bf64d110bc5c0a260401910c9fd61be84ca4931871f34ebc84084d342a35",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/meta-ads-safety.js",
+      "baseline_sha256": "c7019ad839993504b22896553e3783124926eff40e0abdbf6334c410cbaef7ac",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/news-provider.ts",
+      "baseline_sha256": "34084b16bf5159be0e452328ba8f0f66173fa7df6fdeb06435a7f96fc3383416",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/nurture.ts",
+      "baseline_sha256": "1561b3a86210cd8620436fd258a2725e594b5b3460adf5fe4673b8b04dd62e59",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/outreach.ts",
+      "baseline_sha256": "573e24ec441c821fc78186a4b610c5ef357ca924eb0ac9f6b8c7661571df6cf9",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/recommendations.json",
+      "baseline_sha256": "23a00308f066257f822246fc563bdeb11cf260e993a88859c8d1e23a16377f88",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/runtime.ts",
+      "baseline_sha256": "2e20649bf3b1e0d33be9ed707ecbeb5a425e9c993144ec288030a2b64ca8939e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/_shared/voice-brief.ts",
+      "baseline_sha256": "79aa380488593c4328bea59c790a66a56673569f2804cdbced9d5d144954bd60",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/audit-conversion-pages/deno.json",
+      "baseline_sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/audit-conversion-pages/deno.lock",
+      "baseline_sha256": "9aad30ea6f47fb0a5cee665b01517fe8d9077144b000af9f6738b403d3b7a2d5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/audit-conversion-pages/index.ts",
+      "baseline_sha256": "c241d4ef4dbe1337c153a0afeed539546f05806099abb4a297bdf6f604c80dd1",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/check-approved-website-enrichment/deno.json",
+      "baseline_sha256": "ba8f022b49605d495b2de6a3ba014cfb9945e23db0e7fb13a36203dbadb337bd",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/check-approved-website-enrichment/handler.ts",
+      "baseline_sha256": "552b187faf3b180fee7eec645568ec4942f8dc77778b5c915c10a6842674be65",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/check-approved-website-enrichment/index.ts",
+      "baseline_sha256": "0b02efc7db86e7e3f333fcf7a7a2735883602b5d8b4ef1c8db0c31bbbbbe1e88",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/check-sales-readiness/index.ts",
+      "baseline_sha256": "e0516860a4aeb6be34853db9ee32b60884ddc33315db1ae5be2ea8b8ac88603f",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/check-website-provider-access/deno.json",
+      "baseline_sha256": "ba8f022b49605d495b2de6a3ba014cfb9945e23db0e7fb13a36203dbadb337bd",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/check-website-provider-access/handler.ts",
+      "baseline_sha256": "2c01973d3c4127a9765146cfca05c0a1532268b6695fe57707e6da84dfddc895",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/check-website-provider-access/index.ts",
+      "baseline_sha256": "54092c3d6a1e1d1fbb83ae2b21a936443e83a40d6837079e3b358ce4c4afc0ac",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/collect-family-competitors/deno.json",
+      "baseline_sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/collect-family-competitors/index.ts",
+      "baseline_sha256": "f0a8033478132adccf3252f420da69c2d1a72a17b090b46fa4e27c9b07d2d401",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/collect-organic-opportunities/deno.json",
+      "baseline_sha256": "855e8f07bc4af5b19198b7f8aa05212dec0531a0ca690738efcd15b65ee0c826",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/collect-organic-opportunities/deno.lock",
+      "baseline_sha256": "9aad30ea6f47fb0a5cee665b01517fe8d9077144b000af9f6738b403d3b7a2d5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/collect-organic-opportunities/handler.ts",
+      "baseline_sha256": "16cb64c1f0f0219c707ba0b4f6c8cd2cef0da73d691f083fae828d2e0e03db75",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/collect-organic-opportunities/index.ts",
+      "baseline_sha256": "08f58dc8e482ff9da71dafb2d7224aec7a9424c292cf6026f8e260a79c9fff1c",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/collect-phase3-signals/deno.json",
+      "baseline_sha256": "fc73988087bd3f748d2533640b9a9f0ab56f4d8996205fb4b344d149e8a949ce",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/collect-phase3-signals/deno.lock",
+      "baseline_sha256": "9aad30ea6f47fb0a5cee665b01517fe8d9077144b000af9f6738b403d3b7a2d5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/collect-phase3-signals/handler.ts",
+      "baseline_sha256": "732129020154e9d3ff750d85fef9808936f92e02ffac873b539ad48abf71088b",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/collect-phase3-signals/index.ts",
+      "baseline_sha256": "c9bb98c88413b0d816a62c1697c4b97efafe34aba4a7b71106974e585896f14e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/discover-apollo-candidates/deno.json",
+      "baseline_sha256": "fc73988087bd3f748d2533640b9a9f0ab56f4d8996205fb4b344d149e8a949ce",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/discover-apollo-candidates/deno.lock",
+      "baseline_sha256": "9aad30ea6f47fb0a5cee665b01517fe8d9077144b000af9f6738b403d3b7a2d5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/discover-apollo-candidates/handler.ts",
+      "baseline_sha256": "f45cb8188c6a82583b3db78b30e7d8def4a54fd3a3ef3abf511bbb02d8b7bebe",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/discover-apollo-candidates/index.ts",
+      "baseline_sha256": "2a3287ad46ae275a422edfed94f2daacb4ba6bf92f8ba777eb06c39935cce2ea",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/draft-sequence-followups/deno.json",
+      "baseline_sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/draft-sequence-followups/deno.lock",
+      "baseline_sha256": "9aad30ea6f47fb0a5cee665b01517fe8d9077144b000af9f6738b403d3b7a2d5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/draft-sequence-followups/handler.ts",
+      "baseline_sha256": "1ca568ff3504849c2bdde1cddf62bedfb0ebed62ccf0f8e9cc6b8a9eb3787598",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/draft-sequence-followups/index.ts",
+      "baseline_sha256": "f5d100ff4a48ec0ed07c44bba933cd046df17ba92f0011ba5d2330adf510a3df",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/enforce-advertising-safety/deno.json",
+      "baseline_sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/enforce-advertising-safety/handler.ts",
+      "baseline_sha256": "4914c20013fdcce8ca31f1b3beb0df4ec570f1f2dedded139fbad18567ef6e81",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/enforce-advertising-safety/index.ts",
+      "baseline_sha256": "15ba043684a71d6b1a598d94d15b3ebf3f151c36d1f322c0d1752900264a99f9",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/enrich-approved-apollo-contact/deno.json",
+      "baseline_sha256": "cfbf6a45881f80675242829d205aab5ae52b8bcba0fab2046d3c6c519ea6c4de",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/enrich-approved-apollo-contact/handler.ts",
+      "baseline_sha256": "b6f472611104f76e4965692798bcd61739d86823fe13ac139255e76e70ab5812",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/enrich-approved-apollo-contact/index.ts",
+      "baseline_sha256": "dbdfeba30eeb4adfffa4da603040ded1517111b2fbb873f6bc6cb98e7dcf4692",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/generate-daily-voice-brief/deno.json",
+      "baseline_sha256": "a7544a95762bf209e1418376ef0742e505d2a104e5efccb0634be8341b7cf793",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/generate-daily-voice-brief/deno.lock",
+      "baseline_sha256": "3098715d3432d0d69cd6c7f8305311498b8c43d7e6f24b2857157ca5d009bcf8",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/generate-daily-voice-brief/index.ts",
+      "baseline_sha256": "2ce6a29311af9186bfafdec68f3b70b51181c5d73fcc9fd602935fab1a96aa0e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/ingest-gmail-replies/.npmrc",
+      "baseline_sha256": "2cc495d5b8918533470e2666eccfcc0532a2a75699e8ad7c887163c83322ab55",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/ingest-gmail-replies/deno.json",
+      "baseline_sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/ingest-gmail-replies/deno.lock",
+      "baseline_sha256": "9aad30ea6f47fb0a5cee665b01517fe8d9077144b000af9f6738b403d3b7a2d5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/ingest-gmail-replies/handler.ts",
+      "baseline_sha256": "d8b48334962d9134524d34b595e46fb807548d4a47f45b1e7770ab15eabe38ab",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/ingest-gmail-replies/index.ts",
+      "baseline_sha256": "f48af624c4dd054f70b9841c92c499a5ee9f0cecb636055d8acb11f9d8fb473c",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/notify-new-lead/deno.json",
+      "baseline_sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/notify-new-lead/deno.lock",
+      "baseline_sha256": "9aad30ea6f47fb0a5cee665b01517fe8d9077144b000af9f6738b403d3b7a2d5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/notify-new-lead/handler.ts",
+      "baseline_sha256": "5c755d10f9ace985ca2bc8d59f4bf699a27f8540c132448cfd123b8b2788eb45",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/notify-new-lead/index.ts",
+      "baseline_sha256": "181645e9dfda7a385b4c4b3d38fa6669c4b53e190ba23ed89d28116a73e4042d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/process-apollo-enrichment/deno.json",
+      "baseline_sha256": "fc73988087bd3f748d2533640b9a9f0ab56f4d8996205fb4b344d149e8a949ce",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/process-apollo-enrichment/deno.lock",
+      "baseline_sha256": "9aad30ea6f47fb0a5cee665b01517fe8d9077144b000af9f6738b403d3b7a2d5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/process-apollo-enrichment/handler.ts",
+      "baseline_sha256": "1444882f32c81b4d47efa6b9b7c0603580e156fa192b257e2d56b7ac11aaebda",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/process-apollo-enrichment/index.ts",
+      "baseline_sha256": "50e9fd706e87327a55da589cac8534ec6b492c30d21da60943d6f232f2ff25e0",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/process-phase3-pipeline/deno.json",
+      "baseline_sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/process-phase3-pipeline/deno.lock",
+      "baseline_sha256": "9aad30ea6f47fb0a5cee665b01517fe8d9077144b000af9f6738b403d3b7a2d5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/process-phase3-pipeline/index.ts",
+      "baseline_sha256": "dd36140060ecf8881e624da2204755e2375215b14cbd7395705f1f6d18786b67",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/run-email-certification/deno.json",
+      "baseline_sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/run-email-certification/index.ts",
+      "baseline_sha256": "01a9a75061e977378c0f37cb7b59676ce5b2471f61f90923b8e125d33298ce7a",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/send-approved-outreach/deno.json",
+      "baseline_sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/send-approved-outreach/deno.lock",
+      "baseline_sha256": "9aad30ea6f47fb0a5cee665b01517fe8d9077144b000af9f6738b403d3b7a2d5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/send-approved-outreach/handler.ts",
+      "baseline_sha256": "e23210ed64984364f819e5a8452c446ca69ba6c124e566018bd055c5244fec80",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/send-approved-outreach/index.ts",
+      "baseline_sha256": "c1938d42cf2684cd6105bcd1f7de7399aed2ef5c253751b90176828881eb7635",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/send-booking-reminders/deno.json",
+      "baseline_sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/send-booking-reminders/deno.lock",
+      "baseline_sha256": "9aad30ea6f47fb0a5cee665b01517fe8d9077144b000af9f6738b403d3b7a2d5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/send-booking-reminders/index.ts",
+      "baseline_sha256": "4b49aa0a0d218ee82bab32b0888e6d24c953a2e899939618f7d04c0d03da8d10",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/send-daily-sales-report/.npmrc",
+      "baseline_sha256": "2cc495d5b8918533470e2666eccfcc0532a2a75699e8ad7c887163c83322ab55",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/send-daily-sales-report/deno.json",
+      "baseline_sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/send-daily-sales-report/deno.lock",
+      "baseline_sha256": "9aad30ea6f47fb0a5cee665b01517fe8d9077144b000af9f6738b403d3b7a2d5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/send-daily-sales-report/index.ts",
+      "baseline_sha256": "f50573c1179664ca6f82c8162b6202cd5d593459814b92d9dbaa648eddeade2e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/send-nurture-emails/deno.json",
+      "baseline_sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/send-nurture-emails/deno.lock",
+      "baseline_sha256": "9aad30ea6f47fb0a5cee665b01517fe8d9077144b000af9f6738b403d3b7a2d5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/send-nurture-emails/handler.ts",
+      "baseline_sha256": "0171968f654a5e715b292c566132dd7c25f642dd35a8047c9fbf01ba219303f7",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/send-nurture-emails/index.ts",
+      "baseline_sha256": "7c964de65565f15503bded7617303fd097b08733d2704ef17879e70f0899609e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/sync-marketing-performance/deno.json",
+      "baseline_sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/sync-marketing-performance/deno.lock",
+      "baseline_sha256": "9aad30ea6f47fb0a5cee665b01517fe8d9077144b000af9f6738b403d3b7a2d5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/sync-marketing-performance/handler.ts",
+      "baseline_sha256": "d7ac98b07798728639892b02fd57d9dd81726bcc707d98edcb885a1087fc07fc",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/sync-marketing-performance/index.ts",
+      "baseline_sha256": "1c82b3d7023fb0084f0230c67e0bef10be1869f8346b7d5256c409a37577ecf4",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/test-apollo-connection/deno.json",
+      "baseline_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/test-apollo-connection/deno.lock",
+      "baseline_sha256": "9aad30ea6f47fb0a5cee665b01517fe8d9077144b000af9f6738b403d3b7a2d5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/functions/test-apollo-connection/index.ts",
+      "baseline_sha256": "8c9993fa2edd16027c482bc32e489bc9b88d7bdeb752e5d66d8cc3b17118fe52",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202607030001_reliable_lead_capture.sql",
+      "baseline_sha256": "bc52c44e74439b4274fe396a16742c768fb7aada89d897e693592f1b14f0de29",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202607040001_quiz_abandoner_nurture.sql",
+      "baseline_sha256": "69d8f871060bc74de9f61dfe2cd0546b1c31a93dcc7162734656d44539fb9235",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260718145314_autonomous_crm_foundation.sql",
+      "baseline_sha256": "9632fd90cda0cc832b3f2ead566825ae00f3610027d251b872463499456093aa",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260718150149_backfill_existing_leads.sql",
+      "baseline_sha256": "877856ffb25f93642e8bba12bc1bb3d9ffdbbc0fab8975cd3550c195c08ca35d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260718171522_reply_intelligence.sql",
+      "baseline_sha256": "0d3c25ca1893fe1b1e154c086985fa99654fb3c471fe70b458625dd035eb2e7c",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260718172010_phase2_schedules.sql",
+      "baseline_sha256": "50b959a87f1daf84fb01f57f4403d81124bb46aaa96ad74d3231c4094af473e1",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260718183256_phase3_outbound_foundation.sql",
+      "baseline_sha256": "f159655aeeb1efff45912d4a91ef33cb60939d5ae401a5b1303af6dc000d4733",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260718224523_phase4_client_lifecycle_foundation.sql",
+      "baseline_sha256": "ef2a2be0de3298a9ca3b45bd690967224204b64c65303257b033e1937b1f1007",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260718225154_phase4_paid_conversion.sql",
+      "baseline_sha256": "69f07723907ba3ab8602eac2686ac3b0976802eed50e29c7a9ebe9354172d580",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260718232853_native_booking_foundation.sql",
+      "baseline_sha256": "0b651c4d52c9f259f06c2d666c55b68c5063ead371b7ecabc2b8a5091378d5aa",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260719013241_phase3_signal_collector.sql",
+      "baseline_sha256": "af4092a2f59607e1c960cd4b3b1ccebd9dfd40ee59b697807fb93b415eceb60e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260719015931_phase3_apollo_discovery.sql",
+      "baseline_sha256": "b052b3f127b1a76f5f141daa9a90c2d0bb183103d08089ebc4f5900cf58b65b7",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260719020303_phase3_apollo_enrichment_queue.sql",
+      "baseline_sha256": "0cdd082a54c4920c55462cc531bf83aa174e3615768ba04d3662c42811931501",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260719020647_phase3_apollo_enrichment_worker.sql",
+      "baseline_sha256": "3416c44310bfd258dd72869e38b6aba722cb531e3708d79b4ac2c3fd5ae387b1",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260719034615_phase4_operational_completion.sql",
+      "baseline_sha256": "be39eec186120803e3fa9d71a60f3da5a3c999ca5b4ebd0a4ef0dbade019699d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260719050000_phase1_5_booking_confirmation.sql",
+      "baseline_sha256": "e5f3f47a2101b93d2fab05ef088257c16fd92d283bf0cf3cdc2f5778b14eeec5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260719050500_phase1_5_booking_zoom_gate.sql",
+      "baseline_sha256": "2ff21ca03b683e4fc4092a5595dd07d7eb9b0aecd78ed6a3a66fddac30337262",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260719210000_phase1_5_booking_reminders.sql",
+      "baseline_sha256": "fbf295ebdefa0837e04defada2694d234067341510413ff14f15dbc7ea729afc",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260719233045_milestone1_deal_pipeline.sql",
+      "baseline_sha256": "67c90e493bd6804f5e5653583139e584a231016a37d5d5c0c84ce2896e1f39d8",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260719235008_milestone2_office_foundation.sql",
+      "baseline_sha256": "3ac6b620993b4dddf3ab662c23d5a7e4b74dbfceba807adcfe73d22fbfe8e221",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260720000255_milestone2_proposal_index.sql",
+      "baseline_sha256": "90c229f5c2acce2ecb93b4b6fe12efcaf294819e82a89b0ffe2e380df94a9217",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260720010000_milestone3_resend_webhook.sql",
+      "baseline_sha256": "d9a2bc2faa2b8aaa903006365a28e2d831c6e84d8176d8819d000cad2b9b5701",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260720020000_milestone3_send_worker.sql",
+      "baseline_sha256": "c3174995df29fb782c28864ec3e413763a34c18273e74f6102f14488f812b988",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260720030000_milestone3_fix_apollo_candidate_queueing.sql",
+      "baseline_sha256": "238d18cc19576cb3e9f45560cd265422685cc3def8fc9722bd852f6a7c5b8d97",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260720040000_milestone3_fix_automation_schema_usage_grant.sql",
+      "baseline_sha256": "06960ea3a677fa0d49225f1ca348f741d15c700c6183722b3624a2d5d484966c",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260720050000_milestone4_booking_reschedule_no_show.sql",
+      "baseline_sha256": "5e3ec24aad4aba036f25f4cff4ecdf42f47b3d2707877af5e80ba6285c568c71",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260720060000_sequence_followups.sql",
+      "baseline_sha256": "d34d1ac5589ddca93089fc867aa2f2f40b36a1ab4b3bb17a6cfd6c704d2ca7d6",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260720070000_draft_sequence_followups_cron.sql",
+      "baseline_sha256": "801b2ef2a78f366311f18a50cad63cb34b00437d1b700584dc38ad094f8756c8",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260723000100_unify_prospect_scoring.sql",
+      "baseline_sha256": "56ff287a3bd9265f30b9634e5a8ac4121c06109d1a00cdf922ad86dc245f58c1",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260723000200_close_email_safety_gaps.sql",
+      "baseline_sha256": "3bf9382d15fff2207b2efc87f00be32f7c1d9d42f77f97168563a9bea9f1b359",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260723000300_dynamic_checkout_payment_requests.sql",
+      "baseline_sha256": "62a3acb1181b8d108bc489beb7f10c2ef4a78923d4b9c15c7f0d8f8a315a12c6",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260723000400_outbound_autonomy_modes.sql",
+      "baseline_sha256": "75ddf2f7855c88ea81dd500aaf0d661344abfc82321355d9eac20b4ab7eac55e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260723000500_tier2_integrity_foundation.sql",
+      "baseline_sha256": "db1a347337641524817fc8f4b98491703e7bde84cac9fed499bd235a0be85a48",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260723000600_finish_tier2_acceptance.sql",
+      "baseline_sha256": "fc1d71bdc92518b009d854f12dd7c863b6fc763c30ef39127b036b2a3432534d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260723000700_office_magic_link_lock.sql",
+      "baseline_sha256": "c35c7e9c628e772b5787bff5cdfa1c29f7e7bd2540763b0c49086171b0f98414",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260723000800_sequence_missing_step_status.sql",
+      "baseline_sha256": "fbcd6867661ab85ec1f9fe6595635df10397bea108552f30a65cfe460e13888d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260724144708_public_wrappers_for_automation_rpcs.sql",
+      "baseline_sha256": "f1fc193aa808e34d215cd7481938f312e7fd5c16d453317339a66ab27a81bd59",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260728120000_gmail_llm_classification.sql",
+      "baseline_sha256": "3dc264afa5120d4bfd3d80e93105d1d334a9a0b6389cf39d26766a6454b56f85",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809124738_holiday_lead_qualification_sla.sql",
+      "baseline_sha256": "7f9421de00e193f08827eace5b67be0d86983ff2204e7ce705c0ee4347194ffa",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809135409_organic_intent_radar_foundation.sql",
+      "baseline_sha256": "6ddd488c99597ef6436e504ff35ce9664c536ce1332c772c52e2c495fb73ff69",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809140642_organic_intent_radar_automation.sql",
+      "baseline_sha256": "006dab74052f5e6d45b1eb42029401f13f2e676823d675211bd187f12723dc38",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809141013_organic_intent_radar_schedule_activation.sql",
+      "baseline_sha256": "2b7d19fe2c413171029509358c9d27b31ea0760055e53d2b4c508effefa888d7",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809141418_organic_intent_revenue_attribution.sql",
+      "baseline_sha256": "00e08a09a9d12064b8aa737cf7789262324e73fef0739df59548982458b04ba8",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809141919_organic_intent_quality_controls.sql",
+      "baseline_sha256": "a4b7722ee0a14d0b181789f10eb3cc43d4388a4a426686bb8745f209d9d858f9",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809142733_organic_intent_commercial_approval_gate.sql",
+      "baseline_sha256": "9a90067ea39feeddb8d9723854e93cfd8aa7019774e6f2c2149320799fe3bc34",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809144113_growth_brief_module.sql",
+      "baseline_sha256": "4fa6bae3aefa1355ebab24e93daf4f65500742dc68d4b23dd3be0effda4daff3",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809144719_first_party_funnel_intent.sql",
+      "baseline_sha256": "528c52466ef5a140b5320e2c1247316b1ce3a81db5d2bd6e8997e900f88e9dcc",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809145321_growth_experiment_queue.sql",
+      "baseline_sha256": "9c986e5a1af3e14e3a1900afd378652082655040c2904e30a043d58d4acc829b",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809145539_fix_growth_experiment_segment_alias.sql",
+      "baseline_sha256": "b3bc65c6f37a26b08afd62ffc8827be00b39c22206dbe621fe659361d4081fb5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809145641_fix_growth_experiment_title_precedence.sql",
+      "baseline_sha256": "c97c2fe031ebb68595e0c6e2060ccb114a5e4ac016f017ae70d9f737ebf0589b",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809150100_campaign_distribution_planner.sql",
+      "baseline_sha256": "1ca4742ce5c95f96fa9de292088ee630916f92a8d4d915473cbeedaf48043a53",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809150841_audience_intelligence.sql",
+      "baseline_sha256": "6b77df6c98154c2cf61825b4932570b02d19d51dca43cd26a7cec7bcf8bf3ede",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809151446_daily_growth_agenda.sql",
+      "baseline_sha256": "09bbfc0d0051d8a6ae809f34009c4d97b6fcd4adaf776fb8b9279fb39a738583",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809151630_balance_daily_growth_agenda.sql",
+      "baseline_sha256": "514de6cffa6b7e14e73a41b316055eb4af41b89e48729f1e0059a47a11be3009",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809153837_conversion_health_monitor.sql",
+      "baseline_sha256": "8dd0d62c43dd76a3b6454a4673c04971c82a9ab9cde7a242923594ed74562246",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809155600_launch_readiness_watchlist.sql",
+      "baseline_sha256": "b653a2ca7a466d6077ae9190a2b0202d55f1ccf7ac27515fe9fc69f40ea53be7",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809161200_b2b_phase1_certification.sql",
+      "baseline_sha256": "c7bc6d0a2aa450fbf1873af7568084b876c507429a794ba6afac9b9f8125d917",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809162000_phase_10_experiment_reporting.sql",
+      "baseline_sha256": "323152dd54680c3089a1df890bc50b545938ce78af655b176a0eb75653551b73",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809162100_phase_10_experiment_indexes.sql",
+      "baseline_sha256": "386f4219c40b179dd34ac1105961b42841cd17d4b7a7218bc210b7ba3a6798da",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809163000_controlled_launch_workflow.sql",
+      "baseline_sha256": "a74a36567a9782f9de0f57c81d771b51b7ac2fb1e7fbd6ca3d5b67f5dc2dd40e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809164800_holiday_sla_escalation.sql",
+      "baseline_sha256": "5c81eb853679c14c67c1cea32cea558a5989b407eed3f011094dfebe90c20faf",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809170500_production_incident_center.sql",
+      "baseline_sha256": "1c278f011e6cddccf8adcf3d05cec64cff799dacdc42010df795f8b5fdaf7ef5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809190000_holiday_event_capacity.sql",
+      "baseline_sha256": "b82859ad7edc77b318938e375e0e42d5cd780abcadeb58274dd141be8d2887cd",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809194500_lead_source_roi_dashboard.sql",
+      "baseline_sha256": "f72ffe60e5709ff42cc15c6ee01dd0caf0a4831ed1b87d502eb7ddea7f36e0f2",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809201500_holiday_lead_scoring_upgrade.sql",
+      "baseline_sha256": "432eed062de2cb3982b404b49976ae5db2fc8b1c220e15d807d4360d43a1bbb6",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809204500_sales_response_workspace.sql",
+      "baseline_sha256": "dccfc11cf04f313cc61205a7ae913d56de199e33a6a528daa63ce7de555c5000",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809213000_final_production_certification.sql",
+      "baseline_sha256": "fc6ca65b6d57bdad6cf20914578c088fb7a3f119ea5decc89daa99ad776fdace",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809213100_complete_final_certification_evidence.sql",
+      "baseline_sha256": "37b7810ebd435d2daaeeced0a703d3992983c40d5533a9ef028d4e357e74979b",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809213200_final_certification_indexes.sql",
+      "baseline_sha256": "ec31c44dc5aa2de5401bae5847534f926599d788a5a668cc32d6339dd9eace6f",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260809213300_final_certification_attestations.sql",
+      "baseline_sha256": "2297b3790cda28c3dc08cb908e1342906e4a98c3e1e8d57eba09cf8fc06aa895",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260810232120_warm_relationship_signals.sql",
+      "baseline_sha256": "4f3294b2184685ec1e6c1f3725267a9432a99b1e2173c529af4af5d1a1ff900b",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260810233500_warm_relationship_public_api.sql",
+      "baseline_sha256": "70a63c0e459b662e5ad0580f225a580f45899f625506e662d7696469b2d59d29",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260811120000_family_intent_and_lead_scoring.sql",
+      "baseline_sha256": "ea8bc95ff40bf05bca644eed3b106a9df711c406f743d3337225b88a44fc35a4",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260815164527_advisor_remediation_b2b_security_performance.sql",
+      "baseline_sha256": "04d1bcd28448575fdc4e0073c4df3127a23bff62a12e61164fa42c3004370b77",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260815165113_harden_high_risk_game_rpcs.sql",
+      "baseline_sha256": "ceebdb3a4f4f3134f6eeeca45d7334dd77c27b2ab187e0247281b224b36913bc",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260815165909_harden_submit_answer_grading.sql",
+      "baseline_sha256": "e3f64d69fa81d8624b244d7e22e5b81a7d33c02d2bf93143df167a67f75669b6",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260815170000_fix_incident_monitor_agent_log_recount.sql",
+      "baseline_sha256": "b66dc3532820d0e1792c229976af49cd27cc9442a873ffd149ecad2f1dd935e6",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260815170028_fix_submit_answer_player_lookup.sql",
+      "baseline_sha256": "595233da9eedd5e93828485660503b34dec18f88ddbe54d6c6de11a38f989d47",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260815172132_revoke_anon_host_scoring_resolvers.sql",
+      "baseline_sha256": "e18de2df08fe41b2639b9c1020de3f23e96b5f5423e1a287258a5543250cd681",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260823192406_enforce_complete_launch_readiness.sql",
+      "baseline_sha256": "7a452d73cf5c964f8d40b33951e6292abc572ed7f2577cbc9fcf3cffb034612b",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260824140000_manual_certification_operator_controls.sql",
+      "baseline_sha256": "484b4d75830b5586fe0df600493543bea2c83247533f9a385fa9263bdc1b14b9",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260824150000_classification_aware_launch_readiness.sql",
+      "baseline_sha256": "fd34c9f912cb0f8fa6311c7b421643fd9673e7a5dd2810af1b4aa8ed206884ec",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260825120000_launch_certification_policy_v62.sql",
+      "baseline_sha256": "b6a1168ad7254a66b7db17937dcab576624823577693d1d2ab1b012ed8cb75a8",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260829140525_hosted_event_cancellation_and_refund_reconciliation.sql",
+      "baseline_sha256": "839cb822bb553c356a234a85d9c5be34f0406d5935f8b220e8aef70dccb42bbb",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260829180724_inbound_reply_taxonomy_v2.sql",
+      "baseline_sha256": "274c96800eda2d886d81f92f39ee8ae0a242eaca5e8f9529c8e0623028701b7f",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260829180742_payment_request_expiry_recovery.sql",
+      "baseline_sha256": "28b0efe6e37964f955ccbf4e929b9f6d4c3093e0209a17a1f79038a23b24d55b",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260830111554_fix_agent_log_outcome_check_missing_inbound_reply_outcomes.sql",
+      "baseline_sha256": "f0ef7398ce84432048cb71db5f58b88e76205fba916b2d00526a37f68a584dbf",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260905143400_daily_voice_brief.sql",
+      "baseline_sha256": "96c1747090f217fe6961cd68ab1d8f4550743920e66e8fb248f1b3ab81a5bd5d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260905160000_family_consumer_funnel.sql",
+      "baseline_sha256": "d06496c7d2979c3236940535c3b1f8690e4914909d62dba5243c6f30d5b3c1e6",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260905180902_eddie_conversational_actions.sql",
+      "baseline_sha256": "0a0378879c7c766300e1e3ad47a12061785be4ef0058c75b6b115bb0ca21f3db",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260905194145_eddie_command_center_recommendations.sql",
+      "baseline_sha256": "1230844cb432cf0f2d80df51c79647565e01309b396ced3ba0998910d9e56021",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260905194234_index_eddie_marketing_draft_relations.sql",
+      "baseline_sha256": "7619291b30cd840a0ba0a5648dcb634d9277023915fa2e5c36f615c7fef392ba",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260905203000_family_competitor_research.sql",
+      "baseline_sha256": "c65374b7786512911493308abf6ea2be310bc2341b0180ef4834c2e4d8da3849",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260905204000_marketing_performance_sync.sql",
+      "baseline_sha256": "25df8cee9e45c3ecd18fa164ae11840cc2a4b6884d4981e007332d3de8d6543d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260906122021_allow_family_demand_events.sql",
+      "baseline_sha256": "e05ef1733ccfba1be10049f9c55d1cd3cc9f77ad74f195e92e86eca7d2ba5a9c",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260906130625_expand_family_competitor_sources.sql",
+      "baseline_sha256": "4abc1fb9552bdad3e43bbcad3f26be5f890653253f960183226c80b75de8e3f0",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260906130748_replace_blocked_family_competitor_source.sql",
+      "baseline_sha256": "12ac8cd4b6793ed746bb896b1fd50f73fac831e7749f02cba8d0b6029b0e908e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260906133034_protected_ad_campaign_controls.sql",
+      "baseline_sha256": "264f5348d7354ac9251971cb5911613dcf4e7f3bc0b99a5ad257ffdf7a339778",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260906134440_add_ad_control_fk_indexes.sql",
+      "baseline_sha256": "f5c888302378d0b5b42c1b8078ed46d88b19f7f8d50103b713f8d7032ad33ab0",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260906134831_seed_protected_family_ad_tests.sql",
+      "baseline_sha256": "ee378111cd92722987f34cbd2f09f3c91d6b45710a9a849236e5bf3a3b4ac7a4",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260906170610_marketing_and_voice_brief_incident_monitoring.sql",
+      "baseline_sha256": "0331457f33d27ea227a2630dfcb391de6075ac7f0c45a0633d38688ce319f413",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260906180000_social_desk_core.sql",
+      "baseline_sha256": "359771341ec95a56081f36b4f1d858e0ad54bd23c4a0ead3b86a27c2e2f5bd4c",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260906181500_social_eddie_actions.sql",
+      "baseline_sha256": "b986a9400ec2a44ba4072906f05377f58c8e6bc4d8c45fe21f3c353f9a9c8163",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260907040217_harden_social_video_uploads.sql",
+      "baseline_sha256": "9cd6371da35475f4a9e292d9e50ca48a196409ce59b2bc16a9258692779def77",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260907070000_social_voice_system.sql",
+      "baseline_sha256": "217bfa9ebcb1af3f975dfc3222fb79b9b171cd2e56091911afc7d719a24e20fc",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260907080000_social_desk_measurement.sql",
+      "baseline_sha256": "441dc4fe5fa936026f70e0bb51cb444cc9da0d0b073acd940cbce51258a452f8",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260907090000_social_video_render_queue.sql",
+      "baseline_sha256": "837ae6e142d7ab34f6a9f32ece54a25bc3cf0f1645892c140361c4bab14f3211",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260907100000_social_desk_autopilot.sql",
+      "baseline_sha256": "653e164c1dbf48a59e5d94d4c411c7c02c4cc94b810e3bb623718a40c86b4d04",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260907153033_clean_start_baseline_and_eddie_filtering.sql",
+      "baseline_sha256": "2999aa61a4cb628bfc56af6d663786e21dc647e470c5d22b8f67e7f0650c489c",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260907154815_protected_lead_search_commands.sql",
+      "baseline_sha256": "55d629b6f525cd1257d50d80b05e9c5a29090547cc2d28c63940cf52cbd44d77",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261115122231_eddie_campaign_packs.sql",
+      "baseline_sha256": "906237a44322360f16099bc64dce83f800135113f23cda5271fe75be00c7dac5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261115123156_restore_website_lead_and_booking_config.sql",
+      "baseline_sha256": "3dc9a29cd993aa24b7be0c2a594e9c0e0aa875749ce60a0cfd95903da9804872",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261115131540_restore_booking_company_normalization_permission.sql",
+      "baseline_sha256": "99e94e226f59d5d19877fab8ab6596b793e5ed9ad1a4dd15e546428d716bc964",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121152338_search_console_content_reporting.sql",
+      "baseline_sha256": "b15e8b03448b9827fbb01f7f1af56c506b727f5fedcb7d08f6fbfff0bf93c5b5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121153338_office_requested_sign_in_email.sql",
+      "baseline_sha256": "816a99770424d6662c8c81136e5dce3ecb3f4a4661d4f111d9188593b985543d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121155005_restore_live_sales_records.sql",
+      "baseline_sha256": "37ea76b9c8cd02be67336637752c4130cd6c2511eb0946e76d2dfc9cbe50b8ea",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121162300_repair_inquiry_sync_and_notification_review.sql",
+      "baseline_sha256": "2a0b4f8bb62de35a3527c8c9c4d09fa8ce6b06510a86be277f9965cfbc78e484",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121162751_reconcile_stalled_inquiry_notifications.sql",
+      "baseline_sha256": "6a06436a7801c469060c520e415f29c5a983242fff7dc233738d83305852c88e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121192504_reconcile_checkout_and_refunds.sql",
+      "baseline_sha256": "9448e10ba6d5d9578033f78f8752619b37b41f8470146de5c6f863827b5f2dbb",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121193043_link_paid_handoffs_to_delivery_events.sql",
+      "baseline_sha256": "d29619b7ed7bc4464764c9cf5eae88913d1e7ebffc0d994427e4f223c2983e61",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121193154_surface_unmatched_payment_reviews.sql",
+      "baseline_sha256": "1aa3f2d17d2b201a7de3fbd6b9cb3ca6b166388b0dd4045fceee71f66b0923a2",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121193244_preserve_settled_checkout_contracts.sql",
+      "baseline_sha256": "1291e4a9829c45bc549f6e677e5ec0eaaad5d509f2450d1b07a57f6bf1726354",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121193426_hold_reused_paid_payment_requests.sql",
+      "baseline_sha256": "6eaefe86e9d44b8e4792c9c3dd6fa16059048d60412efd0748a967dc509e356b",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121194833_restore_gmail_reply_controls.sql",
+      "baseline_sha256": "98b344c96076019ef5c62d60064f2100d9dd492550ab9eae7bf57f199f8e4b8d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121195301_cancel_replied_cold_followup_tasks.sql",
+      "baseline_sha256": "aee67b7d526caa603f8b15227625da0fcac9655285cb0242f1996e3b0efc4f3d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121200711_restore_hosted_delivery_setup.sql",
+      "baseline_sha256": "183430b64bb79093b72a4a11095df4088fc17b8c589641bc96473d92d268eb27",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121200922_restore_nurture_stop_conditions.sql",
+      "baseline_sha256": "861a6d17bceb349a1b1d05a73c59ccd682ed1ad49a0f484aa4dd434c59b223d5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121203126_reliable_client_portal_invitations.sql",
+      "baseline_sha256": "1ef52b91c0eb588009947481a74a340394cccb0db6402627536b47f8a9745d9e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121203552_corporate_campaign_launch_controls.sql",
+      "baseline_sha256": "e9d9c023ca837df036a5afa6f046e91f9d298d9167cbbed301136763c5be41c0",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121203729_portal_invitation_identity_lookup.sql",
+      "baseline_sha256": "0c7532759e26d1531b78e2f0c9c7102f780747f3832471953139034c345fb2e1",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121203753_campaign_dispatch_permissions.sql",
+      "baseline_sha256": "0c44396d2a65c593914373c9d1fbe1ae830d31c5de5f9019c0d239a595e42b98",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121204535_campaign_send_requirements.sql",
+      "baseline_sha256": "0fd55d1e79d6f96229c98e6bdb0d765e592562863a918a61227f268936697cc3",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121205056_campaign_provider_refresh.sql",
+      "baseline_sha256": "1d92e3054d48e24dbf9acabd2539e3b8fe4345d3ceac2fcdddca4b538071eba0",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121205340_campaign_readiness_dispatch_fix.sql",
+      "baseline_sha256": "a845d22165fcdcc6f9168d5e82d38f4aca74d5f288c4022dd6c9ff764b77d490",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121205611_eddie_sales_workspace.sql",
+      "baseline_sha256": "8b79d6197c226c8e530d7003aaaf0e7dad7dcf663d5611f4e2239a65823f1293",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121205807_certification_observer_read_permissions.sql",
+      "baseline_sha256": "571dab2b4539eba2bee55e6bbe3f6579632dd480395259c3abc64e2f3ee6dc36",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121205840_client_portal_event_summary.sql",
+      "baseline_sha256": "6d88c04c2410072996e5f2f471e0bd31430d3c8af74c4d929d0ca9f5867a9607",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261121205948_campaign_customer_stop_conditions.sql",
+      "baseline_sha256": "139c713323377349e4d86da2d6b8f5ac2d030ee364f0ca6f09402abb414b5d8e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261122123257_restore_eddy_cancellation_and_email_evidence.sql",
+      "baseline_sha256": "5bd86628917044d7907adc57afb3112bbe1f215410522f768f6924e16fff88a6",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261122125109_restore_eddy_marketing_support_contracts.sql",
+      "baseline_sha256": "3ff58077331db47484314f618e4fc7ab9d00d741c25a7cfd9b747c043de32a1d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261122152318_website_booking_slot_guards.sql",
+      "baseline_sha256": "d71ad20f5fc64d3647437e6ea837164b35d3ff57006fcc9bbf0c649748310a15",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261122153340_website_event_capacity_write_guard.sql",
+      "baseline_sha256": "50d9a0af0754f319b57b1159739ad1b5209df0a5c6198bb6eb151da847c3618d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261122170411_website_booking_preparation_cleanup.sql",
+      "baseline_sha256": "6b3129a669bec8cc9d66ada9482054a44db800799e66ecac7471c3d38937768a",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261122193142_repair_website_audience_reporting.sql",
+      "baseline_sha256": "b003180b1be703a68b0a28503bc27d48bfc6d3a2bf5e5bb3dd996dba005338f5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261122193840_restore_website_review_worker_permissions.sql",
+      "baseline_sha256": "7258f11272f0f5a7f9a7eec2d70a20763860f534ced7debcde69a2f9f8c2fdea",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261122201055_repair_website_experiment_evaluation.sql",
+      "baseline_sha256": "7331184efacfa8b812279ebda237add8a25ab63a6774a435038b477f756f8bc7",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261122201654_close_resolved_website_incident_tasks.sql",
+      "baseline_sha256": "66a9221d79fdf6be510af4e6fe1cca8a583b349d9de4d1f870dd93f0a90fab29",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261122210255_restore_website_voice_brief_contract.sql",
+      "baseline_sha256": "66ae0d8c600874b98cae9c948d9cb0c0f8adf8e0bd8978b600b0793e427b2471",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261122223529_reliable_website_reply_finalization.sql",
+      "baseline_sha256": "6672b69aa1d3b9f100ad00450f54930bbed5e08dd201558c6dba6fbc35a46071",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261122230201_reliable_website_proposal_recovery.sql",
+      "baseline_sha256": "fd1d6b03ebec8e68ba25bcf5a631574e85e24b7c4e56c8339a932166bae55a30",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261123014159_reliable_marketing_email_history.sql",
+      "baseline_sha256": "c4665de11e6a96452e195eabe47e0cd8d83108296a4ca33a4489900c9553351d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261123020037_reliable_research_sources_and_organic_drafts.sql",
+      "baseline_sha256": "0b6c137b5a92b235981456e192f1ef223824e0b15ea21976c9a421819f3816e1",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261123024300_reliable_apollo_search_and_enrichment.sql",
+      "baseline_sha256": "f40d03b6147f51b7edc4c5afcc55c7bb23012d6af40b552c8a92b33b696f2452",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261123024755_require_saved_apollo_response_arrays.sql",
+      "baseline_sha256": "3b70ecd3e37f619d12df2bdf3dcbc961e141fc7144ff3822f74c146d18ffc6bf",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261123113128_respect_news_provider_cooldowns.sql",
+      "baseline_sha256": "4b068f4a166c1c8f6072dc799183699e3adb7767a6c012d2e48044079f247491",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261123145956_prepare_disabled_advertising_safety_schedule.sql",
+      "baseline_sha256": "f21648b91844becf698abcba04172136ddf1dabc91eec914da63d72d52d1baca",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261123151711_guard_website_advertising_scheduler_readiness.sql",
+      "baseline_sha256": "c84288f989fa8012f23a1d358aff840400ec798dccfef346b4cbba68c4d3354d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261127035533_repair_sale_client_handoff_recovery.sql",
+      "baseline_sha256": "dfbdbe915a910e3e46a71cb0dc72b511c96bba826b519459109dfa5f2c3d4db8",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261127052900_guard_client_booking_change_requests.sql",
+      "baseline_sha256": "db251db7d29bf32a1a70db5b873a1a4ad599f4ef3f90db49cf79136d5793dde6",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261127145745_guard_client_contact_profile_fields.sql",
+      "baseline_sha256": "a63f70bed80e4311bccbaac352f5f593b4aae750a32fccb903f5efae27f0ce8d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261127205243_restore_website_marketing_reporting_schedule.sql",
+      "baseline_sha256": "074843e1753370cc559de5127d73e4128e97cc70fade6bd10a9c4c725da0986d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261129232149_close_direct_public_lead_writes.sql",
+      "baseline_sha256": "2d4a70daac854698c36576bc61ae3d6739ea6fd50c69acb4ce69899fd68adabe",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261130083248_protect_client_event_request_submission.sql",
+      "baseline_sha256": "0924f1003884a78ef900d7ad1d485fd41c5573ae6edb2074cef8dc91101440a5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261130083452_harden_website_staff_policies.sql",
+      "baseline_sha256": "ccf593d13e7f37a636e04a4a133867eee00e2be93f89b207b298373ea2337b30",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261130083609_guard_website_conversion_staff_access.sql",
+      "baseline_sha256": "6cc4f7a8ff0b26cfca7ee8ed30f1dd364c1b126c8c5f2621562049a2f801ae03",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261130121309_close_remaining_website_client_access_gaps.sql",
+      "baseline_sha256": "24ff0c3437d84e3ba8ae5364ef9eeaf892a6b3825e74486f15ef0e5019268b2f",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261130122218_guard_website_commercial_delegate_sessions.sql",
+      "baseline_sha256": "34db1bdc51fe2b7391b05bd476fa2a2049fe736ce5febda96e287ca35c7ee9be",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261130190819_isolate_website_sandbox_payment_outcomes.sql",
+      "baseline_sha256": "6e7d701c7b8f8399915437de3347601fe4f6e4b25f12a27d6a8448fd29a3554b",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261130200843_protect_warm_queue_suppression.sql",
+      "baseline_sha256": "77322c550bc16e831d3a239eba6e9f47b61392eaf1dcd6d65cd90d2e5399bdcc",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261210230055_controlled_manual_apollo_enrichment.sql",
+      "baseline_sha256": "1bd22cbb73248e078b703c1d03e0c89b64c149d785c7a7de95ae8bf3fb2fbd42",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261211202201_website_owner_research_review_completion.sql",
+      "baseline_sha256": "681c556df8d452ee906258e1e294df536661544ac892ce57f59b0255cb07547e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261213155258_scoped_manual_apollo_batch_budget.sql",
+      "baseline_sha256": "37c36e3d67ba0be982e61d7cd63ae77d6c3355b091d58141a3448e33f0da4e92",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20261213203910_exclude_qa_leads_from_growth_brief.sql",
+      "baseline_sha256": "d426a02ba4da6fe8295638f6b2fe63da8f811cd0c8e3eb024c5fc9f862d7d2ea",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/README.md",
+      "baseline_sha256": "490cd947a9c2f067b2efe360c803590fd2f3150cbd54ba01b741f7f53c89ec1e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/advertising-safety-schedule.sql",
+      "baseline_sha256": "3596f0b74c1c6908e570c0dc152516062ecbcfc0e2d4459e54747a732095bb9d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/advertising-safety-test.ts",
+      "baseline_sha256": "3aa461c2845109b93c14a34aba8c8ad954fe11991d2caf8019c5012fd6b2615a",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/advertising-scheduler-readiness.sql",
+      "baseline_sha256": "a3f532f1faa20e342022f8d8585e78c9dd58ab6e04e8cda51dc0c715a0c94105",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/apollo-result-recovery.sql",
+      "baseline_sha256": "cdaa628514b12813ea6e87d683bb9a44fad4bc28e53423ad93d2cce9ede977e3",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/apollo-workers-test.ts",
+      "baseline_sha256": "d70a7360c237209adeff2c487bfef4ed0cfacabc2275c92679b2e391d6510977",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/approved-website-enrichment-test.ts",
+      "baseline_sha256": "f6a48372dd2b99427f87501bef1183452fc3c5bf95193538c7b0be6d0c632690",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/audience-snapshot.sql",
+      "baseline_sha256": "391e47ec460bfd0434ee3d247be05b4125da919b03f60987c8e6e131f6a2539a",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/booking-reminders-test.ts",
+      "baseline_sha256": "94263a6847b5175d6eeca9af11ad6207ccad41270bcc6fed838b82360a94681b",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/campaign-intake-batch.sql",
+      "baseline_sha256": "d88cdb2b7b1862bf66ec3768d03deeb6040b04ad0904ec707ad9fa401d2c130d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/campaign-research-test.ts",
+      "baseline_sha256": "0d7cae9b63d911cd86145e391c283e2ca00d5b0263e3605b799091257f157301",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/certification/boundary-corpus.ts",
+      "baseline_sha256": "4e05ed69007a934911abc4b73abe6de041d33f8ee862d902e6564813de4f77a2",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/certification/corpus.ts",
+      "baseline_sha256": "bc84962a3a1d41aa08003f63668c6f7a80dc63eacbf6cc735a25d520a421d4b6",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/certification/production-baseline-classifier-snapshot.ts",
+      "baseline_sha256": "12a034761858740cb0f0d764206719e3180018d39698df07efeecb18ea47943b",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/certification/run-certification.ts",
+      "baseline_sha256": "8eb6140b8180585ef6083b6f7136b32b4fa345fee984904c771c53b1f53f8029",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/certification/run-remediation-verification.ts",
+      "baseline_sha256": "3fe5bc2b839fd5fa4cd47a531119ea1c6c43865f8a6500809e93e7c078eb6c13",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/classification_aware_launch_readiness.sql",
+      "baseline_sha256": "64fea4b173aa5a8aca901770e792d090c4ef7111bb8711e67983ab6add3fcc59",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/client-portal-event-summary.sql",
+      "baseline_sha256": "0c93336b8d468b518ad9763a70cee6bf4004b362e3c3083051e2868d641f3819",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/client-portal-invitations.sql",
+      "baseline_sha256": "bdbb0c06d96a97f0ad2bf39430fd2b59d5acf825041496a439ed04f5434a5d8b",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/combined-acquisition-journey.sql",
+      "baseline_sha256": "dbeb0e0a88734808e5d14b93fde5019053fb8ec4fe0a9ba1e74cb3188cf28d11",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/combined-acquisition-simulation.mjs",
+      "baseline_sha256": "ddf3403255ca327aaee72ed3e4025bedb9acd72a7402014d3c1d9fac96c7395c",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/contact-capture-journey-test.ts",
+      "baseline_sha256": "eb519b7a366c503476c92abdf460281a7b6883fb8df702f93bc87736dd897d25",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/controlled-acquisition-journey.sql",
+      "baseline_sha256": "56d951d509b36445c0d6c4abb9ad2b7a7234605c659c68bfd955326f11d74917",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/corporate-campaign-launch.sql",
+      "baseline_sha256": "81a2f3d24943736924cf70127176b853f73b9667f55430ac0173c8a870e22510",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/eddie-sales-workspace.sql",
+      "baseline_sha256": "ad056c60800e67cd3e7f6441c311913c97cc62577ad2701e6899af25e6bafbfe",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/eddy-cancellation-email-evidence.sql",
+      "baseline_sha256": "1f09a617ab2d71cb698eb3efe67e9a02fbdffdf6e5421210cd1cc443422d3e62",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/eddy-marketing-support.sql",
+      "baseline_sha256": "165a2abbab930cacfa18f27dc425c90e6cefbedb4cb44d81cf6bc7fd1bda9b8e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/email-certification-test.ts",
+      "baseline_sha256": "7fea8d381111a976faa877fb2c22f8d5bab58efe4683baa615b9ca61929bb9c8",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/email-test.ts",
+      "baseline_sha256": "d1859a3a8ad4d355df225024bab71189463c0bcb4694482a429ea00fb09bfada",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/event-delivery.sql",
+      "baseline_sha256": "491aafac121fcfb5c14adc9c6acebe36899bf89ba0e5ab2d60f0ca90e65575e2",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/event-signals-test.ts",
+      "baseline_sha256": "8d0cdbc955f97fc9e305ec5db274ea60817a6c063d58a6cbb6a40289f8f2555f",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/followup-drafting-test.ts",
+      "baseline_sha256": "a7ba2810b9df1bda00056691dbc6109dfb05615f1a97298926f5ec395158c9f9",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/game_rpc_hardening.sql",
+      "baseline_sha256": "d385b40c1a86c0e76890ddab673a762be3693911a4608ca64d71e50dcd4d9681",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/game_rpc_hardening_fixture.sql",
+      "baseline_sha256": "0ab66bc7282cad1cd66e7354b2d5dc537169d2f0d1f5cb328a3ca2c07bf710a1",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/gmail-classification-injection-test.ts",
+      "baseline_sha256": "f72eafb183433a217a05a2037f73e3dc1b1e6037c007046d63ffc8c25f8d4748",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/gmail-classification-llm-failure-modes-test.ts",
+      "baseline_sha256": "0661608b58f38f1b6b40b269d931579cbf48bba17cb8e13a04ad377a5fb6d5a4",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/gmail-ingestion-integration-test.ts",
+      "baseline_sha256": "2153d2bfd76066c2b5e638390bb62abb9e10a75092903cbb1a93e09524fca315",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/gmail-reply-controls.sql",
+      "baseline_sha256": "dc4babd965ebdfce2d2b317570cea44d2aac971c635b5caff22b5ed2ab365dc5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/google-ads-inventory-test.ts",
+      "baseline_sha256": "9d042bb37d3a52d4e3340087fe4ee9be64cbaf8632c69e07cc29b42effa8efbb",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/google-ads-read-test.ts",
+      "baseline_sha256": "0d9d50838206cdd816b74b3e41984c00f6e38597411dce5955175581f90147db",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/growth-experiment-review-cycle.sql",
+      "baseline_sha256": "90eafdfb68b8743b613079c9055a7085d8c59485a3d781ff996b70f48a48a9b2",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/hot-lead-confidence-floor-verification.md",
+      "baseline_sha256": "a20ad99910dce8cf2eeda489e0a90d7f68a50f3d2690b68050b189ffcdc7639c",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/inquiry-sync.sql",
+      "baseline_sha256": "b0c1c342a70a609b2b605d88c732412ab5b816cb53046ec2e7f4b11efd723dbc",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/launch_phase_policy.sql",
+      "baseline_sha256": "c5d6c0447391fcdb4aeb79104569a6e02260da72973b54f1cb133fc9834bc4fb",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/lead-notifications-test.ts",
+      "baseline_sha256": "f550d2be018ee32dee8640a1316557de92b2983535b7af2ee71987efd71e91d3",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/local_stubs.sql",
+      "baseline_sha256": "0339a6b707be79655c29e619bce51dc2867440f23f00ba3602dfc12d0c01d365",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/manual-apollo-batch-budget.sql",
+      "baseline_sha256": "fab3f22bd95826f12bcd4ee475ef8c11b37b1099b177fffc6e61b51bc72135b2",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/manual-apollo-enrichment-test.ts",
+      "baseline_sha256": "5a6eda2c4e6ac531cb6bc6b832b5394c906006358316754057327810d153759f",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/manual-apollo-enrichment.sql",
+      "baseline_sha256": "1336e8858c1acc91483d4e5699985d9e39e3c9df68d33a6eaaa625dd8aeb226f",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/manual_certification_operator_controls.sql",
+      "baseline_sha256": "69fb4f02a137857d5f8fa9843be42b7b4610672e0c2e8e1557d3486a66ec7e92",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/manual_certification_race_fixture.sql",
+      "baseline_sha256": "d3aa1f2905d244ed79ad92e698f44672f0dcf61ea1f79dacc6cc1de05e50e553",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/marketing-delivery-test.ts",
+      "baseline_sha256": "6b7d80ba68fa76daee2eb0f100f6e38a64b440d9c85570a4b99ff5d1a65f900a",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/marketing-email-history.sql",
+      "baseline_sha256": "12bb35b988bb21e703f7d671406e0a2a6f8603eb6c676d9ba9195492e4c68583",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/marketing-entrypoints-test.ts",
+      "baseline_sha256": "3ab286438affcc01b6063f2e3bdd0d176a8e19d77da7d95bc254b4326c83a752",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/marketing-performance-sync-test.ts",
+      "baseline_sha256": "4ec8ac80fae4c8f6bd49ee9e48db002bfb3285731bc714d15d31c14b62286686",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/marketing-report-receipts-test.ts",
+      "baseline_sha256": "1f2a707d0ae32b3ebc62958b025a92da9f53f6213d1fefa0c84e09486736cf53",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/meta-advertising-safety-test.ts",
+      "baseline_sha256": "533a55588065a9ee0fde976757ccc3af2287e73e4cdff21883718e5bd04a340a",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/milestone1_deal_pipeline.sql",
+      "baseline_sha256": "54f94aba4ad6a601796d146e2f37df84004840c8e3009b3e43a2989d978a7f41",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/news-provider-cooldown.sql",
+      "baseline_sha256": "958c807ee5a20e5fcf498a07c3839e3b171e55ed0872bb957ade2735911e6472",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/news-provider-test.ts",
+      "baseline_sha256": "830279c073608242f0e31d345a2458078a04c059f840ccd4280a90178484b341",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/news-warm-journey-test.ts",
+      "baseline_sha256": "8be44be7736dcaff77ae293c96f936b03ae158efd7c68a46cb64a6a988cddee1",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/notify-new-lead-integration-test.ts",
+      "baseline_sha256": "207539331a9f2e0863521efd8ebd9f589bba3f0eb81f938d9df8f7c4b1c0ca5e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/nurture-stop-conditions.sql",
+      "baseline_sha256": "512f75ffc8f6ac67ac9d6bcd8481f05f2daade053834d95c3f71a8944ec5836e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/nurture-test.ts",
+      "baseline_sha256": "37315d16f1b7029f906c3481aa11f4ad439f268021e0b18cf3e822bf2c56b34f",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/outreach-history-gates-test.ts",
+      "baseline_sha256": "1160598b58156f4306dd90802efd8f69a8ed16817a412789c0cd1b7645d958c0",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/outreach-test.ts",
+      "baseline_sha256": "7be6a4e9d9aa14c1b1b67c34d7b58065e50d4218d75d03a647c3be49a552f401",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/payment-recovery.sql",
+      "baseline_sha256": "e22830b581609184df47d267c5dd160a40c6c9c0fb2bb13c801c1da95dbb04fe",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/prod_query.sh",
+      "baseline_sha256": "4438343fac3143c6a7c44a0994237752d70e901b2d169753547bd7285434c02d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/refund-reconciliation.md",
+      "baseline_sha256": "c5d74799a920f8178c1f39c30bab821084c16d6187367a774c3b5744a1354482",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/register_migration_once.mjs",
+      "baseline_sha256": "285a273b9e104e5fded0b215d7a9cc8ff61f27ab8ab68e10f84ad47f9587c4d8",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/research-collectors-test.ts",
+      "baseline_sha256": "c00c0da847402ed533d6f1728e540707dac318d29054194433014d16fe6c03a4",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/research-source-organic-drafts.sql",
+      "baseline_sha256": "23655846dd6135ff233779fcb0621ade65e29a5918cc78d8005aca00f2147317",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/run_manual_certification_tests.sh",
+      "baseline_sha256": "c6ec91ab6d08d43fef4ed817620f175f64da3eb5279c9f8416932b37df50485e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/runtime-test.ts",
+      "baseline_sha256": "32ef821825c112953b76667e6fad7dd08beb1b0188ee4bf4c5ba5dcfd7d1a479",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/sales-engine-hardening-verification.md",
+      "baseline_sha256": "4dd21f61cba5459f1fca36f1fa8f5a8ea4ed437b72b55e75b1f933647a5d1173",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/send-nurture-emails-integration-test.ts",
+      "baseline_sha256": "5beaade15183ac07bc3f730b19ec538c46a2804627e954e848ec3e7ac9cd0fb7",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/stalled-inquiry-notification.sql",
+      "baseline_sha256": "f07919dd11710c0c8d267c83ba207366f2de77fe123944420cd97a242086cc48",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/voice-brief-test.ts",
+      "baseline_sha256": "e0519aa44adbd4a3d95c0789d856bb8338fc65a7089753afb5b13095dbe01978",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/warm-queue-off-control.sql",
+      "baseline_sha256": "9f3ffeb0fca0b5a4a4a176fe13e9f228098570d50ee9d41e62646d8cdd101180",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/website-availability.sql",
+      "baseline_sha256": "31683f317ddfcf82f04e3f1972e0bc7f7fbc5428c5cdd932f216ec7848b932dd",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/website-booking-confirmation.sql",
+      "baseline_sha256": "27a04bf0cd8e6ba3df5cbd26b6c6bd00debe1937fc5400af6a8a761cb6936326",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/website-booking-preparation.sql",
+      "baseline_sha256": "1e46f02882e01c676a865b39e75c9e96bf7865c0e4c05274d5e6df0127317a62",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/website-client-membership-access.sql",
+      "baseline_sha256": "eb95c8eb41544a4576f3f950aefa4b5eb3ad6a872ad9cedcc83aa8fb35a94ee9",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/website-client-request-access.sql",
+      "baseline_sha256": "b014e9c08f65a82336b01a9696959dc7e194f99aad85edb689f8ccff84b50301",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/website-commercial-session-access.sql",
+      "baseline_sha256": "f987927c29081eb1e57ffbd7e2aa8f1df4145f74dd72f8b719399b5fd14e704a",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/website-conversion-staff-access.sql",
+      "baseline_sha256": "7c836adeea44b25940a616d3d72b0c5364fc6219a26798ec8ca062e49feaf0c6",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/website-data-boundaries.sql",
+      "baseline_sha256": "8b5d3a39aa3a6493d5c43dbc1a4c2feea2d88ddb72c8bc77ddaf19af95d8cb00",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/website-event-capacity.sql",
+      "baseline_sha256": "6e4cf9fb4d16c1fbcc0e5147cf3bd4d9f63d1ca8371c537174431c0ee2dae003",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/website-incident-recovery.sql",
+      "baseline_sha256": "1ab51ceb134fc1218bdd6189d4178e354f39667e9591f2d90cdda7aefe6da2f8",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/website-proposal-receipts.sql",
+      "baseline_sha256": "a3d2f9c93816268b5ac515493ddeabc4bf8f0903f269d25cbfe52aa42ed35323",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/website-provider-access-test.ts",
+      "baseline_sha256": "063aa1eceab3cefa9f5b114ba01b7100a83009ff521bac9892065bce1ec40a4b",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/website-reply-finalization.sql",
+      "baseline_sha256": "fcc4ae77335d5e2fde5e2e5d0f46ab283a7f9dfd44490a7fbf0ada073025986f",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/website-review-worker-permissions.sql",
+      "baseline_sha256": "ec560948ab829c3d83cb6de964a06e184feead3404d55eb45c638af497a18edc",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/website-service-rpc-access.sql",
+      "baseline_sha256": "965013eab7761ff48be5b1ee04244b2e1bd8c61d40cc0f66fba90dbcfa5bdaa0",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/website-staff-policy-access.sql",
+      "baseline_sha256": "9e9f8b27adc1f94bf4ce976e5656fce2494711952a85f6627e7b09a7ae0d596d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/tests/website-voice-brief-contract.sql",
+      "baseline_sha256": "90cf0a62a981fd488ce7fc2c6a1ebbf649eca134c8683da91bf31dfbdcf49197",
+      "unchanged": true
+    },
+    {
+      "path": "tsconfig.json",
+      "baseline_sha256": "a2c3ac3f3aed165644e7054974eee2e1cfe7a6863b9798e79a51171346eca054",
+      "unchanged": true
+    },
+    {
+      "path": "tsconfig.strict.json",
+      "baseline_sha256": "5b90677c8df9599f07773707f8c4685db62be786c9d08f7cff33a7717e121447",
+      "unchanged": true
+    },
+    {
+      "path": "vitest.config.mjs",
+      "baseline_sha256": "46aa4a6eb93cb84cd017fec7bfff59020684cd555a53f58f8d61b0ee388e320a",
+      "unchanged": true
+    }
+  ],
+  "priorMainStatusJSONFieldsPreserved": true,
+  "databaseFixturesCreated": 0,
+  "productionDataReadOrModified": false,
+  "originalBranchClean": true,
+  "phase2DeferralsOpen": 7,
+  "productionSafetyFindingsOpen": 5
+}

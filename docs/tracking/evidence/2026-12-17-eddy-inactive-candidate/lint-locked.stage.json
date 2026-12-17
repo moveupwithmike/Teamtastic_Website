@@ -1,0 +1,21 @@
+{
+  "stage": "lint-locked",
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "."
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 10.98,
+  "resourcesBefore": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 32645 \nPages purgeable: 3432 \nPages purged: 242146094 \n\nSwap I/O:\nSwapins: 797239151 \nSwapouts: 810530314 \n\nPage Q counts:\nPages active: 169976 \nPages inactive: 166367 \nPages speculative: 3096 \nPages throttled: 0 \nPages wired down: 212153 \n\nCompressor Stats:\nPages used by compressor: 427023 \nPages decompressed: 9504450262 \nPages compressed: 9753621486 \n\nFile I/O:\nPageins: 138209018 \nPageouts: 4045713 \n\nSystem-wide memory free percentage: 36%\n",
+    "swap": "vm.swapusage: total = 18432.00M  used = 17851.38M  free = 580.62M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    38Gi    91%    3.4M  397M    1%   /System/Volumes/Data\n"
+  },
+  "resourcesAfter": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 55158 \nPages purgeable: 10 \nPages purged: 242162125 \n\nSwap I/O:\nSwapins: 797246620 \nSwapouts: 810530314 \n\nPage Q counts:\nPages active: 125526 \nPages inactive: 146130 \nPages speculative: 4474 \nPages throttled: 0 \nPages wired down: 218736 \n\nCompressor Stats:\nPages used by compressor: 461514 \nPages decompressed: 9505018577 \nPages compressed: 9754255201 \n\nFile I/O:\nPageins: 138211145 \nPageouts: 4045787 \n\nSystem-wide memory free percentage: 32%\n",
+    "swap": "vm.swapusage: total = 18432.00M  used = 17747.38M  free = 684.62M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    38Gi    91%    3.4M  396M    1%   /System/Volumes/Data\n"
+  },
+  "environment": "Node24.24.0; no environment credential files copied; optional evidence-output flags unset; telemetry off"
+}

@@ -1,3 +1,23 @@
+## Current local candidate — December 17, 2026
+
+**Local inactive candidate: PASS; human review pending. Not merged, deployed or activated.** This dated entry adds to current-main status rather than copying the local branch's historical status replacements.
+
+| Area | Status |
+|---|---|
+| Passive conversation context / drafting policy / candidate libraries | 335 new tests pass; production routes and composers do not import them |
+| Current live Office previews | Main bytes preserved; 150 focused preview checks pass; all 1,215 existing main tests pass |
+| Production reader, local SQL and Office hook replacements | Excluded; retained on the accepted local branch |
+| Mixed service test | Pure service checks separated; six hook-specific cases preserved locally |
+| Seven Phase 2 deferrals / five production findings | OPEN; no activation acceptance implied |
+| V01/V02 historical causes | Unconfirmed; controlled mechanisms do not establish old root causes |
+| Main promotion | On hold for owner review and separate authorization |
+
+Final fresh-install Website: **1,550 tests / 142 files passed**. Normal/configured strict/new-TypeScript strict, lint and Webpack pass. High-severity audit gate passes; one moderate semver advisory, one image warning and optional expanded-strict legacy-JS diagnostics remain documented.
+
+[Candidate report](evidence/2026-12-17-eddy-inactive-candidate/README.md). Stripe simulated; enrichment, outbound, social, Reddit and ad writes off. No production/provider/record/task/schedule changes; gameplay/server/host excluded. Earlier dated assessments below retain their original scope.
+
+---
+
 # Eddy module assessment
 
 ## First-contact V2 release — December 13, 2026 (published and live verified)

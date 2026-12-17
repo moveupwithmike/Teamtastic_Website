@@ -1,0 +1,42 @@
+src/lib/server/office/first-contact-preview.js(4,19): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/lib/server/office/first-contact-preview.js(9,44): error TS7031: Binding element 'voice' implicitly has an 'any' type.
+src/lib/server/office/first-contact-preview.js(9,51): error TS7031: Binding element 'companyName' implicitly has an 'any' type.
+src/lib/server/office/first-contact-preview.js(10,23): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/lib/server/office/first-contact-preview.js(10,30): error TS7006: Parameter 'role' implicitly has an 'any' type.
+src/lib/server/office/first-contact-preview.js(12,17): error TS7006: Parameter 'entries' implicitly has an 'any' type.
+src/lib/server/office/first-contact-preview.js(12,26): error TS7006: Parameter 'role' implicitly has an 'any' type.
+src/lib/server/office/first-contact-preview.js(12,50): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/lib/server/office/first-contact-preview.js(13,35): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/lib/server/office/first-contact-preview.js(17,71): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/lib/server/office/first-contact-preview.js(17,73): error TS7006: Parameter 'b' implicitly has an 'any' type.
+src/lib/server/office/first-contact-preview.js(21,21): error TS7006: Parameter 'prefix' implicitly has an 'any' type.
+src/lib/server/office/first-contact-preview.js(21,58): error TS7006: Parameter 'tag' implicitly has an 'any' type.
+src/lib/server/office/first-contact-preview.js(28,18): error TS7006: Parameter 'text' implicitly has an 'any' type.
+src/lib/server/office/first-contact-preview.js(33,57): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(3,29): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(3,36): error TS7006: Parameter 'tag' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(7,20): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(8,56): error TS7006: Parameter 'tag' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(11,21): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(11,28): error TS7006: Parameter 'selections' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(13,44): error TS7006: Parameter 'tag' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(18,17): error TS7006: Parameter 'entries' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(18,26): error TS7006: Parameter 'selections' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(19,25): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(19,69): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(21,72): error TS7006: Parameter 'tag' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(22,13): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(22,16): error TS7006: Parameter 'b' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(25,20): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(29,35): error TS7031: Binding element 'voice' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(29,42): error TS7031: Binding element 'channel' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(29,51): error TS7031: Binding element 'audience' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(29,61): error TS7031: Binding element 'objective' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(31,29): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(32,32): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(42,50): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(48,32): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(53,46): error TS7006: Parameter 'tag' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(60,65): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(62,28): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/lib/server/office/social-brand-drafts.js(62,71): error TS7006: Parameter 'entry' implicitly has an 'any' type.

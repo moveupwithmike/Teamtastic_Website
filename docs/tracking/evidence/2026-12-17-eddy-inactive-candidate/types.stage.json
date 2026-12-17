@@ -1,0 +1,21 @@
+{
+  "stage": "types",
+  "command": [
+    "node",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 7.58,
+  "resourcesBefore": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 4482 \nPages purgeable: 2 \nPages purged: 241660974 \n\nSwap I/O:\nSwapins: 796862174 \nSwapouts: 810148461 \n\nPage Q counts:\nPages active: 182612 \nPages inactive: 175013 \nPages speculative: 6897 \nPages throttled: 0 \nPages wired down: 222071 \n\nCompressor Stats:\nPages used by compressor: 420338 \nPages decompressed: 9489213082 \nPages compressed: 9737762894 \n\nFile I/O:\nPageins: 137989352 \nPageouts: 4042394 \n\nSystem-wide memory free percentage: 36%\n",
+    "swap": "vm.swapusage: total = 18432.00M  used = 17938.25M  free = 493.75M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    39Gi    91%    3.3M  404M    1%   /System/Volumes/Data\n"
+  },
+  "resourcesAfter": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 59244 \nPages purgeable: 2 \nPages purged: 241669551 \n\nSwap I/O:\nSwapins: 796865282 \nSwapouts: 810160909 \n\nPage Q counts:\nPages active: 131784 \nPages inactive: 148652 \nPages speculative: 1126 \nPages throttled: 0 \nPages wired down: 217357 \n\nCompressor Stats:\nPages used by compressor: 453005 \nPages decompressed: 9489661583 \nPages compressed: 9738344004 \n\nFile I/O:\nPageins: 137991384 \nPageouts: 4042442 \n\nSystem-wide memory free percentage: 33%\n",
+    "swap": "vm.swapusage: total = 18432.00M  used = 18084.75M  free = 347.25M  (encrypted)\n",
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    39Gi    91%    3.3M  404M    1%   /System/Volumes/Data\n"
+  },
+  "environment": "Node24.24.0; no environment credential files copied; optional evidence-output flags unset; telemetry off"
+}

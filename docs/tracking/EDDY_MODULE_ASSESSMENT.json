@@ -12354,5 +12354,51 @@
       "No new provider, paid lookup, sending, Stripe or gameplay test"
     ],
     "next": "Review fictional-case results, then separately scope any real-contact beta; keep acquisition and sending off. Ashley task remains open."
+  },
+  "inactive_candidate_2026_12_17": {
+    "state": "PASS for local inactive candidate; human review pending; not published or activated",
+    "baseline_main": "9644207d685f21fada1e3c12a132cae4ed945a36",
+    "preserved_local_source": "236c63939b0dd1ba1ff8c7aaa38ca47452df1410",
+    "scope": "Passive context/policy/draft libraries and fictional tests only. Current-main Office runtime and production migrations unchanged.",
+    "live_context_aware_preview_integration": "NOT INCLUDED; existing Office previews preserved",
+    "test_split": "Pure preview service tests selected; six hook-dependent cases and unused mock Office adapter retained on source branch",
+    "phase2_deferrals": {
+      "count": 7,
+      "state": "OPEN"
+    },
+    "production_safety_findings": {
+      "count": 5,
+      "state": "OPEN"
+    },
+    "historical_incidents": {
+      "V01": "OPEN; original cause unconfirmed",
+      "V02": "OPEN; original cause unconfirmed"
+    },
+    "restrictions": "No pushes, merges, deployments, activation, providers, sending, scheduling, protected-record edits or production operations; Stripe simulated; enrichment/outbound/social/Reddit/ad writes off; gameplay/server/host excluded",
+    "evidence": "docs/tracking/evidence/2026-12-17-eddy-inactive-candidate/README.md",
+    "verification": {
+      "website": {
+        "passed": 1550,
+        "files": 142,
+        "failed": 0
+      },
+      "unchanged_main_tests": {
+        "passed": 1215,
+        "files": 133
+      },
+      "new_tests": {
+        "passed": 335,
+        "files": 9
+      },
+      "existing_preview_focused_tests": 150,
+      "normal_types": "PASS",
+      "configured_strict": "PASS",
+      "new_TS_strict": "PASS",
+      "lint": "PASS; one inherited warning",
+      "webpack": "PASS",
+      "audit_high_gate": "PASS; one moderate semver advisory OPEN",
+      "expanded_legacy_JS_strict": "FAIL: 42 inherited diagnostics; retained; not a required configured gate"
+    },
+    "next_step": "Owner review of inactive candidate; no push/merge/deployment/activation authorized"
   }
 }
