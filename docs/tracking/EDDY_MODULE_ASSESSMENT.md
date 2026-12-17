@@ -1,3 +1,11 @@
+## Local deployment guard — December 17, 2026
+
+**PASS for local preparation; unpublished.** The inactive candidate now sets `git.deploymentEnabled` to boolean `false`. All three cron entries are preserved exactly. Seventeen existing mocked cron checks pass, and the official schema constraints for all fields used by this configuration pass. The full vendor schema has an unrelated metadata inconsistency; this is retained as a validation limitation rather than reported as a full-schema PASS.
+
+Hosted Vercel settings remain unchanged. The guard must be present in the published branch and merged head; it does not cancel existing work, stop current cron jobs, or prevent manual deployments. No push, merge, deployment or activation is authorized. [Guard evidence](evidence/2026-12-17-local-deployment-guard/README.md). All operational restrictions and open safety findings remain unchanged.
+
+---
+
 ## Current local candidate — December 17, 2026
 
 **Local inactive candidate: PASS; human review pending. Not merged, deployed or activated.** This dated entry adds to current-main status rather than copying the local branch's historical status replacements.

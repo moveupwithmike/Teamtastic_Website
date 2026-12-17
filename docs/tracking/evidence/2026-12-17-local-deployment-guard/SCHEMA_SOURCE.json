@@ -1,0 +1,7 @@
+{
+  "url": "https://openapi.vercel.sh/vercel.json",
+  "sha256": "60eca67d762358c3512e2682fbf51f0b37c6100e8cc994f0277a79830a3eda47",
+  "gitDocumentation": "https://vercel.com/docs/project-configuration/git-configuration",
+  "baselineCommit": "c29e63b1603c36d0e6b28ce212b27191279e551e",
+  "scope": "Local configuration only; no Vercel CLI/API write or deployment used"
+}

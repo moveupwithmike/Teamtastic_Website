@@ -12399,6 +12399,15 @@
       "audit_high_gate": "PASS; one moderate semver advisory OPEN",
       "expanded_legacy_JS_strict": "FAIL: 42 inherited diagnostics; retained; not a required configured gate"
     },
-    "next_step": "Owner review of inactive candidate; no push/merge/deployment/activation authorized"
+    "next_step": "Owner review of inactive candidate; no push/merge/deployment/activation authorized",
+    "deployment_guard": {
+      "state": "PREPARED AND VERIFIED LOCALLY; unpublished; hosted Git automation unchanged",
+      "config": "vercel.json: git.deploymentEnabled=false",
+      "crons": "All 3 entries preserved byte-for-byte outside guard insertion",
+      "freshTests": "17 existing cron tests passed; every applicable official config schema constraint passed",
+      "schemaLimitation": "Full downloaded vendor schema meta-compilation blocked by unrelated unused trigger definitions; preserved and documented",
+      "evidence": "docs/tracking/evidence/2026-12-17-local-deployment-guard/README.md",
+      "nextStep": "Separate publication authorization; do not push an unguarded branch or merged head; no manual deployment or activation"
+    }
   }
 }

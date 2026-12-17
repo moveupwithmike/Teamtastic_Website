@@ -1,0 +1,6 @@
+{
+  "attempt1": "No Draft-04 meta-schema registered; no config validation result returned",
+  "attempt2": "Full upstream schema is meta-invalid in unrelated unused function-trigger definitions; this affects validation setup before either old or new config can be checked",
+  "finalVerification": "Register bundled Draft-04 metadata; preserve every root constraint and the unmodified official schemas for both used fields (git and crons); reject any other root field; all applicable schema constraints PASS",
+  "notClaimed": "Full vendor schema compilation PASS, live Git event prevention or hosted acceptance"
+}

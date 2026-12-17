@@ -1,0 +1,13 @@
+{
+  "baseline": "c29e63b1603c36d0e6b28ce212b27191279e551e",
+  "trackedChangesBeforeStatusDocumentation": [
+    "vercel.json"
+  ],
+  "protectedMainSourceTestSqlConfigFilesUnchanged": 802,
+  "gitGuardOnlyRuntimeConfigurationChange": true,
+  "priorTestResults": "1,550 Website tests, normal/configured strict/new-module strict types, lint and Webpack retained as historical candidate evidence under unchanged application/dependency hashes; not rerun or recounted as fresh",
+  "freshCronTestsPassed": 17,
+  "hostedSettingsChanged": false,
+  "productionDataReadOrModified": false,
+  "pushMergeDeployActivation": false
+}
