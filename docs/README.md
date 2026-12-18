@@ -59,6 +59,8 @@ docs/
 
 - [Local conversation-aware fictional beta results](tracking/evidence/2026-12-17-conversation-aware-beta-run/README.md) —22 scenario groups PASS, full regressions/types/lint/build verified; no production integration or activation.
 
+- [Accepted local conversation-aware beta](tracking/evidence/2026-12-17-conversation-aware-beta-acceptance/README.md) — owner accepts22 local cases and evidence; no production integration or activation approval.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |

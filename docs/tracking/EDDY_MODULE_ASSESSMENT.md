@@ -1,3 +1,9 @@
+## Local conversation-aware beta accepted — December17,2026
+
+**Owner ACCEPTED** the22-case local beta and recorded regression/integrity results. [Acceptance scope](evidence/2026-12-17-conversation-aware-beta-acceptance/README.md). Authorized next: safely merge test/evidence files, then prepare an integration plan only. No application implementation, production data change, provider or feature activation. Guard/restrictions and tasks/Ashley/Gmail unchanged. Seven deferrals and five production findings OPEN. Earlier pending-human-review wording below is historical and superseded for this local scope.
+
+---
+
 ## Conversation-aware fictional beta completed locally — December17,2026
 
 **PASS recommendation; human acceptance pending.** All22 scenario groups,1,609 final Website tests, normal/configured-strict types, lint and Webpack PASS.62 captured subcase/context outputs cover candidates and conservative holds. Full0/5/200/201/202/1,000 memory histories and honest201-row truncation pass. New test-only type errors were corrected; original failures retained. No application defect demonstrated or runtime change made.
