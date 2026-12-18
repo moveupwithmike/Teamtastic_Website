@@ -1,0 +1,7 @@
+
+> temp_next_app@0.1.0 typecheck
+> next typegen && tsc --noEmit --incremental false
+
+Generating route types...
+✓ Types generated successfully
+src/lib/server/draft-preview/beta-acceptance.test.js(69,149): error TS2739: Type '{ source: { table: string; id: string; hash: string; createdAt: null; updatedAt: null; }; }' is missing the following properties from type '{ source: Source; at: string; classification: string; classificationProvenance: ClassificationProvenance; }': at, classification, classificationProvenance

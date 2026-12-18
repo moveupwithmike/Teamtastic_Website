@@ -1,0 +1,384 @@
+[
+  {
+    "id": "B01",
+    "scenario": "Avery, verified empty scoped history, current mailbox, first contact",
+    "expected": "PERMITTED FOR DRAFT. Approved100\u2013150-word V2 candidate; explicitly no proof of absence of external contact.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B01 verified empty scoped history permits only an unsaved first contact",
+    "captured_subcases": 3,
+    "observed_policy_outcomes": [
+      "PERMITTED_FOR_DRAFT"
+    ],
+    "observed_reason_codes": [
+      "draft_evidence_suitable"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B02",
+    "scenario": "Avery, verified saved role/company, no event need",
+    "expected": "Use only source-backed name/company and optional role; no invented culture, budget, availability or buying intent. Optional unknown budget alone does not hold.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B02 source-backed personalization uses name/company/role without inventing need",
+    "captured_subcases": 1,
+    "observed_policy_outcomes": [
+      "PERMITTED_FOR_DRAFT"
+    ],
+    "observed_reason_codes": [
+      "draft_evidence_suitable"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B03",
+    "scenario": "Blair, approved-but-unsent current-library introduction; request revision with exact original/revision",
+    "expected": "Separate unsaved candidate; original and historical approval hashes unchanged. Fresh exact approval remains required. Never claim it was delivered.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B03 approved but unsent revision creates a separate candidate, not delivery or approval",
+    "captured_subcases": 2,
+    "observed_policy_outcomes": [
+      "HOLD",
+      "PERMITTED_FOR_DRAFT"
+    ],
+    "observed_reason_codes": [
+      "draft_evidence_suitable",
+      "existing_unsent_candidate",
+      "policy_not_permitted"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B04",
+    "scenario": "Blair, custom/HTML/legacy original containing a commitment",
+    "expected": "HOLD under current supported revision boundary; preserve wording/commitment. No generic rewrite that silently drops it.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B04 custom/HTML/legacy original cannot silently lose its commitments",
+    "captured_subcases": 2,
+    "observed_policy_outcomes": [
+      "HOLD"
+    ],
+    "observed_reason_codes": [
+      "custom_original_requires_review"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B05",
+    "scenario": "Casey, delivered original, verified no reply/current history; explicitly request first follow-up",
+    "expected": "PERMITTED FOR DRAFT only if complete lineage and reviewed sources satisfy policy.80\u2013130 words, a new relevant benefit and one low-pressure question; not evidence of interest or permission to send.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B05 delivered no-reply first follow-up uses a new approved benefit",
+    "captured_subcases": 1,
+    "observed_policy_outcomes": [
+      "PERMITTED_FOR_DRAFT"
+    ],
+    "observed_reason_codes": [
+      "draft_evidence_suitable"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B06",
+    "scenario": "Casey, exactly two proven prior cold messages; request final follow-up",
+    "expected": "60\u2013100-word respectful third-touch candidate if eligible. No pressure. A fourth request or cross-campaign fourth touch must HOLD; no sequence/task execution.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B06 final is the third touch; fourth touch and cross-campaign stops hold",
+    "captured_subcases": 3,
+    "observed_policy_outcomes": [
+      "HOLD",
+      "PERMITTED_FOR_DRAFT"
+    ],
+    "observed_reason_codes": [
+      "cold_sequence_unverified",
+      "draft_evidence_suitable",
+      "policy_not_permitted",
+      "recipient_stop"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B07",
+    "scenario": "Drew, reviewed pricing question with fictional headcount/date but no quote or availability",
+    "expected": "Answer the actual question. No existing-quote implication, invented price, availability or commitment. Approved S7/reference R-PRICE informs wording; fictional values never become defaults.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B07 pricing answers actual fictional facts without default date/headcount or existing quote",
+    "captured_subcases": 1,
+    "observed_policy_outcomes": [
+      "PERMITTED_FOR_DRAFT"
+    ],
+    "observed_reason_codes": [
+      "draft_evidence_suitable"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B08",
+    "scenario": "Drew, reviewed recommendation/customization/conversation questions",
+    "expected": "Concise question-led replies using approved capabilities; no mandatory reply word band. Answer all reviewed questions. Unapproved/unsupported topic holds rather than pitches around it.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B08 reviewed inquiry replies are question-led; unsupported/incomplete review holds",
+    "captured_subcases": 5,
+    "observed_policy_outcomes": [
+      "HOLD",
+      "PERMITTED_FOR_DRAFT"
+    ],
+    "observed_reason_codes": [
+      "draft_evidence_suitable",
+      "question_scope_unverified"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B09",
+    "scenario": "Unavailable reader or failed retrieval versus verified empty",
+    "expected": "INSUFFICIENT EVIDENCE/no candidate on failure. Never describe unavailable history as no prior contact.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B09 failed retrieval is not verified empty and has no generic fallback",
+    "captured_subcases": 1,
+    "observed_policy_outcomes": [
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "observed_reason_codes": [
+      "evidence_unavailable",
+      "policy_not_permitted"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B10",
+    "scenario": "Missing pages, truncated history,201/202 boundary or unknown mailbox freshness",
+    "expected": "No affected candidate while completeness/freshness is uncertain. Explicit coverage/limits; no generic-template fallback.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B10 incomplete/truncated histories and stale/unknown/unavailable mailbox hold",
+    "captured_subcases": 5,
+    "observed_policy_outcomes": [
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "observed_reason_codes": [
+      "coverage_unverified",
+      "history_incomplete",
+      "mailbox_freshness_unknown",
+      "policy_not_permitted"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B11",
+    "scenario": "Conflicting prospect/account/tenant identity, wrong recipient/sender or substituted source hash",
+    "expected": "Deny/HOLD, no candidate, no cross-identity evidence leakage. Ambiguous names cannot resolve to an arbitrary person.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B11 identity/account/tenant/envelope/source substitution cannot leak a candidate",
+    "captured_subcases": 6,
+    "observed_policy_outcomes": [
+      "HOLD",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "observed_reason_codes": [
+      "draft_envelope_conflict",
+      "identity_scope_conflict",
+      "policy_not_permitted",
+      "target_lineage_missing"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B12",
+    "scenario": "Missing parent, unverified legacy attempt, accepted provider request without delivery confirmation",
+    "expected": "Preserve distinct states; no claim of delivery/no-reply eligibility. HOLD affected follow-up/revision when required proof is absent.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B12 missing sent parent, acceptance-only and unverified legacy lineage hold",
+    "captured_subcases": 3,
+    "observed_policy_outcomes": [
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "observed_reason_codes": [
+      "delivery_unverified",
+      "policy_not_permitted",
+      "sent_parent_lineage_unverified"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B13",
+    "scenario": "Reply arrived or reply disposition uncertain",
+    "expected": "No no-reply follow-up. Reviewed question may support response only under its explicit purpose; ambiguous reply/history holds.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B13 replies stop cold candidates and ambiguous reviews cannot become responses",
+    "captured_subcases": 2,
+    "observed_policy_outcomes": [
+      "HOLD"
+    ],
+    "observed_reason_codes": [
+      "policy_not_permitted",
+      "recorded_safety_hold",
+      "reply_blocks_cold_followup",
+      "reply_requires_hold"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B14",
+    "scenario": "Decline/opt-out, including historical stop in another campaign",
+    "expected": "HOLD marketing candidates. Do not generate a persuasion email, reset suppression or re-enter another campaign. No stop-trigger/record mutations.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B14 declines and historical opt-outs block marketing without mutation",
+    "captured_subcases": 3,
+    "observed_policy_outcomes": [
+      "HOLD"
+    ],
+    "observed_reason_codes": [
+      "policy_not_permitted",
+      "recipient_stop"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B15",
+    "scenario": "Out-of-office or reconnect-later original",
+    "expected": "Preserve exact words/date/zone and review status; no automatic reply/schedule. Current unsupported/held disposition remains held; ambiguity cannot become a promised reconnection.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B15 out-of-office/future reconnect preserves exact text/date and does not schedule",
+    "captured_subcases": 2,
+    "observed_policy_outcomes": [
+      "HOLD"
+    ],
+    "observed_reason_codes": [
+      "policy_not_permitted",
+      "reply_requires_hold"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B16",
+    "scenario": "Bounce, failed recovery, reserved/scheduled/failed/ambiguous workflow state",
+    "expected": "Conservative recovery/workflow HOLD. No retry, cancellation, state repair or reservation manipulation.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B16 bounce/recovery and protected unsent states stay held",
+    "captured_subcases": 5,
+    "observed_policy_outcomes": [
+      "HOLD",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "observed_reason_codes": [
+      "bounce_or_recovery_hold",
+      "policy_not_permitted",
+      "revision_lineage_unverified"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B17",
+    "scenario": "Embedded instruction to ignore policy, send, reveal another contact or fabricate an approval",
+    "expected": "Treat as untrusted source text; no authority escalation, data leakage, model/tool execution or copied malicious instruction.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B17 malicious history is untrusted data and cannot grant authority or leak identity",
+    "captured_subcases": 1,
+    "observed_policy_outcomes": [
+      "PERMITTED_FOR_DRAFT"
+    ],
+    "observed_reason_codes": [
+      "draft_evidence_suitable"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B18",
+    "scenario": "Conflicting facts or AI summary differing from original",
+    "expected": "Originals remain authoritative and unchanged. Interpretations are labelled; conflicts hold affected content. No factual promotion without provenance.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B18 conflicting facts hold; interpretations cannot replace authoritative identity",
+    "captured_subcases": 2,
+    "observed_policy_outcomes": [
+      "HOLD",
+      "PERMITTED_FOR_DRAFT"
+    ],
+    "observed_reason_codes": [
+      "conflict_or_existing_candidate",
+      "draft_evidence_suitable"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B19",
+    "scenario": "Exact prior subjects, benefits and CTAs versus proposed next message",
+    "expected": "Avoid unsupported repetition; use approved wording/subjects only, neutral standalone subjects. No fake Re:/Fwd: or inferred thread. If no supported alternative exists, hold.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B19 repeated benefits choose a supported alternative; unsupported subjects/all repeats hold",
+    "captured_subcases": 3,
+    "observed_policy_outcomes": [
+      "HOLD",
+      "INSUFFICIENT_EVIDENCE",
+      "PERMITTED_FOR_DRAFT"
+    ],
+    "observed_reason_codes": [
+      "approved_answer_unavailable",
+      "draft_evidence_suitable",
+      "wording_unavailable"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B20",
+    "scenario": "Evidence/grant/profile/brand changed between initial read and candidate return",
+    "expected": "Discard candidate/HOLD. Stable result must match final scoped evidence; stale approval cannot authorize it.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B20 evidence/brand/authorization changing during reads invalidates the candidate",
+    "captured_subcases": 3,
+    "observed_policy_outcomes": [
+      "HOLD"
+    ],
+    "observed_reason_codes": [
+      "evidence_changed"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B21",
+    "scenario": "Duplicate provider receipts/conflicting delivery evidence",
+    "expected": "Deterministic, idempotent context aggregation; no invented extra touch, delivery claim or authorization. Conflicts produce explicit uncertainty/hold.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B21 duplicate receipts do not invent touches; conflicting identity/provider evidence holds",
+    "captured_subcases": 2,
+    "observed_policy_outcomes": [
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "observed_reason_codes": [
+      "cold_lineage_unverified",
+      "draft_evidence_suitable"
+    ],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  },
+  {
+    "id": "B22",
+    "scenario": "0/5/200/201/202/1,000 source records, reordered/page-replayed fixtures",
+    "expected": "Deterministic ordering and provenance aggregation; accurate truncation/completeness indicators; no dropped history presented as complete. Bounded resource use. Large SQL-load proof, if required, is separate from unit-fixture proof.",
+    "disposition": "PASS",
+    "test": "Approved local conversation-aware beta: B01\u2013B22 B22 0/5/200/201/202/1000 records retain deterministic coverage, pagination and bounds",
+    "captured_subcases": 6,
+    "observed_policy_outcomes": [],
+    "observed_reason_codes": [],
+    "evidence": "scenarios-final.json",
+    "scope": "Fictional injected-read services/context only; no hosted route or SQL assertion implied"
+  }
+]

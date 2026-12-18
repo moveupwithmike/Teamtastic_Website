@@ -55,6 +55,12 @@ docs/
 
 - [Owner acceptance: limited draft-only beta](tracking/evidence/2026-12-17-draft-only-beta-acceptance/README.md) — Alina/Ngoc suitability and exact previews accepted; tasks open, no outreach/integration approval.
 
+- [Proposed conversation-aware draft-only beta test plan](tracking/evidence/2026-12-17-conversation-aware-beta-plan/PLAN.md) —22 fictional cases, dependencies and acceptance gates; review only, no implementation or activation.
+
+- [Local conversation-aware fictional beta results](tracking/evidence/2026-12-17-conversation-aware-beta-run/README.md) —22 scenario groups PASS, full regressions/types/lint/build verified; no production integration or activation.
+
+- [Accepted local conversation-aware beta](tracking/evidence/2026-12-17-conversation-aware-beta-acceptance/README.md) — owner accepts22 local cases and evidence; no production integration or activation approval.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |

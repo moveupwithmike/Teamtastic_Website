@@ -1,0 +1,23 @@
+{
+  "state": "ACCEPTED by owner for approved local fictional beta scope",
+  "date": "2026-12-17",
+  "owner_instruction": "Accept the local beta results. Safely merge the tests and evidence into main, then prepare the next integration plan. Keep the guard and all restrictions; leave tasks, Ashley and Gmail unchanged. Do not implement or activate anything.",
+  "accepted_evidence_commit": "60f99f64827df48424ca4ff28e8e90cecb14d31d",
+  "accepted_plan_commit": "c484cf88e7fabf195329f317c4f981c8fe16f9dd",
+  "results": {
+    "fictional_scenario_groups": 22,
+    "passed": 22,
+    "failed": 0,
+    "blocked": 0,
+    "final_website_tests": 1609,
+    "normal_strict_types_lint_webpack": "PASS"
+  },
+  "scope": "Existing local fictional services, reference previews, regression and integrity evidence only",
+  "supersedes": "Pending human-acceptance wording in original run report; original test/failure records retained unchanged",
+  "next_authorized": "Merge tests/documentation only; prepare review-only next integration plan",
+  "implementation_activation_or_production_data_authorized": false,
+  "provider_or_sending_authorized": false,
+  "named_records_tasks_gmail": "unchanged; no production data access necessary",
+  "guard_crons": "unchanged",
+  "seven_deferrals_five_findings": "OPEN"
+}

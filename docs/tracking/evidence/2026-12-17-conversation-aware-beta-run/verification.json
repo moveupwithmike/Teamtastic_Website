@@ -1,0 +1,186 @@
+{
+  "recommendation": "PASS for approved local fictional beta; awaiting human acceptance",
+  "scenarios": {
+    "passed": 22,
+    "failed": 0,
+    "blocked": 0,
+    "matrix": "SCENARIO_MATRIX.json",
+    "captured_results": 62
+  },
+  "fresh_final_checks": {
+    "full_website": {
+      "passed": 1609,
+      "files": 144,
+      "failed": 0,
+      "pending": 0
+    },
+    "existing_foundation_context_policy_preview": {
+      "passed": 335,
+      "files": 9,
+      "fresh_initial_only": true,
+      "included_again_in_final_website": true
+    },
+    "normal_types": "PASS (normal-types-verified)",
+    "configured_strict_types": "PASS",
+    "lint": "PASS, zero errors; one inherited image warning",
+    "webpack": "PASS"
+  },
+  "failures_retained": [
+    {
+      "kind": "test harness preflight",
+      "description": "Overbroad active-env filename guard rejected .env.example; only a template was present; no active dotenv file. Corrected without reading secrets.",
+      "evidence": "SETUP_OBSERVATIONS.json",
+      "resolved": true
+    },
+    {
+      "kind": "test-only types",
+      "description": "Initial normal-types reported19 diagnostics in new harness result/fixture shapes; next attempt retained1 latestReply fixture shape diagnostic. Used the existing complete inbound fixture and narrow literal/record annotations; no production contract/assertion/tsconfig weakened. Both failed logs and prior harness bytes retained.",
+      "evidence": [
+        "normal-types.log",
+        "normal-types-final.log",
+        "beta-harness-run1.js.txt",
+        "beta-harness-run2.js.txt"
+      ],
+      "resolved": true
+    }
+  ],
+  "application_defects_demonstrated": 0,
+  "runtime_or_migration_changes": 0,
+  "new_support_test": "src/lib/server/draft-preview/beta-acceptance.test.js",
+  "provenance": "Exact originals and candidate/brand/identity evidence captured with equal before/after hashes; interpretive facts never replace originals; all candidate flags false for persisted/approved and fresh approval required; no pending action; all authority except readOnly false",
+  "scale": "SCALE_RESULTS.json",
+  "stages": [
+    {
+      "stage": "initial-focused",
+      "exit": 0,
+      "seconds": 4.856,
+      "largest_child_rss_bytes": 209829888
+    },
+    {
+      "stage": "lint",
+      "exit": 0,
+      "seconds": 12.707,
+      "largest_child_rss_bytes": 512589824
+    },
+    {
+      "stage": "normal-types-final",
+      "exit": 2,
+      "seconds": 11.794,
+      "largest_child_rss_bytes": 1308573696
+    },
+    {
+      "stage": "normal-types-verified",
+      "exit": 0,
+      "seconds": 14.773,
+      "largest_child_rss_bytes": 1033961472
+    },
+    {
+      "stage": "normal-types",
+      "exit": 2,
+      "seconds": 20.042,
+      "largest_child_rss_bytes": 853704704
+    },
+    {
+      "stage": "scenarios-final",
+      "exit": 0,
+      "seconds": 0.984,
+      "largest_child_rss_bytes": 173817856
+    },
+    {
+      "stage": "scenarios-run1",
+      "exit": 0,
+      "seconds": 1.203,
+      "largest_child_rss_bytes": 174882816
+    },
+    {
+      "stage": "scenarios-run2",
+      "exit": 0,
+      "seconds": 1.283,
+      "largest_child_rss_bytes": 161087488
+    },
+    {
+      "stage": "strict-types",
+      "exit": 0,
+      "seconds": 2.49,
+      "largest_child_rss_bytes": 361709568
+    },
+    {
+      "stage": "webpack",
+      "exit": 0,
+      "seconds": 25.918,
+      "largest_child_rss_bytes": 588447744
+    },
+    {
+      "stage": "website-final",
+      "exit": 0,
+      "seconds": 40.456,
+      "largest_child_rss_bytes": 366706688
+    },
+    {
+      "stage": "website-regression",
+      "exit": 0,
+      "seconds": 37.635,
+      "largest_child_rss_bytes": 366886912
+    }
+  ],
+  "resource_notes": "macOS child RSS is bytes and per largest child, not total process-tree memory. Heap delta can be negative due to GC. Vitest uses one worker/1.5GiB heap; Webpack4GiB heap; heavy stages sequential. Before/after memory/swap/disk are in each stage JSON. No instability observed. Node26.7.0 differs from accepted historical Node24.24.0; all reported final checks are fresh and pinned package/lock bytes unchanged.",
+  "integrity": {
+    "baseline_commit": "c484cf88e7fabf195329f317c4f981c8fe16f9dd",
+    "unchanged_tracked_files": 830,
+    "changed_original_files": [],
+    "guard_crons": "byte-identical",
+    "package_and_lock": "unchanged",
+    "only_new_executable_file": "src/lib/server/draft-preview/beta-acceptance.test.js (test only)",
+    "original_application_test_files": "unchanged",
+    "production_data_access_or_mutations": 0,
+    "provider_calls": 0,
+    "named_records_tasks_gmail": "untouched; no production connector/browser requests this run",
+    "production_hash_comparison": "not performed this local-only run; prior live hashes are historical, not relabelled fresh",
+    "fixture_cleanup": "Only in-memory fixtures; child test processes exited. No database, container, provider object or production fixture created; no deletion required. Ignored local build outputs retained as normal build cache.",
+    "versions": {
+      "node": "v26.7.0",
+      "next": "16.4.6",
+      "vitest": "4.1.12",
+      "typescript": "6.0.3"
+    },
+    "fresh_final_website": {
+      "tests": 1609,
+      "files": 144,
+      "failed": 0,
+      "pending": 0
+    },
+    "scenarios": {
+      "groups": 22,
+      "passed": 22,
+      "failed": 0
+    },
+    "non_reused_evidence": "All reported tests fresh; initial full-suite/harness passes and failed type attempts retained separately."
+  },
+  "deferred": [
+    "P2-A05",
+    "P2-A06",
+    "P2-A19",
+    "P2-A24",
+    "P2-A25",
+    "P2-A35",
+    "P2-A39"
+  ],
+  "production_safety_findings": [
+    "business-day scheduling",
+    "unverified threading",
+    "cancellation race",
+    "failed bounce-suppression recovery",
+    "three-email termination/cross-campaign re-entry"
+  ],
+  "not_assessed": [
+    "Shared/hosted DB migrations or reader integration",
+    "RLS/production tenant mapping",
+    "New live Office route/composer replacement",
+    "Real provider/network handoff, dispatch, scheduling, bounce recovery or cancellation races",
+    "Paid campaign business ROI and real payments",
+    "Gameplay/game server/host dashboard"
+  ],
+  "next": "Human acceptance of local22-case results; separately scope any future integration. No Phase3D/3E/6 or production activation begun.",
+  "publication": "Local test/evidence commit only; no push, merge or deploy",
+  "new_support_test_sha256": "2585abca8ef71471e5db698e390d10d70a15aaa21c1423221db1d8f8ee0def8a"
+}

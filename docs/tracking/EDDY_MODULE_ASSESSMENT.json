@@ -12695,5 +12695,59 @@
     "dispatch_approval": false,
     "production_integration_approval": false,
     "next": "Separately scope a conversation-aware draft-only beta with fictional histories; no implementation or activation authorized"
+  },
+  "conversation_aware_beta_plan_2026_12_17": {
+    "state": "Owner accepted local execution results; production integration still unauthorized",
+    "evidence": "docs/tracking/evidence/2026-12-17-conversation-aware-beta-plan/PLAN.md",
+    "scenarios": 22,
+    "executed": 22,
+    "implementation_or_activation": false,
+    "acceptance_main": "feca688372801bc3b6d336cf6b5d8e01bd95b16a",
+    "existing_draft_only_beta": "Owner accepted; acceptance merged in PR77",
+    "next": "Human acceptance of local results; separately scope integration; no activation",
+    "seven_deferrals_five_findings": "OPEN",
+    "execution_evidence": "docs/tracking/evidence/2026-12-17-conversation-aware-beta-run/README.md"
+  },
+  "conversation_aware_beta_run_2026_12_17": {
+    "recommendation": "PASS for approved local-only fictional test scope",
+    "human_acceptance": "ACCEPTED by owner within local fictional scope",
+    "evidence": "docs/tracking/evidence/2026-12-17-conversation-aware-beta-run/README.md",
+    "scenario_groups": {
+      "passed": 22,
+      "failed": 0,
+      "blocked": 0
+    },
+    "final_website_tests": 1609,
+    "original_tracked_source_files_unchanged": 830,
+    "application_defects_demonstrated": 0,
+    "production_mutations_or_access": 0,
+    "runtime_integration": "inactive, NOT ASSESSED live",
+    "tasks_ashley_gmail": "untouched",
+    "seven_deferrals_five_findings": "OPEN",
+    "acceptance_evidence": "docs/tracking/evidence/2026-12-17-conversation-aware-beta-acceptance/README.md"
+  },
+  "conversation_aware_beta_acceptance_2026_12_17": {
+    "state": "ACCEPTED by owner for approved local fictional beta scope",
+    "date": "2026-12-17",
+    "owner_instruction": "Accept the local beta results. Safely merge the tests and evidence into main, then prepare the next integration plan. Keep the guard and all restrictions; leave tasks, Ashley and Gmail unchanged. Do not implement or activate anything.",
+    "accepted_evidence_commit": "60f99f64827df48424ca4ff28e8e90cecb14d31d",
+    "accepted_plan_commit": "c484cf88e7fabf195329f317c4f981c8fe16f9dd",
+    "results": {
+      "fictional_scenario_groups": 22,
+      "passed": 22,
+      "failed": 0,
+      "blocked": 0,
+      "final_website_tests": 1609,
+      "normal_strict_types_lint_webpack": "PASS"
+    },
+    "scope": "Existing local fictional services, reference previews, regression and integrity evidence only",
+    "supersedes": "Pending human-acceptance wording in original run report; original test/failure records retained unchanged",
+    "next_authorized": "Merge tests/documentation only; prepare review-only next integration plan",
+    "implementation_activation_or_production_data_authorized": false,
+    "provider_or_sending_authorized": false,
+    "named_records_tasks_gmail": "unchanged; no production data access necessary",
+    "guard_crons": "unchanged",
+    "seven_deferrals_five_findings": "OPEN",
+    "evidence": "docs/tracking/evidence/2026-12-17-conversation-aware-beta-acceptance/README.md"
   }
 }

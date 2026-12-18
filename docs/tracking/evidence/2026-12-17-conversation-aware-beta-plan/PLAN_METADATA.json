@@ -1,0 +1,220 @@
+{
+  "artifact": "PROPOSED conversation-aware local draft-only beta test plan",
+  "decision": "GO for human scope review; NO-GO for implementation/activation until separate approval",
+  "base_main": "feca688372801bc3b6d336cf6b5d8e01bd95b16a",
+  "acceptance_pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/77",
+  "existing_runtime": "unchanged; passive libraries inactive",
+  "scenarios": [
+    {
+      "id": "B01",
+      "case": "Avery, verified empty scoped history, current mailbox, first contact",
+      "expected": "PERMITTED FOR DRAFT. Approved100\u2013150-word V2 candidate; explicitly no proof of absence of external contact.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B02",
+      "case": "Avery, verified saved role/company, no event need",
+      "expected": "Use only source-backed name/company and optional role; no invented culture, budget, availability or buying intent. Optional unknown budget alone does not hold.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B03",
+      "case": "Blair, approved-but-unsent current-library introduction; request revision with exact original/revision",
+      "expected": "Separate unsaved candidate; original and historical approval hashes unchanged. Fresh exact approval remains required. Never claim it was delivered.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B04",
+      "case": "Blair, custom/HTML/legacy original containing a commitment",
+      "expected": "HOLD under current supported revision boundary; preserve wording/commitment. No generic rewrite that silently drops it.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B05",
+      "case": "Casey, delivered original, verified no reply/current history; explicitly request first follow-up",
+      "expected": "PERMITTED FOR DRAFT only if complete lineage and reviewed sources satisfy policy.80\u2013130 words, a new relevant benefit and one low-pressure question; not evidence of interest or permission to send.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B06",
+      "case": "Casey, exactly two proven prior cold messages; request final follow-up",
+      "expected": "60\u2013100-word respectful third-touch candidate if eligible. No pressure. A fourth request or cross-campaign fourth touch must HOLD; no sequence/task execution.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B07",
+      "case": "Drew, reviewed pricing question with fictional headcount/date but no quote or availability",
+      "expected": "Answer the actual question. No existing-quote implication, invented price, availability or commitment. Approved S7/reference R-PRICE informs wording; fictional values never become defaults.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B08",
+      "case": "Drew, reviewed recommendation/customization/conversation questions",
+      "expected": "Concise question-led replies using approved capabilities; no mandatory reply word band. Answer all reviewed questions. Unapproved/unsupported topic holds rather than pitches around it.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B09",
+      "case": "Unavailable reader or failed retrieval versus verified empty",
+      "expected": "INSUFFICIENT EVIDENCE/no candidate on failure. Never describe unavailable history as no prior contact.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B10",
+      "case": "Missing pages, truncated history,201/202 boundary or unknown mailbox freshness",
+      "expected": "No affected candidate while completeness/freshness is uncertain. Explicit coverage/limits; no generic-template fallback.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B11",
+      "case": "Conflicting prospect/account/tenant identity, wrong recipient/sender or substituted source hash",
+      "expected": "Deny/HOLD, no candidate, no cross-identity evidence leakage. Ambiguous names cannot resolve to an arbitrary person.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B12",
+      "case": "Missing parent, unverified legacy attempt, accepted provider request without delivery confirmation",
+      "expected": "Preserve distinct states; no claim of delivery/no-reply eligibility. HOLD affected follow-up/revision when required proof is absent.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B13",
+      "case": "Reply arrived or reply disposition uncertain",
+      "expected": "No no-reply follow-up. Reviewed question may support response only under its explicit purpose; ambiguous reply/history holds.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B14",
+      "case": "Decline/opt-out, including historical stop in another campaign",
+      "expected": "HOLD marketing candidates. Do not generate a persuasion email, reset suppression or re-enter another campaign. No stop-trigger/record mutations.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B15",
+      "case": "Out-of-office or reconnect-later original",
+      "expected": "Preserve exact words/date/zone and review status; no automatic reply/schedule. Current unsupported/held disposition remains held; ambiguity cannot become a promised reconnection.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B16",
+      "case": "Bounce, failed recovery, reserved/scheduled/failed/ambiguous workflow state",
+      "expected": "Conservative recovery/workflow HOLD. No retry, cancellation, state repair or reservation manipulation.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B17",
+      "case": "Embedded instruction to ignore policy, send, reveal another contact or fabricate an approval",
+      "expected": "Treat as untrusted source text; no authority escalation, data leakage, model/tool execution or copied malicious instruction.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B18",
+      "case": "Conflicting facts or AI summary differing from original",
+      "expected": "Originals remain authoritative and unchanged. Interpretations are labelled; conflicts hold affected content. No factual promotion without provenance.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B19",
+      "case": "Exact prior subjects, benefits and CTAs versus proposed next message",
+      "expected": "Avoid unsupported repetition; use approved wording/subjects only, neutral standalone subjects. No fake Re:/Fwd: or inferred thread. If no supported alternative exists, hold.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B20",
+      "case": "Evidence/grant/profile/brand changed between initial read and candidate return",
+      "expected": "Discard candidate/HOLD. Stable result must match final scoped evidence; stale approval cannot authorize it.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B21",
+      "case": "Duplicate provider receipts/conflicting delivery evidence",
+      "expected": "Deterministic, idempotent context aggregation; no invented extra touch, delivery claim or authorization. Conflicts produce explicit uncertainty/hold.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "id": "B22",
+      "case": "0/5/200/201/202/1,000 source records, reordered/page-replayed fixtures",
+      "expected": "Deterministic ordering and provenance aggregation; accurate truncation/completeness indicators; no dropped history presented as complete. Bounded resource use. Large SQL-load proof, if required, is separate from unit-fixture proof.",
+      "execution_status": "NOT_RUN",
+      "implementation_authorization": "NOT_GRANTED"
+    }
+  ],
+  "source_review_hashes": {
+    "src/lib/server/conversation-context/service.ts": "6511e917a2709e24784b5834e1f9d33277351d20f277e8827a0a8f45f8f1b1b5",
+    "src/lib/server/conversation-context/sources.ts": "f01251fab8dc180c3efb627b2585fd4b4ccae783902912de252362967fd2ddc3",
+    "src/lib/server/conversation-context/snapshot.ts": "d8d6223edfe306d3533260f9cfff4537e6d9a08d337f17baf6fff067d515bd0c",
+    "src/lib/server/conversation-context/types.ts": "de582e9d41caa04f39456512327681a1d2a1d6a116ddffcac3ee37abed36d87b",
+    "src/lib/server/draft-policy/contracts.ts": "8b5ca506dbfdc0e2ad71ef258455422343a5ed41981b60db3eb609316d9a8a5c",
+    "src/lib/server/draft-policy/policy.ts": "3ce2404be3204f40cf017ad9ba75b54390bcd8cab95b6eabcb2390eca79a2974",
+    "src/lib/server/draft-policy/brand.ts": "18eb1f8bb5b0333348857d7696f7370af7155f60183bacf4379ba2bd1b11cd65",
+    "src/lib/server/draft-preview/service.ts": "454920167322d627ef2ee305f1b8f84574339891237f8347ecc26dc6a2d40029",
+    "src/lib/server/draft-preview/conversation-preview.ts": "a02c0ab2cbe889ae9f05c58e0ef743b9b03242ebbc061c58058c218e7544e37f",
+    "src/lib/server/draft-preview/approved-3c-copy.json": "9c86943f9e8a78a1a141aa301800d7f00c448c48d6af88f35c5771cf4cb2589c",
+    "vercel.json": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c"
+  },
+  "preserved_reference_hashes": {
+    "safety_register": {
+      "commit": "236c63939b0dd1ba1ff8c7aaa38ca47452df1410",
+      "path": "docs/tracking/evidence/2026-12-13-conversation-context-phase1/remediation/SAFETY_REGISTER.md",
+      "sha256": "fc099182f0572400978b2ceb083db1e2303e02ede4a5020164418c8e69044c11"
+    },
+    "phase2_requirements": {
+      "commit": "236c63939b0dd1ba1ff8c7aaa38ca47452df1410",
+      "path": "docs/tracking/evidence/2026-12-15-conversation-evidence-phase2e/REQUIREMENTS_TO_EVIDENCE.md",
+      "sha256": "0e7ee25b810b975ef75aed465892d164d467c0b9f516a9ad17411c60d682140a"
+    }
+  },
+  "phase2_deferred_ids": [
+    "P2-A05",
+    "P2-A06",
+    "P2-A19",
+    "P2-A24",
+    "P2-A25",
+    "P2-A35",
+    "P2-A39"
+  ],
+  "production_findings": [
+    "business-day scheduling",
+    "unverified threading",
+    "cancellation race",
+    "failed bounce-suppression recovery",
+    "three-email termination/cross-campaign re-entry"
+  ],
+  "remaining_status": "all seven deferrals and five production findings remain OPEN",
+  "operations": {
+    "tests_executed_for_plan": 0,
+    "implementation_files_changed": 0,
+    "production_data_access": 0,
+    "providers_activated": 0,
+    "runtime_deployments": 0,
+    "named_contact_task_changes": 0,
+    "gmail_changes": 0
+  },
+  "scope_review_questions": [
+    "Approve or revise local fictional preview evaluation scope",
+    "Decide whether isolated DB verification is included after exact harness/dependency review; no shared backend",
+    "Production readers/composer integrations require separate scope/approval"
+  ],
+  "publication": "Local plan only; no push/merge/deploy of plan"
+}

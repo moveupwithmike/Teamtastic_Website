@@ -1,0 +1,46 @@
+{
+  "stage": "initial-focused",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "src/lib/server/conversation-context",
+    "src/lib/server/draft-policy",
+    "src/lib/server/draft-preview",
+    "--maxWorkers=1",
+    "--reporter=json",
+    "--outputFile=docs/tracking/evidence/2026-12-17-conversation-aware-beta-run/initial-focused.json"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 4.856,
+  "resources_before": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 31%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 23552.00M  used = 22518.50M  free = 1033.50M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   369Gi    30Gi    93%    3.4M  314M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "resources_after": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 32%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 23552.00M  used = 22659.00M  free = 893.00M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   369Gi    30Gi    93%    3.4M  314M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "max_child_rss_os_units": 209829888,
+  "sanitized_env": "allowlist only; no credentials/provider configuration; no inherited evidence capture flags except exact requested output path"
+}

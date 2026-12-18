@@ -1,0 +1,80 @@
+[
+  {
+    "scenario": "B22",
+    "records": 0,
+    "fullCount": 0,
+    "fullStatus": "complete",
+    "cappedCount": 0,
+    "cappedStatus": "complete",
+    "messageQueries": 1,
+    "elapsedMs": 0.20970899999997528,
+    "heapDeltaBytes": 189688,
+    "serializedBytes": 2829,
+    "provenanceComplete": true
+  },
+  {
+    "scenario": "B22",
+    "records": 5,
+    "fullCount": 5,
+    "fullStatus": "complete",
+    "cappedCount": 5,
+    "cappedStatus": "complete",
+    "messageQueries": 1,
+    "elapsedMs": 0.4117500000000405,
+    "heapDeltaBytes": 404752,
+    "serializedBytes": 9872,
+    "provenanceComplete": true
+  },
+  {
+    "scenario": "B22",
+    "records": 200,
+    "fullCount": 200,
+    "fullStatus": "complete",
+    "cappedCount": 200,
+    "cappedStatus": "complete",
+    "messageQueries": 2,
+    "elapsedMs": 6.969290999999998,
+    "heapDeltaBytes": -7353152,
+    "serializedBytes": 282386,
+    "provenanceComplete": true
+  },
+  {
+    "scenario": "B22",
+    "records": 201,
+    "fullCount": 201,
+    "fullStatus": "complete",
+    "cappedCount": 201,
+    "cappedStatus": "complete",
+    "messageQueries": 3,
+    "elapsedMs": 6.214249999999993,
+    "heapDeltaBytes": -7831912,
+    "serializedBytes": 283784,
+    "provenanceComplete": true
+  },
+  {
+    "scenario": "B22",
+    "records": 202,
+    "fullCount": 202,
+    "fullStatus": "complete",
+    "cappedCount": 201,
+    "cappedStatus": "partial",
+    "messageQueries": 3,
+    "elapsedMs": 5.978000000000009,
+    "heapDeltaBytes": 8300800,
+    "serializedBytes": 285182,
+    "provenanceComplete": true
+  },
+  {
+    "scenario": "B22",
+    "records": 1000,
+    "fullCount": 1000,
+    "fullStatus": "complete",
+    "cappedCount": 201,
+    "cappedStatus": "partial",
+    "messageQueries": 10,
+    "elapsedMs": 30.897582999999997,
+    "heapDeltaBytes": -5378528,
+    "serializedBytes": 1400790,
+    "provenanceComplete": true
+  }
+]
