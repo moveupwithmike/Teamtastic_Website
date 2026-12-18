@@ -1,3 +1,11 @@
+## Conversation-aware beta plan prepared — December 17, 2026
+
+Limited owner acceptance merged through PR77, required checks PASS. A separate **review-only plan** proposes22 fictional history/policy/security/scale cases, complete owner demonstrations, regression/integrity gates and explicit implementation boundaries. **No proposed tests run or features implemented/activated.** [Plan for scope review](evidence/2026-12-17-conversation-aware-beta-plan/PLAN.md).
+
+GO for human scope review; NO-GO for production activation. Existing Website previews unchanged, passive libraries inactive; seven deferrals and five production findings OPEN. Contacts/tasks/Ashley/Gmail unchanged. Guard/crons preserved. Plan is local/unpublished; no module-status promotion.
+
+---
+
 ## Limited draft-only beta accepted — December 17, 2026
 
 **Owner ACCEPTED** Alina and Ngoc as suitable and approved both exact introduction previews. Acceptance covers saved-contact review, My work visibility and unsent first-contact wording only. Tasks remain open; Ashley unchanged. No operational approval record, outreach, schedule or production integration authorized. [Exact acceptance and draft references](evidence/2026-12-17-draft-only-beta-acceptance/README.md).

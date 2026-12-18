@@ -12695,5 +12695,16 @@
     "dispatch_approval": false,
     "production_integration_approval": false,
     "next": "Separately scope a conversation-aware draft-only beta with fictional histories; no implementation or activation authorized"
+  },
+  "conversation_aware_beta_plan_2026_12_17": {
+    "state": "PROPOSED \u2014 awaiting separate scope approval",
+    "evidence": "docs/tracking/evidence/2026-12-17-conversation-aware-beta-plan/PLAN.md",
+    "scenarios": 22,
+    "executed": 0,
+    "implementation_or_activation": false,
+    "acceptance_main": "feca688372801bc3b6d336cf6b5d8e01bd95b16a",
+    "existing_draft_only_beta": "Owner accepted; acceptance merged in PR77",
+    "next": "Review local fictional test scope and dependencies; do not activate or implement",
+    "seven_deferrals_five_findings": "OPEN"
   }
 }
