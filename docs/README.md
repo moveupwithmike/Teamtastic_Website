@@ -53,6 +53,8 @@ docs/
 
 - [Owner-only saved-contact beta walkthrough](tracking/evidence/2026-12-17-owner-only-beta/README.md) — three saved contacts, My work and unsaved previews verified; protected records/tasks unchanged.
 
+- [Owner acceptance: limited draft-only beta](tracking/evidence/2026-12-17-draft-only-beta-acceptance/README.md) — Alina/Ngoc suitability and exact previews accepted; tasks open, no outreach/integration approval.
+
 ## Document Registry
 
 | Section | Document | Purpose & Scope | Status |

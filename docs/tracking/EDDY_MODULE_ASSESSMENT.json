@@ -12681,5 +12681,19 @@
     "limitation": "Existing zero-viewport Ngoc tab interaction blocked; fresh visible tab PASS; no application cause established",
     "new_owner_decisions": "none",
     "inactive_context_aware_features": "not activated or assessed live"
+  },
+  "draft_only_beta_owner_acceptance_2026_12_17": {
+    "state": "ACCEPTED by owner within limited draft-only scope",
+    "evidence": "docs/tracking/evidence/2026-12-17-draft-only-beta-acceptance/README.md",
+    "contacts": [
+      "Alina Pakhucha",
+      "Ngoc Tang"
+    ],
+    "exact_drafts": "Full subjects/bodies and hashes recorded in acceptance.json",
+    "tasks": "remain open, unchanged",
+    "ashley": "unchanged; prior acceptance retained",
+    "dispatch_approval": false,
+    "production_integration_approval": false,
+    "next": "Separately scope a conversation-aware draft-only beta with fictional histories; no implementation or activation authorized"
   }
 }

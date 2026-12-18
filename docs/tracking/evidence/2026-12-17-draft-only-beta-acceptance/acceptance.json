@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-17",
+  "source": "Explicit owner message in this chat after review of the two complete previews",
+  "owner_instruction": "Approve Alina and Ngoc as suitable and approve both drafts. Record the limited draft-only beta acceptance and tell me what\u2019s next. Keep tasks open, Ashley unchanged, the guard and all restrictions in place.",
+  "accepted_scope": [
+    "Saved-contact detail review",
+    "Evidence-based suitability review for Alina and Ngoc",
+    "My work research-review visibility",
+    "Exact unsent first-contact previews shown in owner walkthrough"
+  ],
+  "approved_contacts_and_drafts": [
+    {
+      "name": "Alina Pakhucha",
+      "prospect_id": "ee9926cf-e344-47c8-bde7-fcc5d9dca75e",
+      "company": "Valor Software",
+      "suitability": "owner accepted for limited draft-only beta",
+      "subject": "Ready to bring out your team's competitive side?",
+      "body": "Hi Alina,\n\nWho on your team might reveal a surprisingly competitive side once the game begins?\n\nI'm Michael, founder of Teamtastic. Our interactive, professionally hosted game show experiences give colleagues space to share a laugh, cheer each other on and connect through a little friendly competition.\n\nYour role as People Operations Manager made me think this might be an idea worth sharing.\n\nImagine a get-together at Valor Software with playful challenges and opportunities to see familiar colleagues in a different light. A professional host guides the experience, leaving your team free to take part in the fun.\n\nMore than games. An experience.\n\nWe can explore company trivia, branded visuals and custom awards as creative ways to make the experience feel personal to your team.\n\nCan I send you a few examples of what a Teamtastic experience could look like for your team?\n\nMichael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "words_excluding_signature": 142,
+      "exact_subject_body_sha256": "9cae62d88495dbfc9e5d13d9a80b0136c652784fd20a5ac36452a39972a3b4f5",
+      "scope": "Wording acceptance of this exact preview only; no dispatch/scheduling/persistent operational approval record created"
+    },
+    {
+      "name": "Ngoc Tang",
+      "prospect_id": "599f825f-f762-452d-a858-1b10f2da5780",
+      "company": "Anju Software",
+      "suitability": "owner accepted for limited draft-only beta",
+      "subject": "Let's bring some fun to Anju Software",
+      "body": "Hi Ngoc,\n\nWhen was the last time your team got together simply to have fun?\n\nI'm Michael, founder of Teamtastic. We bring colleagues together through interactive, professionally hosted game show experiences designed around laughter, friendly competition and meaningful connections.\n\nPicture the team at Anju Software cheering each other on, discovering a colleague's competitive streak and sharing a story they'll still be smiling about afterwards. It's a refreshing break from the usual work routine, with a professional host guiding the experience.\n\nMore than games. An experience.\n\nImagine making it your own with company trivia, inside jokes, branded visuals or custom awards that reflect your team's personalities.\n\nI'd love to share a few ideas for your next team get-together. Would you be open to exploring what that could look like?\n\nMichael Glass\nFounder, Teamtastic\nhttps://www.teamtastic.events\n\nPlay. Connect. Celebrate!",
+      "words_excluding_signature": 128,
+      "exact_subject_body_sha256": "fea817d965fc8fd4bcf23746ed9c3ce3659c134f718b8cc40b5db2779bc06a5e",
+      "scope": "Wording acceptance of this exact preview only; no dispatch/scheduling/persistent operational approval record created"
+    }
+  ],
+  "task_completion_authorized": false,
+  "send_schedule_authorized": false,
+  "production_approval_reuse_authorized": false,
+  "ashley": "Unchanged; prior acceptance retained; no new approval or task change",
+  "production_operations_this_turn": 0,
+  "guard_crons": "Byte-identical to c516b4c; git.deploymentEnabled=false",
+  "restrictions": [
+    "Stripe simulated",
+    "Enrichment off",
+    "Outbound and prospecting off",
+    "Social publishing off",
+    "Reddit off",
+    "Ad writes and advertising monitor off",
+    "No provider activation, scheduling changes or autonomous outreach",
+    "Gameplay/game server/host dashboard excluded",
+    "Gmail incident and linked task unchanged"
+  ],
+  "remaining_open": {
+    "phase2_deferrals": 7,
+    "production_safety_findings": 5,
+    "context_aware_production_integration": "inactive, not authorized by this acceptance",
+    "historical_browser_limitation": "Zero-viewport Ngoc tab observation retained; fresh visible tab passed, no application cause established"
+  },
+  "next_proposed_gate": "Prepare a separately reviewable scope/readiness plan for a small conversation-aware draft-only beta using fictional histories first. Reconcile accepted local evidence and integration prerequisites; no new phase or production integration until explicitly authorized. Sending activation remains separately blocked by applicable safety gates.",
+  "previous_evidence": "docs/tracking/evidence/2026-12-17-owner-only-beta/README.md",
+  "verification": "Exact approved text/length, evidence hashes, six observed walkthrough outcomes and prior protected comparisons retained; no new application tests required for documentation only",
+  "publication": "Local documentation commit only; not pushed, merged or deployed"
+}
