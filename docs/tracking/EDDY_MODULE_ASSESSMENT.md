@@ -1,3 +1,11 @@
+## Limited draft-only beta accepted — December 17, 2026
+
+**Owner ACCEPTED** Alina and Ngoc as suitable and approved both exact introduction previews. Acceptance covers saved-contact review, My work visibility and unsent first-contact wording only. Tasks remain open; Ashley unchanged. No operational approval record, outreach, schedule or production integration authorized. [Exact acceptance and draft references](evidence/2026-12-17-draft-only-beta-acceptance/README.md).
+
+Next proposed gate: separately scope a conversation-aware draft-only beta using fictional histories first. Existing inactive features, seven deferrals and five production safety findings remain outside this limited acceptance. Guard/restrictions/Gmail incident preserved. Local documentation only; module counts unchanged.
+
+---
+
 ## Owner-only saved-contact beta — December 17, 2026
 
 **PASS in the tested current workflow:** Ashley/Alina/Ngoc details match saved records; all three open review tasks appear in My work. Three unsaved V2 introductions and Alina alternative pass identity/approved wording/signature/length checks with no action confirmations. Exact record/company/task/message/draft/control/Gmail hashes unchanged.

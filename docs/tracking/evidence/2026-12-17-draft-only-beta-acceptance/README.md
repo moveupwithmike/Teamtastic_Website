@@ -1,0 +1,13 @@
+# Limited draft-only beta — owner accepted
+
+The owner explicitly accepts Alina Pakhucha and Ngoc Tang as suitable for this limited beta and approves both exact introduction drafts shown in the walkthrough. This records a business/editorial decision in documentation, not an operational send approval.
+
+Accepted: saved-contact review, suitability assessment, My work review-task visibility and the two unsent first-contact previews. Alina's approved subject is **Ready to bring out your team's competitive side?**; Ngoc's is **Let's bring some fun to Anju Software**. The approved Alina draft is the142-word role-personalized introduction, not the separately demonstrated134-word alternative. Ngoc's approved introduction is128 words. Full exact bodies/signature and SHA-256 references are retained in [acceptance.json](acceptance.json).
+
+All three review tasks remain open by instruction. Ashley's record, task and prior acceptance are unchanged. No CRM record, saved outreach draft, provider receipt, approval token, schedule, task or production control was edited or created. No production service was accessed this turn. The guard and all three cron definitions are byte-identical to accepted main. Wording acceptance cannot be reused as dispatch permission; a materially revised draft requires fresh review.
+
+The prior [walkthrough evidence](../2026-12-17-owner-only-beta/README.md) remains unchanged as dated test history. Its then-pending owner decision is superseded by this explicit acceptance. Its zero-viewport browser limitation and all test boundaries remain recorded. This acceptance establishes no new buying intent, confirmed employment/authority, payment, delivery or customer outcome.
+
+**Next proposed gate:** prepare a separately reviewable scope/readiness plan for a small conversation-aware draft-only beta, using fictional correspondence histories first. Identify which accepted local features, adapters and evidence would be needed; reconcile integration gaps before requesting any deployment/activation. Do not silently repeat already-passed first-contact tests, start another phase, replace live composers or integrate production readers under this editorial acceptance. Owner-only first-contact beta is accepted; broader outreach is not.
+
+Seven Phase2 deferrals and five production safety findings remain OPEN. Stripe simulated; enrichment/outbound/prospecting/social publishing/Reddit/ad writes/advertising monitor off. No provider activation, scheduling change, production data change, push, merge or deployment. Gmail incident/task unchanged; gameplay/server/host excluded.
