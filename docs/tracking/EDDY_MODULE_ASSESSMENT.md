@@ -1,3 +1,11 @@
+## Conversation-aware fictional beta completed locally — December17,2026
+
+**PASS recommendation; human acceptance pending.** All22 scenario groups,1,609 final Website tests, normal/configured-strict types, lint and Webpack PASS.62 captured subcase/context outputs cover candidates and conservative holds. Full0/5/200/201/202/1,000 memory histories and honest201-row truncation pass. New test-only type errors were corrected; original failures retained. No application defect demonstrated or runtime change made.
+
+[Results matrix, fictional demonstrations and complete evidence](evidence/2026-12-17-conversation-aware-beta-run/README.md).830 original source/migration/config files unchanged; contacts/tasks/Ashley/Gmail untouched, no production/provider access. Guard/restrictions preserved. Hosted reader/composer/SQL integration NOT ASSESSED; seven deferrals and five production findings OPEN. Local evidence only, no publication or activation; module counts unchanged.
+
+---
+
 ## Conversation-aware beta plan prepared — December 17, 2026
 
 Limited owner acceptance merged through PR77, required checks PASS. A separate **review-only plan** proposes22 fictional history/policy/security/scale cases, complete owner demonstrations, regression/integrity gates and explicit implementation boundaries. **No proposed tests run or features implemented/activated.** [Plan for scope review](evidence/2026-12-17-conversation-aware-beta-plan/PLAN.md).

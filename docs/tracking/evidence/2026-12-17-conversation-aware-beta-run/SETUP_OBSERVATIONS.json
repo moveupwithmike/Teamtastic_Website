@@ -1,0 +1,5 @@
+{
+  "preflight": "Initial overbroad .env* filename guard rejected only tracked .env.example; no active dotenv files existed. Guard corrected to distinguish template from active files. Initial focused tests used sanitized env and passed335. This is a harness setup correction, not an application test failure.",
+  "source_changes_before_baseline": false,
+  "node_drift": "Fresh tests use26.7.0; prior accepted evidence used24.24.0. No results reused as fresh."
+}

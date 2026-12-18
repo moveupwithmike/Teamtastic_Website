@@ -1,0 +1,32 @@
+{
+  "baseline_commit": "c484cf88e7fabf195329f317c4f981c8fe16f9dd",
+  "unchanged_tracked_files": 830,
+  "changed_original_files": [],
+  "guard_crons": "byte-identical",
+  "package_and_lock": "unchanged",
+  "only_new_executable_file": "src/lib/server/draft-preview/beta-acceptance.test.js (test only)",
+  "original_application_test_files": "unchanged",
+  "production_data_access_or_mutations": 0,
+  "provider_calls": 0,
+  "named_records_tasks_gmail": "untouched; no production connector/browser requests this run",
+  "production_hash_comparison": "not performed this local-only run; prior live hashes are historical, not relabelled fresh",
+  "fixture_cleanup": "Only in-memory fixtures; child test processes exited. No database, container, provider object or production fixture created; no deletion required. Ignored local build outputs retained as normal build cache.",
+  "versions": {
+    "node": "v26.7.0",
+    "next": "16.4.6",
+    "vitest": "4.1.12",
+    "typescript": "6.0.3"
+  },
+  "fresh_final_website": {
+    "tests": 1609,
+    "files": 144,
+    "failed": 0,
+    "pending": 0
+  },
+  "scenarios": {
+    "groups": 22,
+    "passed": 22,
+    "failed": 0
+  },
+  "non_reused_evidence": "All reported tests fresh; initial full-suite/harness passes and failed type attempts retained separately."
+}

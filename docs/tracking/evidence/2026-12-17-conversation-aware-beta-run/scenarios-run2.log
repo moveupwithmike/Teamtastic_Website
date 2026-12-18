@@ -1,0 +1,3 @@
+(node:86462) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+JSON report written to /Users/moveupwithmike/.codex/worktrees/reporting-gmail-recovery-20261217/Teamtastic_Website/docs/tracking/evidence/2026-12-17-conversation-aware-beta-run/scenarios-run2-tests.json

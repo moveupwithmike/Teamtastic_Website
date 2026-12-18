@@ -1,0 +1,35 @@
+
+> temp_next_app@0.1.0 typecheck
+> next typegen && tsc --noEmit --incremental false
+
+Generating route types...
+✓ Types generated successfully
+src/lib/server/draft-preview/beta-acceptance.test.js(34,35): error TS2339: Property 'authority' does not exist on type '{ purpose: string; outcome: "HOLD" | "INSUFFICIENT_EVIDENCE"; reasons: { code: string; explanation: string; }[]; policy: PolicyDecision; candidate: any; humanReviewRequired: boolean; } | { ...; } | { ...; }'.
+  Property 'authority' does not exist on type '{ purpose: string; outcome: "HOLD" | "INSUFFICIENT_EVIDENCE"; reasons: { code: string; explanation: string; }[]; policy: PolicyDecision; candidate: any; humanReviewRequired: boolean; }'.
+src/lib/server/draft-preview/beta-acceptance.test.js(46,317): error TS2339: Property 'subject' does not exist on type 'unknown'.
+src/lib/server/draft-preview/beta-acceptance.test.js(46,365): error TS2339: Property 'text' does not exist on type 'unknown'.
+src/lib/server/draft-preview/beta-acceptance.test.js(57,252): error TS2339: Property 'html' does not exist on type 'unknown'.
+src/lib/server/draft-preview/beta-acceptance.test.js(58,200): error TS2339: Property 'evidence' does not exist on type '{ draftPreview: any; message: string; pendingAction: any; drafting: { purpose: string; outcome: "HOLD" | "INSUFFICIENT_EVIDENCE"; reasons: { code: string; explanation: string; }[]; policy: PolicyDecision; candidate: any; humanReviewRequired: boolean; }; } | { ...; } | { ...; }'.
+  Property 'evidence' does not exist on type '{ draftPreview: any; message: string; pendingAction: any; drafting: { purpose: string; outcome: "HOLD" | "INSUFFICIENT_EVIDENCE"; reasons: { code: string; explanation: string; }[]; policy: PolicyDecision; candidate: any; humanReviewRequired: boolean; }; }'.
+src/lib/server/draft-preview/beta-acceptance.test.js(59,203): error TS2339: Property 'evidence' does not exist on type '{ draftPreview: any; message: string; pendingAction: any; drafting: { purpose: string; outcome: "HOLD" | "INSUFFICIENT_EVIDENCE"; reasons: { code: string; explanation: string; }[]; policy: PolicyDecision; candidate: any; humanReviewRequired: boolean; }; } | { ...; } | { ...; }'.
+  Property 'evidence' does not exist on type '{ draftPreview: any; message: string; pendingAction: any; drafting: { purpose: string; outcome: "HOLD" | "INSUFFICIENT_EVIDENCE"; reasons: { code: string; explanation: string; }[]; policy: PolicyDecision; candidate: any; humanReviewRequired: boolean; }; }'.
+src/lib/server/draft-preview/beta-acceptance.test.js(59,632): error TS2739: Type '{ table: string; id: string; hash: string; }' is missing the following properties from type 'Source': createdAt, updatedAt
+src/lib/server/draft-preview/beta-acceptance.test.js(61,212): error TS2345: Argument of type 'string' is not assignable to parameter of type '"final" | "friendly" | ReplyTopic'.
+src/lib/server/draft-preview/beta-acceptance.test.js(61,806): error TS2322: Type '"unsupported"' is not assignable to type 'ReplyTopic'.
+src/lib/server/draft-preview/beta-acceptance.test.js(63,332): error TS2322: Type 'string' is not assignable to type '"current" | "unknown" | "unavailable" | "stale"'.
+src/lib/server/draft-preview/beta-acceptance.test.js(64,561): error TS2339: Property 'from' does not exist on type 'unknown'.
+src/lib/server/draft-preview/beta-acceptance.test.js(64,615): error TS2339: Property 'to' does not exist on type 'unknown'.
+src/lib/server/draft-preview/beta-acceptance.test.js(66,190): error TS2739: Type '{ table: string; id: string; hash: string; }' is missing the following properties from type 'Source': createdAt, updatedAt
+src/lib/server/draft-preview/beta-acceptance.test.js(67,422): error TS2739: Type '{ table: string; id: string; hash: string; }' is missing the following properties from type 'Source': createdAt, updatedAt
+src/lib/server/draft-preview/beta-acceptance.test.js(68,315): error TS2322: Type 'string' is not assignable to type '"question" | "unknown" | "out_of_office" | "future_contact" | "decline" | "opt_out"'.
+src/lib/server/draft-preview/beta-acceptance.test.js(72,381): error TS2339: Property 'evidence' does not exist on type '{ draftPreview: any; message: string; pendingAction: any; drafting: { purpose: string; outcome: "HOLD" | "INSUFFICIENT_EVIDENCE"; reasons: { code: string; explanation: string; }[]; policy: PolicyDecision; candidate: any; humanReviewRequired: boolean; }; } | { ...; } | { ...; }'.
+  Property 'evidence' does not exist on type '{ draftPreview: any; message: string; pendingAction: any; drafting: { purpose: string; outcome: "HOLD" | "INSUFFICIENT_EVIDENCE"; reasons: { code: string; explanation: string; }[]; policy: PolicyDecision; candidate: any; humanReviewRequired: boolean; }; }'.
+src/lib/server/draft-preview/beta-acceptance.test.js(78,158): error TS2345: Argument of type '{ prospectId: string; purpose: string; }' is not assignable to parameter of type 'ContextRequest'.
+  Types of property 'purpose' are incompatible.
+    Type 'string' is not assignable to type '"first_contact" | "no_reply_followup" | "final_note" | "recipient_response" | "relationship_review" | "general_question" | "outreach_analysis"'.
+src/lib/server/draft-preview/beta-acceptance.test.js(80,156): error TS2345: Argument of type '{ prospectId: string; purpose: string; }' is not assignable to parameter of type 'ContextRequest'.
+  Types of property 'purpose' are incompatible.
+    Type 'string' is not assignable to type '"first_contact" | "no_reply_followup" | "final_note" | "recipient_response" | "relationship_review" | "general_question" | "outreach_analysis"'.
+src/lib/server/draft-preview/beta-acceptance.test.js(83,136): error TS2345: Argument of type '{ prospectId: string; purpose: string; }' is not assignable to parameter of type 'ContextRequest'.
+  Types of property 'purpose' are incompatible.
+    Type 'string' is not assignable to type '"first_contact" | "no_reply_followup" | "final_note" | "recipient_response" | "relationship_review" | "general_question" | "outreach_analysis"'.
