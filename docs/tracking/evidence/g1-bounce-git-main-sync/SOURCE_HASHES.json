@@ -1,0 +1,7 @@
+{
+  "src/app/api/resend/webhook/route.js": "b215dbd6148a665be6a92af15c55190695d4867c68f9044657876935279d44c9",
+  "src/app/api/resend/webhook/route.test.js": "4de74f05f4913d0e2c0436bede52cb04aa079d3fbfbab15ed3b27f0d1e8050a7",
+  "src/app/api/resend/webhook/recovery.test.js": "f58bb9bf632ff537da73f36d173616ec104d37cdd6bf5bce0d9f85bda944d37a",
+  "vercel.json": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c",
+  "devtools/g1-production-package/review-artifact/20261218175923_g1_authenticated_leads_truncate.sql": "cf2e7a084547d06727b5022cd870b9ee8d948d9badbb09f22fae0a346edf5eb9"
+}

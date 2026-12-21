@@ -1,0 +1,33 @@
+{
+  "status": "failed",
+  "checks": [],
+  "hook_body_sha256": "0d19428db507118f0e3a9451ba8aa9a7d2d7ded28c79ada5e830fa7d80ba022b",
+  "scope": "Owned fictional PG17; installed hook source read-only; representative email SQL contracts, not hosted adapter proof",
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797888675961_5079ff",
+      "port": 25155,
+      "cluster_name": "eddy-p2c-infra-1797888675961_5079ff",
+      "token": "e50c11da-d538-441b-bbcf-a72a8c7ab754",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "failed",
+        "started_utc": "2026-12-21T21:31:15.961Z",
+        "milliseconds": 229,
+        "kind": "nonzero_exit",
+        "stderr": "Cannot connect to the Docker daemon at unix:///Users/moveupwithmike/.docker/run/docker.sock. Is the docker daemon running?\n"
+      }
+    ],
+    "cleanup": {},
+    "credentials_saved": false,
+    "failure": {
+      "stage": "owned_directory",
+      "kind": "nonzero_exit",
+      "stderr": "Cannot connect to the Docker daemon at unix:///Users/moveupwithmike/.docker/run/docker.sock. Is the docker daemon running?\n"
+    }
+  },
+  "failure": "owned_directory: nonzero_exit"
+}

@@ -1,0 +1,14 @@
+{
+  "scope": "Read-only G1 metadata/source review and documentation-only plan",
+  "bounds": "PASS5 operations/19seconds/32 rows; SQL read-only/deadlines enforced",
+  "source_scan": "343 scoped Website source files hashed unchanged; lexical limitations documented",
+  "prior_accepted_source_evidence": "PASS unchanged",
+  "runtime_guard_crons_migrations_dependencies": "No diff",
+  "unrelated_module_statuses": "Unchanged; only G1/readiness pointer and new plan added",
+  "application_rows_tasks_Ashley_Gmail_access": 0,
+  "truncate_or_other_destructive_tests": 0,
+  "privilege_changes_new_roles_or_grants": 0,
+  "new_fixtures_or_Docker_resources": 0,
+  "planned_tests": "All NOT RUN; no new implementation approval inferred",
+  "implementation_push_merge_deploy_activate": false
+}

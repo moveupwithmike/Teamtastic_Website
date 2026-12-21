@@ -1,0 +1,14 @@
+{
+  "all_856_source_baseline_files_unchanged": true,
+  "prior_26_package_evidence_manifest_files_unchanged": true,
+  "all_four_hosted_sql_queries_explicit_read_only_with_deadlines": true,
+  "mutation_statement_scan": "PASS; no database mutation statement in call ledger",
+  "no_raw_hosted_function_bodies_returned": true,
+  "source_and_candidate_changes": false,
+  "current_changes": "Two status documents plus new dependency/baseline evidence only",
+  "runtime_tests_rerun": false,
+  "reason": "Documentation/read-only metadata only; prior test evidence preserved and not relabelled fresh",
+  "production_G1": "OPEN; apply HOLD",
+  "tasks_Ashley_Gmail_guard_crons": "unchanged and not accessed as application data",
+  "push_merge_deploy_activate": false
+}

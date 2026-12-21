@@ -1,0 +1,8 @@
+{
+  "path": "scripts/qa/lib/isolated-postgres.cjs",
+  "source_commit": "236c63939b0dd1ba1ff8c7aaa38ca47452df1410",
+  "sha256": "f3132907b730502062c58608fdd6b28882a6aaa48b017d177c9c499f84938818",
+  "bytes": 9486,
+  "disposition": "REVIEWED INVENTORY ONLY; not restored or executed; future local harness may read exact bytes from Git, never run repository migration discovery",
+  "release_disposition": "Copied byte-identically for fictional local fixture support; checked by SHA-256 at runtime. Historical disposition retained below."
+}

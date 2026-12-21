@@ -1,0 +1,1 @@
+The initial test command did not execute: the temporary /tmp/g1-package-stage.py wrapper from a previous turn was absent. Recreated the stage wrapper from its committed evidence copy, changing only the output folder. No application test was marked passed or failed by this orchestration error. No Docker or production action occurred.

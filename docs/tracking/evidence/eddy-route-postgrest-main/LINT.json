@@ -1,0 +1,8 @@
+{
+  "command": "node node_modules/eslint/bin/eslint.js devtools/eddy-route-postgrest/verify.mjs",
+  "exit": 0,
+  "warnings": 0,
+  "runtime_code_changed": false,
+  "final_verifier_exit": 0,
+  "final_verifier_warnings": 0
+}

@@ -1,0 +1,1391 @@
+{
+  "scope": "Tracked Website API/server/functions/migrations only; no game or host repository, no live endpoint calls",
+  "files_scanned": 343,
+  "patterns": {
+    "direct_leads_truncate": "\\bTRUNCATE\\s+(?:TABLE\\s+)?(?:ONLY\\s+)?(?:\"?public\"?\\s*\\.\\s*)?\"?leads\"?\\b",
+    "obvious_generic_sql_endpoint_names": "\\b(?:execute_sql|exec_sql|run_sql|sql_query|raw_sql)\\b",
+    "request_supplied_sql": "\\b(?:body|input|payload|request)\\s*\\.\\s*(?:sql|sql_query|raw_sql)\\b"
+  },
+  "positive_control_tests": "PASS for all three patterns",
+  "source_hashes_match_prior": true,
+  "findings": {
+    "direct_leads_truncate": [],
+    "obvious_generic_sql_endpoint_names": [],
+    "request_supplied_sql": []
+  },
+  "limits": "Targeted lexical source scan, not exhaustive data-flow analysis or proof of current deployed RPC/trigger behavior",
+  "source_hashes": [
+    {
+      "path": "src/app/api/bookings/cancel/route.js",
+      "sha256": "cc71cd089108fe82cb38abdfc6b552fe6919528de6a1ce021f79c675cb2c7498"
+    },
+    {
+      "path": "src/app/api/bookings/config/route.js",
+      "sha256": "78bcdbfaf63f3a85be548778aeecec3f8a17902ffacbf9219bf41cc1eaaf90d2"
+    },
+    {
+      "path": "src/app/api/bookings/confirm/route.js",
+      "sha256": "61c165e5a0a055880681ad11dc62a3ab79e506626bf2465e1e487f63aedf89f7"
+    },
+    {
+      "path": "src/app/api/bookings/availability/route.js",
+      "sha256": "bc63692aa42c55722bcd707dab5ebf1ce47cf9c261df69d7985cad6e79f26b0d"
+    },
+    {
+      "path": "src/app/api/bookings/reschedule/route.js",
+      "sha256": "d380f307cfc208b7db5c52054a3cc0e71d9507ead94318043fac976f34f0f900"
+    },
+    {
+      "path": "src/app/api/bookings/availability-access/route.js",
+      "sha256": "d651a3e3af0ed46cf94c23f4f2d5ce1348f86d79264e1678282f85b1dff76416"
+    },
+    {
+      "path": "src/app/api/office/eddie/route.js",
+      "sha256": "d36156d240d3b2dc49c32ac12c32e9f1a43e82c5a24df73ae81b032a1702e04b"
+    },
+    {
+      "path": "src/app/api/office/eddie/speech/route.js",
+      "sha256": "763eb51a3e13195e4785f3d27038e498a1d379b9b5ac630e21798fd0004548b9"
+    },
+    {
+      "path": "src/app/api/office/eddie/realtime/route.js",
+      "sha256": "6640735c4cd0554a0ac51df2887b657d9718bdfcb0d06c0981f2ac9f32561931"
+    },
+    {
+      "path": "src/app/api/funnel-events/route.js",
+      "sha256": "b4e7b46807ff78b60c69083cc2fd260412109e89e288bafc656731f98a184cc5"
+    },
+    {
+      "path": "src/app/api/leads/route.js",
+      "sha256": "83c5ec59c9bc0c23671cab77a26c94e0cdcedee015641a91fbfaa459ab64bae9"
+    },
+    {
+      "path": "src/app/api/marketing-intake/route.js",
+      "sha256": "68a13e066bfead75515c12cb684c83bc92151626534e737b7d263d6af22cf484"
+    },
+    {
+      "path": "src/app/api/intake-verification/route.js",
+      "sha256": "f0ef55c74b1127bd9e31636835fc756651eea437bb816505b191491878ef4e4d"
+    },
+    {
+      "path": "src/app/api/resend/webhook/route.js",
+      "sha256": "2a79099de5b3b1a4ab6f4d6fcedeb7220a710b4c59da6d841154dc62aec80b46"
+    },
+    {
+      "path": "src/app/api/cron/social-morning/route.js",
+      "sha256": "0bc1e5d232a209fed346dbb4bf5b39a46192ef8b06092a42be5f1dd531fe5b71"
+    },
+    {
+      "path": "src/app/api/cron/search-console/route.js",
+      "sha256": "92119470bac718872b740977f113c175fc2815a5bfef9c472228c9d8384f1d9a"
+    },
+    {
+      "path": "src/app/api/cron/autopilot/route.js",
+      "sha256": "452cf4b48aa3c51a2ab5232c2fb51bcdf61318bffff31ba70d1a4052ac4f09b3"
+    },
+    {
+      "path": "src/app/api/stripe/webhook/route.js",
+      "sha256": "10f317ca3bd6fddf726c01847c24a663a71ac96f8720fbe53b432f69ebb88f94"
+    },
+    {
+      "path": "src/app/api/stripe/checkout-status/route.js",
+      "sha256": "ef12f65fef3248ca437127ab3bc643b27b2f17bbd9541af3977dc2aa19c8c795"
+    },
+    {
+      "path": "src/app/api/stripe/checkout/route.js",
+      "sha256": "b28928c1ce5ed79941309f62350d41ed17976ef38f8cb10ae44256d9b5e1803e"
+    },
+    {
+      "path": "src/app/api/stripe/proposal-checkout/route.js",
+      "sha256": "e5d82dfaa70b22f74b0749352f017194e19784561f6b9716c58ee7f90ec3af28"
+    },
+    {
+      "path": "src/lib/server/organic-intent.js",
+      "sha256": "59f7613f15ade6dd03635818aefd0d3e19ddad1b4721bc0f5f774cc1bbc81b48"
+    },
+    {
+      "path": "src/lib/server/posthog.js",
+      "sha256": "98a42f5d1f785a43bd9f9468725f9e7f202f48461a548acf933074444596f6d0"
+    },
+    {
+      "path": "src/lib/server/office-auth.js",
+      "sha256": "5993ae24b92349b401c4fe96994039f65f5e49fa31b592a8d04cef9040ff9327"
+    },
+    {
+      "path": "src/lib/server/booking-manage.js",
+      "sha256": "e5e10ae5444b07783937d2a1e69b03682d2f47ead2768533263f2603994a8f2e"
+    },
+    {
+      "path": "src/lib/server/office-errors.js",
+      "sha256": "ad04abd1673ab99cac57baac4257d91503e6d0c0f916f8e818e883eb4efb8a8c"
+    },
+    {
+      "path": "src/lib/server/turnstile.js",
+      "sha256": "5566446556762899c743a0161ecaddb97ad1e0b5ece827b299c58d0b5f18f88a"
+    },
+    {
+      "path": "src/lib/server/checkout-request.js",
+      "sha256": "f0de4fa077edc5445fece1f7b51d88fbd118302a720ae336c602693e6fab6d5e"
+    },
+    {
+      "path": "src/lib/server/booking-time.js",
+      "sha256": "fc26b9782256861c0585b259685261c359643c82180e0816a7667acdb74627c9"
+    },
+    {
+      "path": "src/lib/server/zoom.js",
+      "sha256": "14584179073218847d613a0f70a4f06ef4fef0091249acbd157175bc443a3cdb"
+    },
+    {
+      "path": "src/lib/server/rate-limit.js",
+      "sha256": "4e413b484f4b4e5c571caf57b0458820be92d1abea844f9245801dd5205d0183"
+    },
+    {
+      "path": "src/lib/server/booking-calendar.js",
+      "sha256": "715193ea3eb7f5f0747c3d5912dc6ec0fc72e0615a5c6d3b40078123ff819e8f"
+    },
+    {
+      "path": "src/lib/server/supabase-admin.js",
+      "sha256": "8e44d67a59a17363f9eafc9b347daa0c574d4479faf952f1eabd4f7cb3db9a92"
+    },
+    {
+      "path": "src/lib/server/availability-access.js",
+      "sha256": "a5bc943aa32a6a636a0510fb1a2b9616625de5ee24348a6508d6a6ab4711a133"
+    },
+    {
+      "path": "src/lib/server/validation.js",
+      "sha256": "86d0b0c3be70810b8f3bac1b90fe6e21891205be3e6ec1b0097eef5ed9e07645"
+    },
+    {
+      "path": "src/lib/server/booking-cleanup.js",
+      "sha256": "81b64b8c3afe1f43bf94ac7b575c65abec220b0525302b1aee1891a880a76387"
+    },
+    {
+      "path": "src/lib/server/google-calendar.js",
+      "sha256": "c75bf2e7d7f9aec7d276a784451d188de7cc94435034f20f375ac8d732764105"
+    },
+    {
+      "path": "src/lib/server/http.js",
+      "sha256": "72174be11ef11cc769f969cf40e976fac501f6718ff342e610b472859392fb31"
+    },
+    {
+      "path": "src/lib/server/pricing.js",
+      "sha256": "0763fcb7a3f37c09038618701f83ae31e00321cbf33fdb3c3595cc319c1d4fc3"
+    },
+    {
+      "path": "src/lib/server/email.js",
+      "sha256": "2abacdad1caa4b1c53276464d6919317b66d59636253e50fed49e3b6a03686bd"
+    },
+    {
+      "path": "src/lib/server/office/social-events.js",
+      "sha256": "f63ed83bb7f80ef8335360764e5a006469828d03a592ffd9c8706b3f40d738e1"
+    },
+    {
+      "path": "src/lib/server/office/cron-windows.js",
+      "sha256": "178025a1fde196364f702d461595068a99505c496bfe2616c57a13b424a482d5"
+    },
+    {
+      "path": "src/lib/server/office/social-brand-drafts.js",
+      "sha256": "0e17f9c6b2af434a8dda584f2abfafc8132957825dbd2ba520a0f5e61587376a"
+    },
+    {
+      "path": "src/lib/server/office/organic-discovery.js",
+      "sha256": "ebbec221ff9fa7f95307c31242754d3e0fa58764cc1fbddff558823505cdf987"
+    },
+    {
+      "path": "src/lib/server/office/campaigns.js",
+      "sha256": "ed89964b3fcc38700599ac1f8997553e21354859c1cc4ae49df6d37af0304465"
+    },
+    {
+      "path": "src/lib/server/office/social-publish.js",
+      "sha256": "316e63c79a6bd1f85707816cbbc11135f243b4b34490ec8a0c1a4105c05f0354"
+    },
+    {
+      "path": "src/lib/server/office/distribution.js",
+      "sha256": "34c34ad0260b4b11af0f8a5cb1ceff6e2f25fcb17cfa668dfb85bfe6f6a7d320"
+    },
+    {
+      "path": "src/lib/server/office/search-pages.js",
+      "sha256": "a0cd89b28c60b3cb0afd84369509822c918495fc29768df6bdb0b508bc54aee6"
+    },
+    {
+      "path": "src/lib/server/office/google-ads-reporting.js",
+      "sha256": "7f7a0d39c726056ff4f3ba3a6d819c629eecc7184840eb48c05e1bd3b440e896"
+    },
+    {
+      "path": "src/lib/server/office/intelligence.js",
+      "sha256": "1627f8e6fac46413107cf041a1db4af2d7479dab4c1baa27ee33eebb4d3d032b"
+    },
+    {
+      "path": "src/lib/server/office/deliverability.js",
+      "sha256": "d911c20c603b3e6b31d3281bbcb1c6ab93d99bd21f1c2865105ea266c6fb5a52"
+    },
+    {
+      "path": "src/lib/server/office/outreach.js",
+      "sha256": "dcccec63dc04fce81301fea63d84be87787c54dfb318a11d78b8280a851f5c63"
+    },
+    {
+      "path": "src/lib/server/office/social-accounts.js",
+      "sha256": "451953ec29ab5ae853e9067317573c8307cd57f9c0ee40260d4f4c03582f25a5"
+    },
+    {
+      "path": "src/lib/server/office/capacity.js",
+      "sha256": "b633e4589897facf2a8da2bf66adfd5ebb119321544fbc1c89ba7f1a9be75c51"
+    },
+    {
+      "path": "src/lib/server/office/autopilot.js",
+      "sha256": "a0aef0084f51789bc4085886ee1564ad938c86b767274a92cb9a478a565b05b1"
+    },
+    {
+      "path": "src/lib/server/office/live-records.js",
+      "sha256": "7c2f2eb0efb509bf003baee092367636b0d15471fa248f30f7b55bef561ecf61"
+    },
+    {
+      "path": "src/lib/server/office/research-review-actions.js",
+      "sha256": "ce4a7b1a7f6e47192e7b580470855f993f2c55dc1385640546fffea578aef84c"
+    },
+    {
+      "path": "src/lib/server/office/configuration.js",
+      "sha256": "dc83157c09671118f016d51df6548eb5528f499512a34a626ed26d1d68511168"
+    },
+    {
+      "path": "src/lib/server/office/research-reviews.js",
+      "sha256": "a679c73ff6b0fa1f8393899b3f2216b902bed2c4a9f13fc0637a9e2025ecf080"
+    },
+    {
+      "path": "src/lib/server/office/certification.js",
+      "sha256": "5f79c37b13ed989e7a4fad12bf64f4ec5daa8b730b5dfef73e74f4d279869097"
+    },
+    {
+      "path": "src/lib/server/office/first-contact-preview.js",
+      "sha256": "e5aff271385a801ea29ae31ffc5a4448ef92eb07146dc7bf21cb10e105b2b4ec"
+    },
+    {
+      "path": "src/lib/server/office/growth-experiments.js",
+      "sha256": "be239fab54203e415b4696a0707790f83baf2e75e5951d87661dfbc4dbce344b"
+    },
+    {
+      "path": "src/lib/server/office/eddie.js",
+      "sha256": "eda34c8d7d2f098639e554661a376354f4ee4f665e5dbf879918a089d640ede9"
+    },
+    {
+      "path": "src/lib/server/office/eddie-email-preview.js",
+      "sha256": "805b2b440754427cea6df114858664e8dcbda837b90753433f88652cf3bd75b3"
+    },
+    {
+      "path": "src/lib/server/office/eddie-lead-search.js",
+      "sha256": "995eb3bed55608f98719a71df97608abc643e61a5b93bcb806fa5bc814b1953a"
+    },
+    {
+      "path": "src/lib/server/office/sales-response.js",
+      "sha256": "6ee4c5fa4a118891c2ebe56f1a968a2af9b4966cec4a17e8817fd6cb2cc8f215"
+    },
+    {
+      "path": "src/lib/server/office/social-desk.js",
+      "sha256": "c2beac7f18a9e89b0b7afe175847a22df1c774cc3c435bc6cbf75e2a9f89d65d"
+    },
+    {
+      "path": "src/lib/server/office/growth-actions.js",
+      "sha256": "0e0d28cdb96abc9f92a498629091eaf2f433f8e8735fd41a311294acc206c2d5"
+    },
+    {
+      "path": "src/lib/server/office/marketing-recommendations.js",
+      "sha256": "affdf00c0c897775dc1eb6f8f2a37f14fd50c0bf8eb062910ad8b12668302371"
+    },
+    {
+      "path": "src/lib/server/office/activity-feed.js",
+      "sha256": "048901d7850aefcade3c395741c87aa891b5546f193db5f91830112789845f63"
+    },
+    {
+      "path": "src/lib/server/office/proposals.js",
+      "sha256": "a5f4839d798dcd792c2dcafd3966adc2836d0b3aedc709463d0bcb3ddd7fdd68"
+    },
+    {
+      "path": "src/lib/server/office/deal-events.js",
+      "sha256": "f04167c1f8162a905fdf8f389087f0b357a537a4226df9147130b78dea423123"
+    },
+    {
+      "path": "src/lib/server/office/roi-report.js",
+      "sha256": "0dffd110bf260aaf69c9a698a6dec4e6b0a65b6b5c9abd751c8f777898e19712"
+    },
+    {
+      "path": "src/lib/server/office/advertising-controls.js",
+      "sha256": "d20a1bd8c5bde9d3da5fbf26dcf1bda45e2627ebedbc1c047431734aeec543db"
+    },
+    {
+      "path": "src/lib/server/office/hot-lead.js",
+      "sha256": "0a76c54801d31a521cb21128b992a3d0d8a7a5cfcdcd79da26b4f25c8b550482"
+    },
+    {
+      "path": "src/lib/server/office/eddie-social.js",
+      "sha256": "52179734a7bdde25b13d9dbc67519f376fe0ea9f7706b2e6853cf6d865d570c9"
+    },
+    {
+      "path": "src/lib/server/office/organic.js",
+      "sha256": "63b0b5ca32c568a4bdcff40c284fdb90708908f0a6b327383a90fba6c2392e07"
+    },
+    {
+      "path": "src/lib/server/office/incidents.js",
+      "sha256": "e94f496a243a75d7863459a268c9a106bfaeed82cf8e7b4b036e4722a30aef4a"
+    },
+    {
+      "path": "src/lib/server/office/launch.js",
+      "sha256": "38da98c3a7f3a7ed4a663c2113b139995244096b56390bc4b3e23c5caee0fa81"
+    },
+    {
+      "path": "src/lib/server/office/social-measurement.js",
+      "sha256": "03b72c8c3a4953cd3a0bd872aaa10ac12bd2bdcd053963cf43bd1c7d33a99763"
+    },
+    {
+      "path": "src/lib/server/office/eddie-error.js",
+      "sha256": "abdd6cba4c7ac81f380fd7478849b24f68902075787ae7677a37bb0f90f1486a"
+    },
+    {
+      "path": "src/lib/server/office/video-render.js",
+      "sha256": "c0ed75562633fa501310b1b3af377502bacf108573297705bf065cafde2a151c"
+    },
+    {
+      "path": "src/lib/server/office/social-shared.js",
+      "sha256": "e76773946acd817638e5e45e4187709b4a8be2924fac6f23c8b7c1f9c7155513"
+    },
+    {
+      "path": "src/lib/server/office/shared.js",
+      "sha256": "608975158750d0b585bbdfb184f43975166cfcf2b4bebe015405009864622732"
+    },
+    {
+      "path": "src/lib/server/office/action-queue.js",
+      "sha256": "3a973089a4e78aa20642df824e2fc2b23541fc1219c489314753bb4f4471eb09"
+    },
+    {
+      "path": "src/lib/server/office/social-generator.js",
+      "sha256": "fe9c68e24447803b6ba8d1ec5d7fe1a09b440da5d1558c6f5465a99db5a65a21"
+    },
+    {
+      "path": "src/lib/server/office/relationship-signals.js",
+      "sha256": "2979c3e51bfabf649c08460a1fc35316bcab8110662940d50d09d0f4191f1d0d"
+    },
+    {
+      "path": "src/lib/server/office/eddie-contact-lookup.js",
+      "sha256": "55c7d93f65a7b4bc6bf0612a30a7ca5223ec847875f156619ffa6029f5362625"
+    },
+    {
+      "path": "src/lib/server/office/social-voice.js",
+      "sha256": "504fb92190def44dc97fe657abe3c36b343819e832eea82d29dd76ab1a9b388f"
+    },
+    {
+      "path": "src/lib/server/office/search-console.js",
+      "sha256": "078ccf14fb4018a19d3d79c25a560bb4990e56c9051c829b33e6f0cbe37b38e1"
+    },
+    {
+      "path": "src/lib/server/office/campaign-cost-page.js",
+      "sha256": "eef7c3ffed6b67b4350e92d2acc328c626d5f2b099c008e0c7de8c43d0ede40d"
+    },
+    {
+      "path": "src/lib/server/office/sales-response-actions.js",
+      "sha256": "c7a901654509d4a0ce40104700db30e345ae881bbbeeb926606aabcc7a992c1b"
+    },
+    {
+      "path": "src/lib/server/office/elevenlabs-speech.js",
+      "sha256": "85dbf0b7e13a57d5eda151da59df07bba899eb436ee45ca0d1a1a23439a36703"
+    },
+    {
+      "path": "src/lib/server/office/sales-workspace.js",
+      "sha256": "7e7b7290d87a0e40d9f2a59cf6d814e0de566a8077d747ef1eec4f3577c2e470"
+    },
+    {
+      "path": "src/lib/server/office/voice-actions.js",
+      "sha256": "147fdcc0ba3826d993c313fe61f9a77ab901457a50a09f23dcf81f13e3496af7"
+    },
+    {
+      "path": "src/lib/server/office/eddie-enrichment.js",
+      "sha256": "bb204c35d5d047c6abe97c4c1c361600053b657d6996dff0f1bc2c15541a8e1c"
+    },
+    {
+      "path": "src/lib/server/office/authentication.js",
+      "sha256": "637bc6c8be797770dabce2140f5c087db7641ea807aa8cf990278c80b8a5c416"
+    },
+    {
+      "path": "src/lib/server/office/social-publishers.js",
+      "sha256": "a365a2fedbc17b9d1c2cedc929c0bb0648e353f6e60364852e9f374aa4b2441a"
+    },
+    {
+      "path": "src/lib/server/office/sla.js",
+      "sha256": "72d63307a75ef20433671f60e3c789dba1b4a9ba108fd76f66051036b8023468"
+    },
+    {
+      "path": "src/lib/server/draft-policy/brand.ts",
+      "sha256": "18eb1f8bb5b0333348857d7696f7370af7155f60183bacf4379ba2bd1b11cd65"
+    },
+    {
+      "path": "src/lib/server/draft-policy/contracts.ts",
+      "sha256": "8b5ca506dbfdc0e2ad71ef258455422343a5ed41981b60db3eb609316d9a8a5c"
+    },
+    {
+      "path": "src/lib/server/draft-policy/policy.ts",
+      "sha256": "3ce2404be3204f40cf017ad9ba75b54390bcd8cab95b6eabcb2390eca79a2974"
+    },
+    {
+      "path": "src/lib/server/draft-preview/local-db-integration.ts",
+      "sha256": "238d85c37d54d2300e60b6eeb8651d30c47f798b89fca60d4c45f22ebf4b711c"
+    },
+    {
+      "path": "src/lib/server/draft-preview/conversation-preview.ts",
+      "sha256": "a02c0ab2cbe889ae9f05c58e0ef743b9b03242ebbc061c58058c218e7544e37f"
+    },
+    {
+      "path": "src/lib/server/draft-preview/local-integration.ts",
+      "sha256": "8f664380c7f47c9204f3a5d6430aec3106ca3795ef7f2a2b1069f8f4f870c781"
+    },
+    {
+      "path": "src/lib/server/draft-preview/service.ts",
+      "sha256": "454920167322d627ef2ee305f1b8f84574339891237f8347ecc26dc6a2d40029"
+    },
+    {
+      "path": "src/lib/server/conversation-context/snapshot.ts",
+      "sha256": "d8d6223edfe306d3533260f9cfff4537e6d9a08d337f17baf6fff067d515bd0c"
+    },
+    {
+      "path": "src/lib/server/conversation-context/sources.ts",
+      "sha256": "f01251fab8dc180c3efb627b2585fd4b4ccae783902912de252362967fd2ddc3"
+    },
+    {
+      "path": "src/lib/server/conversation-context/types.ts",
+      "sha256": "de582e9d41caa04f39456512327681a1d2a1d6a116ddffcac3ee37abed36d87b"
+    },
+    {
+      "path": "src/lib/server/conversation-context/service.ts",
+      "sha256": "6511e917a2709e24784b5834e1f9d33277351d20f277e8827a0a8f45f8f1b1b5"
+    },
+    {
+      "path": "supabase/functions/enrich-approved-apollo-contact/index.ts",
+      "sha256": "dbdfeba30eeb4adfffa4da603040ded1517111b2fbb873f6bc6cb98e7dcf4692"
+    },
+    {
+      "path": "supabase/functions/enrich-approved-apollo-contact/handler.ts",
+      "sha256": "b6f472611104f76e4965692798bcd61739d86823fe13ac139255e76e70ab5812"
+    },
+    {
+      "path": "supabase/functions/audit-conversion-pages/index.ts",
+      "sha256": "c241d4ef4dbe1337c153a0afeed539546f05806099abb4a297bdf6f604c80dd1"
+    },
+    {
+      "path": "supabase/functions/send-nurture-emails/index.ts",
+      "sha256": "7c964de65565f15503bded7617303fd097b08733d2704ef17879e70f0899609e"
+    },
+    {
+      "path": "supabase/functions/send-nurture-emails/handler.ts",
+      "sha256": "0171968f654a5e715b292c566132dd7c25f642dd35a8047c9fbf01ba219303f7"
+    },
+    {
+      "path": "supabase/functions/test-apollo-connection/index.ts",
+      "sha256": "8c9993fa2edd16027c482bc32e489bc9b88d7bdeb752e5d66d8cc3b17118fe52"
+    },
+    {
+      "path": "supabase/functions/check-website-provider-access/index.ts",
+      "sha256": "54092c3d6a1e1d1fbb83ae2b21a936443e83a40d6837079e3b358ce4c4afc0ac"
+    },
+    {
+      "path": "supabase/functions/check-website-provider-access/handler.ts",
+      "sha256": "2c01973d3c4127a9765146cfca05c0a1532268b6695fe57707e6da84dfddc895"
+    },
+    {
+      "path": "supabase/functions/check-sales-readiness/index.ts",
+      "sha256": "e0516860a4aeb6be34853db9ee32b60884ddc33315db1ae5be2ea8b8ac88603f"
+    },
+    {
+      "path": "supabase/functions/process-phase3-pipeline/index.ts",
+      "sha256": "dd36140060ecf8881e624da2204755e2375215b14cbd7395705f1f6d18786b67"
+    },
+    {
+      "path": "supabase/functions/notify-new-lead/index.ts",
+      "sha256": "181645e9dfda7a385b4c4b3d38fa6669c4b53e190ba23ed89d28116a73e4042d"
+    },
+    {
+      "path": "supabase/functions/notify-new-lead/handler.ts",
+      "sha256": "5c755d10f9ace985ca2bc8d59f4bf699a27f8540c132448cfd123b8b2788eb45"
+    },
+    {
+      "path": "supabase/functions/draft-sequence-followups/index.ts",
+      "sha256": "f5d100ff4a48ec0ed07c44bba933cd046df17ba92f0011ba5d2330adf510a3df"
+    },
+    {
+      "path": "supabase/functions/draft-sequence-followups/handler.ts",
+      "sha256": "1ca568ff3504849c2bdde1cddf62bedfb0ebed62ccf0f8e9cc6b8a9eb3787598"
+    },
+    {
+      "path": "supabase/functions/generate-daily-voice-brief/index.ts",
+      "sha256": "2ce6a29311af9186bfafdec68f3b70b51181c5d73fcc9fd602935fab1a96aa0e"
+    },
+    {
+      "path": "supabase/functions/run-email-certification/index.ts",
+      "sha256": "01a9a75061e977378c0f37cb7b59676ce5b2471f61f90923b8e125d33298ce7a"
+    },
+    {
+      "path": "supabase/functions/collect-family-competitors/index.ts",
+      "sha256": "f0a8033478132adccf3252f420da69c2d1a72a17b090b46fa4e27c9b07d2d401"
+    },
+    {
+      "path": "supabase/functions/sync-marketing-performance/index.ts",
+      "sha256": "1c82b3d7023fb0084f0230c67e0bef10be1869f8346b7d5256c409a37577ecf4"
+    },
+    {
+      "path": "supabase/functions/sync-marketing-performance/handler.ts",
+      "sha256": "33bf53ffa73183eaedc122d79a04ee612ac7f28a135036e5ec584d5deb25f4dd"
+    },
+    {
+      "path": "supabase/functions/ingest-gmail-replies/index.ts",
+      "sha256": "f48af624c4dd054f70b9841c92c499a5ee9f0cecb636055d8acb11f9d8fb473c"
+    },
+    {
+      "path": "supabase/functions/ingest-gmail-replies/handler.ts",
+      "sha256": "9a569eb21ea634d53a430e12cb412a7216f82a7025e1c0de806a077b2198e55c"
+    },
+    {
+      "path": "supabase/functions/collect-organic-opportunities/index.ts",
+      "sha256": "08f58dc8e482ff9da71dafb2d7224aec7a9424c292cf6026f8e260a79c9fff1c"
+    },
+    {
+      "path": "supabase/functions/collect-organic-opportunities/handler.ts",
+      "sha256": "16cb64c1f0f0219c707ba0b4f6c8cd2cef0da73d691f083fae828d2e0e03db75"
+    },
+    {
+      "path": "supabase/functions/process-apollo-enrichment/index.ts",
+      "sha256": "50e9fd706e87327a55da589cac8534ec6b492c30d21da60943d6f232f2ff25e0"
+    },
+    {
+      "path": "supabase/functions/process-apollo-enrichment/handler.ts",
+      "sha256": "1444882f32c81b4d47efa6b9b7c0603580e156fa192b257e2d56b7ac11aaebda"
+    },
+    {
+      "path": "supabase/functions/discover-apollo-candidates/index.ts",
+      "sha256": "2a3287ad46ae275a422edfed94f2daacb4ba6bf92f8ba777eb06c39935cce2ea"
+    },
+    {
+      "path": "supabase/functions/discover-apollo-candidates/handler.ts",
+      "sha256": "f45cb8188c6a82583b3db78b30e7d8def4a54fd3a3ef3abf511bbb02d8b7bebe"
+    },
+    {
+      "path": "supabase/functions/_shared/nurture.ts",
+      "sha256": "1561b3a86210cd8620436fd258a2725e594b5b3460adf5fe4673b8b04dd62e59"
+    },
+    {
+      "path": "supabase/functions/_shared/google-ads-read.ts",
+      "sha256": "72831d4973bd60572e3027a6b8631c0d6167dd2643a9c2c47617989862bcba44"
+    },
+    {
+      "path": "supabase/functions/_shared/marketing-performance.ts",
+      "sha256": "c34a05bd0cde592c25300667daf1952ca93b8a52b13a72db54ab75a6f2440510"
+    },
+    {
+      "path": "supabase/functions/_shared/email.ts",
+      "sha256": "eb55732d279b06059a41c919dedd2819b979ba2707147ee97379768936ff0f1f"
+    },
+    {
+      "path": "supabase/functions/_shared/booking-reminders.ts",
+      "sha256": "6611811dec5b23769a56a66ba8b5fb84e3e89403607734c676554ce5938239df"
+    },
+    {
+      "path": "supabase/functions/_shared/google-ads-error.ts",
+      "sha256": "ab18739dda239fb3584f49ac6c8f9ec7bb538ba788ac3b321db60e694aceb2e5"
+    },
+    {
+      "path": "supabase/functions/_shared/campaign.ts",
+      "sha256": "795dc792db99eeb0903d05c854ead0f75b8c34558f4b21924ff4588131a63292"
+    },
+    {
+      "path": "supabase/functions/_shared/apollo-recovery.ts",
+      "sha256": "98aba42ca2c134752e6f408f054e3fbc8dd92dcf4d61360325d669e7d735825e"
+    },
+    {
+      "path": "supabase/functions/_shared/marketing-delivery.ts",
+      "sha256": "e46f8dbbcfe9aad10e72424554bb02cc92e9681e25f5899633d5cbb39a236751"
+    },
+    {
+      "path": "supabase/functions/_shared/news-provider.ts",
+      "sha256": "34084b16bf5159be0e452328ba8f0f66173fa7df6fdeb06435a7f96fc3383416"
+    },
+    {
+      "path": "supabase/functions/_shared/runtime.ts",
+      "sha256": "2e20649bf3b1e0d33be9ed707ecbeb5a425e9c993144ec288030a2b64ca8939e"
+    },
+    {
+      "path": "supabase/functions/_shared/meta-ads-safety.js",
+      "sha256": "c7019ad839993504b22896553e3783124926eff40e0abdbf6334c410cbaef7ac"
+    },
+    {
+      "path": "supabase/functions/_shared/advertising-report.js",
+      "sha256": "98b23092932259ed172b5799a99a0a1290f7053c23c5bf7acdf638f481e77ab3"
+    },
+    {
+      "path": "supabase/functions/_shared/gmail-classification.ts",
+      "sha256": "18ddf0bdef2e8031a9d06f1ee69dd2b1d925ac77d138c8d230288588dd60d7fd"
+    },
+    {
+      "path": "supabase/functions/_shared/outreach.ts",
+      "sha256": "573e24ec441c821fc78186a4b610c5ef357ca924eb0ac9f6b8c7661571df6cf9"
+    },
+    {
+      "path": "supabase/functions/_shared/meta-ads-read.js",
+      "sha256": "7a55bf64d110bc5c0a260401910c9fd61be84ca4931871f34ebc84084d342a35"
+    },
+    {
+      "path": "supabase/functions/_shared/lead-notifications.ts",
+      "sha256": "2c09f285a83a6ea0103a4c43e2ba0d80db81e57855e02f2a9aff4afad55918cc"
+    },
+    {
+      "path": "supabase/functions/_shared/game-show-confirmation.ts",
+      "sha256": "0fbfa915d1a625479388eeb6df42b658980a59d19735b89129054e682d4eaff5"
+    },
+    {
+      "path": "supabase/functions/_shared/voice-brief.ts",
+      "sha256": "79aa380488593c4328bea59c790a66a56673569f2804cdbced9d5d144954bd60"
+    },
+    {
+      "path": "supabase/functions/_shared/eddie-speech.ts",
+      "sha256": "8a496366e842b8ec302f86208c8a2b3d67fc6cbd2fe4801cc808f711247a8fb3"
+    },
+    {
+      "path": "supabase/functions/_shared/family-demand.ts",
+      "sha256": "23a103618b053c62e00fdd036e1f55b3de9cbe2f9f3fd026e53779e245a97a65"
+    },
+    {
+      "path": "supabase/functions/_shared/event-signals.ts",
+      "sha256": "776e1125d075129714a2014a29dad00d12d3c194849f7fa8d856796cb2ebf266"
+    },
+    {
+      "path": "supabase/functions/collect-phase3-signals/index.ts",
+      "sha256": "c9bb98c88413b0d816a62c1697c4b97efafe34aba4a7b71106974e585896f14e"
+    },
+    {
+      "path": "supabase/functions/collect-phase3-signals/handler.ts",
+      "sha256": "732129020154e9d3ff750d85fef9808936f92e02ffac873b539ad48abf71088b"
+    },
+    {
+      "path": "supabase/functions/send-approved-outreach/index.ts",
+      "sha256": "c1938d42cf2684cd6105bcd1f7de7399aed2ef5c253751b90176828881eb7635"
+    },
+    {
+      "path": "supabase/functions/send-approved-outreach/handler.ts",
+      "sha256": "e23210ed64984364f819e5a8452c446ca69ba6c124e566018bd055c5244fec80"
+    },
+    {
+      "path": "supabase/functions/check-approved-website-enrichment/index.ts",
+      "sha256": "0b02efc7db86e7e3f333fcf7a7a2735883602b5d8b4ef1c8db0c31bbbbbe1e88"
+    },
+    {
+      "path": "supabase/functions/check-approved-website-enrichment/handler.ts",
+      "sha256": "552b187faf3b180fee7eec645568ec4942f8dc77778b5c915c10a6842674be65"
+    },
+    {
+      "path": "supabase/functions/send-daily-sales-report/index.ts",
+      "sha256": "f50573c1179664ca6f82c8162b6202cd5d593459814b92d9dbaa648eddeade2e"
+    },
+    {
+      "path": "supabase/functions/send-booking-reminders/index.ts",
+      "sha256": "4b49aa0a0d218ee82bab32b0888e6d24c953a2e899939618f7d04c0d03da8d10"
+    },
+    {
+      "path": "supabase/functions/enforce-advertising-safety/index.ts",
+      "sha256": "15ba043684a71d6b1a598d94d15b3ebf3f151c36d1f322c0d1752900264a99f9"
+    },
+    {
+      "path": "supabase/functions/enforce-advertising-safety/handler.ts",
+      "sha256": "4914c20013fdcce8ca31f1b3beb0df4ec570f1f2dedded139fbad18567ef6e81"
+    },
+    {
+      "path": "supabase/migrations/20260720050000_milestone4_booking_reschedule_no_show.sql",
+      "sha256": "5e3ec24aad4aba036f25f4cff4ecdf42f47b3d2707877af5e80ba6285c568c71"
+    },
+    {
+      "path": "supabase/migrations/20261211202201_website_owner_research_review_completion.sql",
+      "sha256": "681c556df8d452ee906258e1e294df536661544ac892ce57f59b0255cb07547e"
+    },
+    {
+      "path": "supabase/migrations/20260723000500_tier2_integrity_foundation.sql",
+      "sha256": "db1a347337641524817fc8f4b98491703e7bde84cac9fed499bd235a0be85a48"
+    },
+    {
+      "path": "supabase/migrations/20260723000700_office_magic_link_lock.sql",
+      "sha256": "c35c7e9c628e772b5787bff5cdfa1c29f7e7bd2540763b0c49086171b0f98414"
+    },
+    {
+      "path": "supabase/migrations/20260815170028_fix_submit_answer_player_lookup.sql",
+      "sha256": "595233da9eedd5e93828485660503b34dec18f88ddbe54d6c6de11a38f989d47"
+    },
+    {
+      "path": "supabase/migrations/20261130121309_close_remaining_website_client_access_gaps.sql",
+      "sha256": "24ff0c3437d84e3ba8ae5364ef9eeaf892a6b3825e74486f15ef0e5019268b2f"
+    },
+    {
+      "path": "supabase/migrations/20261122152318_website_booking_slot_guards.sql",
+      "sha256": "d71ad20f5fc64d3647437e6ea837164b35d3ff57006fcc9bbf0c649748310a15"
+    },
+    {
+      "path": "supabase/migrations/20260720020000_milestone3_send_worker.sql",
+      "sha256": "c3174995df29fb782c28864ec3e413763a34c18273e74f6102f14488f812b988"
+    },
+    {
+      "path": "supabase/migrations/20261130083609_guard_website_conversion_staff_access.sql",
+      "sha256": "6cc4f7a8ff0b26cfca7ee8ed30f1dd364c1b126c8c5f2621562049a2f801ae03"
+    },
+    {
+      "path": "supabase/migrations/20260720070000_draft_sequence_followups_cron.sql",
+      "sha256": "801b2ef2a78f366311f18a50cad63cb34b00437d1b700584dc38ad094f8756c8"
+    },
+    {
+      "path": "supabase/migrations/20260906134831_seed_protected_family_ad_tests.sql",
+      "sha256": "ee378111cd92722987f34cbd2f09f3c91d6b45710a9a849236e5bf3a3b4ac7a4"
+    },
+    {
+      "path": "supabase/migrations/20260906181500_social_eddie_actions.sql",
+      "sha256": "b986a9400ec2a44ba4072906f05377f58c8e6bc4d8c45fe21f3c353f9a9c8163"
+    },
+    {
+      "path": "supabase/migrations/20261129232149_close_direct_public_lead_writes.sql",
+      "sha256": "2d4a70daac854698c36576bc61ae3d6739ea6fd50c69acb4ce69899fd68adabe"
+    },
+    {
+      "path": "supabase/migrations/20260718224523_phase4_client_lifecycle_foundation.sql",
+      "sha256": "ef2a2be0de3298a9ca3b45bd690967224204b64c65303257b033e1937b1f1007"
+    },
+    {
+      "path": "supabase/migrations/20261130200843_protect_warm_queue_suppression.sql",
+      "sha256": "77322c550bc16e831d3a239eba6e9f47b61392eaf1dcd6d65cd90d2e5399bdcc"
+    },
+    {
+      "path": "supabase/migrations/20261121205056_campaign_provider_refresh.sql",
+      "sha256": "1d92e3054d48e24dbf9acabd2539e3b8fe4345d3ceac2fcdddca4b538071eba0"
+    },
+    {
+      "path": "supabase/migrations/20260809141919_organic_intent_quality_controls.sql",
+      "sha256": "a4b7722ee0a14d0b181789f10eb3cc43d4388a4a426686bb8745f209d9d858f9"
+    },
+    {
+      "path": "supabase/migrations/20260809155600_launch_readiness_watchlist.sql",
+      "sha256": "b653a2ca7a466d6077ae9190a2b0202d55f1ccf7ac27515fe9fc69f40ea53be7"
+    },
+    {
+      "path": "supabase/migrations/20260907100000_social_desk_autopilot.sql",
+      "sha256": "653e164c1dbf48a59e5d94d4c411c7c02c4cc94b810e3bb623718a40c86b4d04"
+    },
+    {
+      "path": "supabase/migrations/20261121200922_restore_nurture_stop_conditions.sql",
+      "sha256": "861a6d17bceb349a1b1d05a73c59ccd682ed1ad49a0f484aa4dd434c59b223d5"
+    },
+    {
+      "path": "supabase/migrations/20260809150841_audience_intelligence.sql",
+      "sha256": "6b77df6c98154c2cf61825b4932570b02d19d51dca43cd26a7cec7bcf8bf3ede"
+    },
+    {
+      "path": "supabase/migrations/20261123014159_reliable_marketing_email_history.sql",
+      "sha256": "c4665de11e6a96452e195eabe47e0cd8d83108296a4ca33a4489900c9553351d"
+    },
+    {
+      "path": "supabase/migrations/20260719013241_phase3_signal_collector.sql",
+      "sha256": "af4092a2f59607e1c960cd4b3b1ccebd9dfd40ee59b697807fb93b415eceb60e"
+    },
+    {
+      "path": "supabase/migrations/20260720010000_milestone3_resend_webhook.sql",
+      "sha256": "d9a2bc2faa2b8aaa903006365a28e2d831c6e84d8176d8819d000cad2b9b5701"
+    },
+    {
+      "path": "supabase/migrations/20261130190819_isolate_website_sandbox_payment_outcomes.sql",
+      "sha256": "6e7d701c7b8f8399915437de3347601fe4f6e4b25f12a27d6a8448fd29a3554b"
+    },
+    {
+      "path": "supabase/migrations/20260809151446_daily_growth_agenda.sql",
+      "sha256": "09bbfc0d0051d8a6ae809f34009c4d97b6fcd4adaf776fb8b9279fb39a738583"
+    },
+    {
+      "path": "supabase/migrations/20260907090000_social_video_render_queue.sql",
+      "sha256": "837ae6e142d7ab34f6a9f32ece54a25bc3cf0f1645892c140361c4bab14f3211"
+    },
+    {
+      "path": "supabase/migrations/20260824150000_classification_aware_launch_readiness.sql",
+      "sha256": "fd34c9f912cb0f8fa6311c7b421643fd9673e7a5dd2810af1b4aa8ed206884ec"
+    },
+    {
+      "path": "supabase/migrations/20260809141418_organic_intent_revenue_attribution.sql",
+      "sha256": "00e08a09a9d12064b8aa737cf7789262324e73fef0739df59548982458b04ba8"
+    },
+    {
+      "path": "supabase/migrations/20260815165909_harden_submit_answer_grading.sql",
+      "sha256": "e3f64d69fa81d8624b244d7e22e5b81a7d33c02d2bf93143df167a67f75669b6"
+    },
+    {
+      "path": "supabase/migrations/20260809162100_phase_10_experiment_indexes.sql",
+      "sha256": "386f4219c40b179dd34ac1105961b42841cd17d4b7a7218bc210b7ba3a6798da"
+    },
+    {
+      "path": "supabase/migrations/20260906130748_replace_blocked_family_competitor_source.sql",
+      "sha256": "12ac8cd4b6793ed746bb896b1fd50f73fac831e7749f02cba8d0b6029b0e908e"
+    },
+    {
+      "path": "supabase/migrations/20260809124738_holiday_lead_qualification_sla.sql",
+      "sha256": "7f9421de00e193f08827eace5b67be0d86983ff2204e7ce705c0ee4347194ffa"
+    },
+    {
+      "path": "supabase/migrations/20261122201654_close_resolved_website_incident_tasks.sql",
+      "sha256": "66a9221d79fdf6be510af4e6fe1cca8a583b349d9de4d1f870dd93f0a90fab29"
+    },
+    {
+      "path": "supabase/migrations/20261130122218_guard_website_commercial_delegate_sessions.sql",
+      "sha256": "34db1bdc51fe2b7391b05bd476fa2a2049fe736ce5febda96e287ca35c7ee9be"
+    },
+    {
+      "path": "supabase/migrations/20261121205807_certification_observer_read_permissions.sql",
+      "sha256": "571dab2b4539eba2bee55e6bbe3f6579632dd480395259c3abc64e2f3ee6dc36"
+    },
+    {
+      "path": "supabase/migrations/20260809140642_organic_intent_radar_automation.sql",
+      "sha256": "006dab74052f5e6d45b1eb42029401f13f2e676823d675211bd187f12723dc38"
+    },
+    {
+      "path": "supabase/migrations/20261123145956_prepare_disabled_advertising_safety_schedule.sql",
+      "sha256": "f21648b91844becf698abcba04172136ddf1dabc91eec914da63d72d52d1baca"
+    },
+    {
+      "path": "supabase/migrations/20261121205840_client_portal_event_summary.sql",
+      "sha256": "6d88c04c2410072996e5f2f471e0bd31430d3c8af74c4d929d0ca9f5867a9607"
+    },
+    {
+      "path": "supabase/migrations/20261130083248_protect_client_event_request_submission.sql",
+      "sha256": "0924f1003884a78ef900d7ad1d485fd41c5573ae6edb2074cef8dc91101440a5"
+    },
+    {
+      "path": "supabase/migrations/20261121205340_campaign_readiness_dispatch_fix.sql",
+      "sha256": "a845d22165fcdcc6f9168d5e82d38f4aca74d5f288c4022dd6c9ff764b77d490"
+    },
+    {
+      "path": "supabase/migrations/20260719034615_phase4_operational_completion.sql",
+      "sha256": "be39eec186120803e3fa9d71a60f3da5a3c999ca5b4ebd0a4ef0dbade019699d"
+    },
+    {
+      "path": "supabase/migrations/20260824140000_manual_certification_operator_controls.sql",
+      "sha256": "484b4d75830b5586fe0df600493543bea2c83247533f9a385fa9263bdc1b14b9"
+    },
+    {
+      "path": "supabase/migrations/20261121153338_office_requested_sign_in_email.sql",
+      "sha256": "816a99770424d6662c8c81136e5dce3ecb3f4a4661d4f111d9188593b985543d"
+    },
+    {
+      "path": "supabase/migrations/20260809162000_phase_10_experiment_reporting.sql",
+      "sha256": "323152dd54680c3089a1df890bc50b545938ce78af655b176a0eb75653551b73"
+    },
+    {
+      "path": "supabase/migrations/20261121204535_campaign_send_requirements.sql",
+      "sha256": "0fd55d1e79d6f96229c98e6bdb0d765e592562863a918a61227f268936697cc3"
+    },
+    {
+      "path": "supabase/migrations/20261123024300_reliable_apollo_search_and_enrichment.sql",
+      "sha256": "f40d03b6147f51b7edc4c5afcc55c7bb23012d6af40b552c8a92b33b696f2452"
+    },
+    {
+      "path": "supabase/migrations/20260719233045_milestone1_deal_pipeline.sql",
+      "sha256": "67c90e493bd6804f5e5653583139e584a231016a37d5d5c0c84ce2896e1f39d8"
+    },
+    {
+      "path": "supabase/migrations/20261121194833_restore_gmail_reply_controls.sql",
+      "sha256": "98b344c96076019ef5c62d60064f2100d9dd492550ab9eae7bf57f199f8e4b8d"
+    },
+    {
+      "path": "supabase/migrations/20260906180000_social_desk_core.sql",
+      "sha256": "359771341ec95a56081f36b4f1d858e0ad54bd23c4a0ead3b86a27c2e2f5bd4c"
+    },
+    {
+      "path": "supabase/migrations/20260718183256_phase3_outbound_foundation.sql",
+      "sha256": "f159655aeeb1efff45912d4a91ef33cb60939d5ae401a5b1303af6dc000d4733"
+    },
+    {
+      "path": "supabase/migrations/20260723000400_outbound_autonomy_modes.sql",
+      "sha256": "75ddf2f7855c88ea81dd500aaf0d661344abfc82321355d9eac20b4ab7eac55e"
+    },
+    {
+      "path": "supabase/migrations/20261217224340_normalize_website_roi_tracking_pages.sql",
+      "sha256": "cc3a2502c5f35c25b16f03a9a7a0254cbceb95516119069848e3165f409ff3fa"
+    },
+    {
+      "path": "supabase/migrations/20260906170610_marketing_and_voice_brief_incident_monitoring.sql",
+      "sha256": "0331457f33d27ea227a2630dfcb391de6075ac7f0c45a0633d38688ce319f413"
+    },
+    {
+      "path": "supabase/migrations/202607040001_quiz_abandoner_nurture.sql",
+      "sha256": "69d8f871060bc74de9f61dfe2cd0546b1c31a93dcc7162734656d44539fb9235"
+    },
+    {
+      "path": "supabase/migrations/20260907070000_social_voice_system.sql",
+      "sha256": "217bfa9ebcb1af3f975dfc3222fb79b9b171cd2e56091911afc7d719a24e20fc"
+    },
+    {
+      "path": "supabase/migrations/20261123024755_require_saved_apollo_response_arrays.sql",
+      "sha256": "3b70ecd3e37f619d12df2bdf3dcbc961e141fc7144ff3822f74c146d18ffc6bf"
+    },
+    {
+      "path": "supabase/migrations/20260905160000_family_consumer_funnel.sql",
+      "sha256": "d06496c7d2979c3236940535c3b1f8690e4914909d62dba5243c6f30d5b3c1e6"
+    },
+    {
+      "path": "supabase/migrations/20260723000800_sequence_missing_step_status.sql",
+      "sha256": "fbcd6867661ab85ec1f9fe6595635df10397bea108552f30a65cfe460e13888d"
+    },
+    {
+      "path": "supabase/migrations/20260905203000_family_competitor_research.sql",
+      "sha256": "c65374b7786512911493308abf6ea2be310bc2341b0180ef4834c2e4d8da3849"
+    },
+    {
+      "path": "supabase/migrations/20260718225154_phase4_paid_conversion.sql",
+      "sha256": "69f07723907ba3ab8602eac2686ac3b0976802eed50e29c7a9ebe9354172d580"
+    },
+    {
+      "path": "supabase/migrations/20260830111554_fix_agent_log_outcome_check_missing_inbound_reply_outcomes.sql",
+      "sha256": "f0ef7398ce84432048cb71db5f58b88e76205fba916b2d00526a37f68a584dbf"
+    },
+    {
+      "path": "supabase/migrations/20261127145745_guard_client_contact_profile_fields.sql",
+      "sha256": "a63f70bed80e4311bccbaac352f5f593b4aae750a32fccb903f5efae27f0ce8d"
+    },
+    {
+      "path": "supabase/migrations/20260809194500_lead_source_roi_dashboard.sql",
+      "sha256": "f72ffe60e5709ff42cc15c6ee01dd0caf0a4831ed1b87d502eb7ddea7f36e0f2"
+    },
+    {
+      "path": "supabase/migrations/20260825120000_launch_certification_policy_v62.sql",
+      "sha256": "b6a1168ad7254a66b7db17937dcab576624823577693d1d2ab1b012ed8cb75a8"
+    },
+    {
+      "path": "supabase/migrations/20261127035533_repair_sale_client_handoff_recovery.sql",
+      "sha256": "dfbdbe915a910e3e46a71cb0dc72b511c96bba826b519459109dfa5f2c3d4db8"
+    },
+    {
+      "path": "supabase/migrations/20260809213300_final_certification_attestations.sql",
+      "sha256": "2297b3790cda28c3dc08cb908e1342906e4a98c3e1e8d57eba09cf8fc06aa895"
+    },
+    {
+      "path": "supabase/migrations/20260829180724_inbound_reply_taxonomy_v2.sql",
+      "sha256": "274c96800eda2d886d81f92f39ee8ae0a242eaca5e8f9529c8e0623028701b7f"
+    },
+    {
+      "path": "supabase/migrations/20261121193426_hold_reused_paid_payment_requests.sql",
+      "sha256": "6eaefe86e9d44b8e4792c9c3dd6fa16059048d60412efd0748a967dc509e356b"
+    },
+    {
+      "path": "supabase/migrations/20260810233500_warm_relationship_public_api.sql",
+      "sha256": "70a63c0e459b662e5ad0580f225a580f45899f625506e662d7696469b2d59d29"
+    },
+    {
+      "path": "supabase/migrations/20260723000600_finish_tier2_acceptance.sql",
+      "sha256": "fc1d71bdc92518b009d854f12dd7c863b6fc763c30ef39127b036b2a3432534d"
+    },
+    {
+      "path": "supabase/migrations/20261127205243_restore_website_marketing_reporting_schedule.sql",
+      "sha256": "074843e1753370cc559de5127d73e4128e97cc70fade6bd10a9c4c725da0986d"
+    },
+    {
+      "path": "supabase/migrations/20260723000300_dynamic_checkout_payment_requests.sql",
+      "sha256": "62a3acb1181b8d108bc489beb7f10c2ef4a78923d4b9c15c7f0d8f8a315a12c6"
+    },
+    {
+      "path": "supabase/migrations/20260809164800_holiday_sla_escalation.sql",
+      "sha256": "5c81eb853679c14c67c1cea32cea558a5989b407eed3f011094dfebe90c20faf"
+    },
+    {
+      "path": "supabase/migrations/20260809145321_growth_experiment_queue.sql",
+      "sha256": "9c986e5a1af3e14e3a1900afd378652082655040c2904e30a043d58d4acc829b"
+    },
+    {
+      "path": "supabase/migrations/20260815172132_revoke_anon_host_scoring_resolvers.sql",
+      "sha256": "e18de2df08fe41b2639b9c1020de3f23e96b5f5423e1a287258a5543250cd681"
+    },
+    {
+      "path": "supabase/migrations/20260907040217_harden_social_video_uploads.sql",
+      "sha256": "9cd6371da35475f4a9e292d9e50ca48a196409ce59b2bc16a9258692779def77"
+    },
+    {
+      "path": "supabase/migrations/20261121193154_surface_unmatched_payment_reviews.sql",
+      "sha256": "1aa3f2d17d2b201a7de3fbd6b9cb3ca6b166388b0dd4045fceee71f66b0923a2"
+    },
+    {
+      "path": "supabase/migrations/20261122193142_repair_website_audience_reporting.sql",
+      "sha256": "b003180b1be703a68b0a28503bc27d48bfc6d3a2bf5e5bb3dd996dba005338f5"
+    },
+    {
+      "path": "supabase/migrations/20260809153837_conversion_health_monitor.sql",
+      "sha256": "8dd0d62c43dd76a3b6454a4673c04971c82a9ab9cde7a242923594ed74562246"
+    },
+    {
+      "path": "supabase/migrations/20261121203552_corporate_campaign_launch_controls.sql",
+      "sha256": "e9d9c023ca837df036a5afa6f046e91f9d298d9167cbbed301136763c5be41c0"
+    },
+    {
+      "path": "supabase/migrations/20260809161200_b2b_phase1_certification.sql",
+      "sha256": "c7bc6d0a2aa450fbf1873af7568084b876c507429a794ba6afac9b9f8125d917"
+    },
+    {
+      "path": "supabase/migrations/20261115122231_eddie_campaign_packs.sql",
+      "sha256": "906237a44322360f16099bc64dce83f800135113f23cda5271fe75be00c7dac5"
+    },
+    {
+      "path": "supabase/migrations/20261213155258_scoped_manual_apollo_batch_budget.sql",
+      "sha256": "37c36e3d67ba0be982e61d7cd63ae77d6c3355b091d58141a3448e33f0da4e92"
+    },
+    {
+      "path": "supabase/migrations/20260719050000_phase1_5_booking_confirmation.sql",
+      "sha256": "e5f3f47a2101b93d2fab05ef088257c16fd92d283bf0cf3cdc2f5778b14eeec5"
+    },
+    {
+      "path": "supabase/migrations/20260719210000_phase1_5_booking_reminders.sql",
+      "sha256": "fbf295ebdefa0837e04defada2694d234067341510413ff14f15dbc7ea729afc"
+    },
+    {
+      "path": "supabase/migrations/20260809213200_final_certification_indexes.sql",
+      "sha256": "ec31c44dc5aa2de5401bae5847534f926599d788a5a668cc32d6339dd9eace6f"
+    },
+    {
+      "path": "supabase/migrations/20260809135409_organic_intent_radar_foundation.sql",
+      "sha256": "6ddd488c99597ef6436e504ff35ce9664c536ce1332c772c52e2c495fb73ff69"
+    },
+    {
+      "path": "supabase/migrations/20261123113128_respect_news_provider_cooldowns.sql",
+      "sha256": "4b068f4a166c1c8f6072dc799183699e3adb7767a6c012d2e48044079f247491"
+    },
+    {
+      "path": "supabase/migrations/20260720040000_milestone3_fix_automation_schema_usage_grant.sql",
+      "sha256": "06960ea3a677fa0d49225f1ca348f741d15c700c6183722b3624a2d5d484966c"
+    },
+    {
+      "path": "supabase/migrations/20260907154815_protected_lead_search_commands.sql",
+      "sha256": "55d629b6f525cd1257d50d80b05e9c5a29090547cc2d28c63940cf52cbd44d77"
+    },
+    {
+      "path": "supabase/migrations/20260724144708_public_wrappers_for_automation_rpcs.sql",
+      "sha256": "f1fc193aa808e34d215cd7481938f312e7fd5c16d453317339a66ab27a81bd59"
+    },
+    {
+      "path": "supabase/migrations/20260809213000_final_production_certification.sql",
+      "sha256": "fc6ca65b6d57bdad6cf20914578c088fb7a3f119ea5decc89daa99ad776fdace"
+    },
+    {
+      "path": "supabase/migrations/20261115131540_restore_booking_company_normalization_permission.sql",
+      "sha256": "99e94e226f59d5d19877fab8ab6596b793e5ed9ad1a4dd15e546428d716bc964"
+    },
+    {
+      "path": "supabase/migrations/20261213203910_exclude_qa_leads_from_growth_brief.sql",
+      "sha256": "d426a02ba4da6fe8295638f6b2fe63da8f811cd0c8e3eb024c5fc9f862d7d2ea"
+    },
+    {
+      "path": "supabase/migrations/20261121203126_reliable_client_portal_invitations.sql",
+      "sha256": "1ef52b91c0eb588009947481a74a340394cccb0db6402627536b47f8a9745d9e"
+    },
+    {
+      "path": "supabase/migrations/20261122201055_repair_website_experiment_evaluation.sql",
+      "sha256": "7331184efacfa8b812279ebda237add8a25ab63a6774a435038b477f756f8bc7"
+    },
+    {
+      "path": "supabase/migrations/20261122123257_restore_eddy_cancellation_and_email_evidence.sql",
+      "sha256": "5bd86628917044d7907adc57afb3112bbe1f215410522f768f6924e16fff88a6"
+    },
+    {
+      "path": "supabase/migrations/20261210230055_controlled_manual_apollo_enrichment.sql",
+      "sha256": "1bd22cbb73248e078b703c1d03e0c89b64c149d785c7a7de95ae8bf3fb2fbd42"
+    },
+    {
+      "path": "supabase/migrations/20261121193043_link_paid_handoffs_to_delivery_events.sql",
+      "sha256": "d29619b7ed7bc4464764c9cf5eae88913d1e7ebffc0d994427e4f223c2983e61"
+    },
+    {
+      "path": "supabase/migrations/20261121203729_portal_invitation_identity_lookup.sql",
+      "sha256": "0c7532759e26d1531b78e2f0c9c7102f780747f3832471953139034c345fb2e1"
+    },
+    {
+      "path": "supabase/migrations/20261121205948_campaign_customer_stop_conditions.sql",
+      "sha256": "139c713323377349e4d86da2d6b8f5ac2d030ee364f0ca6f09402abb414b5d8e"
+    },
+    {
+      "path": "supabase/migrations/20260718145314_autonomous_crm_foundation.sql",
+      "sha256": "9632fd90cda0cc832b3f2ead566825ae00f3610027d251b872463499456093aa"
+    },
+    {
+      "path": "supabase/migrations/20261121205611_eddie_sales_workspace.sql",
+      "sha256": "8b79d6197c226c8e530d7003aaaf0e7dad7dcf663d5611f4e2239a65823f1293"
+    },
+    {
+      "path": "supabase/migrations/20260906122021_allow_family_demand_events.sql",
+      "sha256": "e05ef1733ccfba1be10049f9c55d1cd3cc9f77ad74f195e92e86eca7d2ba5a9c"
+    },
+    {
+      "path": "supabase/migrations/20260905194145_eddie_command_center_recommendations.sql",
+      "sha256": "1230844cb432cf0f2d80df51c79647565e01309b396ced3ba0998910d9e56021"
+    },
+    {
+      "path": "supabase/migrations/20260829140525_hosted_event_cancellation_and_refund_reconciliation.sql",
+      "sha256": "839cb822bb553c356a234a85d9c5be34f0406d5935f8b220e8aef70dccb42bbb"
+    },
+    {
+      "path": "supabase/migrations/20261122170411_website_booking_preparation_cleanup.sql",
+      "sha256": "6b3129a669bec8cc9d66ada9482054a44db800799e66ecac7471c3d38937768a"
+    },
+    {
+      "path": "supabase/migrations/20260809144719_first_party_funnel_intent.sql",
+      "sha256": "528c52466ef5a140b5320e2c1247316b1ce3a81db5d2bd6e8997e900f88e9dcc"
+    },
+    {
+      "path": "supabase/migrations/20260723000200_close_email_safety_gaps.sql",
+      "sha256": "3bf9382d15fff2207b2efc87f00be32f7c1d9d42f77f97168563a9bea9f1b359"
+    },
+    {
+      "path": "supabase/migrations/20261122230201_reliable_website_proposal_recovery.sql",
+      "sha256": "fd1d6b03ebec8e68ba25bcf5a631574e85e24b7c4e56c8339a932166bae55a30"
+    },
+    {
+      "path": "supabase/migrations/20260907080000_social_desk_measurement.sql",
+      "sha256": "441dc4fe5fa936026f70e0bb51cb444cc9da0d0b073acd940cbce51258a452f8"
+    },
+    {
+      "path": "supabase/migrations/20260829180742_payment_request_expiry_recovery.sql",
+      "sha256": "28b0efe6e37964f955ccbf4e929b9f6d4c3093e0209a17a1f79038a23b24d55b"
+    },
+    {
+      "path": "supabase/migrations/20260815164527_advisor_remediation_b2b_security_performance.sql",
+      "sha256": "04d1bcd28448575fdc4e0073c4df3127a23bff62a12e61164fa42c3004370b77"
+    },
+    {
+      "path": "supabase/migrations/20260719050500_phase1_5_booking_zoom_gate.sql",
+      "sha256": "2ff21ca03b683e4fc4092a5595dd07d7eb9b0aecd78ed6a3a66fddac30337262"
+    },
+    {
+      "path": "supabase/migrations/20260809204500_sales_response_workspace.sql",
+      "sha256": "dccfc11cf04f313cc61205a7ae913d56de199e33a6a528daa63ce7de555c5000"
+    },
+    {
+      "path": "supabase/migrations/20261121203753_campaign_dispatch_permissions.sql",
+      "sha256": "0c44396d2a65c593914373c9d1fbe1ae830d31c5de5f9019c0d239a595e42b98"
+    },
+    {
+      "path": "supabase/migrations/20261127052900_guard_client_booking_change_requests.sql",
+      "sha256": "db251db7d29bf32a1a70db5b873a1a4ad599f4ef3f90db49cf79136d5793dde6"
+    },
+    {
+      "path": "supabase/migrations/20261121193244_preserve_settled_checkout_contracts.sql",
+      "sha256": "1291e4a9829c45bc549f6e677e5ec0eaaad5d509f2450d1b07a57f6bf1726354"
+    },
+    {
+      "path": "supabase/migrations/20261130083452_harden_website_staff_policies.sql",
+      "sha256": "ccf593d13e7f37a636e04a4a133867eee00e2be93f89b207b298373ea2337b30"
+    },
+    {
+      "path": "supabase/migrations/20260809201500_holiday_lead_scoring_upgrade.sql",
+      "sha256": "432eed062de2cb3982b404b49976ae5db2fc8b1c220e15d807d4360d43a1bbb6"
+    },
+    {
+      "path": "supabase/migrations/20261123151711_guard_website_advertising_scheduler_readiness.sql",
+      "sha256": "c84288f989fa8012f23a1d358aff840400ec798dccfef346b4cbba68c4d3354d"
+    },
+    {
+      "path": "supabase/migrations/20261122223529_reliable_website_reply_finalization.sql",
+      "sha256": "6672b69aa1d3b9f100ad00450f54930bbed5e08dd201558c6dba6fbc35a46071"
+    },
+    {
+      "path": "supabase/migrations/20260905204000_marketing_performance_sync.sql",
+      "sha256": "25df8cee9e45c3ecd18fa164ae11840cc2a4b6884d4981e007332d3de8d6543d"
+    },
+    {
+      "path": "supabase/migrations/20260809163000_controlled_launch_workflow.sql",
+      "sha256": "a74a36567a9782f9de0f57c81d771b51b7ac2fb1e7fbd6ca3d5b67f5dc2dd40e"
+    },
+    {
+      "path": "supabase/migrations/20260809145641_fix_growth_experiment_title_precedence.sql",
+      "sha256": "c97c2fe031ebb68595e0c6e2060ccb114a5e4ac016f017ae70d9f737ebf0589b"
+    },
+    {
+      "path": "supabase/migrations/20260815165113_harden_high_risk_game_rpcs.sql",
+      "sha256": "ceebdb3a4f4f3134f6eeeca45d7334dd77c27b2ab187e0247281b224b36913bc"
+    },
+    {
+      "path": "supabase/migrations/20260905143400_daily_voice_brief.sql",
+      "sha256": "96c1747090f217fe6961cd68ab1d8f4550743920e66e8fb248f1b3ab81a5bd5d"
+    },
+    {
+      "path": "supabase/migrations/20261121152338_search_console_content_reporting.sql",
+      "sha256": "b15e8b03448b9827fbb01f7f1af56c506b727f5fedcb7d08f6fbfff0bf93c5b5"
+    },
+    {
+      "path": "supabase/migrations/20260728120000_gmail_llm_classification.sql",
+      "sha256": "3dc264afa5120d4bfd3d80e93105d1d334a9a0b6389cf39d26766a6454b56f85"
+    },
+    {
+      "path": "supabase/migrations/20260907153033_clean_start_baseline_and_eddie_filtering.sql",
+      "sha256": "2999aa61a4cb628bfc56af6d663786e21dc647e470c5d22b8f67e7f0650c489c"
+    },
+    {
+      "path": "supabase/migrations/20260815170000_fix_incident_monitor_agent_log_recount.sql",
+      "sha256": "b66dc3532820d0e1792c229976af49cd27cc9442a873ffd149ecad2f1dd935e6"
+    },
+    {
+      "path": "supabase/migrations/20260720000255_milestone2_proposal_index.sql",
+      "sha256": "90c229f5c2acce2ecb93b4b6fe12efcaf294819e82a89b0ffe2e380df94a9217"
+    },
+    {
+      "path": "supabase/migrations/20261122125109_restore_eddy_marketing_support_contracts.sql",
+      "sha256": "3ff58077331db47484314f618e4fc7ab9d00d741c25a7cfd9b747c043de32a1d"
+    },
+    {
+      "path": "supabase/migrations/20260809213100_complete_final_certification_evidence.sql",
+      "sha256": "37b7810ebd435d2daaeeced0a703d3992983c40d5533a9ef028d4e357e74979b"
+    },
+    {
+      "path": "supabase/migrations/20260719020303_phase3_apollo_enrichment_queue.sql",
+      "sha256": "0cdd082a54c4920c55462cc531bf83aa174e3615768ba04d3662c42811931501"
+    },
+    {
+      "path": "supabase/migrations/20260809145539_fix_growth_experiment_segment_alias.sql",
+      "sha256": "b3bc65c6f37a26b08afd62ffc8827be00b39c22206dbe621fe659361d4081fb5"
+    },
+    {
+      "path": "supabase/migrations/20260809170500_production_incident_center.sql",
+      "sha256": "1c278f011e6cddccf8adcf3d05cec64cff799dacdc42010df795f8b5fdaf7ef5"
+    },
+    {
+      "path": "supabase/migrations/20260718232853_native_booking_foundation.sql",
+      "sha256": "0b651c4d52c9f259f06c2d666c55b68c5063ead371b7ecabc2b8a5091378d5aa"
+    },
+    {
+      "path": "supabase/migrations/20260719020647_phase3_apollo_enrichment_worker.sql",
+      "sha256": "3416c44310bfd258dd72869e38b6aba722cb531e3708d79b4ac2c3fd5ae387b1"
+    },
+    {
+      "path": "supabase/migrations/20261121200711_restore_hosted_delivery_setup.sql",
+      "sha256": "183430b64bb79093b72a4a11095df4088fc17b8c589641bc96473d92d268eb27"
+    },
+    {
+      "path": "supabase/migrations/20260906130625_expand_family_competitor_sources.sql",
+      "sha256": "4abc1fb9552bdad3e43bbcad3f26be5f890653253f960183226c80b75de8e3f0"
+    },
+    {
+      "path": "supabase/migrations/20261121155005_restore_live_sales_records.sql",
+      "sha256": "37ea76b9c8cd02be67336637752c4130cd6c2511eb0946e76d2dfc9cbe50b8ea"
+    },
+    {
+      "path": "supabase/migrations/20260905180902_eddie_conversational_actions.sql",
+      "sha256": "0a0378879c7c766300e1e3ad47a12061785be4ef0058c75b6b115bb0ca21f3db"
+    },
+    {
+      "path": "supabase/migrations/20260809150100_campaign_distribution_planner.sql",
+      "sha256": "1ca4742ce5c95f96fa9de292088ee630916f92a8d4d915473cbeedaf48043a53"
+    },
+    {
+      "path": "supabase/migrations/20260809151630_balance_daily_growth_agenda.sql",
+      "sha256": "514de6cffa6b7e14e73a41b316055eb4af41b89e48729f1e0059a47a11be3009"
+    },
+    {
+      "path": "supabase/migrations/20260905194234_index_eddie_marketing_draft_relations.sql",
+      "sha256": "7619291b30cd840a0ba0a5648dcb634d9277023915fa2e5c36f615c7fef392ba"
+    },
+    {
+      "path": "supabase/migrations/20261122153340_website_event_capacity_write_guard.sql",
+      "sha256": "50d9a0af0754f319b57b1159739ad1b5209df0a5c6198bb6eb151da847c3618d"
+    },
+    {
+      "path": "supabase/migrations/20260810232120_warm_relationship_signals.sql",
+      "sha256": "4f3294b2184685ec1e6c1f3725267a9432a99b1e2173c529af4af5d1a1ff900b"
+    },
+    {
+      "path": "supabase/migrations/20261121162751_reconcile_stalled_inquiry_notifications.sql",
+      "sha256": "6a06436a7801c469060c520e415f29c5a983242fff7dc233738d83305852c88e"
+    },
+    {
+      "path": "supabase/migrations/20260718150149_backfill_existing_leads.sql",
+      "sha256": "877856ffb25f93642e8bba12bc1bb3d9ffdbbc0fab8975cd3550c195c08ca35d"
+    },
+    {
+      "path": "supabase/migrations/20260723000100_unify_prospect_scoring.sql",
+      "sha256": "56ff287a3bd9265f30b9634e5a8ac4121c06109d1a00cdf922ad86dc245f58c1"
+    },
+    {
+      "path": "supabase/migrations/20260718171522_reply_intelligence.sql",
+      "sha256": "0d3c25ca1893fe1b1e154c086985fa99654fb3c471fe70b458625dd035eb2e7c"
+    },
+    {
+      "path": "supabase/migrations/202607030001_reliable_lead_capture.sql",
+      "sha256": "bc52c44e74439b4274fe396a16742c768fb7aada89d897e693592f1b14f0de29"
+    },
+    {
+      "path": "supabase/migrations/20261121192504_reconcile_checkout_and_refunds.sql",
+      "sha256": "9448e10ba6d5d9578033f78f8752619b37b41f8470146de5c6f863827b5f2dbb"
+    },
+    {
+      "path": "supabase/migrations/20261122193840_restore_website_review_worker_permissions.sql",
+      "sha256": "7258f11272f0f5a7f9a7eec2d70a20763860f534ced7debcde69a2f9f8c2fdea"
+    },
+    {
+      "path": "supabase/migrations/20260906133034_protected_ad_campaign_controls.sql",
+      "sha256": "264f5348d7354ac9251971cb5911613dcf4e7f3bc0b99a5ad257ffdf7a339778"
+    },
+    {
+      "path": "supabase/migrations/20260811120000_family_intent_and_lead_scoring.sql",
+      "sha256": "ea8bc95ff40bf05bca644eed3b106a9df711c406f743d3337225b88a44fc35a4"
+    },
+    {
+      "path": "supabase/migrations/20261122210255_restore_website_voice_brief_contract.sql",
+      "sha256": "66ae0d8c600874b98cae9c948d9cb0c0f8adf8e0bd8978b600b0793e427b2471"
+    },
+    {
+      "path": "supabase/migrations/20261123020037_reliable_research_sources_and_organic_drafts.sql",
+      "sha256": "0b6c137b5a92b235981456e192f1ef223824e0b15ea21976c9a421819f3816e1"
+    },
+    {
+      "path": "supabase/migrations/20260720030000_milestone3_fix_apollo_candidate_queueing.sql",
+      "sha256": "238d18cc19576cb3e9f45560cd265422685cc3def8fc9722bd852f6a7c5b8d97"
+    },
+    {
+      "path": "supabase/migrations/20260718172010_phase2_schedules.sql",
+      "sha256": "50b959a87f1daf84fb01f57f4403d81124bb46aaa96ad74d3231c4094af473e1"
+    },
+    {
+      "path": "supabase/migrations/20260719235008_milestone2_office_foundation.sql",
+      "sha256": "3ac6b620993b4dddf3ab662c23d5a7e4b74dbfceba807adcfe73d22fbfe8e221"
+    },
+    {
+      "path": "supabase/migrations/20260809142733_organic_intent_commercial_approval_gate.sql",
+      "sha256": "9a90067ea39feeddb8d9723854e93cfd8aa7019774e6f2c2149320799fe3bc34"
+    },
+    {
+      "path": "supabase/migrations/20260906134440_add_ad_control_fk_indexes.sql",
+      "sha256": "f5c888302378d0b5b42c1b8078ed46d88b19f7f8d50103b713f8d7032ad33ab0"
+    },
+    {
+      "path": "supabase/migrations/20261121162300_repair_inquiry_sync_and_notification_review.sql",
+      "sha256": "2a0b4f8bb62de35a3527c8c9c4d09fa8ce6b06510a86be277f9965cfbc78e484"
+    },
+    {
+      "path": "supabase/migrations/20260809190000_holiday_event_capacity.sql",
+      "sha256": "b82859ad7edc77b318938e375e0e42d5cd780abcadeb58274dd141be8d2887cd"
+    },
+    {
+      "path": "supabase/migrations/20261121195301_cancel_replied_cold_followup_tasks.sql",
+      "sha256": "aee67b7d526caa603f8b15227625da0fcac9655285cb0242f1996e3b0efc4f3d"
+    },
+    {
+      "path": "supabase/migrations/20260823192406_enforce_complete_launch_readiness.sql",
+      "sha256": "7a452d73cf5c964f8d40b33951e6292abc572ed7f2577cbc9fcf3cffb034612b"
+    },
+    {
+      "path": "supabase/migrations/20261115123156_restore_website_lead_and_booking_config.sql",
+      "sha256": "3dc9a29cd993aa24b7be0c2a594e9c0e0aa875749ce60a0cfd95903da9804872"
+    },
+    {
+      "path": "supabase/migrations/20260719015931_phase3_apollo_discovery.sql",
+      "sha256": "b052b3f127b1a76f5f141daa9a90c2d0bb183103d08089ebc4f5900cf58b65b7"
+    },
+    {
+      "path": "supabase/migrations/20260809141013_organic_intent_radar_schedule_activation.sql",
+      "sha256": "2b7d19fe2c413171029509358c9d27b31ea0760055e53d2b4c508effefa888d7"
+    },
+    {
+      "path": "supabase/migrations/20260720060000_sequence_followups.sql",
+      "sha256": "d34d1ac5589ddca93089fc867aa2f2f40b36a1ab4b3bb17a6cfd6c704d2ca7d6"
+    },
+    {
+      "path": "supabase/migrations/20260809144113_growth_brief_module.sql",
+      "sha256": "4fa6bae3aefa1355ebab24e93daf4f65500742dc68d4b23dd3be0effda4daff3"
+    }
+  ]
+}

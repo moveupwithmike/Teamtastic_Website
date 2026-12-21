@@ -1,0 +1,63 @@
+{
+  "state": "50-PROSPECT PLAN RECORDED; FIRST SAFEGUARD FIXED/TESTED LOCALLY; DATABASE VERIFICATION BLOCKED",
+  "batches": [
+    10,
+    15,
+    25
+  ],
+  "total_prospects_planned": 50,
+  "enrichment_or_spending_approval": false,
+  "contacts_approved_for_this_pilot": false,
+  "messages_approved_for_this_pilot": false,
+  "enrichment_and_sending": "OFF; no settings read or changed",
+  "G1_hook": {
+    "read_only_source_review": "PASS for narrow installed implementation inspection",
+    "body_digest": "13ad6c2de901981ef320c4c3fd688d80",
+    "body_sha256": "0d19428db507118f0e3a9451ba8aa9a7d2d7ded28c79ada5e830fa7d80ba022b",
+    "observed": "Only catalog metadata iteration and filtered PostgREST schema-reload NOTIFY; REVOKE/GRANT absent from command allowlist; no business DML/dynamic SQL",
+    "local_enabled_hook_replay": "BLOCKED; Docker daemon unavailable before owned-directory creation",
+    "production_privilege_change": false
+  },
+  "bounce_repair": {
+    "scope": "Website signed webhook route only; no schema/worker/control modification",
+    "reproduction_before": {
+      "new_tests_failed": 7,
+      "new_tests_passed": 3
+    },
+    "focused_after": {
+      "passed": 13,
+      "failed": 0
+    },
+    "changes": [
+      "Check mandatory suppression/message/deliverability errors; return500 for retry",
+      "Verify duplicate against original exact signed source; conflicting receipt409",
+      "Replay suppression idempotently instead of acknowledging unprocessed duplicate",
+      "Persist stop before message bookkeeping; recompute deliverability after status",
+      "Prevent old delivery/bounce receipts downgrading terminal complaint/bounce status"
+    ],
+    "limitations": [
+      "Database and PostgREST integration not verified this run",
+      "Provider retry exhaustion/manual durable reconciliation remains open",
+      "No deployed/live webhook verification or publishing",
+      "No cancellation/dispatch-race/global-touch closure"
+    ]
+  },
+  "verification": {
+    "Website_tests": 1686,
+    "Website_files": 150,
+    "normal_types": "PASS",
+    "strict_types": "PASS",
+    "scoped_lint": "PASS",
+    "Webpack_build": "PASS",
+    "isolated_SQL_checks": "BLOCKED; zero executed",
+    "Docker_failure_classification": "INFRASTRUCTURE, not application assertion; original failed runner receipt preserved"
+  },
+  "original_five_production_findings": "ALL OPEN; bounce finding has a local partial repair only",
+  "seven_phase2_deferrals": "OPEN",
+  "named_records_tasks_Ashley_Gmail": "not accessed or changed",
+  "guard_crons": "unchanged",
+  "Stripe": "simulated",
+  "social_Reddit_ads": "off; no writes/publishing",
+  "push_merge_deploy_activate": false,
+  "next": "Restore Docker, run prepared exact-hook and email SQL contract checks sequentially, preserve failures, then report before publishing or applying anything"
+}

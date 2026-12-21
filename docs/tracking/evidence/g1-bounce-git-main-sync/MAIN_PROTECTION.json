@@ -1,0 +1,43 @@
+{
+  "main": "0328633a24c025b3e234681f157be5069556bfad",
+  "protection": {
+    "required_status_checks": {
+      "url": "https://api.github.com/repos/moveupwithmike/Teamtastic_Website/branches/main/protection/required_status_checks",
+      "strict": false,
+      "contexts": [
+        "check",
+        "database-regression",
+        "edge-functions-typecheck"
+      ],
+      "contexts_url": "https://api.github.com/repos/moveupwithmike/Teamtastic_Website/branches/main/protection/required_status_checks/contexts",
+      "checks": [
+        {
+          "context": "check",
+          "app_id": 15368
+        },
+        {
+          "context": "database-regression",
+          "app_id": 15368
+        },
+        {
+          "context": "edge-functions-typecheck",
+          "app_id": 15368
+        }
+      ]
+    },
+    "required_pull_request_reviews": {
+      "url": "https://api.github.com/repos/moveupwithmike/Teamtastic_Website/branches/main/protection/required_pull_request_reviews",
+      "dismiss_stale_reviews": false,
+      "require_code_owner_reviews": false,
+      "require_last_push_approval": false,
+      "required_approving_review_count": 0
+    },
+    "enforce_admins": {
+      "url": "https://api.github.com/repos/moveupwithmike/Teamtastic_Website/branches/main/protection/enforce_admins",
+      "enabled": false
+    },
+    "required_linear_history": {
+      "enabled": false
+    }
+  }
+}

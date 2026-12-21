@@ -1,0 +1,12 @@
+PASS real signed hard bounce saves receipt, suppression and message status
+PASS real duplicate replay preserves one source and suppression
+PASS signed conflicting receipt409 has no foreign-recipient effect
+PASS invalid signature400 persists no receipt
+PASS real suppression_list failure500 then exact retry repairs once
+PASS real messages failure500 then exact retry repairs once
+PASS real deliverability failure500 then exact retry repairs once
+PASS real original-receipt SELECT denial500 leaves evidence untouched
+PASS real soft/transient bounces do not create permanent suppression
+PASS real PostgREST delivered/bounce filters preserve terminal complaint
+PASS concurrent signed duplicates produce one receipt and one stop
+PASS all fictional operating controls remain disabled

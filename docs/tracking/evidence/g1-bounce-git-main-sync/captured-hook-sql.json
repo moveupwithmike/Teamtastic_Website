@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "G1 exact installed hook source executes ordinary local DDL without provider/business calls",
+      "status": "passed"
+    },
+    {
+      "name": "G1 narrow revoke succeeds with installed hook enabled and only expected target metadata changes",
+      "status": "passed"
+    },
+    {
+      "name": "G1 hook source and enablement remain identical after the local revoke",
+      "status": "passed"
+    },
+    {
+      "name": "Bounce receipt remains unique after duplicate delivery",
+      "status": "passed"
+    },
+    {
+      "name": "Failed suppression transaction leaves source receipt intact for recovery",
+      "status": "passed"
+    },
+    {
+      "name": "Concurrent idempotent recovery creates exactly one durable suppression",
+      "status": "passed"
+    },
+    {
+      "name": "Existing stop reason cannot be removed or overwritten by replay",
+      "status": "passed"
+    },
+    {
+      "name": "Terminal message status predicates preserve bounce/complaint; normal delivery can advance",
+      "status": "passed"
+    }
+  ],
+  "hook_body_sha256": "0d19428db507118f0e3a9451ba8aa9a7d2d7ded28c79ada5e830fa7d80ba022b",
+  "scope": "Owned fictional PG17; installed hook source read-only; representative email SQL contracts, not hosted adapter proof",
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797892560503_e1ce64",
+      "port": 25048,
+      "cluster_name": "eddy-p2c-infra-1797892560503_e1ce64",
+      "token": "4e74a178-e476-49de-bc70-3b7b0200a952",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-21T22:36:00.503Z",
+        "milliseconds": 161
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-21T22:36:00.677Z",
+        "milliseconds": 1371
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-21T22:36:02.047Z",
+        "milliseconds": 237
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-21T22:36:02.285Z",
+        "milliseconds": 203
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-21T22:36:02.488Z",
+        "milliseconds": 89
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-21T22:36:02.577Z",
+        "milliseconds": 86
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797892560503_e1ce64",
+      "directory": "/tmp/eddy-p2c-infra-1797892560503_e1ce64/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "cleanup": true
+}

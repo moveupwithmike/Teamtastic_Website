@@ -1,0 +1,41 @@
+{
+  "recommendation": "PASS for resumed local isolated database scope; no production or live nurturing acceptance",
+  "baseline_commit": "45ec0460e31ed8941abb8a5259facc88dc8cb996",
+  "database_groups_passed": 8,
+  "failed": 0,
+  "blocked": 0,
+  "application_or_test_code_changed": false,
+  "baseline_source_files_unchanged": 864,
+  "prior_failure_preserved": "docs/tracking/evidence/eddy-50-prospect-safeguards/isolated-db.json",
+  "prior_failure_class": "Docker daemon unavailable; no SQL assertions executed then",
+  "cleanup": {
+    "graceful_shutdown": true,
+    "owned_postmaster_absent": true,
+    "owned_directory_and_sockets_absent": true
+  },
+  "fresh_owned_directory_absent": true,
+  "utility_container": "retained running; not stopped or removed",
+  "G1": "Captured installed hook source replay and narrow revoke pass locally; production permission unchanged and OPEN",
+  "bounce_recovery": "Representative SQL contracts pass; prior13 signed-route/1686 Website/type/lint/build results retained as historical source-matched evidence",
+  "not_claimed": [
+    "Live PostgREST adapter integration",
+    "Provider delivery or exhausted-retry reconciliation",
+    "Production source/privilege/control recheck",
+    "Deployed code verification",
+    "Closure of all bounce-recovery/dispatch race issues"
+  ],
+  "batches": [
+    10,
+    15,
+    25
+  ],
+  "credit_contact_message_approvals": "still pending; no provider requests",
+  "enrichment_sending": "OFF; no switch changes",
+  "production_actions": 0,
+  "push_merge_deploy_activate": false,
+  "named_contacts_tasks_Ashley_Gmail": "not accessed or changed",
+  "guard_crons": "unchanged",
+  "seven_deferrals": "OPEN",
+  "five_original_production_findings": "OPEN; scoped bounce repair has local evidence only",
+  "next": "Report before publication/application; review exact releases and remaining operational safeguard gaps separately"
+}

@@ -1,0 +1,16 @@
+{
+  "baseline_commit": "8b5746ee39cbb80ee791312edbe81e9493ec001e",
+  "baseline_files_unchanged": 856,
+  "mismatches": [],
+  "cluster_cleanup": {
+    "graceful_shutdown": true,
+    "owned_postmaster_absent": true,
+    "owned_directory_and_sockets_absent": true
+  },
+  "fresh_owned_directory_absent": true,
+  "production_application_rows_accessed": 0,
+  "production_mutations": 0,
+  "named_records_tasks_Ashley_Gmail": "not accessed or changed",
+  "guard_crons_runtime_locks_migrations": "unchanged",
+  "limitation": "No fresh production application-record or operating-control hash collected. Catalog snapshots and local source integrity only."
+}

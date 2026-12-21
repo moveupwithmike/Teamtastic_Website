@@ -1,0 +1,25 @@
+{
+  "project": {
+    "id": "cutcpkegxwhnafrvfbcd",
+    "name": "Teamtastic Games",
+    "status": "ACTIVE_HEALTHY"
+  },
+  "query": "BEGIN READ ONLY; SET LOCAL statement_timeout='10s'; SET LOCAL lock_timeout='1s'; SET LOCAL search_path=pg_catalog; WITH target AS (SELECT p.oid,n.nspname,p.proname,p.prosrc,p.prosecdef,p.prorettype,r.rolname AS owner,l.lanname FROM pg_catalog.pg_proc p JOIN pg_catalog.pg_namespace n ON n.oid=p.pronamespace JOIN pg_catalog.pg_roles r ON r.oid=p.proowner JOIN pg_catalog.pg_language l ON l.oid=p.prolang WHERE n.nspname='extensions' AND p.proname='pgrst_ddl_watch' AND p.pronargs=0 AND p.prorettype='pg_catalog.event_trigger'::regtype) SELECT current_setting('transaction_read_only') AS read_only,nspname AS schema,proname AS function,owner,lanname AS language,prosecdef AS security_definer,md5(prosrc) AS body_digest,octet_length(prosrc) AS body_bytes,(prosrc~*'(sk_live_|sk_test_|bearer |api_key|password|secret)') AS possible_sensitive_literal,CASE WHEN octet_length(prosrc)<=16000 AND NOT(prosrc~*'(sk_live_|sk_test_|bearer |api_key|password|secret)') THEN prosrc ELSE NULL END AS body FROM target; COMMIT;",
+  "rows": [
+    {
+      "read_only": "on",
+      "schema": "extensions",
+      "function": "pgrst_ddl_watch",
+      "owner": "supabase_admin",
+      "language": "plpgsql",
+      "security_definer": false,
+      "body_digest": "13ad6c2de901981ef320c4c3fd688d80",
+      "body_bytes": 1188,
+      "possible_sensitive_literal": false,
+      "body": "\nDECLARE\n  cmd record;\n  obj_schema text;\nBEGIN\n  FOR cmd IN SELECT * FROM pg_event_trigger_ddl_commands()\n  LOOP\n    -- triggers and rules have no schema of their own (schema_name is NULL),\n    -- so use the schema of the table they belong to\n    obj_schema := CASE\n      WHEN cmd.object_type IN ('trigger', 'rule')\n        THEN (pg_identify_object_as_address(cmd.classid, cmd.objid, cmd.objsubid)).object_names[1]\n      ELSE cmd.schema_name\n    END;\n\n    IF cmd.command_tag IN (\n      'CREATE SCHEMA', 'ALTER SCHEMA'\n    , 'CREATE TABLE', 'CREATE TABLE AS', 'SELECT INTO', 'ALTER TABLE'\n    , 'CREATE FOREIGN TABLE', 'ALTER FOREIGN TABLE'\n    , 'CREATE VIEW', 'ALTER VIEW'\n    , 'CREATE MATERIALIZED VIEW', 'ALTER MATERIALIZED VIEW'\n    , 'CREATE FUNCTION', 'ALTER FUNCTION'\n    , 'CREATE TRIGGER'\n    , 'CREATE TYPE', 'ALTER TYPE'\n    , 'CREATE RULE'\n    , 'COMMENT'\n    )\n    -- don't notify in case of CREATE TEMP table or other objects created on pg_temp\n    -- also exclude any objects inside Supabase schemas\n    AND COALESCE(obj_schema, '') NOT IN ('pg_temp', 'auth', 'realtime', '_realtime', 'storage')\n    THEN\n      NOTIFY pgrst, 'reload schema';\n    END IF;\n  END LOOP;\nEND; "
+    }
+  ],
+  "elapsed_ms": 867,
+  "operations": 2,
+  "read_only": true
+}

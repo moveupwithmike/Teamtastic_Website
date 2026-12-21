@@ -1,0 +1,7 @@
+{
+  "question_plain_english": "Is there a known tool, person or maintenance process used to delete every lead at once?",
+  "answer_exact": "No known job or manual process does this",
+  "evidence_type": "Owner statement in this conversation; not a platform-maintainer audit or permission to apply",
+  "authorization_to_change_production": false,
+  "interpretation": "Owner knows of no legitimate reset/empty-leads workflow. Does not establish absence of unknown services, dynamic SQL or excluded-system dependencies."
+}

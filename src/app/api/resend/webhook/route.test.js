@@ -26,9 +26,13 @@ describe("Resend webhook", () => {
   });
   it("suppresses hard bounces and treats duplicate events idempotently", async () => {
     verify.mockReturnValue({ type: "email.bounced", data: { email_id: "msg_2", to: "bad@example.com", bounce_type: "Hard" } });
-    const db = createSupabaseAdminMock({ tables: { resend_webhook_events: { data: null, error: { code: "23505" } } } });
+    const db = createSupabaseAdminMock({ tables: { resend_webhook_events: ({ calls }) => calls.some(c => c.method === "insert")
+      ? { data: null, error: { code: "23505" } }
+      : { data: { event_type: "email.bounced", provider_message_id: "msg_2", recipient: "bad@example.com", raw_payload: { type: "email.bounced", data: { email_id: "msg_2", to: "bad@example.com", bounce_type: "Hard" } } }, error: null } } });
     getSupabaseAdmin.mockReturnValue(db);
     const { POST } = await import("./route");
     expect(await (await POST(request())).json()).toEqual({ received: true, duplicate: true });
+    expect(db.from).toHaveBeenCalledWith("suppression_list");
+    expect(db.rpc).toHaveBeenCalledWith("check_outbound_deliverability");
   });
 });

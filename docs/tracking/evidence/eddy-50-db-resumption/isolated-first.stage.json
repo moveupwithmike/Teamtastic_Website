@@ -1,0 +1,41 @@
+{
+  "stage": "isolated-first",
+  "command": [
+    "node",
+    "devtools/eddy-50-safeguards/verify-db.mjs",
+    "--fictional",
+    "docs/tracking/evidence/eddy-50-db-resumption/isolated-first.json"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 6.879,
+  "resources_before": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 28%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 24576.00M  used = 24282.62M  free = 293.38M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   362Gi    36Gi    92%    3.2M  375M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "resources_after": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 39%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 24576.00M  used = 24084.81M  free = 491.19M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   362Gi    36Gi    92%    3.2M  375M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "max_child_rss_os_units": 56016896,
+  "sanitized_env": "allowlist only; no credentials/provider configuration; no inherited evidence capture flags except exact requested output path"
+}

@@ -1,0 +1,365 @@
+{
+  "basis_commit": "dff49808da75def5a11d555baeb41db64409dfa9",
+  "assessment_kind": "local source/evidence review; not fresh end-to-end verification",
+  "modules": [
+    {
+      "id": "M01",
+      "name": "Public website and offers",
+      "job": "Explains Teamtastic, shows packages and prices, and helps visitors decide what to book.",
+      "status": "Works in tested live scope",
+      "remaining": "Public pages and offer copy work. Keep release checks; broader claims are not blanket-certified."
+    },
+    {
+      "id": "M02",
+      "name": "Game catalogue, quiz and demo",
+      "job": "Shows available games and helps visitors choose an experience.",
+      "status": "Website chooser works",
+      "remaining": "Catalogue, quiz and recommendations work; actual gameplay remains excluded."
+    },
+    {
+      "id": "M03",
+      "name": "Family and private events",
+      "job": "Provides the separate enquiry journey for birthdays, family gatherings and private celebrations.",
+      "status": "Works in tested live scope",
+      "remaining": "Private/family enquiry path works; no new enquiry was submitted for this assessment."
+    },
+    {
+      "id": "M04",
+      "name": "Inquiry capture and notifications",
+      "job": "Saves a visitor\u2019s enquiry, checks the information, sends the initial response, and alerts the business.",
+      "status": "Protected intake works",
+      "remaining": "Direct-write bypass repaired; date/deduplication and suppressed QA notices verified. Refresh genuine delivery only under separate permission."
+    },
+    {
+      "id": "M05",
+      "name": "Website tracking and consent",
+      "job": "Records where visitors come from and what they do, while applying their tracking choices.",
+      "status": "Tracking/consent works in tested scope",
+      "remaining": "No demonstrated conversion uplift; campaign attribution needs real campaign evidence."
+    },
+    {
+      "id": "M06",
+      "name": "Campaign planning and approval",
+      "job": "Defines who a campaign targets, its offer and content, and what must be approved before sending.",
+      "status": "Planning/review works; campaigns paused",
+      "remaining": "Approval/history safeguards tested. A real acquisition campaign has not been proven."
+    },
+    {
+      "id": "M07",
+      "name": "Finding companies and contacts",
+      "job": "Finds possible customers using Apollo and other prospecting paths.",
+      "status": "Small manual Apollo capture proven; OFF",
+      "remaining": "Approved small searches/lookups captured suitable contacts; broader or automatic discovery unverified. No new lookup/credits authorized."
+    },
+    {
+      "id": "M08",
+      "name": "Filling in contact details",
+      "job": "Adds missing company and contact information to prospect records.",
+      "status": "Small paid enrichment proven; OFF",
+      "remaining": "Saved company details repaired and real limited-credit lookups verified. Bulk/automatic enrichment unproven."
+    },
+    {
+      "id": "M09",
+      "name": "Researching customer needs",
+      "job": "Looks for company news and event clues that may explain why someone would need an event.",
+      "status": "Live research blocked; OFF",
+      "remaining": "GDELT repeatedly rejected/throttled access. GNews replacement/evaluation is not activated; defer for core beta."
+    },
+    {
+      "id": "M10",
+      "name": "Lead scoring and qualification",
+      "job": "Ranks leads by fit and interest so the business can prioritise them.",
+      "status": "Manual scores and review tasks proven; automatic mode OFF",
+      "remaining": "Fit scores/history/task links verified. Scoring is prioritization, not evidence of buying intent; bulk operation unproven."
+    },
+    {
+      "id": "M11",
+      "name": "Finding public buying signals",
+      "job": "Looks for public conversations and requests that may become sales opportunities.",
+      "status": "Reddit intake OFF; setup unavailable",
+      "remaining": "Commercial approval missing. Fictional/manual signal and draft tests do not prove Reddit retrieval."
+    },
+    {
+      "id": "M12",
+      "name": "Warm contacts and reactivation",
+      "job": "Finds reasons to reconnect with existing relationships and previously interested contacts.",
+      "status": "Warm-queue guards tested; OFF",
+      "remaining": "Suppressed contacts are blocked and duplicate recovery tested. Enabled live reactivation cycle not proven."
+    },
+    {
+      "id": "M13",
+      "name": "Understanding the audience",
+      "job": "Summarises which types of customer and needs appear most promising.",
+      "status": "Backend audience summaries work",
+      "remaining": "Refresh normal owner view before relying on it for beta decisions."
+    },
+    {
+      "id": "M14",
+      "name": "Growth ideas and experiments",
+      "job": "Suggests marketing improvements, records experiments, and uses results to guide the next action.",
+      "status": "Experiment review logic works",
+      "remaining": "No real experiment or business uplift proven; not a beta prerequisite."
+    },
+    {
+      "id": "M15",
+      "name": "Search visibility and page checks",
+      "job": "Checks search performance and landing pages to find opportunities and broken conversion steps.",
+      "status": "Search reporting previously verified",
+      "remaining": "Refresh import freshness; ranking gains are not demonstrated."
+    },
+    {
+      "id": "M16",
+      "name": "Brand wording and social drafts",
+      "job": "Keeps approved language and tone, and prepares social posts for review.",
+      "status": "Approved brand library and previews work; automatic generation OFF",
+      "remaining": "First-contact V2 live previews accepted. Separate follow-up/reply integration and later activation remain bounded; new context-aware paths are local."
+    },
+    {
+      "id": "M17",
+      "name": "Social accounts and publishing",
+      "job": "Connects social accounts and manages approved posts and publishing outcomes.",
+      "status": "Disconnected manual-draft destination only",
+      "remaining": "Exact LinkedIn company-page URL remains missing. Authentication/adapters/public publishing unverified and OFF."
+    },
+    {
+      "id": "M18",
+      "name": "Marketing video and media",
+      "job": "Prepares media and video production work, including recording, uploads and configured rendering.",
+      "status": "Manual video workflow proven",
+      "remaining": "Recording/upload/attachment/playback tested; unattended rendering/public publishing unproven."
+    },
+    {
+      "id": "M19",
+      "name": "Advertising and spending controls",
+      "job": "Applies approval and spending limits to advertising activity.",
+      "status": "Google read-only account/report access repaired; ad writes OFF",
+      "remaining": "403 resolved after owner reactivation. No real campaign/budget protection verification; no paid campaign has run."
+    },
+    {
+      "id": "M20",
+      "name": "Marketing costs and return",
+      "job": "Combines campaign activity, costs and revenue to show what marketing produces.",
+      "status": "Cost/report matching repaired; real paid ROI unproven",
+      "remaining": "Empty Google report is valid for no paid activity. Need real campaign spend and attributable outcomes later; do not invent ROI."
+    },
+    {
+      "id": "M21",
+      "name": "Customer records and sales pipeline",
+      "job": "Keeps prospects, companies and deals together and tracks each sale\u2019s stage.",
+      "status": "CRM and linked sales records work in tested scope",
+      "remaining": "Inquiry/prospect/deal/proposal/client links and retry guards tested; no autonomous sales cycle proven."
+    },
+    {
+      "id": "M22",
+      "name": "Daily work list and overdue actions",
+      "job": "Shows what needs attention next and flags leads or tasks that have waited too long.",
+      "status": "My work visibility and controlled completion work",
+      "remaining": "Research-review tasks repaired; saved-contact visibility accepted. Keep named tasks unchanged."
+    },
+    {
+      "id": "M23",
+      "name": "Talk to Eddy",
+      "job": "Lets the owner ask questions and request supported actions through text or spoken conversation.",
+      "status": "Text and voice previously passed",
+      "remaining": "No fresh microphone session here; optional refresher, not evidence of a broken module."
+    },
+    {
+      "id": "M24",
+      "name": "Sales reply drafts and approval",
+      "job": "Prepares a suggested reply and lets the owner review it before an external action.",
+      "status": "Existing first-contact previews accepted; sending OFF",
+      "remaining": "Owner accepted Alina/Ngoc suitability and exact drafts. Advanced conversation-aware drafting is locally tested, not hosted real-history integration."
+    },
+    {
+      "id": "M25",
+      "name": "Approved prospecting emails",
+      "job": "Sends approved cold sales emails when the required campaign and sending controls allow it.",
+      "status": "Sender safeguards tested; prospecting OFF",
+      "remaining": "Owned-inbox delivery is not a completed cold campaign. Live sending requires separate authorization and operational safeguards."
+    },
+    {
+      "id": "M26",
+      "name": "Incoming Gmail replies",
+      "job": "Reads replies, matches them to the right lead or conversation, and updates the sales work.",
+      "status": "Latest recorded Gmail polling healthy",
+      "remaining": "v49 poll succeeded after retry repair. Full per-prospect history coverage/freshness for the new reader is not proven; no fresh Gmail access here."
+    },
+    {
+      "id": "M27",
+      "name": "Opt-outs and email delivery protection",
+      "job": "Stops unwanted marketing and records bounces, complaints and delivery problems.",
+      "status": "Suppression/reply-stop protections tested",
+      "remaining": "Keep mandatory on every applicable path. Recovery and cross-campaign operational findings still OPEN."
+    },
+    {
+      "id": "M28",
+      "name": "Follow-ups and nurture emails",
+      "job": "Prepares or sends later emails when allowed, with separate controls and stop rules for each sequence.",
+      "status": "Follow-up timing/stops tested in controlled cases; OFF",
+      "remaining": "No approved live sequence. Local approved wording is not live composer/send activation."
+    },
+    {
+      "id": "M29",
+      "name": "Sales appointment booking",
+      "job": "Lets someone choose, confirm, change or cancel an appointment and connects it to calendar and meeting services.",
+      "status": "Booking/reschedule/cancellation previously exercised",
+      "remaining": "Fresh combined journey used provider mocks; repeat provider mutations/emails only with separate scope."
+    },
+    {
+      "id": "M30",
+      "name": "Event availability and capacity",
+      "job": "Checks whether delivery capacity is available and manages temporary reservations.",
+      "status": "Availability/collision safeguards tested",
+      "remaining": "Concurrent/expired holds tested. Actual staffing/host/game availability is a separate operational check."
+    },
+    {
+      "id": "M31",
+      "name": "Quotes and proposals",
+      "job": "Builds the customer\u2019s offer with the event, price and payment request.",
+      "status": "Proposal logic and controlled linking work; delivery OFF",
+      "remaining": "Need an approved real proposal-delivery exercise before claiming the live sales path fully proven."
+    },
+    {
+      "id": "M32",
+      "name": "Payments, refunds and payment status",
+      "job": "Creates checkout requests, records payment updates, handles refunds and identifies payment mismatches.",
+      "status": "Sandbox fake payment/refund evidence exists; partial",
+      "remaining": "No real money. Permanent automatic hosted sandbox callback and remaining return/browser cases incomplete; Stripe remains simulated for this beta."
+    },
+    {
+      "id": "M33",
+      "name": "Turning a sale into a client event",
+      "job": "Links the customer and paid deal to the event records needed for delivery.",
+      "status": "Simulated sale-to-client handoff works",
+      "remaining": "Retry-safe client/event creation tested; no real paid production or game-delivery cycle certified."
+    },
+    {
+      "id": "M34",
+      "name": "Client invitations, sign-in and access",
+      "job": "Invites the client into their portal, signs them in and limits access to their own information.",
+      "status": "Ordinary client sign-in/access tested",
+      "remaining": "QA sign-in/return/profile safeguards passed. Latest no-email sign-in test does not prove fresh invitation/OTP inbox delivery."
+    },
+    {
+      "id": "M35",
+      "name": "Client event details and planning",
+      "job": "Shows the client their event, payment status and next steps, and supports booking requests and changes.",
+      "status": "Client details/planning work in tested scope",
+      "remaining": "Timezones and next steps tested; payment summaries include rollback/simulated evidence, not real charge proof."
+    },
+    {
+      "id": "M36",
+      "name": "Client approval of the experience",
+      "job": "Lets the client review and approve the planned event experience.",
+      "status": "Client approval/change requests tested",
+      "remaining": "Actual staff launch and event execution excluded."
+    },
+    {
+      "id": "M37",
+      "name": "Client branding",
+      "job": "Stores the client\u2019s event branding, such as their logo and colours.",
+      "status": "Portal branding edits/uploads work",
+      "remaining": "Applying branding inside a running game is unverified and excluded."
+    },
+    {
+      "id": "M38",
+      "name": "Attendee lists and access details",
+      "job": "Manages attendee names, imports lists, and prepares the links or codes people use to attend.",
+      "status": "Portal attendee management works",
+      "remaining": "QA attendee creation/access tested; no actual player/game join proof."
+    },
+    {
+      "id": "M39",
+      "name": "Attendee invitations and reminders",
+      "job": "Prepares, schedules, sends and records event emails, including cancellation and retry handling.",
+      "status": "Invitation/reminder controls tested; sender OFF",
+      "remaining": "Some earlier owned-inbox tests exist; no fresh scheduled delivery cycle in latest journey. Needs separate sender permission."
+    },
+    {
+      "id": "M40",
+      "name": "Joining the event and game handoff",
+      "job": "Checks the attendee\u2019s entry details and takes them into the correct event or game.",
+      "status": "Client entry/link handoff only; partial",
+      "remaining": "Waiting/open-event displays and URLs work. Player join, host execution and running games not assessed here."
+    },
+    {
+      "id": "M41",
+      "name": "Post-event results and recaps",
+      "job": "Shows event results and score summaries and provides recap and download options.",
+      "status": "Client recap and protected entry repaired/tested",
+      "remaining": "Missing/zero/date/load/contrast/link cases have scoped evidence. Not proof of a newly played game producing results."
+    },
+    {
+      "id": "M42",
+      "name": "Event feedback",
+      "job": "Collects attendee feedback and gives the client a summary of satisfaction.",
+      "status": "Feedback collection/summary tested",
+      "remaining": "Controlled QA responses/aggregate and privacy checks passed; not a real post-game production cycle."
+    },
+    {
+      "id": "M43",
+      "name": "Repeat bookings and loyalty",
+      "job": "Keeps booking history and saved packages and suggests another suitable event.",
+      "status": "Repeat booking/saved-package/loyalty logic tested",
+      "remaining": "Controlled request, ownership and safe retries work; not an approved discount or real inventory reservation."
+    },
+    {
+      "id": "M44",
+      "name": "Owner dashboards and daily summaries",
+      "job": "Shows the business\u2019s current position, recent activity and daily sales briefing.",
+      "status": "Office views/daily reports previously verified",
+      "remaining": "Owner confirmed report receipt; refresh ordinary owner screens without changing real tasks."
+    },
+    {
+      "id": "M45",
+      "name": "Scheduled jobs and background work",
+      "job": "Runs timed work and queued jobs, applying the controls for what is allowed to run.",
+      "status": "Permitted reporting schedules observed",
+      "remaining": "Existing internal/read-only jobs have evidence. Does not authorize outbound/ad/social schedules; cron settings stay unchanged."
+    },
+    {
+      "id": "M46",
+      "name": "Health checks and incident handling",
+      "job": "Finds operational problems, records incidents and supports recovery.",
+      "status": "Monitoring/retry repair works; historical incident OPEN",
+      "remaining": "Gmail incident/task remain open by instruction despite later healthy polling. Do not confuse an open incident with a currently failing mailbox."
+    },
+    {
+      "id": "M47",
+      "name": "Launch readiness and certification",
+      "job": "Checks launch requirements, records evidence and controls when a launch can move forward.",
+      "status": "Limited draft-only beta accepted; broader launch not approved",
+      "remaining": "Saved-contact beta and 22 fictional context scenarios accepted. No general autonomous sales certification."
+    },
+    {
+      "id": "M48",
+      "name": "Owner sign-in and action permissions",
+      "job": "Protects the private sales office and checks who may view information or perform privileged actions.",
+      "status": "Scoped Office authorization tests pass; wider review partial",
+      "remaining": "Not a blanket audit of all shared privileged functions. G1 permission still present in production."
+    },
+    {
+      "id": "M49",
+      "name": "Data, audit history and retention",
+      "job": "Stores shared records, separates test records from real business records, and keeps or removes history under the configured rules.",
+      "status": "Scoped audit/cleanup/history protections work",
+      "remaining": "Privacy/retention/anti-resurrection integration deferred. No blanket shared-database security clearance."
+    },
+    {
+      "id": "M50",
+      "name": "Hosting and service connections",
+      "job": "Provides the running website and worker configuration and connections to services such as email, payments, calendar and the database.",
+      "status": "Website/worker hosting works; deployment guard preserved",
+      "remaining": "New I1/I2/G1 work remains local where recorded; code on Git/main is not proof of deployment or activation. No fresh remote-sync check here."
+    }
+  ],
+  "recommended_day10_scope": "Owner-run draft-only beta; existing approved previews/read-only contact review plus fictional local conversation scenarios",
+  "sending_authorized": false,
+  "implementation_authorized_by_this_plan": false,
+  "new_production_integration_authorized": false,
+  "seven_deferrals": "OPEN",
+  "five_original_production_findings": "OPEN",
+  "G1": "OPEN; local candidate tested, fresh baseline matches, platform hook verification remains",
+  "timeline_guarantee": false,
+  "guard_and_restrictions": "unchanged"
+}

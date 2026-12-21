@@ -1,0 +1,38 @@
+{
+  "state": "PASS",
+  "fresh_github_main": "0328633a24c025b3e234681f157be5069556bfad",
+  "previous_review_main": "0328633a24c025b3e234681f157be5069556bfad",
+  "same_main_as_review": true,
+  "patch_sha256": "7d6f3a672c147199fdf90a7210d9f6b3fda4693abb2c6058ee1f13662756fc8c",
+  "apply_check_exit": 0,
+  "patched_bytes_match_all_three_tested_files": true,
+  "dependencies_and_guard": {
+    "src/lib/server/supabase-admin.js": {
+      "matches_fresh_main": true,
+      "sha256": "8e44d67a59a17363f9eafc9b347daa0c574d4479faf952f1eabd4f7cb3db9a92"
+    },
+    "src/test/supabase-admin-mock.js": {
+      "matches_fresh_main": true,
+      "sha256": "cb09ba4851bc0e9ebe6d6206ddf979de42850c71f483a996a4714899176e0dfb"
+    },
+    "package.json": {
+      "matches_fresh_main": true,
+      "sha256": "a87e716e3d3ea6130ddc99086f37753da4f850426ed7cc24cd48ba6e101fadf6"
+    },
+    "package-lock.json": {
+      "matches_fresh_main": true,
+      "sha256": "7215336d8021e34e9c57ce17601a9305a5115da0eec2a5df51dabd626d8dd9a7"
+    },
+    "vitest.config.mjs": {
+      "matches_fresh_main": true,
+      "sha256": "46aa4a6eb93cb84cd017fec7bfff59020684cd555a53f58f8d61b0ee388e320a"
+    },
+    "vercel.json": {
+      "matches_fresh_main": true,
+      "sha256": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c"
+    }
+  },
+  "temporary_source_directory_removed": true,
+  "main_worktree_changed": false,
+  "not_claimed": "Main compatibility is not live deployment provenance, merge approval or production verification"
+}

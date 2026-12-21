@@ -1,0 +1,58 @@
+{
+  "state": "READ-ONLY G1 REVIEW COMPLETE WITH EXPLICIT REACHABILITY LIMITS; REMEDIATION PLAN PROPOSED",
+  "recommendation": "GO for review/authorization of isolated minimal privilege-remediation tests; NO-GO for production changes or hosted reader activation",
+  "confirmed": {
+    "direct_authenticated_TRUNCATE": true,
+    "effective_authenticated_TRUNCATE": true,
+    "effective_anon_TRUNCATE": false,
+    "effective_service_role_TRUNCATE": true,
+    "authenticated_direct_login": false,
+    "authenticated_superuser_or_RLS_bypass": false,
+    "authenticator_can_set_authenticated_role": true,
+    "leads_RLS_enabled": true,
+    "leads_policy_digests_match_prior": true
+  },
+  "source_scan": {
+    "files": 343,
+    "direct_leads_truncate_matches": 0,
+    "obvious_generic_sql_endpoint_matches": 0,
+    "request_sql_matches": 0
+  },
+  "not_proven": [
+    "Exposed raw SQL or RPC path executing TRUNCATE as authenticated",
+    "Exact current deployed source matches this local checkout",
+    "Complete hosted callable-function/trigger/SQL-client inventory",
+    "Original introduction of the surplus privilege",
+    "No legitimate dependency outside scoped Website sources"
+  ],
+  "proposed_minimum_change": {
+    "table": "public.leads",
+    "grantee": "authenticated",
+    "remove": [
+      "TRUNCATE"
+    ],
+    "preserve": [
+      "SELECT",
+      "INSERT",
+      "UPDATE",
+      "DELETE",
+      "existing REFERENCES/TRIGGER/MAINTAIN pending separate review",
+      "all existing service-role/owner grants",
+      "RLS/policies/triggers/ownership/other tables/role memberships/guard/crons"
+    ],
+    "apply_status": "NOT IMPLEMENTED; NOT TESTED; NOT AUTHORIZED FOR PRODUCTION"
+  },
+  "review_bounds": {
+    "operations": 5,
+    "metadata_rows": 32,
+    "elapsed_seconds": 19,
+    "application_rows": 0,
+    "business_RPC_or_endpoint_calls": 0,
+    "destructive_tests": 0
+  },
+  "seven_deferrals": "OPEN",
+  "original_five_production_findings": "OPEN",
+  "G1": "OPEN; direct/effective excess privilege confirmed, exploitability unverified",
+  "tasks_Ashley_Gmail": "not accessed or changed",
+  "implementation_push_merge_deploy_activate": false
+}

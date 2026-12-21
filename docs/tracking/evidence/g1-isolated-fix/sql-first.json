@@ -1,0 +1,694 @@
+{
+  "status": "passed",
+  "scope": "Owned PG17 fictional leads only; no production/game/provider connection",
+  "checks": [
+    {
+      "name": "G1-T1 verified baseline has10 labelled fictional rows and expected role rights",
+      "status": "passed",
+      "milliseconds": 114.86145899999974
+    },
+    {
+      "name": "G1-T2 authenticated TRUNCATE bypasses restrictive RLS only on fictional fixture and rolls back",
+      "status": "passed",
+      "milliseconds": 126.5679999999993
+    },
+    {
+      "name": "G1-T7 rollback of the exact candidate body restores all fixture permissions and rows",
+      "status": "passed",
+      "milliseconds": 248.21095799999966
+    },
+    {
+      "name": "G1-T3 apply only authenticated TRUNCATE revoke; all other permissions/data/protected metadata unchanged",
+      "status": "passed",
+      "milliseconds": 510.78449999999975
+    },
+    {
+      "name": "G1-T4 actual non-superuser fixture actor gets42501 rather than read-only/FK denial and rows survive",
+      "status": "passed",
+      "milliseconds": 129.30354200000056
+    },
+    {
+      "name": "G1-T5 authorised staff retains SELECT INSERT UPDATE DELETE",
+      "status": "passed",
+      "milliseconds": 140.47862499999974
+    },
+    {
+      "name": "G1-T5 non-admin row access and writes remain denied under unchanged representative RLS",
+      "status": "passed",
+      "milliseconds": 509.2185420000005
+    },
+    {
+      "name": "G1-T5 anonymous direct INSERT SELECT and TRUNCATE remain denied",
+      "status": "passed",
+      "milliseconds": 461.0654590000004
+    },
+    {
+      "name": "G1-T5 service-role capture remains permitted without any notification/provider function",
+      "status": "passed",
+      "milliseconds": 856.9014999999999
+    },
+    {
+      "name": "G1-T7 candidate can be safely reapplied with no additional privilege delta",
+      "status": "passed",
+      "milliseconds": 516.087207999999
+    },
+    {
+      "name": "G1-T7 candidate refuses private cluster default non-fixture database before any change",
+      "status": "passed",
+      "milliseconds": 511.24070799999936
+    },
+    {
+      "name": "G1-T7 wrong fixture marker fails before any revoke",
+      "status": "passed",
+      "milliseconds": 1812.4459160000006
+    },
+    {
+      "name": "G1-T6 PUBLIC alternate privilege path detected without any broader revoke",
+      "status": "passed",
+      "milliseconds": 845.6620000000003
+    },
+    {
+      "name": "G1-T6 inherited alternate privilege path rolls narrow revoke back atomically",
+      "status": "passed",
+      "milliseconds": 806.0971660000014
+    },
+    {
+      "name": "G1 final primary fixture still has effective denial and all original fictional leads",
+      "status": "passed",
+      "milliseconds": 294.19391599999835
+    }
+  ],
+  "source_hashes": {
+    "fixture.sql": "2fb528af51d584b26d406dd9ccf77edab7094bd3d2d9b31f1ebc8af2f15dc9bc",
+    "revoke-fixture-truncate.sql": "fa21b56dd881ee31d883346afd0b2edaa53a3644cc35c44a94d412c80e430caf"
+  },
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797614148952_d55d86",
+      "port": 25244,
+      "cluster_name": "eddy-p2c-infra-1797614148952_d55d86",
+      "token": "e05b5250-af86-44e3-b64c-d1df9bdf66eb",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-18T17:15:48.953Z",
+        "milliseconds": 132
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-18T17:15:49.085Z",
+        "milliseconds": 2486
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-18T17:15:51.571Z",
+        "milliseconds": 215
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-18T17:15:51.787Z",
+        "milliseconds": 175
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-18T17:15:51.962Z",
+        "milliseconds": 95
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-18T17:15:52.057Z",
+        "milliseconds": 91
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797614148952_d55d86",
+      "directory": "/tmp/eddy-p2c-infra-1797614148952_d55d86/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "before": {
+    "rows_hash": "f962a055777decaaa2c3580f30067de0",
+    "acl": [
+      {
+        "grantee": "authenticated",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "DELETE"
+      },
+      {
+        "grantee": "authenticated",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "INSERT"
+      },
+      {
+        "grantee": "authenticated",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "MAINTAIN"
+      },
+      {
+        "grantee": "authenticated",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "REFERENCES"
+      },
+      {
+        "grantee": "authenticated",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "SELECT"
+      },
+      {
+        "grantee": "authenticated",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "TRIGGER"
+      },
+      {
+        "grantee": "authenticated",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "TRUNCATE"
+      },
+      {
+        "grantee": "authenticated",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "UPDATE"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "DELETE"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "INSERT"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "MAINTAIN"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "REFERENCES"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "SELECT"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "TRIGGER"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "TRUNCATE"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "UPDATE"
+      },
+      {
+        "grantee": "eddy_p2a_installer",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "DELETE"
+      },
+      {
+        "grantee": "eddy_p2a_installer",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "INSERT"
+      },
+      {
+        "grantee": "eddy_p2a_installer",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "MAINTAIN"
+      },
+      {
+        "grantee": "eddy_p2a_installer",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "REFERENCES"
+      },
+      {
+        "grantee": "eddy_p2a_installer",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "SELECT"
+      },
+      {
+        "grantee": "eddy_p2a_installer",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "TRIGGER"
+      },
+      {
+        "grantee": "eddy_p2a_installer",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "TRUNCATE"
+      },
+      {
+        "grantee": "eddy_p2a_installer",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "UPDATE"
+      }
+    ],
+    "protected_metadata_hash": "0f89b6dc0d32c401bcd849470f12a2d3",
+    "permissions": [
+      {
+        "role": "anon",
+        "effective": false,
+        "privilege": "DELETE"
+      },
+      {
+        "role": "anon",
+        "effective": false,
+        "privilege": "INSERT"
+      },
+      {
+        "role": "anon",
+        "effective": false,
+        "privilege": "MAINTAIN"
+      },
+      {
+        "role": "anon",
+        "effective": false,
+        "privilege": "REFERENCES"
+      },
+      {
+        "role": "anon",
+        "effective": false,
+        "privilege": "SELECT"
+      },
+      {
+        "role": "anon",
+        "effective": false,
+        "privilege": "TRIGGER"
+      },
+      {
+        "role": "anon",
+        "effective": false,
+        "privilege": "TRUNCATE"
+      },
+      {
+        "role": "anon",
+        "effective": false,
+        "privilege": "UPDATE"
+      },
+      {
+        "role": "authenticated",
+        "effective": true,
+        "privilege": "DELETE"
+      },
+      {
+        "role": "authenticated",
+        "effective": true,
+        "privilege": "INSERT"
+      },
+      {
+        "role": "authenticated",
+        "effective": true,
+        "privilege": "MAINTAIN"
+      },
+      {
+        "role": "authenticated",
+        "effective": true,
+        "privilege": "REFERENCES"
+      },
+      {
+        "role": "authenticated",
+        "effective": true,
+        "privilege": "SELECT"
+      },
+      {
+        "role": "authenticated",
+        "effective": true,
+        "privilege": "TRIGGER"
+      },
+      {
+        "role": "authenticated",
+        "effective": true,
+        "privilege": "TRUNCATE"
+      },
+      {
+        "role": "authenticated",
+        "effective": true,
+        "privilege": "UPDATE"
+      },
+      {
+        "role": "service_role",
+        "effective": true,
+        "privilege": "DELETE"
+      },
+      {
+        "role": "service_role",
+        "effective": true,
+        "privilege": "INSERT"
+      },
+      {
+        "role": "service_role",
+        "effective": true,
+        "privilege": "MAINTAIN"
+      },
+      {
+        "role": "service_role",
+        "effective": true,
+        "privilege": "REFERENCES"
+      },
+      {
+        "role": "service_role",
+        "effective": true,
+        "privilege": "SELECT"
+      },
+      {
+        "role": "service_role",
+        "effective": true,
+        "privilege": "TRIGGER"
+      },
+      {
+        "role": "service_role",
+        "effective": true,
+        "privilege": "TRUNCATE"
+      },
+      {
+        "role": "service_role",
+        "effective": true,
+        "privilege": "UPDATE"
+      }
+    ]
+  },
+  "fictional_prechange_demonstration": [
+    {
+      "actor": "authenticated",
+      "read_only": "off",
+      "superuser": false,
+      "visible_rows": 0
+    },
+    {
+      "fixture_rows_after_truncate": 0
+    }
+  ],
+  "after": {
+    "rows_hash": "f962a055777decaaa2c3580f30067de0",
+    "acl": [
+      {
+        "grantee": "authenticated",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "DELETE"
+      },
+      {
+        "grantee": "authenticated",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "INSERT"
+      },
+      {
+        "grantee": "authenticated",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "MAINTAIN"
+      },
+      {
+        "grantee": "authenticated",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "REFERENCES"
+      },
+      {
+        "grantee": "authenticated",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "SELECT"
+      },
+      {
+        "grantee": "authenticated",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "TRIGGER"
+      },
+      {
+        "grantee": "authenticated",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "UPDATE"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "DELETE"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "INSERT"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "MAINTAIN"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "REFERENCES"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "SELECT"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "TRIGGER"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "TRUNCATE"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "UPDATE"
+      },
+      {
+        "grantee": "eddy_p2a_installer",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "DELETE"
+      },
+      {
+        "grantee": "eddy_p2a_installer",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "INSERT"
+      },
+      {
+        "grantee": "eddy_p2a_installer",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "MAINTAIN"
+      },
+      {
+        "grantee": "eddy_p2a_installer",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "REFERENCES"
+      },
+      {
+        "grantee": "eddy_p2a_installer",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "SELECT"
+      },
+      {
+        "grantee": "eddy_p2a_installer",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "TRIGGER"
+      },
+      {
+        "grantee": "eddy_p2a_installer",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "TRUNCATE"
+      },
+      {
+        "grantee": "eddy_p2a_installer",
+        "grantor": "16387",
+        "grantable": false,
+        "privilege": "UPDATE"
+      }
+    ],
+    "protected_metadata_hash": "0f89b6dc0d32c401bcd849470f12a2d3",
+    "permissions": [
+      {
+        "role": "anon",
+        "effective": false,
+        "privilege": "DELETE"
+      },
+      {
+        "role": "anon",
+        "effective": false,
+        "privilege": "INSERT"
+      },
+      {
+        "role": "anon",
+        "effective": false,
+        "privilege": "MAINTAIN"
+      },
+      {
+        "role": "anon",
+        "effective": false,
+        "privilege": "REFERENCES"
+      },
+      {
+        "role": "anon",
+        "effective": false,
+        "privilege": "SELECT"
+      },
+      {
+        "role": "anon",
+        "effective": false,
+        "privilege": "TRIGGER"
+      },
+      {
+        "role": "anon",
+        "effective": false,
+        "privilege": "TRUNCATE"
+      },
+      {
+        "role": "anon",
+        "effective": false,
+        "privilege": "UPDATE"
+      },
+      {
+        "role": "authenticated",
+        "effective": true,
+        "privilege": "DELETE"
+      },
+      {
+        "role": "authenticated",
+        "effective": true,
+        "privilege": "INSERT"
+      },
+      {
+        "role": "authenticated",
+        "effective": true,
+        "privilege": "MAINTAIN"
+      },
+      {
+        "role": "authenticated",
+        "effective": true,
+        "privilege": "REFERENCES"
+      },
+      {
+        "role": "authenticated",
+        "effective": true,
+        "privilege": "SELECT"
+      },
+      {
+        "role": "authenticated",
+        "effective": true,
+        "privilege": "TRIGGER"
+      },
+      {
+        "role": "authenticated",
+        "effective": false,
+        "privilege": "TRUNCATE"
+      },
+      {
+        "role": "authenticated",
+        "effective": true,
+        "privilege": "UPDATE"
+      },
+      {
+        "role": "service_role",
+        "effective": true,
+        "privilege": "DELETE"
+      },
+      {
+        "role": "service_role",
+        "effective": true,
+        "privilege": "INSERT"
+      },
+      {
+        "role": "service_role",
+        "effective": true,
+        "privilege": "MAINTAIN"
+      },
+      {
+        "role": "service_role",
+        "effective": true,
+        "privilege": "REFERENCES"
+      },
+      {
+        "role": "service_role",
+        "effective": true,
+        "privilege": "SELECT"
+      },
+      {
+        "role": "service_role",
+        "effective": true,
+        "privilege": "TRIGGER"
+      },
+      {
+        "role": "service_role",
+        "effective": true,
+        "privilege": "TRUNCATE"
+      },
+      {
+        "role": "service_role",
+        "effective": true,
+        "privilege": "UPDATE"
+      }
+    ]
+  },
+  "cleanup": true
+}

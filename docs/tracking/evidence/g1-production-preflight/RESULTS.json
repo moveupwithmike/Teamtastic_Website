@@ -1,0 +1,42 @@
+{
+  "state": "BOUNDED READ-ONLY METADATA PREFLIGHT AND LOCAL PACKAGE TESTS COMPLETE; REPORT BEFORE APPLY",
+  "recommendation": "PASS for approved read-only/local scope; NO-GO for production application pending dependency confirmation and exact owner authorization",
+  "production_G1": "OPEN; permission unchanged",
+  "preflight": {
+    "operations": 4,
+    "sql_operations": 3,
+    "elapsed_seconds": 39.184,
+    "retained_logical_metadata_rows": 358,
+    "projected_result_bytes": 59307,
+    "saved_receipt_file_bytes": 121174,
+    "within_approved_bounds": true,
+    "endpoint_snapshot_sha256": "76ed869b1637233710a7c0af2458bab9e57330a0a63acfacc9756f6c6ffc7db2",
+    "snapshot_equality": true,
+    "read_only_receipt": "on",
+    "ungranted_target_locks": 0
+  },
+  "package": {
+    "candidate_file": "devtools/g1-production-package/review-artifact/20261218175923_g1_authenticated_leads_truncate.sql",
+    "sha256": "cf2e7a084547d06727b5022cd870b9ee8d948d9badbb09f22fae0a346edf5eb9",
+    "outside_auto_migrations": true,
+    "production_applied": false,
+    "local_sql_checks_passed": 20,
+    "website_tests_passed": 81,
+    "website_files": 6,
+    "lint": "PASS",
+    "reproducibility": "PASS"
+  },
+  "remaining_gates": [
+    "Owner/platform confirmation of legitimate shared-system maintenance dependency safety",
+    "Fresh catalog match in a separately authorized change window",
+    "Owner approval of exact SQL hash/project/executor/migration-ledger effects and bounded read-only post-verification"
+  ],
+  "hosted_migration_transport": "Not exercised; proposed apply_migration call only. No hosted ledger/transport integration pass claimed.",
+  "cleanup": "PASS",
+  "baseline_source_files_unchanged": 856,
+  "tasks_Ashley_Gmail": "not accessed or changed",
+  "guard_crons": "unchanged",
+  "seven_deferrals": "OPEN",
+  "five_original_production_findings": "OPEN",
+  "push_merge_deploy_activate": false
+}

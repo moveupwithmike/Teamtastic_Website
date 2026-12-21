@@ -1,0 +1,29 @@
+# Eddy 50-prospect pilot — safeguards started
+
+**Approved planning target:50 unique qualified prospects, in sequential batches of10,15 and25. No credit budget, contact list or exact messages approved for this pilot; enrichment and sending remain off.** See PILOT_PLAN.md/JSON. No Apollo request or send occurred.
+
+## What was completed
+
+1. Read only the one identified installed platform hook, extensions.pgrst_ddl_watch, after checking the exact approved project was healthy. Two administrative reads, no invocation or modification. The1188-byte PL/pgSQL body matches the prior metadata digest. It examines catalog DDL metadata; its command allowlist excludes REVOKE/GRANT. Its only notification is PostgREST reload schema for selected create/alter/comment commands outside excluded system schemas. No business DML, dynamic SQL, provider or table-emptying operation appears. This establishes the narrow source behavior, not a full shared-system audit. Official reference: https://docs.postgrest.org/en/stable/references/schema_cache.html#finer-grained-event-trigger . The installed source includes Supabase-specific schema handling and is not claimed byte-identical to the documentation example.
+2. Reproduced the bounce suppression/retry defect in actual Website source. New signed fictional payload tests:7 failed/3 passed before repair. Original failure evidence retained.
+3. Fixed the local Website route: mandatory side-effect errors now fail rather than acknowledge; duplicates must match their saved original before replay; suppression is idempotently repaired; stop is persisted before message bookkeeping; deliverability metrics refresh after status; old delivery/bounce replays cannot downgrade terminal states. No original payload, approval, setting or schema is overwritten. Unknown/non-delivery events keep their separate audit behavior; no new sender/dispatcher or automatic job was introduced.
+4. After repair,13 focused tests pass, including real Svix library signatures for fictional payloads, tampering rejection, partial persistence/replay, duplicate source conflicts, one receipt/stop record and terminal-predicate query contracts. Full Website suite:1686 tests/150 files PASS. Normal/strict types, scoped lint and supported Webpack build PASS. These are local checks with mocked Website database/providers, not a real delivery campaign.
+5. Mapped Apollo follow-ups to the existing cold-outreach path: draft-sequence-followups -> send-approved-outreach -> marketing delivery/finalization. Inbound send-nurture-emails serves quiz/family leads and is not the Apollo cold sequence. No legacy deposit templates or sequence settings were changed.
+
+## What is blocked or still open
+
+The owned fictional database test could not connect to the stopped Docker daemon. It failed at owned_directory before any SQL checks or successful fixture creation. The original runner emitted failed; canonical classification is **BLOCKED: infrastructure unavailable**, not a failing SQL/application assertion. No success or cleanup receipt is invented. A separate missing temporary stage-wrapper file was recovered from its committed source before tests; that orchestration error is separately recorded. No test was weakened or bypassed.
+
+Prepared verifier devtools/eddy-50-safeguards/verify-db.mjs is ready to run once Docker is available. It must execute the exact installed hook in an independent owned PG17 cluster, prove narrow G1 revoke works under it, preserve its source and lead rows, and check unique receipt/suppression, rollback/retry/concurrent upsert and terminal-state SQL predicates. These8 SQL groups have NOT RUN. It is a representative database contract fixture, not a cloned production schema or a live PostgREST adapter. Runtime PostgREST query interpretation remains a release verification concern.
+
+The bounce finding stays OPEN: local replay/error handling is repaired, but DB integration, publication/deployed checks, recovery after provider retries end and dispatch-time race/eligibility protection are not completed. The other four original findings remain OPEN: business-day due dates, verified threading, cancellation race and global three-touch/cross-campaign termination. All seven Phase2 deferrals remain OPEN. Source confirms calendar minute offsets in finalization; a weekday send window alone does not implement agreed business-day cadence. Exact cadence/timezone/calendar policy still needs review.
+
+G1 permission remains unchanged and OPEN in production. Source review narrows the hook concern; enabled-hook local SQL verification is blocked. A future application also needs a fresh change-window baseline and exact production authorization. The frozen G1 candidate has not been edited or applied.
+
+## Evidence quality and next step
+
+All passing stages have source commands, resource snapshots and unmodified logs (nonempty terminal logs are losslessly gzip-compressed). Negative reproduction, Docker failure and wrapper recovery are preserved. No older20-group G1 or I2 database evidence is presented as this new integration passing.
+
+Restore the existing Docker test engine; rerun only the prepared isolated stage into a new evidence filename. Stop and preserve evidence on infrastructure failure. Then report the DB outcome and next exact local change for the remaining safeguards. Do not publish or apply based solely on passing mocks/types/build.
+
+Ashley, Alina, Ngoc, their tasks and all Gmail incident/history/task records remain untouched. No production application rows were accessed; only the named platform-hook source was read. Guard/crons/locks/workers/game/server/host unchanged. Stripe simulated; enrichment, sending, social publishing, Reddit, ad writes/monitoring and scheduler activation remain off. No push, merge, deployment or activation. This local checkpoint is not a50-contact acquisition or live-nurturing acceptance.

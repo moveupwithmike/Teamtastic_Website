@@ -1,0 +1,21 @@
+{
+  "state": "LOCAL REVIEW PACKAGE; NOT APPLIED; NOT AUTHORIZED FOR APPLICATION",
+  "project_id": "cutcpkegxwhnafrvfbcd",
+  "target": "public.leads",
+  "executor": "postgres",
+  "connection_database": "postgres",
+  "relation_oid": "101914",
+  "candidate_sha256": "cf2e7a084547d06727b5022cd870b9ee8d948d9badbb09f22fae0a346edf5eb9",
+  "input_receipt_sha256": "95f4734ca235744c7b94c865941f785391f14ebb3fa2d587a8afa27743c5cfa1",
+  "preflight_ended": "2026-12-18T17:57:34.940Z",
+  "one_privilege_delta": "authenticated TRUNCATE removed",
+  "manual_apply_method_proposed": "Single reviewed Supabase apply_migration call with exact project_id/query/name after explicit approval; only this SQL and migration-ledger receipt. No directory replay or application deployment.",
+  "release_gates": [
+    "Owner/platform confirmation of shared dependency safety remains outstanding",
+    "Fresh bounded baseline match before any future application",
+    "Exact package/target/hash/executor/ledger and verification approval required"
+  ],
+  "no_automatic_apply": true,
+  "candidate_file": "20261218175923_g1_authenticated_leads_truncate.sql",
+  "filename_origin": "supabase migration new in owned unlinked /tmp staging directory; artifact retained outside auto-discovered supabase/migrations"
+}
