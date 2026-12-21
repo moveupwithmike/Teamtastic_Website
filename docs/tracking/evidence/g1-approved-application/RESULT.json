@@ -1,0 +1,23 @@
+{
+  "status": "PASS \u2014 G1 applied and independently verified",
+  "project_id": "cutcpkegxwhnafrvfbcd",
+  "candidate_sha256": "cf2e7a084547d06727b5022cd870b9ee8d948d9badbb09f22fae0a346edf5eb9",
+  "migration": {
+    "version": "20261221224152",
+    "name": "g1_authenticated_leads_truncate",
+    "statement_count": 1
+  },
+  "baseline_matches_frozen": true,
+  "post_matches_exact_expected": true,
+  "only_table_privilege_change": "authenticated TRUNCATE true -> false",
+  "all_other_checked_metadata_unchanged": true,
+  "hook_unchanged": true,
+  "application_record_reads": 0,
+  "application_record_writes": 0,
+  "verification_method": "Read-only catalog snapshots/effective privileges; no destructive TRUNCATE probe on hosted data",
+  "source_pr_79": "OPEN / DRAFT / NOT MERGED",
+  "deployment": "NOT PERFORMED",
+  "five_original_production_findings": "OPEN; G1 is a separate additional concern",
+  "seven_phase_2_deferrals": "OPEN",
+  "next": "G1 complete for exact grant-removal scope. PR #79 remains blocked by dependency audit; no merge or deployment authorized."
+}

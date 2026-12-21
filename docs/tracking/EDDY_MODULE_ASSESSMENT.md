@@ -1,3 +1,9 @@
+## PR #79 dependency remediation passes local checks; awaiting merge review
+
+Compatible lockfile-only parse5/semver patches pass a clean install, lint, normal/strict types, all 1,619 Website tests, zero-vulnerability audit and Webpack build. Mandatory GitHub checks must pass on the updated PR before an owner-authorized merge. No merge, deployment or activation is authorized. The exact G1 permission removal was separately approved, applied and independently verified; [application receipt](evidence/g1-approved-application/README.md) supersedes earlier G1 pending-approval/unapplied wording. Its original frozen SQL and historic receipts are retained unchanged. All operational restrictions remain.
+
+---
+
 ## Reviewed G1/bounce source release; no live activation
 
 Source scope: one Website webhook route and two tests, frozen guarded G1 SQL, self-contained local QA tools and evidence. Thirteen signed unit tests,12 actual route/PostgREST groups,8 SQL groups and fresh main compatibility have scoped proof. Fresh G1 metadata matches the frozen package; permission still present. Database application, Website deployment and enrichment/sending are separate approvals and remain off. The deployment guard/crons are unchanged. Local-only conversation interfaces/schemas are not included in this release. All five production findings and seven deferrals remain OPEN.

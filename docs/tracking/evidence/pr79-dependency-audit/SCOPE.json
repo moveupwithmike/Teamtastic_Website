@@ -1,0 +1,26 @@
+{
+  "scope": "Dependency-only fix; no runtime source changes in this task",
+  "advisories": [
+    {
+      "package": "parse5",
+      "source": "https://github.com/advisories/GHSA-wp8c-jm64-5g84",
+      "patch": "8.1.1"
+    },
+    {
+      "package": "semver",
+      "source": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+      "patches": [
+        "6.3.2",
+        "7.8.6"
+      ]
+    }
+  ],
+  "direct_dependency_manifest_unchanged": true,
+  "overrides_added": false,
+  "audit_policy_weakened": false,
+  "guard_sha256": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c",
+  "source_pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/79",
+  "merge_authorized": false,
+  "deployment_activation_authorized": false,
+  "baseline_source_commit": "cc784543611e4e84116af01ac9b3cd2d4a9873e5"
+}
