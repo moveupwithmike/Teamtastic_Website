@@ -1,0 +1,88 @@
+{
+  "mode": "--baseline",
+  "status": "failed",
+  "source_hashes": {},
+  "checks": [],
+  "network_calls": 0,
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797895811342_9efc6b",
+      "port": 25476,
+      "cluster_name": "eddy-p2c-infra-1797895811342_9efc6b",
+      "token": "dc2a96a5-539f-4afd-9b76-388ef438c595",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-21T23:30:11.342Z",
+        "milliseconds": 302
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-21T23:30:11.653Z",
+        "milliseconds": 7734
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-21T23:30:19.387Z",
+        "milliseconds": 734
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-21T23:30:20.121Z",
+        "milliseconds": 2238
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-21T23:30:22.359Z",
+        "milliseconds": 3661
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-21T23:30:26.020Z",
+        "milliseconds": 1489
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797895811342_9efc6b",
+      "directory": "/tmp/eddy-p2c-infra-1797895811342_9efc6b/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "failure": "Missing exact function public.reserve_email_send",
+  "final_controls": {
+    "id": true,
+    "master_enabled": false,
+    "prospecting_enabled": false,
+    "outbound_mode": "off",
+    "outbound_auto_paused": false,
+    "prospecting_from_email": null,
+    "sequence_followups_enabled": false,
+    "active_sales_campaign_id": null,
+    "nurture_enabled": false,
+    "inbound_auto_reply_enabled": false,
+    "booking_email_enabled": false,
+    "proposal_email_enabled": false,
+    "internal_notifications_enabled": false,
+    "daily_inbound_cap": 10,
+    "daily_nurture_cap": 10,
+    "daily_prospecting_cap": 10,
+    "daily_booking_email_cap": 10,
+    "daily_proposal_cap": 10
+  },
+  "cleanup": true
+}

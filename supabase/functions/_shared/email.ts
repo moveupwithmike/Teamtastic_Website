@@ -13,6 +13,9 @@ export type EmailSendResult = {
   providerMessageId: string | null;
   reason: string | null;
   status: number | null;
+  // Only an explicit, successful denial proves that this call never reached transport.
+  // Missing/failed handoff evidence remains uncertain, even if fetch was not observed.
+  handoffDenied?: boolean;
 };
 
 export type EmailSendOptions = ResendMessage & {
@@ -22,6 +25,7 @@ export type EmailSendOptions = ResendMessage & {
   apiKey?: string | null;
   timeoutMs?: number;
   fetcher?: typeof fetch;
+  beforeProvider?: (message: ResendMessage) => Promise<{ allowed: boolean; reason?: string }>;
 };
 
 type RpcError = { message?: string } | null;
@@ -60,6 +64,7 @@ export async function sendViaResend(
   let reason: string | null = null;
   let status: number | null = null;
   let sent = false;
+  let handoffDenied = false;
 
   if (!apiKey) {
     reason = "RESEND_API_KEY is not configured";
@@ -82,6 +87,17 @@ export async function sendViaResend(
     };
 
     try {
+      if (options.messageType === "prospecting" && !options.beforeProvider) {
+        handoffDenied = true;
+        throw new Error("marketing_handoff_guard_required");
+      }
+      if (options.beforeProvider) {
+        const decision = await options.beforeProvider(message);
+        if (decision.allowed !== true) {
+          handoffDenied = true;
+          throw new Error(decision.reason || "marketing_handoff_denied");
+        }
+      }
       const response = await (options.fetcher || fetch)(RESEND_URL, {
         method: "POST",
         headers,
@@ -104,5 +120,5 @@ export async function sendViaResend(
   });
   if (recordError) reason = reason || `record_email_send_result: ${recordError.message || "failed"}`;
 
-  return { sent, reserved: true, providerMessageId, reason, status };
+  return { sent, reserved: true, providerMessageId, reason, status, ...(handoffDenied ? { handoffDenied: true } : {}) };
 }

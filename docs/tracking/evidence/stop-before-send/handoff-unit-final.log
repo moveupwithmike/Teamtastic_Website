@@ -1,0 +1,13 @@
+[0m[32mCheck[0m supabase/tests/marketing-handoff-test.ts
+[0m[38;5;245mrunning 8 tests from ./supabase/tests/marketing-handoff-test.ts[0m
+marketing final handoff: allowed ... [0m[32mok[0m [0m[38;5;245m(9ms)[0m
+marketing final handoff: reply ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
+marketing final handoff: suppressed ... [0m[32mok[0m [0m[38;5;245m(64µs)[0m
+marketing final handoff: error ... [0m[32mok[0m [0m[38;5;245m(53µs)[0m
+marketing final handoff: missing ... [0m[32mok[0m [0m[38;5;245m(35µs)[0m
+marketing final handoff: malformed ... [0m[32mok[0m [0m[38;5;245m(25µs)[0m
+marketing final handoff: already_authorized ... [0m[32mok[0m [0m[38;5;245m(44µs)[0m
+direct prospecting transport without handoff guard cannot call provider ... [0m[32mok[0m [0m[38;5;245m(63µs)[0m
+
+[0m[32mok[0m | 8 passed | 0 failed [0m[38;5;245m(21ms)[0m
+

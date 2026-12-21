@@ -1,0 +1,238 @@
+{
+  "mode": "--candidate",
+  "status": "passed",
+  "source_hashes": {
+    "supabase/functions/_shared/marketing-delivery.ts": "2f9ad5b6a8db909619518c81d0d2b095f91865be4bf51b0042e39b9dcfd47499",
+    "supabase/functions/_shared/email.ts": "c8c9d4be099bb5e936f2568f26d0a257163465e2ab8e233e6d4a55ce3187c479",
+    "supabase/migrations/20261123014159_reliable_marketing_email_history.sql": "c4665de11e6a96452e195eabe47e0cd8d83108296a4ca33a4489900c9553351d",
+    "supabase/migrations/20261121194833_restore_gmail_reply_controls.sql:public.reserve_email_send": "c9bb85335edabe3c18f84084ba915a6b4ae4ce1f1f0c2d30678c488926a37480",
+    "supabase/migrations/20261121195301_cancel_replied_cold_followup_tasks.sql:automation.handle_inbound_message": "4a0167a50d10d353f541bfed9e940c6d5e1631957ff6d2933a9032778f080e06",
+    "supabase/migrations/20261121203552_corporate_campaign_launch_controls.sql:public.claim_campaign_outreach": "9086e7b1befe9deee2cd8a9c3548a9088000435d454c4493495d83fe920578ba",
+    "supabase/migrations/20260718145314_autonomous_crm_foundation.sql:public.record_email_send_result": "558f8cfc452487dd747ce25e4e892d43c502f4155239c7932c9c32c6ace466b5",
+    "handoff_candidate.sql": "de9f1b53d4fad9fbe32c9c0374ff00af72fc946e098563563ce4396cd993342b"
+  },
+  "checks": [
+    {
+      "name": "reply committed before claim blocks candidate",
+      "status": "passed",
+      "fake_provider_calls": 0
+    },
+    {
+      "name": "reply committed after claim before reservation blocks provider",
+      "status": "passed",
+      "fake_provider_calls": 0
+    },
+    {
+      "name": "reply committed after reservation before provider",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: inbound_reply_received"
+    },
+    {
+      "name": "optout committed before claim blocks candidate",
+      "status": "passed",
+      "fake_provider_calls": 0
+    },
+    {
+      "name": "optout committed after claim before reservation blocks provider",
+      "status": "passed",
+      "fake_provider_calls": 0
+    },
+    {
+      "name": "optout committed after reservation before provider",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: suppressed"
+    },
+    {
+      "name": "bounce committed before claim blocks candidate",
+      "status": "passed",
+      "fake_provider_calls": 0
+    },
+    {
+      "name": "bounce committed after claim before reservation blocks provider",
+      "status": "passed",
+      "fake_provider_calls": 0
+    },
+    {
+      "name": "bounce committed after reservation before provider",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: suppressed"
+    },
+    {
+      "name": "eligible fictional follow-up reaches fake provider exactly once",
+      "status": "passed",
+      "fake_provider_calls": 1
+    },
+    {
+      "name": "master off after reservation fails closed",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: outreach_controls_off"
+    },
+    {
+      "name": "prospecting off after reservation fails closed",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: outreach_controls_off"
+    },
+    {
+      "name": "mode off after reservation fails closed",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: outreach_controls_off"
+    },
+    {
+      "name": "paused after reservation fails closed",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: outreach_controls_off"
+    },
+    {
+      "name": "approval revoked after reservation fails closed",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: outreach_identity_or_approval_changed"
+    },
+    {
+      "name": "draft edited after reservation fails closed",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: outreach_identity_or_approval_changed"
+    },
+    {
+      "name": "recipient reassigned after reservation fails closed",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: outreach_identity_or_approval_changed"
+    },
+    {
+      "name": "classification removed after reservation fails closed",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: prospect_classification_changed"
+    },
+    {
+      "name": "sequence stopped after reservation fails closed",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: sequence_stopped_or_not_due"
+    },
+    {
+      "name": "two concurrent workers claim/hand off at most once",
+      "status": "passed",
+      "fake_provider_calls": 1
+    },
+    {
+      "name": "duplicate handoff authorization cannot clear an earlier uncertainty hold",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "held": "uncertain"
+    },
+    {
+      "name": "lost handoff response holds and cannot automatically resend",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "held": "uncertain"
+    },
+    {
+      "name": "replies committed after final authorization remain an explicit unresolved window",
+      "status": "passed",
+      "fake_provider_calls": 1,
+      "limitation": "After atomic handoff authorization; before actual fake transport invocation. Cannot promise recall; stop and no-resend preserved."
+    },
+    {
+      "name": "provider already in-flight cannot be recalled; opt-out survives receipt recovery",
+      "status": "passed",
+      "fake_provider_calls": 1,
+      "in_flight_limit": "No recall claim; suppression remains and retry blocked"
+    },
+    {
+      "name": "preflight function permission is server-only",
+      "status": "passed"
+    }
+  ],
+  "network_calls": 0,
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797896204598_f34232",
+      "port": 25828,
+      "cluster_name": "eddy-p2c-infra-1797896204598_f34232",
+      "token": "1d3a821e-4d70-4f8a-a73c-4a14d87153cf",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-21T23:36:44.599Z",
+        "milliseconds": 76
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-21T23:36:44.679Z",
+        "milliseconds": 1247
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-21T23:36:45.926Z",
+        "milliseconds": 211
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-21T23:36:46.137Z",
+        "milliseconds": 164
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-21T23:36:46.301Z",
+        "milliseconds": 79
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-21T23:36:46.379Z",
+        "milliseconds": 79
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797896204598_f34232",
+      "directory": "/tmp/eddy-p2c-infra-1797896204598_f34232/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "remaining_cancellation_window": true,
+  "final_controls": {
+    "id": true,
+    "master_enabled": false,
+    "prospecting_enabled": false,
+    "outbound_mode": "off",
+    "outbound_auto_paused": false,
+    "prospecting_from_email": null,
+    "sequence_followups_enabled": false,
+    "active_sales_campaign_id": "819f79f1-52d5-479f-88d4-36dd3ebddc19",
+    "nurture_enabled": false,
+    "inbound_auto_reply_enabled": false,
+    "booking_email_enabled": false,
+    "proposal_email_enabled": false,
+    "internal_notifications_enabled": false,
+    "daily_inbound_cap": 10,
+    "daily_nurture_cap": 10,
+    "daily_prospecting_cap": 10,
+    "daily_booking_email_cap": 10,
+    "daily_proposal_cap": 10
+  },
+  "cleanup": true
+}

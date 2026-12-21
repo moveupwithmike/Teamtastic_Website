@@ -1,0 +1,1 @@
+Local-only fictional cancellation verifier and SQL review candidate. Read docs/tracking/evidence/stop-before-send/README.md before use. No production connector, apply or publish command is included. No runtime import of these tools. Baseline helpers are byte-identical and SHA-pinned; candidate uses actual Edge helpers. The exact authorization-to-HTTP window remains OPEN.

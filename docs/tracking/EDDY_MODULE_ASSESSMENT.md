@@ -1,3 +1,9 @@
+## Local stop-before-send tests: partial mitigation; sending beta NO-GO
+
+Three original post-reservation stop failures reproduced. New local gate and no-resend holds pass 25 isolated checks and 357 Edge regression tests. **A stop after final authorization can still precede one fake provider call: cancellation finding remains OPEN.** No publish/deploy/activation; enrichment/sending remain OFF, guard/crons unchanged. [Evidence and exact limitation](evidence/stop-before-send/README.md). Seven deferrals and five original findings remain OPEN.
+
+---
+
 ## PR #79 guarded Git publication approved; runtime remains inactive
 
 Compatible lockfile-only parse5/semver patches pass a clean install, lint, normal/strict types, all 1,619 Website tests, zero-vulnerability audit and Webpack build. All three mandatory GitHub checks passed on the patched source. The owner explicitly approved the guarded Git merge; the final documentation reconciliation must also pass the required checks. PR merge receipt and Git history identify completion. Git merge of PR #79 is now authorized. Website deployment and activation remain unauthorized. The exact G1 permission removal was separately approved, applied and independently verified; [application receipt](evidence/g1-approved-application/README.md) supersedes earlier G1 pending-approval/unapplied wording. Its original frozen SQL and historic receipts are retained unchanged. All operational restrictions remain.

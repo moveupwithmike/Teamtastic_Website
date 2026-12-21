@@ -1,7 +1,7 @@
 import { sendViaResend, type EmailSendOptions } from "./email.ts";
 
 // The database claim survives crashes and outlives the provider's idempotency window.
-// Only a denied reservation (no provider call) is automatically retryable.
+// Only a denied reservation or an explicit handoff denial (no provider call) can retry.
 type Db = { rpc: (name: string, args: Record<string, unknown>) => PromiseLike<{ data: any; error: any }>; from: (table: string) => any };
 export async function deliverMarketingEmail(
   db: Db, sourceId: string, stepType: string | null, options: EmailSendOptions,
@@ -14,8 +14,22 @@ export async function deliverMarketingEmail(
   });
   if (claimError || !claim?.allowed) return { recorded: false, blocked: false, reason: claimError?.message || claim?.status || "claim_failed" };
   const attemptId = claim.attempt_id;
+  const guardedOptions: EmailSendOptions = options.messageType === "prospecting" ? {
+    ...options,
+    beforeProvider: async (actualMessage) => {
+      const { data, error } = await db.rpc("prepare_marketing_email_handoff", {
+        p_attempt_id: attemptId,
+        p_message: actualMessage,
+      });
+      // This RPC may have committed its one-time handoff marker before its response
+      // was lost. Never turn an error or malformed response into a retryable denial.
+      if (error || !data || typeof data.allowed !== "boolean") throw new Error("marketing_handoff_unverified");
+      if (data.allowed === false && data.no_handoff !== true) throw new Error("marketing_handoff_unverified");
+      return { allowed: data.allowed, reason: data.reason || "marketing_handoff_denied" };
+    },
+  } : options;
   let result;
-  try { result = await sendEmail(db, options); }
+  try { result = await sendEmail(db, guardedOptions); }
   catch (error) {
     // An exception may happen after the provider accepted the message. Never retry it.
     await db.rpc("settle_marketing_email_attempt", { p_attempt_id: attemptId, p_provider_message_id: null, p_accepted_at: null, p_reserved: true, p_error: String(error) });
@@ -25,10 +39,10 @@ export async function deliverMarketingEmail(
   const { error: receiptError } = await db.rpc("settle_marketing_email_attempt", {
     p_attempt_id: attemptId, p_provider_message_id: accepted ? result.providerMessageId : null,
     p_accepted_at: accepted ? new Date().toISOString() : null,
-    p_reserved: result.reserved, p_error: result.reason,
+    p_reserved: result.handoffDenied === true ? false : result.reserved, p_error: result.reason,
   });
   if (receiptError) return { recorded: false, blocked: false, reason: "receipt_save_failed", attemptId, providerMessageId: result.providerMessageId };
-  if (!accepted) return { recorded: false, blocked: !result.reserved, reason: result.reason || "delivery_uncertain", attemptId };
+  if (!accepted) return { recorded: false, blocked: !result.reserved || result.handoffDenied === true, reason: result.reason || "delivery_uncertain", attemptId };
   const { data: final, error: finalError } = await db.rpc("finalize_marketing_email_attempt", { p_attempt_id: attemptId });
   return { recorded: !finalError && final?.finalized === true, blocked: false,
     reason: finalError?.message || (final?.finalized ? null : "history_repair_required"), attemptId, providerMessageId: result.providerMessageId };

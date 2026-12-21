@@ -1,0 +1,19 @@
+{
+  "candidate_sources": {
+    "supabase/functions/_shared/email.ts": "c8c9d4be099bb5e936f2568f26d0a257163465e2ab8e233e6d4a55ce3187c479",
+    "supabase/functions/_shared/marketing-delivery.ts": "2f9ad5b6a8db909619518c81d0d2b095f91865be4bf51b0042e39b9dcfd47499",
+    "supabase/tests/marketing-handoff-test.ts": "a2f86f5233d971dda9e516c410cf761f7bc0e9f3be71873375333e1b4d015563",
+    "devtools/stop-before-send/review-artifact/prepare_marketing_email_handoff.sql": "de9f1b53d4fad9fbe32c9c0374ff00af72fc946e098563563ce4396cd993342b",
+    "devtools/stop-before-send/verify.mjs": "ca5276edefab881340b31a17c72ab3f7c197141ee326ae44ec21263d4ddc2e50",
+    "devtools/stop-before-send/fixture.sql": "d08b8302b05c0acfe9accbce2f4f31d0145e320de6e90965ebf38251d91331b4"
+  },
+  "protected_unchanged": {
+    "vercel.json": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c",
+    "package.json": "a87e716e3d3ea6130ddc99086f37753da4f850426ed7cc24cd48ba6e101fadf6",
+    "package-lock.json": "51b9781981ccda17a60d7c334eb62cb5a60e4cd5b1ac59b51a20b317d58b7e79",
+    ".github/workflows/ci.yml": "46d8283e70dbafd28dc02d46f69f98c5cab4d55f6091543cf7754386526078f5",
+    "supabase/tests/deno.lock": "c49dc44399430a27d2f00cbb01a051a8b4497899e3d03bfbbb8d40d100af1f4d"
+  },
+  "shared_owned_helper": "unchanged and SHA-pinned",
+  "main_and_named_records": "No production record access; no fresh production record hashes claimed"
+}
