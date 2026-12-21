@@ -1,0 +1,42 @@
+[
+  {
+    "id": "G1-T1",
+    "state": "NOT RUN; FUTURE AUTHORIZATION REQUIRED",
+    "criterion": "Valid isolated PG17 baseline and fictional fingerprints"
+  },
+  {
+    "id": "G1-T2",
+    "state": "NOT RUN; FUTURE AUTHORIZATION REQUIRED",
+    "criterion": "Controlled fictional pre-change TRUNCATE demonstration with rollback"
+  },
+  {
+    "id": "G1-T3",
+    "state": "NOT RUN; FUTURE AUTHORIZATION REQUIRED",
+    "criterion": "Minimal privilege delta and effective-privilege checks"
+  },
+  {
+    "id": "G1-T4",
+    "state": "NOT RUN; FUTURE AUTHORIZATION REQUIRED",
+    "criterion": "Authenticated denial for the correct42501 cause; rows unchanged"
+  },
+  {
+    "id": "G1-T5",
+    "state": "NOT RUN; FUTURE AUTHORIZATION REQUIRED",
+    "criterion": "Permitted staff/service workflows and denied anonymous/non-admin cases preserved"
+  },
+  {
+    "id": "G1-T6",
+    "state": "NOT RUN; FUTURE AUTHORIZATION REQUIRED",
+    "criterion": "PUBLIC/inherited privilege paths detected, not bypassed"
+  },
+  {
+    "id": "G1-T7",
+    "state": "NOT RUN; FUTURE AUTHORIZATION REQUIRED",
+    "criterion": "Drift/backout/cleanup and no wider ACL/role/policy delta"
+  },
+  {
+    "id": "G1-T8",
+    "state": "NOT RUN; FUTURE AUTHORIZATION REQUIRED",
+    "criterion": "Affected repository/database regressions with resource-aware sequencing"
+  }
+]

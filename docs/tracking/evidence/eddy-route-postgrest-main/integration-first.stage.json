@@ -1,0 +1,41 @@
+{
+  "stage": "integration-first",
+  "command": [
+    "node",
+    "devtools/eddy-route-postgrest/verify.mjs",
+    "--fictional",
+    "docs/tracking/evidence/eddy-route-postgrest-main/integration-first.json"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 16.497,
+  "resources_before": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 33%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 24576.00M  used = 23080.06M  free = 1495.94M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   364Gi    34Gi    92%    3.2M  354M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "resources_after": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 38%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 24576.00M  used = 23557.75M  free = 1018.25M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   364Gi    34Gi    92%    3.2M  354M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "max_child_rss_os_units": 618315776,
+  "sanitized_env": "allowlist only; no credentials/provider configuration; no inherited evidence capture flags except exact requested output path"
+}

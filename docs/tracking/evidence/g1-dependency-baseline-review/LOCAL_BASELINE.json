@@ -1,0 +1,6 @@
+{
+  "commit": "f91c80a1700428882ffbacdb1b1d32dfac5c756e",
+  "source_baseline_files_unchanged": 856,
+  "reference": "docs/tracking/evidence/g1-production-preflight/SOURCE_BASELINE.json",
+  "candidate_sql_sha256": "cf2e7a084547d06727b5022cd870b9ee8d948d9badbb09f22fae0a346edf5eb9"
+}

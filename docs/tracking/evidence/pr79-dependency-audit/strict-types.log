@@ -1,0 +1,6 @@
+
+> temp_next_app@0.1.0 typecheck:strict
+> next typegen && tsc --project tsconfig.strict.json --noEmit
+
+Generating route types...
+✓ Types generated successfully

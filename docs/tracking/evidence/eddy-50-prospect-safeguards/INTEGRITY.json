@@ -1,0 +1,19 @@
+{
+  "baseline_files": 856,
+  "authorized_existing_source_changes": [
+    "src/app/api/resend/webhook/route.js",
+    "src/app/api/resend/webhook/route.test.js"
+  ],
+  "remaining_baseline_files_byte_identical": 854,
+  "frozen_G1_package_and_prior_evidence": "unchanged",
+  "guard_crons_locks_workers": "unchanged",
+  "new_file_scope": "local test verifier, signed fictional route tests and evidence only",
+  "named_records_Ashley_tasks_Gmail": "not accessed",
+  "production_changes": 0,
+  "Apollo_calls": 0,
+  "emails_sent": 0,
+  "SQL_contract_verification": "BLOCKED by stopped Docker; original startup failure retained",
+  "publication": "NOT READY; no push/merge/deploy/activation",
+  "all_five_findings": "OPEN",
+  "seven_deferrals": "OPEN"
+}

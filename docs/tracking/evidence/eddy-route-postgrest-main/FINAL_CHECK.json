@@ -1,0 +1,21 @@
+{
+  "fresh_main_at_finish": "0328633a24c025b3e234681f157be5069556bfad",
+  "same_as_initial": true,
+  "checked_at_utc": "2026-12-21T22:20:05.439051+00:00",
+  "both_run_container_sets_absent": true,
+  "both_Next_listeners_closed": true,
+  "final_cleanup": {
+    "next_process_group_stopped": true,
+    "gateway_closed": true,
+    "rest_removed": true,
+    "private_cluster": true,
+    "utility_removed": true,
+    "owned_temporary_directory_removed": true
+  },
+  "application_code_changes": false,
+  "runtime_tests": "12 focused integration groups PASS; no broad-suite rerun",
+  "lint_new_verifier": "PASS",
+  "production_calls": 0,
+  "provider_business_calls": 0,
+  "push_merge_deploy_apply_activate": false
+}

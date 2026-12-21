@@ -6,15 +6,15 @@
     "conclusion": "The inbound Website and client-servicing pieces have substantial passing evidence. The whole autonomous lead-to-paid-game-delivery system is not yet proven or launch-approved.",
     "module_count": 50,
     "status_counts": {
-      "Working": 34,
-      "Partial": 8,
+      "Working": 33,
+      "Partial": 9,
       "Off": 5,
       "Tested; live cycle unverified": 1,
       "Setup missing": 1,
       "Pending": 1
     },
     "scope": "Website/lead management and explicitly authorised client-facing portal verification. Isolated QA records used and removed; gameplay/Host source untouched; Stripe simulations only and outbound Off.",
-    "first_fix": "Review the passed fictional-case acceptance findings and separately scope any next real-contact beta. No new enrichment or sending approved; Ashley task remains open.",
+    "first_fix": "Source-only G1/bounce changes are recorded; live Website deployment and G1 application remain separate approvals. Enrichment/sending stay off.",
     "verification": "November 23 live provider reads are recorded with per-provider limits. Eleven diagnostic tests, types, deployed-source equality and unsigned rejection passed. No email, paid enrichment, prospect creation, Stripe call or Game/Host operation occurred. Earlier Website release and connected simulation/database proof retain their dated evidence. Follow-up: owner approved one exact internal QA email; the actual shared reserve/send/record helper sent it once, Resend reported delivered and one message/history receipt was saved. QA-script history/audit label errors were corrected without resending; full system_config hash stayed unchanged. Continued batch: live Apollo enrichment endpoint returned one match for the owner-approved address without saving a contact; configured Meta spend read returned no rows. GDELT still returned 429, Reddit gate blocked access, and exact Google Ads missing setting names were identified. Eighteen tests, types, deployed-source equality and unsigned rejection passed; full configuration hash remains unchanged. News follow-up: 45 tests and exact types passed; candidate/applied database rollback checks verified shared spacing, nonshortening cooldown and private permissions without control changes. Live 429 persisted a cooldown, the next diagnostic made no news request, and the authenticated disabled collector skipped. Both deployed source bundles match and reject unsigned calls. Existing security advisory findings are unchanged. Google Ads setup follow-up: 38 exact-release tests and type checks passed; retrieved reporting v21/diagnostic v7 match, and unsigned calls return 401. Live OAuth refresh passed but lacks Ads scope; required Ads settings remain absent. No Ads API mutation, credential change or operating-control change occurred. Owner completed reporting authorization. Existing Analytics/Search Console scopes were preserved. Fresh selected-account and USD checks passed; a real seven-day Google Ads snapshot saved with zero rows, alongside fresh error-free Analytics/Search Console/Meta snapshots. No ad mutation or operating-control change. Temporary authorization helper was removed and returns 404. Office follow-up: isolated Website release dpl_8vJMPrE765w1erw3qKNyoRVbCrz3 passed 673 tests/91 files, types, scoped lint and production build. Edge reporting v25 passed 17 tests/types and source equality. All 106 HTML routes (including one verified existing redirect), three metadata routes and three Office access boundaries passed. Signed-in Chrome shows Google Ads Read-only verified and advertising Locked. Full system_config hash, zero campaign mappings and zero write requests remain unchanged. Advertising safety follow-up: 60 tests/types, candidate/applied database rollback checks, deployed-source equality, live 401 rejection and authenticated Off behavior passed. Dedicated auth and inactive five-minute job prepared. No non-removed campaigns returned and no mapping/write request created; automatic live protection remains unverified. Scheduler-readiness follow-up: deployed Website release dpl_E7BdLuB4FW2k73yySER848wWhBJi now requires a recent successful scheduled run and matching completed safety-worker response both before confirmation and before activation. Inactive, mismatched, stale, failed, pending or invalid responses block activation; pausing has no new schedule requirement. A private service-only RPC exposes readiness without credentials. Candidate/applied database rollback checks and 683 Website tests/91 files, types, lint and production build passed. Live readiness correctly reports schedule_inactive; schedule/monitor stay Off, zero dispatches/mappings/write requests and unchanged operating-controls hash. Positive schedule/worker records were simulated and rolled back; automatic live protection is not certified. November 25 client recap: 44 tests, lint, boundary and local architecture checks plus production build passed; four client-only files committed/pushed. Fresh ordinary-client live recap proof remains outstanding. Live client recap release source/fingerprint/backend/retained-feature markers verified; ordinary-client authenticated journey remains unverified. November 25 attendee import: seven old-code failures reproduced; 61 client regression tests, boundary/local architecture checks and production build pass. Prospecting, Reddit, nurture, follow-ups, ads writes and safety monitor remain Off; no invitations or live attendees created. November 26: 79 client tests/11 files plus connected ordinary-client payment/recap/attendee rollback checks and live Chrome fixture verification passed. Found/fixed/published the client event-card recap route; live exact release verified. Cleanup confirmed zero remaining events, attendees, deals, proposals, simulated receipts and temporary auth identities. All disabled marketing controls remain Off. Subsequent November 26 ordinary-client test: received first confirmation and UI-requested login emails in owned alias, completed fresh client-role browser login/reload/logout/own recap/foreign denial, confirmed zero remaining test sessions/events and unchanged owner/host roles. M34 now Working within this tested scope. November 26 client approval and branding follow-up: fresh ordinary-client live change request, revised approval/lineup lock, colour/text save/reload and two real PNG logo uploads/replacement passed. Failed-load retry and upload/save overlap fixed in four client-only files. 196 client tests/43 files, boundary, scoped lint and committed build passed. 32 unrelated baseline test failures reproduced on untouched main; a subsequent concurrent main repair passed all 37 affected tests. Verified newer live source/fingerprint preserves our exact client files, backend and retained features. Restored QA branding and organizer role; signed out/zero sessions; owner-approved fixture disposal is complete with zero remaining QA event/proposal/logo rows. No Stripe call, schema, gameplay/Host or operating-control change. November 26 client attendee communications reassessed. Fixed false cancellation success when the sender already claimed a message: cancellation now requires a returned row, reports refusal and refreshes history on a lost race. Locked the full draft during send/schedule and preserved it after failure. Four new regressions failed before repair; 203 client tests across 44 files, eight provider/delivery tests and seven combined retrieved-worker simulations pass. Connected rollback checks passed invitation/reminder scheduling, saved UTC dates, normal/repeated/claimed cancellation, content/receipt forgery rejection, recipient/viewer/foreign boundaries and closed-event rejection. Live ordinary-client portal saved a 2 PM New York reminder as 19:00 UTC, cancelled it, and correctly refused a stale cancellation after a simulated claim, without sending email. Client-only commit 47e6859e2 is live with matching source/fingerprint/backend/retained features. Found the separate attendee email cron active; disabled job 16 and left it Off. Other marketing controls and full system_config hash are unchanged. No worker/schema/gameplay/Host change or Stripe call during the repair; sending automation remained Off. All QA event/attendee/messages/auto-created snapshot removed; signed out with zero sessions. Owner-approved follow-up now closes fresh delivery: sent exactly one invitation and one reminder through the real attendee endpoint as the ordinary client to accendollc+eddy-client-1126@gmail.com. Both saved provider acceptance receipts and both arrived in Gmail INBOX; verified subject/recipient, 2 PM New York time, player link/code, QA/no-payment/no-follow-up wording and no host access. Full test event/attendee/communications/auto-created snapshot removed; zero test sessions remain. M39 is Working within these controlled checks. Scheduled automatic dispatch stays Off and was tested in simulation, not enabled or executed live. November 26 client feedback: Working within tested client-feedback scope. Live ordinary-client submission/duplicate prevention, 4/5 average, 50% recommendation, genuine 0%, missing metrics, three-response privacy and tenant boundaries passed. Four client-only files published in 375c7db12; live SHA/fingerprint/backend/retained features match the tested build. Failed-load alert and Retry recovery passed live using temporary QA-only access denial and restoration; corrected empty-answer wording verified. 211 tests/45 files, lint, boundary and build passed. Approved two QA events/six feedback rows/private receipt removed; zero sessions/queued emails/rebooking records. Stripe simulated; outbound Off; gameplay/Host untouched. November 26 repeat booking and loyalty: Working within tested client repeat-booking/loyalty scope. Approved 13-file client-only commit 28ec9aeb6 is published; live SHA/fingerprint/backend/features match the tested build. Ordinary-client live package save/reuse retained 24 participants and format notes; date changes cleared stale time; failed-save review was preserved and retry saved exactly one unconverted request; reopening reset to step one. Draft copy saved 2 PM New York as 19:00 UTC with fresh codes, 24 expected attendees and no host/players/attendees/feedback. Loyalty showed milestone 1 and 33% progress; dated draft did not count as confirmed. Recommendations loaded and seeded a fresh request. 215 tests/46 files, connected rollback access checks, lint/boundary/build pass. All QA events/package/request removed, zero sessions, controls unchanged. Recognition only; no discounts, reserved inventory, real Stripe or gameplay/Host certification. November 26 client event-day follow-up: Partial: client-side event-day handoff repaired and tested locally; four-file commit 5f60d0f70 is not published. Five old-code failures and one unhandled clipboard error reproduced; 220 client tests/46 files, zero-error/warning scoped lint and data-access boundary pass. Synthetic browser preview verified draft exclusion, open-event priority, scheduled waiting message, missing-code help, safe player-code URL, clipboard failure recovery and return to full portal. No link was followed into gameplay; no Host page, player admission or real event execution occurred. Live display/link verification awaits release approval. No remote test data/session, email or Stripe call; outbound controls unchanged and Off. Full event delivery remains outside the client-only boundary. November 26 simulated sale handoff: Working within simulated sale-to-client/request/draft-event linkage and live ordinary-client portal scope. Approved two-function commercial migration 20261127035533 applied; exact installed bodies, signatures, ownership/security/grants verified. All 15 applied checks pass attribution, single ledger/client/handoff/revenue, test-mode production rejection, preferred dates/timezone, safe same-event retry, stale/foreign/conflicting-link and client authorization boundaries. Fresh ordinary-client portal showed Dec 17, 2030 at 14:00 America/New_York as unconfirmed, simulated $500 deposit/$1000 quote/$500 balance with no repeat deposit, then one correctly linked unstaffed draft. Live same-event retry returned the identical receipt. Receipt stayed non-live/skipped; only explicit simulated ledger/test-seam data persisted briefly. All QA commercial/client/company/prospect/event/auth records and sessions removed; immutable audit receipts retained. No email/Stripe provider/gameplay/Host operation or source change; operating controls unchanged and Off. Real Stripe and player/game delivery retain separate M32/M40 limits. November 26 expanded client planning: seven old-code client failures reproduced; 226 client tests/45 files plus 16 connected rollback candidate checks and four rollback checks passed. Nine-file client commit and scoped booking-change migration remain unpublished. M35 is Partial pending publication and live ordinary-client verification; previous event/payment reading proof is retained. November 27: approved nine-file client commit 21c72c373 and guarded migration 20261127052900 are applied/live. All 15 applied core and 12 installed-contract checks pass. Ordinary client browser verified planning dates/states, cancellation/reschedule submission, duplicate refusal/draft retention, admin approval result and cancelled history. Generic technical duplicate-error wording remains. Signed out/zero sessions; QA disposal awaits fresh connector confirmation. November 27 owner-approved QA disposal completed: all three planning events, two event requests, two booking changes and one snapshot removed. Final database counts and sessions zero; retained QA client/contact roles unchanged, full config hash unchanged and attendee sender Off. November 27 duplicate-request wording follow-up: seven old-code failures reproduced; 16 focused tests and 231 client tests/45 files pass. Three client-only files prepared in 12a0eeb55, with no backend change, data creation, sending or payment call. Publication/live wording verification remains pending. November 27 approved duplicate-message release: 12a0eeb55 published with matching live SHA/fingerprint/backend/features. Ordinary-client real endpoint tests passed exact cancellation/reschedule messages and form retention; database kept only the original two pending requests and unchanged event. Test event/two changes/snapshot removed, signed out/zero sessions and full config unchanged; M35 now Working within its recorded client-only scope. November 27 account authority repair: owner approved database only. Migration 20261127145745 applied; 12 connected access checks and 10 exact-source/security/trigger checks pass. Valid own/client-admin/staff writes preserved; protected identity/tenant/plan fields blocked; QA data/roles restored, zero sessions and controls unchanged. Four client settings files remain unpublished, with 26 affected tests and exact committed build passing; full run had a timing failure. November 27 M34 publication follow-up: unchanged approved four-file patch rebased onto current main, all 240 client tests/46 files and exact build pass, published in e18cd47dd with matching manifest. Live ordinary-client profile and client-admin organization validation/save/reload passed; all QA details/roles restored, signed out/zero sessions, full config unchanged and attendee sender Off. No email, Stripe, gameplay or Host operation. November 27 Gmail follow-up: five old-code regression failures reproduced; 40 tests/types and rollback-only reply/opt-out controls pass. Only Gmail ingestion worker deployed with exact source equality. Authenticated manual and next scheduled polls passed; phantom mailbox archived/removed, recovered OAuth incident and owner task closed with audit. Zero open incidents, health clear and operating hash unchanged; no emails, Stripe calls or game/Host work. November 27 contact capture follow-up: 45 worker/diagnostic tests, 39 exact-deployed-core tests, types, original recovery rollback, exact worker-snapshot replay, committed independent readback and actual claim/queue rollback tests passed. One synthetic company/contact was saved once and removed with its campaign/candidate/requests/attempts/runs/tasks; immutable audit retained. Both signed live workers skip while Off; controls unchanged, no provider/paid/email/Stripe calls. No production application defect or code change was found; M07/M08 now Tested with live cycle unverified. November 27 news/warm follow-up: four old collector failures reproduced and fixed (whole-company headline matching, confirmed checkpoint saving and failed audit reasons). One collector deployed; all six bundle files match tested release. Thirty-eight collector/provider/event tests, sixteen warm actions, types, pacing/Off guards, actual QA warm queue rollback and committed synthetic news readback/cleanup pass. No feed request or sending; research/warm/outbound Off, operating hash unchanged. Live GDELT and enabled CRM cycles remain unverified. November 27 brand/organic follow-up: four Website production files published; 701 tests, exact types/build pass. Two social drafts and one organic review draft independently read back and removed. All controls unchanged. Real brand/account setup and public publishing remain unverified; Chrome visual attachment failed. November 27 reporting/advertising follow-up: 719 Website and 43 worker tests, exact types/lint/builds pass. Missing private read-only reporting schedule restored; Google/Analytics/Meta real reads saved today; Search Console retained. Google activation preflight/receipts/recovery repaired in simulations. Meta activation blocked. Full system_config hash unchanged, zero real ad writes; QA receipts rolled back. First automatic reporting cron cycle remains unobserved. November 27 Meta safety follow-up: 768 Website and 54 worker tests, exact types/lint/build pass. One shared helper verifies ownership, existing single-ad-set budget, currency/timezone/native stop, exact spending and confirmed campaign status. Signed action/failure recovery and clear unknown-outcome messages pass. Live worker remains disabled; source equality and unsigned rejection pass. No configuration/credentials/schema or real ad record changed; no Meta request, Stripe, outbound or Game/Host operation. November 27 combined Website/client journey: 781 exact-release Website tests, types/lint/builds passed; eight initial regression failures repaired in two published Website files. Connected routes use fake providers; 21 real database rollback checks pass. Ordinary client browser saved attendee/feedback, showed correct timezone/missing metrics and 4/5/50% feedback, then logged out. All QA removed. One initial dynamic recap-module failure needed reload; M41 now Partial rather than certifying reliable loading. No payment/provider message/game/Host execution. Client recap follow-up: approved six-file fix and client-only phone layout correction published; 247 tests, production build, real client downloads, failed-module/reload, results retry, phone layout and logout pass. One QA event removed and zero QA sessions remain; M41 restored to Working in tested client portal scope. Older recap links follow-up: prepared five-file client entry/guard repair; 266 client tests, 31 focused tests, local browser checks, lint/boundary/docs/build pass. Current portal release remains live; older-link extension is unpublished pending approval. No game/Host, schema, operating-control, provider-send or Stripe change. Older-client-link fix now published/live verified: real sign-in callback to the specific recap, recognized older-link forms, failed-module/Reload, expired/missing IDs, loaded phone recap and logout pass. One QA event removed; sessions zero; config hash unchanged. No email sent, Stripe called or game/Host operation. M41 restored to Working in tested scope. Unmarked signed-out recap follow-up: two-file entry-choice repair prepared; four original regressions reproduced, 273 client tests/25 focused checks and local browser/keyboard/5.38:1 contrast/phone recovery checks pass. Local build/lint/boundary/docs pass. Not published/live tested; existing server attendee identities remain unchanged. No provider writes, messages, real Stripe or game/Host operation. Unmarked recap entry now published/live verified: browser-only signed-out guest choice precedes shared module/private recap reads; keyboard/contrast/phone, exact no-email provider return, authorized recap/reload and logout pass. 273 client tests; one labelled QA event removed, sessions zero and off-control hash unchanged. Existing attendee sessions retained; no actual attendee game, Host, payment or email send executed.",
     "limitations": "Working means the recorded scope passed, not full autonomous acquisition, real payment or gameplay certification. Fresh ordinary-client browser sign-in, own recap access and foreign-client denial now supplement the earlier owner-browser fixture checks and ordinary-client database tests. Client approval, branding and feedback now have their recorded client-only verification; repeat booking now also has published ordinary-client browser verification; real Stripe and gameplay/Host retain separate limits. All disabled acquisition and marketing controls remain Off. November 27 expanded client-profile checks found role/client relinking and plan-field authority gaps; The guards are now applied and verified; M34 settings UI is now published and verified live; network/error/retry edges retain automated test proof, with no live outage induced. Earlier normal-session tenant denials do not cover these direct profile mutations.",
     "off_module_review": "Eight disabled acquisition/email/warm modules now have connected simulation and backend replay evidence. The journey found and repaired drafting-worker failure/zero-limit checks. Operating states stay Off. Advertising remains a separate setup/provider requirement, and no simulation is a live acquisition certificate.",
@@ -79,7 +79,7 @@
     {
       "id": "M04",
       "name": "Inquiry capture and notifications",
-      "plain_english": "Saves a visitor\u2019s enquiry, checks the information, sends the initial response, and alerts the business.",
+      "plain_english": "Saves a visitor’s enquiry, checks the information, sends the initial response, and alerts the business.",
       "status": "Working",
       "current_findings": "Protected Website intake (PR19), five marketing/referral forms (PR37) and public-write restriction20261129232149 are live. Corrected app CI passes13,732 tests/1,046 files and all isolated release suites. After restriction, the separately approved browser enquiry saved exactly once with December17,2030,24 attendees and America/New_York timezone, linked to the owned QA prospect and one review task. Both notices correctly test-suppressed with0 attempts; no booking/payment/conversion. New records removed and previous QA contact details restored; direct-write denial and controls unchanged. Native-keyboard date persistence closes the earlier browser-fill test gap. Fresh real inbox delivery remains outside this QA-suppressed check. December13 Website review release adds central249USD/60min/up-to15-player offer and protected enquiry,59-entry catalogue with category/alias search and hosted-only display; legacy Zoom In URL preserved.1141 tests/types/build pass; no actual email/payment/game operation. Broader module limits retained.",
       "readiness_class": "Working in tested scope",
@@ -252,7 +252,7 @@
       "current_findings": "Confirmed and fixed: direct warm recording accepted suppressed/opted-out contacts. Source-guarded migration20261130200843 is applied; signatures/grants and queue function unchanged. Twenty-two installed connected assertions pass, including stale-status opt-outs, only one eligible closed-lost review, zero duplicate on retry, recent/blocked exclusion and manual replay. Website copy/error checks pass. All fixtures rolled back and warm/sending remain Off.",
       "operating_state": "Warm intake/reactivation OFF",
       "readiness": "QA company/event/warm workflow passes; enabled live provider/CRM cycle unverified.",
-      "next_action": "Keep warm automation and sending Off. Use this release\u2019s explicit blocked-contact message; any enabled live CRM review cycle or external job-change feed needs separate scope.",
+      "next_action": "Keep warm automation and sending Off. Use this release’s explicit blocked-contact message; any enabled live CRM review cycle or external job-change feed needs separate scope.",
       "readiness_review_date": "2026-11-27",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
@@ -401,7 +401,7 @@
     {
       "id": "M21",
       "name": "Customer records and sales pipeline",
-      "plain_english": "Keeps prospects, companies and deals together and tracks each sale\u2019s stage.",
+      "plain_english": "Keeps prospects, companies and deals together and tracks each sale’s stage.",
       "status": "Working",
       "current_findings": "Connected QA inquiry/prospect/deal/proposal/payment/client links, replay protection and payer attribution passed the real rollback journey. Remaining limit: No live autonomous cold acquisition or external message cycle.",
       "readiness_class": "Working in tested scope",
@@ -514,13 +514,13 @@
       "id": "M27",
       "name": "Opt-outs and email delivery protection",
       "plain_english": "Stops unwanted marketing and records bounces, complaints and delivery problems.",
-      "status": "Working",
-      "current_findings": "Opt-out suppression, reply stops and delivery-evidence checks passed; legacy bypass was repaired. Remaining limit: No fresh bulk/cold delivery test was performed.",
+      "status": "Partial",
+      "current_findings": "Opt-out suppression, reply stops and delivery-evidence checks passed; legacy bypass was repaired. Remaining limit: No fresh bulk/cold delivery test was performed. Latest local repair: reproduced receipt-saved/suppression-failed duplicate acknowledgement and fixed exact-source replay/error checks/terminal status ordering.13 focused tests and1686 Website tests/types/lint/build pass locally. Not published; isolated SQL verification blocked by stopped Docker. Original bounce-recovery finding remains OPEN. Isolated verification resumed after Docker recovery:8 groups PASS, no code change, cleanup verified. This supersedes the stopped-Docker blocker only; production finding and wider recovery/dispatch limits remain OPEN. Focused follow-up: unchanged route/helper through real Next, Supabase SDK and PostgREST14.1/private PG17 passed12 groups in14.848seconds (initial10-case pass also retained); fresh GitHub main patch/dependencies match. No runtime change or production publication; broader recovery/dispatch finding remains OPEN.",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
       "readiness_class": "Working in tested scope",
       "operating_state": "Protection logic available",
-      "next_action": "Keep these gates mandatory on every marketing send path.",
+      "next_action": "Source-only G1/bounce release; no Website deployment or database application is authorized. Complete remaining nurturing safety gaps before any sending.",
       "assessment_as_of": "2026-11-27",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json"
     },
@@ -573,7 +573,7 @@
     {
       "id": "M31",
       "name": "Quotes and proposals",
-      "plain_english": "Builds the customer\u2019s offer with the event, price and payment request.",
+      "plain_english": "Builds the customer’s offer with the event, price and payment request.",
       "status": "Working",
       "current_findings": "Published capacity-read fail-closed checks, valid future expiry and acknowledged proposal/payment-request saves. Connected approval/send/receipt path used fake delivery and stable linked IDs. Remaining limit: No fresh real owner-browser proposal approval/send; no actual message delivered.",
       "readiness_class": "Working in tested scope",
@@ -681,7 +681,7 @@
     {
       "id": "M37",
       "name": "Client branding",
-      "plain_english": "Stores the client\u2019s event branding, such as their logo and colours.",
+      "plain_english": "Stores the client’s event branding, such as their logo and colours.",
       "status": "Working",
       "current_findings": "Colors/text and real logo upload/replacement/save/reload passed; new guards preserve permitted edits. Remaining limit: Applying branding inside an actual game remains unverified.",
       "readiness": "Working for preparing, uploading, replacing, saving and previewing client branding; game activation stays off",
@@ -733,7 +733,7 @@
     {
       "id": "M40",
       "name": "Joining the event and game handoff",
-      "plain_english": "Checks the attendee\u2019s entry details and takes them into the correct event or game.",
+      "plain_english": "Checks the attendee’s entry details and takes them into the correct event or game.",
       "status": "Partial",
       "current_findings": "Waiting/open-event display, safe player URL, copy link and portal return passed live. Remaining limit: No actual player joined, host opened a game or game ran under these checks.",
       "readiness": "Client-page selection/display/link/copy/return verified live; actual player admission/game delivery excluded",
@@ -798,7 +798,7 @@
     {
       "id": "M44",
       "name": "Owner dashboards and daily summaries",
-      "plain_english": "Shows the business\u2019s current position, recent activity and daily sales briefing.",
+      "plain_english": "Shows the business’s current position, recent activity and daily sales briefing.",
       "status": "Working",
       "current_findings": "December 11 PR #38 installed/published and live verified: separate Research reviews, required owner confirmation, QA completion/removal, one owner audit, zero messages/outreach drafts. Ashley contact/task and full configuration hashes unchanged. QA contact/task/audit removed; append-only classifications retained as QA. Anonymous/client DB execution denied; service-only invoker body matches source. 1,051 Website tests, 29 rollback checks, types, lint, builds and required PR/main jobs pass. Prior production reporting/delivery retain scoped proof. Chat-only draft grounding remains a separate beta gap.",
       "readiness_class": "Working in tested scope",
@@ -2118,7 +2118,7 @@
       "Chrome: management page reused existing availability access without another challenge",
       "Chrome automation became unresponsive before replacement selection completed; no duplicate booking submitted",
       "In-app browser: reopened the same management link, verified its separate browser session normally, selected the new time and submitted rescheduling",
-      "In-app browser: opened replacement management link, used normal cancellation verification, and observed You\u2019re canceled"
+      "In-app browser: opened replacement management link, used normal cancellation verification, and observed You’re canceled"
     ],
     "preparation_cleanup": "Observed automatically during the real reschedule/cancel requests. No task repair, status replay or manual completion was required.",
     "classification_counts": {
@@ -2631,7 +2631,7 @@
       "name": "Payments, refunds and payment status",
       "status": "Partly works; sandbox pending",
       "what_worked_in_tests": "Signed-event code tests, unsigned live webhook rejection and real database payment/refund/retry regressions passed.",
-      "broken_or_unproven": "A real Stripe sandbox checkout remains deferred under the user\u2019s earlier instruction. Database simulations are not that test.",
+      "broken_or_unproven": "A real Stripe sandbox checkout remains deferred under the user’s earlier instruction. Database simulations are not that test.",
       "next_step": "After email/cancellation repairs, complete the sandbox journey when credentials are refreshed and the user resumes it.",
       "evidence": [
         "website",
@@ -2696,7 +2696,7 @@
       "name": "Client branding",
       "status": "Partly works",
       "what_worked_in_tests": "Branding form tests passed.",
-      "broken_or_unproven": "Actual logo upload, replacement and another client\u2019s denial were not tested live.",
+      "broken_or_unproven": "Actual logo upload, replacement and another client’s denial were not tested live.",
       "next_step": "Test a temporary client logo and cross-client access, then remove the fixture.",
       "evidence": [
         "client"
@@ -2733,7 +2733,7 @@
       "name": "Joining the event and game handoff",
       "status": "Partly works",
       "what_worked_in_tests": "Joining, identity and destination tests passed; no host surface was opened or changed.",
-      "broken_or_unproven": "A live attendee joining an active event was not exercised. Game engine behaviour is outside this assessment\u2019s change scope.",
+      "broken_or_unproven": "A live attendee joining an active event was not exercised. Game engine behaviour is outside this assessment’s change scope.",
       "next_step": "Verify one controlled attendee from invitation to the correct game entry.",
       "evidence": [
         "client"
@@ -2866,7 +2866,7 @@
       "name": "Hosting and service connections",
       "status": "Partly works",
       "what_worked_in_tests": "The public site is live; lint, JavaScript types and Edge types passed; the local production build passed with webpack.",
-      "broken_or_unproven": "Default Turbopack build hit this environment\u2019s port restriction. npm audit reports 34 high, 11 moderate and one low finding. Not every provider connection was exercised.",
+      "broken_or_unproven": "Default Turbopack build hit this environment’s port restriction. npm audit reports 34 high, 11 moderate and one low finding. Not every provider connection was exercised.",
       "next_step": "Triage dependency findings and validate the deployment build environment before a release. No deployment was performed.",
       "evidence": [
         "quality",
@@ -2893,7 +2893,7 @@
           "name": "desktop renders /pricing",
           "passed": true,
           "details": {
-            "title": "Pricing \u2014 Virtual Team Building Plans for Every Team | Teamtastic",
+            "title": "Pricing — Virtual Team Building Plans for Every Team | Teamtastic",
             "screen": 1440,
             "doc": 1440
           }
@@ -2971,7 +2971,7 @@
           "name": "mobile renders /pricing",
           "passed": true,
           "details": {
-            "title": "Pricing \u2014 Virtual Team Building Plans for Every Team | Teamtastic",
+            "title": "Pricing — Virtual Team Building Plans for Every Team | Teamtastic",
             "screen": 390,
             "doc": 390
           }
@@ -3481,7 +3481,7 @@
       {
         "id": "M04",
         "name": "Inquiry capture and notifications",
-        "plain_english": "Saves a visitor\u2019s enquiry, checks the information, sends the initial response, and alerts the business.",
+        "plain_english": "Saves a visitor’s enquiry, checks the information, sends the initial response, and alerts the business.",
         "status": "Working",
         "current_findings": "Actual inquiry route mapping/deduplication passed in connected simulation. Real rollback inquiry-to-CRM/outbox path retained QA isolation; preferences flowed to client request. Remaining limit: No new live public submission or notification delivery; external sending remained off.",
         "readiness_class": "Working in tested scope",
@@ -3728,7 +3728,7 @@
       {
         "id": "M21",
         "name": "Customer records and sales pipeline",
-        "plain_english": "Keeps prospects, companies and deals together and tracks each sale\u2019s stage.",
+        "plain_english": "Keeps prospects, companies and deals together and tracks each sale’s stage.",
         "status": "Working",
         "current_findings": "Connected QA inquiry/prospect/deal/proposal/payment/client links, replay protection and payer attribution passed the real rollback journey. Remaining limit: No live autonomous cold acquisition or external message cycle.",
         "readiness_class": "Working in tested scope",
@@ -3874,7 +3874,7 @@
       {
         "id": "M31",
         "name": "Quotes and proposals",
-        "plain_english": "Builds the customer\u2019s offer with the event, price and payment request.",
+        "plain_english": "Builds the customer’s offer with the event, price and payment request.",
         "status": "Working",
         "current_findings": "Published capacity-read fail-closed checks, valid future expiry and acknowledged proposal/payment-request saves. Connected approval/send/receipt path used fake delivery and stable linked IDs. Remaining limit: No fresh real owner-browser proposal approval/send; no actual message delivered.",
         "readiness_class": "Working in tested scope",
@@ -3969,7 +3969,7 @@
       {
         "id": "M37",
         "name": "Client branding",
-        "plain_english": "Stores the client\u2019s event branding, such as their logo and colours.",
+        "plain_english": "Stores the client’s event branding, such as their logo and colours.",
         "status": "Working",
         "current_findings": "Colors/text and real logo upload/replacement/save/reload passed; new guards preserve permitted edits. Remaining limit: Applying branding inside an actual game remains unverified.",
         "readiness": "Working for preparing, uploading, replacing, saving and previewing client branding; game activation stays off",
@@ -4016,7 +4016,7 @@
       {
         "id": "M40",
         "name": "Joining the event and game handoff",
-        "plain_english": "Checks the attendee\u2019s entry details and takes them into the correct event or game.",
+        "plain_english": "Checks the attendee’s entry details and takes them into the correct event or game.",
         "status": "Partial",
         "current_findings": "Waiting/open-event display, safe player URL, copy link and portal return passed live. Remaining limit: No actual player joined, host opened a game or game ran under these checks.",
         "readiness": "Client-page selection/display/link/copy/return verified live; actual player admission/game delivery excluded",
@@ -4075,7 +4075,7 @@
       {
         "id": "M44",
         "name": "Owner dashboards and daily summaries",
-        "plain_english": "Shows the business\u2019s current position, recent activity and daily sales briefing.",
+        "plain_english": "Shows the business’s current position, recent activity and daily sales briefing.",
         "status": "Working",
         "current_findings": "Office/daily-report evidence retained. Marketing context now uses fresh successful account-bound reporting; stale/error Analytics/Meta cannot appear connected. Remaining limit: Daily email inbox arrival and owner browser reporting display were not freshly checked in this follow-up.",
         "readiness_class": "Working in tested scope",
@@ -4207,7 +4207,7 @@
       "20261122193840_restore_website_review_worker_permissions"
     ],
     "verification": "Current deployed Website candidate: 523 tests / 78 files, type checking, scoped lint and production build passed. 107 local worker tests and 11 isolated tests of the retrieved deployed helper passed; four live invalid-key requests rejected. Ten earlier connected rollback regressions plus two new audience/review regressions passed.",
-    "limits": "Stripe checkout remains simulated, outbound stays off, M34\u2013M43 were not reassessed and provider/sign-off proofs remain incomplete. An earlier broad workspace run had 529 passing assertions plus three runner errors; it was not a clean pass. The isolated release passed completely with the installed Node 22 LTS thread runner, without excluding tests.",
+    "limits": "Stripe checkout remains simulated, outbound stays off, M34–M43 were not reassessed and provider/sign-off proofs remain incomplete. An earlier broad workspace run had 529 passing assertions plus three runner errors; it was not a clean pass. The isolated release passed completely with the installed Node 22 LTS thread runner, without excluding tests.",
     "evidence_directory": "docs/tracking/evidence/2026-11-22-partial-module-repairs"
   },
   "remaining_partial_repairs_2026_11_22": {
@@ -4278,7 +4278,7 @@
       "M49",
       "M50"
     ],
-    "limits": "Working means the stated Website behavior and calculations passed their tests. Provider interactions are simulated unless a specific live record/check is identified. Stripe remains simulation-only; the Game App/Host dashboard and M34\u2013M43 were not tested or changed; outbound stays off. Real business ROI is unknown without real recorded costs/results.",
+    "limits": "Working means the stated Website behavior and calculations passed their tests. Provider interactions are simulated unless a specific live record/check is identified. Stripe remains simulation-only; the Game App/Host dashboard and M34–M43 were not tested or changed; outbound stays off. Real business ROI is unknown without real recorded costs/results.",
     "pre_release_correction": "Type checking caught use of catch on a Supabase thenable. Corrected using Promise.resolve; added a real-interface regression. The corrected candidate passed the final 548-test suite and type check before promotion.",
     "evidence_directory": "docs/tracking/evidence/2026-11-22-remaining-partials",
     "owner_session_check": {
@@ -4308,7 +4308,7 @@
       "owner_confirmation": "Owner subsequently found the 7:30 a.m. email titled Teamtastic action queue after clarifying that it was the earlier report.",
       "report_recipient": "info@teamtastic.events",
       "sender": "hello@notifications.teamtastic.events",
-      "subject": "Teamtastic action queue \u2014 2026-11-22",
+      "subject": "Teamtastic action queue — 2026-11-22",
       "provider_message_id": "01a2033c-2d37-7969-bded-2477d170d375",
       "signed_provider_event": "email.delivered",
       "event_at_utc": "2026-11-22T12:30:08.717Z",
@@ -5662,9 +5662,9 @@
       "currency": "usd",
       "second_deposit_offered": false,
       "draft_event_visible": true,
-      "draft_label": "Draft \u2014 not confirmed",
+      "draft_label": "Draft — not confirmed",
       "draft_start": "2030-12-17T19:00:00Z",
-      "draft_display": "December 17, 2030 at 2:00 PM \u00b7 America/New_York",
+      "draft_display": "December 17, 2030 at 2:00 PM · America/New_York",
       "expected_attendees": 24,
       "same_event_retry_same_receipt": true,
       "deal_conversion_handoff_event_links_match": true,
@@ -6446,7 +6446,7 @@
       {
         "id": "M04",
         "name": "Inquiry capture and notifications",
-        "plain_english": "Saves a visitor\u2019s enquiry, checks the information, sends the initial response, and alerts the business.",
+        "plain_english": "Saves a visitor’s enquiry, checks the information, sends the initial response, and alerts the business.",
         "status": "Working",
         "current_findings": "Controlled enquiry receipts were proven earlier; current save, deduplication, CRM and notification tests pass."
       },
@@ -6565,7 +6565,7 @@
         "name": "Search visibility and page checks",
         "plain_english": "Checks search performance and landing pages to find opportunities and broken conversion steps.",
         "status": "Working",
-        "current_findings": "Today\u2019s successful Search Console import covers six pages for the correct property. Import/access/date tests pass; invalid, missing and future snapshot timestamps now show stale. Search results are Google\u2019s observed data, not a promise of ranking gains."
+        "current_findings": "Today’s successful Search Console import covers six pages for the correct property. Import/access/date tests pass; invalid, missing and future snapshot timestamps now show stale. Search results are Google’s observed data, not a promise of ranking gains."
       },
       {
         "id": "M16",
@@ -6610,7 +6610,7 @@
       {
         "id": "M21",
         "name": "Customer records and sales pipeline",
-        "plain_english": "Keeps prospects, companies and deals together and tracks each sale\u2019s stage.",
+        "plain_english": "Keeps prospects, companies and deals together and tracks each sale’s stage.",
         "status": "Working",
         "current_findings": "Enquiries, bookings and deal records pass connected tests. The deployed Website now blocks new cold drafts for people who replied or were already contacted; no email was sent."
       },
@@ -6710,7 +6710,7 @@
       {
         "id": "M31",
         "name": "Quotes and proposals",
-        "plain_english": "Builds the customer\u2019s offer with the event, price and payment request.",
+        "plain_english": "Builds the customer’s offer with the event, price and payment request.",
         "status": "Working",
         "current_findings": "Website proposal preparation, approval, delivery and recovery pass within the tested scope. Fixed provider-receipt/content binding, a repair-task insert incompatible with the partial unique index, and matching-task cleanup after recovery. The actual Website server action sent one approved nonpayable QA proposal; Gmail and delivered history confirm receipt, and repeating the action was blocked. The live proposal run used the existing management connection through a narrow SQL adapter and an injected owner action context; a fresh browser proposal click was not tested. Connected recovery/receipt/replay tests and proposal/payment-contract simulations pass. No payable link or Stripe provider call; sender restored off."
       },
@@ -6771,7 +6771,7 @@
       {
         "id": "M37",
         "name": "Client branding",
-        "plain_english": "Stores the client\u2019s event branding, such as their logo and colours.",
+        "plain_english": "Stores the client’s event branding, such as their logo and colours.",
         "status": "Working",
         "current_findings": "November 26 ordinary-client profile temporarily held client_admin only on its own QA tenant. Live portal colours, welcome/footer text and a real 68-byte PNG logo saved; replacement created a new UUID asset and persisted after reload. Both previews loaded the image. Connected rollback checks passed own admin saves, viewer/foreign-row update denial, own storage-folder INSERT and viewer/foreign-folder INSERT denial. Fixed Save/edit overlap during upload/save, including failure unlock, with focused regression tests. All 196 client tests across 43 files pass; client-only fix 55328e80b is retained unchanged in verified live descendant b3f24c9af. Branding activation remained false; no live game/Host branding application is claimed. Restored empty QA branding, null logo, organizer role and signed out; both public QA logo assets removed through Storage after owner-approved cleanup. No storage permission/schema or gameplay change.",
         "readiness": "Working for preparing, uploading, replacing, saving and previewing client branding; game activation stays off",
@@ -6804,7 +6804,7 @@
       {
         "id": "M40",
         "name": "Joining the event and game handoff",
-        "plain_english": "Checks the attendee\u2019s entry details and takes them into the correct event or game.",
+        "plain_english": "Checks the attendee’s entry details and takes them into the correct event or game.",
         "status": "Partial",
         "current_findings": "Partial overall; client-side event-day display and link preparation are published and verified live. Approved four-file commit 5f60d0f70 matches the tested live SHA/fingerprint/backend/features. Ordinary-client tests passed draft exclusion, scheduled waiting/no join action, open-event priority, missing-code help, correct player-only URLs, successful link copying, payment content and return to full portal. 220 tests/46 files, zero-warning/error scoped lint, boundary and build pass; clipboard denial/invalid data also passed regression and synthetic preview tests. Three synthetic live QA records and one snapshot removed; zero sessions/queued emails. No join URL was followed, player admitted, host assigned/opened or game executed. Actual admission/game delivery remains unverified outside scope. Stripe simulated, outbound Off and full configuration unchanged.",
         "readiness": "Client-page selection/display/link/copy/return verified live; actual player admission/game delivery excluded",
@@ -6840,7 +6840,7 @@
       {
         "id": "M44",
         "name": "Owner dashboards and daily summaries",
-        "plain_english": "Shows the business\u2019s current position, recent activity and daily sales briefing.",
+        "plain_english": "Shows the business’s current position, recent activity and daily sales briefing.",
         "status": "Working",
         "current_findings": "Working for the tested Website Office dashboards and summaries. The owner confirmed Dashboard and My work load, then confirmed Lead-source ROI and Activity also load using the supplied private-page links. This completes the previously blocked signed-in check; the confirmation is owner-observed, not an automated browser pass. The published failure-isolation, customer lookup, audio-link and cost-history repairs retain passing coverage; 37 owner-panel tests now pass. Earlier briefing/report receipt and date checks remain valid. Google Ads Office card now uses account-matched fresh report evidence and passed live signed-in Chrome verification: Read-only verified with advertising Locked."
       },
@@ -11000,7 +11000,7 @@
       "post_merge_checks": "passed after retry of rate-limited setup job"
     },
     "live_browser": {
-      "corporate_awareness": "Clicked Preview drafts; three distinct approved openings displayed, all labelled Draft \u2014 human approval required.",
+      "corporate_awareness": "Clicked Preview drafts; three distinct approved openings displayed, all labelled Draft — human approval required.",
       "remote_awareness": "Remote-team hook selected with explicit audience/objective/channel reason.",
       "consideration": "Customization wording retained Available customization options will be outlined in your event quote.",
       "central_management": "Matching tags editable; new/edited wording defaults review-only; no live edit performed.",
@@ -12623,7 +12623,7 @@
   "campaign_budget_attribution_review_2026_12_17": {
     "evidence": "docs/tracking/evidence/2026-12-17-campaign-budget-attribution-review/README.md",
     "scope": "read-only",
-    "confirmed_issue": "ROI-LANDING-ALL \u2014 OPEN",
+    "confirmed_issue": "ROI-LANDING-ALL — OPEN",
     "shared_budget_ui": "empty, not individual-budget inventory",
     "actual_positive_attribution": "unverified",
     "publication": "local only",
@@ -12643,7 +12643,7 @@
     "result": "Published, live invalid-page rejection PASS",
     "source_pr": 71,
     "deployment": "dpl_3eXSnakw6UtwA4AysvpcnTYQ52Vz",
-    "historical_query_page_issue": "OPEN \u2014 three keys/eleven inquiries",
+    "historical_query_page_issue": "OPEN — three keys/eleven inquiries",
     "gmail_incident_task_controls": "unchanged"
   },
   "historical_query_matching_fix_2026_12_17": {
@@ -12749,5 +12749,562 @@
     "guard_crons": "unchanged",
     "seven_deferrals_five_findings": "OPEN",
     "evidence": "docs/tracking/evidence/2026-12-17-conversation-aware-beta-acceptance/README.md"
+  },
+  "i3_additional_permission_concern_G1": {
+    "id": "G1",
+    "classification": "DIRECT AND EFFECTIVE AUTHENTICATED TRUNCATE REMOVED; application exploitability was not tested",
+    "object": "public.leads",
+    "grantee": "authenticated",
+    "privileges": [
+      "DELETE",
+      "INSERT",
+      "MAINTAIN",
+      "REFERENCES",
+      "SELECT",
+      "TRIGGER",
+      "UPDATE"
+    ],
+    "evidence": "docs/tracking/evidence/g1-leads-truncate-review/REVIEW_AND_PLAN.md",
+    "severity": "HIGH potential impact if reachable; no exploit/severity validation against application performed",
+    "operational_risk": "TRUNCATE can remove all table rows if an executable SQL path exists; table RLS does not protect this whole-table operation",
+    "verified": "Fresh frozen-baseline equality, in-transaction pre/post guards, independent exact expected snapshot and migration ledger receipt.",
+    "current_mitigation": "Effective TRUNCATE false after exact reviewed revoke; all other checked permissions/policies/schema unchanged.",
+    "recommended_next": "No further G1 application needed; keep other security findings and operational gates open.",
+    "original_five_production_findings": "Unchanged and OPEN; G1 tracked separately",
+    "reference": "https://www.postgresql.org/docs/17/ddl-rowsecurity.html",
+    "current_status": "REMEDIATED AND VERIFIED — approved exact authenticated TRUNCATE removal",
+    "current_evidence": "docs/tracking/evidence/g1-approved-application/README.md"
+  },
+  "g1_leads_truncate_review": {
+    "state": "READ-ONLY G1 REVIEW COMPLETE WITH EXPLICIT REACHABILITY LIMITS; REMEDIATION PLAN PROPOSED",
+    "recommendation": "Local candidate PASS recommendation; owner review next. NO-GO for production action or hosted reader activation.",
+    "confirmed": {
+      "direct_authenticated_TRUNCATE": true,
+      "effective_authenticated_TRUNCATE": true,
+      "effective_anon_TRUNCATE": false,
+      "effective_service_role_TRUNCATE": true,
+      "authenticated_direct_login": false,
+      "authenticated_superuser_or_RLS_bypass": false,
+      "authenticator_can_set_authenticated_role": true,
+      "leads_RLS_enabled": true,
+      "leads_policy_digests_match_prior": true
+    },
+    "source_scan": {
+      "files": 343,
+      "direct_leads_truncate_matches": 0,
+      "obvious_generic_sql_endpoint_matches": 0,
+      "request_sql_matches": 0
+    },
+    "not_proven": [
+      "Exposed raw SQL or RPC path executing TRUNCATE as authenticated",
+      "Exact current deployed source matches this local checkout",
+      "Complete hosted callable-function/trigger/SQL-client inventory",
+      "Original introduction of the surplus privilege",
+      "No legitimate dependency outside scoped Website sources"
+    ],
+    "proposed_minimum_change": {
+      "table": "public.leads",
+      "grantee": "authenticated",
+      "remove": [
+        "TRUNCATE"
+      ],
+      "preserve": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "existing REFERENCES/TRIGGER/MAINTAIN pending separate review",
+        "all existing service-role/owner grants",
+        "RLS/policies/triggers/ownership/other tables/role memberships/guard/crons"
+      ],
+      "apply_status": "Implemented/tested only in owned fictional database; cleaned up. No production authorization or apply."
+    },
+    "review_bounds": {
+      "operations": 5,
+      "metadata_rows": 32,
+      "elapsed_seconds": 19,
+      "application_rows": 0,
+      "business_RPC_or_endpoint_calls": 0,
+      "destructive_tests": 0
+    },
+    "seven_deferrals": "OPEN",
+    "original_five_production_findings": "OPEN",
+    "G1": "OPEN; direct/effective excess privilege confirmed, exploitability unverified",
+    "tasks_Ashley_Gmail": "not accessed or changed",
+    "implementation_push_merge_deploy_activate": false,
+    "current_isolated_results": "docs/tracking/evidence/g1-isolated-fix/README.md"
+  },
+  "g1_isolated_fix": {
+    "state": "ACCEPTED BY OWNER FOR ISOLATED LOCAL SCOPE",
+    "evidence": "docs/tracking/evidence/g1-isolated-fix/README.md",
+    "baseline_commit": "6c0d53760829cccaffb60b9c8037b28fa391e830",
+    "candidate": "devtools/g1-leads-truncate/revoke-fixture-truncate.sql",
+    "scope": "Owned PG17 fictional fixture only; candidate outside production migrations",
+    "database_checks_passed": 15,
+    "website_tests_passed": 81,
+    "website_files_passed": 6,
+    "driver_lint": "PASS",
+    "source_integrity": "849 baseline files unchanged",
+    "cleanup": "PASS; owned cluster shut down, directory/socket absent; utility container retained",
+    "production_G1": "OPEN; no production permission change",
+    "hosted_reader": "NO-GO; identity, source/freshness/privacy and release evidence remain",
+    "seven_deferrals": "OPEN",
+    "original_five_production_findings": "OPEN",
+    "tasks_Ashley_Gmail": "not accessed or changed",
+    "guard_crons": "unchanged",
+    "push_merge_deploy_activate": false,
+    "next": "Review fresh dependency/baseline report; narrowly verify installed platform hook before any production authorization",
+    "accepted_commit": "4f9a2cd7c1646e225de3af501c5b646479570edc"
+  },
+  "g1_production_remediation_plan": {
+    "state": "P1 metadata and P2 local package preparation/testing authorized and completed; production application NOT authorized",
+    "owner_local_acceptance": {
+      "commit": "4f9a2cd7c1646e225de3af501c5b646479570edc",
+      "scope": "isolated fictional G1 only",
+      "accepted": true
+    },
+    "recommendation": "PASS for approved read-only/local scope; NO-GO for production application pending dependency confirmation and exact owner authorization",
+    "current_changes": "Documentation/status only",
+    "production_connections": 0,
+    "production_data_or_permission_changes": 0,
+    "executable_production_migration_created": false,
+    "push_merge_deploy_activate": false,
+    "tasks_Ashley_Gmail": "not accessed or changed",
+    "guard_crons": "unchanged",
+    "production_G1": "OPEN",
+    "seven_deferrals": "OPEN",
+    "original_five_production_findings": "OPEN",
+    "next_proposed_authorization": "Narrow read-only verification of the identified platform REVOKE hook; no production application authorized",
+    "evidence": "docs/tracking/evidence/g1-production-remediation-plan/PLAN.md"
+  },
+  "g1_production_preflight_and_package": {
+    "state": "BOUNDED READ-ONLY METADATA PREFLIGHT AND LOCAL PACKAGE TESTS COMPLETE; REPORT BEFORE APPLY",
+    "recommendation": "PASS for approved read-only/local scope; NO-GO for production application pending dependency confirmation and exact owner authorization",
+    "production_G1": "REMEDIATED — authenticated effective TRUNCATE false",
+    "preflight": {
+      "operations": 4,
+      "sql_operations": 3,
+      "elapsed_seconds": 39.184,
+      "retained_logical_metadata_rows": 358,
+      "projected_result_bytes": 59307,
+      "saved_receipt_file_bytes": 121174,
+      "within_approved_bounds": true,
+      "endpoint_snapshot_sha256": "76ed869b1637233710a7c0af2458bab9e57330a0a63acfacc9756f6c6ffc7db2",
+      "snapshot_equality": true,
+      "read_only_receipt": "on",
+      "ungranted_target_locks": 0
+    },
+    "package": {
+      "candidate_file": "devtools/g1-production-package/review-artifact/20261218175923_g1_authenticated_leads_truncate.sql",
+      "sha256": "cf2e7a084547d06727b5022cd870b9ee8d948d9badbb09f22fae0a346edf5eb9",
+      "outside_auto_migrations": true,
+      "production_applied": false,
+      "local_sql_checks_passed": 20,
+      "website_tests_passed": 81,
+      "website_files": 6,
+      "lint": "PASS",
+      "reproducibility": "PASS"
+    },
+    "remaining_gates": [
+      "Owner no-known-reset-process statement now recorded; unknown external/excluded behaviors remain a limit",
+      "Identified installed extensions.pgrst_ddl_watch REVOKE behavior needs narrow read-only verification",
+      "Baseline matches now; fresh change-window match still required",
+      "Exact owner approval of SQL/project/executor/ledger/post-verification before apply"
+    ],
+    "hosted_migration_transport": "Not exercised; proposed apply_migration call only. No hosted ledger/transport integration pass claimed.",
+    "cleanup": "PASS",
+    "baseline_source_files_unchanged": 856,
+    "tasks_Ashley_Gmail": "not accessed or changed",
+    "guard_crons": "unchanged",
+    "seven_deferrals": "OPEN",
+    "five_original_production_findings": "OPEN",
+    "push_merge_deploy_activate": false,
+    "evidence": "docs/tracking/evidence/g1-production-preflight/README.md",
+    "current_status": "G1 APPLIED AND VERIFIED; earlier pre-application fields are historical",
+    "current_evidence": "docs/tracking/evidence/g1-approved-application/README.md"
+  },
+  "g1_shared_dependency_and_fresh_baseline_review": {
+    "state": "READ-ONLY DEPENDENCY AND FRESH BASELINE REVIEW COMPLETE WITH SPECIFIC REMAINING VERIFICATION GAP",
+    "recommendation": "PASS for fresh baseline and scoped source checks; owner no-known-process confirmation recorded. HOLD for production application pending installed REVOKE-hook behavior verification and explicit exact-package authorization.",
+    "production_G1": "REMEDIATED — authenticated effective TRUNCATE false",
+    "baseline_matches_frozen_package": true,
+    "endpoint_snapshots_match": true,
+    "snapshot_sha256": "76ed869b1637233710a7c0af2458bab9e57330a0a63acfacc9756f6c6ffc7db2",
+    "candidate_sha256": "cf2e7a084547d06727b5022cd870b9ee8d948d9badbb09f22fae0a346edf5eb9",
+    "operations": 5,
+    "elapsed_seconds": 86.945,
+    "logical_metadata_rows": 372,
+    "projected_result_bytes": 60769,
+    "saved_receipt_file_bytes": 127379,
+    "source_files_rechecked": 343,
+    "source_hashes_match": true,
+    "known_owner_reset_process": "None known, owner reported",
+    "target_waiting_locks": 0,
+    "ddl_hook": {
+      "hook": "pgrst_ddl_watch",
+      "tags": null,
+      "event": "ddl_command_end",
+      "enabled": "O",
+      "acl_digest": "43e6bd9baba6b6f263870746b37dc583",
+      "body_digest": "13ad6c2de901981ef320c4c3fd688d80",
+      "function_name": "pgrst_ddl_watch",
+      "function_owner": "supabase_admin",
+      "function_schema": "extensions",
+      "security_definer": false,
+      "extension_membership": null
+    },
+    "hook_status": "Captured installed platform-hook source inspected read-only and replayed enabled in isolated PG17; local narrow revoke and hook integrity pass. Production unchanged; fresh change-window source/baseline check still required.",
+    "unresolved": [
+      "Read-only verification of installed extensions.pgrst_ddl_watch semantics against authoritative reference; metadata/name alone insufficient",
+      "Unknown excluded-system or external maintenance behavior not audited; owner confirmation limited to known processes",
+      "Fresh-change-window match and explicit exact SQL/project/executor/ledger/post-verification approval before apply"
+    ],
+    "source_or_candidate_changes": false,
+    "production_application_rows_read_or_written": 0,
+    "production_permission_changes": 0,
+    "provider_business_actions": 0,
+    "tasks_Ashley_Gmail": "not accessed or changed",
+    "guard_crons": "unchanged",
+    "push_merge_deploy_activate": false,
+    "seven_deferrals": "OPEN",
+    "five_original_production_findings": "OPEN",
+    "evidence": "docs/tracking/evidence/g1-dependency-baseline-review/README.md",
+    "current_status": "G1 APPLIED AND VERIFIED; earlier pre-application fields are historical",
+    "current_evidence": "docs/tracking/evidence/g1-approved-application/README.md"
+  },
+  "pilot_50_security_nurturing_start": {
+    "state": "LOCAL WEBHOOK REPAIR AND PREPARED SQL CHECKS PASS; NO PRODUCTION/OUTREACH ACCEPTANCE",
+    "batches": [
+      10,
+      15,
+      25
+    ],
+    "total_prospects_planned": 50,
+    "enrichment_or_spending_approval": false,
+    "contacts_approved_for_this_pilot": false,
+    "messages_approved_for_this_pilot": false,
+    "enrichment_and_sending": "OFF; no settings read or changed",
+    "G1_hook": {
+      "read_only_source_review": "PASS for narrow installed implementation inspection",
+      "body_digest": "13ad6c2de901981ef320c4c3fd688d80",
+      "body_sha256": "0d19428db507118f0e3a9451ba8aa9a7d2d7ded28c79ada5e830fa7d80ba022b",
+      "observed": "Only catalog metadata iteration and filtered PostgREST schema-reload NOTIFY; REVOKE/GRANT absent from command allowlist; no business DML/dynamic SQL",
+      "local_enabled_hook_replay": "PASS: captured exact source stays enabled during local narrow revoke; source and lead rows unchanged",
+      "production_privilege_change": false
+    },
+    "bounce_repair": {
+      "scope": "Website signed webhook route only; no schema/worker/control modification",
+      "reproduction_before": {
+        "new_tests_failed": 7,
+        "new_tests_passed": 3
+      },
+      "focused_after": {
+        "passed": 13,
+        "failed": 0
+      },
+      "changes": [
+        "Check mandatory suppression/message/deliverability errors; return500 for retry",
+        "Verify duplicate against original exact signed source; conflicting receipt409",
+        "Replay suppression idempotently instead of acknowledging unprocessed duplicate",
+        "Persist stop before message bookkeeping; recompute deliverability after status",
+        "Prevent old delivery/bounce receipts downgrading terminal complaint/bounce status"
+      ],
+      "limitations": [
+        "Database and PostgREST integration not verified this run",
+        "Provider retry exhaustion/manual durable reconciliation remains open",
+        "No deployed/live webhook verification or publishing",
+        "No cancellation/dispatch-race/global-touch closure"
+      ]
+    },
+    "verification": {
+      "Website_tests": 1686,
+      "Website_files": 150,
+      "normal_types": "PASS",
+      "strict_types": "PASS",
+      "scoped_lint": "PASS",
+      "Webpack_build": "PASS",
+      "isolated_SQL_checks": "PASS:8 groups after owner restored Docker; original blocked attempt retained",
+      "Docker_failure_classification": "INFRASTRUCTURE, not application assertion; original failed runner receipt preserved"
+    },
+    "original_five_production_findings": "ALL OPEN; bounce finding has a local partial repair only",
+    "seven_phase2_deferrals": "OPEN",
+    "named_records_tasks_Ashley_Gmail": "not accessed or changed",
+    "guard_crons": "unchanged",
+    "Stripe": "simulated",
+    "social_Reddit_ads": "off; no writes/publishing",
+    "push_merge_deploy_activate": false,
+    "next": "Review local release/evidence and remaining operational gaps. No publication/application without exact separate approval.",
+    "evidence": "docs/tracking/evidence/eddy-50-prospect-safeguards/README.md",
+    "resumed_database_evidence": "docs/tracking/evidence/eddy-50-db-resumption/README.md"
+  },
+  "pilot_50_isolated_db_resumption": {
+    "recommendation": "PASS for resumed local isolated database scope; no production or live nurturing acceptance",
+    "baseline_commit": "45ec0460e31ed8941abb8a5259facc88dc8cb996",
+    "database_groups_passed": 8,
+    "failed": 0,
+    "blocked": 0,
+    "application_or_test_code_changed": false,
+    "baseline_source_files_unchanged": 864,
+    "prior_failure_preserved": "docs/tracking/evidence/eddy-50-prospect-safeguards/isolated-db.json",
+    "prior_failure_class": "Docker daemon unavailable; no SQL assertions executed then",
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "fresh_owned_directory_absent": true,
+    "utility_container": "retained running; not stopped or removed",
+    "G1": "Captured installed hook source replay and narrow revoke pass locally; production permission unchanged and OPEN",
+    "bounce_recovery": "Representative SQL contracts pass; prior13 signed-route/1686 Website/type/lint/build results retained as historical source-matched evidence",
+    "not_claimed": [
+      "Live PostgREST adapter integration",
+      "Provider delivery or exhausted-retry reconciliation",
+      "Production source/privilege/control recheck",
+      "Deployed code verification",
+      "Closure of all bounce-recovery/dispatch race issues"
+    ],
+    "batches": [
+      10,
+      15,
+      25
+    ],
+    "credit_contact_message_approvals": "still pending; no provider requests",
+    "enrichment_sending": "OFF; no switch changes",
+    "production_actions": 0,
+    "push_merge_deploy_activate": false,
+    "named_contacts_tasks_Ashley_Gmail": "not accessed or changed",
+    "guard_crons": "unchanged",
+    "seven_deferrals": "OPEN",
+    "five_original_production_findings": "OPEN; scoped bounce repair has local evidence only",
+    "next": "Report before publication/application; review exact releases and remaining operational safeguard gaps separately",
+    "evidence": "docs/tracking/evidence/eddy-50-db-resumption/README.md"
+  },
+  "g1_bounce_publication_review": {
+    "state": "TWO SEPARATE REVIEW PACKAGES PREPARED; NO EXECUTION AUTHORIZED",
+    "evidence": "docs/tracking/evidence/g1-bounce-publication-review/REVIEW.md",
+    "manifest": "docs/tracking/evidence/g1-bounce-publication-review/REVIEW_MANIFEST.json",
+    "G1": {
+      "file": "devtools/g1-production-package/review-artifact/20261218175923_g1_authenticated_leads_truncate.sql",
+      "sha256": "cf2e7a084547d06727b5022cd870b9ee8d948d9badbb09f22fae0a346edf5eb9",
+      "mutation": "Only authenticated TRUNCATE on public.leads",
+      "current_state": "Not applied; fresh frozen-baseline/hook check plus exact owner authorization required"
+    },
+    "bounce": {
+      "runtime_files": 1,
+      "test_files": 2,
+      "patch_sha256": "7d6f3a672c147199fdf90a7210d9f6b3fda4693abb2c6058ee1f13662756fc8c",
+      "selected_patch_check": "PASS on local cached main; not fresh remote/deployed compatibility",
+      "current_state": "Unpublished;12-group exact-route/Supabase SDK/PostgREST isolated integration and fresh-main patch/dependency compatibility PASS; publication/promotion not authorized."
+    },
+    "current_local_main": "0328633a24c025b3e234681f157be5069556bfad",
+    "remote_live_freshness": "GitHub main freshly checked twice at0328633a; selected patch applies with matching dependencies/guard. Vercel live source/provenance not checked.",
+    "prior_checks": "13 signed-route/1686 Website/types/lint/build;8 resumed SQL groups; source hashes still match",
+    "runtime_code_changed_in_review": false,
+    "all_five_findings": "OPEN; limited defensive repair only",
+    "seven_deferrals": "OPEN",
+    "enrichment_sending": "OFF; budget/contacts/messages unapproved",
+    "guard_crons": "unchanged",
+    "named_records_tasks_Ashley_Gmail_game_host": "untouched",
+    "push_merge_deploy_apply_activate": false,
+    "next": "Review exact independent packages with new local integration evidence. Fresh action-time checks and separate source/Website/G1 application approvals remain required.",
+    "current_status": "G1 applied and verified separately by explicit owner approval; source PR #79 still unmerged; no deployment"
+  },
+  "bounce_route_postgrest_and_fresh_main": {
+    "state": "PASS for isolated actual-route/PostgREST checks and fresh GitHub-main compatibility",
+    "database_integration_groups_passed": 12,
+    "failed": 0,
+    "blocked": 0,
+    "test_elapsed_seconds": 14.848,
+    "application_defects_found": 0,
+    "application_code_changes": false,
+    "framework": "Next16.4.6 dev/webpack minimal local scaffold with exact copied route and production Supabase helper",
+    "database_path": "Real Supabase SDK -> transparent localhost /rest/v1 gateway -> PostgREST14.1 -> private SCRAM PG17; no operation/result mocks",
+    "fixture_limit": "Representative tables/security/SQL contract plus private failure injection, not a cloned hosted database or full Website deployment",
+    "fresh_main_sha": "0328633a24c025b3e234681f157be5069556bfad",
+    "remote_main_stable_at_finish": true,
+    "selected_three_file_patch": "PASS; apply check and exact patched bytes on fresh main",
+    "six_relevant_dependency_guard_files": "same as fresh main",
+    "source_tested_hashes": {
+      "src/app/api/resend/webhook/route.js": "b215dbd6148a665be6a92af15c55190695d4867c68f9044657876935279d44c9",
+      "src/lib/server/supabase-admin.js": "8e44d67a59a17363f9eafc9b347daa0c574d4479faf952f1eabd4f7cb3db9a92"
+    },
+    "cleanup": {
+      "fresh_main_at_finish": "0328633a24c025b3e234681f157be5069556bfad",
+      "same_as_initial": true,
+      "checked_at_utc": "2026-12-21T22:20:05.439051+00:00",
+      "both_run_container_sets_absent": true,
+      "both_Next_listeners_closed": true,
+      "final_cleanup": {
+        "next_process_group_stopped": true,
+        "gateway_closed": true,
+        "rest_removed": true,
+        "private_cluster": true,
+        "utility_removed": true,
+        "owned_temporary_directory_removed": true
+      },
+      "application_code_changes": false,
+      "runtime_tests": "12 focused integration groups PASS; no broad-suite rerun",
+      "lint_new_verifier": "PASS",
+      "production_calls": 0,
+      "provider_business_calls": 0,
+      "push_merge_deploy_apply_activate": false
+    },
+    "new_local_verifier_lint": "PASS",
+    "old_evidence": "13 signed unit tests,1686 Website tests/types/lint/build and8 SQL groups retained unchanged; not rerun here",
+    "enrichment_sending": "OFF; no settings touched",
+    "named_contacts_tasks_Ashley_Gmail": "not accessed",
+    "Stripe": "simulated; no payment activity",
+    "guard_crons": "unchanged",
+    "seven_deferrals": "OPEN",
+    "five_original_production_findings": "OPEN; limited bounce repair verified locally, not a full dispatch recovery closure",
+    "publication": "NOT AUTHORIZED; no push/merge/Website deployment/G1 apply/activation",
+    "remaining_gates": [
+      "Exact publication/merge/deployment approval; fresh release checks at action time",
+      "G1 fresh frozen-baseline and hook metadata match before separately approved application",
+      "Selected Website artifact provenance and nonwriting post-deployment signature denial after approval",
+      "Provider retry exhaustion/durable reconciliation and other broader nurturing safeguards remain outside this local pass"
+    ],
+    "first_pass_preserved": {
+      "groups": 10,
+      "elapsed_seconds": 16.497,
+      "reason_for_targeted_second_pass": "Complete planned receipt-access failure and soft/transient cases plus null predicate; no application defect or broad retest"
+    },
+    "evidence": "docs/tracking/evidence/eddy-route-postgrest-main/README.md"
+  },
+  "g1_bounce_git_source_sync": {
+    "source_pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/79",
+    "source_commit": "69c6b0f17277c7a9e273b63d3496d6b4406bad57",
+    "source_branch_pushed": true,
+    "required_checks": {
+      "result": "ALL THREE PASS",
+      "source_commit": "69c6b0f17277c7a9e273b63d3496d6b4406bad57",
+      "run_url": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/50919528080",
+      "checks": {
+        "database-regression": "success",
+        "check": "success",
+        "edge-functions-typecheck": "success"
+      }
+    },
+    "deployment_guard_unchanged": true,
+    "new_vercel_deployments_after_push": [],
+    "G1_preflight": "PASS; frozen baseline and hook match",
+    "G1_applied": true,
+    "G1_explicit_application_approval": "PROVIDED AND COMPLETED",
+    "next": "Website deployment and activation remain outside this Git publication. No G1 reapplication needed. All operational gates remain.",
+    "G1_verification": "PASS — exact expected after snapshot",
+    "publication_state": "Owner approved guarded PR #79 Git merge; PR merge receipt/Git history records completion"
+  },
+  "g1_approved_application": {
+    "status": "PASS — G1 applied and independently verified",
+    "project_id": "cutcpkegxwhnafrvfbcd",
+    "candidate_sha256": "cf2e7a084547d06727b5022cd870b9ee8d948d9badbb09f22fae0a346edf5eb9",
+    "migration": {
+      "version": "20261221224152",
+      "name": "g1_authenticated_leads_truncate",
+      "statement_count": 1
+    },
+    "baseline_matches_frozen": true,
+    "post_matches_exact_expected": true,
+    "only_table_privilege_change": "authenticated TRUNCATE true -> false",
+    "all_other_checked_metadata_unchanged": true,
+    "hook_unchanged": true,
+    "application_record_reads": 0,
+    "application_record_writes": 0,
+    "verification_method": "Read-only catalog snapshots/effective privileges; no destructive TRUNCATE probe on hosted data",
+    "source_pr_79": "OPEN / DRAFT / NOT MERGED",
+    "deployment": "NOT PERFORMED",
+    "five_original_production_findings": "OPEN; G1 is a separate additional concern",
+    "seven_phase_2_deferrals": "OPEN",
+    "next": "G1 complete for exact grant-removal scope. PR #79 remains blocked by dependency audit; no merge or deployment authorized."
+  },
+  "pr79_dependency_audit_remediation": {
+    "recommendation": "PASS; owner approved guarded Git merge of PR #79; no Website deployment/activation",
+    "changes": [
+      {
+        "path": "node_modules/entities",
+        "old": "8.0.0",
+        "new": "9.0.0",
+        "dev": true
+      },
+      {
+        "path": "node_modules/is-bun-module/node_modules/semver",
+        "old": "7.8.0",
+        "new": "7.8.6",
+        "dev": true
+      },
+      {
+        "path": "node_modules/make-dir/node_modules/semver",
+        "old": "7.8.5",
+        "new": "7.8.6",
+        "dev": true
+      },
+      {
+        "path": "node_modules/parse5",
+        "old": "8.0.1",
+        "new": "8.1.1",
+        "dev": true
+      },
+      {
+        "path": "node_modules/semver",
+        "old": "6.3.1",
+        "new": "6.3.2",
+        "dev": true
+      }
+    ],
+    "audit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "local_verification": {
+      "clean-install": {
+        "exit": 0,
+        "elapsed_seconds": 171.25,
+        "peak_child_rss": 357335040
+      },
+      "website-check": {
+        "exit": 0,
+        "elapsed_seconds": 226.56,
+        "peak_child_rss": 1149550592
+      },
+      "strict-types": {
+        "exit": 0,
+        "elapsed_seconds": 2.317,
+        "peak_child_rss": 364085248
+      },
+      "webpack-build": {
+        "exit": 0,
+        "elapsed_seconds": 50.524,
+        "peak_child_rss": 995721216
+      }
+    },
+    "website_test_files": 145,
+    "website_tests": 1619,
+    "lint": "PASS, one pre-existing no-img-element warning",
+    "normal_types": "PASS",
+    "strict_types": "PASS",
+    "webpack_build": "PASS",
+    "clean_install": "PASS; own node_modules, no shared dependency mutation",
+    "required_github_checks": {
+      "result": "ALL THREE PASS",
+      "source_commit": "69c6b0f17277c7a9e273b63d3496d6b4406bad57",
+      "run_url": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/50919528080",
+      "checks": {
+        "database-regression": "success",
+        "check": "success",
+        "edge-functions-typecheck": "success"
+      }
+    },
+    "source_integrity": "protected files byte-identical; only lockfile plus evidence/status changed",
+    "G1": "Previously approved/applied/verified; receipt reconciled without reapplication",
+    "PR79": "DRAFT/OPEN/UNMERGED",
+    "restrictions": "unchanged; no deployment or activation; no production actions this task",
+    "deployment_verification": "No new deployment after guarded PR update",
+    "evidence_scope": "Tests and fixed lockfile belong to PR release worktree at source commit above; this preserved QA branch is not asserted to have the patched dependency tree",
+    "evidence": "docs/tracking/evidence/pr79-dependency-audit/README.md",
+    "merge_authorized": true
   }
 }

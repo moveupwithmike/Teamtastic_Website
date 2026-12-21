@@ -1,0 +1,134 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "real signed hard bounce saves receipt, suppression and message status",
+      "status": "passed"
+    },
+    {
+      "name": "real duplicate replay preserves one source and suppression",
+      "status": "passed"
+    },
+    {
+      "name": "signed conflicting receipt409 has no foreign-recipient effect",
+      "status": "passed"
+    },
+    {
+      "name": "invalid signature400 persists no receipt",
+      "status": "passed"
+    },
+    {
+      "name": "real suppression_list failure500 then exact retry repairs once",
+      "status": "passed"
+    },
+    {
+      "name": "real messages failure500 then exact retry repairs once",
+      "status": "passed"
+    },
+    {
+      "name": "real deliverability failure500 then exact retry repairs once",
+      "status": "passed"
+    },
+    {
+      "name": "real original-receipt SELECT denial500 leaves evidence untouched",
+      "status": "passed"
+    },
+    {
+      "name": "real soft/transient bounces do not create permanent suppression",
+      "status": "passed"
+    },
+    {
+      "name": "real PostgREST delivered/bounce filters preserve terminal complaint",
+      "status": "passed"
+    },
+    {
+      "name": "concurrent signed duplicates produce one receipt and one stop",
+      "status": "passed"
+    },
+    {
+      "name": "all fictional operating controls remain disabled",
+      "status": "passed"
+    }
+  ],
+  "scope": "Unmodified route/helper in minimal local Next app; real SDK/PostgREST14.1 and private PG17, no production clone/provider",
+  "owner": "7c833d2c-82de-4f4f-9021-d739885f09be",
+  "images": {
+    "postgres": "sha256:178f0976b54a39237096bfa310c1a352dbc82fb1b08dda45cdb8acb5d40c1426",
+    "postgrest": "sha256:e9490aa503a5fb07d8e8c80da46e5c0c193894e583b59ed9077e74c4101ffae2",
+    "pull": "never"
+  },
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797892349452_ad0ece",
+      "port": 25312,
+      "cluster_name": "eddy-p2c-infra-1797892349452_ad0ece",
+      "token": "fa27990d-f348-4d97-b7fb-e1da60e340f3",
+      "container": "supabase_db_teamtastic-r1-qa-route40edfbf07c"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-21T22:32:29.452Z",
+        "milliseconds": 422
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-21T22:32:29.876Z",
+        "milliseconds": 13138
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-21T22:32:43.014Z",
+        "milliseconds": 568
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-21T22:32:43.583Z",
+        "milliseconds": 265
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-21T22:32:43.847Z",
+        "milliseconds": 216
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-21T22:32:44.063Z",
+        "milliseconds": 221
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797892349452_ad0ece",
+      "directory": "/tmp/eddy-p2c-infra-1797892349452_ad0ece/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "exact_source_hashes": {
+    "src/app/api/resend/webhook/route.js": "b215dbd6148a665be6a92af15c55190695d4867c68f9044657876935279d44c9",
+    "src/lib/server/supabase-admin.js": "8e44d67a59a17363f9eafc9b347daa0c574d4479faf952f1eabd4f7cb3db9a92"
+  },
+  "framework": "Next local dev/webpack, exact production route/helper; not full Website deployment",
+  "service_role_via": "Real locally signed HS256 JWT and PostgREST role switch; no anonymous grant",
+  "cleanup": {
+    "next_process_group_stopped": true,
+    "gateway_closed": true,
+    "rest_removed": true,
+    "private_cluster": true,
+    "utility_removed": true,
+    "owned_temporary_directory_removed": true
+  },
+  "server_log": "▲ Next.js 16.4.6 (webpack)\n- Local:         http://127.0.0.1:62846\n- Network:       http://127.0.0.1:62846\n✓ Ready in 5.6s\n✓ Running next.config.mjs took 30ms\n\n○ Compiling /api/resend/webhook/route ...\n POST /api/resend/webhook 400 in 668ms (next.js: 371ms, application-code: 297ms)\n POST /api/resend/webhook 200 in 307ms (next.js: 2ms, application-code: 305ms)\n POST /api/resend/webhook 200 in 126ms (next.js: 4ms, application-code: 122ms)\n POST /api/resend/webhook 409 in 76ms (next.js: 3ms, application-code: 74ms)\n POST /api/resend/webhook 400 in 46ms (next.js: 4ms, application-code: 42ms)\n POST /api/resend/webhook 500 in 777ms (next.js: 24ms, application-code: 753ms)\n POST /api/resend/webhook 200 in 114ms (next.js: 6ms, application-code: 108ms)\n POST /api/resend/webhook 500 in 45ms (next.js: 0.7ms, application-code: 44ms)\n POST /api/resend/webhook 200 in 66ms (next.js: 1.4ms, application-code: 64ms)\n POST /api/resend/webhook 500 in 43ms (next.js: 0.9ms, application-code: 42ms)\n POST /api/resend/webhook 200 in 160ms (next.js: 3ms, application-code: 158ms)\n POST /api/resend/webhook 200 in 776ms (next.js: 4ms, application-code: 772ms)\n POST /api/resend/webhook 500 in 57ms (next.js: 2.0ms, application-code: 55ms)\n POST /api/resend/webhook 200 in 71ms (next.js: 3ms, application-code: 68ms)\n POST /api/resend/webhook 200 in 51ms (next.js: 0.9ms, application-code: 50ms)\n POST /api/resend/webhook 200 in 31ms (next.js: 0.6ms, application-code: 31ms)\n POST /api/resend/webhook 200 in 64ms (next.js: 1.1ms, application-code: 62ms)\n POST /api/resend/webhook 200 in 49ms (next.js: 1.4ms, application-code: 48ms)\n POST /api/resend/webhook 200 in 34ms (next.js: 0.5ms, application-code: 34ms)\n POST /api/resend/webhook 200 in 37ms (next.js: 0.6ms, application-code: 36ms)\n POST /api/resend/webhook 200 in 40ms (next.js: 0.6ms, application-code: 39ms)\n POST /api/resend/webhook 200 in 67ms (next.js: 1.1ms, application-code: 66ms)\n POST /api/resend/webhook 200 in 93ms (next.js: 1.7ms, application-code: 92ms)\n\u001b[?25h\n"
+}

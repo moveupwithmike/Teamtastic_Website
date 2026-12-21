@@ -1,0 +1,88 @@
+{
+  "recommendation": "PASS for dependency fix; ready for owner merge review, NOT merged",
+  "changes": [
+    {
+      "path": "node_modules/entities",
+      "old": "8.0.0",
+      "new": "9.0.0",
+      "dev": true
+    },
+    {
+      "path": "node_modules/is-bun-module/node_modules/semver",
+      "old": "7.8.0",
+      "new": "7.8.6",
+      "dev": true
+    },
+    {
+      "path": "node_modules/make-dir/node_modules/semver",
+      "old": "7.8.5",
+      "new": "7.8.6",
+      "dev": true
+    },
+    {
+      "path": "node_modules/parse5",
+      "old": "8.0.1",
+      "new": "8.1.1",
+      "dev": true
+    },
+    {
+      "path": "node_modules/semver",
+      "old": "6.3.1",
+      "new": "6.3.2",
+      "dev": true
+    }
+  ],
+  "audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "local_verification": {
+    "clean-install": {
+      "exit": 0,
+      "elapsed_seconds": 171.25,
+      "peak_child_rss": 357335040
+    },
+    "website-check": {
+      "exit": 0,
+      "elapsed_seconds": 226.56,
+      "peak_child_rss": 1149550592
+    },
+    "strict-types": {
+      "exit": 0,
+      "elapsed_seconds": 2.317,
+      "peak_child_rss": 364085248
+    },
+    "webpack-build": {
+      "exit": 0,
+      "elapsed_seconds": 50.524,
+      "peak_child_rss": 995721216
+    }
+  },
+  "website_test_files": 145,
+  "website_tests": 1619,
+  "lint": "PASS, one pre-existing no-img-element warning",
+  "normal_types": "PASS",
+  "strict_types": "PASS",
+  "webpack_build": "PASS",
+  "clean_install": "PASS; own node_modules, no shared dependency mutation",
+  "required_github_checks": {
+    "result": "ALL THREE PASS",
+    "source_commit": "69c6b0f17277c7a9e273b63d3496d6b4406bad57",
+    "run_url": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/50919528080",
+    "checks": {
+      "database-regression": "success",
+      "check": "success",
+      "edge-functions-typecheck": "success"
+    }
+  },
+  "source_integrity": "protected files byte-identical; only lockfile plus evidence/status changed",
+  "G1": "Previously approved/applied/verified; receipt reconciled without reapplication",
+  "PR79": "DRAFT/OPEN/UNMERGED",
+  "restrictions": "unchanged; no deployment or activation; no production actions this task",
+  "deployment_verification": "No new deployment after guarded PR update",
+  "evidence_scope": "Tests and fixed lockfile belong to PR release worktree at source commit above; this preserved QA branch is not asserted to have the patched dependency tree"
+}

@@ -1,0 +1,46 @@
+{
+  "stage": "website-focused",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "src/app/api/leads/route.test.js",
+    "src/app/api/marketing-intake/route.test.js",
+    "src/lib/server/office-auth.test.js",
+    "src/lib/lead-client.test.js",
+    "src/lib/server/office/hot-lead.test.js",
+    "src/lib/server/office/eddie-lead-search.test.js"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 1.281,
+  "resources_before": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 48%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 25600.00M  used = 24062.00M  free = 1538.00M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   367Gi    30Gi    93%    3.3M  315M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "resources_after": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 44%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 25600.00M  used = 24046.00M  free = 1554.00M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   367Gi    30Gi    93%    3.3M  315M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "max_child_rss_os_units": 201752576,
+  "sanitized_env": "allowlist only; no credentials/provider configuration; no inherited evidence capture flags except exact requested output path"
+}

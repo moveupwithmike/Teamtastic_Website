@@ -1,0 +1,60 @@
+{
+  "status": "OWNER APPROVED PLANNING TARGET ONLY; NO PROVIDER OR SENDING ACTIVATION",
+  "total_unique_qualified_prospects": 50,
+  "batches": [
+    {
+      "batch": 1,
+      "prospects": 10,
+      "cumulative": 10
+    },
+    {
+      "batch": 2,
+      "prospects": 15,
+      "cumulative": 25
+    },
+    {
+      "batch": 3,
+      "prospects": 25,
+      "cumulative": 50
+    }
+  ],
+  "release": "Sequential owner-reviewed batches; never automatically expand on elapsed time or remaining capacity",
+  "budget_approved": false,
+  "contact_list_approved": false,
+  "exact_messages_approved": false,
+  "enrichment_active": false,
+  "sending_active": false,
+  "scope_note": "These booleans describe approval/plan state, not a fresh read of production switches. No switch changed.",
+  "prior_credit_approvals": "Earlier one/three-contact credits are consumed or scope-specific; not reusable for this pilot",
+  "messages": "Proposed maximum three total cold-sequence messages including introduction, accounting for cross-campaign history. No send approval.",
+  "maximum_if_no_earlier_touches_and_no_stops": 150,
+  "exclusions": [
+    "Ashley and all named records/tasks unchanged",
+    "No real Stripe; social publishing/Reddit/ad writes/monitoring stay off",
+    "No game/server/host work",
+    "No push/merge/deploy or production migration"
+  ],
+  "batch_gates": [
+    "All applicable security/nurturing tests pass for exact release",
+    "Owner-approved Apollo cost quote/total credit cap before enrichment",
+    "Owner-approved exact contact identities before contact processing/dispatch",
+    "Owner-approved exact messages before sending; material edits invalidate approval",
+    "No duplicate identities/recipients across batches; rejected prospects do not silently authorize replacement lookups",
+    "Review previous batch delivery/replies/stop handling before approving next batch",
+    "Any failure of suppression/reply/cancellation or duplicate prevention halts expansion"
+  ],
+  "success_metrics": [
+    "Correct contacts and truthful company facts",
+    "Meaningful responses and conversations, not opens alone",
+    "Accurate provider receipts and no duplicate sends",
+    "Replies/declines/opt-outs/bounces/uncertainty stop affected follow-ups",
+    "Credit usage within approved cap"
+  ],
+  "not_yet_set": [
+    "Fresh Apollo pricing/credit quote and total budget",
+    "Exact recipient lists",
+    "Exact recipient-specific messages",
+    "Exact business-day cadence, timezone/calendar policy",
+    "Decision timing and minimum review evidence between batches"
+  ]
+}

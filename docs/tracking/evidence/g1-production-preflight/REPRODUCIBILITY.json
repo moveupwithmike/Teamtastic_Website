@@ -1,0 +1,8 @@
+{
+  "frozen_sql_matches_current_renderer": true,
+  "sql_sha256": "cf2e7a084547d06727b5022cd870b9ee8d948d9badbb09f22fae0a346edf5eb9",
+  "expected_after_matches": true,
+  "verification_sql_matches": true,
+  "source": "Saved bounded preflight only; no connection",
+  "production_application": false
+}

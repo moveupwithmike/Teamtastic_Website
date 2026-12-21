@@ -1,0 +1,42 @@
+{
+  "stage": "bounce-after",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "src/app/api/resend/webhook/route.test.js",
+    "src/app/api/resend/webhook/recovery.test.js"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 0.893,
+  "resources_before": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 18432.00M  used = 17831.38M  free = 600.62M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   363Gi    41Gi    90%    3.2M  429M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "resources_after": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 33%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 18432.00M  used = 17831.38M  free = 600.62M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   363Gi    41Gi    90%    3.2M  429M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "max_child_rss_os_units": 150142976,
+  "sanitized_env": "allowlist only; no credentials/provider configuration; no inherited evidence capture flags except exact requested output path"
+}

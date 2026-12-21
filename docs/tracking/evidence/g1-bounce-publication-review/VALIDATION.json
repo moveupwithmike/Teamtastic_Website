@@ -1,0 +1,17 @@
+{
+  "type": "Offline review preparation; no hosted verification or runtime test run",
+  "selected_bounce_patch": "3 files checked on cached local main; exact tested bytes",
+  "G1_source": "unchanged frozen hash verified",
+  "guard_crons_source": "unchanged hash verified",
+  "all_864_baseline_files_unchanged": true,
+  "accepted_code_test_failure_evidence_manifest": "unchanged",
+  "changes": "new review evidence plus2 status documents only",
+  "temporary_patch_directory": "removed",
+  "new_branch_worktree": false,
+  "production_calls": 0,
+  "provider_actions": 0,
+  "push_PR_merge_deploy_apply_activate": false,
+  "not_authorized": "Any actual source publication, preview, promotion, database apply or enrichment/send activation",
+  "patch_artifact_storage": "Lossless gzip; unified-diff blank-context spaces preserved without repository whitespace warnings",
+  "uncompressed_patch_hash_verified": true
+}

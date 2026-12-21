@@ -1,0 +1,17 @@
+{
+  "accepted_evidence_preserved": {
+    "4f9a2cd": 14,
+    "8b5746e": 4
+  },
+  "changed_tracked_files": [
+    "docs/tracking/EDDY_MODULE_ASSESSMENT.json",
+    "docs/tracking/EDDY_MODULE_ASSESSMENT.md"
+  ],
+  "new_files_scope": "only local G1 package and preflight evidence",
+  "source_baseline": "856 unchanged",
+  "production_sql_action": "one REVOKE; no other DDL/DML action",
+  "status_and_evidence_json": "parse PASS",
+  "candidate_sql_sha256": "cf2e7a084547d06727b5022cd870b9ee8d948d9badbb09f22fae0a346edf5eb9",
+  "production_writes": 0,
+  "push_merge_deploy_activate": false
+}

@@ -1,0 +1,32 @@
+{
+  "status": "failed",
+  "scope": "Fictional independent PG17 only; production candidate never applied to hosted database",
+  "checks": [],
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797892490182_90ae26",
+      "port": 25329,
+      "cluster_name": "eddy-p2c-infra-1797892490182_90ae26",
+      "token": "442ecfd4-69b0-4b2b-92d6-0e4ed7909577",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "failed",
+        "started_utc": "2026-12-21T22:34:50.183Z",
+        "milliseconds": 512,
+        "kind": "nonzero_exit",
+        "stderr": "permission denied while trying to connect to the docker API at unix:///Users/moveupwithmike/.docker/run/docker.sock\n"
+      }
+    ],
+    "cleanup": {},
+    "credentials_saved": false,
+    "failure": {
+      "stage": "owned_directory",
+      "kind": "nonzero_exit",
+      "stderr": "permission denied while trying to connect to the docker API at unix:///Users/moveupwithmike/.docker/run/docker.sock\n"
+    }
+  },
+  "failure": "permission denied while trying to connect to the docker API at unix:///Users/moveupwithmike/.docker/run/docker.sock\n"
+}

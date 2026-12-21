@@ -1,0 +1,12 @@
+{
+  "result": "PASS for fresh read-only pre-application check",
+  "frozen_baseline_matches": true,
+  "hook_metadata_matches": true,
+  "authenticated_TRUNCATE_still_present": true,
+  "operations": 4,
+  "elapsed_ms": 22638,
+  "logical_rows": 358,
+  "apply_performed": false,
+  "explicit_database_change_approval": "NOT PROVIDED; request authorizes read-only check and report only",
+  "exact_sql_sha256": "cf2e7a084547d06727b5022cd870b9ee8d948d9badbb09f22fae0a346edf5eb9"
+}

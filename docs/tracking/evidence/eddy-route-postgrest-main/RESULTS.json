@@ -1,0 +1,61 @@
+{
+  "state": "PASS for isolated actual-route/PostgREST checks and fresh GitHub-main compatibility",
+  "database_integration_groups_passed": 12,
+  "failed": 0,
+  "blocked": 0,
+  "test_elapsed_seconds": 14.848,
+  "application_defects_found": 0,
+  "application_code_changes": false,
+  "framework": "Next16.4.6 dev/webpack minimal local scaffold with exact copied route and production Supabase helper",
+  "database_path": "Real Supabase SDK -> transparent localhost /rest/v1 gateway -> PostgREST14.1 -> private SCRAM PG17; no operation/result mocks",
+  "fixture_limit": "Representative tables/security/SQL contract plus private failure injection, not a cloned hosted database or full Website deployment",
+  "fresh_main_sha": "0328633a24c025b3e234681f157be5069556bfad",
+  "remote_main_stable_at_finish": true,
+  "selected_three_file_patch": "PASS; apply check and exact patched bytes on fresh main",
+  "six_relevant_dependency_guard_files": "same as fresh main",
+  "source_tested_hashes": {
+    "src/app/api/resend/webhook/route.js": "b215dbd6148a665be6a92af15c55190695d4867c68f9044657876935279d44c9",
+    "src/lib/server/supabase-admin.js": "8e44d67a59a17363f9eafc9b347daa0c574d4479faf952f1eabd4f7cb3db9a92"
+  },
+  "cleanup": {
+    "fresh_main_at_finish": "0328633a24c025b3e234681f157be5069556bfad",
+    "same_as_initial": true,
+    "checked_at_utc": "2026-12-21T22:20:05.439051+00:00",
+    "both_run_container_sets_absent": true,
+    "both_Next_listeners_closed": true,
+    "final_cleanup": {
+      "next_process_group_stopped": true,
+      "gateway_closed": true,
+      "rest_removed": true,
+      "private_cluster": true,
+      "utility_removed": true,
+      "owned_temporary_directory_removed": true
+    },
+    "application_code_changes": false,
+    "runtime_tests": "12 focused integration groups PASS; no broad-suite rerun",
+    "lint_new_verifier": "PASS",
+    "production_calls": 0,
+    "provider_business_calls": 0,
+    "push_merge_deploy_apply_activate": false
+  },
+  "new_local_verifier_lint": "PASS",
+  "old_evidence": "13 signed unit tests,1686 Website tests/types/lint/build and8 SQL groups retained unchanged; not rerun here",
+  "enrichment_sending": "OFF; no settings touched",
+  "named_contacts_tasks_Ashley_Gmail": "not accessed",
+  "Stripe": "simulated; no payment activity",
+  "guard_crons": "unchanged",
+  "seven_deferrals": "OPEN",
+  "five_original_production_findings": "OPEN; limited bounce repair verified locally, not a full dispatch recovery closure",
+  "publication": "NOT AUTHORIZED; no push/merge/Website deployment/G1 apply/activation",
+  "remaining_gates": [
+    "Exact publication/merge/deployment approval; fresh release checks at action time",
+    "G1 fresh frozen-baseline and hook metadata match before separately approved application",
+    "Selected Website artifact provenance and nonwriting post-deployment signature denial after approval",
+    "Provider retry exhaustion/durable reconciliation and other broader nurturing safeguards remain outside this local pass"
+  ],
+  "first_pass_preserved": {
+    "groups": 10,
+    "elapsed_seconds": 16.497,
+    "reason_for_targeted_second_pass": "Complete planned receipt-access failure and soft/transient cases plus null predicate; no application defect or broad retest"
+  }
+}

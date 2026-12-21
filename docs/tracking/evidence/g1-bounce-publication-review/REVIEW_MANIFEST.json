@@ -1,0 +1,77 @@
+{
+  "state": "PREPARED FOR REVIEW ONLY; NO PUBLICATION/APPLICATION/AUTHORITY GRANTED",
+  "review_source_commit": "f657783f9905177fe943f4d1eab85e6aa53f96cb",
+  "local_main": "0328633a24c025b3e234681f157be5069556bfad",
+  "cached_origin_main": "0328633a24c025b3e234681f157be5069556bfad",
+  "remote_freshness": "NOT CHECKED; local refs only, not proof of current GitHub or live deployment",
+  "bounce": {
+    "runtime_file_count": 1,
+    "test_file_count": 2,
+    "files": [
+      {
+        "path": "src/app/api/resend/webhook/route.js",
+        "action": "MODIFY",
+        "runtime": true,
+        "before_sha256": "2a79099de5b3b1a4ab6f4d6fcedeb7220a710b4c59da6d841154dc62aec80b46",
+        "after_sha256": "b215dbd6148a665be6a92af15c55190695d4867c68f9044657876935279d44c9"
+      },
+      {
+        "path": "src/app/api/resend/webhook/route.test.js",
+        "action": "MODIFY",
+        "runtime": false,
+        "before_sha256": "1ab3ff29df7504db26f8640d9ad4105c7f51f43009b4673ce15dcf1deb18e90d",
+        "after_sha256": "4de74f05f4913d0e2c0436bede52cb04aa079d3fbfbab15ed3b27f0d1e8050a7"
+      },
+      {
+        "path": "src/app/api/resend/webhook/recovery.test.js",
+        "action": "ADD",
+        "runtime": false,
+        "before_sha256": null,
+        "after_sha256": "f58bb9bf632ff537da73f36d173616ec104d37cdd6bf5bce0d9f85bda944d37a"
+      }
+    ],
+    "selected_patch": "docs/tracking/evidence/g1-bounce-publication-review/bounce-selected-files.patch.gz",
+    "patch_sha256": "7d6f3a672c147199fdf90a7210d9f6b3fda4693abb2c6058ee1f13662756fc8c",
+    "local_main_apply_check": "PASS; patched source bytes exactly match tested candidate",
+    "recovery_code_commit": "45ec0460e31ed8941abb8a5259facc88dc8cb996",
+    "not_changed": [
+      "No Website dependencies/locks/config/env changes",
+      "No database migration required for bounce route",
+      "No cold/inbound worker, composer, brand, cadence or scheduler edits",
+      "No hosted records or provider settings changed"
+    ],
+    "patch_storage": "Lossless gzip; patch_sha256 refers to decompressed exact git diff bytes",
+    "archive_sha256": "cfa1b4ccda6bcdd8b7480ec5a50aff9bfb428cb1f37c455d0194a8163f91d031"
+  },
+  "G1": {
+    "project_id": "cutcpkegxwhnafrvfbcd",
+    "table": "public.leads",
+    "remove_only": "authenticated TRUNCATE",
+    "executor": "postgres",
+    "database": "postgres",
+    "relation_oid_at_original_preflight": "101914",
+    "candidate_file": "devtools/g1-production-package/review-artifact/20261218175923_g1_authenticated_leads_truncate.sql",
+    "sha256": "cf2e7a084547d06727b5022cd870b9ee8d948d9badbb09f22fae0a346edf5eb9",
+    "schema_change_count": "One privilege removal guarded by exact pre/post metadata assertions; proposed migration-ledger receipt only",
+    "fresh_change_window_baseline": "REQUIRED; old captured snapshot is not permission to apply",
+    "hook": "Captured source read/replayed enabled in isolated PG17; fresh digest/flags check required before apply",
+    "rollback": "No automatic regrant of risky privilege"
+  },
+  "guard": {
+    "file": "vercel.json",
+    "sha256": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c",
+    "deploymentEnabled": false,
+    "cron_definitions": "unchanged"
+  },
+  "positive_bounce_release_gate": "Actual route + Supabase/PostgREST end-to-end replay in isolated disposable environment; not yet run or approved for hosted use",
+  "current_verification": "13 signed-route tests;1686 Website tests/types/lint/build at45ec046;8 fresh SQL groups atf657783; no runtime code changes since",
+  "review_decisions_separate": [
+    "Source push/PR/merge only, with guard preserved and no automatic deployment",
+    "Isolated preview deployment/environment/test scope, if required; no new paid project without cost approval",
+    "Manual selected Website deployment/promotion with sending/enrichment off",
+    "Exact G1 database application and read-only post-checks; not implied by Website publication",
+    "Any shared-production signed-fixture data writes/cleanup require separate exact approval; not included"
+  ],
+  "operating_constraints": "Enrichment/sending/social/Reddit/ad writes and scheduler activation OFF; Stripe simulated; named contacts/tasks/Gmail/game/server/host untouched",
+  "publishing_or_applying_now": false
+}

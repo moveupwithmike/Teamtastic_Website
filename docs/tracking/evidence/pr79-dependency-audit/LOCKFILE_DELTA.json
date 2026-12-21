@@ -1,0 +1,32 @@
+[
+  {
+    "path": "node_modules/entities",
+    "old": "8.0.0",
+    "new": "9.0.0",
+    "dev": true
+  },
+  {
+    "path": "node_modules/is-bun-module/node_modules/semver",
+    "old": "7.8.0",
+    "new": "7.8.6",
+    "dev": true
+  },
+  {
+    "path": "node_modules/make-dir/node_modules/semver",
+    "old": "7.8.5",
+    "new": "7.8.6",
+    "dev": true
+  },
+  {
+    "path": "node_modules/parse5",
+    "old": "8.0.1",
+    "new": "8.1.1",
+    "dev": true
+  },
+  {
+    "path": "node_modules/semver",
+    "old": "6.3.1",
+    "new": "6.3.2",
+    "dev": true
+  }
+]

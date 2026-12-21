@@ -1,0 +1,42 @@
+{
+  "stage": "webpack-build",
+  "command": [
+    "npm",
+    "run",
+    "build",
+    "--",
+    "--webpack"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 14.431,
+  "resources_before": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 19456.00M  used = 18621.50M  free = 834.50M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    37Gi    91%    3.2M  391M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "resources_after": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 33%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 20480.00M  used = 19733.50M  free = 746.50M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   366Gi    36Gi    91%    3.2M  381M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "max_child_rss_os_units": 1068744704,
+  "sanitized_env": "allowlist only; no credentials/provider configuration; no inherited evidence capture flags except exact requested output path"
+}

@@ -1,0 +1,11 @@
+{
+  "prior_source_manifest": "docs/tracking/evidence/g1-production-preflight/SOURCE_SCAN.json",
+  "all_343_source_hashes_identical": true,
+  "pattern_positive_controls": "PASS",
+  "findings": {
+    "direct_leads_truncate": [],
+    "obvious_generic_sql_endpoint_names": [],
+    "request_supplied_sql": []
+  },
+  "limit": "Website lexical scope only; no excluded repositories, hosted bodies or runtime/maintenance behavior proof"
+}

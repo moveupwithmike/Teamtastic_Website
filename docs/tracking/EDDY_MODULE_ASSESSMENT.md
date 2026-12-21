@@ -1,3 +1,17 @@
+## PR #79 guarded Git publication approved; runtime remains inactive
+
+Compatible lockfile-only parse5/semver patches pass a clean install, lint, normal/strict types, all 1,619 Website tests, zero-vulnerability audit and Webpack build. All three mandatory GitHub checks passed on the patched source. The owner explicitly approved the guarded Git merge; the final documentation reconciliation must also pass the required checks. PR merge receipt and Git history identify completion. Git merge of PR #79 is now authorized. Website deployment and activation remain unauthorized. The exact G1 permission removal was separately approved, applied and independently verified; [application receipt](evidence/g1-approved-application/README.md) supersedes earlier G1 pending-approval/unapplied wording. Its original frozen SQL and historic receipts are retained unchanged. All operational restrictions remain.
+
+---
+
+## Reviewed G1/bounce source release; no live activation
+
+Source scope: one Website webhook route and two tests, frozen guarded G1 SQL, self-contained local QA tools and evidence. Thirteen signed unit tests,12 actual route/PostgREST groups,8 SQL groups and fresh main compatibility have scoped proof. Fresh G1 metadata matches the frozen package; permission still present. Database application, Website deployment and enrichment/sending are separate approvals and remain off. The deployment guard/crons are unchanged. Local-only conversation interfaces/schemas are not included in this release. All five production findings and seven deferrals remain OPEN.
+
+See [release evidence](evidence/g1-bounce-git-main-sync/README.md). Historical local artifact references identify their captured workspace and are not a claim that every referenced experiment is published or deployed.
+
+---
+
 ## Local conversation-aware beta accepted — December17,2026
 
 **Owner ACCEPTED** the22-case local beta and recorded regression/integrity results. [Acceptance scope](evidence/2026-12-17-conversation-aware-beta-acceptance/README.md). Authorized next: safely merge test/evidence files, then prepare an integration plan only. No application implementation, production data change, provider or feature activation. Guard/restrictions and tasks/Ashley/Gmail unchanged. Seven deferrals and five production findings OPEN. Earlier pending-human-review wording below is historical and superseded for this local scope.

@@ -1,0 +1,40 @@
+{
+  "original_findings": [
+    {
+      "finding": "Business-day scheduling",
+      "severity": "Medium",
+      "state": "OPEN",
+      "confirmed_source": "finalize_marketing_email_attempt uses accepted_at + make_interval(mins=>delay); weekday send-window alone does not enforce a business-day interval",
+      "next": "Agree exact calendar/timezone/cadence; implement and verify receipt-anchored due dates, weekends/DST/late approval/catch-up in isolated tests before activation"
+    },
+    {
+      "finding": "Verified threading",
+      "severity": "Medium",
+      "state": "OPEN",
+      "next": "Verify source parent/reference/provider support or keep neutral standalone subjects; no fabricated Re:/Fwd: or inferred thread headers"
+    },
+    {
+      "finding": "Cancellation race",
+      "severity": "High",
+      "state": "OPEN",
+      "next": "Exercise reply/opt-out vs claim/reservation/pre-handoff concurrency with fictional DB/stub provider; define irreversible handoff boundary and audit in-flight limits"
+    },
+    {
+      "finding": "Failed bounce-suppression recovery",
+      "severity": "High",
+      "state": "OPEN; local route repair passes code tests; DB verification blocked and no publication",
+      "confirmed_defect": "Recorded receipt could be acknowledged duplicate after suppression failure; persistence errors ignored",
+      "local_change": "Exact signed duplicate source verification; idempotent stop replay; suppression/message/deliverability failures return retryable error; terminal-status downgrade prevention",
+      "remaining": "Isolated DB contracts, deployed verification after explicit approval, durable recovery when provider retry budget ends, and dispatch recheck/concurrency assurance"
+    },
+    {
+      "finding": "Three-email termination/cross-campaign re-entry",
+      "severity": "High",
+      "state": "OPEN",
+      "next": "Atomic cross-campaign/touch count and stop enforcement including uncertain reservations; fourth-touch rejection and concurrent worker tests. No pilot activation until proven"
+    }
+  ],
+  "seven_phase2_deferrals": "OPEN; none closed by this route repair",
+  "G1": "Installed platform-hook source read/inspected read-only; exact-source local runtime test blocked by stopped Docker; no production permission change",
+  "authority": "Source/context/editorial approval never authorizes sending/scheduling; original tasks and records unchanged"
+}

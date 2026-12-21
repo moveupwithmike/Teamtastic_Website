@@ -1,0 +1,21 @@
+{
+  "devtools/g1-leads-truncate/README.md": "2a15022d5b18ce8fbdcaf39debbb054a1c238efdfcddd760d2ed7fdd75f2a16a",
+  "devtools/g1-leads-truncate/fixture.sql": "2fb528af51d584b26d406dd9ccf77edab7094bd3d2d9b31f1ebc8af2f15dc9bc",
+  "devtools/g1-leads-truncate/revoke-fixture-truncate.sql": "fa21b56dd881ee31d883346afd0b2edaa53a3644cc35c44a94d412c80e430caf",
+  "devtools/g1-leads-truncate/verify.mjs": "84d951bdb2719b7156ada3fdbe80c16453224a4dec7674cf44910de804275a65",
+  "docs/tracking/EDDY_MODULE_ASSESSMENT.json": "f0bc08fbc6465c61610a13d3015486e6dd481ce8847adbf4f1b00be958ea7ee7",
+  "docs/tracking/EDDY_MODULE_ASSESSMENT.md": "bf89fae4604dd96a597b7c35a2b7cf5ceb373d6788a3e00c0d6ce5e84008ebe8",
+  "docs/tracking/evidence/g1-isolated-fix/BASELINE.json": "f2cc2609f1abb3d8f57b75ecb804559874b172b6f2a4ef5a3856969d43423998",
+  "docs/tracking/evidence/g1-isolated-fix/INTEGRITY_AND_CLEANUP.json": "045ad535af90fb6f4fdba7e553ff47927c3ff1b425cbaeb8c0f1009cd2e13b1f",
+  "docs/tracking/evidence/g1-isolated-fix/README.md": "602a6fa184440742963f6b44203fa21dd77fcaded92eb0dfa7a98bdc6d5f5da4",
+  "docs/tracking/evidence/g1-isolated-fix/driver-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "docs/tracking/evidence/g1-isolated-fix/driver-lint.stage.json": "6de9f8a53258b55860c4675ed4f0207090d6e30285e6aaf5554c4821761a9694",
+  "docs/tracking/evidence/g1-isolated-fix/driver-syntax.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "docs/tracking/evidence/g1-isolated-fix/driver-syntax.stage.json": "508f6628eb96da7998cec15ce47e5a57d0b15c9a19305c3da6b4ede9dd240d43",
+  "docs/tracking/evidence/g1-isolated-fix/sql-first.json": "322603fd563da34595a62d2824b5b4a1846b291531a3d08b77570cf5c6108f07",
+  "docs/tracking/evidence/g1-isolated-fix/sql-first.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "docs/tracking/evidence/g1-isolated-fix/sql-first.stage.json": "256a3dc20472936868d2c71c27bb48c97546eb9f98b5084c644bd3122f6e5013",
+  "docs/tracking/evidence/g1-isolated-fix/stage-runner.py": "cc0c96740bbc3996e3de943d0f61c4a1ed8d4c4e6bb46f677aafbe45bc05605b",
+  "docs/tracking/evidence/g1-isolated-fix/website-focused.log.gz": "26e89b26bb46b71126faf7b6f8975412f3059236af73239e125e4a3d0646cfdd",
+  "docs/tracking/evidence/g1-isolated-fix/website-focused.stage.json": "0628cca85ca6873846fb5c2e6e4a1ae73cf1d8f6f8daa8ebdf15a54990c698af"
+}

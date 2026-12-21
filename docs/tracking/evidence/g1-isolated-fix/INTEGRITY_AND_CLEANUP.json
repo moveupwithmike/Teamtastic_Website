@@ -1,0 +1,15 @@
+{
+  "baseline_commit": "6c0d53760829cccaffb60b9c8037b28fa391e830",
+  "baseline_files_compared": 849,
+  "mismatches": [],
+  "guard_crons_runtime_migrations_and_lockfiles": "all baseline files unchanged",
+  "fictional_cluster_cleanup": {
+    "graceful_shutdown": true,
+    "owned_postmaster_absent": true,
+    "owned_directory_and_sockets_absent": true
+  },
+  "fresh_owned_directory_absence_exit": 0,
+  "hosted_connections_this_run": 0,
+  "production_or_named_record_reads_or_writes": 0,
+  "limitation": "Source hashes prove local bytes only; no fresh production record/control hash or hosted configuration check performed or claimed."
+}

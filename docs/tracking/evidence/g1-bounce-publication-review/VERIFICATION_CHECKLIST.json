@@ -1,0 +1,30 @@
+{
+  "review_only": true,
+  "G1": {
+    "fresh_project_target_and_frozen_baseline_match": "REQUIRED_NOT_RUN_THIS_REVIEW",
+    "fresh_revoke_hook_hash_flags_count": "REQUIRED_NOT_RUN_THIS_REVIEW",
+    "exact_SQL_application": "NOT_AUTHORIZED_NOT_RUN",
+    "independent_effective_denial_and_other_rights_preserved": "PENDING_AUTHORIZED_APPLICATION",
+    "migration_ledger_receipt": "PENDING_AUTHORIZATION",
+    "hosted_truncate_probe": "PROHIBITED"
+  },
+  "bounce": {
+    "local_mocked_signed_route_tests": "13_PASS_HISTORICAL_SOURCE_MATCHED",
+    "local_full_tests_types_lint_build": "1686_PASS_HISTORICAL_SOURCE_MATCHED",
+    "local_SQL_contracts_and_captured_hook": "8_PASS_FRESH_PREVIOUS_CHECKPOINT",
+    "selected_patch_on_cached_main": "PASS_FRESH_SOURCE_ONLY",
+    "actual_route_PostgREST_isolated_end_to_end": "REQUIRED_NOT_RUN",
+    "fresh_remote_live_baseline_and_merge_checks": "REQUIRED_NOT_RUN",
+    "production_deployment": "NOT_AUTHORIZED_NOT_RUN",
+    "production_nonwriting_signature_denial_and_provenance": "PENDING_SEPARATE_APPROVAL",
+    "shared_production_valid_signed_QA_probe": "EXCLUDED_REQUIRES_SEPARATE_DATA_SIDE_EFFECT_APPROVAL"
+  },
+  "control_gates": [
+    "Sending/enrichment stay off at every stage",
+    "Guard/crons immutable",
+    "No named record/task/Gmail or game/host access",
+    "No duplicate source overwrite or suppression removal",
+    "Failure/ambiguity stops mutation; no automatic replay/regrant"
+  ],
+  "overall": "PREPARED_FOR_REVIEW; NOT_AN_EXECUTION_OR_ACTIVATION_APPROVAL"
+}

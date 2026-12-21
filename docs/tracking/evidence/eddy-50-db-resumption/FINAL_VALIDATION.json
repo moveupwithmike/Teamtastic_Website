@@ -1,0 +1,13 @@
+{
+  "prior_failure_and_code_evidence_manifest": "unchanged; hash verified",
+  "source_code_and_tests": "unchanged;864 baseline hashes match",
+  "guard_crons_migrations_locks": "unchanged",
+  "new_scope": "new resumption evidence and two status documents only",
+  "fresh_database_checks": 8,
+  "SQL_code_defects_found": 0,
+  "owned_cleanup": "PASS",
+  "production_calls": 0,
+  "enrichment_calls": 0,
+  "emails_sent": 0,
+  "push_merge_deploy_activate": false
+}

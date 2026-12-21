@@ -1,0 +1,31 @@
+-- Fictional route/PostgREST contract fixture; never a hosted migration.
+create table public.resend_webhook_events(id uuid primary key default gen_random_uuid(),svix_id text not null unique,event_type text not null,provider_message_id text,recipient text,raw_payload jsonb not null default '{}',processed_at timestamptz not null default now());
+create table public.suppression_list(id uuid primary key default gen_random_uuid(),email text not null,email_normalized text generated always as(lower(btrim(email))) stored unique,reason text not null,source text,provider_event_id text);
+create table public.messages(id uuid primary key default gen_random_uuid(),provider text not null,provider_message_id text unique,status text,direction text default 'outbound',message_type text default 'qa_fixture',created_at timestamptz default now());
+create table public.agent_log(agent_name text,action text,outcome text,decision jsonb);
+create table public.system_config(id boolean primary key,master_enabled boolean,prospecting_enabled boolean,enrichment_enabled boolean,outbound_mode text,outbound_auto_paused boolean,updated_at timestamptz default now());
+insert into public.system_config values(true,false,false,false,'off',false,now());
+create schema qa_guard;
+create table qa_guard.failpoints(target text primary key,enabled boolean not null);
+create function qa_guard.fail_write() returns trigger language plpgsql set search_path='' as $$begin if exists(select 1 from qa_guard.failpoints where target=TG_TABLE_NAME and enabled)then raise exception 'Owned QA injected failure';end if;return NEW;end;$$;
+create trigger qa_fail_suppression before insert or update on public.suppression_list for each row execute function qa_guard.fail_write();
+create trigger qa_fail_message before update on public.messages for each row execute function qa_guard.fail_write();
+create function public.check_outbound_deliverability() returns jsonb language plpgsql security invoker set search_path='' as $$declare n integer;b integer;c integer;paused boolean;begin
+ if exists(select 1 from qa_guard.failpoints where target='deliverability' and enabled)then raise exception 'Owned QA injected deliverability failure';end if;
+ select count(*)filter(where status in('sent','delivered','bounced','complained')),count(*)filter(where status='bounced'),count(*)filter(where status='complained')into n,b,c from public.messages where direction='outbound'and message_type='prospecting'and created_at>=now()-interval '7 days';
+ paused:=n>=10 and(case when n>0 then b::numeric/n else 0 end>=0.05 or case when n>0 then c::numeric/n else 0 end>=0.001);
+ if paused then update public.system_config set outbound_auto_paused=true where id and not outbound_auto_paused;end if;
+ return jsonb_build_object('paused',paused,'sent_count',n,'bounce_count',b,'complaint_count',c);
+end;$$;
+alter table public.resend_webhook_events enable row level security;
+alter table public.suppression_list enable row level security;
+alter table public.messages enable row level security;
+alter table public.agent_log enable row level security;
+alter table public.system_config enable row level security;
+revoke all on function public.check_outbound_deliverability()from public,anon,authenticated;
+grant usage on schema public,qa_guard to service_role;
+grant select,insert on public.resend_webhook_events to service_role;
+grant select,insert,update on public.messages,public.suppression_list,public.system_config to service_role;
+grant insert on public.agent_log to service_role;
+grant select on qa_guard.failpoints to service_role;
+grant execute on function public.check_outbound_deliverability()to service_role;

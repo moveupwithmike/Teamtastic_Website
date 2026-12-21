@@ -1,0 +1,15 @@
+{
+  "command": [
+    "supabase",
+    "--workdir",
+    "OWNED_UNLINKED_TMP",
+    "migration",
+    "new",
+    "g1_authenticated_leads_truncate"
+  ],
+  "exit": 0,
+  "stdout": "Created new migration at supabase/migrations/20261218175923_g1_authenticated_leads_truncate.sql\n",
+  "filename": "20261218175923_g1_authenticated_leads_truncate.sql",
+  "hosted_actions": 0,
+  "staging_cleanup": "owned directory removed after artifact copy"
+}
