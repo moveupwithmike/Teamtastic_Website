@@ -21,3 +21,7 @@ PR #79 stays draft and unmerged. Enrichment, sending, social publishing, Reddit/
 ## Final local result
 
 PASS: clean install, lint (one existing image warning), normal types, all 1,619 tests across 145 files, npm audit (zero vulnerabilities), configured strict types and Webpack build. Fresh CI on the updated PR remains a separate required gate. No application source, configuration, workflow, guard or cron changes. Existing Node deprecation/no-build-cache messages and npm install-script warnings are retained; none required weakening verification.
+
+## Fresh GitHub verification
+
+All three required checks passed on 69c6b0f17277c7a9e273b63d3496d6b4406bad57: check (includes audit and strict types), database-regression and edge-functions-typecheck. Full final receipt retained. Vercel before/after shows no new deployment. PR remains draft/open/unmerged. This final receipt and status reconciliation are preserved locally without triggering another identical CI run; the tested fix itself is pushed to PR #79.

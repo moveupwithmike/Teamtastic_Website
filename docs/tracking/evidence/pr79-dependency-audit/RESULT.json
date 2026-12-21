@@ -1,5 +1,5 @@
 {
-  "recommendation": "PASS for focused dependency remediation; report before merge",
+  "recommendation": "PASS for dependency fix; ready for owner merge review, NOT merged",
   "changes": [
     {
       "path": "node_modules/entities",
@@ -69,9 +69,20 @@
   "strict_types": "PASS",
   "webpack_build": "PASS",
   "clean_install": "PASS; own node_modules, no shared dependency mutation",
-  "required_github_checks": "TO RUN on updated source; historical failure retained",
+  "required_github_checks": {
+    "result": "ALL THREE PASS",
+    "source_commit": "69c6b0f17277c7a9e273b63d3496d6b4406bad57",
+    "run_url": "https://github.com/moveupwithmike/Teamtastic_Website/actions/runs/50919528080",
+    "checks": {
+      "database-regression": "success",
+      "check": "success",
+      "edge-functions-typecheck": "success"
+    }
+  },
   "source_integrity": "protected files byte-identical; only lockfile plus evidence/status changed",
   "G1": "Previously approved/applied/verified; receipt reconciled without reapplication",
   "PR79": "DRAFT/OPEN/UNMERGED",
-  "restrictions": "unchanged; no deployment or activation; no production actions this task"
+  "restrictions": "unchanged; no deployment or activation; no production actions this task",
+  "deployment_verification": "No new deployment after guarded PR update",
+  "evidence_scope": "Tests and fixed lockfile belong to PR release worktree at source commit above; this preserved QA branch is not asserted to have the patched dependency tree"
 }

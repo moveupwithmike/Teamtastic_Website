@@ -1,6 +1,6 @@
-## PR #79 dependency remediation passes local checks; awaiting merge review
+## PR #79 guarded Git publication approved; runtime remains inactive
 
-Compatible lockfile-only parse5/semver patches pass a clean install, lint, normal/strict types, all 1,619 Website tests, zero-vulnerability audit and Webpack build. Mandatory GitHub checks must pass on the updated PR before an owner-authorized merge. No merge, deployment or activation is authorized. The exact G1 permission removal was separately approved, applied and independently verified; [application receipt](evidence/g1-approved-application/README.md) supersedes earlier G1 pending-approval/unapplied wording. Its original frozen SQL and historic receipts are retained unchanged. All operational restrictions remain.
+Compatible lockfile-only parse5/semver patches pass a clean install, lint, normal/strict types, all 1,619 Website tests, zero-vulnerability audit and Webpack build. All three mandatory GitHub checks passed on the patched source. The owner explicitly approved the guarded Git merge; the final documentation reconciliation must also pass the required checks. PR merge receipt and Git history identify completion. Git merge of PR #79 is now authorized. Website deployment and activation remain unauthorized. The exact G1 permission removal was separately approved, applied and independently verified; [application receipt](evidence/g1-approved-application/README.md) supersedes earlier G1 pending-approval/unapplied wording. Its original frozen SQL and historic receipts are retained unchanged. All operational restrictions remain.
 
 ---
 
