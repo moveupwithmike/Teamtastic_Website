@@ -1,3 +1,9 @@
+## Supabase permission question sent — guidance only
+
+The owner-authorized pg_net question was sent once from accendollc@gmail.com to support@supabase.com and verified in Gmail Sent with the approved body and no attachments. Delivery/ticket acknowledgement is not yet established. [Send receipt](evidence/pg-net-support-send/SEND_RECEIPT.json). Hosted permission remediation remains NO-GO pending review/support guidance; no change permission was granted. Enrichment/customer sending off, guard/all restrictions preserved; no hosted changes, push, merge or deployment.
+
+---
+
 ## pg_net dependencies reviewed — remediation plan ready, application NO-GO
 
 Read-only scan found 25 stored-function candidates, one lead-notification trigger and 19 matching scheduled jobs (15 active), among 50 jobs. All jobs use postgres; all 32 existing roles inherit the net surface. Proposed safe direction: preserve those current roles' effective rights explicitly, then remove PUBLIC on exactly 16 net objects, excluding future handoff roles. The managed owner is supabase_admin; current postgres has no grant authority or SET path to it. [Plan, limits and validation/rollback gates](evidence/pg-net-dependency-review/REMEDIATION_PLAN.md). A support question is drafted, not sent. No live request/job/trigger, hosted change, runtime implementation, push/merge/deploy or activation. Guard/off controls preserved; five findings and seven deferrals OPEN.
