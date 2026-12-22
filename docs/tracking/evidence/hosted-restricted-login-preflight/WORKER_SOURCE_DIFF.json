@@ -1,0 +1,62 @@
+{
+  "deployment_version": 34,
+  "scope": "metadata/source comparison only; no publication",
+  "files": [
+    {
+      "name": "send-approved-outreach/index.ts",
+      "local_path": "supabase/functions/send-approved-outreach/index.ts",
+      "exists": true,
+      "matches_live": true,
+      "live_sha256": "c1938d42cf2684cd6105bcd1f7de7399aed2ef5c253751b90176828881eb7635",
+      "local_sha256": "c1938d42cf2684cd6105bcd1f7de7399aed2ef5c253751b90176828881eb7635"
+    },
+    {
+      "name": "send-approved-outreach/handler.ts",
+      "local_path": "supabase/functions/send-approved-outreach/handler.ts",
+      "exists": true,
+      "matches_live": false,
+      "live_sha256": "e23210ed64984364f819e5a8452c446ca69ba6c124e566018bd055c5244fec80",
+      "local_sha256": "ae7dfdc6e84074c83196d94ef51c50cb19a1d2f3ac66dce21fa16cfaf64115ac"
+    },
+    {
+      "name": "_shared/runtime.ts",
+      "local_path": "supabase/functions/_shared/runtime.ts",
+      "exists": true,
+      "matches_live": false,
+      "live_sha256": "2e8e4e85f99b4656f876490adf5bdfc96a6ca561a995ab602dd7630a932d5ac0",
+      "local_sha256": "2e20649bf3b1e0d33be9ed707ecbeb5a425e9c993144ec288030a2b64ca8939e"
+    },
+    {
+      "name": "_shared/marketing-delivery.ts",
+      "local_path": "supabase/functions/_shared/marketing-delivery.ts",
+      "exists": true,
+      "matches_live": false,
+      "live_sha256": "e46f8dbbcfe9aad10e72424554bb02cc92e9681e25f5899633d5cbb39a236751",
+      "local_sha256": "f1fbe7b01e7ae7b6f268fec718e35e156150bf624b8e7de341371167991c6dde"
+    },
+    {
+      "name": "_shared/email.ts",
+      "local_path": "supabase/functions/_shared/email.ts",
+      "exists": true,
+      "matches_live": false,
+      "live_sha256": "eb55732d279b06059a41c919dedd2819b979ba2707147ee97379768936ff0f1f",
+      "local_sha256": "47cf5e8c6a4aa1ac2a31dfca98ff9419fe838a2f8ade538116051951016f75ae"
+    },
+    {
+      "name": "_shared/outreach.ts",
+      "local_path": "supabase/functions/_shared/outreach.ts",
+      "exists": true,
+      "matches_live": true,
+      "live_sha256": "573e24ec441c821fc78186a4b610c5ef357ca924eb0ac9f6b8c7661571df6cf9",
+      "local_sha256": "573e24ec441c821fc78186a4b610c5ef357ca924eb0ac9f6b8c7661571df6cf9"
+    },
+    {
+      "name": "send-approved-outreach/deno.json",
+      "local_path": "supabase/functions/send-approved-outreach/deno.json",
+      "exists": true,
+      "matches_live": true,
+      "live_sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537",
+      "local_sha256": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537"
+    }
+  ]
+}

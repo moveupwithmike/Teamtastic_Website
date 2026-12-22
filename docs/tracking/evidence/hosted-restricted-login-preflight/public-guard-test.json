@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "NOINHERIT does not remove PUBLIC schema/table/function rights",
+      "status": "passed",
+      "metadata": {
+        "schema_usage": true,
+        "queue_insert": true,
+        "http_execute": true
+      }
+    },
+    {
+      "name": "exact guard refuses inherited network authority before any handoff role creation",
+      "status": "passed"
+    },
+    {
+      "name": "guard accepts a stand-in namespace without inherited PUBLIC reachability",
+      "status": "passed"
+    },
+    {
+      "name": "no HTTP function or request queue row used; fixture queue remains empty",
+      "status": "passed"
+    }
+  ],
+  "provider_calls": 0,
+  "extension_stub_only": true,
+  "guard_sha256": "abc84531d54524d9f9d7e7c23d5195f5ab89b270978720b726272df2ed36b834",
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797909378899_90c759",
+      "port": 25223,
+      "cluster_name": "eddy-p2c-infra-1797909378899_90c759",
+      "token": "50d78765-7e7b-4860-8bba-b36163d67c79",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T03:16:18.900Z",
+        "milliseconds": 311
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T03:16:19.217Z",
+        "milliseconds": 6492
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T03:16:25.708Z",
+        "milliseconds": 852
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T03:16:26.561Z",
+        "milliseconds": 462
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T03:16:27.023Z",
+        "milliseconds": 348
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T03:16:27.372Z",
+        "milliseconds": 620
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797909378899_90c759",
+      "directory": "/tmp/eddy-p2c-infra-1797909378899_90c759/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "cleanup": true
+}

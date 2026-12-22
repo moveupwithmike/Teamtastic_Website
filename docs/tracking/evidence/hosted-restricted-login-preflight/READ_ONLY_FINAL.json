@@ -1,0 +1,520 @@
+{
+  "catalog": {
+    "views": [
+      {
+        "hash": "b8078351eb20e59114c6027e857f9652",
+        "name": "latest_production_record_classifications",
+        "options": [
+          "security_invoker=true"
+        ]
+      },
+      {
+        "hash": "bb3f4218e9d1dc6a6c46cc84d6a15484",
+        "name": "production_record_classification_status",
+        "options": [
+          "security_invoker=true"
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "bookings",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "04bce83ed18a975cb08794ed3e4fd7b5",
+        "constraint_hash": "e59754ffe8415dc7794e61f4c52001da"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "clients",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "e16b99a319ab26ff9740efd41dd61167",
+        "constraint_hash": "4b63ac5e4d9f5bf189c8b6cc090de57e"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "deals",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "4e4d0000c7b0a4bbd6be378fe3874b14",
+        "constraint_hash": "62d982da369a8b384a15cff248c27805"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": false,
+        "kind": "v",
+        "name": "latest_production_record_classifications",
+        "owner": "postgres",
+        "options": [
+          "security_invoker=true"
+        ],
+        "force_rls": false,
+        "column_hash": "bef6e36a5324fd610caee7e66a869f61",
+        "constraint_hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwdxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "leads",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "4ec313878aa6d627957cef4f025bf54b",
+        "constraint_hash": "139cdc10b7fcf84fe9732123f8a12290"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "marketing_email_attempts",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "2a714dad0f42a838cdb0756cfd1cc28a",
+        "constraint_hash": "0a2d30ee9c16f1842fe6716e7acd4c25"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "messages",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "24a64710506d201a6e2d68e999050011",
+        "constraint_hash": "fa839759a8cbf3dc5cdcc42ad784ca71"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "outreach_drafts",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "705ea3a1ffc4b203736458a94085c478",
+        "constraint_hash": "ae349cefc5205c4137095699510d9324"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": false,
+        "kind": "v",
+        "name": "production_record_classification_status",
+        "owner": "postgres",
+        "options": [
+          "security_invoker=true"
+        ],
+        "force_rls": false,
+        "column_hash": "98f9e4374e5560a501a6c2ab900b42ef",
+        "constraint_hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "production_record_classifications",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "febc8bac89a67cd51130eeecf95dd671",
+        "constraint_hash": "88c8f9d862db52114ec89186f0cd82d4"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "prospects",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "b5d5959d270b7fcc5a7da5d2247189ce",
+        "constraint_hash": "5b480ed525a0e608cb161c30f524c257"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "sequence_enrollments",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "ba0fe47d5f1f5ba6ac9d5bf15c38ad9d",
+        "constraint_hash": "8e711b5edccdb601a38dd5187d120f39"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "suppression_list",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "ddbd5884bd06a0d17b06f8c78f629f99",
+        "constraint_hash": "3ec35d2ef9c60c1252cef7d58fc9d740"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "system_config",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "5b1c7cc2782817236280540c45a6bd61",
+        "constraint_hash": "6f3a59884784dc9f61944ee33afcaf22"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "tasks",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "09b090ce325f4e0249a3f9b82e00afd1",
+        "constraint_hash": "dd9db05e4c5682c7ebdd2af7b1e7e286"
+      }
+    ],
+    "controls": {
+      "outbound_mode": "off",
+      "nurture_enabled": false,
+      "prospecting_enabled": false,
+      "social_master_enabled": false,
+      "linkedin_write_enabled": false,
+      "meta_ads_write_enabled": false,
+      "google_ads_write_enabled": false,
+      "phase3_enrichment_enabled": false,
+      "sequence_followups_enabled": false,
+      "manual_apollo_enrichment_enabled": false,
+      "advertising_safety_monitor_enabled": false,
+      "organic_reddit_commercial_approval_confirmed": false
+    },
+    "policies": [
+      {
+        "cmd": "ALL",
+        "qual": "(private.has_backoffice_role(ARRAY['admin'::text]) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "clients",
+        "permissive": "PERMISSIVE",
+        "policyname": "Allow admin manage clients",
+        "schemaname": "public",
+        "with_check": "(private.has_backoffice_role(ARRAY['admin'::text]) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "true",
+        "roles": [
+          "service_role"
+        ],
+        "tablename": "clients",
+        "permissive": "PERMISSIVE",
+        "policyname": "Allow service_role full clients",
+        "schemaname": "public",
+        "with_check": "true"
+      },
+      {
+        "cmd": "UPDATE",
+        "qual": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.client_id = clients.id) AND (cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.portal_role = 'client_admin'::text)))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "clients",
+        "permissive": "PERMISSIVE",
+        "policyname": "Client admins can update their own client",
+        "schemaname": "public",
+        "with_check": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.client_id = clients.id) AND (cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.portal_role = 'client_admin'::text)))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.client_id = clients.id) AND (cc.user_id = ( SELECT auth.uid() AS uid))))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "clients",
+        "permissive": "PERMISSIVE",
+        "policyname": "Client contacts can read their client",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "qual": "private.has_backoffice_role(ARRAY['admin'::text])",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "leads",
+        "permissive": "PERMISSIVE",
+        "policyname": "Allow admin read/write",
+        "schemaname": "public",
+        "with_check": "private.has_backoffice_role(ARRAY['admin'::text])"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "true",
+        "roles": [
+          "service_role"
+        ],
+        "tablename": "leads",
+        "permissive": "PERMISSIVE",
+        "policyname": "Allow service_role full access",
+        "schemaname": "public",
+        "with_check": "true"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "true",
+        "roles": [
+          "service_role"
+        ],
+        "tablename": "marketing_email_attempts",
+        "permissive": "PERMISSIVE",
+        "policyname": "marketing_email_backend_only",
+        "schemaname": "public",
+        "with_check": "true"
+      }
+    ],
+    "triggers": [
+      {
+        "name": "messages_handle_inbound",
+        "table": "messages",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER messages_handle_inbound AFTER INSERT ON public.messages FOR EACH ROW WHEN ((new.direction = 'inbound'::text)) EXECUTE FUNCTION automation.handle_inbound_message()",
+        "function_hash": "fbf13532ad31232173d635885cb18c96"
+      },
+      {
+        "name": "messages_touch_updated_at",
+        "table": "messages",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER messages_touch_updated_at BEFORE UPDATE ON public.messages FOR EACH ROW EXECUTE FUNCTION automation.touch_updated_at()",
+        "function_hash": "8d7f7f671fafd0d75ac6d622a2da802c"
+      },
+      {
+        "name": "eddie_evidence_draft_guard",
+        "table": "outreach_drafts",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER eddie_evidence_draft_guard BEFORE INSERT OR UPDATE OF status, body_text, subject ON public.outreach_drafts FOR EACH ROW EXECUTE FUNCTION automation.guard_eddie_evidence_draft()",
+        "function_hash": "bf08f2e736458089d4cdbc1fa5c92a9d"
+      },
+      {
+        "name": "outreach_drafts_phase4_escalation",
+        "table": "outreach_drafts",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER outreach_drafts_phase4_escalation AFTER INSERT OR UPDATE OF subject, body_text ON public.outreach_drafts FOR EACH ROW EXECUTE FUNCTION automation.evaluate_pipeline_draft()",
+        "function_hash": "9688647242d98ed89c70e0cc2bc21233"
+      },
+      {
+        "name": "outreach_drafts_touch_updated_at",
+        "table": "outreach_drafts",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER outreach_drafts_touch_updated_at BEFORE UPDATE ON public.outreach_drafts FOR EACH ROW EXECUTE FUNCTION automation.touch_updated_at()",
+        "function_hash": "8d7f7f671fafd0d75ac6d622a2da802c"
+      },
+      {
+        "name": "prospects_touch_updated_at",
+        "table": "prospects",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER prospects_touch_updated_at BEFORE UPDATE ON public.prospects FOR EACH ROW EXECUTE FUNCTION automation.touch_updated_at()",
+        "function_hash": "8d7f7f671fafd0d75ac6d622a2da802c"
+      },
+      {
+        "name": "sequence_enrollments_touch_updated_at",
+        "table": "sequence_enrollments",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER sequence_enrollments_touch_updated_at BEFORE UPDATE ON public.sequence_enrollments FOR EACH ROW EXECUTE FUNCTION automation.touch_updated_at()",
+        "function_hash": "8d7f7f671fafd0d75ac6d622a2da802c"
+      }
+    ],
+    "functions": [
+      {
+        "acl": "{postgres=X/postgres}",
+        "hash": "9688647242d98ed89c70e0cc2bc21233",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "automation.evaluate_pipeline_draft()"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "bf08f2e736458089d4cdbc1fa5c92a9d",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "automation.guard_eddie_evidence_draft()"
+      },
+      {
+        "acl": "{postgres=X/postgres}",
+        "hash": "fbf13532ad31232173d635885cb18c96",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "automation.handle_inbound_message()"
+      },
+      {
+        "acl": "{postgres=X/postgres}",
+        "hash": "8d7f7f671fafd0d75ac6d622a2da802c",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "automation.touch_updated_at()"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "c85ec4c3c1bef86b4b1a04bef780d82b",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "begin_marketing_email_attempt(text,text,uuid,text,jsonb)"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "eb9c124b47d54f063619995c3c79ec55",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "claim_campaign_outreach()"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "4b9d2e7647539c51d47e1e80fcc9aef6",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "finalize_marketing_email_attempt(uuid)"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "c4e57652be84da28454e4d4cc7953488",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "record_email_send_result(text,boolean)"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "af1956d6366d8a763cf3bb0e608d6cc9",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "reserve_email_send(text,text)"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "bce2f42f3b1961920602cacc4fea904e",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "settle_marketing_email_attempt(uuid,text,timestamp with time zone,boolean,text)"
+      }
+    ],
+    "checked_at": "2026-12-22T03:17:10.151336+00:00",
+    "cron_flags": [
+      {
+        "name": "draft-sequence-followups",
+        "active": false,
+        "schedule": "10 13 * * 1-5"
+      },
+      {
+        "name": "phase3-apollo-enrichment",
+        "active": true,
+        "schedule": "15 12 * * 1-5"
+      },
+      {
+        "name": "quiz-abandoner-nurture",
+        "active": true,
+        "schedule": "0 * * * *"
+      },
+      {
+        "name": "send-approved-outreach",
+        "active": false,
+        "schedule": "*/30 13-21 * * 1-5"
+      },
+      {
+        "name": "website-advertising-safety",
+        "active": false,
+        "schedule": "*/5 * * * *"
+      }
+    ],
+    "control_hash": "34dc83b899e224cccc2faaf8304bf9e9",
+    "additional_controls": {
+      "master_enabled": true,
+      "outbound_auto_paused": false,
+      "phase4_email_enabled": false
+    },
+    "public_table_privileges": 15
+  },
+  "identity": {
+    "net_acl": "{supabase_admin=UC/supabase_admin,=U/supabase_admin,supabase_functions_admin=U/supabase_admin,postgres=U/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin}",
+    "new_roles": 0,
+    "checked_at": "2026-12-22T03:17:36.452518+00:00",
+    "new_schema": false,
+    "new_functions": 0,
+    "new_claim_table": false,
+    "network_public_function_count": 3
+  },
+  "issue_coverage": {
+    "keys": [
+      "issues",
+      "checks"
+    ],
+    "checks": [
+      {
+        "type": "security",
+        "status": "complete"
+      },
+      {
+        "type": "performance",
+        "status": "complete"
+      },
+      {
+        "type": "health",
+        "status": "complete"
+      }
+    ]
+  },
+  "syntax_failure": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"error\":{\"name\":\"HttpException\",\"message\":\"Failed to run sql query: ERROR:  42601: syntax error at or near \\\"FROM\\\"\\nLINE 14:  'tables',(SELECT jsonb_agg(jsonb_build_object('name',t.relname,'kind',t.relkind,'owner',pg_get_userbyid(t.relowner),'acl',coalesce(t.relacl,acldefault('r',t.relowner))::text,'rls',t.relrowsecurity,'force_rls',t.relforcerowsecurity,'options',t.reloptions,'column_hash',(SELECT md5(string_agg(jsonb_build_array(a.attname,format_type(a.atttypid,a.atttypmod),a.attnotnull,a.attgenerated,coalesce(md5(pg_get_expr(d.adbin,d.adrelid)),''),a.attacl::text)::text,',' ORDER BY a.attnum)) FROM pg_attribute a LEFT JOIN pg_attrdef d ON d.adrelid=a.attrelid AND d.adnum=a.attnum WHERE a.attrelid=t.oid AND a.attnum>0 AND NOT a.attisdropped),'constraint_hash',(SELECT md5(coalesce(string_agg(pg_get_constraintdef(c.oid),',' ORDER BY c.conname),'')) FROM pg_constraint c WHERE c.conrelid=t.oid))) ORDER BY t.relname) FROM targets t),\\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^\\n\"}}"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  }
+}

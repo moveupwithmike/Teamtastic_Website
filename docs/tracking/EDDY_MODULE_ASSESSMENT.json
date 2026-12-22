@@ -13585,8 +13585,8 @@
     "evidence": "docs/tracking/evidence/handoff-connection-recovery/REPORT.md"
   },
   "hosted_restricted_login_plan": {
-    "status": "PREPARED FOR REVIEW; no implementation or hosted verification",
-    "recommendation": "GO for separately scoped read-only preflight and local exact-package preparation; NO-GO for application/credentials/deployment/activation",
+    "status": "read-only preflight performed; package readiness BLOCKED by inherited PUBLIC network authority",
+    "recommendation": "NO-GO for application/credentials/deployment; review separate pg_net dependency/remediation scope",
     "baseline": "a85707b",
     "proposed_counts": {
       "roles": 2,
@@ -13611,6 +13611,44 @@
     "five_findings": "OPEN",
     "seven_deferrals": "OPEN",
     "evidence": "docs/tracking/evidence/hosted-restricted-login-plan/PLAN.md",
-    "inventory": "docs/tracking/evidence/hosted-restricted-login-plan/PROPOSED_INVENTORY.json"
+    "inventory": "docs/tracking/evidence/hosted-restricted-login-plan/PROPOSED_INVENTORY.json",
+    "latest_preflight": "docs/tracking/evidence/hosted-restricted-login-preflight/REPORT.md"
+  },
+  "hosted_restricted_login_preflight": {
+    "status": "bounded read-only baseline complete; hosted readiness BLOCKED",
+    "project": "cutcpkegxwhnafrvfbcd",
+    "before": "2026-12-22T03:11:11Z",
+    "after": "2026-12-22T03:17:36Z",
+    "off_controls_unchanged": true,
+    "new_handoff_objects": "absent",
+    "existing_core_7_function_hashes": "unchanged",
+    "hosted_blocker": "PUBLIC net schema/function/table/sequence rights inherited by any new login; no per-role REVOKE/NOINHERIT exemption",
+    "outbound_or_queue_functions_executed": false,
+    "queue_contents_read": false,
+    "candidate": "exact dormant guarded SQL and quarantine drafts local; refuses current baseline; NOT apply-ready or full-package replayed",
+    "guard_tests": {
+      "passed": 4,
+      "scope": "inert local stand-ins, no pg_net or HTTP execution"
+    },
+    "deployed_worker": "version34, no hosted factory; recovery-before-off confirmed from retrieved source, never invoked",
+    "live_local_bundle_diff": [
+      "handler.ts",
+      "_shared/runtime.ts",
+      "_shared/marketing-delivery.ts",
+      "_shared/email.ts"
+    ],
+    "remaining": [
+      "shared pg_net dependency/permission design approval",
+      "project-specific TLS/session route identity",
+      "Data API exposed schemas",
+      "external shared writer ownership",
+      "retention/capacity",
+      "exact worker bundle and off-gate tests"
+    ],
+    "next": "read-only pg_net dependency assessment and explicit remediation/alternative design review; no shared permission changes yet",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "hosted_changes": "none",
+    "evidence": "docs/tracking/evidence/hosted-restricted-login-preflight/REPORT.md"
   }
 }

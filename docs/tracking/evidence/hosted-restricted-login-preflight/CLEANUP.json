@@ -1,0 +1,6 @@
+{
+  "owned_root": "/tmp/eddy-p2c-infra-1797909378899_90c759",
+  "helper_cleanup": true,
+  "independent_absence": true,
+  "hosted_cleanup": "none needed; no hosted writes or fixtures"
+}

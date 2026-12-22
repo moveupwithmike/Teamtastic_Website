@@ -1,0 +1,23 @@
+{
+  "comparison": "fresh metadata against prior snapshot; no claim of new live execution",
+  "previous_7_function_hashes_unchanged": true,
+  "control_flag_values_match_previous_13": true,
+  "fresh_projection_hash": "34dc83b899e224cccc2faaf8304bf9e9",
+  "hash_scope_note": "new 13-field projection; do not compare its algorithm with the earlier broader 9822... hash",
+  "new_objects_absent": true,
+  "network_authority_blocker": {
+    "public_net_usage": true,
+    "public_execute_http_functions": 3,
+    "public_queue_and_response_dml": true,
+    "public_queue_sequence_rights": true,
+    "rows_or_functions_executed": false
+  },
+  "hosted_installer": {
+    "name": "postgres",
+    "superuser": false,
+    "createrole": true
+  },
+  "identity_limit": "cluster main/database postgres are not unique project IDs; endpoint routing not tested",
+  "deployed_worker_recovery_before_off": true,
+  "local_applicability": "NO-GO pending inherited network privilege resolution and remaining shared-writer/exposure/TLS checks"
+}

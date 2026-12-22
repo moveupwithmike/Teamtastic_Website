@@ -1,0 +1,26 @@
+{
+  "status": "BLOCKED REVIEW CANDIDATE; never executed",
+  "project_id": "cutcpkegxwhnafrvfbcd",
+  "database": "postgres",
+  "trusted_installer": "postgres",
+  "guard": "first refuse PUBLIC net authority; then immutable explicit review hold; no bypass parameter",
+  "changes_from_local": [
+    "LOGIN becomes NOLOGIN CONNECTION LIMIT 1",
+    "installer literal becomes verified postgres",
+    "database check becomes postgres; unique project route/identity remains an unresolved apply gate",
+    "atomic outer transaction, fresh function/control assertions, no HTTP or queue-content reads"
+  ],
+  "limitations": [
+    "dormant SQL body prepared, NOT package-level replay accepted",
+    "shared-writer ownership and exposed-schema setting unresolved",
+    "TLS/runtime adapter and off-gate refactor deliberately not implemented past inherited-authority blocker"
+  ],
+  "sources": {
+    "devtools/stop-before-send/review-artifact/prepare_marketing_email_handoff.sql": "30860ed13bec6814d121cefb2d1de1910f7b50aca8b7111592ab757dae79a923",
+    "devtools/handoff-restricted-login/permissions.sql": "3f3ce5382232892def75754bd7258eea683afee46ef325dc199d55b81e7d403c",
+    "devtools/hosted-restricted-login-review/public-network-guard.sql": "abc84531d54524d9f9d7e7c23d5195f5ab89b270978720b726272df2ed36b834"
+  },
+  "candidate_sha256": "38f2d15dfd8d3a86c3cbfd2307d726afb799fd7115fc5abaf4fdc968f6914aab",
+  "five_findings": "OPEN",
+  "seven_deferrals": "OPEN"
+}

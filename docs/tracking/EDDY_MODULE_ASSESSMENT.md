@@ -1,3 +1,9 @@
+## Hosted restricted-login preflight — BLOCKED by inherited network permissions
+
+Fresh read-only project/schema/ACL/control checks completed; before/after metadata and off flags unchanged. No handoff roles/objects exist. **New blocker:** the proposed login would inherit PUBLIC access to pg_net HTTP functions and its request/response tables, violating its no-outbound/direct-request-access contract. No queue contents or HTTP function were used. Guarded local install/quarantine review drafts are prepared; four inert-fixture guard checks pass. They are NOT apply-ready or full-package accepted. [Findings, package and next scope](evidence/hosted-restricted-login-preflight/REPORT.md). Next: separately scoped shared pg_net dependency/permission design; no global revoke or hosted changes. Existing five findings/seven deferrals OPEN; guard and all restrictions preserved.
+
+---
+
 ## Hosted restricted-login plan prepared — review only
 
 Exact proposed scope: two roles, one private schema, two tables, six functions, two shared-table triggers and 19 policies, plus a future TLS adapter/selected worker change. Local proof remains PASS; hosted installation/deployment stays NO-GO pending fresh metadata, writer/identity/capacity checks and an exact reviewed apply/rollback package. The worker's source recovery-before-off ordering needs a locally tested off gate before any zero-write deployment probe. [Full change, verification and rollback plan](evidence/hosted-restricted-login-plan/PLAN.md) · [Hashed object/grant inventory](evidence/hosted-restricted-login-plan/PROPOSED_INVENTORY.json). Documentation only: no hosted query/change, credentials, runtime implementation, push, merge or deployment. Guard/all restrictions unchanged; five findings and seven deferrals OPEN.

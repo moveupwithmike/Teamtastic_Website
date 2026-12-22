@@ -1,0 +1,21 @@
+-- REVIEW ONLY, UNEXECUTED. No hosted installation exists today.
+-- Requires a freshly reviewed installed-object/owner/role baseline and explicit approval.
+-- Changes only the new principals/entrypoints; no data deletes or global changes.
+BEGIN;
+SET LOCAL lock_timeout='500ms';
+SET LOCAL statement_timeout='5s';
+DO $guard$ BEGIN
+ IF current_user<>'postgres' OR NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='eddy_handoff_executor') OR NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='eddy_handoff_login') THEN RAISE EXCEPTION 'QUARANTINE_BASELINE_NOT_INSTALLED'; END IF;
+END $guard$;
+ALTER ROLE eddy_handoff_login NOLOGIN;
+-- New owner role only. Requires the installer's retained ADMIN and exact role audit.
+GRANT eddy_handoff_executor TO postgres WITH SET TRUE;
+SET LOCAL ROLE eddy_handoff_executor;
+REVOKE EXECUTE ON FUNCTION eddy_handoff_private.authorize(uuid,uuid,jsonb),eddy_handoff_private.verify_transaction(uuid,uuid,integer,xid8) FROM eddy_handoff_login;
+RESET ROLE;
+REVOKE eddy_handoff_executor FROM postgres;
+COMMIT;
+-- NOLOGIN does not terminate existing sessions. Before declaring quarantine complete,
+-- separately authorize/drain only positively identified new-login sessions, preserve
+-- all uncertain attempts/claims/bindings/receipts, and revoke the new dedicated secret.
+-- No DROP CASCADE, DROP OWNED, shared restore, token clearing or automatic retry.
