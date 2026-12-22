@@ -1,0 +1,66 @@
+{
+  "head": {
+    "exit": 0,
+    "value": "b69815e807fc0394279627e003ecf5b945c80fd0"
+  },
+  "local_main": {
+    "exit": 0,
+    "value": "d90482fe09fb2faf8d91ac8bf43882948ca6542b"
+  },
+  "remote_main": {
+    "exit": 0,
+    "value": "d90482fe09fb2faf8d91ac8bf43882948ca6542b\trefs/heads/main"
+  },
+  "repository": "moveupwithmike/Teamtastic_Website",
+  "branch": {
+    "exit": 0,
+    "sha": "d90482fe09fb2faf8d91ac8bf43882948ca6542b",
+    "protected": true
+  },
+  "rules": {
+    "exit": 0,
+    "rules": []
+  },
+  "classic_protection": {
+    "required_checks": {
+      "exit": 0,
+      "value": {
+        "url": "https://api.github.com/repos/moveupwithmike/Teamtastic_Website/branches/main/protection/required_status_checks",
+        "strict": false,
+        "contexts": [
+          "check",
+          "database-regression",
+          "edge-functions-typecheck"
+        ],
+        "contexts_url": "https://api.github.com/repos/moveupwithmike/Teamtastic_Website/branches/main/protection/required_status_checks/contexts",
+        "checks": [
+          {
+            "context": "check",
+            "app_id": 15368
+          },
+          {
+            "context": "database-regression",
+            "app_id": 15368
+          },
+          {
+            "context": "edge-functions-typecheck",
+            "app_id": 15368
+          }
+        ]
+      }
+    },
+    "reviews": {
+      "exit": 0,
+      "value": {
+        "url": "https://api.github.com/repos/moveupwithmike/Teamtastic_Website/branches/main/protection/required_pull_request_reviews",
+        "dismiss_stale_reviews": false,
+        "require_code_owner_reviews": false,
+        "require_last_push_approval": false,
+        "required_approving_review_count": 0
+      }
+    }
+  },
+  "head_tree_equals_main_tree": true,
+  "base_is_ancestor_of_main": true,
+  "operations": "Read-only ls-remote and GitHub GET calls; no fetch, branch change, PR, push or merge"
+}

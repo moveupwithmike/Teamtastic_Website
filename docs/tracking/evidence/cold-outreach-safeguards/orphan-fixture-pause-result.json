@@ -1,0 +1,14 @@
+{
+  "operation": "pause only remaining identified orphan Website fixtures",
+  "operations": [
+    {
+      "name": "supabase_db_teamtastic-traffic-961-68a9ac88",
+      "exit": 0,
+      "http_status": "{\"message\":\"cannot pause container 3cb1db4471730fb144aea2aa5658338a1f959704f1854c6d8fa7f2ee9f31a52f: cannot pause a stopped container\"}\n500",
+      "error": "",
+      "seconds": 1.953
+    }
+  ],
+  "game_services_excluded": true,
+  "status": "pause_not_confirmed"
+}

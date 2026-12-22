@@ -1,0 +1,197 @@
+{
+  "status": "failed",
+  "checks": [
+    {
+      "name": "finalizer identity and invoker permissions preserved; no minute-based stored date",
+      "status": "passed"
+    },
+    {
+      "name": "API acceptance saves no premature follow-up date with all sending controls off",
+      "status": "passed",
+      "parent": "fictional-saved-cb094b59-b499-43f6-9541-8cfd8ab6ab6e"
+    },
+    {
+      "name": "delivery event persists three-business-day date rather than one-minute template delay",
+      "status": "passed"
+    },
+    {
+      "name": "delivery before finalization is not lost",
+      "status": "passed"
+    },
+    {
+      "name": "late delivery starts the full business-day gap",
+      "status": "passed"
+    },
+    {
+      "name": "late approval/refresh moves to next allowed window beyond holiday and weekend",
+      "status": "passed"
+    },
+    {
+      "name": "second delivery uses four business days",
+      "status": "passed"
+    },
+    {
+      "name": "third email completes sequence even when a fourth template exists",
+      "status": "passed"
+    },
+    {
+      "name": "paused is never reactivated by delivery or refresh",
+      "status": "passed"
+    },
+    {
+      "name": "completed is never reactivated by delivery or refresh",
+      "status": "passed"
+    },
+    {
+      "name": "stopped_reply is never reactivated by delivery or refresh",
+      "status": "passed"
+    },
+    {
+      "name": "stopped_suppressed is never reactivated by delivery or refresh",
+      "status": "passed"
+    },
+    {
+      "name": "failed is never reactivated by delivery or refresh",
+      "status": "passed"
+    },
+    {
+      "name": "reply cancels saved follow-up date",
+      "status": "passed"
+    },
+    {
+      "name": "optout cancels saved follow-up date",
+      "status": "passed"
+    },
+    {
+      "name": "bounce cancels saved follow-up date",
+      "status": "passed"
+    },
+    {
+      "name": "complaint cancels saved follow-up date",
+      "status": "passed"
+    },
+    {
+      "name": "booking cancels saved follow-up date",
+      "status": "passed"
+    },
+    {
+      "name": "calendar uncertainty clears stale saved date without unsafe continuation",
+      "status": "passed"
+    },
+    {
+      "name": "history uncertainty clears stale saved date without unsafe continuation",
+      "status": "passed"
+    },
+    {
+      "name": "expired-history uncertainty clears stale saved date without unsafe continuation",
+      "status": "passed"
+    },
+    {
+      "name": "parent-approval uncertainty clears stale saved date without unsafe continuation",
+      "status": "passed"
+    },
+    {
+      "name": "recipient uncertainty clears stale saved date without unsafe continuation",
+      "status": "passed"
+    },
+    {
+      "name": "pending-attempt uncertainty clears stale saved date without unsafe continuation",
+      "status": "passed"
+    },
+    {
+      "name": "missing-step uncertainty clears stale saved date without unsafe continuation",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate finalization and duplicate evidence preserve saved date and source records",
+      "status": "passed"
+    },
+    {
+      "name": "history/calendar corrections require explicit per-enrollment refresh and do not revive a stop",
+      "status": "passed"
+    },
+    {
+      "name": "derived refresh failure holds date but preserves signed receipt and original history",
+      "status": "failed",
+      "code": "42P13",
+      "error": "cannot change name of input parameter \"p_enrollment\""
+    }
+  ],
+  "external_calls": 0,
+  "source_hashes": {
+    "devtools/stop-before-send/fixture.sql": "d08b8302b05c0acfe9accbce2f4f31d0145e320de6e90965ebf38251d91331b4",
+    "supabase/migrations/20261123014159_reliable_marketing_email_history.sql": "c4665de11e6a96452e195eabe47e0cd8d83108296a4ca33a4489900c9553351d",
+    "supabase/migrations/20261122123257_restore_eddy_cancellation_and_email_evidence.sql": "5bd86628917044d7907adc57afb3112bbe1f215410522f768f6924e16fff88a6",
+    "devtools/stop-before-send/review-artifact/prepare_marketing_email_handoff.sql": "30860ed13bec6814d121cefb2d1de1910f7b50aca8b7111592ab757dae79a923",
+    "devtools/cold-outreach-safeguards/review.sql": "632ca1df25df23339655051a4b05eaf47d0c767b99aadda0c3fca9aa6c929111",
+    "devtools/cold-outreach-safeguards/saved-schedule.sql": "af020e1fd5aac537d49095a2d6a93367dbd3308ec6014d6dc03fa4fe457dd3a6",
+    "devtools/cold-outreach-safeguards/saved-schedule-package.mjs": "7a47e33c7a5df6495475f99f38aa4cd3f67097b0b36deb0b0a4345918d347837"
+  },
+  "started": "2026-12-22T19:09:31.054Z",
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797966571078_805054",
+      "port": 25128,
+      "cluster_name": "eddy-p2c-infra-1797966571078_805054",
+      "token": "ea5e80a1-f52c-4a56-8a1a-29624ac5179b",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T19:09:31.078Z",
+        "milliseconds": 103
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T19:09:31.181Z",
+        "milliseconds": 1284
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T19:09:32.466Z",
+        "milliseconds": 188
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T19:09:32.654Z",
+        "milliseconds": 174
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T19:09:32.828Z",
+        "milliseconds": 90
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T19:09:32.918Z",
+        "milliseconds": 74
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797966571078_805054",
+      "directory": "/tmp/eddy-p2c-infra-1797966571078_805054/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "package_sha256": "e5c144324cf3c41b639ccc43d02f0160c268dc8aca36e0da29a03e5b35b19088",
+  "failure": "PostgresError: cannot change name of input parameter \"p_enrollment\"\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/tmp/eddy-stop-before-send/devtools/cold-outreach-safeguards/verify-saved-schedule.mjs:109:4\n    at async check (file:///private/tmp/eddy-stop-before-send/devtools/cold-outreach-safeguards/verify-saved-schedule.mjs:16:50)\n    at async file:///private/tmp/eddy-stop-before-send/devtools/cold-outreach-safeguards/verify-saved-schedule.mjs:105:2",
+  "database_error": {
+    "code": "42P13"
+  },
+  "cleanup": true,
+  "finished": "2026-12-22T19:09:36.314Z"
+}

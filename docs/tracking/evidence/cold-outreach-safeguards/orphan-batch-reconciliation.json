@@ -1,0 +1,100 @@
+[
+  {
+    "name": "supabase_db_teamtastic-traffic-961-68a9ac88",
+    "exit": 0,
+    "state": "running",
+    "running": true,
+    "exit_code": 0
+  },
+  {
+    "name": "supabase_storage_teamtastic-traffic-961-68a9ac88",
+    "exit": 0,
+    "state": "running",
+    "running": true,
+    "exit_code": 0
+  },
+  {
+    "name": "supabase_rest_teamtastic-traffic-961-68a9ac88",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "exit_code": 0
+  },
+  {
+    "name": "supabase_realtime_teamtastic-traffic-961-68a9ac88",
+    "exit": 0,
+    "state": "running",
+    "running": true,
+    "exit_code": 0
+  },
+  {
+    "name": "supabase_inbucket_teamtastic-traffic-961-68a9ac88",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "exit_code": 0
+  },
+  {
+    "name": "supabase_auth_teamtastic-traffic-961-68a9ac88",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "exit_code": 0
+  },
+  {
+    "name": "supabase_kong_teamtastic-traffic-961-68a9ac88",
+    "exit": 0,
+    "state": "running",
+    "running": true,
+    "exit_code": 0
+  },
+  {
+    "name": "supabase_db_teamtastic-traffic-961-fe2d1db7",
+    "exit": 0,
+    "state": "running",
+    "running": true,
+    "exit_code": 0
+  },
+  {
+    "name": "supabase_storage_teamtastic-traffic-961-fe2d1db7",
+    "exit": 0,
+    "state": "running",
+    "running": true,
+    "exit_code": 0
+  },
+  {
+    "name": "supabase_rest_teamtastic-traffic-961-fe2d1db7",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "exit_code": 0
+  },
+  {
+    "name": "supabase_realtime_teamtastic-traffic-961-fe2d1db7",
+    "exit": 0,
+    "state": "running",
+    "running": true,
+    "exit_code": 0
+  },
+  {
+    "name": "supabase_inbucket_teamtastic-traffic-961-fe2d1db7",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "exit_code": 0
+  },
+  {
+    "name": "supabase_auth_teamtastic-traffic-961-fe2d1db7",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "exit_code": 0
+  },
+  {
+    "name": "supabase_kong_teamtastic-traffic-961-fe2d1db7",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "exit_code": 137
+  }
+]

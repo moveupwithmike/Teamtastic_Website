@@ -1,0 +1,184 @@
+{
+  "status": "failed",
+  "checks": [
+    {
+      "name": "baseline confirms elapsed-minute scheduling and missing lifetime gate",
+      "status": "passed",
+      "confirmed_gaps": [
+        "acceptance-plus-minutes",
+        "no-cross-campaign-lifetime-gate"
+      ]
+    },
+    {
+      "name": "Friday plus three business days",
+      "status": "passed",
+      "anchor": "2026-12-18T16:30:00Z",
+      "days": 3,
+      "not_before": "2026-12-18T16:30:00Z",
+      "due": "2026-12-23T16:30:00.000Z"
+    },
+    {
+      "name": "observed July holiday",
+      "status": "passed",
+      "anchor": "2026-07-02T15:30:00Z",
+      "days": 1,
+      "not_before": "2026-07-02T15:30:00Z",
+      "due": "2026-07-06T15:30:00.000Z"
+    },
+    {
+      "name": "year boundary",
+      "status": "passed",
+      "anchor": "2026-12-31T16:30:00Z",
+      "days": 1,
+      "not_before": "2026-12-31T16:30:00Z",
+      "due": "2027-01-04T16:30:00.000Z"
+    },
+    {
+      "name": "spring DST local time",
+      "status": "passed",
+      "anchor": "2026-03-06T16:30:00Z",
+      "days": 1,
+      "not_before": "2026-03-06T16:30:00Z",
+      "due": "2026-03-09T15:30:00.000Z"
+    },
+    {
+      "name": "fall DST local time",
+      "status": "passed",
+      "anchor": "2026-10-30T15:30:00Z",
+      "days": 1,
+      "not_before": "2026-10-30T15:30:00Z",
+      "due": "2026-11-02T16:30:00.000Z"
+    },
+    {
+      "name": "leap day weekend",
+      "status": "passed",
+      "anchor": "2028-02-25T16:30:00Z",
+      "days": 2,
+      "not_before": "2028-02-25T16:30:00Z",
+      "due": "2028-02-29T16:30:00.000Z"
+    },
+    {
+      "name": "late approval no catch-up outside window",
+      "status": "passed",
+      "anchor": "2026-12-01T16:30:00Z",
+      "days": 3,
+      "not_before": "2026-12-18T19:00:00Z",
+      "due": "2026-12-21T16:00:00.000Z"
+    },
+    {
+      "name": "window end exclusive",
+      "status": "passed",
+      "anchor": "2026-12-18T18:00:00Z",
+      "days": 0,
+      "not_before": "2026-12-18T18:00:00Z",
+      "due": "2026-12-21T16:00:00.000Z"
+    },
+    {
+      "name": "Saturday introduction waits",
+      "status": "passed",
+      "anchor": "2026-12-19T16:00:00Z",
+      "days": 0,
+      "not_before": "2026-12-19T16:00:00Z",
+      "due": "2026-12-21T16:00:00.000Z"
+    },
+    {
+      "name": "late parent delivery restarts full gap",
+      "status": "passed",
+      "anchor": "2026-12-21T16:30:00Z",
+      "days": 3,
+      "not_before": "2026-12-21T16:30:00Z",
+      "due": "2026-12-24T16:30:00.000Z"
+    },
+    {
+      "name": "calendar missing, unknown timezone and coverage exhaustion fail closed",
+      "status": "passed"
+    },
+    {
+      "name": "0 prior touches across campaigns; duplicates count once",
+      "status": "passed"
+    },
+    {
+      "name": "1 prior touches across campaigns; duplicates count once",
+      "status": "failed",
+      "code": "42601",
+      "error": "syntax error at or near \"Date\""
+    }
+  ],
+  "external_calls": 0,
+  "source_hashes": {
+    "devtools/stop-before-send/fixture.sql": "d08b8302b05c0acfe9accbce2f4f31d0145e320de6e90965ebf38251d91331b4",
+    "supabase/migrations/20261123014159_reliable_marketing_email_history.sql": "c4665de11e6a96452e195eabe47e0cd8d83108296a4ca33a4489900c9553351d",
+    "supabase/migrations/20261122123257_restore_eddy_cancellation_and_email_evidence.sql": "5bd86628917044d7907adc57afb3112bbe1f215410522f768f6924e16fff88a6",
+    "supabase/migrations/20261121194833_restore_gmail_reply_controls.sql": "98b344c96076019ef5c62d60064f2100d9dd492550ab9eae7bf57f199f8e4b8d",
+    "supabase/migrations/20260718145314_autonomous_crm_foundation.sql": "9632fd90cda0cc832b3f2ead566825ae00f3610027d251b872463499456093aa",
+    "devtools/stop-before-send/review-artifact/prepare_marketing_email_handoff.sql": "30860ed13bec6814d121cefb2d1de1910f7b50aca8b7111592ab757dae79a923",
+    "devtools/cold-outreach-safeguards/review.sql": "5c08c91ac0d5e199c8f4675924da638eb2be2629f39b8255e91e97e6583a836e"
+  },
+  "started": "2026-12-22T18:41:42.209Z",
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797964902272_1a8bab",
+      "port": 25498,
+      "cluster_name": "eddy-p2c-infra-1797964902272_1a8bab",
+      "token": "e99f6c8a-00c0-4052-bdd2-f604935c0de8",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T18:41:42.273Z",
+        "milliseconds": 225
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T18:41:42.498Z",
+        "milliseconds": 3030
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T18:41:45.528Z",
+        "milliseconds": 589
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T18:41:46.118Z",
+        "milliseconds": 488
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T18:41:46.606Z",
+        "milliseconds": 285
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T18:41:46.891Z",
+        "milliseconds": 259
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797964902272_1a8bab",
+      "directory": "/tmp/eddy-p2c-infra-1797964902272_1a8bab/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "failure": "PostgresError: syntax error at or near \"Date\"\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async seed (file:///private/tmp/eddy-stop-before-send/devtools/cold-outreach-safeguards/verify.mjs:33:3)\n    at async file:///private/tmp/eddy-stop-before-send/devtools/cold-outreach-safeguards/verify.mjs:82:108\n    at async check (file:///private/tmp/eddy-stop-before-send/devtools/cold-outreach-safeguards/verify.mjs:17:50)\n    at async file:///private/tmp/eddy-stop-before-send/devtools/cold-outreach-safeguards/verify.mjs:82:27",
+  "database_error": {
+    "code": "42601",
+    "position": "187"
+  },
+  "cleanup": true,
+  "finished": "2026-12-22T18:42:09.663Z"
+}

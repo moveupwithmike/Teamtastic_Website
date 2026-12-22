@@ -1,0 +1,45 @@
+{
+  "recommendation": "READY for owner review of inactive source publication; NO-GO for hosted application/activation",
+  "manifest_sha256": "761ab312faf9f55a5d89efa4852b0d42bbaa26bd52d756017ddd2c66352378e7",
+  "manifest_include_count": 92,
+  "generated_audit_wrappers": 2,
+  "retained_local_raw_files": 3,
+  "tested_inputs_match_prior_107_group_evidence": true,
+  "source_checks": {
+    "vercel.json": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c",
+    "supabase/functions/_shared/marketing-delivery.ts": "f1fbe7b01e7ae7b6f268fec718e35e156150bf624b8e7de341371167991c6dde",
+    "supabase/functions/_shared/marketing-handoff.ts": "fa9d4052b73ec7243ec4797c21dd0dd4a795a94522a038ef60ae95b3b08a8a31",
+    "devtools/stop-before-send/review-artifact/prepare_marketing_email_handoff.sql": "30860ed13bec6814d121cefb2d1de1910f7b50aca8b7111592ab757dae79a923",
+    "supabase/migrations/20261123014159_reliable_marketing_email_history.sql": "c4665de11e6a96452e195eabe47e0cd8d83108296a4ca33a4489900c9553351d",
+    "devtools/qa-owned-postgres/owned-cluster.mjs": "b8e5e9f349cc1d43922755d0ab399659e12e0888c201f28c1061ba25c9d829c0",
+    "devtools/handoff-adapter-prototype/owned-driver.mjs": "1224a488218280f4c11474b9ff902b53e2441ba480f59cab39e27b3adf35154d",
+    "devtools/handoff-adapter-prototype/deno.lock": "93258fc4ebe4fe992b1d08d45682cd0e6589eea61e1b6c3ada67850153baed75",
+    "devtools/handoff-adapter-prototype/package-lock.json": "486c9c4a0f2747992353cd443209d16baca6c21776b1731233920d4462059953",
+    "package.json": "a87e716e3d3ea6130ddc99086f37753da4f850426ed7cc24cd48ba6e101fadf6",
+    "package-lock.json": "51b9781981ccda17a60d7c334eb62cb5a60e4cd5b1ac59b51a20b317d58b7e79",
+    "devtools/cold-outreach-safeguards/review.sql": "632ca1df25df23339655051a4b05eaf47d0c767b99aadda0c3fca9aa6c929111",
+    "devtools/cold-outreach-safeguards/saved-schedule.sql": "af020e1fd5aac537d49095a2d6a93367dbd3308ec6014d6dc03fa4fe457dd3a6",
+    "devtools/cold-outreach-safeguards/saved-schedule-package.mjs": "7a47e33c7a5df6495475f99f38aa4cd3f67097b0b36deb0b0a4345918d347837",
+    "devtools/cold-outreach-safeguards/verify-saved-schedule.mjs": "63b0fce66754ea6fa0345a4dbbd2d8b39716bf6601e48f79d84dc2845d743409",
+    "devtools/cold-outreach-safeguards/verify.mjs": "a87667da3636a7c9d5ee976b103055db7b3c906d2576ae355b4b5423642c5ece",
+    "devtools/handoff-adapter-prototype/verify.mjs": "828c0b5400534af680e66b92e5e1bfc108afe984a44dc04a1260ca3559e337b9"
+  },
+  "bounded_credential_pattern_scan": {
+    "included_files_scanned": 92,
+    "findings": 0,
+    "limitation": "Pattern scan plus scoped review, not a comprehensive secret/security certification"
+  },
+  "fresh_remote_main": "d90482fe09fb2faf8d91ac8bf43882948ca6542b",
+  "current_required_checks": [
+    "check",
+    "database-regression",
+    "edge-functions-typecheck"
+  ],
+  "guard_and_crons_unchanged": true,
+  "hosted_function_schema_permissions_checked": false,
+  "required_checks_or_vercel_observation_run": false,
+  "new_heavy_test_stages": 0,
+  "source_code_changes_this_review": false,
+  "git_or_hosted_mutation_performed": false,
+  "all_prior_failures_preserved": true
+}

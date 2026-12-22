@@ -1,0 +1,21 @@
+{
+  "authorization": "Owner replied yes to one Desktop restart and brief local game-container interruption",
+  "restart_command": "docker desktop restart --timeout 120",
+  "restart_exit": 0,
+  "restart_observation": "New backend/VM processes and Desktop session confirmed; CLI returned Starting, subsequently Desktop reported running.",
+  "health": "NOT STABLE: engine temporarily answered in 4.924 seconds; container list in 8.515 seconds; exact cleanup exec exceeded 12 seconds; later engine probe exceeded 12 seconds.",
+  "restarts_performed": 1,
+  "cleanup": "UNVERIFIED; token-matching exact-directory cleanup was attempted, but response timed out. Its completion/absence is not proven. No initdb/application test stage resumed.",
+  "focused_tests": "BLOCKED \u2014 0 of 36 original planned application groups executed; no mandatory tests skipped or marked passed.",
+  "preserved": [
+    "focused-1.json",
+    "restart-cleanup.json",
+    "restart-cleanup-after-startup.json",
+    "restart-cleanup-settled.json",
+    "startup-resource-check.json",
+    "restart-engine-instability.json"
+  ],
+  "root_cause": "Not proven. About 18 GB swap used and repeated container-exec health failures observed; no demonstrated OOM/disk-full fault.",
+  "next_step": "Diagnose sustained Docker/host resource contention and propose a bounded recovery plan. Do not repeatedly restart or stop unknown/shared/game stacks without reviewing impact. Resume only after stable engine/owned exec/cleanup checks.",
+  "restrictions": "Enrichment/sending off; guard unchanged; no hosted changes, push, merge, deployment or activation. Existing application candidate unchanged."
+}

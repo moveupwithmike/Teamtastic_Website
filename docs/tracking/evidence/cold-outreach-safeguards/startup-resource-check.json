@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-22T17:03:33.621133+00:00",
+  "desktop": {
+    "exit": 0,
+    "text": "Name                Value\nStatus              running\nSessionID           761aa0de-2e7e-4316-af9a-b08402af0d7e\n"
+  },
+  "memory": {
+    "exit": 0,
+    "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 31%\n"
+  },
+  "swap": {
+    "exit": 0,
+    "text": "vm.swapusage: total = 19456.00M  used = 18295.69M  free = 1160.31M  (encrypted)\n"
+  }
+}

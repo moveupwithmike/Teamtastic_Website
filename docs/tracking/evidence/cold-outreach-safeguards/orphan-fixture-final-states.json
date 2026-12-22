@@ -1,0 +1,184 @@
+[
+  {
+    "name": "supabase_db_teamtastic-traffic-961-68a9ac88",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "paused": false,
+    "exit_code": 137,
+    "restart_policy": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "data_mounts_retained": 1
+  },
+  {
+    "name": "supabase_storage_teamtastic-traffic-961-68a9ac88",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "paused": false,
+    "exit_code": 137,
+    "restart_policy": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "data_mounts_retained": 1
+  },
+  {
+    "name": "supabase_rest_teamtastic-traffic-961-68a9ac88",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "paused": false,
+    "exit_code": 0,
+    "restart_policy": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "data_mounts_retained": 0
+  },
+  {
+    "name": "supabase_realtime_teamtastic-traffic-961-68a9ac88",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "paused": false,
+    "exit_code": 137,
+    "restart_policy": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "data_mounts_retained": 0
+  },
+  {
+    "name": "supabase_inbucket_teamtastic-traffic-961-68a9ac88",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "paused": false,
+    "exit_code": 0,
+    "restart_policy": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "data_mounts_retained": 0
+  },
+  {
+    "name": "supabase_auth_teamtastic-traffic-961-68a9ac88",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "paused": false,
+    "exit_code": 0,
+    "restart_policy": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "data_mounts_retained": 0
+  },
+  {
+    "name": "supabase_kong_teamtastic-traffic-961-68a9ac88",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "paused": false,
+    "exit_code": 137,
+    "restart_policy": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "data_mounts_retained": 0
+  },
+  {
+    "name": "supabase_db_teamtastic-traffic-961-fe2d1db7",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "paused": false,
+    "exit_code": 137,
+    "restart_policy": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "data_mounts_retained": 1
+  },
+  {
+    "name": "supabase_storage_teamtastic-traffic-961-fe2d1db7",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "paused": false,
+    "exit_code": 137,
+    "restart_policy": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "data_mounts_retained": 1
+  },
+  {
+    "name": "supabase_rest_teamtastic-traffic-961-fe2d1db7",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "paused": false,
+    "exit_code": 0,
+    "restart_policy": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "data_mounts_retained": 0
+  },
+  {
+    "name": "supabase_realtime_teamtastic-traffic-961-fe2d1db7",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "paused": false,
+    "exit_code": 137,
+    "restart_policy": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "data_mounts_retained": 0
+  },
+  {
+    "name": "supabase_inbucket_teamtastic-traffic-961-fe2d1db7",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "paused": false,
+    "exit_code": 0,
+    "restart_policy": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "data_mounts_retained": 0
+  },
+  {
+    "name": "supabase_auth_teamtastic-traffic-961-fe2d1db7",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "paused": false,
+    "exit_code": 0,
+    "restart_policy": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "data_mounts_retained": 0
+  },
+  {
+    "name": "supabase_kong_teamtastic-traffic-961-fe2d1db7",
+    "exit": 0,
+    "state": "exited",
+    "running": false,
+    "paused": false,
+    "exit_code": 137,
+    "restart_policy": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "data_mounts_retained": 0
+  }
+]

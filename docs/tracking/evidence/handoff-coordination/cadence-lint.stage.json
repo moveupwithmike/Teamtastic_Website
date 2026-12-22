@@ -1,0 +1,40 @@
+{
+  "stage": "cadence-lint",
+  "command": [
+    "node_modules/.bin/eslint",
+    "devtools/cold-outreach-safeguards/verify.mjs",
+    "devtools/handoff-adapter-prototype/verify.mjs"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 2.18,
+  "resources_before": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 32%\n"
+    },
+    "swap": {
+      "exit": 1,
+      "text": "sysctl: sysctl fmt -1 1024 1: Operation not permitted\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   380Gi    25Gi    94%    3.8M  258M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "resources_after": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 31%\n"
+    },
+    "swap": {
+      "exit": 1,
+      "text": "sysctl: sysctl fmt -1 1024 1: Operation not permitted\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   380Gi    25Gi    94%    3.8M  258M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "max_child_rss_os_units": 271925248,
+  "sanitized_env": "allowlist only; no credentials/provider configuration; no inherited evidence capture flags except exact requested output path"
+}

@@ -1,0 +1,36 @@
+{
+  "status": "failed",
+  "checks": [],
+  "external_calls": 0,
+  "source_hashes": {},
+  "started": "2026-12-22T16:30:25.893Z",
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797957026076_14a7ae",
+      "port": 25534,
+      "cluster_name": "eddy-p2c-infra-1797957026076_14a7ae",
+      "token": "98ecbe37-25c0-433a-8bbc-a6be2d736d5e",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "failed",
+        "started_utc": "2026-12-22T16:30:26.077Z",
+        "milliseconds": 30293,
+        "kind": "timeout",
+        "stderr": ""
+      }
+    ],
+    "cleanup": {},
+    "credentials_saved": false,
+    "failure": {
+      "stage": "owned_directory",
+      "kind": "timeout",
+      "stderr": ""
+    }
+  },
+  "failure": "owned_directory: timeout",
+  "database_error": {},
+  "finished": "2026-12-22T16:30:56.402Z"
+}

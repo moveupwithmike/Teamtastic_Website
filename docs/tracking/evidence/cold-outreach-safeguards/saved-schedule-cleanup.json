@@ -1,0 +1,46 @@
+{
+  "fixtures": [
+    {
+      "file": "saved-schedule-focused-1.json",
+      "root": "/tmp/eddy-p2c-infra-1797966571078_805054",
+      "cleanup": true
+    },
+    {
+      "file": "saved-schedule-focused-2.json",
+      "root": "/tmp/eddy-p2c-infra-1797966682406_d112a6",
+      "cleanup": true
+    },
+    {
+      "file": "saved-schedule-focused-3.json",
+      "root": "/tmp/eddy-p2c-infra-1797966806453_8fa329",
+      "cleanup": true
+    },
+    {
+      "file": "saved-schedule-gate-regression.json",
+      "root": "/tmp/eddy-p2c-infra-1797967057804_9dd8bb",
+      "cleanup": true
+    },
+    {
+      "file": "saved-schedule-full-schema.json",
+      "root": "/tmp/eddy-p2c-infra-1797967114440_b99658",
+      "cleanup": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "independent_cleanup",
+      "exit": 0,
+      "stdout": "ALL_SAVED_SCHEDULE_ROOTS_ABSENT\n",
+      "stderr": "",
+      "seconds": 1.587
+    },
+    {
+      "name": "services",
+      "exit": 0,
+      "stdout": "tt-streak-realtime-a359ea4bc236eb79 Up 30 seconds\ntt-streak-auth-a359ea4bc236eb79 Up 36 seconds\ntt-streak-api-a359ea4bc236eb79 Up 54 seconds\ntt-streak-verify-a359ea4bc236eb79 Up About a minute (healthy)\nsupabase_storage_teamtastic-r1-qa-p5z9cjbi Up 43 minutes (healthy)\nsupabase_rest_teamtastic-r1-qa-p5z9cjbi Up 43 minutes\nsupabase_realtime_teamtastic-r1-qa-p5z9cjbi Up 43 minutes (healthy)\nsupabase_inbucket_teamtastic-r1-qa-p5z9cjbi Up 43 minutes (healthy)\nsupabase_auth_teamtastic-r1-qa-p5z9cjbi Up 43 minutes (healthy)\nsupabase_kong_teamtastic-r1-qa-p5z9cjbi Up 43 minutes (healthy)\nsupabase_db_teamtastic-r1-qa-p5z9cjbi Up 43 minutes (healthy)\nsupabase_db_Teamtastic_Game_App Up 43 minutes (healthy)\nsupabase_storage_Teamtastic_Game_App Up 43 minutes (healthy)\nsupabase_rest_Teamtastic_Game_App Up 43 minutes\nsupabase_realtime_Teamtastic_Game_App Up 42 minutes (healthy)\nsupabase_inbucket_Teamtastic_Game_App Up 43 minutes (healthy)\nsupabase_auth_Teamtastic_Game_App Up 42 minutes (healthy)\nsupabase_kong_Teamtastic_Game_App Up 43 minutes (healthy)\nsupabase_vector_Teamtastic_Game_App Up 43 minutes (healthy)\nsupabase_analytics_Teamtastic_Game_App Up 42 minutes (healthy)\n",
+      "stderr": "",
+      "seconds": 0.765
+    }
+  ],
+  "status": "passed"
+}

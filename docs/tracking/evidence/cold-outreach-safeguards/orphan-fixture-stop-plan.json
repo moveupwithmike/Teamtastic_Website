@@ -1,0 +1,215 @@
+{
+  "action": "reversible stop only; no removal/volume/config changes",
+  "containers": [
+    {
+      "id": "3cb1db4471730fb144aea2aa5658338a1f959704f1854c6d8fa7f2ee9f31a52f",
+      "name": "supabase_db_teamtastic-traffic-961-68a9ac88",
+      "labels": {
+        "com.docker.compose.project": "teamtastic-traffic-961-68a9ac88",
+        "com.supabase.cli.project": "teamtastic-traffic-961-68a9ac88",
+        "com.supabase.cli.workdir": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/teamtastic-961-isolated-a2qU0a"
+      },
+      "was_running": true,
+      "restart_policy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      }
+    },
+    {
+      "id": "2b11248013ee957406c66437501a2a046771a09da16bcb9276fb7f7fbbc3b67e",
+      "name": "supabase_storage_teamtastic-traffic-961-68a9ac88",
+      "labels": {
+        "com.docker.compose.project": "teamtastic-traffic-961-68a9ac88",
+        "com.supabase.cli.project": "teamtastic-traffic-961-68a9ac88",
+        "com.supabase.cli.workdir": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/teamtastic-961-isolated-a2qU0a"
+      },
+      "was_running": true,
+      "restart_policy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      }
+    },
+    {
+      "id": "7c7e808ecb8a34bedbf24f60f6d598d8d7344a207f83d1dea2d01ccf168f9c30",
+      "name": "supabase_rest_teamtastic-traffic-961-68a9ac88",
+      "labels": {
+        "com.docker.compose.project": "teamtastic-traffic-961-68a9ac88",
+        "com.supabase.cli.project": "teamtastic-traffic-961-68a9ac88",
+        "com.supabase.cli.workdir": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/teamtastic-961-isolated-a2qU0a"
+      },
+      "was_running": true,
+      "restart_policy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      }
+    },
+    {
+      "id": "e70825b0e0acfe3944d541736ae85053774e7b9ee614baaec9ef2059b0a2adc1",
+      "name": "supabase_realtime_teamtastic-traffic-961-68a9ac88",
+      "labels": {
+        "com.docker.compose.project": "teamtastic-traffic-961-68a9ac88",
+        "com.supabase.cli.project": "teamtastic-traffic-961-68a9ac88",
+        "com.supabase.cli.workdir": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/teamtastic-961-isolated-a2qU0a"
+      },
+      "was_running": true,
+      "restart_policy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      }
+    },
+    {
+      "id": "20edb703e6992b93aa06d2904de1d0bdee3d36e876bbf2fc20495ed7dcfd4e67",
+      "name": "supabase_inbucket_teamtastic-traffic-961-68a9ac88",
+      "labels": {
+        "com.docker.compose.project": "teamtastic-traffic-961-68a9ac88",
+        "com.supabase.cli.project": "teamtastic-traffic-961-68a9ac88",
+        "com.supabase.cli.workdir": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/teamtastic-961-isolated-a2qU0a",
+        "org.opencontainers.image.description": "An email and SMTP testing tool with API for developers",
+        "org.opencontainers.image.documentation": "https://mailpit.axllent.org/docs/",
+        "org.opencontainers.image.licenses": "MIT",
+        "org.opencontainers.image.source": "https://github.com/axllent/mailpit",
+        "org.opencontainers.image.title": "Mailpit",
+        "org.opencontainers.image.url": "https://mailpit.axllent.org"
+      },
+      "was_running": true,
+      "restart_policy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      }
+    },
+    {
+      "id": "058a79fcebd3a6aeb4f1316794ebe1723fd59a72d7b9271aafd7a7c67db10300",
+      "name": "supabase_auth_teamtastic-traffic-961-68a9ac88",
+      "labels": {
+        "com.docker.compose.project": "teamtastic-traffic-961-68a9ac88",
+        "com.supabase.cli.project": "teamtastic-traffic-961-68a9ac88",
+        "com.supabase.cli.workdir": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/teamtastic-961-isolated-a2qU0a"
+      },
+      "was_running": true,
+      "restart_policy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      }
+    },
+    {
+      "id": "2753fc202b01e8606858f22e7fc013f868387f0574f650a7acf5779161f1fe9c",
+      "name": "supabase_kong_teamtastic-traffic-961-68a9ac88",
+      "labels": {
+        "com.docker.compose.project": "teamtastic-traffic-961-68a9ac88",
+        "com.supabase.cli.project": "teamtastic-traffic-961-68a9ac88",
+        "com.supabase.cli.workdir": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/teamtastic-961-isolated-a2qU0a",
+        "maintainer": "Kong <support@konghq.com>"
+      },
+      "was_running": true,
+      "restart_policy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      }
+    },
+    {
+      "id": "612644be8ac1690761c9cc1d3fc2a05abe93fb9383afd302194626173727310b",
+      "name": "supabase_db_teamtastic-traffic-961-fe2d1db7",
+      "labels": {
+        "com.docker.compose.project": "teamtastic-traffic-961-fe2d1db7",
+        "com.supabase.cli.project": "teamtastic-traffic-961-fe2d1db7",
+        "com.supabase.cli.workdir": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/teamtastic-961-isolated-GTCbT4"
+      },
+      "was_running": true,
+      "restart_policy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      }
+    },
+    {
+      "id": "db6ac78e0b0907d7238cd8f479d73d57ea3940966ae18559ff4667343ec6e78a",
+      "name": "supabase_storage_teamtastic-traffic-961-fe2d1db7",
+      "labels": {
+        "com.docker.compose.project": "teamtastic-traffic-961-fe2d1db7",
+        "com.supabase.cli.project": "teamtastic-traffic-961-fe2d1db7",
+        "com.supabase.cli.workdir": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/teamtastic-961-isolated-GTCbT4"
+      },
+      "was_running": true,
+      "restart_policy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      }
+    },
+    {
+      "id": "4b206c9a2b71d855b20553301d454de1a84411f1b7c976cca54f19b953811440",
+      "name": "supabase_rest_teamtastic-traffic-961-fe2d1db7",
+      "labels": {
+        "com.docker.compose.project": "teamtastic-traffic-961-fe2d1db7",
+        "com.supabase.cli.project": "teamtastic-traffic-961-fe2d1db7",
+        "com.supabase.cli.workdir": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/teamtastic-961-isolated-GTCbT4"
+      },
+      "was_running": true,
+      "restart_policy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      }
+    },
+    {
+      "id": "74db38f066f36e98a9456eeb03cc3bc37109b28b3dad7ad6ca5026b9db8756eb",
+      "name": "supabase_realtime_teamtastic-traffic-961-fe2d1db7",
+      "labels": {
+        "com.docker.compose.project": "teamtastic-traffic-961-fe2d1db7",
+        "com.supabase.cli.project": "teamtastic-traffic-961-fe2d1db7",
+        "com.supabase.cli.workdir": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/teamtastic-961-isolated-GTCbT4"
+      },
+      "was_running": true,
+      "restart_policy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      }
+    },
+    {
+      "id": "8fc2f74cdd17af5537f0f270d987a0c722347dda98de131bfa9f9dc1c68579bd",
+      "name": "supabase_inbucket_teamtastic-traffic-961-fe2d1db7",
+      "labels": {
+        "com.docker.compose.project": "teamtastic-traffic-961-fe2d1db7",
+        "com.supabase.cli.project": "teamtastic-traffic-961-fe2d1db7",
+        "com.supabase.cli.workdir": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/teamtastic-961-isolated-GTCbT4",
+        "org.opencontainers.image.description": "An email and SMTP testing tool with API for developers",
+        "org.opencontainers.image.documentation": "https://mailpit.axllent.org/docs/",
+        "org.opencontainers.image.licenses": "MIT",
+        "org.opencontainers.image.source": "https://github.com/axllent/mailpit",
+        "org.opencontainers.image.title": "Mailpit",
+        "org.opencontainers.image.url": "https://mailpit.axllent.org"
+      },
+      "was_running": true,
+      "restart_policy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      }
+    },
+    {
+      "id": "f3eff99708fee344bdd3473ceeb1fd5db20a5e95ac0bec25e79f1dba2d81b9f9",
+      "name": "supabase_auth_teamtastic-traffic-961-fe2d1db7",
+      "labels": {
+        "com.docker.compose.project": "teamtastic-traffic-961-fe2d1db7",
+        "com.supabase.cli.project": "teamtastic-traffic-961-fe2d1db7",
+        "com.supabase.cli.workdir": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/teamtastic-961-isolated-GTCbT4"
+      },
+      "was_running": true,
+      "restart_policy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      }
+    },
+    {
+      "id": "cd0eca4c3ef1e2f42e0b8df7012f28f3521ec22c14f24bdc5cd7d62e24eda599",
+      "name": "supabase_kong_teamtastic-traffic-961-fe2d1db7",
+      "labels": {
+        "com.docker.compose.project": "teamtastic-traffic-961-fe2d1db7",
+        "com.supabase.cli.project": "teamtastic-traffic-961-fe2d1db7",
+        "com.supabase.cli.workdir": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/teamtastic-961-isolated-GTCbT4",
+        "maintainer": "Kong <support@konghq.com>"
+      },
+      "was_running": true,
+      "restart_policy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      }
+    }
+  ]
+}

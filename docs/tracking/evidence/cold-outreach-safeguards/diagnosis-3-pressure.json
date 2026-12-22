@@ -1,0 +1,13 @@
+{
+  "vm": [
+    {
+      "time": 1797962304.309301,
+      "text": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                3677.\nPages active:                            167740.\nPages inactive:                          163763.\nPages speculative:                         2935.\nPages throttled:                              0.\nPages wired down:                        209216.\nPages purgeable:                              0.\n\"Translation faults\":                7062676470.\nPages copy-on-write:                   78812571.\nPages zero filled:                   1051925343.\nPages reactivated:                   2583682938.\nPages purged:                         153597993.\nFile-backed pages:                       108206.\nAnonymous pages:                         226232.\nPages stored in compressor:             2522628.\nPages occupied by compressor:            464032.\nDecompressions:                      3967944961.\nCompressions:                        4099427217.\nPageins:                               90184480.\nPageouts:                               2420010.\nSwapins:                              180877643.\nSwapouts:                             189379689.\n"
+    },
+    {
+      "time": 1797962305.476531,
+      "text": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                3707.\nPages active:                            164512.\nPages inactive:                          160446.\nPages speculative:                         3113.\nPages throttled:                              0.\nPages wired down:                        209902.\nPages purgeable:                              0.\n\"Translation faults\":                7062751669.\nPages copy-on-write:                   78814108.\nPages zero filled:                   1051933962.\nPages reactivated:                   2583731241.\nPages purged:                         153601064.\nFile-backed pages:                       107496.\nAnonymous pages:                         220575.\nPages stored in compressor:             2528882.\nPages occupied by compressor:            469347.\nDecompressions:                      3967988803.\nCompressions:                        4099477821.\nPageins:                               90184647.\nPageouts:                               2420044.\nSwapins:                              180878706.\nSwapouts:                             189379689.\n"
+    }
+  ],
+  "io": "              disk0 \n    KB/t  tps  MB/s \n   32.86 1117 35.86 \n   32.31 3119 98.43 \n"
+}

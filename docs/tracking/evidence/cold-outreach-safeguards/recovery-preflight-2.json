@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-22T16:58:56.468584+00:00",
+  "engine_probe": "12-second timeout",
+  "container_list_probe": "12-second timeout",
+  "socket_exists": true,
+  "memory_free_percent": 31,
+  "swap_used_mb": 18187.31,
+  "disk_available_gib": 28,
+  "logs": {
+    "console.log": [],
+    "com.docker.backend.log": []
+  }
+}
