@@ -1,0 +1,52 @@
+[
+  {
+    "requirement": "Committed stop in old authorization-to-HTTP gap prevents dispatch",
+    "result": "PASS local",
+    "evidence": "3 cases zero fake calls"
+  },
+  {
+    "requirement": "Stop transaction acquires shared lock first",
+    "result": "PASS local",
+    "evidence": "3 actual PostgreSQL lock waits; commit then zero calls"
+  },
+  {
+    "requirement": "Sender wins lock while a stop is pending",
+    "result": "PASS for ordered in-flight contract",
+    "evidence": "3 actual writer waits; provider_invoked before stop_committed; pending stop not falsely called committed"
+  },
+  {
+    "requirement": "Missing/duplicate/uncertain/connection-lost handoff never authorizes automatic resend",
+    "result": "PASS local",
+    "evidence": "SQL concurrency and fault cases plus Edge contracts"
+  },
+  {
+    "requirement": "Known disconnect before invocation blocks transport",
+    "result": "PASS injected local fault",
+    "evidence": "actual backend termination, zero calls"
+  },
+  {
+    "requirement": "Disconnect during invocation preserves uncertainty and future suppression",
+    "result": "PASS local",
+    "evidence": "actual backend termination, observed abort, one in-flight attempt and no resend"
+  },
+  {
+    "requirement": "Receipt survives planned session close with bounded memory",
+    "result": "PASS",
+    "evidence": "Deno body-drain and oversized-body tests"
+  },
+  {
+    "requirement": "Unconfigured worker/direct transport cannot use legacy fallback",
+    "result": "PASS",
+    "evidence": "real worker contract + direct transport tests"
+  },
+  {
+    "requirement": "Hosted dedicated adapter, identity/permission/policy and trigger compatibility",
+    "result": "DEFERRED / NOT AUTHORIZED",
+    "future_scope": "separately reviewed production adapter and bounded hosted preflight/installation; no activation implied"
+  },
+  {
+    "requirement": "Broader manual/global cancellation writers and all original production findings",
+    "result": "OPEN / NOT CLOSED",
+    "future_scope": "separately scoped operational safety completion before sending beta"
+  }
+]

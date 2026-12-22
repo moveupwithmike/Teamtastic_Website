@@ -1,0 +1,11 @@
+{
+  "owner_revalidated": true,
+  "fresh_postmaster_status": "stopped (exit 3)",
+  "owned_directory_removed_verified": true,
+  "utility_response_seconds": [
+    3.905,
+    1.021
+  ],
+  "shared_containers_restarted_or_modified": false,
+  "original_timeout": "retained; stop completed despite timed-out client response"
+}

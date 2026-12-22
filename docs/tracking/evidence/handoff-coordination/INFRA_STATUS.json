@@ -1,0 +1,20 @@
+{
+  "verification_paused": true,
+  "original_run_interrupted": true,
+  "owner_token_and_postmaster_opts_verified_before_cleanup": true,
+  "cleanup_stop_command": "timed out after 20 seconds; completion unknown",
+  "checks": [
+    {
+      "check": "{{json .ServerVersion}}",
+      "exit": 0,
+      "stdout": "\"29.7.2\"\n",
+      "stderr": ""
+    },
+    {
+      "check": "status",
+      "exit": 3,
+      "stdout": "pg_ctl: no server running\n",
+      "stderr": ""
+    }
+  ]
+}

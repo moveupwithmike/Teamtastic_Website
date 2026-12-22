@@ -1,3 +1,5 @@
+import { HandoffDeniedError, type HandoffSessionFactory } from "./marketing-handoff.ts";
+
 export type ResendMessage = {
   from?: string | null;
   to: string | string[];
@@ -26,6 +28,8 @@ export type EmailSendOptions = ResendMessage & {
   timeoutMs?: number;
   fetcher?: typeof fetch;
   beforeProvider?: (message: ResendMessage) => Promise<{ allowed: boolean; reason?: string }>;
+  handoffSessionFactory?: HandoffSessionFactory;
+  withProviderHandoff?: (message: ResendMessage, invoke: (signal: AbortSignal) => Promise<Response>) => Promise<Response>;
 };
 
 type RpcError = { message?: string } | null;
@@ -87,7 +91,7 @@ export async function sendViaResend(
     };
 
     try {
-      if (options.messageType === "prospecting" && !options.beforeProvider) {
+      if (options.messageType === "prospecting" && (!options.beforeProvider || !options.withProviderHandoff)) {
         handoffDenied = true;
         throw new Error("marketing_handoff_guard_required");
       }
@@ -98,18 +102,20 @@ export async function sendViaResend(
           throw new Error(decision.reason || "marketing_handoff_denied");
         }
       }
-      const response = await (options.fetcher || fetch)(RESEND_URL, {
+      const invoke = (handoffSignal?: AbortSignal) => (options.fetcher || fetch)(RESEND_URL, {
         method: "POST",
         headers,
         body: JSON.stringify({ ...message, to: Array.isArray(message.to) ? message.to : [message.to] }),
-        signal: AbortSignal.timeout(options.timeoutMs ?? 15_000),
+        signal: handoffSignal ? AbortSignal.any([handoffSignal, AbortSignal.timeout(options.timeoutMs ?? 15_000)]) : AbortSignal.timeout(options.timeoutMs ?? 15_000),
       });
+      const response = options.withProviderHandoff ? await options.withProviderHandoff(message, invoke) : await invoke();
       const payload = await response.json().catch(() => ({})) as Record<string, unknown>;
       providerMessageId = typeof payload.id === "string" ? payload.id : null;
       status = response.status;
       sent = response.ok && Boolean(providerMessageId);
       reason = sent ? null : String(payload.message || payload.error || `Resend returned ${response.status}`).slice(0, 1000);
     } catch (error) {
+      if (error instanceof HandoffDeniedError) handoffDenied = true;
       reason = String(error).slice(0, 1000);
     }
   }

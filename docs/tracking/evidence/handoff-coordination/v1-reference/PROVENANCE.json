@@ -1,0 +1,22 @@
+{
+  "source_commit": "f6bae64",
+  "scope": "Exact preceding local mitigation; historical source only, no execution from this archive",
+  "files": {
+    "supabase/functions/_shared/email.ts": {
+      "archive": "email.ts.txt",
+      "sha256": "c8c9d4be099bb5e936f2568f26d0a257163465e2ab8e233e6d4a55ce3187c479"
+    },
+    "supabase/functions/_shared/marketing-delivery.ts": {
+      "archive": "marketing-delivery.ts.txt",
+      "sha256": "2f9ad5b6a8db909619518c81d0d2b095f91865be4bf51b0042e39b9dcfd47499"
+    },
+    "devtools/stop-before-send/review-artifact/prepare_marketing_email_handoff.sql": {
+      "archive": "prepare_marketing_email_handoff.sql.txt",
+      "sha256": "de9f1b53d4fad9fbe32c9c0374ff00af72fc946e098563563ce4396cd993342b"
+    },
+    "devtools/stop-before-send/verify.mjs": {
+      "archive": "verify.mjs.txt",
+      "sha256": "ca5276edefab881340b31a17c72ab3f7c197141ee326ae44ec21263d4ddc2e50"
+    }
+  }
+}

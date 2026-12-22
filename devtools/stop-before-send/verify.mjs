@@ -5,6 +5,7 @@ import {randomUUID,createHash} from 'node:crypto';
 import {openOwnedCluster} from '../qa-owned-postgres/owned-cluster.mjs';
 const [mode,out]=process.argv.slice(2);
 if(!['--baseline','--candidate'].includes(mode)||!out)throw Error('Explicit isolated mode and new evidence path required');
+if(mode==='--candidate')throw Error('V1 candidate runner is historical at f6bae64; use verify-coordination.mjs for the coordinated candidate. Original baseline remains supported.');
 if(mode==='--baseline'){for(const [name,expected]of Object.entries({"marketing-delivery.ts": "e46f8dbbcfe9aad10e72424554bb02cc92e9681e25f5899633d5cbb39a236751", "email.ts": "eb55732d279b06059a41c919dedd2819b979ba2707147ee97379768936ff0f1f"})){assert.equal(createHash('sha256').update(await readFile(new URL('../../docs/tracking/evidence/stop-before-send/fixture-source/'+name,import.meta.url))).digest('hex'),expected);}}
 const {deliverMarketingEmail}=await import(new URL(mode==='--baseline'?'../../docs/tracking/evidence/stop-before-send/fixture-source/marketing-delivery.ts':'../../supabase/functions/_shared/marketing-delivery.ts',import.meta.url));
 try{await readFile(out);throw Error('Existing evidence refused');}catch(e){if(e.code!=='ENOENT')throw e;}

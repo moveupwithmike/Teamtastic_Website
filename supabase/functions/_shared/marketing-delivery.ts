@@ -1,4 +1,5 @@
 import { sendViaResend, type EmailSendOptions } from "./email.ts";
+import { withCoordinatedHandoff } from "./marketing-handoff.ts";
 
 // The database claim survives crashes and outlives the provider's idempotency window.
 // Only a denied reservation or an explicit handoff denial (no provider call) can retry.
@@ -14,9 +15,11 @@ export async function deliverMarketingEmail(
   });
   if (claimError || !claim?.allowed) return { recorded: false, blocked: false, reason: claimError?.message || claim?.status || "claim_failed" };
   const attemptId = claim.attempt_id;
+  let handoffToken: string | null = null;
   const guardedOptions: EmailSendOptions = options.messageType === "prospecting" ? {
     ...options,
     beforeProvider: async (actualMessage) => {
+      if (!options.handoffSessionFactory) return { allowed: false, reason: "handoff_coordinator_required" };
       const { data, error } = await db.rpc("prepare_marketing_email_handoff", {
         p_attempt_id: attemptId,
         p_message: actualMessage,
@@ -25,7 +28,17 @@ export async function deliverMarketingEmail(
       // was lost. Never turn an error or malformed response into a retryable denial.
       if (error || !data || typeof data.allowed !== "boolean") throw new Error("marketing_handoff_unverified");
       if (data.allowed === false && data.no_handoff !== true) throw new Error("marketing_handoff_unverified");
+      if (data.allowed === true) {
+        if (typeof data.handoff_token !== "string" || !data.handoff_token) throw new Error("marketing_handoff_token_missing");
+        handoffToken = data.handoff_token;
+      }
       return { allowed: data.allowed, reason: data.reason || "marketing_handoff_denied" };
+    },
+    withProviderHandoff: (actualMessage, invoke) => {
+      if (!options.handoffSessionFactory || !handoffToken) throw new Error("handoff_coordinator_unverified");
+      const token = handoffToken;
+      handoffToken = null; // one-use local capability; never retry a failed handoff.
+      return withCoordinatedHandoff(options.handoffSessionFactory, attemptId, token, actualMessage, invoke);
     },
   } : options;
   let result;

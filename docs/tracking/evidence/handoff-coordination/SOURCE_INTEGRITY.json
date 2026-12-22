@@ -1,0 +1,22 @@
+{
+  "verified_sources": {
+    "supabase/functions/_shared/email.ts": "47cf5e8c6a4aa1ac2a31dfca98ff9419fe838a2f8ade538116051951016f75ae",
+    "supabase/functions/_shared/marketing-delivery.ts": "f1fbe7b01e7ae7b6f268fec718e35e156150bf624b8e7de341371167991c6dde",
+    "supabase/functions/_shared/marketing-handoff.ts": "fa9d4052b73ec7243ec4797c21dd0dd4a795a94522a038ef60ae95b3b08a8a31",
+    "supabase/functions/send-approved-outreach/handler.ts": "ae7dfdc6e84074c83196d94ef51c50cb19a1d2f3ac66dce21fa16cfaf64115ac",
+    "supabase/tests/marketing-handoff-test.ts": "7437c29c620122cd121cd643ef7b8f984a8466e73858970af6eb3b77419456df",
+    "supabase/tests/marketing-coordination-test.ts": "91d969cce4a5e427cdcbf1ffd7750026c7d873a258c6f6a7ada0bde64a6b9536",
+    "devtools/stop-before-send/leased-psql.mjs": "9f077f814e6a6e5cf217489668d94696b4d0cffe483da6b16d9f52b88ca96bb5",
+    "devtools/stop-before-send/verify-coordination.mjs": "fb70914b5baa71a93d7ccb26458bc4108d09043a61f3fa9a09b58fe6cf8cec7a",
+    "devtools/stop-before-send/review-artifact/prepare_marketing_email_handoff.sql": "30860ed13bec6814d121cefb2d1de1910f7b50aca8b7111592ab757dae79a923"
+  },
+  "protected_unchanged": {
+    "vercel.json": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c",
+    "package.json": "a87e716e3d3ea6130ddc99086f37753da4f850426ed7cc24cd48ba6e101fadf6",
+    "package-lock.json": "51b9781981ccda17a60d7c334eb62cb5a60e4cd5b1ac59b51a20b317d58b7e79",
+    ".github/workflows/ci.yml": "46d8283e70dbafd28dc02d46f69f98c5cab4d55f6091543cf7754386526078f5",
+    "supabase/tests/deno.lock": "c49dc44399430a27d2f00cbb01a051a8b4497899e3d03bfbbb8d40d100af1f4d"
+  },
+  "new_dependency_or_workflow_changes": false,
+  "production_record_hashes": "not read; no production access performed"
+}

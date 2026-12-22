@@ -1,7 +1,8 @@
 import { deliverMarketingEmail } from "../functions/_shared/marketing-delivery.ts";
 import { sendViaResend } from "../functions/_shared/email.ts";
 function assert(value: unknown, message: string): asserts value { if (!value) throw Error(message); }
-const base = { messageType: "prospecting", recipient: "fictional@example.invalid", to: "fictional@example.invalid",
+const factory = async () => ({ signal: new AbortController().signal, begin: async()=>{}, authorize: async()=>({allowed:true}), verifyIdentity: async()=>true, commit: async()=>{}, rollback: async()=>{}, close: async()=>{} });
+const base = { handoffSessionFactory: factory, messageType: "prospecting", recipient: "fictional@example.invalid", to: "fictional@example.invalid",
   from: "QA <qa@example.invalid>", subject: "Fictional subject", text: "Fictional approved body", idempotencyKey: "approved-outreach/fictional", apiKey: "fictional-not-a-provider-key" };
 for (const scenario of ["allowed", "reply", "suppressed", "error", "missing", "malformed", "already_authorized"]) {
   Deno.test(`marketing final handoff: ${scenario}`, async () => {
@@ -12,7 +13,7 @@ for (const scenario of ["allowed", "reply", "suppressed", "error", "missing", "m
         : name === "reserve_email_send" ? { allowed: true }
         : name === "prepare_marketing_email_handoff" ? scenario === "missing" ? null
           : scenario === "malformed" ? { allowed: "true" }
-          : { allowed: scenario === "allowed", reason: scenario, no_handoff: ["reply", "suppressed"].includes(scenario) }
+          : { allowed: scenario === "allowed", reason: scenario, handoff_token: "fictional-token", no_handoff: ["reply", "suppressed"].includes(scenario) }
         : name === "finalize_marketing_email_attempt" ? { finalized: true } : {};
       return Promise.resolve({ data, error: name === "prepare_marketing_email_handoff" && scenario === "error" ? { message: "Lost response" } : null });
     } };

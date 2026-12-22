@@ -1,0 +1,44 @@
+{
+  "stage": "coordination-contracts",
+  "command": [
+    "deno",
+    "test",
+    "--no-config",
+    "--no-lock",
+    "--allow-env",
+    "supabase/tests/marketing-handoff-test.ts",
+    "supabase/tests/marketing-coordination-test.ts"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 6.619,
+  "resources_before": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 31%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 29696.00M  used = 28295.19M  free = 1400.81M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   370Gi    23Gi    95%    3.4M  242M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "resources_after": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 31%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 29696.00M  used = 28283.38M  free = 1412.62M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   370Gi    23Gi    95%    3.4M  242M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "max_child_rss_os_units": 248561664,
+  "sanitized_env": "allowlist only; no credentials/provider configuration; no inherited evidence capture flags except exact requested output path"
+}
