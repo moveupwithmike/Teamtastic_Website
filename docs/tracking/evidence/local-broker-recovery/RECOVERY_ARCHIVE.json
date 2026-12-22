@@ -1,0 +1,7 @@
+{
+  "path": "/private/tmp/eddy-local-broker-recovery-1797944545.tar.gz",
+  "sha256": "386636de6ddb02be6d946cb57898f81fcc4344285c049cf3727f03d5b0e0b20a",
+  "verified_files": 22,
+  "scope": "this task evidence/status plus three pending test source files; not full Git backup",
+  "committed": false
+}

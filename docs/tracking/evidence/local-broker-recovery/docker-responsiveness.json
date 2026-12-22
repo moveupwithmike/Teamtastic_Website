@@ -1,0 +1,32 @@
+[
+  {
+    "command": [
+      "docker",
+      "--context",
+      "desktop-linux",
+      "exec",
+      "-u",
+      "postgres",
+      "supabase_db_teamtastic-r1-qa-p5z9cjbi",
+      "true"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 1.111
+  },
+  {
+    "command": [
+      "docker",
+      "--context",
+      "desktop-linux",
+      "info",
+      "--format",
+      "{{.ServerVersion}}"
+    ],
+    "exit": 0,
+    "stdout": "29.7.2\n",
+    "stderr": "",
+    "seconds": 2.945
+  }
+]

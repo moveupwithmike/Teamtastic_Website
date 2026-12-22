@@ -1,0 +1,13 @@
+{
+  "status": "PASS for recorded outcomes/source boundaries; overall recovery BLOCKED",
+  "protected_source_hashes_unchanged": true,
+  "previous_recovery_archive_verified": true,
+  "new_fixture_helper_cleanup": true,
+  "types_check_exit": 0,
+  "original_replay_passed": 19,
+  "original_replay_interrupted": 1,
+  "original_replay_not_run": 14,
+  "git_payload_not_restored": true,
+  "no_refs_or_history_rewritten": true,
+  "no_commit_push_merge_deploy": true
+}

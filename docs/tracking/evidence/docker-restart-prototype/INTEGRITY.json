@@ -1,0 +1,33 @@
+{
+  "status": "PASS \u2014 approved local post-transition regression now complete; Git/publication separately BLOCKED",
+  "fresh_prototype_checks": 34,
+  "fresh_prototype_seconds": 92.205,
+  "prior_restricted_evidence": [
+    {
+      "path": "docs/tracking/evidence/post-transition-broker/restricted-node.json",
+      "checks": 52,
+      "source_hashes_still_match": true,
+      "postgres_version_matches": true,
+      "fresh_replay": false
+    },
+    {
+      "path": "docs/tracking/evidence/post-transition-broker/restricted-deno.json",
+      "checks": 52,
+      "source_hashes_still_match": true,
+      "postgres_version_matches": true,
+      "fresh_replay": false
+    }
+  ],
+  "protected_before_after_equal": true,
+  "no_runtime_or_test_source_changes_this_turn": true,
+  "post_transition_helper_unchanged": true,
+  "postgres_version": "170006",
+  "net_permissions_and_queues_unchanged": true,
+  "independent_owned_root_absence": true,
+  "docker_final_probe_exit": 0,
+  "local_game_containers": "running; available health checks healthy; status metadata only, no gameplay/auth flow executed",
+  "git": "packed-refs still dataless; no new commit/clean-worktree claim",
+  "five_findings": "OPEN",
+  "seven_deferrals": "OPEN",
+  "no_hosted_changes_push_merge_deploy": true
+}

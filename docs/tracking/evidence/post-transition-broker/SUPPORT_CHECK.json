@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-12-22T12:09:25.588Z",
+  "ticket": "SU-609013",
+  "thread_id": "1a29d707fb0e4b03",
+  "messages": [
+    {
+      "id": "1a29d707fb0e4b03",
+      "url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a29d707fb0e4b03",
+      "date": "Tue, 22 Dec 2026 03:08:45 -0800",
+      "from": "accendollc@gmail.com",
+      "text": null
+    },
+    {
+      "id": "1a29d7265d78b839",
+      "url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a29d7265d78b839",
+      "date": "Tue, 22 Dec 2026 11:10:48 +0000 (UTC)",
+      "from": "\"support@supabase.com\" <support@supabase.com>",
+      "text": "\r\nHi there,\r\n\r\n\r\n\r\nThanks for reaching out to us. We have received your support request and your ticket id is SU-609013. ​If you are using AI to create support tickets, you should follow this guide, and point your AI agent to it. Please check that your ticket content concisely describes your actual issue. Clear details help us respond faster.\r\n\r\n\r\n\r\nFor all Pro Plan customers, we aim to respond to you in 2-3 business days; however, we are experiencing very high ticket volumes and may be delayed. For non-outage related questions, you can also find community support on our community Discord Server https://discord.supabase.com or Github Discussions here: \r\n\r\nhttps://github.com/supabase/supabase/discussions\r\n\r\n\r\n\r\nWe do offer priority support packages with designated customer success services. If you are interested in a priority support package then feel free to reply to this email for more details.\r\n\r\n\r\n\r\nThank you,\r\n\r\nThe Supabase Team."
+    },
+    {
+      "id": "1a29d75238c75bb4",
+      "url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a29d75238c75bb4",
+      "date": "Tue, 22 Dec 2026 11:13:49 +0000 (UTC)",
+      "from": "\"support@supabase.com\" <support@supabase.com>",
+      "text": "Hi,\r\n\r\n\r\nThanks for reaching out to us. This is an automated response. We have received your support request and your ticket id is SU-609013\r\n\r\n\r\nWe noticed this request came in via email. To help us verify your identity and give you more effective support, please link this conversation to your account by signing in below:\r\n\r\n\r\nLink your conversation:\r\nhttps://supabase.com/dashboard/support/link?conversationId=cnv_1pgmzise\r\n\r\n\r\nOnce linked, our team will be able to view your organization and project details to assist you more efficiently.\r\n\r\n\r\nIf you prefer to continue over email, no problem, but linking your account gives us more information to resolve your issue more efficiently."
+    },
+    {
+      "id": "1a29d7c35afcae0f",
+      "url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a29d7c35afcae0f",
+      "date": "Tue, 22 Dec 2026 11:21:32 +0000 (UTC)",
+      "from": "Sam from Supabase <support@supabase.com>",
+      "text": "Hey there,\r\nI'm Sam, Supabase's AI support agent. I can solve most questions, or help gather some useful information if we need to get you connected with a human.\r\nTo verify this ticket, please use the automated verification email we sent you a few minutes ago in this same conversation. It's the earlier automated message in this thread. Open it and follow the link inside. Once you’ve completed verification, reply here and I’ll continue with your request."
+    }
+  ],
+  "technical_guidance_received": false,
+  "action_requested": "Owner verification via earlier account-link email, then reply in support thread",
+  "owner_link": "https://supabase.com/dashboard/support/link?conversationId=cnv_1pgmzise",
+  "actions_taken": "Read only; no account linking or reply"
+}

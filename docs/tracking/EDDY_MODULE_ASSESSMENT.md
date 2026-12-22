@@ -1,3 +1,35 @@
+## Git metadata readable — verified local commit checkpoint
+
+The existing packed-refs file is fully readable again (4,852 bytes); expected branch/base commit/tree checks pass. Original metadata and refs are backed up. No refs/history rebuilding or new branch was needed. Pending scope is verified: three local test files, preserved regression/recovery evidence and status only. Passing 34-check prototype and recorded 52-check Node/Deno source hashes still match; scoped lint/syntax pass. Runtime, SQL, dependencies, guard/crons and game/host code remain unchanged. [Local commit scope and review](evidence/local-metadata-commit-review/REPORT.md).
+
+This consolidation is local only on the existing codex branch; main is unchanged. No hosted changes, push, merge, deployment or activation. Enrichment/sending off, Stripe simulated. Next: human review and Supabase verification/managed-owner lifecycle guidance before any future hosted/publication action. Five findings/seven deferrals OPEN; historical failures remain intact.
+
+---
+
+## Approved Docker restart — prototype complete, local regression PASS
+
+One owner-approved Desktop restart completed, including the permitted brief local game interruption. QA was healthy before the unchanged replay. **All 34 prototype checks now PASS** (32 accepted cases + two transition checks), including the previously interrupted cases, in 92.205 seconds. Owned cleanup and independent absence checks PASS. Prior restricted Node/Deno 52-check results remain valid against unchanged hashes and PG17.6; they are historical, not newly rerun. Local game containers are running with available health checks healthy; no gameplay or game/host code was exercised. [Completed proof, integrity and limits](evidence/docker-restart-prototype/REPORT.md).
+
+Git remains separately blocked by dataless packed-refs; no commit/clean-state claim. Next: review local evidence, safely materialize Git metadata before committing, and resolve Supabase verification/managed-owner guidance before any hosted proposal. No hosted changes, push, merge, deployment or activation. Enrichment/sending off, Stripe simulated, guard/crons unchanged; five findings/seven deferrals OPEN. Prior failures remain preserved and their exact causes are not retroactively claimed resolved.
+
+---
+
+## Local Docker/Git recovery — still BLOCKED, evidence preserved
+
+Git links are readable again; the current blocker is confirmed macOS **dataless packed-refs** (4,852 bytes listed, zero-byte reads). Exact-file download was requested, but a coordinated read timed out; no refs/history were rewritten. Owner-assisted materialization is still needed. Docker short probes recovered, but the one resumed prototype replay stopped on the unchanged eight-second fixture reset-query limit: **19 groups pass, one interrupted, 14 not run**. Its cause is not established; no deadline was increased. Owned cleanup passes. The independent cached Deno source check passes; previous restricted Node/Deno 52-check results still match current hashes. [Recovery attempts, resources and next actions](evidence/local-broker-recovery/REPORT.md).
+
+A Docker Desktop restart would interrupt excluded local game containers, so it was not performed. Next: materialize Git metadata and agree an explicit local maintenance/restart scope before further heavy tests; investigate lock waits if the fixture timeout recurs. No commit/clean-worktree claim, hosted changes, push, merge, deployment or activation. Enrichment/sending off; guard/crons unchanged; five findings/seven deferrals OPEN.
+
+---
+
+## Post-transition broker regression — partial PASS, complete checkpoint BLOCKED
+
+Restricted broker: **52/52 Node and the same 52/52 Deno checks pass**, including the 50 accepted scenarios plus post-transition setup/final permission checks. Existing 32-role permissions remain intact; both future handoff roles remain denied access to inert net objects. Original prototype replay: **20 groups pass, next scenario interrupted by a Docker-daemon connection error, 13 planned groups unexecuted**. Testing stopped; all three helper cleanups confirm owned roots/sockets absent. No blind rerun or acceptance weakening. [Report, preserved results and scope](evidence/post-transition-broker/REPORT.md).
+
+Supabase has replied: its AI support agent requests owner verification using the earlier account-linking email for SU-609013; no technical permission guidance yet. No account link or reply was performed. Git inspection is separately blocked by unreadable worktree linkage metadata; files/evidence are local and no commit/clean-state claim is made. Next: owner ticket verification, Docker recovery and remaining replay/checks; resolve Git separately before publication. Enrichment/sending off, guard/crons unchanged; no hosted changes, push, merge or deployment. Five findings/seven deferrals OPEN.
+
+---
+
 ## Isolated 32-role permission compatibility — local PASS, hosted NO-GO
 
 Docker is responsive again; all three private test clusters started and cleaned up with unchanged deadlines. The final run passed **18 check groups**, covering all **32 roles × 16 objects**, **2,112 unchanged effective/grant-option checks**, membership/SET reachability, future-role denials, drift refusal and atomic/differential rollback. Two demonstrated test-harness mismatches were corrected: explicit versus implicit dummy function ACLs, and ACL-array ordering versus identical grant entries. Both failed runs and raw snapshots are retained. All three owned fixture roots are independently absent. [Full evidence, resources and limits](evidence/pg-net-32-role-resumption/REPORT.md).

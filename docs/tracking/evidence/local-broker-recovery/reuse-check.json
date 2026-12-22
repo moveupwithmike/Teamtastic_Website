@@ -1,0 +1,16 @@
+{
+  "results": [
+    {
+      "evidence": "restricted-node.json",
+      "status": "historical PASS reusable for unchanged source",
+      "checks": 52
+    },
+    {
+      "evidence": "restricted-deno.json",
+      "status": "historical PASS reusable for unchanged source",
+      "checks": 52
+    }
+  ],
+  "post_transition_helper_unchanged": true,
+  "no_historical_result_relabeled_fresh": true
+}

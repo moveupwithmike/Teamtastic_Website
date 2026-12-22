@@ -1,0 +1,41 @@
+{
+  "recovery_archive_verified": true,
+  "metadata_reads": [
+    {
+      "path": "packed-refs",
+      "stat_bytes": 4852,
+      "read_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prefix": ""
+    },
+    {
+      "path": "worktrees/eddy-stop-before-send/commondir",
+      "stat_bytes": 6,
+      "read_bytes": 6,
+      "sha256": "340ddcb67a6204f742cd1e28e5b462622dde7daaa8ee36001897196aacdc6d47",
+      "prefix": "../..\n"
+    },
+    {
+      "path": "worktrees/eddy-stop-before-send/gitdir",
+      "stat_bytes": 40,
+      "read_bytes": 40,
+      "sha256": "1c9931fedd3e0ad587864cf7acdf384720d2868be56561e70aea91f8945a1661",
+      "prefix": "/private/tmp/eddy-stop-before-send/.git\n"
+    },
+    {
+      "path": "worktrees/eddy-stop-before-send/HEAD",
+      "stat_bytes": 48,
+      "read_bytes": 48,
+      "sha256": "d471141a0718e27fe1c3e8aaaa3b8838b99ccc3e1d0547d6341b3d1d1981137a",
+      "prefix": "ref: refs/heads/codex/stop-before-send-20261221\n"
+    },
+    {
+      "path": "refs/heads/codex/stop-before-send-20261221",
+      "stat_bytes": 41,
+      "read_bytes": 41,
+      "sha256": "6ef4d9c57f99d15b63bfc450522045ac9488e7b648936add1edaf8db2a2d7e00",
+      "prefix": "cdcb03b95ed6a36cbae1ac89662587596c93bd7b\n"
+    }
+  ],
+  "git_mutations": false
+}

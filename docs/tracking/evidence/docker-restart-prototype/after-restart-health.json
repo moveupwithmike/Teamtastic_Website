@@ -1,0 +1,88 @@
+[
+  {
+    "command": [
+      "docker",
+      "desktop",
+      "status"
+    ],
+    "exit": 0,
+    "stdout": "Name                Value\nStatus              running\nSessionID           6b96dd75-890f-4e15-b095-5ce4bfa7970e\n",
+    "stderr": "",
+    "seconds": 0.196
+  },
+  {
+    "command": [
+      "docker",
+      "--context",
+      "desktop-linux",
+      "info",
+      "--format",
+      "{{.ServerVersion}} {{.NCPU}} {{.MemTotal}}"
+    ],
+    "exit": 0,
+    "stdout": "29.7.2 8 8319770624\n",
+    "stderr": "",
+    "seconds": 2.38
+  },
+  {
+    "command": [
+      "docker",
+      "--context",
+      "desktop-linux",
+      "ps",
+      "--format",
+      "{{.Names}} {{.Status}}"
+    ],
+    "exit": 0,
+    "stdout": "supabase_storage_teamtastic-traffic-961-68a9ac88 Up 17 seconds (health: starting)\nsupabase_rest_teamtastic-traffic-961-68a9ac88 Up 18 seconds\nsupabase_realtime_teamtastic-traffic-961-68a9ac88 Up 18 seconds (health: starting)\nsupabase_inbucket_teamtastic-traffic-961-68a9ac88 Up 18 seconds (healthy)\nsupabase_auth_teamtastic-traffic-961-68a9ac88 Up 3 seconds (health: starting)\nsupabase_kong_teamtastic-traffic-961-68a9ac88 Up 18 seconds (healthy)\nsupabase_db_teamtastic-traffic-961-68a9ac88 Up 17 seconds (health: starting)\nsupabase_storage_teamtastic-r1-qa-p5z9cjbi Up 18 seconds (health: starting)\nsupabase_rest_teamtastic-r1-qa-p5z9cjbi Up 18 seconds\nsupabase_realtime_teamtastic-r1-qa-p5z9cjbi Up 17 seconds (health: starting)\nsupabase_inbucket_teamtastic-r1-qa-p5z9cjbi Up 18 seconds (healthy)\nsupabase_auth_teamtastic-r1-qa-p5z9cjbi Up 3 seconds (health: starting)\nsupabase_kong_teamtastic-r1-qa-p5z9cjbi Up 18 seconds (healthy)\nsupabase_db_teamtastic-r1-qa-p5z9cjbi Up 17 seconds (health: starting)\nsupabase_db_Teamtastic_Game_App Up 17 seconds (health: starting)\nsupabase_storage_teamtastic-traffic-961-fe2d1db7 Up 17 seconds (health: starting)\nsupabase_rest_teamtastic-traffic-961-fe2d1db7 Up 18 seconds\nsupabase_realtime_teamtastic-traffic-961-fe2d1db7 Up 18 seconds (health: starting)\nsupabase_inbucket_teamtastic-traffic-961-fe2d1db7 Up 18 seconds (healthy)\nsupabase_auth_teamtastic-traffic-961-fe2d1db7 Up 3 seconds (health: starting)\nsupabase_kong_teamtastic-traffic-961-fe2d1db7 Up 18 seconds (healthy)\nsupabase_db_teamtastic-traffic-961-fe2d1db7 Up 17 seconds (health: starting)\nsupabase_storage_Teamtastic_Game_App Up 17 seconds (health: starting)\nsupabase_rest_Teamtastic_Game_App Up 18 seconds\nsupabase_realtime_Teamtastic_Game_App Up 17 seconds (health: starting)\nsupabase_inbucket_Teamtastic_Game_App Up 18 seconds (healthy)\nsupabase_auth_Teamtastic_Game_App Restarting (1) 5 seconds ago\nsupabase_kong_Teamtastic_Game_App Up 18 seconds (healthy)\nsupabase_vector_Teamtastic_Game_App Up 18 seconds (health: starting)\nsupabase_analytics_Teamtastic_Game_App Up 17 seconds (health: starting)\n",
+    "stderr": "",
+    "seconds": 2.649
+  },
+  {
+    "command": [
+      "docker",
+      "--context",
+      "desktop-linux",
+      "exec",
+      "-u",
+      "postgres",
+      "supabase_db_teamtastic-r1-qa-p5z9cjbi",
+      "true"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 0.956
+  },
+  {
+    "command": [
+      "memory_pressure",
+      "-Q"
+    ],
+    "exit": 0,
+    "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 32%\n",
+    "stderr": "",
+    "seconds": 0.01
+  },
+  {
+    "command": [
+      "sysctl",
+      "vm.swapusage"
+    ],
+    "exit": 0,
+    "stdout": "vm.swapusage: total = 17408.00M  used = 16363.69M  free = 1044.31M  (encrypted)\n",
+    "stderr": "",
+    "seconds": 0.025
+  },
+  {
+    "command": [
+      "df",
+      "-h",
+      "."
+    ],
+    "exit": 0,
+    "stdout": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   368Gi    37Gi    91%    3.6M  392M    1%   /System/Volumes/Data\n",
+    "stderr": "",
+    "seconds": 0.013
+  }
+]

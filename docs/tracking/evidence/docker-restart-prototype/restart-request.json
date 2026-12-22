@@ -1,0 +1,16 @@
+{
+  "command": [
+    "docker",
+    "desktop",
+    "restart",
+    "--detach",
+    "--timeout",
+    "45"
+  ],
+  "exit": 0,
+  "stdout": "\u2713 Starting Docker Desktop\n",
+  "stderr": "",
+  "seconds": 39.429,
+  "authorization": "explicit owner approval, including brief local game interruption",
+  "hosted_changes": false
+}

@@ -1,0 +1,246 @@
+{
+  "devtools/handoff-adapter-prototype/verify.mjs": {
+    "sha256": "214483f78a180eae2bf34a1965e2d7f0adbace52f5972a0c71e61db766afdf2d",
+    "bytes": 22212
+  },
+  "devtools/handoff-restricted-login/verify.mjs": {
+    "sha256": "5a80c5aed4ad1456fecb1d8f1b0609694bc70e41ffd2a970fe87a1fad639b69e",
+    "bytes": 40303
+  },
+  "devtools/pg-net-permission-review/post-transition-fixture.mjs": {
+    "sha256": "11234bdec92cc9cf68e389136f02092b86a97c8c6294dfcf056c3224468b540d",
+    "bytes": 6930
+  },
+  "docs/tracking/EDDY_MODULE_ASSESSMENT.json": {
+    "sha256": "e22c72ef17fb50c78e5e1462455ccc40965405612185f6fa822f71e8213b900d",
+    "bytes": 826425
+  },
+  "docs/tracking/EDDY_MODULE_ASSESSMENT.md": {
+    "sha256": "6352bed9c51a4662accee19a5fa7bde0c7c67e93f9fa932366c602db4644d780",
+    "bytes": 321581
+  },
+  "docs/tracking/evidence/docker-restart-prototype/INTEGRITY.json": {
+    "sha256": "5be6cf254974bc54bd4733f51f4cda9c07a60df63911fe1ef88436f2377652ee",
+    "bytes": 1275
+  },
+  "docs/tracking/evidence/docker-restart-prototype/RECOVERY_ARCHIVE.json": {
+    "sha256": "54b9c9e5cb970b30958c51fad93c79592b62cb05e7edb38c8788a1bb6024fcca",
+    "bytes": 353
+  },
+  "docs/tracking/evidence/docker-restart-prototype/REPORT.md": {
+    "sha256": "2738c781312debd172e247c1a625637ebab38f25c76c8366e204e5afe76a6d1c",
+    "bytes": 5688
+  },
+  "docs/tracking/evidence/docker-restart-prototype/SHA256SUMS.json": {
+    "sha256": "8506290faf835b5065983c126340ccd40c3563853fb2c40f23dbda852b1eb015",
+    "bytes": 1975
+  },
+  "docs/tracking/evidence/docker-restart-prototype/after-restart-health.json": {
+    "sha256": "50a695e3690a196491c22067d57793ad3c16bd60b22f0c5824f08af7f1bc9da5",
+    "bytes": 3945
+  },
+  "docs/tracking/evidence/docker-restart-prototype/final-health-cleanup.json": {
+    "sha256": "92962ccd43162b8964357d1bbc696506e8a31b404ba04d761b4025eaf87716e5",
+    "bytes": 1375
+  },
+  "docs/tracking/evidence/docker-restart-prototype/git-availability.json": {
+    "sha256": "d8d00417d0e6b609851fa1c6a322601c5a087822d975e684d11ff91d9308265a",
+    "bytes": 109
+  },
+  "docs/tracking/evidence/docker-restart-prototype/original-prototype.json": {
+    "sha256": "248f368ba61b3ada2649f47e986a2eead985ebd445e8f11ebadb80fbc323cba7",
+    "bytes": 320498
+  },
+  "docs/tracking/evidence/docker-restart-prototype/protected-before.json": {
+    "sha256": "61f8fb895c80c459b4d3448f48bc64b9860b9f4745aa932f5fe61398f95739b6",
+    "bytes": 2940
+  },
+  "docs/tracking/evidence/docker-restart-prototype/qa-readiness.json": {
+    "sha256": "d2068e9504107bb32708a70638af8fa4ccd546b9eda0d04565a629e1a5405e45",
+    "bytes": 98
+  },
+  "docs/tracking/evidence/docker-restart-prototype/resources-summary.json": {
+    "sha256": "98c21155bcd4c096dafddfa2285d280afaa592e0984ac7b803e931f8dc48e6c3",
+    "bytes": 1181
+  },
+  "docs/tracking/evidence/docker-restart-prototype/restart-request.json": {
+    "sha256": "5a9669949e10250b48fa86e54d872cc4ef4d88e103de09dc6cae1bbee79284ca",
+    "bytes": 321
+  },
+  "docs/tracking/evidence/handoff-coordination/post-transition-broker-deno.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "docs/tracking/evidence/handoff-coordination/post-transition-broker-deno.stage.json": {
+    "sha256": "3d4ec13181ca740d61744fb4e372753bbd4ee9eb4c6b93d46b948adfb759c156",
+    "bytes": 1775
+  },
+  "docs/tracking/evidence/handoff-coordination/post-transition-broker-node.log": {
+    "sha256": "d94d8ebfda2254e02926b4c2cfcbc88924352f0b11832c446eab561aa92ffcd9",
+    "bytes": 475
+  },
+  "docs/tracking/evidence/handoff-coordination/post-transition-broker-node.stage.json": {
+    "sha256": "729a4cbdd64f18e788ca3039b4f26421fde6c863419f9e135296c34d8633169f",
+    "bytes": 1561
+  },
+  "docs/tracking/evidence/handoff-coordination/post-transition-broker-original.log": {
+    "sha256": "2def690a091f663a30d39de82fff8f6c9a1b0a2cc9652990ce8bde929e39f1c1",
+    "bytes": 475
+  },
+  "docs/tracking/evidence/handoff-coordination/post-transition-broker-original.stage.json": {
+    "sha256": "4c210d82be6062527c4e7da03a2c1b636aef4c58dc4811e55f2eacf7048a9d84",
+    "bytes": 1570
+  },
+  "docs/tracking/evidence/handoff-coordination/post-transition-original-after-restart.log": {
+    "sha256": "39f1e893d819f57fdb1ba1fa0578b15b36ddb6e6a0cd78b423f0a60ccef40142",
+    "bytes": 476
+  },
+  "docs/tracking/evidence/handoff-coordination/post-transition-original-after-restart.stage.json": {
+    "sha256": "751796f7572037cf9339be7eb6ea3a10ebe12b1f27dd0b2c6863b9aefef78a7e",
+    "bytes": 1578
+  },
+  "docs/tracking/evidence/handoff-coordination/post-transition-original-recovery.log": {
+    "sha256": "890c44d207fe1cb258e25bcde9f0455372dc441d0f6dff4cba637280d122ff26",
+    "bytes": 476
+  },
+  "docs/tracking/evidence/handoff-coordination/post-transition-original-recovery.stage.json": {
+    "sha256": "12752eb2c63064d29ac2cb5b6724a0ce83f7487fe85bf4eb86902b7c99fb0797",
+    "bytes": 1570
+  },
+  "docs/tracking/evidence/handoff-coordination/post-transition-recovery-types.log": {
+    "sha256": "4c6ee294a42271fc691c56d520fc7b3e280db17c125e71934a7eca722a93573b",
+    "bytes": 346
+  },
+  "docs/tracking/evidence/handoff-coordination/post-transition-recovery-types.stage.json": {
+    "sha256": "dc31093592154e2c16cd108a47723d4808047bce9cb01ddf625db37c6165edf5",
+    "bytes": 1759
+  },
+  "docs/tracking/evidence/local-broker-recovery/INTEGRITY.json": {
+    "sha256": "2281b04d01729b719149af6ef8ce8a94b18a58aa268f8043e6157c9e5bb316b9",
+    "bytes": 459
+  },
+  "docs/tracking/evidence/local-broker-recovery/RECOVERY_ARCHIVE.json": {
+    "sha256": "c745144491cf630c9a4fb7ab476563ae3dd7f99149c46ff52ac63388d39e3713",
+    "bytes": 298
+  },
+  "docs/tracking/evidence/local-broker-recovery/REPORT.md": {
+    "sha256": "5c249741d5647b5f9b835a64f3f8d4a26f60584831ba8aa94abde97f2239b78e",
+    "bytes": 7296
+  },
+  "docs/tracking/evidence/local-broker-recovery/SHA256SUMS.json": {
+    "sha256": "892774a17f9ba9d6d9ddb638f135b2b5f0ff01ad049a3e2f3098b84f24ff0008",
+    "bytes": 2525
+  },
+  "docs/tracking/evidence/local-broker-recovery/coordinated-read.swift.snapshot": {
+    "sha256": "5e85da18b0043ea58dbd199edca3ab319f4ebb662ca6e2a758c4e448b9f97e69",
+    "bytes": 677
+  },
+  "docs/tracking/evidence/local-broker-recovery/docker-preflight.json": {
+    "sha256": "b84cf8b49bef54c560a7f50e28223365b5f6ad953496b09ac1314fc443bc1944",
+    "bytes": 514
+  },
+  "docs/tracking/evidence/local-broker-recovery/docker-responsiveness.json": {
+    "sha256": "b0775eba0090d68e86d619b2c725b49d331c598a7a434cca663843f507ca5af8",
+    "bytes": 500
+  },
+  "docs/tracking/evidence/local-broker-recovery/download-attempt.json": {
+    "sha256": "d57ebdeb0a6133abdb72f95af5eb966f2f82799e076661d9cdee00d11af142fa",
+    "bytes": 450
+  },
+  "docs/tracking/evidence/local-broker-recovery/git-initial.json": {
+    "sha256": "7f8d9f5ab51ba110986d7b1ffafd8702889e88eacf86d17313b5a90c72cbb78c",
+    "bytes": 1308
+  },
+  "docs/tracking/evidence/local-broker-recovery/git-materialization.json": {
+    "sha256": "36aa5b2081de932f5a184484d670549fc38a156ee0a857dc46cafc0bc3bfcb9b",
+    "bytes": 138
+  },
+  "docs/tracking/evidence/local-broker-recovery/host-health.json": {
+    "sha256": "81dd763fae65dcf678426e916decf7df6a48762ce3cc0411877a7550767ef72d",
+    "bytes": 1351
+  },
+  "docs/tracking/evidence/local-broker-recovery/original-prototype.json": {
+    "sha256": "43d3e11211d1d053af55c3bf7489a83ad3980f3a53731af668f3ed614848e99b",
+    "bytes": 319513
+  },
+  "docs/tracking/evidence/local-broker-recovery/process-pressure.json": {
+    "sha256": "ee8b8eaec797ba8bb56481598dba4235f81b7ab55a0f7dcf31f283c90f0a7fb3",
+    "bytes": 2167
+  },
+  "docs/tracking/evidence/local-broker-recovery/reuse-check.json": {
+    "sha256": "9878ec0fa9a13d125fc1ec3fb8474fb054b95a99faab03bda8098a5c4ffa9ae5",
+    "bytes": 392
+  },
+  "docs/tracking/evidence/local-metadata-commit-review/REPORT.md": {
+    "sha256": "2e7e584cdc9dab2f964dd0a618733a4768cbc9a932873d2a5c1a844daf495ee5",
+    "bytes": 4802
+  },
+  "docs/tracking/evidence/local-metadata-commit-review/REVIEW.json": {
+    "sha256": "6c4f81a68dff5b1a84d111f5c739e0ede88d48cb60ae1f2aa7ba89bce86634a9",
+    "bytes": 1155
+  },
+  "docs/tracking/evidence/local-metadata-commit-review/metadata-recovery.json": {
+    "sha256": "278bb8e0ae8d7b8875d18147e3bd03aba5cc5980794146f679f757e212ab0387",
+    "bytes": 1702
+  },
+  "docs/tracking/evidence/local-metadata-commit-review/pending-before.txt": {
+    "sha256": "91c9af2abbbecaf21de3eeafe28d8228971d9c2eacea23486fe9abf57d548d3f",
+    "bytes": 4193
+  },
+  "docs/tracking/evidence/post-transition-broker/INTEGRITY.json": {
+    "sha256": "8fa4fcc65e4ba7fe355d07a1f1cbdd70a09b2feb36292a1f2c4bb056b99cfa10",
+    "bytes": 1308
+  },
+  "docs/tracking/evidence/post-transition-broker/RECOVERY_ARCHIVE.json": {
+    "sha256": "c607817b8a3a8c4c287d6d050d8f2dccef0c4c7dbd9b6d981344fdb1a2530f5c",
+    "bytes": 388
+  },
+  "docs/tracking/evidence/post-transition-broker/REPORT.md": {
+    "sha256": "92f192e375ff6d73b7279d3abeccdcd364f6803c3f053d130287f58023586b67",
+    "bytes": 8625
+  },
+  "docs/tracking/evidence/post-transition-broker/SHA256SUMS.json": {
+    "sha256": "ebefa7a6c277c5619fc8497b83b3a3b0326f70d066866b053a8d140802e34078",
+    "bytes": 3240
+  },
+  "docs/tracking/evidence/post-transition-broker/SUPPORT_CHECK.json": {
+    "sha256": "733e7721e83965c2a441a57724d25042169e1e3196c09df174445a13a952c828",
+    "bytes": 3698
+  },
+  "docs/tracking/evidence/post-transition-broker/handoff-adapter-prototype-original.mjs.snapshot": {
+    "sha256": "69e4cd9bf003a2388600592207c9fc5d161c2072e5ce532d6bf925844768cf2a",
+    "bytes": 21579
+  },
+  "docs/tracking/evidence/post-transition-broker/handoff-restricted-login-original.mjs.snapshot": {
+    "sha256": "1394090c76433fcfee1090684ab427a3c7f2231e5755351af8024a478769038b",
+    "bytes": 39626
+  },
+  "docs/tracking/evidence/post-transition-broker/local-git-issue.json": {
+    "sha256": "d8c021c05be4807519c4077e6b829eb775c7b08a26b96471e37266298aad0800",
+    "bytes": 504
+  },
+  "docs/tracking/evidence/post-transition-broker/original-prototype.json": {
+    "sha256": "2142105abbd87b86666255ed4b0ad944fa7c1038ca08d44d6e74c1bb2333c76a",
+    "bytes": 321351
+  },
+  "docs/tracking/evidence/post-transition-broker/original-verifiers.json": {
+    "sha256": "0c1facbe99ca0b73b5bbbd9b4d57c951d553c38464ff6b64208c9302679eaf04",
+    "bytes": 240
+  },
+  "docs/tracking/evidence/post-transition-broker/preflight.json": {
+    "sha256": "9fbb7815215e01f3f4c5c712408851ce92ef9a02961cc98bf61610fbda37563d",
+    "bytes": 1014
+  },
+  "docs/tracking/evidence/post-transition-broker/restricted-deno.json": {
+    "sha256": "f4f369572b373067896bcc4cb3ddd1cadbec0a1e45e3599ad936a4aa090d9a93",
+    "bytes": 552844
+  },
+  "docs/tracking/evidence/post-transition-broker/restricted-node.json": {
+    "sha256": "796fc0f692e52b84c52c475268ec9f6ac5f07694cdca4d25a79bde7bb69b23ba",
+    "bytes": 552844
+  },
+  "docs/tracking/evidence/post-transition-broker/source-baseline.json": {
+    "sha256": "ad894c704064c89f81b1c7a74d098ac481756a95f9e745f9d83d990cef63f295",
+    "bytes": 3872
+  }
+}

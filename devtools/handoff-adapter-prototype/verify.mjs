@@ -1,3 +1,4 @@
+import {preparePostTransitionNet} from '../pg-net-permission-review/post-transition-fixture.mjs';
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { randomUUID, createHash } from 'node:crypto';
@@ -8,6 +9,9 @@ import { withCoordinatedHandoff } from '../../supabase/functions/_shared/marketi
 import { deliverMarketingEmail } from '../../supabase/functions/_shared/marketing-delivery.ts';
 import { startupStep } from './startup-diagnostics.mjs';
 const out = process.argv[2];
+const postTransition=process.argv[3]==='--post-transition';
+if(process.argv.length>4||(process.argv[3]&&!postTransition))throw Error('Unknown local test mode');
+let netFixture;
 if (!out) throw Error('A new local evidence path is required');
 try { await readFile(out); throw Error('Existing evidence refused'); } catch (e) { if (e.code !== 'ENOENT') throw e; }
 globalThis.fetch = () => { throw Error('Real provider activity forbidden'); };
@@ -30,6 +34,7 @@ try {
   const startup = (phase, fn) => startupStep(result, phase, fn, { sanitize: text => owned ? owned.cluster.scrub(text) : text, persist: save });
   owned = await startup('open_owned_cluster', () => openOwnedCluster({ container: 'supabase_db_teamtastic-r1-qa-p5z9cjbi', onEvidence: e => { result.lifecycle = e; } }));
   await startup('create_owned_database', () => owned.createDatabase());
+  if(postTransition)await check('post-transition 32-role net fixture preserves existing permissions',async()=>{netFixture=await preparePostTransitionNet(owned);result.net_transition=netFixture.evidence;});
   adminDriver = await startup('construct_owned_driver_and_verify_identity', () => driver());
   const sql = adminDriver.pool;
   await check('real driver connects only to the verified owned database', async () => {
@@ -232,6 +237,7 @@ try {
     await sql`update public.system_config set master_enabled=false,prospecting_enabled=false,outbound_mode='off'`;
     const [r]=await sql`select master_enabled,prospecting_enabled,outbound_mode from public.system_config`;assert.equal(r.master_enabled,false);assert.equal(r.prospecting_enabled,false);assert.equal(r.outbound_mode,'off');
   });
+  if(postTransition)await check('post-transition net permissions and empty queues remain intact after all broker scenarios',()=>netFixture.verify([]));
   result.status = 'passed';
 } catch (e) {
   result.status = 'failed'; result.failure = owned ? owned.cluster.scrub(e.message) : e.message;

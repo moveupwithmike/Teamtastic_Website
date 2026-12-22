@@ -1,0 +1,16 @@
+{
+  "docs/tracking/EDDY_MODULE_ASSESSMENT.json": "b61d536be05ed0cfef8c95aef983690aae1f079cab7d60b4fdc57f9fa113d441",
+  "docs/tracking/EDDY_MODULE_ASSESSMENT.md": "a6ca2d41b1e13e13d23ed5284cf84f4e66fb9d3c3622936a6c23a50ee5e4dae1",
+  "docs/tracking/evidence/docker-restart-prototype/INTEGRITY.json": "5be6cf254974bc54bd4733f51f4cda9c07a60df63911fe1ef88436f2377652ee",
+  "docs/tracking/evidence/docker-restart-prototype/REPORT.md": "2738c781312debd172e247c1a625637ebab38f25c76c8366e204e5afe76a6d1c",
+  "docs/tracking/evidence/docker-restart-prototype/after-restart-health.json": "50a695e3690a196491c22067d57793ad3c16bd60b22f0c5824f08af7f1bc9da5",
+  "docs/tracking/evidence/docker-restart-prototype/final-health-cleanup.json": "92962ccd43162b8964357d1bbc696506e8a31b404ba04d761b4025eaf87716e5",
+  "docs/tracking/evidence/docker-restart-prototype/git-availability.json": "d8d00417d0e6b609851fa1c6a322601c5a087822d975e684d11ff91d9308265a",
+  "docs/tracking/evidence/docker-restart-prototype/original-prototype.json": "248f368ba61b3ada2649f47e986a2eead985ebd445e8f11ebadb80fbc323cba7",
+  "docs/tracking/evidence/docker-restart-prototype/protected-before.json": "61f8fb895c80c459b4d3448f48bc64b9860b9f4745aa932f5fe61398f95739b6",
+  "docs/tracking/evidence/docker-restart-prototype/qa-readiness.json": "d2068e9504107bb32708a70638af8fa4ccd546b9eda0d04565a629e1a5405e45",
+  "docs/tracking/evidence/docker-restart-prototype/resources-summary.json": "98c21155bcd4c096dafddfa2285d280afaa592e0984ac7b803e931f8dc48e6c3",
+  "docs/tracking/evidence/docker-restart-prototype/restart-request.json": "5a9669949e10250b48fa86e54d872cc4ef4d88e103de09dc6cae1bbee79284ca",
+  "docs/tracking/evidence/handoff-coordination/post-transition-original-after-restart.log": "39f1e893d819f57fdb1ba1fa0578b15b36ddb6e6a0cd78b423f0a60ccef40142",
+  "docs/tracking/evidence/handoff-coordination/post-transition-original-after-restart.stage.json": "751796f7572037cf9339be7eb6ea3a10ebe12b1f27dd0b2c6863b9aefef78a7e"
+}
