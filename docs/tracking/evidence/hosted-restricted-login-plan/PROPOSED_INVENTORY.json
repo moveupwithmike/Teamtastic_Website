@@ -1,0 +1,218 @@
+{
+  "status": "PROPOSED ONLY; no hosted baseline refreshed or apply-ready migration generated",
+  "local_baseline": "a85707b",
+  "target_project_ref_historical": "cutcpkegxwhnafrvfbcd",
+  "target_confirmation": "fresh explicit Website project/endpoint/database/session identity required; shared project label is not permission to change gameplay",
+  "sources": {
+    "devtools/stop-before-send/review-artifact/prepare_marketing_email_handoff.sql": "30860ed13bec6814d121cefb2d1de1910f7b50aca8b7111592ab757dae79a923",
+    "devtools/handoff-restricted-login/permissions.sql": "3f3ce5382232892def75754bd7258eea683afee46ef325dc199d55b81e7d403c",
+    "devtools/handoff-restricted-login/adapter.mjs": "f0b22c691af4a025b4cd71720b967294430ed7e0c11706d87a2da72efa7550b2",
+    "devtools/handoff-adapter-prototype/owned-driver.mjs": "1224a488218280f4c11474b9ff902b53e2441ba480f59cab39e27b3adf35154d",
+    "supabase/functions/send-approved-outreach/index.ts": "c1938d42cf2684cd6105bcd1f7de7399aed2ef5c253751b90176828881eb7635",
+    "supabase/functions/send-approved-outreach/handler.ts": "ae7dfdc6e84074c83196d94ef51c50cb19a1d2f3ac66dce21fa16cfaf64115ac",
+    "supabase/functions/send-approved-outreach/deno.json": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537",
+    "supabase/functions/send-approved-outreach/deno.lock": "9aad30ea6f47fb0a5cee665b01517fe8d9077144b000af9f6738b403d3b7a2d5",
+    "supabase/functions/_shared/marketing-delivery.ts": "f1fbe7b01e7ae7b6f268fec718e35e156150bf624b8e7de341371167991c6dde",
+    "supabase/functions/_shared/marketing-handoff.ts": "fa9d4052b73ec7243ec4797c21dd0dd4a795a94522a038ef60ae95b3b08a8a31",
+    "vercel.json": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c"
+  },
+  "packages": [
+    {
+      "source": "devtools/stop-before-send/review-artifact/prepare_marketing_email_handoff.sql",
+      "sha256": "30860ed13bec6814d121cefb2d1de1910f7b50aca8b7111592ab757dae79a923",
+      "roles": [],
+      "schemas": [],
+      "tables": [
+        "public.marketing_email_handoff_claims"
+      ],
+      "functions": [
+        [
+          "public.marketing_handoff_stop_reason",
+          "p_attempt_id uuid,p_message jsonb"
+        ],
+        [
+          "public.prepare_marketing_email_handoff",
+          "p_attempt_id uuid,p_message jsonb"
+        ],
+        [
+          "public.lock_marketing_email_handoff",
+          "p_attempt_id uuid,p_token uuid,p_message jsonb"
+        ],
+        [
+          "automation.lock_marketing_stop_writer",
+          ""
+        ]
+      ],
+      "triggers": [
+        [
+          "messages_marketing_handoff_stop",
+          "before insert or update of direction,prospect_id,from_address on public.messages for each row execute function automation.lock_marketing_stop_writer()"
+        ],
+        [
+          "suppression_marketing_handoff_stop",
+          "before insert or update of email on public.suppression_list for each row execute function automation.lock_marketing_stop_writer()"
+        ]
+      ],
+      "policies": [
+        [
+          "handoff_backend_only",
+          "public.marketing_email_handoff_claims",
+          " to service_role using(true) with check(true)"
+        ]
+      ],
+      "grants": [
+        "grant select,insert,update on public.marketing_email_handoff_claims to service_role;",
+        "grant execute on function public.marketing_handoff_stop_reason(uuid,jsonb),public.prepare_marketing_email_handoff(uuid,jsonb),public.lock_marketing_email_handoff(uuid,uuid,jsonb),automation.lock_marketing_stop_writer() to service_role;"
+      ]
+    },
+    {
+      "source": "devtools/handoff-restricted-login/permissions.sql",
+      "sha256": "3f3ce5382232892def75754bd7258eea683afee46ef325dc199d55b81e7d403c",
+      "roles": [
+        "eddy_handoff_login",
+        "eddy_handoff_executor"
+      ],
+      "schemas": [
+        "eddy_handoff_private"
+      ],
+      "tables": [
+        "eddy_handoff_private.transaction_bindings"
+      ],
+      "functions": [
+        [
+          "eddy_handoff_private.authorize",
+          "p_attempt_id uuid,p_token uuid,p_message jsonb"
+        ],
+        [
+          "eddy_handoff_private.verify_transaction",
+          "p_attempt_id uuid,p_token uuid,p_backend_id integer,p_transaction_id xid8"
+        ]
+      ],
+      "triggers": [],
+      "policies": [
+        [
+          "binding_read",
+          "eddy_handoff_private.transaction_bindings",
+          " for select to eddy_handoff_executor\n using(session_user='eddy_handoff_login' and backend_id=pg_backend_pid() and transaction_id=pg_current_xact_id())"
+        ],
+        [
+          "binding_insert",
+          "eddy_handoff_private.transaction_bindings",
+          " for insert to eddy_handoff_executor\n with check(session_user='eddy_handoff_login' and backend_id=pg_backend_pid() and transaction_id=pg_current_xact_id())"
+        ],
+        [
+          "handoff_executor_read",
+          "public.marketing_email_attempts",
+          " for select to eddy_handoff_executor using(true)"
+        ],
+        [
+          "handoff_executor_read",
+          "public.outreach_drafts",
+          " for select to eddy_handoff_executor using(true)"
+        ],
+        [
+          "handoff_executor_read",
+          "public.prospects",
+          " for select to eddy_handoff_executor using(true)"
+        ],
+        [
+          "handoff_executor_read",
+          "public.system_config",
+          " for select to eddy_handoff_executor using(true)"
+        ],
+        [
+          "handoff_executor_read",
+          "public.marketing_email_handoff_claims",
+          " for select to eddy_handoff_executor using(true)"
+        ],
+        [
+          "handoff_executor_read",
+          "public.leads",
+          " for select to eddy_handoff_executor using(true)"
+        ],
+        [
+          "handoff_executor_read",
+          "public.bookings",
+          " for select to eddy_handoff_executor using(true)"
+        ],
+        [
+          "handoff_executor_read",
+          "public.deals",
+          " for select to eddy_handoff_executor using(true)"
+        ],
+        [
+          "handoff_executor_read",
+          "public.tasks",
+          " for select to eddy_handoff_executor using(true)"
+        ],
+        [
+          "handoff_executor_read",
+          "public.clients",
+          " for select to eddy_handoff_executor using(true)"
+        ],
+        [
+          "handoff_executor_read",
+          "public.production_record_classifications",
+          " for select to eddy_handoff_executor using(true)"
+        ],
+        [
+          "handoff_executor_read",
+          "public.suppression_list",
+          " for select to eddy_handoff_executor using(true)"
+        ],
+        [
+          "handoff_executor_read",
+          "public.messages",
+          " for select to eddy_handoff_executor using(true)"
+        ],
+        [
+          "handoff_executor_read",
+          "public.sequence_enrollments",
+          " for select to eddy_handoff_executor using(true)"
+        ],
+        [
+          "handoff_executor_claim_update",
+          "public.marketing_email_handoff_claims",
+          " for update to eddy_handoff_executor\n using(state='claimed') with check(state='in_flight')"
+        ],
+        [
+          "handoff_executor_attempt_update",
+          "public.marketing_email_attempts",
+          " for update to eddy_handoff_executor\n using(status='uncertain' and last_error='handoff_prepared"
+        ]
+      ],
+      "grants": [
+        "grant usage on schema eddy_handoff_private to eddy_handoff_login,eddy_handoff_executor;",
+        "grant usage on schema public to eddy_handoff_executor;",
+        "grant select,insert on eddy_handoff_private.transaction_bindings to eddy_handoff_executor;",
+        "grant select on public.marketing_email_attempts,public.outreach_drafts,public.prospects,public.system_config to eddy_handoff_executor;",
+        "grant select on public.marketing_email_handoff_claims to eddy_handoff_executor;",
+        "grant select(id,context,prospect_id) on public.leads to eddy_handoff_executor;",
+        "grant select(id,context,prospect_id,lead_id,source,confirmed_at,google_event_id) on public.bookings to eddy_handoff_executor;",
+        "grant select(id,prospect_id,stage_source,stage_source_id) on public.deals to eddy_handoff_executor;",
+        "grant select(id,prospect_id) on public.tasks to eddy_handoff_executor;",
+        "grant select(id,primary_prospect_id) on public.clients to eddy_handoff_executor;",
+        "grant select(id,record_type,record_id,classification,reason,actor,evidence,created_at) on public.production_record_classifications to eddy_handoff_executor;",
+        "grant select on public.latest_production_record_classifications,public.production_record_classification_status to eddy_handoff_executor;",
+        "grant select(email_normalized) on public.suppression_list to eddy_handoff_executor;",
+        "grant select(prospect_id,direction) on public.messages to eddy_handoff_executor;",
+        "grant select(id,prospect_id,status,current_step,next_action_at) on public.sequence_enrollments to eddy_handoff_executor;",
+        "grant update(state) on public.marketing_email_handoff_claims to eddy_handoff_executor;",
+        "grant update(last_error) on public.marketing_email_attempts to eddy_handoff_executor;",
+        "grant execute on function public.lock_marketing_email_handoff(uuid,uuid,jsonb),public.marketing_handoff_stop_reason(uuid,jsonb) to eddy_handoff_executor;",
+        "grant execute on function eddy_handoff_private.authorize(uuid,uuid,jsonb),eddy_handoff_private.verify_transaction(uuid,uuid,integer,xid8) to eddy_handoff_login;",
+        "grant eddy_handoff_executor to eddy_p2a_installer with set true;",
+        "grant create on schema eddy_handoff_private to eddy_handoff_executor;"
+      ]
+    }
+  ],
+  "adaptations_required_not_implemented": [
+    "replace owned-fixture database/cluster guard with exact reviewed hosted identity binding; no blind deletion of safety checks",
+    "use verified hosted installer principal instead of eddy_p2a_installer; prove exact ownership transfer and restore grants",
+    "create dedicated sign-in principal dormant NOLOGIN until separately approved bounded connection probe",
+    "add separately reviewed limit for connection probe; no change to global pool/shared-role privileges",
+    "new TLS verified transport replacing Docker-only driver; no borrowing owner/service-role credentials",
+    "move disabled-state gate before history recovery in selected worker, preserve authorized recovery in permitted paths; local tests before publishing",
+    "binding retention/maintenance design before an active rollout; preserve uncertain claims indefinitely unless explicitly reconciled"
+  ]
+}

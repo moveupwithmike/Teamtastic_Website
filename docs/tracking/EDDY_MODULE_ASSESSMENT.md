@@ -1,3 +1,9 @@
+## Hosted restricted-login plan prepared — review only
+
+Exact proposed scope: two roles, one private schema, two tables, six functions, two shared-table triggers and 19 policies, plus a future TLS adapter/selected worker change. Local proof remains PASS; hosted installation/deployment stays NO-GO pending fresh metadata, writer/identity/capacity checks and an exact reviewed apply/rollback package. The worker's source recovery-before-off ordering needs a locally tested off gate before any zero-write deployment probe. [Full change, verification and rollback plan](evidence/hosted-restricted-login-plan/PLAN.md) · [Hashed object/grant inventory](evidence/hosted-restricted-login-plan/PROPOSED_INVENTORY.json). Documentation only: no hosted query/change, credentials, runtime implementation, push, merge or deployment. Guard/all restrictions unchanged; five findings and seven deferrals OPEN.
+
+---
+
 ## Restricted-login verification completed — local PASS, hosted NO-GO
 
 Fixed two demonstrated local driver causes: ownership setup consumed the pool wait budget, and delayed startup could create a pipe after close. Controlled tests verify both corrections with deadlines unchanged. Fresh **50 Node + the same 50 Deno checks, 32 original prototype regressions, lint and affected checks PASS**; all five new fixture roots absent. Previously blocked security cases and final catalog/control restoration now pass. [Full findings, evidence and limits](evidence/handoff-connection-recovery/REPORT.md). Old unlogged incident attribution remains unknown; no claim that every historical timeout is explained. No hosted access/change/push/merge/deploy/activation. Guard/restrictions unchanged; five findings and seven deferrals OPEN.

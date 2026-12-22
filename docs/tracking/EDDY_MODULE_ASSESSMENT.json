@@ -13518,7 +13518,7 @@
     ],
     "cleanup": "all five new fixture roots independently absent; every run cleanup true",
     "existing_setup_and_queue_incidents": "two controlled local driver mechanisms fixed; original unlogged incident and attribution of every historical timeout remain unknown/OPEN",
-    "next": "owner review of completed local proof; separate authorization before any hosted proposal/application",
+    "next": "Review hosted plan; separately scope bounded read-only preflight plus local exact-package preparation. No hosted change/activation authorized.",
     "five_findings": "OPEN",
     "seven_deferrals": "OPEN",
     "hosted_access": "none",
@@ -13583,5 +13583,34 @@
     "five_findings": "OPEN",
     "seven_deferrals": "OPEN",
     "evidence": "docs/tracking/evidence/handoff-connection-recovery/REPORT.md"
+  },
+  "hosted_restricted_login_plan": {
+    "status": "PREPARED FOR REVIEW; no implementation or hosted verification",
+    "recommendation": "GO for separately scoped read-only preflight and local exact-package preparation; NO-GO for application/credentials/deployment/activation",
+    "baseline": "a85707b",
+    "proposed_counts": {
+      "roles": 2,
+      "private_schemas": 1,
+      "tables": 2,
+      "functions": 6,
+      "shared_table_triggers": 2,
+      "policies": 19
+    },
+    "historical_target": "cutcpkegxwhnafrvfbcd; shared project, must freshly confirm Website binding",
+    "required_gates": [
+      "fresh read-only metadata/control/deployed-source baseline",
+      "shared-writer compatibility for two BEFORE triggers",
+      "hosted installer, endpoint/session/TLS binding and isolated capacity/retention proof",
+      "local adapted package/TLS/disabled-worker tests and exact apply/rollback review",
+      "isolated hosted fake-transport proof before shared install",
+      "separate dormant SQL, credential-probe and selected-worker deployment approvals"
+    ],
+    "source_observation": "recovery before off gate can finalize existing attempts; do not invoke current worker as a read-only/no-write probe; deployed bytes not inspected this turn",
+    "runtime_changes_this_task": false,
+    "hosted_access_this_task": "none; no credential retrieved",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "evidence": "docs/tracking/evidence/hosted-restricted-login-plan/PLAN.md",
+    "inventory": "docs/tracking/evidence/hosted-restricted-login-plan/PROPOSED_INVENTORY.json"
   }
 }
