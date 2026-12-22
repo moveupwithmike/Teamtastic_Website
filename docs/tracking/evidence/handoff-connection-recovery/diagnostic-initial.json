@@ -1,0 +1,336 @@
+{
+  "status": "passed",
+  "events": [
+    {
+      "elapsed_ms": 6401,
+      "scenario": "cold_connection",
+      "phase": "driver_identity_start",
+      "at_ms": 6610
+    },
+    {
+      "elapsed_ms": 6812,
+      "scenario": "cold_connection",
+      "phase": "driver_identity_verified",
+      "at_ms": 7020
+    },
+    {
+      "elapsed_ms": 6815,
+      "channel": "postgres:pool",
+      "event": "wait",
+      "stats": {
+        "connections": 0,
+        "opening": 0,
+        "idle": 0,
+        "leased": 0,
+        "waiting": 1
+      }
+    },
+    {
+      "elapsed_ms": 6815,
+      "channel": "tracing:postgres:connect:start"
+    },
+    {
+      "elapsed_ms": 6816,
+      "scenario": "cold_connection",
+      "phase": "socket_identity_start",
+      "at_ms": 7024
+    },
+    {
+      "elapsed_ms": 7072,
+      "scenario": "cold_connection",
+      "phase": "socket_identity_verified",
+      "at_ms": 7280
+    },
+    {
+      "elapsed_ms": 7074,
+      "scenario": "cold_connection",
+      "phase": "docker_pipe_created",
+      "at_ms": 7282
+    },
+    {
+      "elapsed_ms": 7076,
+      "scenario": "cold_connection",
+      "phase": "docker_pipe_spawned",
+      "at_ms": 7284
+    },
+    {
+      "elapsed_ms": 7184,
+      "channel": "tracing:postgres:connect:asyncEnd",
+      "result": {
+        "pid": 3910615,
+        "status": "I"
+      }
+    },
+    {
+      "elapsed_ms": 7185,
+      "channel": "postgres:pool",
+      "event": "idle",
+      "stats": {
+        "connections": 1,
+        "opening": 0,
+        "idle": 1,
+        "leased": 0,
+        "waiting": 1
+      }
+    },
+    {
+      "elapsed_ms": 7185,
+      "channel": "postgres:pool",
+      "event": "open",
+      "stats": {
+        "connections": 1,
+        "opening": 0,
+        "idle": 1,
+        "leased": 0,
+        "waiting": 1
+      }
+    },
+    {
+      "elapsed_ms": 7189,
+      "channel": "postgres:pool",
+      "event": "idle",
+      "stats": {
+        "connections": 1,
+        "opening": 0,
+        "idle": 1,
+        "leased": 0,
+        "waiting": 0
+      }
+    },
+    {
+      "elapsed_ms": 7189,
+      "scenario": "cold_connection",
+      "phase": "driver_close_start",
+      "at_ms": 7397
+    },
+    {
+      "elapsed_ms": 7207,
+      "scenario": "cold_connection",
+      "phase": "socket_closed",
+      "at_ms": 7415
+    },
+    {
+      "elapsed_ms": 7208,
+      "channel": "postgres:pool",
+      "event": "close",
+      "stats": {
+        "connections": 0,
+        "opening": 0,
+        "idle": 0,
+        "leased": 0,
+        "waiting": 0
+      },
+      "code": "CONNECTION_DESTROYED"
+    },
+    {
+      "elapsed_ms": 7208,
+      "scenario": "cold_connection",
+      "phase": "driver_close_finished",
+      "at_ms": 7416
+    },
+    {
+      "elapsed_ms": 7208,
+      "scenario": "cold_connection",
+      "phase": "docker_pipe_closed",
+      "at_ms": 7416,
+      "code": 0,
+      "signal": null
+    },
+    {
+      "elapsed_ms": 8611,
+      "scenario": "delayed_owned_identity",
+      "phase": "driver_identity_start",
+      "at_ms": 8819
+    },
+    {
+      "elapsed_ms": 8960,
+      "scenario": "delayed_owned_identity",
+      "phase": "driver_identity_verified",
+      "at_ms": 9168
+    },
+    {
+      "elapsed_ms": 8961,
+      "channel": "postgres:pool",
+      "event": "wait",
+      "stats": {
+        "connections": 0,
+        "opening": 0,
+        "idle": 0,
+        "leased": 0,
+        "waiting": 1
+      }
+    },
+    {
+      "elapsed_ms": 8961,
+      "channel": "tracing:postgres:connect:start"
+    },
+    {
+      "elapsed_ms": 8961,
+      "scenario": "delayed_owned_identity",
+      "phase": "socket_identity_start",
+      "at_ms": 9169
+    },
+    {
+      "elapsed_ms": 8961,
+      "scenario": "delayed_owned_identity",
+      "phase": "controlled_ownership_delay_started"
+    },
+    {
+      "elapsed_ms": 13981,
+      "channel": "tracing:postgres:connect:error",
+      "code": "CONNECT_TIMEOUT"
+    },
+    {
+      "elapsed_ms": 13981,
+      "channel": "tracing:postgres:connect:asyncEnd",
+      "code": "CONNECT_TIMEOUT"
+    },
+    {
+      "elapsed_ms": 14232,
+      "scenario": "delayed_owned_identity",
+      "phase": "driver_close_start",
+      "at_ms": 14440
+    },
+    {
+      "elapsed_ms": 14232,
+      "scenario": "delayed_owned_identity",
+      "phase": "driver_close_finished",
+      "at_ms": 14440
+    },
+    {
+      "elapsed_ms": 15444,
+      "scenario": "delayed_owned_identity",
+      "phase": "socket_identity_verified",
+      "at_ms": 15652
+    },
+    {
+      "elapsed_ms": 15445,
+      "scenario": "delayed_owned_identity",
+      "phase": "docker_pipe_created",
+      "at_ms": 15653
+    },
+    {
+      "elapsed_ms": 15446,
+      "scenario": "delayed_owned_identity",
+      "phase": "docker_pipe_spawned",
+      "at_ms": 15654
+    },
+    {
+      "elapsed_ms": 15446,
+      "scenario": "delayed_owned_identity",
+      "phase": "socket_closed",
+      "at_ms": 15655
+    },
+    {
+      "elapsed_ms": 15447,
+      "scenario": "delayed_owned_identity",
+      "phase": "docker_pipe_closed",
+      "at_ms": 15655,
+      "code": null,
+      "signal": "SIGTERM"
+    },
+    {
+      "elapsed_ms": 15634,
+      "scenario": "cold_connection",
+      "phase": "driver_close_start",
+      "at_ms": 15842
+    },
+    {
+      "elapsed_ms": 15634,
+      "scenario": "cold_connection",
+      "phase": "driver_close_finished",
+      "at_ms": 15842
+    },
+    {
+      "elapsed_ms": 15634,
+      "scenario": "delayed_owned_identity",
+      "phase": "driver_close_start",
+      "at_ms": 15842
+    },
+    {
+      "elapsed_ms": 15634,
+      "scenario": "delayed_owned_identity",
+      "phase": "driver_close_finished",
+      "at_ms": 15842
+    }
+  ],
+  "checks": [
+    {
+      "name": "cold_connection",
+      "status": "passed",
+      "elapsed_ms": 374
+    },
+    {
+      "name": "controlled cold startup delay produces timeout with zero leased connections",
+      "status": "passed",
+      "elapsed_ms": 5012
+    }
+  ],
+  "provider_calls": 0,
+  "started": "2026-12-22T02:41:20.869Z",
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797907280922_e1577e",
+      "port": 25756,
+      "cluster_name": "eddy-p2c-infra-1797907280922_e1577e",
+      "token": "96bded0a-2218-4bd9-8708-941c93ce26e1",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:41:20.923Z",
+        "milliseconds": 179
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:41:21.101Z",
+        "milliseconds": 4135
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:41:25.236Z",
+        "milliseconds": 385
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:41:25.621Z",
+        "milliseconds": 459
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:41:26.079Z",
+        "milliseconds": 199
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:41:26.279Z",
+        "milliseconds": 159
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797907280922_e1577e",
+      "directory": "/tmp/eddy-p2c-infra-1797907280922_e1577e/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "server_health": {
+    "database": "eddy_evidence_p2a_1797907286438_872766",
+    "sessions": []
+  },
+  "cleanup": true,
+  "finished": "2026-12-22T02:41:39.172Z"
+}

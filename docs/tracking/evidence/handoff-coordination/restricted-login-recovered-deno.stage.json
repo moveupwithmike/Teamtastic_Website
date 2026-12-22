@@ -1,0 +1,49 @@
+{
+  "stage": "restricted-login-recovered-deno",
+  "command": [
+    "deno",
+    "run",
+    "--config=devtools/handoff-adapter-prototype/deno.json",
+    "--frozen",
+    "--cached-only",
+    "--deny-net",
+    "--allow-run=docker",
+    "--allow-env",
+    "--allow-read",
+    "--allow-write",
+    "devtools/handoff-restricted-login/verify.mjs",
+    "docs/tracking/evidence/handoff-connection-recovery/restricted-deno.json"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 58.837,
+  "resources_before": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 32%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 13312.00M  used = 11933.00M  free = 1379.00M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   381Gi    28Gi    94%    3.6M  292M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "resources_after": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 13312.00M  used = 12068.50M  free = 1243.50M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   381Gi    28Gi    94%    3.6M  291M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "max_child_rss_os_units": 70729728,
+  "sanitized_env": "allowlist only; no credentials/provider configuration; no inherited evidence capture flags except exact requested output path"
+}

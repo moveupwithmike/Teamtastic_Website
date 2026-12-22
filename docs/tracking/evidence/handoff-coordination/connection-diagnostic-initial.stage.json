@@ -1,0 +1,40 @@
+{
+  "stage": "connection-diagnostic-initial",
+  "command": [
+    "node",
+    "devtools/handoff-restricted-login/diagnose-connection.mjs",
+    "docs/tracking/evidence/handoff-connection-recovery/diagnostic-initial.json"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 18.616,
+  "resources_before": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 13312.00M  used = 12870.94M  free = 441.06M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   381Gi    28Gi    94%    3.6M  292M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "resources_after": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 31%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 14336.00M  used = 13137.56M  free = 1198.44M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   381Gi    27Gi    94%    3.6M  281M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "max_child_rss_os_units": 57655296,
+  "sanitized_env": "allowlist only; no credentials/provider configuration; no inherited evidence capture flags except exact requested output path"
+}

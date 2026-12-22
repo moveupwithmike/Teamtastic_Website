@@ -1,0 +1,52 @@
+{
+  "utc": "2026-12-22T02:48:15.455644+00:00",
+  "owned_fixture_absence": [
+    {
+      "evidence": "diagnostic-initial.json",
+      "root": "/tmp/eddy-p2c-infra-1797907280922_e1577e",
+      "absent": true
+    },
+    {
+      "evidence": "diagnostic-fixed.json",
+      "root": "/tmp/eddy-p2c-infra-1797907386976_6c68c7",
+      "absent": true
+    },
+    {
+      "evidence": "restricted-node.json",
+      "root": "/tmp/eddy-p2c-infra-1797907434825_8447ac",
+      "absent": true
+    },
+    {
+      "evidence": "restricted-deno.json",
+      "root": "/tmp/eddy-p2c-infra-1797907503491_ff9bb1",
+      "absent": true
+    },
+    {
+      "evidence": "original-prototype.json",
+      "root": "/tmp/eddy-p2c-infra-1797907585175_89cee7",
+      "absent": true
+    }
+  ],
+  "resources": {
+    "memory": {
+      "exit": 0,
+      "text": "System-wide memory free percentage: 33%",
+      "seconds": 0.006
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 13312.00M  used = 11857.06M  free = 1454.94M  (encrypted)",
+      "seconds": 0.005
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   381Gi    28Gi    94%    3.6M  292M    1%   /System/Volumes/Data",
+      "seconds": 0.006
+    },
+    "docker": {
+      "exit": 0,
+      "text": "29.7.2",
+      "seconds": 0.053
+    }
+  }
+}

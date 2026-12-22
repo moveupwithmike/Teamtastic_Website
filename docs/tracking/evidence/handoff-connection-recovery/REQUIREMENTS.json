@@ -1,0 +1,161 @@
+{
+  "recommendation": "PASS for approved local restricted-login verification; NO-GO for hosted setup/activation",
+  "requirements": [
+    {
+      "id": "local_scope",
+      "status": "PASS",
+      "detail": "All execution owned fictional DB only; no hosted/runtime source changes",
+      "evidence": "restricted-node.json; restricted-deno.json"
+    },
+    {
+      "id": "atomic_install",
+      "status": "PASS",
+      "detail": "Current unchanged SQL installs and ownership transfer succeeds; original definitions and existing grants preserved.",
+      "evidence": "restricted-node.json; restricted-deno.json"
+    },
+    {
+      "id": "restricted_positive_handoff",
+      "status": "PASS",
+      "detail": "Exact login, reserved transaction, fake transport and finalized fixture history; no owner fallback",
+      "evidence": "restricted-node.json; restricted-deno.json"
+    },
+    {
+      "id": "reply_optout_bounce_races",
+      "status": "PASS",
+      "detail": "Stop-first locks/denials and handoff-first ordering; at-most-once and loss/receipt bounds",
+      "evidence": "restricted-node.json; restricted-deno.json"
+    },
+    {
+      "id": "protected_table_denials",
+      "status": "PASS",
+      "detail": "Reads/deletes/truncation and sample approval/history writes denied; fixture hashes unchanged",
+      "evidence": "restricted-node.json; restricted-deno.json"
+    },
+    {
+      "id": "escalation_denials",
+      "status": "PASS",
+      "detail": "SET ROLE/session authorization/owner alteration/claim minting/settlement denied",
+      "evidence": "restricted-node.json; restricted-deno.json"
+    },
+    {
+      "id": "identity_capability_scope",
+      "status": "PASS",
+      "detail": "Wrong/missing token/attempt, changed body/sender, campaign/prospect/source linkage hold",
+      "evidence": "restricted-node.json; restricted-deno.json"
+    },
+    {
+      "id": "transaction_reuse",
+      "status": "PASS",
+      "detail": "Before authorize, another connection with its own valid transaction identity, and after commit/manual-lock reuse all deny. Exact current verifier passed.",
+      "evidence": "restricted-node.json; restricted-deno.json"
+    },
+    {
+      "id": "original_integrity",
+      "status": "PASS",
+      "detail": "Exact function ACL differences, original bodies/owners, relation permissions and prior policies preserved; final catalog equals installed baseline.",
+      "evidence": "restricted-node.json; restricted-deno.json"
+    },
+    {
+      "id": "executor_memberships",
+      "status": "PASS",
+      "detail": "Login/executor have no operational memberships, no superuser/BYPASSRLS/table ownership; trusted fixture installer retains only automatic ADMIN, with SET/INHERIT false.",
+      "evidence": "restricted-node.json; restricted-deno.json"
+    },
+    {
+      "id": "wrong_principal_JWT",
+      "status": "PASS",
+      "detail": "Owned-fixture admin intentionally grants wrong-principal access; function body still denies spoofed JWT/session identity. Grant restored and final catalog matches.",
+      "evidence": "restricted-node.json; restricted-deno.json"
+    },
+    {
+      "id": "temp_shadowing",
+      "status": "PASS",
+      "detail": "Temporary table names and caller search path cannot redirect the broker.",
+      "evidence": "restricted-node.json; restricted-deno.json"
+    },
+    {
+      "id": "explicit_RLS_denial",
+      "status": "PASS",
+      "detail": "Executor read policy false produces an unverified hold; restoring it permits exact authorization, with no broader fallback.",
+      "evidence": "restricted-node.json; restricted-deno.json"
+    },
+    {
+      "id": "private_browser_role_denials",
+      "status": "PASS",
+      "detail": "Anonymous/authenticated SQL access to private schema/functions/table denied. No hosted HTTP claim.",
+      "evidence": "restricted-node.json; restricted-deno.json"
+    },
+    {
+      "id": "final_catalog_restore",
+      "status": "PASS",
+      "detail": "Complete replay verifies final catalog exactly restored and fictional controls off.",
+      "evidence": "restricted-node.json; restricted-deno.json"
+    },
+    {
+      "id": "complete_current_node",
+      "status": "PASS",
+      "detail": "50 checks pass; cleanup true.",
+      "evidence": "restricted-node.json; restricted-deno.json"
+    },
+    {
+      "id": "deno_runtime",
+      "status": "PASS",
+      "detail": "The same 50 checks pass under frozen/cached Deno with network denied; not 100 unique requirements.",
+      "evidence": "restricted-node.json; restricted-deno.json"
+    },
+    {
+      "id": "lint_and_affected_check",
+      "status": "PASS",
+      "detail": "Current affected ESLint and frozen Deno check pass. Full Website build not repeated because runtime code is unchanged.",
+      "evidence": "../handoff-coordination/connection-recovery-lint.stage.json; ../handoff-coordination/connection-recovery-types.stage.json"
+    },
+    {
+      "id": "cleanup",
+      "status": "PASS",
+      "detail": "Five new owned roots independently absent; every run cleanup true.",
+      "evidence": "CLEANUP_AND_HEALTH.json"
+    },
+    {
+      "id": "hosted_tls_pool_capacity",
+      "status": "DEFERRED",
+      "detail": "No hosted authorization; future exact shared-role/config review required",
+      "evidence": "devtools/handoff-restricted-login/README.md"
+    },
+    {
+      "id": "multi_account_identity",
+      "status": "DEFERRED",
+      "detail": "Single existing Website pipeline only; no canonical account isolation inferred",
+      "evidence": "devtools/handoff-restricted-login/README.md"
+    },
+    {
+      "id": "production_findings_deferrals",
+      "status": "OPEN",
+      "detail": "All five production findings and seven Phase 2 deferrals remain open",
+      "evidence": "REPORT.md"
+    },
+    {
+      "id": "controlled_startup_reproduction",
+      "status": "PASS",
+      "detail": "Pre-fix delayed ownership check reproduces five-second timeout with no leased connection; late pipe created after close is recorded.",
+      "evidence": "diagnostic-initial.json; pre-fix-owned-driver.mjs.txt; pre-fix-diagnostic.mjs.txt"
+    },
+    {
+      "id": "controlled_startup_and_closure_fix",
+      "status": "PASS",
+      "detail": "Three checks: ordinary cold query, 6.788-second ownership setup with 107ms query and unchanged limits, delayed reconnect refused after close.",
+      "evidence": "diagnostic-fixed.json"
+    },
+    {
+      "id": "original_prototype_regression",
+      "status": "PASS",
+      "detail": "All 32 original scenarios pass with changed local driver; accepted source and assertions unchanged.",
+      "evidence": "original-prototype.json"
+    },
+    {
+      "id": "historical_unknown_incidents",
+      "status": "OPEN",
+      "detail": "Controlled mechanisms are explained and fixed. Exact original unlogged subprocess cause and attribution of every historical timeout remain unproven. No automatic closure.",
+      "evidence": "REPORT.md"
+    }
+  ]
+}

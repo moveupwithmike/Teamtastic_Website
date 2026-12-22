@@ -1,0 +1,45 @@
+// Local diagnostic only: never imports provider configuration or contact records.
+import assert from 'node:assert/strict';
+import dc from 'node:diagnostics_channel';
+import {readFile,writeFile} from 'node:fs/promises';
+import {openOwnedCluster} from '../qa-owned-postgres/owned-cluster.mjs';
+import {ownedDriver} from '../handoff-adapter-prototype/owned-driver.mjs';
+const out=process.argv[2];if(!out)throw Error('Unused evidence path required');
+try{await readFile(out);throw Error('Existing evidence refused');}catch(e){if(e.code!=='ENOENT')throw e;}
+globalThis.fetch=()=>{throw Error('Provider activity forbidden');};
+const result={status:'running',events:[],checks:[],provider_calls:0,started:new Date().toISOString()};
+const started=performance.now();let owned;const drivers=[];const subscriptions=[];
+const emit=e=>result.events.push({elapsed_ms:Math.round(performance.now()-started),...e});
+for(const name of ['postgres:pool','tracing:postgres:connect:start','tracing:postgres:connect:error','tracing:postgres:connect:asyncEnd']) {
+ const fn=e=>{if(e.database!==owned?.database)return;emit({channel:name,event:e.event,stats:e.stats,code:e.error?.code,result:e.result?{pid:e.result.pid,status:e.result.status}:undefined});};
+ dc.subscribe(name,fn);subscriptions.push([name,fn]);
+}
+const save=()=>writeFile(out,JSON.stringify(result,null,2)+'\n');
+try{
+ owned=await openOwnedCluster({container:'supabase_db_teamtastic-r1-qa-p5z9cjbi',onEvidence:e=>{result.lifecycle=e;}});await owned.createDatabase();
+ for(const scenario of ['cold_connection','delayed_owned_identity']){
+   let calls=0;
+   const facade={...owned,async verify(){calls++;if(scenario==='delayed_owned_identity'&&calls===2){emit({scenario,phase:'controlled_ownership_delay_started'});await new Promise(r=>setTimeout(r,6100));}await owned.verify();}};
+   const d=await ownedDriver(facade,{observe:e=>emit({scenario,...e})});drivers.push(d);
+   try{
+     const begin=performance.now();
+     if(scenario==='cold_connection'){
+       const [r]=await d.pool`select current_database() db,session_user usr,pg_backend_pid() pid`;
+       assert.equal(r.db,owned.database);assert.equal(r.usr,'eddy_p2a_installer');
+       result.checks.push({name:scenario,status:'passed',elapsed_ms:Math.round(performance.now()-begin)});
+     }else{
+       await assert.rejects(d.pool`select 1`,e=>e.code==='QUEUE_TIMEOUT'||e.code==='CONNECT_TIMEOUT');
+       result.checks.push({name:'controlled cold startup delay produces timeout with zero leased connections',status:'passed',elapsed_ms:Math.round(performance.now()-begin)});
+       result.server_health=JSON.parse(await owned.cluster.sql("select json_build_object('database',current_database(),'sessions',(select coalesce(json_agg(json_build_object('state',state,'wait_type',wait_event_type,'wait',wait_event)), '[]'::json) from pg_stat_activity where datname=current_database() and pid<>pg_backend_pid()))",{admin:true,database:owned.database}));
+     }
+   }finally{await d.close();await new Promise(r=>setTimeout(r,1400));}
+   await save();
+ }
+ result.status='passed';
+}catch(e){result.status='failed';result.failure={code:e.code,message:owned?owned.cluster.scrub(e.message):e.message};process.exitCode=1;}
+finally{
+ for(const d of drivers)try{await d.close();}catch{result.driver_cleanup_failure=true;}
+ if(owned){result.cleanup=await owned.close();if(!result.cleanup){result.status='blocked';process.exitCode=1;}}
+ for(const [name,fn]of subscriptions)dc.unsubscribe(name,fn);
+ result.finished=new Date().toISOString();await save();
+}

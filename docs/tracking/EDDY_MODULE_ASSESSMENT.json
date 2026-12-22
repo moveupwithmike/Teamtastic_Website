@@ -13463,7 +13463,7 @@
     "driver": "postgres 4.3.0",
     "relevant_schema_tables": 35,
     "excluded_gameplay_constraint_trigger": "events_capture_scheduled_content; dependency-only metadata, no game rows/functions exercised",
-    "restricted_role_positive_handoff": "BLOCKED; least-privilege classification dependency design required",
+    "restricted_role_positive_handoff": "PASS through separately approved new local private broker; original direct invoker access stays denied; hosted untested",
     "unconfirmed_early_setup_incident": "OPEN; failed before first scenario, later complete runs pass but do not establish its cause",
     "hosted_tls_and_global_capacity": "UNVERIFIED",
     "hosted_application_and_activation": "NOT AUTHORIZED",
@@ -13500,44 +13500,88 @@
     "five_findings": "OPEN",
     "seven_deferrals": "OPEN",
     "evidence": "docs/tracking/evidence/handoff-setup-investigation/REPORT.md",
-    "permission_design": "docs/tracking/evidence/handoff-setup-investigation/RESTRICTED_LOGIN_DESIGN.md"
+    "permission_design": "docs/tracking/evidence/handoff-setup-investigation/RESTRICTED_LOGIN_DESIGN.md",
+    "latest_followup": "docs/tracking/evidence/handoff-connection-recovery/REPORT.md; controlled mechanisms fixed, original unlogged cause remains unknown"
   },
   "handoff_restricted_login_local": {
-    "recommendation": "BLOCKED for local acceptance; NO-GO for hosted changes/activation",
+    "recommendation": "PASS for approved local restricted-login proof; NO-GO for hosted setup/deployment/activation",
     "implementation": "local-only private role/broker/RLS/adapter package; original invoker functions unchanged",
     "private_binding_state": "new private attempt/backend/xid8 proof table, no message/recipient/token fields",
-    "last_substantial_run": {
+    "core_sql_adapter_hashes": "permission SQL and restricted adapter/verifier unchanged; local owned-driver startup/closure fixes verified under Node and Deno",
+    "lint": "PASS",
+    "affected_deno_check": "PASS; not runtime/full Website verification",
+    "deno_runtime": "PASS 50; frozen cached dependencies, network denied",
+    "remaining": [
+      "hosted roles/grants/RLS/shared-schema/TLS/session-pool identity/capacity",
+      "private transaction-binding retention and hosted exposure/rollback",
+      "broader writer/cancellation ownership review; multi-account authority unverified"
+    ],
+    "cleanup": "all five new fixture roots independently absent; every run cleanup true",
+    "existing_setup_and_queue_incidents": "two controlled local driver mechanisms fixed; original unlogged incident and attribution of every historical timeout remain unknown/OPEN",
+    "next": "owner review of completed local proof; separate authorization before any hosted proposal/application",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "hosted_access": "none",
+    "evidence": "docs/tracking/evidence/handoff-connection-recovery/REPORT.md",
+    "requirements": "docs/tracking/evidence/handoff-connection-recovery/REQUIREMENTS.json",
+    "historical_partial_run": {
       "passed": 44,
       "failed": 1,
       "failure": "wrong-principal fixture grant denied to installer after ownership transfer; harness correction pending verification",
       "evidence": "docs/tracking/evidence/handoff-restricted-login/security-replay.json"
     },
-    "final_current_run": {
+    "historical_interrupted_run": {
       "passed": 0,
       "failed": 1,
       "failure": "QUEUE_TIMEOUT before permission installation; database replays stopped",
       "evidence": "docs/tracking/evidence/handoff-restricted-login/final-node.json"
     },
-    "core_sql_adapter_hashes": "same as 44-pass partial run; verifier strengthened afterward, not a complete PASS",
-    "lint": "PASS",
-    "affected_deno_check": "PASS; not runtime/full Website verification",
-    "deno_runtime": "BLOCKED/not run",
-    "remaining": [
-      "stronger exact ACL/membership checks",
-      "wrong-principal/JWT body denial",
-      "temporary shadow objects",
-      "explicit RLS-denial/no-fallback",
-      "private broker anon/authenticated denials",
-      "final catalog/control restoration",
-      "complete current Node/Deno replays"
+    "final_node": {
+      "passed": 50,
+      "failed": 0,
+      "evidence": "docs/tracking/evidence/handoff-connection-recovery/restricted-node.json"
+    },
+    "final_deno": {
+      "passed": 50,
+      "failed": 0,
+      "evidence": "docs/tracking/evidence/handoff-connection-recovery/restricted-deno.json"
+    },
+    "unique_restricted_scenarios": 50,
+    "original_prototype_regression": {
+      "passed": 32,
+      "failed": 0,
+      "evidence": "docs/tracking/evidence/handoff-connection-recovery/original-prototype.json"
+    },
+    "controlled_diagnostic_checks": 3
+  },
+  "handoff_connection_recovery": {
+    "local_recommendation": "PASS",
+    "confirmed_causes": [
+      "ownership subprocess delay inside lazy pool queue/connect budget",
+      "asynchronous socket creation possible after driver close"
     ],
-    "cleanup": "all five owned fixture roots absent; every run cleanup true",
-    "existing_setup_and_queue_incidents": "OPEN; daemon response does not prove timeout cause",
-    "next": "bounded connection-lifecycle diagnostic before more database replays; do not raise timeouts or bypass ownership checks",
+    "fixes": [
+      "prepare ownership-verified first private pipe before constructing pool",
+      "closed checks before/after async ownership verification; idempotent final cleanup"
+    ],
+    "unchanged_limits_seconds": {
+      "connect": 5,
+      "queue": 5,
+      "query": 8,
+      "cancel": 1
+    },
+    "handOffDeadlines": "unchanged",
+    "controlled_slow_setup_ms": 6788,
+    "controlled_query_ms": 107,
+    "node_checks": 50,
+    "deno_same_checks": 50,
+    "original_prototype_checks": 32,
+    "lint": "PASS",
+    "affected_deno_check": "PASS",
+    "historical_cause_limits": "No reconstruction of missing original stderr or blanket attribution of all older timeouts",
+    "hosted_access": "none",
     "five_findings": "OPEN",
     "seven_deferrals": "OPEN",
-    "hosted_access": "none",
-    "evidence": "docs/tracking/evidence/handoff-restricted-login/REPORT.md",
-    "requirements": "docs/tracking/evidence/handoff-restricted-login/REQUIREMENTS.json"
+    "evidence": "docs/tracking/evidence/handoff-connection-recovery/REPORT.md"
   }
 }

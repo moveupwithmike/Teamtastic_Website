@@ -1,3 +1,9 @@
+## Restricted-login verification completed — local PASS, hosted NO-GO
+
+Fixed two demonstrated local driver causes: ownership setup consumed the pool wait budget, and delayed startup could create a pipe after close. Controlled tests verify both corrections with deadlines unchanged. Fresh **50 Node + the same 50 Deno checks, 32 original prototype regressions, lint and affected checks PASS**; all five new fixture roots absent. Previously blocked security cases and final catalog/control restoration now pass. [Full findings, evidence and limits](evidence/handoff-connection-recovery/REPORT.md). Old unlogged incident attribution remains unknown; no claim that every historical timeout is explained. No hosted access/change/push/merge/deploy/activation. Guard/restrictions unchanged; five findings and seven deferrals OPEN.
+
+---
+
 ## Restricted-login local implementation — acceptance BLOCKED
 
 The private broker/role/RLS adapter is implemented locally. A partial run passed 44 checks, including fake delivery, stop races and denied table/escalation access; remaining security cases and final strengthened assertions are incomplete. The final run hit the recurring five-second connection timeout before permission installation, so database reruns stopped. Lint/affected source checks pass; all five disposable roots are absent. [Evidence and precise remaining checks](evidence/handoff-restricted-login/REPORT.md). No hosted changes/push/merge/deploy/activation; guard/restrictions unchanged. Five findings and seven deferrals OPEN. Next: bounded local connection-lifecycle diagnosis before another replay.
