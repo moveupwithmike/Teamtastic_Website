@@ -1,0 +1,10 @@
+{
+  "baseline": "5dd9851",
+  "actions": "Gmail read/search and public formatting-guide read only",
+  "runtime_guard_review_SQL": "unchanged",
+  "hosted_access": "none",
+  "outbound_messages": "none",
+  "enrichment_customer_sending": "no changes; remain off",
+  "prior_message_evidence": "preserved; receipt status advanced only in current assessment",
+  "push_merge_deploy": "none"
+}

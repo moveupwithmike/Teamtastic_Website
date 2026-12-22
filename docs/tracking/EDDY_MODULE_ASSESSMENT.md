@@ -1,3 +1,9 @@
+## Supabase acknowledgement received — SU-609013, technical reply pending
+
+The current support thread and related incoming messages contain one automated acknowledgement, confirming ticket SU-609013. No technical remediation answer was found. Support quotes a 2–3 business-day Pro target with possible delays and links to concise, fact-based ticket formatting. [Acknowledgement and check scope](evidence/pg-net-support-reply-check/ACKNOWLEDGEMENT.json). No follow-up, priority-plan purchase, hosted action or implementation was performed. Permission remediation/login installation remain NO-GO; customer sending/enrichment off, guard/all restrictions preserved.
+
+---
+
 ## Supabase permission question sent — guidance only
 
 The owner-authorized pg_net question was sent once from accendollc@gmail.com to support@supabase.com and verified in Gmail Sent with the approved body and no attachments. Delivery/ticket acknowledgement is not yet established. [Send receipt](evidence/pg-net-support-send/SEND_RECEIPT.json). Hosted permission remediation remains NO-GO pending review/support guidance; no change permission was granted. Enrichment/customer sending off, guard/all restrictions preserved; no hosted changes, push, merge or deployment.

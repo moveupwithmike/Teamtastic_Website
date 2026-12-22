@@ -13682,7 +13682,7 @@
     "inventory": "docs/tracking/evidence/pg-net-dependency-review/PROPOSED_PERMISSION_TRANSITION.json"
   },
   "pg_net_support_request": {
-    "status": "SENT_VERIFIED_IN_GMAIL",
+    "status": "AUTOMATED_ACKNOWLEDGEMENT_RECEIVED; technical response pending",
     "from": "accendollc@gmail.com",
     "to": "support@supabase.com",
     "message_id": "1a29d707fb0e4b03",
@@ -13690,11 +13690,17 @@
     "url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a29d707fb0e4b03",
     "subject": "pg_net permission guidance for restricted handoff login — cutcpkegxwhnafrvfbcd",
     "approved_body_verified": true,
-    "ticket_id": "not yet available",
-    "delivery": "unconfirmed beyond Gmail Sent",
+    "ticket_id": "SU-609013",
+    "delivery": "Supabase intake acknowledged original request",
     "action_scope": "one approved support question; guidance only, no changes authorized",
     "customer_sending_enrichment": "remain off",
     "hosted_changes_push_merge_deploy": "none",
-    "evidence": "docs/tracking/evidence/pg-net-support-send/SEND_RECEIPT.json"
+    "evidence": "docs/tracking/evidence/pg-net-support-send/SEND_RECEIPT.json",
+    "ack_message_id": "1a29d7265d78b839",
+    "ack_url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a29d7265d78b839",
+    "technical_reply_found": false,
+    "checked_at_utc": "2026-12-22 11:12:34 UTC",
+    "next": "Await technical guidance; review and isolate-test any proposal before owner approval; no automatic hosted action",
+    "latest_evidence": "docs/tracking/evidence/pg-net-support-reply-check/ACKNOWLEDGEMENT.json"
   }
 }

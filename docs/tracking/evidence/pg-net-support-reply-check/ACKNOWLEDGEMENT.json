@@ -1,0 +1,21 @@
+{
+  "status": "AUTOMATED_ACKNOWLEDGEMENT_ONLY",
+  "ticket_id": "SU-609013",
+  "message_id": "1a29d7265d78b839",
+  "thread_id": "1a29d707fb0e4b03",
+  "url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a29d7265d78b839",
+  "from": "\"support@supabase.com\" <support@supabase.com>",
+  "to": "\"accendollc@gmail.com\" <accendollc@gmail.com>",
+  "date_header": "Tue, 22 Dec 2026 11:10:48 +0000 (UTC)",
+  "auto_submitted": "auto-replied",
+  "body": "Hi there,\r\n\r\n\r\n\r\nThanks for reaching out to us. We have received your support request and your ticket id is SU-609013. ​If you are using AI to create support tickets, you should follow this guide, and point your AI agent to it. Please check that your ticket content concisely describes your actual issue. Clear details help us respond faster.\r\n\r\n\r\n\r\nFor all Pro Plan customers, we aim to respond to you in 2-3 business days; however, we are experiencing very high ticket volumes and may be delayed. For non-outage related questions, you can also find community support on our community Discord Server https://discord.supabase.com or Github Discussions here: \r\n\r\nhttps://github.com/supabase/supabase/discussions\r\n\r\n\r\n\r\nWe do offer priority support packages with designated customer success services. If you are interested in a priority support package then feel free to reply to this email for more details.\r\n\r\n\r\n\r\nThank you,\r\n\r\nThe Supabase Team.",
+  "technical_reply_found": false,
+  "matching_reply_search": "in:anywhere after:1797937724 -in:sent {\"SU-609013\" \"pg_net permission guidance\" \"restricted handoff login\"}",
+  "matching_reply_count": 1,
+  "search_has_more": false,
+  "technical_guidance": "None yet; acknowledgement is not approval or remediation instructions",
+  "response_target": "2–3 business days for Pro customers, possible delay due to ticket volume; not a guaranteed deadline",
+  "formatting_guide": "https://supabase.com/kb/markdown/troubleshooting/formatting-support-requests-for-faster-resolution-616717.md",
+  "actions": "Read/check only; no new email, hosted changes, push, merge or deployment",
+  "checked_at_utc": "2026-12-22 11:12:34 UTC"
+}
