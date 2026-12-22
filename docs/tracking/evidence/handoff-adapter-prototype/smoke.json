@@ -1,0 +1,80 @@
+{
+  "status": "failed",
+  "checks": [
+    {
+      "name": "real driver connects only to the verified owned database",
+      "status": "passed"
+    },
+    {
+      "name": "captured tables, constraints, generated columns, views and existing triggers install locally",
+      "status": "failed",
+      "error": "syntax error at or near \"TRIGGER\""
+    }
+  ],
+  "provider_calls": 0,
+  "fixtures": "fictional only",
+  "started": "2026-12-22T01:42:57.693Z",
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797903777743_13aa5c",
+      "port": 25982,
+      "cluster_name": "eddy-p2c-infra-1797903777743_13aa5c",
+      "token": "d9d250e8-cfc1-4b47-b0f4-2999c3a9f6c5",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:42:57.743Z",
+        "milliseconds": 143
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:42:57.886Z",
+        "milliseconds": 3314
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:43:01.200Z",
+        "milliseconds": 439
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:43:01.639Z",
+        "milliseconds": 319
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:43:01.958Z",
+        "milliseconds": 233
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:43:02.190Z",
+        "milliseconds": 207
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797903777743_13aa5c",
+      "directory": "/tmp/eddy-p2c-infra-1797903777743_13aa5c/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "schema_sha256": "28bdbcd5cf5887a5b2518d8053265ef0a27b311b9e19d0bca89fad7f59b04870",
+  "failure": "syntax error at or near \"TRIGGER\"",
+  "cleanup": true,
+  "finished": "2026-12-22T01:43:06.385Z"
+}

@@ -1,0 +1,23 @@
+{
+  "recommendation": "CONDITIONAL PASS for local reserved-driver/relevant-schema prototype; NO-GO for hosted changes/activation",
+  "node_scenarios": 32,
+  "deno_scenarios": 32,
+  "unique_prototype_scenarios": 32,
+  "prior_race_checks": 34,
+  "edge_regressions": 369,
+  "types": "PASS",
+  "lint": "PASS",
+  "dependency_audit_vulnerabilities": 0,
+  "driver": "postgres 4.3.0",
+  "relevant_schema_tables": 35,
+  "excluded_gameplay_constraint_trigger": "events_capture_scheduled_content; dependency-only metadata, no game rows/functions exercised",
+  "restricted_role_positive_handoff": "BLOCKED; least-privilege classification dependency design required",
+  "unconfirmed_early_setup_incident": "OPEN; failed before first scenario, later complete runs pass but do not establish its cause",
+  "hosted_tls_and_global_capacity": "UNVERIFIED",
+  "hosted_application_and_activation": "NOT AUTHORIZED",
+  "provider_calls": 0,
+  "cleanup": true,
+  "five_findings": "OPEN",
+  "seven_deferrals": "OPEN",
+  "evidence": "docs/tracking/evidence/handoff-adapter-prototype/REPORT.md"
+}

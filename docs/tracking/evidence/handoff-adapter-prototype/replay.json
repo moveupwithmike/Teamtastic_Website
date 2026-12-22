@@ -1,0 +1,78 @@
+{
+  "status": "failed",
+  "checks": [
+    {
+      "name": "real driver connects only to the verified owned database",
+      "status": "failed",
+      "error": "QUEUE_TIMEOUT: Waited more than 1 seconds for a connection"
+    }
+  ],
+  "provider_calls": 0,
+  "fixtures": "fictional only",
+  "started": "2026-12-22T01:47:47.139Z",
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797904067212_65a9b1",
+      "port": 25814,
+      "cluster_name": "eddy-p2c-infra-1797904067212_65a9b1",
+      "token": "143edd60-d15b-4fa2-9c66-7ae9b540396e",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:47:47.215Z",
+        "milliseconds": 344
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:47:47.560Z",
+        "milliseconds": 10518
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:47:58.077Z",
+        "milliseconds": 768
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:47:58.846Z",
+        "milliseconds": 660
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:47:59.507Z",
+        "milliseconds": 388
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:47:59.895Z",
+        "milliseconds": 722
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797904067212_65a9b1",
+      "directory": "/tmp/eddy-p2c-infra-1797904067212_65a9b1/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "failure": "QUEUE_TIMEOUT: Waited more than 1 seconds for a connection",
+  "database_error": {
+    "code": "QUEUE_TIMEOUT"
+  },
+  "cleanup": true,
+  "finished": "2026-12-22T01:48:08.133Z"
+}

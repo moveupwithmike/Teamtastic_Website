@@ -1,3 +1,9 @@
+## Local reserved-driver prototype — conditional local acceptance only
+
+The new isolated adapter passes 32 scenarios under Node and Deno; fresh prior 34 race checks, 369 Edge regressions, affected checks/lint PASS. Relevant 35-table metadata/constraint/view/trigger replay is data-free; gameplay behavior excluded. Owned fixtures cleaned, zero real provider calls and hosted control hash unchanged. **CONDITIONAL PASS locally; hosted NO-GO:** restricted-role classification permissions, actual hosted TLS/connectivity/global capacity remain blocked; one early setup incident has an unconfirmed cause. [Complete report and requirement dispositions](evidence/handoff-adapter-prototype/REPORT.md). No runtime activation, hosted SQL, push, merge or deployment. Guard/restrictions preserved; five findings and seven deferrals OPEN.
+
+---
+
 ## Shared handoff compatibility — read-only assessment complete
 
 All 41 referenced columns and supported status constraints are present; no proposed object collision. Checked browser roles remain denied; existing server permissions and controls/function/trigger hashes unchanged. **Hosted installation remains NO-GO:** role/view dependency design, full existing-trigger replay, runtime connectivity and capacity still need approval/verification. [Findings and proposed local adapter checkpoint](evidence/handoff-shared-compatibility/PLAN.md). No implementation, SQL application, deployment or activation. Enrichment/sending and all restrictions preserved; five findings and seven deferrals OPEN.

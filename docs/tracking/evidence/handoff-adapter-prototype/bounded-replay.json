@@ -1,0 +1,77 @@
+{
+  "status": "failed",
+  "checks": [],
+  "provider_calls": 0,
+  "fixtures": "fictional only",
+  "started": "2026-12-22T01:53:14.900Z",
+  "source_hashes": {
+    "verify.mjs": "1f1d6804b8839aaccce24c84f65706ed394897b60b7dbd5f61d83e82cf897945",
+    "adapter.mjs": "3191bffba72aa53a2f104bcf0daf3af61941e4d39809d2c1790be81e25df00da",
+    "owned-driver.mjs": "fe76b713782fe87382b1c628117418ccf95386354fdc3af928cb436d13d74450",
+    "schema-replay.sql": "19ffc0aed52f5ec713f09d258fcbe82c9946d6804f8eae488ffd8842f3d38af2",
+    "package-lock.json": "486c9c4a0f2747992353cd443209d16baca6c21776b1731233920d4462059953"
+  },
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797904394959_ba663a",
+      "port": 25825,
+      "cluster_name": "eddy-p2c-infra-1797904394959_ba663a",
+      "token": "41f60e8f-8a23-4bb2-8af7-457d5b0695e8",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:53:14.960Z",
+        "milliseconds": 163
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:53:15.123Z",
+        "milliseconds": 3821
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:53:18.944Z",
+        "milliseconds": 719
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:53:19.664Z",
+        "milliseconds": 435
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:53:20.099Z",
+        "milliseconds": 484
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:53:20.583Z",
+        "milliseconds": 248
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797904394959_ba663a",
+      "directory": "/tmp/eddy-p2c-infra-1797904394959_ba663a/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "failure": "subprocess: nonzero_exit",
+  "database_error": {},
+  "cleanup": true,
+  "finished": "2026-12-22T01:53:24.010Z"
+}

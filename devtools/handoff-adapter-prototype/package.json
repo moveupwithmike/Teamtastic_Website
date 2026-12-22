@@ -1,0 +1,8 @@
+{
+  "name": "eddy-local-handoff-adapter-prototype",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "postgres": "4.3.0"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "status": "failed",
+  "checks": [
+    {
+      "name": "real driver connects only to the verified owned database",
+      "status": "passed"
+    },
+    {
+      "name": "captured tables, constraints, generated columns, views and existing triggers install locally",
+      "status": "passed"
+    },
+    {
+      "name": "reserved driver transaction retains identity and releases a completed transaction",
+      "status": "passed"
+    },
+    {
+      "name": "full-schema eligible send reaches fake transport once and records exact history",
+      "status": "failed",
+      "error": "insert or update on table \"system_config\" violates foreign key constraint \"system_config_active_sales_campaign_id_fkey\""
+    }
+  ],
+  "provider_calls": 0,
+  "fixtures": "fictional only",
+  "started": "2026-12-22T01:48:31.435Z",
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797904111483_e23f6d",
+      "port": 25541,
+      "cluster_name": "eddy-p2c-infra-1797904111483_e23f6d",
+      "token": "d0811a23-686d-4e10-8d8c-15f22e2017e0",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:48:31.484Z",
+        "milliseconds": 176
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:48:31.660Z",
+        "milliseconds": 2849
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:48:34.509Z",
+        "milliseconds": 550
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:48:35.059Z",
+        "milliseconds": 316
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:48:35.375Z",
+        "milliseconds": 236
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:48:35.610Z",
+        "milliseconds": 175
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797904111483_e23f6d",
+      "directory": "/tmp/eddy-p2c-infra-1797904111483_e23f6d/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "schema_sha256": "eae95bf8bc574771e8c012445698c427021ddb534044c196e15beac2fc181a27",
+  "failure": "insert or update on table \"system_config\" violates foreign key constraint \"system_config_active_sales_campaign_id_fkey\"",
+  "database_error": {
+    "code": "23503"
+  },
+  "cleanup": true,
+  "finished": "2026-12-22T01:48:43.849Z"
+}

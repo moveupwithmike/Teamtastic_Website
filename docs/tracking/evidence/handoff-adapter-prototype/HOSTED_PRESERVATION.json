@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-22T01:59:25.390975+00:00",
+  "control_hash_before": "9822d50420194bbb3503cfc4fd16d2af",
+  "control_hash_after": "9822d50420194bbb3503cfc4fd16d2af",
+  "outbound": "off",
+  "prospecting": false,
+  "manual_enrichment": false,
+  "phase3_enrichment": false,
+  "handoff_table_exists": false,
+  "handoff_function_count": 0,
+  "prototype_role_exists": false
+}
