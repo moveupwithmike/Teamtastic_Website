@@ -1,6 +1,8 @@
 # Office access addition — Alan
 
-Status: CONFIGURATION STAGED; LOCAL CHANGE VERIFIED; LIVE ACCESS AND EMAIL DELIVERY PENDING.
+Status: PUBLISHED; EXISTING OWNER ACCESS VERIFIED; ALAN MAGIC LINK DELIVERY CONFIRMED.
+
+The owner subsequently authorized publication and the single sign-in email. The completed live evidence below supersedes the earlier preparation checkpoint; original findings are retained as history.
 
 ## Authorized scope
 Add alan.glass@gmail.com to Office access; send one fresh authentication email. Preserve existing admins, all operational restrictions and deployment guard. Report before deployment.
@@ -32,3 +34,21 @@ No push, merge, deployment, production DB writes, role changes, prospect/task ch
 The staged addition is inactive until deployed code reads it. Live Office access and the requested fresh email remain incomplete.
 Before an approved deployment, reconcile the proposed source against the actual live deployment: local main can contain other unpublished runtime changes. Do not deploy main wholesale or include the separate handoff-race candidate by implication.
 After separately approved deployment: verify existing admin access, request Alan’s single Office magic link through the normal flow, verify claim/provider receipt without exposing the token, and confirm live Office authorization. Sending this sign-in email does not authorize any marketing.
+
+
+## Authorized publication and final verification
+
+- Source PR80: https://github.com/moveupwithmike/Teamtastic_Website/pull/80. All three required checks passed. Merge commit 32f3f30990ffd97bbc3a2424cee6a150802ee049.
+- Retrieved the actual previous deployment source archive, SHA256 2a05d5ebc056c4f1a4df1249d93833e06cb2dad9a45994848274a1aaae37271d. The live Office module matched the reviewed main baseline exactly.
+- Narrow payload changes only office-auth.js and its two test files; 2,399 source files unchanged. No inactive main features, handoff coordinator, workers or migrations added. Dependencies, deployment guard and crons preserved exactly. The exact narrow payload passed all 27 focused tests; Vercel production build READY.
+- Deployment dpl_HJswTcQddnf3PfrZ2PKSchyMbsuX built with domain promotion held, then explicitly promoted successfully to www.teamtastic.events. Previous release remains available for rollback.
+- Original production and preview admin variable IDs and updatedAt unchanged; additional production variable unchanged since staging. No existing admin removed. Tests establish preservation of every original list entry and fallback precedence; individual sign-ins for all hidden addresses were not impersonated.
+- After promotion, refreshed the existing signed-in accendollc@gmail.com owner session: private /office/roi page and owner identity both visible. No form or prospect/task action submitted on that page.
+- Submitted Alan's normal Office form once on the newly loaded release. Claim at 2026-12-22T00:44:55.947672Z; send completed at 00:44:57.410533Z. Provider message 01a29b35-629d-75f1-8459-72dab45ba997.
+- Matching email.delivered webhook for alan.glass@gmail.com at 2026-12-22T00:44:59.072668Z confirms recipient mail-server delivery. It does not establish inbox placement, reading or Alan's successful sign-in. No token/URL exposed and no Alan session opened by the agent.
+- Before/after system_config hash excluding only incident-monitor cursor is 9822d50420194bbb3503cfc4fd16d2af. Outbound off; prospecting, phase3/manual Apollo enrichment and warm signals false. No control/settings or other Vercel environment values changed. Stripe remains simulated; social publishing, Reddit/ad writes remain off.
+- No game/server/host changes, prospect/task changes or Gmail incident changes. No provider action except the specifically authorized Office authentication email. No new DB migration.
+
+Minor local tooling failures: Python's installed tarfile API did not support its newer filter argument; extraction was retried with explicit path/type/link safety checks. First merge CLI attempt rejected an abbreviated expected commit ID; full SHA succeeded. Neither failed operation changed production data or acceptance assertions.
+
+PASS for this Office access addition, existing owner access and confirmed magic-link delivery only. Broader beta/outreach activation remains restricted.

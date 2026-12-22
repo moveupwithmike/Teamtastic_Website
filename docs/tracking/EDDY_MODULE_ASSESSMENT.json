@@ -37,7 +37,20 @@
     "latest_preview_routing_fix": "December13 PR51 published/live verified at cf09d278. Preview-leading Alina/Ngoc introductions and personalization alternatives use correct saved identity and approved wording; no missing-email fallback or action confirmation. All3 records/companies/tasks/config unchanged; tasks open, zero messages/drafts, enrichment requests4 unchanged.1153 tests and all PR/main checks pass. Owner acceptance remains pending.",
     "latest_first_contact_guidance": "December13 PR55 merged/live593b490. Exact five owner-approved central entries installed, existing27 voice entries unchanged. Alina136/Ngoc101word introductions and114word personalization alternatives verified live with founder signature, no actions/saving/sending. All3 contacts/companies/tasks/config unchanged; tasks open and zero new messages/drafts/enrichment. Separate campaign/response/nurture copy remains outside this wording release; see inventory.",
     "latest_first_contact_v2": "December13 PR58 published/live aa50e631; all PR/main checks pass. Owner approved four bodies and exact25 V2 entries; only5 V1 entries retired, other27 unchanged. All four Chrome previews exactly match approved subjects/body/signature at128/142/128/132words; subject retained on alternative, unknown subject held. All records/tasks/operating config unchanged, tasks open, no messages/saved outreach/enrichment added. Persistent live assignment/response analytics and separate campaign composers remain outside this release.",
-    "latest_scoped_review": "December 17 historical tracking-query repair PASS locally: 103 SQL assertions, 1,587 Website tests/types/lint/build. Originals, cost keys and existing permissions preserved; projection covers three keys/eleven inquiries. Production function/helper not changed; M20 Partial pending approved release and actual cost/outcome evidence. Guard/Gmail incident/task unchanged."
+    "latest_scoped_review": "December 17 historical tracking-query repair PASS locally: 103 SQL assertions, 1,587 Website tests/types/lint/build. Originals, cost keys and existing permissions preserved; projection covers three keys/eleven inquiries. Production function/helper not changed; M20 Partial pending approved release and actual cost/outcome evidence. Guard/Gmail incident/task unchanged.",
+    "latest_office_access_verification": {
+      "scope": "Office additional approved admin; no wider module reclassification",
+      "status": "PASS in tested scope",
+      "date": "2026-12-22 UTC",
+      "source_pr": 80,
+      "deployment": "dpl_HJswTcQddnf3PfrZ2PKSchyMbsuX",
+      "original_admin_configuration": "unchanged",
+      "existing_owner_browser_access": "PASS after fresh reload",
+      "alan_magic_link": "email.delivered confirmed",
+      "alan_sign_in": "not impersonated or confirmed",
+      "restrictions": "guard, controls and all other restrictions preserved",
+      "evidence": "evidence/2026-12-22-office-alan-access/README.md"
+    }
   },
   "modules": [
     {

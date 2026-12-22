@@ -1,3 +1,11 @@
+## Office additional-admin access — published and delivery verified, December 22 UTC
+
+**PASS for this access change.** Alan’s additional approved email is active; original admin settings remain unchanged. Existing owner access passed a fresh private-page reload. The one authorized Office sign-in email to alan.glass@gmail.com has a matching provider **email.delivered** receipt. Alan’s own sign-in has not been impersonated or confirmed. [Publication and delivery evidence](evidence/2026-12-22-office-alan-access/README.md).
+
+PR80 merged with all required checks passing. The narrow Website deployment preserves the previous live source except the Office access reader and two tests. Deployment guard/crons unchanged; unrelated main features remain inactive. Enrichment and outbound/social/Reddit/ad writes remain off, Stripe simulated, gameplay/server/host excluded. No module-wide or autonomous-beta promotion is implied.
+
+---
+
 ## PR #79 guarded Git publication approved; runtime remains inactive
 
 Compatible lockfile-only parse5/semver patches pass a clean install, lint, normal/strict types, all 1,619 Website tests, zero-vulnerability audit and Webpack build. All three mandatory GitHub checks passed on the patched source. The owner explicitly approved the guarded Git merge; the final documentation reconciliation must also pass the required checks. PR merge receipt and Git history identify completion. Git merge of PR #79 is now authorized. Website deployment and activation remain unauthorized. The exact G1 permission removal was separately approved, applied and independently verified; [application receipt](evidence/g1-approved-application/README.md) supersedes earlier G1 pending-approval/unapplied wording. Its original frozen SQL and historic receipts are retained unchanged. All operational restrictions remain.
