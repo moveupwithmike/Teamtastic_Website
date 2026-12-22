@@ -28,6 +28,7 @@ describe("office-auth", () => {
     redirect.mockClear();
     getUser.mockReset();
     getSupabaseAdmin.mockReset();
+    delete process.env.OFFICE_ADDITIONAL_ALLOWED_EMAILS;
   });
 
   afterEach(() => {
@@ -93,6 +94,39 @@ describe("office-auth", () => {
       const { isOfficeAllowedEmail } = await import("./office-auth");
       expect(isOfficeAllowedEmail("")).toBe(false);
       expect(isOfficeAllowedEmail(undefined)).toBe(false);
+    });
+  });
+
+  describe("additional admins", () => {
+    it.each([
+      ["OFFICE_ALLOWED_EMAILS", "owner@example.com,second@example.com", ["owner@example.com", "second@example.com"]],
+      ["OFFICE_ALLOWED_EMAIL", "owner@example.com", ["owner@example.com"]],
+      ["INTERNAL_NOTIFICATION_EMAIL", "owner@example.com", ["owner@example.com"]],
+    ])("preserves admins from %s", async (key, value, originals) => {
+      delete process.env.OFFICE_ALLOWED_EMAILS;
+      delete process.env.OFFICE_ALLOWED_EMAIL;
+      delete process.env.INTERNAL_NOTIFICATION_EMAIL;
+      process.env[key] = value;
+      process.env.OFFICE_ADDITIONAL_ALLOWED_EMAILS = " ALAN.GLASS@gmail.com, alan.glass@gmail.com, ";
+      const { officeAllowedEmails, isOfficeAllowedEmail, getOfficeUser } = await import("./office-auth");
+      expect(officeAllowedEmails()).toEqual([...originals, "alan.glass@gmail.com"]);
+      for (const email of originals) expect(isOfficeAllowedEmail(email)).toBe(true);
+      expect(isOfficeAllowedEmail("unlisted@example.com")).toBe(false);
+      getUser.mockResolvedValue({ data: { user: null }, error: null });
+      expect(await getOfficeUser()).toBeNull();
+      const user = { email: "alan.glass@gmail.com" };
+      getUser.mockResolvedValue({ data: { user }, error: null });
+      expect(await getOfficeUser()).toBe(user);
+      getUser.mockResolvedValue({ data: { user }, error: new Error("invalid session") });
+      expect(await getOfficeUser()).toBeNull();
+    });
+
+    it("ignores blank additions and preserves fallback precedence", async () => {
+      process.env.OFFICE_ALLOWED_EMAILS = "primary@example.com";
+      process.env.OFFICE_ALLOWED_EMAIL = "fallback@example.com";
+      process.env.OFFICE_ADDITIONAL_ALLOWED_EMAILS = " , primary@example.com, ";
+      const { officeAllowedEmails } = await import("./office-auth");
+      expect(officeAllowedEmails()).toEqual(["primary@example.com"]);
     });
   });
 
