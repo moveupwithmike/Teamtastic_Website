@@ -7,12 +7,16 @@ import { getSupabaseAdmin } from "@/lib/server/supabase-admin";
 // OFFICE_ALLOWED_EMAILS supports a comma-separated list so more than one
 // admin can sign in; OFFICE_ALLOWED_EMAIL and INTERNAL_NOTIFICATION_EMAIL
 // remain as single-address fallbacks for existing deployments.
+// Additional admins can be configured without replacing the existing list.
 export function officeAllowedEmails() {
   const raw = process.env.OFFICE_ALLOWED_EMAILS
     || process.env.OFFICE_ALLOWED_EMAIL
     || process.env.INTERNAL_NOTIFICATION_EMAIL
     || "";
-  return raw.split(",").map((email) => email.trim().toLowerCase()).filter(Boolean);
+  return [...new Set([raw, process.env.OFFICE_ADDITIONAL_ALLOWED_EMAILS || ""]
+    .flatMap((value) => value.split(","))
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean))];
 }
 
 export function isOfficeAllowedEmail(email) {
