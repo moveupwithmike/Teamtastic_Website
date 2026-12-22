@@ -1,0 +1,40 @@
+{
+  "recommendation": "GO for inactive source publication review; NO-GO for hosted installation/deployment/activation",
+  "current_main": "8da7915cf6abbb13aaf3b3e46254e2959fff0fca",
+  "preserved_local_candidate": "1ff99deaf5d8b472806dde165d6b677f094f8581",
+  "stage_results": {
+    "publication-review-coordination": {
+      "exit": 0,
+      "elapsed_seconds": 72.55,
+      "max_child_rss_os_units": 95830016
+    },
+    "publication-review-edge": {
+      "exit": 0,
+      "elapsed_seconds": 7.772,
+      "max_child_rss_os_units": 166182912
+    },
+    "publication-review-lint": {
+      "exit": 0,
+      "elapsed_seconds": 2.954,
+      "max_child_rss_os_units": 293781504
+    },
+    "publication-review-types-final": {
+      "exit": 0,
+      "elapsed_seconds": 0.718,
+      "max_child_rss_os_units": 281018368
+    }
+  },
+  "isolated_checks": 34,
+  "edge_tests": 369,
+  "network_calls": 0,
+  "cleanup": true,
+  "reviewed_implementation_byte_identical": true,
+  "office_main_preserved": true,
+  "historical_manifests_preserved": true,
+  "guard_sha256": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c",
+  "production_adapter": "absent",
+  "sql_artifact": "review-only; not auto-discovered or applied",
+  "publication_performed": false,
+  "five_production_findings": "OPEN",
+  "seven_deferrals": "OPEN"
+}

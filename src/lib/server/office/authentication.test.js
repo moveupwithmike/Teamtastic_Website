@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createSupabaseAdminMock } from "@/test/supabase-admin-mock";
 
 const getSupabaseAdmin = vi.fn();
@@ -9,12 +9,9 @@ const requireOfficeUser = vi.fn();
 const createSupabaseServerClient = vi.fn();
 vi.mock("@/lib/server/supabase-admin", () => ({ getSupabaseAdmin: () => getSupabaseAdmin() }));
 vi.mock("@/lib/server/email", () => ({ sendViaResend: (...args) => sendViaResend(...args) }));
-vi.mock("@/lib/server/office-auth", () => ({
-  isOfficeAllowedEmail: (email) => {
-    const allowed = (process.env.OFFICE_ALLOWED_EMAILS || process.env.OFFICE_ALLOWED_EMAIL || process.env.INTERNAL_NOTIFICATION_EMAIL || "")
-      .split(",").map((value) => value.trim().toLowerCase()).filter(Boolean);
-    return allowed.includes(String(email || "").trim().toLowerCase());
-  },
+vi.mock("server-only", () => ({}));
+vi.mock("@/lib/server/office-auth", async (importOriginal) => ({
+  ...await importOriginal(),
   requireOfficeUser: (...args) => requireOfficeUser(...args),
 }));
 vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: (...args) => createSupabaseServerClient(...args) }));
@@ -23,12 +20,16 @@ vi.mock("next/navigation", () => ({ redirect: (path) => redirect(path) }));
 const formData = (email) => ({ get: () => email });
 
 describe("requestMagicLink", () => {
+  const originalEnv = { ...process.env };
+  afterEach(() => { process.env = { ...originalEnv }; });
   beforeEach(() => {
     vi.resetModules();
     getSupabaseAdmin.mockReset();
     sendViaResend.mockReset();
     requireOfficeUser.mockReset();
     createSupabaseServerClient.mockReset();
+    delete process.env.OFFICE_ALLOWED_EMAILS;
+    delete process.env.OFFICE_ADDITIONAL_ALLOWED_EMAILS;
     process.env.OFFICE_ALLOWED_EMAIL = "owner@example.com";
     process.env.RESEND_API_KEY = "key";
     process.env.RESEND_FROM_EMAIL = "hello@example.com";
@@ -74,6 +75,26 @@ describe("requestMagicLink", () => {
     await expect(requestMagicLink(formData("Second-Admin@example.com"))).rejects.toThrow("REDIRECT:/office/login?sent=1");
     expect(db.auth.admin.generateLink).toHaveBeenCalledWith({ type: "magiclink", email: "second-admin@example.com" });
     expect(sendViaResend).toHaveBeenCalledWith(db, expect.objectContaining({ recipient: "second-admin@example.com" }));
+  });
+
+  it("uses the real additive allowlist and the sign-in-only sender for an additional admin", async () => {
+    process.env.OFFICE_ADDITIONAL_ALLOWED_EMAILS = "alan.glass@gmail.com";
+    const db = createSupabaseAdminMock({
+      tables: { agent_log: () => ({ data: null, error: null }) },
+      rpc: { try_claim_magic_link_send: () => ({ data: true, error: null }) },
+    });
+    db.auth = { admin: { generateLink: vi.fn().mockResolvedValue({ data: { properties: { hashed_token: "fictional_hash" } }, error: null }) } };
+    getSupabaseAdmin.mockReturnValue(db);
+    sendViaResend.mockResolvedValue({ reserved: true, sent: true, providerMessageId: "fictional_msg", reason: null });
+    const { requestMagicLink } = await import("./authentication");
+    await expect(requestMagicLink(formData("ALAN.GLASS@gmail.com"))).rejects.toThrow("REDIRECT:/office/login?sent=1");
+    expect(db.auth.admin.generateLink).toHaveBeenCalledWith({ type: "magiclink", email: "alan.glass@gmail.com" });
+    expect(sendViaResend).toHaveBeenCalledWith(db, expect.objectContaining({ recipient: "alan.glass@gmail.com", messageType: "office_sign_in" }));
+    sendViaResend.mockClear();
+    getSupabaseAdmin.mockClear();
+    await expect(requestMagicLink(formData("unlisted@example.com"))).rejects.toThrow("REDIRECT:/office/login?sent=1");
+    expect(getSupabaseAdmin).not.toHaveBeenCalled();
+    expect(sendViaResend).not.toHaveBeenCalled();
   });
 
   it("logs link-generation failures", async () => {

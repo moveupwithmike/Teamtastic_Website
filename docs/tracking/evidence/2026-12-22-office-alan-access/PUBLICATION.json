@@ -1,0 +1,46 @@
+{
+  "source_pr": 80,
+  "source_commit": "2bcf950",
+  "merge_commit": "32f3f30990ffd97bbc3a2424cee6a150802ee049",
+  "required_checks": {
+    "check": "PASS",
+    "edge-functions-typecheck": "PASS",
+    "database-regression": "PASS"
+  },
+  "previous_deployment": "dpl_8BDj4U4kVJKU9YaxHykuqYF5LfA7",
+  "deployment": "dpl_HJswTcQddnf3PfrZ2PKSchyMbsuX",
+  "deployment_state": "READY and promoted",
+  "changed_from_live": [
+    {
+      "path": "src/lib/server/office-auth.js",
+      "previous_sha256": "5993ae24b92349b401c4fe96994039f65f5e49fa31b592a8d04cef9040ff9327",
+      "released_sha256": "bfa4f4b6260b0d3f1213facbd76a021d68650d8d9bb39da73643450dc1c89a28"
+    },
+    {
+      "path": "src/lib/server/office-auth.test.js",
+      "previous_sha256": "4137411f820f33fe8868bb0fd0627711dbc557c7d68b61f5345c98176ede9b32",
+      "released_sha256": "87267f06e6f5f2f5b6f980f4133694474dae2fbc6a3ef9903387eb83affe6420"
+    },
+    {
+      "path": "src/lib/server/office/authentication.test.js",
+      "previous_sha256": "d7a2011bce5a63d170cee31961f3fba91ed5700f8df842fbfe38ac1463acdf06",
+      "released_sha256": "c85eb84588fed6e3e1f12521bf181097d8e241aee090b10433552f1555069008"
+    }
+  ],
+  "unchanged_files": 2399,
+  "existing_owner_access": "fresh browser reload PASS",
+  "alan_email": {
+    "recipient": "alan.glass@gmail.com",
+    "provider_message_id": "01a29b35-629d-75f1-8459-72dab45ba997",
+    "receipt": "email.delivered",
+    "processed_at": "2026-12-22T00:44:59.072668+00:00"
+  },
+  "control_hash_before": "9822d50420194bbb3503cfc4fd16d2af",
+  "control_hash_after": "9822d50420194bbb3503cfc4fd16d2af",
+  "guard_sha256": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c",
+  "limitations": [
+    "No impersonated Alan sign-in",
+    "Delivery is mail-server confirmation, not proof of reading or inbox placement",
+    "All outreach activation restrictions remain"
+  ]
+}

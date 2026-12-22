@@ -1,0 +1,436 @@
+[0m[38;5;245mrunning 18 tests from ./supabase/tests/advertising-safety-test.ts[0m
+ad safety: auth ... [0m[32mok[0m [0m[38;5;245m(86ms)[0m
+ad safety: off ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+ad safety: config_error ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+ad safety: global_off ... [0m[32mok[0m [0m[38;5;245m(78ms)[0m
+ad safety: within ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+ad safety: cap ... [0m[32mok[0m [0m[38;5;245m(9ms)[0m
+ad safety: tracking_error ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+ad safety: missing_metric ... [0m[32mok[0m [0m[38;5;245m(613µs)[0m
+ad safety: invalid_json ... [0m[32mok[0m [0m[38;5;245m(507µs)[0m
+ad safety: pause_denied ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+ad safety: unconfirmed_pause ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+ad safety: spend_save_error ... [0m[32mok[0m [0m[38;5;245m(466µs)[0m
+ad safety: spend_save_throw ... [0m[32mok[0m [0m[38;5;245m(719µs)[0m
+ad safety: pause_receipt_error ... [0m[32mok[0m [0m[38;5;245m(687µs)[0m
+ad safety: invalid_id ... [0m[32mok[0m [0m[38;5;245m(673µs)[0m
+ad safety: invalid_schedule ... [0m[32mok[0m [0m[38;5;245m(926µs)[0m
+ad safety: meta_tracking_error ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+ad safety: meta_unconfirmed ... [0m[32mok[0m [0m[38;5;245m(918µs)[0m
+[0m[38;5;245mrunning 31 tests from ./supabase/tests/apollo-workers-test.ts[0m
+Apollo discovery: auth ... [0m[32mok[0m [0m[38;5;245m(72ms)[0m
+Apollo discovery: off ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+Apollo discovery: normal ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+Apollo discovery: limit_one ... [0m[32mok[0m [0m[38;5;245m(976µs)[0m
+Apollo discovery: busy ... [0m[32mok[0m [0m[38;5;245m(845µs)[0m
+Apollo discovery: claim_error ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+Apollo discovery: http_error ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+Apollo discovery: timeout ... [0m[32mok[0m [0m[38;5;245m(531µs)[0m
+Apollo discovery: malformed ... [0m[32mok[0m [0m[38;5;245m(493µs)[0m
+Apollo discovery: receipt_error ... [0m[32mok[0m [0m[38;5;245m(448µs)[0m
+Apollo discovery: finalize_error ... [0m[32mok[0m [0m[38;5;245m(357µs)[0m
+Apollo discovery: recover_off ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+Apollo discovery: recovery_error ... [0m[32mok[0m [0m[38;5;245m(291µs)[0m
+Apollo discovery: followon_error ... [0m[32mok[0m [0m[38;5;245m(503µs)[0m
+Apollo enrichment: auth ... [0m[32mok[0m [0m[38;5;245m(351µs)[0m
+Apollo enrichment: off ... [0m[32mok[0m [0m[38;5;245m(317µs)[0m
+Apollo enrichment: normal ... [0m[32mok[0m [0m[38;5;245m(646µs)[0m
+Apollo enrichment: limit_one ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+Apollo enrichment: busy ... [0m[32mok[0m [0m[38;5;245m(311µs)[0m
+Apollo enrichment: claim_error ... [0m[32mok[0m [0m[38;5;245m(193µs)[0m
+Apollo enrichment: http_error ... [0m[32mok[0m [0m[38;5;245m(427µs)[0m
+Apollo enrichment: timeout ... [0m[32mok[0m [0m[38;5;245m(703µs)[0m
+Apollo enrichment: malformed ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+Apollo enrichment: receipt_error ... [0m[32mok[0m [0m[38;5;245m(310µs)[0m
+Apollo enrichment: finalize_error ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+Apollo enrichment: recover_off ... [0m[32mok[0m [0m[38;5;245m(714µs)[0m
+Apollo enrichment: recovery_error ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+Apollo enrichment: followon_error ... [0m[32mok[0m [0m[38;5;245m(565µs)[0m
+manual approved search: bounded ... [0m[32mok[0m [0m[38;5;245m(742µs)[0m
+manual approved search: run_receipt_error ... [0m[32mok[0m [0m[38;5;245m(611µs)[0m
+manual approved search: search_receipt_error ... [0m[32mok[0m [0m[38;5;245m(902µs)[0m
+[0m[38;5;245mrunning 6 tests from ./supabase/tests/approved-website-enrichment-test.ts[0m
+approved one-shot enrichment: auth ... [0m[32mok[0m [0m[38;5;245m(42ms)[0m
+approved one-shot enrichment: wrong_contact ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
+approved one-shot enrichment: claim_failure ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+approved one-shot enrichment: success ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+approved one-shot enrichment: uncertain ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+approved one-shot enrichment: save_failure ... [0m[32mok[0m [0m[38;5;245m(547µs)[0m
+[0m[38;5;245mrunning 3 tests from ./supabase/tests/booking-reminders-test.ts[0m
+booking reminder windows overlap a fifteen-minute cron cadence ... [0m[32mok[0m [0m[38;5;245m(484µs)[0m
+24-hour reminder includes localized time and join link ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+one-hour reminder omits a missing join link ... [0m[32mok[0m [0m[38;5;245m(301µs)[0m
+[0m[38;5;245mrunning 7 tests from ./supabase/tests/campaign-research-test.ts[0m
+campaign research cannot start without owner approval and the exact active campaign ... [0m[32mok[0m [0m[38;5;245m(461µs)[0m
+discovery uses the selected audience and the remaining lifetime candidate allowance ... [0m[32mok[0m [0m[38;5;245m(768µs)[0m
+cold copy does not fabricate growth, remote status, prior interest, price or availability ... [0m[32mok[0m [0m[38;5;245m(250µs)[0m
+campaign industry keywords reach discovery without changing the result cap ... [0m[32mok[0m [0m[38;5;245m(167µs)[0m
+company exclusions match the intended domain and subdomains without suffix collisions ... [0m[32mok[0m [0m[38;5;245m(883µs)[0m
+verified remote employers can be targeted by their exact domains ... [0m[32mok[0m [0m[38;5;245m(252µs)[0m
+automatic search respects per-run limits including zero and fractional values ... [0m[32mok[0m [0m[38;5;245m(276µs)[0m
+[0m[38;5;245mrunning 1 test from ./supabase/tests/contact-capture-journey-test.ts[0m
+realistic search result maps into an enrichment receipt without invented contact details ... [0m[32mok[0m [0m[38;5;245m(48ms)[0m
+[0m[38;5;245mrunning 6 tests from ./supabase/tests/email-certification-test.ts[0m
+owner inbox certification rejects unauthenticated requests without sending ... [0m[32mok[0m [0m[38;5;245m(37ms)[0m
+owner inbox certification cannot become an arbitrary mail relay ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+owner inbox certification refuses an unverified sender domain ... [0m[32mok[0m [0m[38;5;245m(787µs)[0m
+reply evidence requires the expected monitored mailbox ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+certification provider acceptance records the receipt without claiming delivery ... [0m[32mok[0m [0m[38;5;245m(538µs)[0m
+certification provider acceptance reports an unrecorded receipt ... [0m[32mok[0m [0m[38;5;245m(615µs)[0m
+[0m[38;5;245mrunning 4 tests from ./supabase/tests/email-test.ts[0m
+sendViaResend reserves, sends idempotently, and records success ... [0m[32mok[0m [0m[38;5;245m(15ms)[0m
+sendViaResend never calls Resend when reservation is blocked ... [0m[32mok[0m [0m[38;5;245m(16ms)[0m
+sendViaResend records provider failures ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+sendViaResend requires idempotency before reserving ... [0m[32mok[0m [0m[38;5;245m(738µs)[0m
+[0m[38;5;245mrunning 1 test from ./supabase/tests/event-signals-test.ts[0m
+event evidence requires a company headline match and never assumes purchasing intent ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+[0m[38;5;245mrunning 12 tests from ./supabase/tests/followup-drafting-test.ts[0m
+follow-up drafting: draft ... [0m[32mok[0m [0m[38;5;245m(37ms)[0m
+follow-up drafting: final_draft ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+follow-up drafting: step_error ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+follow-up drafting: missing_step ... [0m[32mok[0m [0m[38;5;245m(211µs)[0m
+follow-up drafting: outstanding_error ... [0m[32mok[0m [0m[38;5;245m(297µs)[0m
+follow-up drafting: suppression_error ... [0m[32mok[0m [0m[38;5;245m(190µs)[0m
+follow-up drafting: reply_error ... [0m[32mok[0m [0m[38;5;245m(148µs)[0m
+follow-up drafting: suppressed ... [0m[32mok[0m [0m[38;5;245m(143µs)[0m
+follow-up drafting: replied ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+follow-up drafting: stop_error ... [0m[32mok[0m [0m[38;5;245m(479µs)[0m
+follow-up drafting: draft_error ... [0m[32mok[0m [0m[38;5;245m(280µs)[0m
+follow-up drafting: off ... [0m[32mok[0m [0m[38;5;245m(78µs)[0m
+[0m[38;5;245mrunning 5 tests from ./supabase/tests/gmail-classification-injection-test.ts[0m
+hostile inbound text always resolves to a known, closed-set label — never an injected/free-form one ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+classification result is always a plain data object — never contains callable/executable content ... [0m[32mok[0m [0m[38;5;245m(255µs)[0m
+no hostile phrase classifies as an administrative/privileged label (none exist to select) ... [0m[32mok[0m [0m[38;5;245m(252µs)[0m
+the LLM system prompt is a fixed template with no placeholder for interpolated email content ... [0m[32mok[0m [0m[38;5;245m(95µs)[0m
+the model's output is structurally constrained to the closed enum via forced tool-use, not free text ... [0m[32mok[0m [0m[38;5;245m(216µs)[0m
+[0m[38;5;245mrunning 11 tests from ./supabase/tests/gmail-classification-llm-failure-modes-test.ts[0m
+classifyWithLLM throws when ANTHROPIC_API_KEY is not configured ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+classifyReply falls back to regex on a provider error (non-2xx response) ...
+[0m[38;5;245m------- post-test output -------[0m
+gmail-reply LLM classification failed, falling back to regex: Error: Anthropic 429: rate limited
+[0m[38;5;245m----- post-test output end -----[0m
+classifyReply falls back to regex on a provider error (non-2xx response) ... [0m[32mok[0m [0m[38;5;245m(27ms)[0m
+classifyReply falls back to regex on a request timeout / network failure ...
+[0m[38;5;245m------- post-test output -------[0m
+gmail-reply LLM classification failed, falling back to regex: AbortError: The signal has been aborted
+[0m[38;5;245m----- post-test output end -----[0m
+classifyReply falls back to regex on a request timeout / network failure ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+classifyReply falls back to regex on malformed (non-JSON) response body ...
+[0m[38;5;245m------- post-test output -------[0m
+gmail-reply LLM classification failed, falling back to regex: SyntaxError: Unexpected token 'o', "not json{{{" is not valid JSON
+[0m[38;5;245m----- post-test output end -----[0m
+classifyReply falls back to regex on malformed (non-JSON) response body ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+classifyReply falls back to regex when the model returns an out-of-enum label ...
+[0m[38;5;245m------- post-test output -------[0m
+gmail-reply LLM classification failed, falling back to regex: Error: Anthropic returned an unusable classification: {"classification":"closed_won","confidence":0.9,"reason":"hallucinated"}
+[0m[38;5;245m----- post-test output end -----[0m
+classifyReply falls back to regex when the model returns an out-of-enum label ... [0m[32mok[0m [0m[38;5;245m(433µs)[0m
+classifyReply falls back to regex when the model omits a numeric confidence ...
+[0m[38;5;245m------- post-test output -------[0m
+gmail-reply LLM classification failed, falling back to regex: Error: Anthropic returned an unusable classification: {"classification":"interested","confidence":"high","reason":"vibes"}
+[0m[38;5;245m----- post-test output end -----[0m
+classifyReply falls back to regex when the model omits a numeric confidence ... [0m[32mok[0m [0m[38;5;245m(303µs)[0m
+classifyReply falls back to regex when confidence is out of the valid [0,1] range ...
+[0m[38;5;245m------- post-test output -------[0m
+gmail-reply LLM classification failed, falling back to regex: Error: Anthropic returned an unusable classification: {"classification":"interested","confidence":1.5,"reason":"overconfident"}
+[0m[38;5;245m----- post-test output end -----[0m
+classifyReply falls back to regex when confidence is out of the valid [0,1] range ... [0m[32mok[0m [0m[38;5;245m(167µs)[0m
+classifyReply falls back to regex when no tool_use block is present at all ...
+[0m[38;5;245m------- post-test output -------[0m
+gmail-reply LLM classification failed, falling back to regex: Error: Anthropic returned an unusable classification: undefined
+[0m[38;5;245m----- post-test output end -----[0m
+classifyReply falls back to regex when no tool_use block is present at all ... [0m[32mok[0m [0m[38;5;245m(595µs)[0m
+classifyReply never reaches the LLM for hard-stop content, regardless of llmEnabled ... [0m[32mok[0m [0m[38;5;245m(160µs)[0m
+classifyReply skips the LLM entirely and uses regex directly when llmEnabled is false ... [0m[32mok[0m [0m[38;5;245m(151µs)[0m
+classifyReply succeeds via LLM when the model returns a well-formed, in-enum response ... [0m[32mok[0m [0m[38;5;245m(259µs)[0m
+[0m[38;5;245mrunning 32 tests from ./supabase/tests/gmail-ingestion-integration-test.ts[0m
+Gmail identity, real parsing, opt-out classification, and duplicate receipt handling ... [0m[32mok[0m [0m[38;5;245m(40ms)[0m
+Gmail persistence failure is visible and does not report a healthy checkpoint ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+quoted unsubscribe footers do not override the actual new reply ... [0m[32mok[0m [0m[38;5;245m(754µs)[0m
+out-of-office replies still enter reply controls ... [0m[32mok[0m [0m[38;5;245m(885µs)[0m
+Gmail pagination persists its cursor and completes before marking healthy ... [0m[32mok[0m [0m[38;5;245m(649µs)[0m
+HTML Gmail quotes do not turn a new pricing reply into an opt-out ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+HTML Outlook quoted history keeps its line boundaries for reply extraction ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+a real opt-out below a quoted block is retained ... [0m[32mok[0m [0m[38;5;245m(523µs)[0m
+nested plain reply wins over an earlier HTML alternative ... [0m[32mok[0m [0m[38;5;245m(857µs)[0m
+text attachments are not mistaken for the customer reply ... [0m[32mok[0m [0m[38;5;245m(655µs)[0m
+HTML numeric entities preserve a real opt-out and a non-ASCII name ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+forwarded email attachments do not override the new HTML reply ... [0m[32mok[0m [0m[38;5;245m(457µs)[0m
+nested quote blocks and void tags do not swallow a new reply after the quote ... [0m[32mok[0m [0m[38;5;245m(429µs)[0m
+unverified identity never creates or updates a pretend syncing mailbox ... [0m[32mok[0m [0m[38;5;245m(209µs)[0m
+transient OAuth server errors recover within the same bounded poll ... [0m[32mok[0m [0m[38;5;245m(410µs)[0m
+exhausted OAuth retries record a failure without inventing a mailbox ... [0m[32mok[0m [0m[38;5;245m(480µs)[0m
+invalid refresh authorization is not retried and remains visible ... [0m[32mok[0m [0m[38;5;245m(276µs)[0m
+configured identity mismatch never scans or marks a different mailbox healthy ... [0m[32mok[0m [0m[38;5;245m(889µs)[0m
+verified sync-state persistence failure cannot report a completed poll ... [0m[32mok[0m [0m[38;5;245m(233µs)[0m
+missing OAuth configuration is visible without writing a fictitious mailbox ... [0m[32mok[0m [0m[38;5;245m(556µs)[0m
+a configured mailbox reports missing OAuth configuration on its own row ... [0m[32mok[0m [0m[38;5;245m(219µs)[0m
+Google throttling is not retried immediately ... [0m[32mok[0m [0m[38;5;245m(271µs)[0m
+disabled ingestion leaves provider and mailbox state untouched ... [0m[32mok[0m [0m[38;5;245m(121µs)[0m
+unsigned requests cannot reach the database or provider ... [0m[32mok[0m [0m[38;5;245m(156µs)[0m
+transient Gmail read errors recover with bounded retries: /profile ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+transient Gmail read errors recover with bounded retries: messages? ... [0m[32mok[0m [0m[38;5;245m(314µs)[0m
+transient Gmail read errors recover with bounded retries: format=full ... [0m[32mok[0m [0m[38;5;245m(245µs)[0m
+non-transient Gmail read rejection is not retried: 401 ... [0m[32mok[0m [0m[38;5;245m(361µs)[0m
+non-transient Gmail read rejection is not retried: 403 ... [0m[32mok[0m [0m[38;5;245m(196µs)[0m
+non-transient Gmail read rejection is not retried: 404 ... [0m[32mok[0m [0m[38;5;245m(248µs)[0m
+non-transient Gmail read rejection is not retried: 429 ... [0m[32mok[0m [0m[38;5;245m(454µs)[0m
+exhausted Gmail reads preserve failure and recover on a later poll without duplicates ... [0m[32mok[0m [0m[38;5;245m(675µs)[0m
+[0m[38;5;245mrunning 3 tests from ./supabase/tests/google-ads-error-test.ts[0m
+Ads diagnostics fail safely for malformed and oversized provider bodies ... [0m[32mok[0m [0m[38;5;245m(38ms)[0m
+Ads diagnostics choose a deterministic allowlisted reason without raw metadata ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+Ads account diagnostics and inventory retain the same safe denial without retrying or mutating ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+[0m[38;5;245mrunning 4 tests from ./supabase/tests/google-ads-inventory-test.ts[0m
+Google campaign inventory: success ... [0m[32mok[0m [0m[38;5;245m(24ms)[0m
+Google campaign inventory: wrong_account ... [0m[32mok[0m [0m[38;5;245m(441µs)[0m
+Google campaign inventory: provider_failure ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+Google campaign inventory: missing_setup ... [0m[32mok[0m [0m[38;5;245m(98µs)[0m
+[0m[38;5;245mrunning 9 tests from ./supabase/tests/google-ads-read-test.ts[0m
+Google Ads IDs accept normal display formatting and reject unrelated characters ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+Google Ads read access: missing_ads ... [0m[32mok[0m [0m[38;5;245m(23ms)[0m
+Google Ads read access: scope_missing ... [0m[32mok[0m [0m[38;5;245m(283µs)[0m
+Google Ads read access: scope_unknown ... [0m[32mok[0m [0m[38;5;245m(299µs)[0m
+Google Ads read access: oauth_failure ... [0m[32mok[0m [0m[38;5;245m(481µs)[0m
+Google Ads read access: selected_account ... [0m[32mok[0m [0m[38;5;245m(238µs)[0m
+Google Ads read access: wrong_account ... [0m[32mok[0m [0m[38;5;245m(162µs)[0m
+Google Ads read access: invalid_id ... [0m[32mok[0m [0m[38;5;245m(107µs)[0m
+Google Ads read access: provider_failure ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+[0m[38;5;245mrunning 7 tests from ./supabase/tests/lead-notifications-test.ts[0m
+production classification allows delivery ... [0m[32mok[0m [0m[38;5;245m(543µs)[0m
+absent classification defaults to production delivery ... [0m[32mok[0m [0m[38;5;245m(47µs)[0m
+test_qa classification suppresses delivery ... [0m[32mok[0m [0m[38;5;245m(30µs)[0m
+certification classification suppresses delivery ... [0m[32mok[0m [0m[38;5;245m(29µs)[0m
+unresolved classification fails closed ... [0m[32mok[0m [0m[38;5;245m(75µs)[0m
+caller-supplied provenance flags cannot bypass or force classification ... [0m[32mok[0m [0m[38;5;245m(338µs)[0m
+edge boundary agrees with database classification semantics ... [0m[32mok[0m [0m[38;5;245m(66µs)[0m
+[0m[38;5;245mrunning 16 tests from ./supabase/tests/manual-apollo-enrichment-test.ts[0m
+manual one-contact worker: auth ... [0m[32mok[0m [0m[38;5;245m(25ms)[0m
+manual one-contact worker: bad_id ... [0m[32mok[0m [0m[38;5;245m(478µs)[0m
+manual one-contact worker: no_key ... [0m[32mok[0m [0m[38;5;245m(220µs)[0m
+manual one-contact worker: claim_error ... [0m[32mok[0m [0m[38;5;245m(263µs)[0m
+manual one-contact worker: claim_denied ... [0m[32mok[0m [0m[38;5;245m(135µs)[0m
+manual one-contact worker: success ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+manual one-contact worker: unmatched ... [0m[32mok[0m [0m[38;5;245m(313µs)[0m
+manual one-contact worker: timeout ... [0m[32mok[0m [0m[38;5;245m(505µs)[0m
+manual one-contact worker: http_error ... [0m[32mok[0m [0m[38;5;245m(208µs)[0m
+manual one-contact worker: malformed ... [0m[32mok[0m [0m[38;5;245m(766µs)[0m
+manual one-contact worker: wrong_identity ... [0m[32mok[0m [0m[38;5;245m(242µs)[0m
+manual one-contact worker: extra_person ... [0m[32mok[0m [0m[38;5;245m(140µs)[0m
+manual one-contact worker: receipt_error ... [0m[32mok[0m [0m[38;5;245m(130µs)[0m
+manual one-contact worker: finalize_error ... [0m[32mok[0m [0m[38;5;245m(161µs)[0m
+manual one-contact worker: hold_error ... [0m[32mok[0m [0m[38;5;245m(209µs)[0m
+manual one-contact worker: parallel ... [0m[32mok[0m [0m[38;5;245m(154µs)[0m
+[0m[38;5;245mrunning 12 tests from ./supabase/tests/marketing-coordination-test.ts[0m
+coordinated handoff contract: normal ... [0m[32mok[0m [0m[38;5;245m(24ms)[0m
+coordinated handoff contract: denied ... [0m[32mok[0m [0m[38;5;245m(283µs)[0m
+coordinated handoff contract: unverified ... [0m[32mok[0m [0m[38;5;245m(101µs)[0m
+coordinated handoff contract: identity_lost ... [0m[32mok[0m [0m[38;5;245m(63µs)[0m
+coordinated handoff contract: aborted ... [0m[32mok[0m [0m[38;5;245m(589µs)[0m
+coordinated handoff contract: provider_error ... [0m[32mok[0m [0m[38;5;245m(86µs)[0m
+coordinated handoff contract: commit_error ... [0m[32mok[0m [0m[38;5;245m(230µs)[0m
+coordinated handoff contract: factory_error ... [0m[32mok[0m [0m[38;5;245m(324µs)[0m
+unconfigured coordinated prospecting fails closed before authorization and provider ... [0m[32mok[0m [0m[38;5;245m(600µs)[0m
+receipt body is consumed before closing the connection-bound signal ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+oversized provider body holds rather than consuming unbounded resources ... [0m[32mok[0m [0m[38;5;245m(357µs)[0m
+outreach worker requires an explicitly configured coordinator before claiming drafts ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+[0m[38;5;245mrunning 12 tests from ./supabase/tests/marketing-delivery-test.ts[0m
+marketing delivery: normal ... [0m[32mok[0m [0m[38;5;245m(689µs)[0m
+marketing delivery: claim_error ... [0m[32mok[0m [0m[38;5;245m(40µs)[0m
+marketing delivery: pending ... [0m[32mok[0m [0m[38;5;245m(32µs)[0m
+marketing delivery: uncertain ... [0m[32mok[0m [0m[38;5;245m(28µs)[0m
+marketing delivery: recorded ... [0m[32mok[0m [0m[38;5;245m(72µs)[0m
+marketing delivery: accepted ... [0m[32mok[0m [0m[38;5;245m(63µs)[0m
+marketing delivery: reservation_denied ... [0m[32mok[0m [0m[38;5;245m(57µs)[0m
+marketing delivery: timeout ... [0m[32mok[0m [0m[38;5;245m(44µs)[0m
+marketing delivery: throw ... [0m[32mok[0m [0m[38;5;245m(203µs)[0m
+marketing delivery: receipt_error ... [0m[32mok[0m [0m[38;5;245m(44µs)[0m
+marketing delivery: history_error ... [0m[32mok[0m [0m[38;5;245m(25µs)[0m
+marketing recovery records accepted receipts without sending or reserving ... [0m[32mok[0m [0m[38;5;245m(159µs)[0m
+[0m[38;5;245mrunning 7 tests from ./supabase/tests/marketing-entrypoints-test.ts[0m
+marketing entrypoint passes only the request: discover-apollo-candidates ... [0m[32mok[0m [0m[38;5;245m(8ms)[0m
+marketing entrypoint passes only the request: process-apollo-enrichment ... [0m[32mok[0m [0m[38;5;245m(14ms)[0m
+marketing entrypoint passes only the request: collect-phase3-signals ... [0m[32mok[0m [0m[38;5;245m(625µs)[0m
+marketing entrypoint passes only the request: collect-organic-opportunities ... [0m[32mok[0m [0m[38;5;245m(416µs)[0m
+marketing entrypoint passes only the request: send-approved-outreach ... [0m[32mok[0m [0m[38;5;245m(276µs)[0m
+marketing entrypoint passes only the request: draft-sequence-followups ... [0m[32mok[0m [0m[38;5;245m(220µs)[0m
+marketing entrypoint passes only the request: send-nurture-emails ... [0m[32mok[0m [0m[38;5;245m(245µs)[0m
+[0m[38;5;245mrunning 8 tests from ./supabase/tests/marketing-google-only-sync-test.ts[0m
+Google-only read calls and saves Google once, never calls other adapters or cost ledgers ... [0m[32mok[0m [0m[38;5;245m(55ms)[0m
+existing empty-body and {} schedule keeps all existing adapters and dedicated Search Console skip ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+malformed, misspelled, expanded and oversized selections cannot fall back to all providers ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+auth denial happens before body consumption or client construction ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+Google-only request respects existing disabled reporting gate ... [0m[32mok[0m [0m[38;5;245m(399µs)[0m
+missing or duplicate Google adapters fail closed without database construction ... [0m[32mok[0m [0m[38;5;245m(375µs)[0m
+Google-only provider denial remains failure with one error receipt and no invented metrics ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+fictional Google search to saved receipt preserves positive costs, currency and bounded coverage ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+[0m[38;5;245mrunning 8 tests from ./supabase/tests/marketing-handoff-test.ts[0m
+marketing final handoff: allowed ... [0m[32mok[0m [0m[38;5;245m(11ms)[0m
+marketing final handoff: reply ... [0m[32mok[0m [0m[38;5;245m(14ms)[0m
+marketing final handoff: suppressed ... [0m[32mok[0m [0m[38;5;245m(224µs)[0m
+marketing final handoff: error ... [0m[32mok[0m [0m[38;5;245m(179µs)[0m
+marketing final handoff: missing ... [0m[32mok[0m [0m[38;5;245m(114µs)[0m
+marketing final handoff: malformed ... [0m[32mok[0m [0m[38;5;245m(59µs)[0m
+marketing final handoff: already_authorized ... [0m[32mok[0m [0m[38;5;245m(63µs)[0m
+direct prospecting transport without handoff guard cannot call provider ... [0m[32mok[0m [0m[38;5;245m(221µs)[0m
+[0m[38;5;245mrunning 18 tests from ./supabase/tests/marketing-performance-sync-test.ts[0m
+syncGoogleAnalytics returns null (not connected) when GOOGLE_ANALYTICS_PROPERTY_ID is unset ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+syncGoogleAnalytics returns shaped channel metrics on a well-formed response ... [0m[32mok[0m [0m[38;5;245m(26ms)[0m
+syncGoogleAnalytics throws (never returns fabricated data) on a non-2xx report response ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+syncSearchConsole returns null when GOOGLE_SEARCH_CONSOLE_SITE_URL is unset ... [0m[32mok[0m [0m[38;5;245m(335µs)[0m
+syncSearchConsole returns shaped query metrics on a well-formed response ... [0m[32mok[0m [0m[38;5;245m(994µs)[0m
+syncSearchConsole throws on a non-2xx query response ... [0m[32mok[0m [0m[38;5;245m(869µs)[0m
+syncGoogleAds skips missing customer and reports without a retired developer token ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+syncGoogleAds omits retired developer token, pins version and shapes campaign metrics ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+syncGoogleAds sends login-customer-id only when configured for an MCC-managed account ... [0m[32mok[0m [0m[38;5;245m(427µs)[0m
+syncGoogleAds throws on a non-2xx search response ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+Google Ads reporting normalizes customer and manager display IDs ... [0m[32mok[0m [0m[38;5;245m(343µs)[0m
+Google Ads reporting rejects malformed customer IDs before network access ... [0m[32mok[0m [0m[38;5;245m(530µs)[0m
+syncMetaAds returns null when ad account id or access token is unset ... [0m[32mok[0m [0m[38;5;245m(143µs)[0m
+syncMetaAds returns shaped campaign metrics on a well-formed response, using a plain GET (read-only) ... [0m[32mok[0m [0m[38;5;245m(545µs)[0m
+syncMetaAds throws on a non-2xx insights response ... [0m[32mok[0m [0m[38;5;245m(298µs)[0m
+getGoogleMarketingAccessToken throws when credentials are not fully configured ... [0m[32mok[0m [0m[38;5;245m(410µs)[0m
+getGoogleMarketingAccessToken throws on a failed token exchange ... [0m[32mok[0m [0m[38;5;245m(230µs)[0m
+Google Ads 403 retains only recognized provider reason codes, never raw details ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+[0m[38;5;245mrunning 5 tests from ./supabase/tests/marketing-report-receipts-test.ts[0m
+report sync checks save receipts and isolates provider failures ... [0m[32mok[0m [0m[38;5;245m(51ms)[0m
+unauthorized sync never constructs a database client or calls a provider ... [0m[32mok[0m [0m[38;5;245m(612µs)[0m
+disabled sync never fetches reports and does not overwrite Search Console ... [0m[32mok[0m [0m[38;5;245m(974µs)[0m
+dedicated Search Console snapshot cannot be overwritten by generic sync ... [0m[32mok[0m [0m[38;5;245m(976µs)[0m
+safe Ads denial reason survives the failure receipt without becoming a successful report ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+[0m[38;5;245mrunning 11 tests from ./supabase/tests/meta-advertising-safety-test.ts[0m
+Meta safety worker: within ... [0m[32mok[0m [0m[38;5;245m(34ms)[0m
+Meta safety worker: cap ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+Meta safety worker: currency ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+Meta safety worker: timezone ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+Meta safety worker: owner ... [0m[32mok[0m [0m[38;5;245m(717µs)[0m
+Meta safety worker: multiple ... [0m[32mok[0m [0m[38;5;245m(278µs)[0m
+Meta safety worker: budget ... [0m[32mok[0m [0m[38;5;245m(307µs)[0m
+Meta safety worker: expired ... [0m[32mok[0m [0m[38;5;245m(562µs)[0m
+Meta safety worker: missing_spend ... [0m[32mok[0m [0m[38;5;245m(538µs)[0m
+Meta safety worker: readback ... [0m[32mok[0m [0m[38;5;245m(613µs)[0m
+Meta safety worker: receipt ... [0m[32mok[0m [0m[38;5;245m(538µs)[0m
+[0m[38;5;245mrunning 15 tests from ./supabase/tests/news-provider-test.ts[0m
+news Retry-After respects seconds, dates and safe fallback ... [0m[32mok[0m [0m[38;5;245m(567µs)[0m
+news request: 429 ... [0m[32mok[0m [0m[38;5;245m(10ms)[0m
+news request: persist_error ... [0m[32mok[0m [0m[38;5;245m(15ms)[0m
+news request: reserve_error ... [0m[32mok[0m [0m[38;5;245m(80µs)[0m
+news request: cooldown ... [0m[32mok[0m [0m[38;5;245m(84µs)[0m
+news request: spacing ... [0m[32mok[0m [0m[38;5;245m(320µs)[0m
+news request: articles ... [0m[32mok[0m [0m[38;5;245m(80µs)[0m
+news request: invalid_receipt ... [0m[32mok[0m [0m[38;5;245m(70µs)[0m
+news outage pauses subsequent requests: 408 ... [0m[32mok[0m [0m[38;5;245m(411µs)[0m
+news outage pauses subsequent requests: 500 ... [0m[32mok[0m [0m[38;5;245m(183µs)[0m
+news outage pauses subsequent requests: 502 ... [0m[32mok[0m [0m[38;5;245m(171µs)[0m
+news outage pauses subsequent requests: 503 ... [0m[32mok[0m [0m[38;5;245m(144µs)[0m
+news outage pauses subsequent requests: 504 ... [0m[32mok[0m [0m[38;5;245m(211µs)[0m
+news outage pauses subsequent requests: network ... [0m[32mok[0m [0m[38;5;245m(178µs)[0m
+news outage pauses subsequent requests: timeout ... [0m[32mok[0m [0m[38;5;245m(178µs)[0m
+[0m[38;5;245mrunning 1 test from ./supabase/tests/news-warm-journey-test.ts[0m
+successful news capture maps relevant company/event evidence and deduplicates syndicated stories ... [0m[32mok[0m [0m[38;5;245m(386ms)[0m
+[0m[38;5;245mrunning 8 tests from ./supabase/tests/notify-new-lead-integration-test.ts[0m
+new inquiry sends both notifications once even under concurrent retries ... [0m[32mok[0m [0m[38;5;245m(33ms)[0m
+Game Show inquiry confirmation includes the requested date and headcount ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+CRM failure returns an error and sends nothing ... [0m[32mok[0m [0m[38;5;245m(885µs)[0m
+classification lookup failure fails closed ... [0m[32mok[0m [0m[38;5;245m(195µs)[0m
+newly linked non-production prospect suppresses first inquiry notifications ... [0m[32mok[0m [0m[38;5;245m(225µs)[0m
+held customer confirmation stays held when internal alert retries ... [0m[32mok[0m [0m[38;5;245m(293µs)[0m
+provider failures are recorded and reported as retryable errors ... [0m[32mok[0m [0m[38;5;245m(293µs)[0m
+disabled sending remains pending without consuming attempts ... [0m[32mok[0m [0m[38;5;245m(261µs)[0m
+[0m[38;5;245mrunning 3 tests from ./supabase/tests/nurture-test.ts[0m
+nurture steps remain ordered and do not skip prerequisites ... [0m[32mok[0m [0m[38;5;245m(541µs)[0m
+nurture email uses canonical recommendation data and escapes names ... [0m[32mok[0m [0m[38;5;245m(847µs)[0m
+family nurture uses its own timing, copy, and reservation amount ... [0m[32mok[0m [0m[38;5;245m(327µs)[0m
+[0m[38;5;245mrunning 6 tests from ./supabase/tests/outreach-history-gates-test.ts[0m
+outreach history and send gates: auth ... [0m[32mok[0m [0m[38;5;245m(31ms)[0m
+outreach history and send gates: off ... [0m[32mok[0m [0m[38;5;245m(569µs)[0m
+outreach history and send gates: prospecting_disabled ... [0m[32mok[0m [0m[38;5;245m(139µs)[0m
+outreach history and send gates: master_off ... [0m[32mok[0m [0m[38;5;245m(142µs)[0m
+outreach history and send gates: recovery ... [0m[32mok[0m [0m[38;5;245m(154µs)[0m
+outreach history and send gates: recovery_error ... [0m[32mok[0m [0m[38;5;245m(161µs)[0m
+[0m[38;5;245mrunning 2 tests from ./supabase/tests/outreach-test.ts[0m
+outreach sending window follows Eastern business hours ... [0m[32mok[0m [0m[38;5;245m(925µs)[0m
+emailDomain normalizes valid domains and rejects malformed addresses ... [0m[32mok[0m [0m[38;5;245m(70µs)[0m
+[0m[38;5;245mrunning 31 tests from ./supabase/tests/research-collectors-test.ts[0m
+organic collector: auth ... [0m[32mok[0m [0m[38;5;245m(35ms)[0m
+organic collector: off ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+organic collector: approval_off ... [0m[32mok[0m [0m[38;5;245m(375µs)[0m
+organic collector: source_off ... [0m[32mok[0m [0m[38;5;245m(216µs)[0m
+organic collector: source_missing ... [0m[32mok[0m [0m[38;5;245m(217µs)[0m
+organic collector: fresh ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
+organic collector: draft_error ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+organic collector: unconfirmed_draft ... [0m[32mok[0m [0m[38;5;245m(748µs)[0m
+organic collector: recover_duplicate ... [0m[32mok[0m [0m[38;5;245m(516µs)[0m
+organic collector: recovery_error ... [0m[32mok[0m [0m[38;5;245m(460µs)[0m
+organic collector: zero_cap ... [0m[32mok[0m [0m[38;5;245m(188µs)[0m
+organic collector: count_error ... [0m[32mok[0m [0m[38;5;245m(174µs)[0m
+organic collector: oauth_429 ... [0m[32mok[0m [0m[38;5;245m(542µs)[0m
+organic collector: search_429 ... [0m[32mok[0m [0m[38;5;245m(847µs)[0m
+organic collector: run_receipt_error ... [0m[32mok[0m [0m[38;5;245m(934µs)[0m
+news collector: auth ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
+news collector: off ... [0m[32mok[0m [0m[38;5;245m(671µs)[0m
+news collector: source_off ... [0m[32mok[0m [0m[38;5;245m(217µs)[0m
+news collector: source_missing ... [0m[32mok[0m [0m[38;5;245m(172µs)[0m
+news collector: article ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+news collector: 429 ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+news collector: provider_error ... [0m[32mok[0m [0m[38;5;245m(364µs)[0m
+news collector: network_error ... [0m[32mok[0m [0m[38;5;245m(348µs)[0m
+news collector: pause_save_error ... [0m[32mok[0m [0m[38;5;245m(599µs)[0m
+news collector: held_cooldown ... [0m[32mok[0m [0m[38;5;245m(211µs)[0m
+news collector: invalid_payload ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+news collector: run_receipt_error ... [0m[32mok[0m [0m[38;5;245m(835µs)[0m
+news collector: company_receipt_error ... [0m[32mok[0m [0m[38;5;245m(262µs)[0m
+news collector: company_receipt_missing ... [0m[32mok[0m [0m[38;5;245m(230µs)[0m
+news collector: substring_company ... [0m[32mok[0m [0m[38;5;245m(176µs)[0m
+news collector: nonword_company ... [0m[32mok[0m [0m[38;5;245m(364µs)[0m
+[0m[38;5;245mrunning 11 tests from ./supabase/tests/runtime-test.ts[0m
+authorizeWebhook rejects unsupported methods before reading secrets ... [0m[32mok[0m [0m[38;5;245m(24ms)[0m
+authorizeWebhook rejects missing and incorrect credentials ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+authorizeWebhook accepts the configured credential ... [0m[32mok[0m [0m[38;5;245m(497µs)[0m
+runtime error helpers preserve safe error information ... [0m[32mok[0m [0m[38;5;245m(410µs)[0m
+new named Supabase secret keys take precedence over the legacy key ... [0m[32mok[0m [0m[38;5;245m(580µs)[0m
+service authorization accepts a modern key on apikey ... [0m[32mok[0m [0m[38;5;245m(721µs)[0m
+named website authority works without admitting the retired legacy key ... [0m[32mok[0m [0m[38;5;245m(684µs)[0m
+service authorization accepts each modern key using either supported header ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
+service authorization fails closed for malformed modern key configuration ... [0m[32mok[0m [0m[38;5;245m(543µs)[0m
+service authorization supports a legacy-only installation ... [0m[32mok[0m [0m[38;5;245m(234µs)[0m
+service authorization never admits empty or non-string key values ... [0m[32mok[0m [0m[38;5;245m(381µs)[0m
+[0m[38;5;245mrunning 10 tests from ./supabase/tests/send-nurture-emails-integration-test.ts[0m
+send-nurture-emails handles an authenticated due lead end to end ... [0m[32mok[0m [0m[38;5;245m(33ms)[0m
+send-nurture-emails routes a family lead into the private-event sequence ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+nurture handler fails closed: nurture_disabled ... [0m[32mok[0m [0m[38;5;245m(501µs)[0m
+nurture handler fails closed: replied ... [0m[32mok[0m [0m[38;5;245m(250µs)[0m
+nurture handler fails closed: suppressed ... [0m[32mok[0m [0m[38;5;245m(178µs)[0m
+nurture handler fails closed: stop_error ... [0m[32mok[0m [0m[38;5;245m(500µs)[0m
+nurture handler fails closed: paid_error ... [0m[32mok[0m [0m[38;5;245m(149µs)[0m
+nurture handler fails closed: delivery_history_error ... [0m[32mok[0m [0m[38;5;245m(115µs)[0m
+nurture handler fails closed: receipt_error ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+nurture handler fails closed: finalize_error ... [0m[32mok[0m [0m[38;5;245m(288µs)[0m
+[0m[38;5;245mrunning 11 tests from ./supabase/tests/voice-brief-test.ts[0m
+reportDate returns a YYYY-MM-DD string ... [0m[32mok[0m [0m[38;5;245m(857µs)[0m
+Eddie voice direction is expressive without changing the spoken report ... [0m[32mok[0m [0m[38;5;245m(261µs)[0m
+Eddie voice direction treats blockers seriously ... [0m[32mok[0m [0m[38;5;245m(250µs)[0m
+generateSummary returns the model's text on a well-formed response ... [0m[32mok[0m [0m[38;5;245m(24ms)[0m
+generateSummary throws (never silently returns empty) on a non-2xx response ... [0m[32mok[0m [0m[38;5;245m(986µs)[0m
+generateSummary throws on a request timeout / network failure ... [0m[32mok[0m [0m[38;5;245m(999µs)[0m
+generateSummary throws when the response has no text content block ... [0m[32mok[0m [0m[38;5;245m(409µs)[0m
+generateSummary throws when the response body is not valid JSON ... [0m[32mok[0m [0m[38;5;245m(494µs)[0m
+generateSummary tells the model plainly when no marketing platforms are connected ... [0m[32mok[0m [0m[38;5;245m(515µs)[0m
+generateSummary includes marketing snapshots in the prompt when present ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+generateSummary includes review-only morning social results ... [0m[32mok[0m [0m[38;5;245m(619µs)[0m
+[0m[38;5;245mrunning 14 tests from ./supabase/tests/website-provider-access-test.ts[0m
+Meta configured spend read is bounded and does not expose account or token ... [0m[32mok[0m [0m[38;5;245m(41ms)[0m
+Website provider access: auth ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+Website provider access: stripe ... [0m[32mok[0m [0m[38;5;245m(264µs)[0m
+Website provider access: apollo ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+Website provider access: reddit ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+Website provider access: missing ... [0m[32mok[0m [0m[38;5;245m(842µs)[0m
+Website provider access: gmail ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+Website provider access: ai ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+Website provider access: failure ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
+Website provider access: save_error ... [0m[32mok[0m [0m[38;5;245m(923µs)[0m
+Meta probe uses the Website adapter version without a new configuration requirement ... [0m[32mok[0m [0m[38;5;245m(835µs)[0m
+provider probe diagnoses restricted voice keys and permits only Meta read access ... [0m[32mok[0m [0m[38;5;245m(566µs)[0m
+explicit Meta inventory route stays authenticated, bounded and read-only ... [0m[32mok[0m [0m[38;5;245m(740µs)[0m
+news diagnostic reports temporary outage separately from rate limiting ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+
+[0m[32mok[0m | 369 passed | 0 failed [0m[38;5;245m(6s)[0m
