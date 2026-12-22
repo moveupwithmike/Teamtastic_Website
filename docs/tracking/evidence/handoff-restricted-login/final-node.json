@@ -1,0 +1,108 @@
+{
+  "status": "failed",
+  "checks": [
+    {
+      "name": "real driver connects only to the verified owned database",
+      "status": "failed",
+      "error": "QUEUE_TIMEOUT: Waited more than 5 seconds for a connection"
+    }
+  ],
+  "provider_calls": 0,
+  "fixtures": "fictional only",
+  "started": "2026-12-22T02:33:09.305Z",
+  "source_hashes": {
+    "verify.mjs": "1394090c76433fcfee1090684ab427a3c7f2231e5755351af8024a478769038b",
+    "adapter.mjs": "f0b22c691af4a025b4cd71720b967294430ed7e0c11706d87a2da72efa7550b2",
+    "permissions.sql": "3f3ce5382232892def75754bd7258eea683afee46ef325dc199d55b81e7d403c",
+    "../handoff-adapter-prototype/owned-driver.mjs": "fe76b713782fe87382b1c628117418ccf95386354fdc3af928cb436d13d74450",
+    "../handoff-adapter-prototype/startup-diagnostics.mjs": "9459ab38c6a4ac68b2d17cac3888fd81042403bc40e2dbccbd3fa20e123395fd",
+    "../handoff-adapter-prototype/schema-replay.sql": "19ffc0aed52f5ec713f09d258fcbe82c9946d6804f8eae488ffd8842f3d38af2",
+    "../handoff-adapter-prototype/package-lock.json": "486c9c4a0f2747992353cd443209d16baca6c21776b1731233920d4462059953"
+  },
+  "startup_steps": [
+    {
+      "phase": "open_owned_cluster",
+      "status": "passed",
+      "started": "2026-12-22T02:33:09.319Z",
+      "elapsed_ms": 24106
+    },
+    {
+      "phase": "create_owned_database",
+      "status": "passed",
+      "started": "2026-12-22T02:33:33.442Z",
+      "elapsed_ms": 1349
+    },
+    {
+      "phase": "construct_owned_driver_and_verify_identity",
+      "status": "passed",
+      "started": "2026-12-22T02:33:34.795Z",
+      "elapsed_ms": 998
+    }
+  ],
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797906789400_429440",
+      "port": 25919,
+      "cluster_name": "eddy-p2c-infra-1797906789400_429440",
+      "token": "0f094bcd-3e00-4e07-a413-1596af41ad9d",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:33:09.401Z",
+        "milliseconds": 748
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:33:10.149Z",
+        "milliseconds": 18617
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:33:28.766Z",
+        "milliseconds": 1113
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:33:29.880Z",
+        "milliseconds": 673
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:33:30.553Z",
+        "milliseconds": 349
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:33:30.902Z",
+        "milliseconds": 2523
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797906789400_429440",
+      "directory": "/tmp/eddy-p2c-infra-1797906789400_429440/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "failure": "QUEUE_TIMEOUT: Waited more than 5 seconds for a connection",
+  "database_error": {
+    "code": "QUEUE_TIMEOUT"
+  },
+  "failure_stack": "Error: QUEUE_TIMEOUT: Waited more than 5 seconds for a connection\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at listOnTimeout (node:internal/timers:644:9)\n    at process.processTimers (node:internal/timers:618:7)\n    at async file:///private/tmp/eddy-stop-before-send/devtools/handoff-restricted-login/verify.mjs:38:17\n    at async check (file:///private/tmp/eddy-stop-before-send/devtools/handoff-restricted-login/verify.mjs:30:53)\n    at async file:///private/tmp/eddy-stop-before-send/devtools/handoff-restricted-login/verify.mjs:37:3",
+  "cleanup": true,
+  "finished": "2026-12-22T02:33:50.769Z"
+}

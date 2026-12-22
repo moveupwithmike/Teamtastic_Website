@@ -13501,5 +13501,43 @@
     "seven_deferrals": "OPEN",
     "evidence": "docs/tracking/evidence/handoff-setup-investigation/REPORT.md",
     "permission_design": "docs/tracking/evidence/handoff-setup-investigation/RESTRICTED_LOGIN_DESIGN.md"
+  },
+  "handoff_restricted_login_local": {
+    "recommendation": "BLOCKED for local acceptance; NO-GO for hosted changes/activation",
+    "implementation": "local-only private role/broker/RLS/adapter package; original invoker functions unchanged",
+    "private_binding_state": "new private attempt/backend/xid8 proof table, no message/recipient/token fields",
+    "last_substantial_run": {
+      "passed": 44,
+      "failed": 1,
+      "failure": "wrong-principal fixture grant denied to installer after ownership transfer; harness correction pending verification",
+      "evidence": "docs/tracking/evidence/handoff-restricted-login/security-replay.json"
+    },
+    "final_current_run": {
+      "passed": 0,
+      "failed": 1,
+      "failure": "QUEUE_TIMEOUT before permission installation; database replays stopped",
+      "evidence": "docs/tracking/evidence/handoff-restricted-login/final-node.json"
+    },
+    "core_sql_adapter_hashes": "same as 44-pass partial run; verifier strengthened afterward, not a complete PASS",
+    "lint": "PASS",
+    "affected_deno_check": "PASS; not runtime/full Website verification",
+    "deno_runtime": "BLOCKED/not run",
+    "remaining": [
+      "stronger exact ACL/membership checks",
+      "wrong-principal/JWT body denial",
+      "temporary shadow objects",
+      "explicit RLS-denial/no-fallback",
+      "private broker anon/authenticated denials",
+      "final catalog/control restoration",
+      "complete current Node/Deno replays"
+    ],
+    "cleanup": "all five owned fixture roots absent; every run cleanup true",
+    "existing_setup_and_queue_incidents": "OPEN; daemon response does not prove timeout cause",
+    "next": "bounded connection-lifecycle diagnostic before more database replays; do not raise timeouts or bypass ownership checks",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "hosted_access": "none",
+    "evidence": "docs/tracking/evidence/handoff-restricted-login/REPORT.md",
+    "requirements": "docs/tracking/evidence/handoff-restricted-login/REQUIREMENTS.json"
   }
 }

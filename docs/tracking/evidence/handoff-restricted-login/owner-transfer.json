@@ -1,0 +1,117 @@
+{
+  "status": "failed",
+  "checks": [
+    {
+      "name": "real driver connects only to the verified owned database",
+      "status": "passed"
+    },
+    {
+      "name": "captured tables, constraints, generated columns, views and existing triggers install locally",
+      "status": "passed"
+    },
+    {
+      "name": "new role/broker package installs atomically only in owned fictional database",
+      "status": "failed",
+      "error": "ADMIN option cannot be granted back to your own grantor"
+    }
+  ],
+  "provider_calls": 0,
+  "fixtures": "fictional only",
+  "started": "2026-12-22T02:28:14.187Z",
+  "source_hashes": {
+    "verify.mjs": "2fec8af57de825d7fa6329662516e79b0729bafe07fc322f8f11411a2e8478f3",
+    "adapter.mjs": "f0b22c691af4a025b4cd71720b967294430ed7e0c11706d87a2da72efa7550b2",
+    "permissions.sql": "5205aafd3ed0e9955c96939d057329dca6a2b39ff3b1c574bc3641d3f20558c2",
+    "../handoff-adapter-prototype/owned-driver.mjs": "fe76b713782fe87382b1c628117418ccf95386354fdc3af928cb436d13d74450",
+    "../handoff-adapter-prototype/startup-diagnostics.mjs": "9459ab38c6a4ac68b2d17cac3888fd81042403bc40e2dbccbd3fa20e123395fd",
+    "../handoff-adapter-prototype/schema-replay.sql": "19ffc0aed52f5ec713f09d258fcbe82c9946d6804f8eae488ffd8842f3d38af2",
+    "../handoff-adapter-prototype/package-lock.json": "486c9c4a0f2747992353cd443209d16baca6c21776b1731233920d4462059953"
+  },
+  "startup_steps": [
+    {
+      "phase": "open_owned_cluster",
+      "status": "passed",
+      "started": "2026-12-22T02:28:14.201Z",
+      "elapsed_ms": 5161
+    },
+    {
+      "phase": "create_owned_database",
+      "status": "passed",
+      "started": "2026-12-22T02:28:19.367Z",
+      "elapsed_ms": 271
+    },
+    {
+      "phase": "construct_owned_driver_and_verify_identity",
+      "status": "passed",
+      "started": "2026-12-22T02:28:19.639Z",
+      "elapsed_ms": 496
+    }
+  ],
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797906494288_a663ea",
+      "port": 25099,
+      "cluster_name": "eddy-p2c-infra-1797906494288_a663ea",
+      "token": "9febd5e9-95c6-46a8-9828-cbf9b8beabed",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:28:14.289Z",
+        "milliseconds": 203
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:28:14.492Z",
+        "milliseconds": 3670
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:28:18.162Z",
+        "milliseconds": 449
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:28:18.611Z",
+        "milliseconds": 244
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:28:18.855Z",
+        "milliseconds": 191
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:28:19.047Z",
+        "milliseconds": 319
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797906494288_a663ea",
+      "directory": "/tmp/eddy-p2c-infra-1797906494288_a663ea/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "schema_sha256": "19ffc0aed52f5ec713f09d258fcbe82c9946d6804f8eae488ffd8842f3d38af2",
+  "failure": "ADMIN option cannot be granted back to your own grantor",
+  "database_error": {
+    "code": "0LP01"
+  },
+  "failure_stack": "PostgresError: ADMIN option cannot be granted back to your own grantor\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/tmp/eddy-stop-before-send/devtools/handoff-restricted-login/verify.mjs:68:5\n    at async check (file:///private/tmp/eddy-stop-before-send/devtools/handoff-restricted-login/verify.mjs:30:53)\n    at async file:///private/tmp/eddy-stop-before-send/devtools/handoff-restricted-login/verify.mjs:67:3",
+  "cleanup": true,
+  "finished": "2026-12-22T02:28:24.113Z"
+}

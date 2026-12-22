@@ -1,3 +1,9 @@
+## Restricted-login local implementation — acceptance BLOCKED
+
+The private broker/role/RLS adapter is implemented locally. A partial run passed 44 checks, including fake delivery, stop races and denied table/escalation access; remaining security cases and final strengthened assertions are incomplete. The final run hit the recurring five-second connection timeout before permission installation, so database reruns stopped. Lint/affected source checks pass; all five disposable roots are absent. [Evidence and precise remaining checks](evidence/handoff-restricted-login/REPORT.md). No hosted changes/push/merge/deploy/activation; guard/restrictions unchanged. Five findings and seven deferrals OPEN. Next: bounded local connection-lifecycle diagnosis before another replay.
+
+---
+
 ## Setup investigation and restricted-login design — review checkpoint
 
 **Diagnostic fix PASS; overall readiness remains BLOCKED.** Ten controlled diagnostic checks and a fresh instrumented 32-scenario replay passed; all four fictional fixture roots are absent. The original pre-scenario failure remains unexplained. A new runtime queue timeout is separately retained OPEN: its later passing replay does not establish a cause. Restricted-login broker/RLS design is prepared for review only; nothing implemented or hosted. [Findings and evidence](evidence/handoff-setup-investigation/REPORT.md) · [Permission design](evidence/handoff-setup-investigation/RESTRICTED_LOGIN_DESIGN.md). Guard and all restrictions unchanged; no push/merge/deploy. Five findings and seven deferrals OPEN.
