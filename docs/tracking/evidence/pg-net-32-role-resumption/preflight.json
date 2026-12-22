@@ -1,0 +1,73 @@
+[
+  {
+    "command": [
+      "sysctl",
+      "vm.swapusage"
+    ],
+    "exit": 0,
+    "stdout": "vm.swapusage: total = 13312.00M  used = 12526.75M  free = 785.25M  (encrypted)\n",
+    "stderr": "",
+    "seconds": 0.006
+  },
+  {
+    "command": [
+      "docker",
+      "context",
+      "inspect",
+      "desktop-linux",
+      "--format",
+      "{{json .Endpoints.docker.Host}}"
+    ],
+    "exit": 0,
+    "stdout": "\"unix:///Users/moveupwithmike/.docker/run/docker.sock\"\n",
+    "stderr": "",
+    "seconds": 0.033
+  },
+  {
+    "command": [
+      "docker",
+      "--context",
+      "desktop-linux",
+      "info",
+      "--format",
+      "{{json .ServerVersion}} {{json .NCPU}} {{json .MemTotal}}"
+    ],
+    "exit": 0,
+    "stdout": "\"29.7.2\" 8 8319770624\n",
+    "stderr": "",
+    "seconds": 1.742
+  },
+  {
+    "command": [
+      "docker",
+      "--context",
+      "desktop-linux",
+      "stats",
+      "--no-stream",
+      "--format",
+      "{{.Name}} {{.CPUPerc}} {{.MemUsage}}"
+    ],
+    "exit": 0,
+    "stdout": "tt-streak-realtime-e4d9fc7f47a99091 8.99% 236MiB / 7.748GiB\ntt-streak-auth-e4d9fc7f47a99091 0.00% 13.01MiB / 7.748GiB\ntt-streak-api-e4d9fc7f47a99091 6.28% 37.31MiB / 7.748GiB\ntt-streak-verify-e4d9fc7f47a99091 16.33% 240.8MiB / 7.748GiB\nsupabase_storage_teamtastic-traffic-961-68a9ac88 7.17% 106.5MiB / 7.748GiB\nsupabase_rest_teamtastic-traffic-961-68a9ac88 0.56% 66.32MiB / 7.748GiB\nsupabase_realtime_teamtastic-traffic-961-68a9ac88 14.24% 242.5MiB / 7.748GiB\nsupabase_inbucket_teamtastic-traffic-961-68a9ac88 0.00% 13.29MiB / 7.748GiB\nsupabase_auth_teamtastic-traffic-961-68a9ac88 0.00% 17.9MiB / 7.748GiB\nsupabase_kong_teamtastic-traffic-961-68a9ac88 0.02% 85.39MiB / 7.748GiB\nsupabase_db_teamtastic-traffic-961-68a9ac88 4.68% 88.37MiB / 7.748GiB\nsupabase_storage_teamtastic-r1-qa-p5z9cjbi 0.11% 157.2MiB / 7.748GiB\nsupabase_rest_teamtastic-r1-qa-p5z9cjbi 0.12% 136.9MiB / 7.748GiB\nsupabase_realtime_teamtastic-r1-qa-p5z9cjbi 2.06% 250.7MiB / 7.748GiB\nsupabase_inbucket_teamtastic-r1-qa-p5z9cjbi 0.00% 14MiB / 7.748GiB\nsupabase_auth_teamtastic-r1-qa-p5z9cjbi 0.00% 15.07MiB / 7.748GiB\nsupabase_kong_teamtastic-r1-qa-p5z9cjbi 0.03% 78.73MiB / 7.748GiB\nsupabase_db_teamtastic-r1-qa-p5z9cjbi 12.26% 136.6MiB / 7.748GiB\nsupabase_db_Teamtastic_Game_App 11.88% 976.8MiB / 7.748GiB\nsupabase_storage_teamtastic-traffic-961-fe2d1db7 5.63% 85.95MiB / 7.748GiB\nsupabase_rest_teamtastic-traffic-961-fe2d1db7 0.69% 67.59MiB / 7.748GiB\nsupabase_realtime_teamtastic-traffic-961-fe2d1db7 2.93% 248.2MiB / 7.748GiB\nsupabase_inbucket_teamtastic-traffic-961-fe2d1db7 0.00% 36.07MiB / 7.748GiB\nsupabase_auth_teamtastic-traffic-961-fe2d1db7 0.08% 20.1MiB / 7.748GiB\nsupabase_kong_teamtastic-traffic-961-fe2d1db7 0.02% 82.97MiB / 7.748GiB\nsupabase_db_teamtastic-traffic-961-fe2d1db7 8.07% 75.41MiB / 7.748GiB\nsupabase_storage_Teamtastic_Game_App 0.06% 120.5MiB / 7.748GiB\nsupabase_rest_Teamtastic_Game_App 0.31% 75.12MiB / 7.748GiB\nsupabase_realtime_Teamtastic_Game_App 1.94% 230.7MiB / 7.748GiB\nsupabase_inbucket_Teamtastic_Game_App 0.00% 16.42MiB / 7.748GiB\nsupabase_auth_Teamtastic_Game_App 0.06% 14.18MiB / 7.748GiB\nsupabase_kong_Teamtastic_Game_App 0.03% 87.47MiB / 7.748GiB\nsupabase_vector_Teamtastic_Game_App 13.33% 145.4MiB / 7.748GiB\nsupabase_analytics_Teamtastic_Game_App 17.81% 507.7MiB / 7.748GiB\n",
+    "stderr": "",
+    "seconds": 3.073
+  },
+  {
+    "command": [
+      "docker",
+      "--context",
+      "desktop-linux",
+      "exec",
+      "-u",
+      "postgres",
+      "supabase_db_teamtastic-r1-qa-p5z9cjbi",
+      "sh",
+      "-c",
+      "df -h /tmp; ps -eo comm= | sort | uniq -c"
+    ],
+    "exit": 0,
+    "stdout": "Filesystem      Size  Used Avail Use% Mounted on\noverlay         453G   58G  372G  14% /\n     18 .postgres-wrapp\n      1 ps\n      1 sh\n      1 sort\n      1 uniq\n",
+    "stderr": "",
+    "seconds": 0.215
+  }
+]

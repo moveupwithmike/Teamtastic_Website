@@ -1,0 +1,21 @@
+{
+  "devtools/pg-net-permission-review/verify-compatibility.mjs": "2d1ae32d0aba51b120998cb4fc21638bd66eb4604a95e0bda85e522ca8fd4ec0",
+  "docs/tracking/EDDY_MODULE_ASSESSMENT.json": "13049dcd0b88b2a021c713fda82c354762a82a12dfe881a1c8a0e6564876a66c",
+  "docs/tracking/EDDY_MODULE_ASSESSMENT.md": "8a7b9a230245d36d7cc67ca4791bd8e5f4803103e7cda9ee1e31953548aaeda9",
+  "docs/tracking/evidence/handoff-coordination/pg-net-32-role-resume-1.log": "7de156c87d58b6ef39fc78a48c1c90df14603410df4dc219b360624fbce66881",
+  "docs/tracking/evidence/handoff-coordination/pg-net-32-role-resume-1.stage.json": "162dee46e5755bae2dedc5803223f4f5c8acaacb59a00f47d1a7e2c790b0ede5",
+  "docs/tracking/evidence/handoff-coordination/pg-net-32-role-resume-2.log": "78f0431d9ef2bbd26ffa1f2947f2b5e8560892aff68bd8a487cc143bb9330233",
+  "docs/tracking/evidence/handoff-coordination/pg-net-32-role-resume-2.stage.json": "dacbcf4460562de6fb1c40e23455875f8ce6ad8c888a93a5453a545f8a1bbd38",
+  "docs/tracking/evidence/handoff-coordination/pg-net-32-role-resume-3.log": "3185361735c0da2442742d5941570b48b9ab2ea37345cc4cf22ad4c4b2f5f40f",
+  "docs/tracking/evidence/handoff-coordination/pg-net-32-role-resume-3.stage.json": "7c13a9fe4843f2cc7d37be016a03352dfd93c3c878b71c1426ca477d75d0717a",
+  "docs/tracking/evidence/pg-net-32-role-resumption/INTEGRITY.json": "1c19372982a6ec5de564f8176b3e8129f0fc20053de34b9fae308440e78fae1c",
+  "docs/tracking/evidence/pg-net-32-role-resumption/REPORT.md": "54ec90e83d8a1e4700e250afe9884b956c7fa6e59af6316e1aa18db63c86a309",
+  "docs/tracking/evidence/pg-net-32-role-resumption/cleanup-verification.json": "4838b4369816798dfd911c285a48bdcb8217370bf5e0ce5570a67906e05b2736",
+  "docs/tracking/evidence/pg-net-32-role-resumption/final-source.mjs.snapshot": "2d1ae32d0aba51b120998cb4fc21638bd66eb4604a95e0bda85e522ca8fd4ec0",
+  "docs/tracking/evidence/pg-net-32-role-resumption/preflight.json": "3be69e856cea770210cc84f2485b82f62f26c7bf91976bb5469dc7ab476cb9eb",
+  "docs/tracking/evidence/pg-net-32-role-resumption/run-1-source.mjs.snapshot": "5f3d78da8da762e24996087aafe2a46711f751bfaed940a0524bf182ffeb0b04",
+  "docs/tracking/evidence/pg-net-32-role-resumption/run-1.json": "d0069570a875ce02b1c7c848c03b505c9bf68d907eade2b01f24b1bbf43d4e51",
+  "docs/tracking/evidence/pg-net-32-role-resumption/run-2-source.mjs.snapshot": "c641dee7f95496e05d13424ba3c0251f64d1cd8b655b0a9d3d939d133f8a330e",
+  "docs/tracking/evidence/pg-net-32-role-resumption/run-2.json": "d85209ec2988ea4d900781c93c60ffc53e06ec5ce33f737225eef8e29e86f3df",
+  "docs/tracking/evidence/pg-net-32-role-resumption/run-3.json": "1f00b607adc9918844803a6f0a93e0b3e52667c598fa9993f418383c7701ebef"
+}

@@ -1,3 +1,11 @@
+## Isolated 32-role permission compatibility — local PASS, hosted NO-GO
+
+Docker is responsive again; all three private test clusters started and cleaned up with unchanged deadlines. The final run passed **18 check groups**, covering all **32 roles × 16 objects**, **2,112 unchanged effective/grant-option checks**, membership/SET reachability, future-role denials, drift refusal and atomic/differential rollback. Two demonstrated test-harness mismatches were corrected: explicit versus implicit dummy function ACLs, and ACL-array ordering versus identical grant entries. Both failed runs and raw snapshots are retained. All three owned fixture roots are independently absent. [Full evidence, resources and limits](evidence/pg-net-32-role-resumption/REPORT.md).
+
+This is an inert local permission model, not real pg_net/platform compatibility or hosted approval. Supabase managed-owner/lifecycle guidance and post-transition broker/package review remain outstanding. No Docker restart, other project shutdown, hosted change, provider call, push, merge or deployment; enrichment/customer sending off, Vercel guard/crons unchanged. All five production findings and seven deferrals OPEN.
+
+---
+
 ## Isolated 32-role permission compatibility — BLOCKED by local setup
 
 The authorized local rehearsal was attempted once. Private PostgreSQL initialization timed out before any permission assertion ran: **0 permission checks completed; no compatibility PASS claimed**. Memory/swap pressure was observed; the exact timeout cause is unproven. Testing stopped without a database rerun or timeout increase. A cleanup-only process-filter defect was fixed and tested offline; the exact ownership-verified disposable root is now absent. Node syntax and targeted lint pass. [Failure, cleanup, test scope and next steps](evidence/pg-net-32-role-compatibility/REPORT.md).

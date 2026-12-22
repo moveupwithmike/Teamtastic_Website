@@ -1,0 +1,16 @@
+PASS 32 captured role profiles and 22 membership flags represented
+PASS Injected failure after grants and PUBLIC revokes rolls back all changes
+PASS Fail-closed preflight: role roster drift
+PASS Fail-closed preflight: added overload drift
+PASS Fail-closed preflight: ACL drift
+PASS Fail-closed preflight: routine body drift
+PASS Fail-closed preflight: membership drift
+PASS Fail-closed preflight: role attribute drift
+PASS 32 × 16 object compatibility; all effective rights and grant options unchanged
+PASS All role attributes, 22 membership entries, 1024 MEMBER/USAGE/SET reachability triples, owners, inert bodies and RLS unchanged
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+20 !== 32
+
+    at file:///private/tmp/eddy-stop-before-send/devtools/pg-net-permission-review/verify-compatibility.mjs:99:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)

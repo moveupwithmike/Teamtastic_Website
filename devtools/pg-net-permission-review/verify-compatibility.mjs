@@ -38,7 +38,7 @@ const matrixSql=roles=>`SELECT jsonb_agg(x order by x->>0,x->>1,x->>2,x->>3) FRO
  return `SELECT jsonb_build_array(${ql(r)},${ql(o.name)},${ql(p)},${grant},${fn}(${ql(r)},${ql(o.name)},${ql(p+(grant?' WITH GRANT OPTION':''))})) AS x`;
 })))).join(' UNION ALL ')}) q`;
 const reachSql=`SELECT jsonb_agg(jsonb_build_array(a,b,pg_has_role(a,b,'MEMBER'),pg_has_role(a,b,'USAGE'),pg_has_role(a,b,'SET')) order by a,b) FROM unnest(ARRAY[${roleList.map(ql)}]::text[]) a CROSS JOIN unnest(ARRAY[${roleList.map(ql)}]::text[]) b`;
-const aclSql=`SELECT jsonb_agg(x order by x->>0,x->>1,x->>2,x->>3) FROM (
+const aclSql=`SELECT jsonb_agg(x order by x) FROM (
  SELECT jsonb_build_array('schema','net',a.grantor::regrole::text,case when a.grantee=0 then 'PUBLIC' else a.grantee::regrole::text end,a.privilege_type,a.is_grantable) x FROM pg_namespace n CROSS JOIN LATERAL aclexplode(n.nspacl) a WHERE n.nspname='net'
  UNION ALL SELECT jsonb_build_array('function',p.oid::regprocedure::text,a.grantor::regrole::text,case when a.grantee=0 then 'PUBLIC' else a.grantee::regrole::text end,a.privilege_type,a.is_grantable) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace CROSS JOIN LATERAL aclexplode(p.proacl) a WHERE n.nspname='net'
  UNION ALL SELECT jsonb_build_array(case when c.relkind='S' then 'sequence' else 'table' end,'net.'||c.relname,a.grantor::regrole::text,case when a.grantee=0 then 'PUBLIC' else a.grantee::regrole::text end,a.privilege_type,a.is_grantable) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace CROSS JOIN LATERAL aclexplode(c.relacl) a WHERE n.nspname='net') q`;
@@ -54,7 +54,7 @@ try{
  for(const m of baseline.memberships.filter(m=>!m.member.startsWith('pg_')))setup.push(`GRANT ${qi(mapped(m.role))} TO ${qi(mapped(m.member))} WITH ADMIN ${m.admin}, INHERIT ${m.inherit}, SET ${m.set};`);
  setup.push('RESET ROLE;',`ALTER DATABASE ${qi(owned.database)} OWNER TO ${qi(mapped('postgres'))};`,`SET ROLE ${qi(owner)};CREATE SCHEMA net;GRANT USAGE ON SCHEMA net TO PUBLIC;`);
  for(const r of ['supabase_functions_admin','postgres','anon','authenticated','service_role'])setup.push(`GRANT USAGE ON SCHEMA net TO ${qi(mapped(r))};`);
- for(const o of objects.filter(o=>o.kind==='function'))setup.push(`CREATE FUNCTION ${o.name} RETURNS bigint LANGUAGE sql SECURITY INVOKER AS 'SELECT 0::bigint';`);
+ for(const o of objects.filter(o=>o.kind==='function'))setup.push(`CREATE FUNCTION ${o.name} RETURNS bigint LANGUAGE sql SECURITY INVOKER AS 'SELECT 0::bigint';GRANT EXECUTE ON FUNCTION ${o.name} TO PUBLIC;`);
  for(const o of objects.filter(o=>o.kind==='table'))setup.push(`CREATE TABLE ${o.name}(id bigint);GRANT ${o.preserve_public_privileges.join(',')} ON TABLE ${o.name} TO PUBLIC;`);
  setup.push('CREATE SEQUENCE net.http_request_queue_id_seq;GRANT SELECT,USAGE,UPDATE ON SEQUENCE net.http_request_queue_id_seq TO PUBLIC;RESET ROLE;');
  await sql(setup.join('\n'));
@@ -68,6 +68,7 @@ try{
  const before=await json(catalog),beforeMatrix=await json(matrixSql(roleList)),beforeReach=await json(reachSql),beforeAcl=await json(aclSql);
  assert.equal(before.functions.length,12);assert.equal(before.relations.length,3);assert.equal(before.schemas.length,1);
  assert.equal(beforeMatrix.length,2112);
+ assert.equal(beforeAcl.filter(r=>r[3]==='PUBLIC').length,32,'Fixture must model all 32 explicit captured PUBLIC ACL entries');
  for(const row of beforeMatrix.filter(r=>!r[3]&&r[2]!=='CREATE'))assert.equal(row[4],true);
  const fingerprint=await sql(`select md5((${catalog})::text)`);
  const guard=`DO $guard$ BEGIN IF md5((${catalog})::text) <> ${ql(fingerprint)} THEN RAISE EXCEPTION USING ERRCODE='P0001', MESSAGE='FROZEN_PERMISSION_BASELINE_DRIFT'; END IF; END $guard$;`;
@@ -130,7 +131,12 @@ try{
  assert.deepEqual(await json(catalog),after);
  record('Differential rollback refuses drift without partial restoration');
  await sql(`BEGIN;${inverseGuard} SET ROLE ${qi(owner)};${inverse}COMMIT;`);
- assert.deepEqual(await json(catalog),before);assert.deepEqual(await json(aclSql),beforeAcl);assert.deepEqual(await json(matrixSql(roleList)),beforeMatrix);assert.deepEqual(await json(reachSql),beforeReach);
+ // GRANT/REVOKE may reorder aclitem array entries. Require identical complete
+ // grantor/grantee/privilege/grant-option sets, plus every non-ACL catalog field.
+ // Keep raw serialization in evidence and strict raw drift guards unchanged.
+ const restored=await json(catalog),restoredAcl=await json(aclSql);
+ assert.deepEqual(withoutAcl(restored),withoutAcl(before));assert.deepEqual(restoredAcl,beforeAcl);assert.deepEqual(await json(matrixSql(roleList)),beforeMatrix);assert.deepEqual(await json(reachSql),beforeReach);
+ result.rollback_catalog={before,restored,identical_acl_entries:true,raw_acl_order_changed:JSON.stringify(restored)!==JSON.stringify(before)};
  assert.equal(await sql('select count(*) from net.http_request_queue'),'0');assert.equal(await sql('select count(*) from net._http_response'),'0');
  record('Exact differential rollback restores original ACLs, direct grants, grant options, memberships, sources and owners; queues empty');
  const defaults=await json("select jsonb_agg(jsonb_build_object('schema',n.nspname,'owner',r.rolname,'acl',n.nspacl::text)) from pg_namespace n join pg_roles r on r.oid=n.nspowner where n.nspname='net'");

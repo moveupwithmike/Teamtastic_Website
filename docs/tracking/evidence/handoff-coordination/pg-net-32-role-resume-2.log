@@ -1,0 +1,133 @@
+PASS 32 captured role profiles and 22 membership flags represented
+PASS Injected failure after grants and PUBLIC revokes rolls back all changes
+PASS Fail-closed preflight: role roster drift
+PASS Fail-closed preflight: added overload drift
+PASS Fail-closed preflight: ACL drift
+PASS Fail-closed preflight: routine body drift
+PASS Fail-closed preflight: membership drift
+PASS Fail-closed preflight: role attribute drift
+PASS 32 × 16 object compatibility; all effective rights and grant options unchanged
+PASS All role attributes, 22 membership entries, 1024 MEMBER/USAGE/SET reachability triples, owners, inert bodies and RLS unchanged
+PASS Exact ACL delta: only frozen-role preservation grants and 32 PUBLIC removals; no new grant options
+PASS All 32 roles can execute an inert helper and read an empty fictional queue
+PASS Both handoff roles and future unapproved role have zero net object/grant-option rights and cannot SET any old role
+PASS 15 actual SQL denials: namespace, function, table, sequence and role switching; lookup permission cannot mask object checks
+PASS All denied transactions rolled back; original 32-role state remains intact
+PASS Differential rollback refuses drift without partial restoration
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    database_owner: '16400',
+    functions: [
+      [
+        '16431',
+        'net._await_response(bigint)',
+        '16402',
++       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',
+-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',
+        '5db5e23fe7c6b3028e9f641ec8327df2'
+      ],
+      [
+        '16432',
+        'net._encode_url_with_params_array(text,text[])',
+        '16402',
++       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',
+-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',
+        '345647b0ae3b436582aee937f517d837'
+      ],
+      [
+        '16433',
+        'net._http_collect_response(bigint,boolean)',
+        '16402',
++       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',
+-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',
+        '674b7c66c6f46d0f4c44d3129133b8d7'
+      ],
+      [
+        '16434',
+        'net._urlencode_string(character varying)',
+        '16402',
++       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',
+-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',
+        'c09532f7b633fbf22d35fe9e57c70143'
+      ],
+      [
+        '16435',
+        'net.check_worker_is_up()',
+        '16402',
++       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',
+-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',
+        '17a6747257653dd787287f1a7b5794ab'
+      ],
+      [
+        '16436',
+        'net.http_collect_response(bigint,boolean)',
+        '16402',
++       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',
+-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',
+        '62f08f29869f913345fdac517663a2f7'
+      ],
+      [
+        '16437',
+        'net.http_delete(text,jsonb,jsonb,integer,jsonb)',
+        '16402',
++       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',
+-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',
+        '695476ce07c5500de0ac264ec810b8e0'
+      ],
+      [
+        '16438',
+        'net.http_get(text,jsonb,jsonb,integer)',
+        '16402',
++       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',
+-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',
+        '73343762ef1bea75fca56127ec1bbd8f'
+      ],
+      [
+        '16439',
+        'net.http_post(text,jsonb,jsonb,jsonb,integer)',
+        '16402',
++       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',
+-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',
+        'e091fdf880bb41dc67eb122cf62e2712'
+      ],
+      [
+        '16440',
+        'net.wait_until_running()',
+        '16402',
++       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',
+-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',
+        'aee6337498f836be14bc176007a11c4a'
+      ],
+      [
+        '16441',
+        'net.wake()',
+        '16402',
++       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',
+-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',
+        '013ee0620835f53f03152c27e5ab5324'
+      ],
+      [
+        '16442',
+        'net.worker_restart()',
+        '16402',
++       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',
+-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',
+        '725456ca9009a8c1e3a98e1ade6c68f9'
+      ]
+    ],
+    memberships: [
+      [
+...
+        '16402',
++       '{qa_net_supabase_admin=UC/qa_net_supabase_admin,qa_net_supabase_functions_admin=U/qa_net_supabase_admin,qa_net_postgres=U/qa_net_supabase_admin,qa_net_anon=U/qa_net_supabase_admin,qa_net_authenticated=U/qa_net_supabase_admin,qa_net_service_role=U/qa_net_supabase_admin,=U/qa_net_supabase_admin}'
+-       '{qa_net_supabase_admin=UC/qa_net_supabase_admin,=U/qa_net_supabase_admin,qa_net_supabase_functions_admin=U/qa_net_supabase_admin,qa_net_postgres=U/qa_net_supabase_admin,qa_net_anon=U/qa_net_supabase_admin,qa_net_authenticated=U/qa_net_supabase_admin,qa_net_service_role=U/qa_net_supabase_admin}'
+      ]
+    ],
+    version: '17.6'
+  }
+
+    at file:///private/tmp/eddy-stop-before-send/devtools/pg-net-permission-review/verify-compatibility.mjs:134:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
