@@ -1,0 +1,480 @@
+{
+  "effective_matrix": [
+    {
+      "role": "anon",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "authenticated",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "authenticator",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "cli_login_postgres",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "dashboard_user",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "pg_checkpoint",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "pg_create_subscription",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "pg_database_owner",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "pg_execute_server_program",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "pg_maintain",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "pg_monitor",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "pg_read_all_data",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "pg_read_all_settings",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "pg_read_all_stats",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "pg_read_server_files",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "pg_signal_backend",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "pg_stat_scan_tables",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "pg_use_reserved_connections",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "pg_write_all_data",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "pg_write_server_files",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "pgbouncer",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "postgres",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "service_role",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "supabase_admin",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "supabase_auth_admin",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "supabase_etl_admin",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "supabase_functions_admin",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "supabase_privileged_role",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "supabase_read_only_user",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "supabase_realtime_admin",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "supabase_replication_admin",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    },
+    {
+      "role": "supabase_storage_admin",
+      "queue_insert": true,
+      "queue_select": true,
+      "schema_usage": true,
+      "sequence_usage": true,
+      "response_select": true,
+      "function_exec_count": 12
+    }
+  ],
+  "baseline_controls": {
+    "outbound_mode": "off",
+    "nurture_enabled": false,
+    "prospecting_enabled": false,
+    "social_master_enabled": false,
+    "linkedin_write_enabled": false,
+    "meta_ads_write_enabled": false,
+    "google_ads_write_enabled": false,
+    "phase3_enrichment_enabled": false,
+    "sequence_followups_enabled": false,
+    "manual_apollo_enrichment_enabled": false,
+    "advertising_safety_monitor_enabled": false,
+    "organic_reddit_commercial_approval_confirmed": false
+  },
+  "triggers_for_one_hop": null,
+  "jobs_with_direct_or_one_hop_reference": [
+    {
+      "name": "retry-pending-lead-notifications",
+      "active": true,
+      "username": "postgres",
+      "functions": [
+        "retry_pending_lead_notifications()"
+      ],
+      "command_hash": "747c5e09c11da88f145d64e8496ecf38"
+    },
+    {
+      "name": "quiz-abandoner-nurture",
+      "active": true,
+      "username": "postgres",
+      "functions": [
+        "trigger_nurture_emails()"
+      ],
+      "command_hash": "3413ba433f03434da9d6250eeb2b9a75"
+    },
+    {
+      "name": "gmail-reply-ingestion",
+      "active": true,
+      "username": "postgres",
+      "functions": [
+        "automation.trigger_gmail_reply_ingestion()"
+      ],
+      "command_hash": "8faddb152765a78af6e1c23d74a01e8f"
+    },
+    {
+      "name": "teamtastic-daily-report",
+      "active": true,
+      "username": "postgres",
+      "functions": [
+        "automation.trigger_daily_sales_report()"
+      ],
+      "command_hash": "6fdd44479a3c0e84c49ac7d45eca1e99"
+    },
+    {
+      "name": "phase3-score-and-draft",
+      "active": true,
+      "username": "postgres",
+      "functions": [
+        "automation.trigger_phase3_draft_pipeline()"
+      ],
+      "command_hash": "c358d643e9737489fd360a784fe63968"
+    },
+    {
+      "name": "phase3-signal-collector",
+      "active": true,
+      "username": "postgres",
+      "functions": [
+        "automation.trigger_phase3_signal_collector()"
+      ],
+      "command_hash": "6c392508cb5623868d77414d0710d344"
+    },
+    {
+      "name": "phase3-apollo-discovery",
+      "active": true,
+      "username": "postgres",
+      "functions": [
+        "automation.trigger_phase3_apollo_discovery()"
+      ],
+      "command_hash": "02420af4aa5e9e926749cba2be50a3e7"
+    },
+    {
+      "name": "send-booking-reminders",
+      "active": true,
+      "username": "postgres",
+      "functions": [
+        "trigger_booking_reminders()"
+      ],
+      "command_hash": "a75c4c1043e3f039901e6abc9b2994c5"
+    },
+    {
+      "name": "send-approved-outreach",
+      "active": false,
+      "username": "postgres",
+      "functions": [
+        "automation.trigger_send_approved_outreach()"
+      ],
+      "command_hash": "332cd1e8dfb02cd549d059cce7af642e"
+    },
+    {
+      "name": "phase3-apollo-enrichment",
+      "active": true,
+      "username": "postgres",
+      "functions": [
+        "automation.trigger_phase3_apollo_enrichment()"
+      ],
+      "command_hash": "03b8e48096fb45f7c775b0657525bfde"
+    },
+    {
+      "name": "draft-sequence-followups",
+      "active": false,
+      "username": "postgres",
+      "functions": [
+        "automation.trigger_draft_sequence_followups()"
+      ],
+      "command_hash": "1e3c613dfa830e5377d48dc8c1e557b3"
+    },
+    {
+      "name": "send-scheduled-event-email",
+      "active": false,
+      "username": "postgres",
+      "functions": [
+        "trigger_send_scheduled_event_email()"
+      ],
+      "command_hash": "7bd961f7362b863d52b53115462e5947"
+    },
+    {
+      "name": "organic-opportunity-collection",
+      "active": true,
+      "username": "postgres",
+      "functions": [
+        "automation.trigger_organic_opportunity_collection()"
+      ],
+      "command_hash": "a63642d2a9a6b64dfaa239094800349d"
+    },
+    {
+      "name": "conversion-health-monitor",
+      "active": true,
+      "username": "postgres",
+      "functions": [
+        "automation.trigger_conversion_health_monitor()"
+      ],
+      "command_hash": "b8a629647fd5e36c394c701a774d2724"
+    },
+    {
+      "name": "process-event-lifecycle-jobs",
+      "active": true,
+      "username": "postgres",
+      "functions": [
+        "trigger_event_lifecycle_worker()"
+      ],
+      "command_hash": "15019393f51c295ce1b58dc7a10f93ed"
+    },
+    {
+      "name": "trivia-avatar-retention",
+      "active": true,
+      "username": "postgres",
+      "functions": [
+        "private.dispatch_avatar_cleanup()"
+      ],
+      "command_hash": "d1980fb293f56979c849b08fb5831556"
+    },
+    {
+      "name": "sales-provider-readiness",
+      "active": true,
+      "username": "postgres",
+      "functions": [
+        "queue_sales_provider_check()"
+      ],
+      "command_hash": "e287ebc354283b14f3f0b82baf6b9cf1"
+    },
+    {
+      "name": "website-advertising-safety",
+      "active": false,
+      "username": "postgres",
+      "functions": [
+        "automation.trigger_website_advertising_safety()"
+      ],
+      "command_hash": "e0e8bd8f60d1f0322f0eb1b8061c4669"
+    },
+    {
+      "name": "sync-marketing-performance",
+      "active": true,
+      "username": "postgres",
+      "functions": [
+        "automation.trigger_marketing_performance_sync()"
+      ],
+      "command_hash": "ac325a799325627515e4b09cd7f778e9"
+    }
+  ]
+}

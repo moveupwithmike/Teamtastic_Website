@@ -1,3 +1,9 @@
+## pg_net dependencies reviewed — remediation plan ready, application NO-GO
+
+Read-only scan found 25 stored-function candidates, one lead-notification trigger and 19 matching scheduled jobs (15 active), among 50 jobs. All jobs use postgres; all 32 existing roles inherit the net surface. Proposed safe direction: preserve those current roles' effective rights explicitly, then remove PUBLIC on exactly 16 net objects, excluding future handoff roles. The managed owner is supabase_admin; current postgres has no grant authority or SET path to it. [Plan, limits and validation/rollback gates](evidence/pg-net-dependency-review/REMEDIATION_PLAN.md). A support question is drafted, not sent. No live request/job/trigger, hosted change, runtime implementation, push/merge/deploy or activation. Guard/off controls preserved; five findings and seven deferrals OPEN.
+
+---
+
 ## Hosted restricted-login preflight — BLOCKED by inherited network permissions
 
 Fresh read-only project/schema/ACL/control checks completed; before/after metadata and off flags unchanged. No handoff roles/objects exist. **New blocker:** the proposed login would inherit PUBLIC access to pg_net HTTP functions and its request/response tables, violating its no-outbound/direct-request-access contract. No queue contents or HTTP function were used. Guarded local install/quarantine review drafts are prepared; four inert-fixture guard checks pass. They are NOT apply-ready or full-package accepted. [Findings, package and next scope](evidence/hosted-restricted-login-preflight/REPORT.md). Next: separately scoped shared pg_net dependency/permission design; no global revoke or hosted changes. Existing five findings/seven deferrals OPEN; guard and all restrictions preserved.

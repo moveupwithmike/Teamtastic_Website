@@ -1,0 +1,190 @@
+{
+  "event_triggers": [
+    {
+      "name": "issue_pg_net_access",
+      "tags": [
+        "CREATE EXTENSION"
+      ],
+      "event": "ddl_command_end",
+      "owner": "supabase_admin",
+      "definer": false,
+      "enabled": "O",
+      "function": "grant_pg_net_access()",
+      "source_hash": "1bf9cb3da720a20b502dbaffcdf11d7b"
+    }
+  ],
+  "grant_helper_flags": {
+    "signature": "grant_pg_net_access()",
+    "dynamic_sql": true,
+    "source_hash": "1bf9cb3da720a20b502dbaffcdf11d7b",
+    "mentions_grant": true,
+    "mentions_public": true,
+    "mentions_schema_usage": true
+  },
+  "net_member_objects": [
+    {
+      "class": "pg_type",
+      "object": "type net.http_method[]"
+    },
+    {
+      "class": "pg_type",
+      "object": "type net.http_method"
+    },
+    {
+      "class": "pg_type",
+      "object": "type net.http_request_queue[]"
+    },
+    {
+      "class": "pg_type",
+      "object": "type net.http_request_queue"
+    },
+    {
+      "class": "pg_type",
+      "object": "type net._http_response[]"
+    },
+    {
+      "class": "pg_type",
+      "object": "type net._http_response"
+    },
+    {
+      "class": "pg_type",
+      "object": "type net.request_status[]"
+    },
+    {
+      "class": "pg_type",
+      "object": "type net.request_status"
+    },
+    {
+      "class": "pg_type",
+      "object": "type net.http_response[]"
+    },
+    {
+      "class": "pg_type",
+      "object": "type net.http_response"
+    },
+    {
+      "class": "pg_type",
+      "object": "type net.http_response_result[]"
+    },
+    {
+      "class": "pg_type",
+      "object": "type net.http_response_result"
+    },
+    {
+      "class": "pg_proc",
+      "object": "function net.check_worker_is_up()"
+    },
+    {
+      "class": "pg_proc",
+      "object": "function net._await_response(bigint)"
+    },
+    {
+      "class": "pg_proc",
+      "object": "function net._urlencode_string(character varying)"
+    },
+    {
+      "class": "pg_proc",
+      "object": "function net._encode_url_with_params_array(text,text[])"
+    },
+    {
+      "class": "pg_proc",
+      "object": "function net.worker_restart()"
+    },
+    {
+      "class": "pg_proc",
+      "object": "function net.wait_until_running()"
+    },
+    {
+      "class": "pg_proc",
+      "object": "function net.wake()"
+    },
+    {
+      "class": "pg_proc",
+      "object": "function net.http_get(text,jsonb,jsonb,integer)"
+    },
+    {
+      "class": "pg_proc",
+      "object": "function net.http_post(text,jsonb,jsonb,jsonb,integer)"
+    },
+    {
+      "class": "pg_proc",
+      "object": "function net.http_delete(text,jsonb,jsonb,integer,jsonb)"
+    },
+    {
+      "class": "pg_proc",
+      "object": "function net._http_collect_response(bigint,boolean)"
+    },
+    {
+      "class": "pg_proc",
+      "object": "function net.http_collect_response(bigint,boolean)"
+    },
+    {
+      "class": "pg_class",
+      "object": "sequence net.http_request_queue_id_seq"
+    },
+    {
+      "class": "pg_class",
+      "object": "table net.http_request_queue"
+    },
+    {
+      "class": "pg_class",
+      "object": "table net._http_response"
+    },
+    {
+      "class": "pg_namespace",
+      "object": "schema net"
+    }
+  ],
+  "cron_background_workers": "off",
+  "indirect_lexical_candidates": [
+    {
+      "owner": "postgres",
+      "caller": "advance_campaign_research(text)",
+      "definer": false,
+      "references": "automation.trigger_phase3_apollo_enrichment()",
+      "source_hash": "3b2addd84f0feb610868aa8cbd75b874"
+    },
+    {
+      "owner": "postgres",
+      "caller": "advance_campaign_research(text)",
+      "definer": false,
+      "references": "automation.trigger_phase3_draft_pipeline()",
+      "source_hash": "3b2addd84f0feb610868aa8cbd75b874"
+    },
+    {
+      "owner": "postgres",
+      "caller": "process_nurture_drips()",
+      "definer": true,
+      "references": "dispatch_lead_email(uuid,integer)",
+      "source_hash": "14b308e291a6093db94d91c299ee4865"
+    },
+    {
+      "owner": "postgres",
+      "caller": "queue_approved_apollo_search(uuid,uuid,text)",
+      "definer": false,
+      "references": "automation.queue_approved_apollo_search(uuid,uuid,text)",
+      "source_hash": "50bdcc5be50b440e9003ce8500126dab"
+    },
+    {
+      "owner": "postgres",
+      "caller": "set_campaign_research(uuid,boolean,text)",
+      "definer": false,
+      "references": "automation.trigger_phase3_apollo_discovery()",
+      "source_hash": "a8174da5e400f25cdf06f9bc56615faf"
+    },
+    {
+      "owner": "postgres",
+      "caller": "trigger_new_lead_webhook()",
+      "definer": true,
+      "references": "dispatch_lead_email(uuid,integer)",
+      "source_hash": "5390237f6954bee71dcd986f2e7a96c1"
+    },
+    {
+      "owner": "postgres",
+      "caller": "website_advertising_safety_readiness()",
+      "definer": true,
+      "references": "automation.trigger_website_advertising_safety()",
+      "source_hash": "d77129f1669de18ed5fe662ab359a255"
+    }
+  ]
+}

@@ -13645,10 +13645,40 @@
       "retention/capacity",
       "exact worker bundle and off-gate tests"
     ],
-    "next": "read-only pg_net dependency assessment and explicit remediation/alternative design review; no shared permission changes yet",
+    "next": "Review pg_net preservation plan and supported managed-owner authority route; isolated permission modeling needs approval; no hosted changes.",
     "five_findings": "OPEN",
     "seven_deferrals": "OPEN",
     "hosted_changes": "none",
     "evidence": "docs/tracking/evidence/hosted-restricted-login-preflight/REPORT.md"
+  },
+  "pg_net_dependency_review": {
+    "status": "READ-ONLY REVIEW COMPLETE; proposed plan requires owner/platform review; application NO-GO",
+    "extension": "pg_net0.19.5; owner supabase_admin",
+    "object_count": 16,
+    "routine_count": 12,
+    "existing_roles": 32,
+    "stored_direct_lexical_candidates": 25,
+    "indirect_lexical_edges": 7,
+    "direct_trigger_candidates": 1,
+    "jobs_total": 50,
+    "jobs_active": 44,
+    "matched_jobs": 19,
+    "matched_jobs_active": 15,
+    "job_execution_usernames": [
+      "postgres"
+    ],
+    "current_installer_can_set_managed_owner": false,
+    "current_installer_has_net_grant_options": false,
+    "managed_recreation_hook": "issue_pg_net_access on CREATE EXTENSION; grants reference PUBLIC; unchanged",
+    "proposal": "explicitly preserve frozen current-role effective rights/grant options, remove matching PUBLIC rights on 16 exact net objects atomically; exclude future handoff roles",
+    "claim_limits": "lexical/static metadata, not traffic/HTTP/job proof; existing-role cleanup out of scope",
+    "next": "owner review and Supabase-supported managed-owner feasibility, followed by separately approved isolated permission tests",
+    "support_question": "draft only; not sent",
+    "hosted_changes": "none",
+    "network_queue_data_or_requests": "not read/executed",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "evidence": "docs/tracking/evidence/pg-net-dependency-review/REMEDIATION_PLAN.md",
+    "inventory": "docs/tracking/evidence/pg-net-dependency-review/PROPOSED_PERMISSION_TRANSITION.json"
   }
 }
