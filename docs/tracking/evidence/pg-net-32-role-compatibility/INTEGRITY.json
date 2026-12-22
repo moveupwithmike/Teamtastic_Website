@@ -1,0 +1,51 @@
+{
+  "local_base": "6d033a5e5846b15a0b04882e8f6e6cd6a161752b",
+  "protected_sources": [
+    {
+      "path": "docs/tracking/evidence/pg-net-dependency-review/BASELINE.json",
+      "unchanged_from_local_base": true,
+      "sha256": "cb8cde31a368295f066e96f3be5ba8789f64bccec1dfedeff9d2205b7729c8e9"
+    },
+    {
+      "path": "docs/tracking/evidence/pg-net-dependency-review/PROPOSED_PERMISSION_TRANSITION.json",
+      "unchanged_from_local_base": true,
+      "sha256": "cfa27cacac2f01361a73cc47948a23e3ca774bbc4cf8cff42ccfde89c2ed3172"
+    },
+    {
+      "path": "devtools/qa-owned-postgres/owned-cluster.mjs",
+      "unchanged_from_local_base": true,
+      "sha256": "b8e5e9f349cc1d43922755d0ab399659e12e0888c201f28c1061ba25c9d829c0"
+    },
+    {
+      "path": "docs/tracking/evidence/g1-bounce-git-main-sync/fixture-source/isolated-postgres.cjs",
+      "unchanged_from_local_base": true,
+      "sha256": "f3132907b730502062c58608fdd6b28882a6aaa48b017d177c9c499f84938818"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/stage-runner.py",
+      "unchanged_from_local_base": true,
+      "sha256": "d8727c70163a2a3d595bb23d963a2528a2e5f0dbc19e6e2284b5a72999115bf5"
+    },
+    {
+      "path": "vercel.json",
+      "unchanged_from_local_base": true,
+      "sha256": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c"
+    }
+  ],
+  "permission_assertions_executed": 0,
+  "permission_result": "BLOCKED",
+  "cleanup_result": "PASS",
+  "static_checks_observed": {
+    "node_syntax_two_scripts": "PASS",
+    "targeted_eslint_two_scripts": "PASS",
+    "offline_cleanup_guard_cases": {
+      "own_shell_awk_ignored": "PASS",
+      "owned_initdb_refused": "PASS",
+      "owned_postgres_refused": "PASS"
+    }
+  },
+  "runtime_source_changed": false,
+  "hosted_checks_or_changes": false,
+  "named_records_controls_compared_live": false,
+  "note": "No live baseline refresh. Inputs preserved; all new permission scenarios remain unverified."
+}

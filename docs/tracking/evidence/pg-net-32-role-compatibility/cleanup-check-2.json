@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "identity": {
+    "root": "/tmp/eddy-p2c-infra-1797938407594_b4773b",
+    "port": 25021,
+    "cluster_name": "eddy-p2c-infra-1797938407594_b4773b",
+    "token": "8e19a61e-7a2b-44ee-9b64-e6fde196a5ff",
+    "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+  },
+  "checks": [
+    "Local Unix Docker endpoint verified",
+    "Exact root absent; no shared resource touched"
+  ],
+  "started_at": "2026-12-22T11:23:26.487Z",
+  "test_retry": false,
+  "stdout": "OWNER_VERIFIED\nOWNED_ROOT_REMOVED_AND_ABSENT",
+  "finished_at": "2026-12-22T11:23:28.654Z"
+}

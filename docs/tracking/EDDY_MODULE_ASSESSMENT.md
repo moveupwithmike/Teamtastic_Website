@@ -1,3 +1,11 @@
+## Isolated 32-role permission compatibility — BLOCKED by local setup
+
+The authorized local rehearsal was attempted once. Private PostgreSQL initialization timed out before any permission assertion ran: **0 permission checks completed; no compatibility PASS claimed**. Memory/swap pressure was observed; the exact timeout cause is unproven. Testing stopped without a database rerun or timeout increase. A cleanup-only process-filter defect was fixed and tested offline; the exact ownership-verified disposable root is now absent. Node syntax and targeted lint pass. [Failure, cleanup, test scope and next steps](evidence/pg-net-32-role-compatibility/REPORT.md).
+
+Next: stabilize the local Docker environment and resume the prepared matrix in a new owned fixture. Supabase guidance, broker regression and explicit hosted approval still gate remediation. No hosted access/change, push, merge, deployment, provider call or activation; guard/crons unchanged, enrichment/customer sending off. All five production findings and seven deferrals OPEN.
+
+---
+
 ## Supabase acknowledgement received — SU-609013, technical reply pending
 
 The current support thread and related incoming messages contain one automated acknowledgement, confirming ticket SU-609013. No technical remediation answer was found. Support quotes a 2–3 business-day Pro target with possible delays and links to concise, fact-based ticket formatting. [Acknowledgement and check scope](evidence/pg-net-support-reply-check/ACKNOWLEDGEMENT.json). No follow-up, priority-plan purchase, hosted action or implementation was performed. Permission remediation/login installation remain NO-GO; customer sending/enrichment off, guard/all restrictions preserved.

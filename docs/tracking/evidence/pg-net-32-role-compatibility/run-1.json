@@ -1,0 +1,187 @@
+{
+  "status": "FAIL",
+  "scope": "isolated inert pg_net ACL model; NOT extension/runtime/hosted compatibility",
+  "source_hashes": {
+    "docs/tracking/evidence/pg-net-dependency-review/BASELINE.json": "cb8cde31a368295f066e96f3be5ba8789f64bccec1dfedeff9d2205b7729c8e9",
+    "docs/tracking/evidence/pg-net-dependency-review/PROPOSED_PERMISSION_TRANSITION.json": "cfa27cacac2f01361a73cc47948a23e3ca774bbc4cf8cff42ccfde89c2ed3172",
+    "vercel.json": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c"
+  },
+  "checks": [],
+  "role_mapping": [
+    {
+      "captured": "anon",
+      "local": "qa_net_anon"
+    },
+    {
+      "captured": "authenticated",
+      "local": "qa_net_authenticated"
+    },
+    {
+      "captured": "authenticator",
+      "local": "qa_net_authenticator"
+    },
+    {
+      "captured": "cli_login_postgres",
+      "local": "qa_net_cli_login_postgres"
+    },
+    {
+      "captured": "dashboard_user",
+      "local": "qa_net_dashboard_user"
+    },
+    {
+      "captured": "pg_checkpoint",
+      "local": "pg_checkpoint"
+    },
+    {
+      "captured": "pg_create_subscription",
+      "local": "pg_create_subscription"
+    },
+    {
+      "captured": "pg_database_owner",
+      "local": "pg_database_owner"
+    },
+    {
+      "captured": "pg_execute_server_program",
+      "local": "pg_execute_server_program"
+    },
+    {
+      "captured": "pg_maintain",
+      "local": "pg_maintain"
+    },
+    {
+      "captured": "pg_monitor",
+      "local": "pg_monitor"
+    },
+    {
+      "captured": "pg_read_all_data",
+      "local": "pg_read_all_data"
+    },
+    {
+      "captured": "pg_read_all_settings",
+      "local": "pg_read_all_settings"
+    },
+    {
+      "captured": "pg_read_all_stats",
+      "local": "pg_read_all_stats"
+    },
+    {
+      "captured": "pg_read_server_files",
+      "local": "pg_read_server_files"
+    },
+    {
+      "captured": "pg_signal_backend",
+      "local": "pg_signal_backend"
+    },
+    {
+      "captured": "pg_stat_scan_tables",
+      "local": "pg_stat_scan_tables"
+    },
+    {
+      "captured": "pg_use_reserved_connections",
+      "local": "pg_use_reserved_connections"
+    },
+    {
+      "captured": "pg_write_all_data",
+      "local": "pg_write_all_data"
+    },
+    {
+      "captured": "pg_write_server_files",
+      "local": "pg_write_server_files"
+    },
+    {
+      "captured": "pgbouncer",
+      "local": "qa_net_pgbouncer"
+    },
+    {
+      "captured": "postgres",
+      "local": "qa_net_postgres"
+    },
+    {
+      "captured": "service_role",
+      "local": "qa_net_service_role"
+    },
+    {
+      "captured": "supabase_admin",
+      "local": "qa_net_supabase_admin"
+    },
+    {
+      "captured": "supabase_auth_admin",
+      "local": "qa_net_supabase_auth_admin"
+    },
+    {
+      "captured": "supabase_etl_admin",
+      "local": "qa_net_supabase_etl_admin"
+    },
+    {
+      "captured": "supabase_functions_admin",
+      "local": "qa_net_supabase_functions_admin"
+    },
+    {
+      "captured": "supabase_privileged_role",
+      "local": "qa_net_supabase_privileged_role"
+    },
+    {
+      "captured": "supabase_read_only_user",
+      "local": "qa_net_supabase_read_only_user"
+    },
+    {
+      "captured": "supabase_realtime_admin",
+      "local": "qa_net_supabase_realtime_admin"
+    },
+    {
+      "captured": "supabase_replication_admin",
+      "local": "qa_net_supabase_replication_admin"
+    },
+    {
+      "captured": "supabase_storage_admin",
+      "local": "qa_net_supabase_storage_admin"
+    }
+  ],
+  "limitations": [
+    "Native predefined role grantors are local bootstrap postgres, not managed supabase_admin. Membership flags/effective reachability are checked; grantor provenance is not a hosted replay.",
+    "Only captured login/super/bypass/inherit attributes are modeled; other hosted role attributes were not in the frozen role projection.",
+    "No pg_net extension, platform hook, worker, job, trigger, HTTP operation or hosted source body executed.",
+    "No fresh hosted baseline/control check; saved metadata only. Managed-owner feasibility, lifecycle persistence, Stage C broker replay and hosted approval remain outstanding."
+  ],
+  "provider_calls": 0,
+  "hosted_calls": 0,
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797938407594_b4773b",
+      "port": 25021,
+      "cluster_name": "eddy-p2c-infra-1797938407594_b4773b",
+      "token": "8e19a61e-7a2b-44ee-9b64-e6fde196a5ff",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T11:20:07.596Z",
+        "milliseconds": 11122
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "failed",
+        "started_utc": "2026-12-22T11:20:18.729Z",
+        "milliseconds": 48010,
+        "kind": "timeout",
+        "stderr": ""
+      }
+    ],
+    "cleanup": {
+      "error": {
+        "kind": "timeout",
+        "stderr": "subprocess: timeout"
+      }
+    },
+    "credentials_saved": false,
+    "failure": {
+      "stage": "initdb_scram",
+      "kind": "timeout",
+      "stderr": ""
+    }
+  },
+  "failure": "Error: initdb_scram: timeout\n    at IsolatedPostgres.step (/private/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/eddy-i2-helper-5mds5h/isolated-postgres.cjs:40:269)\n    at async IsolatedPostgres.initialize (/private/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/eddy-i2-helper-5mds5h/isolated-postgres.cjs:51:3)\n    at async openOwnedCluster (file:///private/tmp/eddy-stop-before-send/devtools/qa-owned-postgres/owned-cluster.mjs:30:6)\n    at async file:///private/tmp/eddy-stop-before-send/devtools/pg-net-permission-review/verify-compatibility.mjs:47:8",
+  "finished_at": "2026-12-22T11:21:17.371Z"
+}

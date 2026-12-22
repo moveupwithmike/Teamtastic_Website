@@ -1,0 +1,14 @@
+{
+  "devtools/pg-net-permission-review/check-owned-cleanup.mjs": "0901a511862a4d0dbcb93ed73641f591bfbfadc6141891cd9a951be488ba5d55",
+  "devtools/pg-net-permission-review/verify-compatibility.mjs": "5f3d78da8da762e24996087aafe2a46711f751bfaed940a0524bf182ffeb0b04",
+  "docs/tracking/EDDY_MODULE_ASSESSMENT.json": "13d7731d26ba17e6c9adbf86a50a4b9553ba17ca930ca2ec3b54de7707119e87",
+  "docs/tracking/EDDY_MODULE_ASSESSMENT.md": "109311715c949d8addc68cc98cccb86d7fd9610a891f57f8e87ebb3516e6e4b8",
+  "docs/tracking/evidence/handoff-coordination/pg-net-32-role-run-1.log": "c4c013c7d49f1f7ff70dbfa265cb8d2f1248a81aec6c86861f1d9386c9a93ea9",
+  "docs/tracking/evidence/handoff-coordination/pg-net-32-role-run-1.stage.json": "e841284eb82824458142d38dcd74fbd05cbc1c73514bcc0ed25cb8a431eaa06b",
+  "docs/tracking/evidence/pg-net-32-role-compatibility/INTEGRITY.json": "1941fe8d67472930e850ae529921b4d2c1423cb8a753adefabde795ba6cd35f3",
+  "docs/tracking/evidence/pg-net-32-role-compatibility/REPORT.md": "a93bc31a3d989558be8973322e73d72ff0e789e71daaef4c032a33af23857cec",
+  "docs/tracking/evidence/pg-net-32-role-compatibility/cleanup-check-2.json": "be43cacf454053d065e6d2217a95a6158eb294d7094629102cc415dde61fc743",
+  "docs/tracking/evidence/pg-net-32-role-compatibility/cleanup-check.json": "fef71895c159c2fb690776282d705fccb8644bee21f4404d4ff33ea8302bf924",
+  "docs/tracking/evidence/pg-net-32-role-compatibility/run-1-source.mjs.snapshot": "e7cf34493c4d148b8a4f321b21250c063e02d3d8b3d77dd958d09e13d3ed4921",
+  "docs/tracking/evidence/pg-net-32-role-compatibility/run-1.json": "4dca535966fb7cf81ea254ba681603de8f4bd7080de325628058d17e93f29da5"
+}
