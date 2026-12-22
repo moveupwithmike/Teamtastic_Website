@@ -1,0 +1,586 @@
+{
+  "purpose": "Exact proposed source-only Git publication allowlist; no staging or publication performed",
+  "created_utc": "2026-12-22T19:41:53.143215+00:00",
+  "included_files": [
+    {
+      "path": "devtools/cold-outreach-safeguards/README.md",
+      "bytes": 3840,
+      "sha256": "7e2718e8dbb686f0a9dc1e975dbd565c644c166875483f703efaef6b2002c323",
+      "category": "package-source/test"
+    },
+    {
+      "path": "devtools/cold-outreach-safeguards/review.sql",
+      "bytes": 10181,
+      "sha256": "632ca1df25df23339655051a4b05eaf47d0c767b99aadda0c3fca9aa6c929111",
+      "category": "package-source/test"
+    },
+    {
+      "path": "devtools/cold-outreach-safeguards/saved-schedule-package.mjs",
+      "bytes": 2036,
+      "sha256": "7a47e33c7a5df6495475f99f38aa4cd3f67097b0b36deb0b0a4345918d347837",
+      "category": "package-source/test"
+    },
+    {
+      "path": "devtools/cold-outreach-safeguards/saved-schedule.sql",
+      "bytes": 12464,
+      "sha256": "af020e1fd5aac537d49095a2d6a93367dbd3308ec6014d6dc03fa4fe457dd3a6",
+      "category": "package-source/test"
+    },
+    {
+      "path": "devtools/cold-outreach-safeguards/verify-saved-schedule.mjs",
+      "bytes": 19402,
+      "sha256": "63b0fce66754ea6fa0345a4dbbd2d8b39716bf6601e48f79d84dc2845d743409",
+      "category": "package-source/test"
+    },
+    {
+      "path": "devtools/cold-outreach-safeguards/verify.mjs",
+      "bytes": 19215,
+      "sha256": "a87667da3636a7c9d5ee976b103055db7b3c906d2576ae355b4b5423642c5ece",
+      "category": "package-source/test"
+    },
+    {
+      "path": "devtools/handoff-adapter-prototype/verify.mjs",
+      "bytes": 25264,
+      "sha256": "828c0b5400534af680e66b92e5e1bfc108afe984a44dc04a1260ca3559e337b9",
+      "category": "package-source/test"
+    },
+    {
+      "path": "docs/tracking/EDDY_MODULE_ASSESSMENT.json",
+      "bytes": 838984,
+      "sha256": "14896c0a6a859ad7b552fa5ccffd2aa474239a272877891f2c56dd32f402c5cc",
+      "category": "status"
+    },
+    {
+      "path": "docs/tracking/EDDY_MODULE_ASSESSMENT.md",
+      "bytes": 332292,
+      "sha256": "082307fbf4d88b08955c08acc59452a9c09c4162c451640fe656cf47ecae7bb9",
+      "category": "status"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/DIAGNOSIS-3.md",
+      "bytes": 3764,
+      "sha256": "7c6c033fb03853424ad1dfa695f343e39b80549349f2bf13dea0e90aa54fbc61",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/FINAL-INTEGRITY.json",
+      "bytes": 2212,
+      "sha256": "deb77894c6c97ed46a1c6563c3296ad2e00622c8085f9361815166ac8571ed0c",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/FINAL-REPORT.md",
+      "bytes": 7640,
+      "sha256": "848cb366e3b6f4d19ec57a4760ab8d8554094859d99843fc3b175ef4265bbbb5",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/REPORT.md",
+      "bytes": 7619,
+      "sha256": "e7b3ee82014011f4a86aa628e4af72765351fa3be296a4ddf726b232baa4653e",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/SAVED-SCHEDULE-CANDIDATE.sql",
+      "bytes": 19885,
+      "sha256": "e5c144324cf3c41b639ccc43d02f0160c268dc8aca36e0da29a03e5b35b19088",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/SAVED-SCHEDULE-INTEGRITY.json",
+      "bytes": 3418,
+      "sha256": "0149026f8256045f0ba6fc281ba7c07a95b9a461661cb8b622075bbd1407be39",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/SAVED-SCHEDULE-REPORT.md",
+      "bytes": 7816,
+      "sha256": "3ad69854632507a284c36f09a25d3ee4e54326a5d61780efd0d5a3118c27d7fe",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/approved-restart-summary.json",
+      "bytes": 1654,
+      "sha256": "16903f7bfc4af96ee760af9cf01a77f2d18348bf31992e97ce205db04d8cef67",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/diagnosis-3-fixture-use.json",
+      "bytes": 398,
+      "sha256": "99e44ba845f0742492290cc5bae094b757c930bf1faa11a7c09ac4eb7bc5cf3b",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/diagnosis-3-owned-path.json",
+      "bytes": 351,
+      "sha256": "2b38ff354d5b5c9174d847c3d4522c802402a464fd1814e38a89e471247d8fb2",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/diagnosis-3-ownership.json",
+      "bytes": 2489,
+      "sha256": "fda3668a12e8fa8b2c21247d1c6d21c4208aa2d633d64c7a9205b2985241b4a0",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/diagnosis-3-pressure.json",
+      "bytes": 2567,
+      "sha256": "9875baca0f3be2563a87dc97da57b54e03a457d0dfd9837a8cf8f2662914f208",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/diagnosis-3-summary.json",
+      "bytes": 2700,
+      "sha256": "0dd38597a9df1563807c43820ddb69057273d45cd4929768b1129790fce392ed",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/final-cleanup-and-health.json",
+      "bytes": 2790,
+      "sha256": "07e030ffffda5644a565a87a8a13d7a0f69531f2141b407982f692d2d46fd964",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/focused-1.json",
+      "bytes": 920,
+      "sha256": "190d01e96a8be491c68aa8936dff515c51ea3f28422ac720658d10a08bd16309",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/focused-2.json",
+      "bytes": 6416,
+      "sha256": "197478e08056519aaadfca7d7278ca72b325b425beb46fe8cae55429dcda13b3",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/focused-3.json",
+      "bytes": 6378,
+      "sha256": "5a11fc0640aa3bdfd82f9713f33a9b7e32e5a804f819632e7c180faea478a425",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/focused-4.json",
+      "bytes": 6955,
+      "sha256": "ab22967736b52987d002b11816575be2a4b58b4e73df800dd9493cc4c89686d6",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/focused-5.json",
+      "bytes": 8630,
+      "sha256": "b85a6818fbfee010a9fcc548e9c556b323ca7ceb38d3c597a7cdf979194f77a7",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/focused-6.json",
+      "bytes": 8870,
+      "sha256": "46e3d53bbe1d5d06fe01412fc5cc3f8650a4f3388777116e6dd89642e02de05f",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/full-schema-regression.json",
+      "bytes": 10412,
+      "sha256": "70bbb0aa2d197d002fa77824bdffb3add944fc1a054dae9a88234626cf8aad05",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/infrastructure-diagnostics.json",
+      "bytes": 1657,
+      "sha256": "364bf731005500bbc31e1c694b61c9965e2bd476e222ed6b47725f8076eb8513",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/integrity.json",
+      "bytes": 2052,
+      "sha256": "0a31a9eaa20253b482a6610b8a47b4ed9cbb1adad5b226aef9b1dd31b3e88f0a",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/orphan-batch-reconciliation.json",
+      "bytes": 2109,
+      "sha256": "b8262e0224c16795b913748f0d916e750c73dedbbfb879d6eb7031f859c61c5c",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/orphan-batch-stop.json",
+      "bytes": 1282,
+      "sha256": "efbf76c497d28839251985ac398b4c6981c9bf3634353be98035d9c0543c0cb9",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/orphan-fixture-final-states.json",
+      "bytes": 4139,
+      "sha256": "b36c4e0d979697db6f55421d901dc9d67b8099c3b74f1be220ef9b8707374f6f",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/orphan-fixture-pause-result.json",
+      "bytes": 470,
+      "sha256": "ef9df72188fef9dce8197e6542f8e3152b743e2511b21baa576d84be50e2a168",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/orphan-fixture-stop-plan.json",
+      "bytes": 9109,
+      "sha256": "990bd5732f7231ea53a962d1387cfd5f1dbef4bcc246c764ddad7775a0d14809",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/orphan-fixture-stop-result.json",
+      "bytes": 507,
+      "sha256": "e8c3156b7379b9aec4168779d5259244f27f66aed78b17768738f4c216cfead6",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/orphan-load-reduction-probe.json",
+      "bytes": 259,
+      "sha256": "0440b0f290d1c0042f7538b3ddda8aa21412d2a1a5cc88166cfea8d0ba24e416",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/orphan-stop-reconciliation.json",
+      "bytes": 289,
+      "sha256": "7b501f17e4f8649bae616b37b987833008ffe174eb927b225edfe9bced47838b",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/post-orphan-cleanup-probe.json",
+      "bytes": 208,
+      "sha256": "210ba2eeff1960fddea5339fd11778bb22a933d2d8d517c1ddbc2db0b8744246",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/publication-review/LOCAL_DIAGNOSTIC_SUMMARY.json",
+      "bytes": 1932,
+      "sha256": "8e09c25ba463bc23aa3fcd4b96b50753c444eb21aa0625cb800b7f21dd7db2bc",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/publication-review/PROPOSED_PR.md",
+      "bytes": 1686,
+      "sha256": "f09108500122743277166338c41dc997d33667a6a02057ac606df39ae569dbe0",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/publication-review/REMOTE_AND_RULES.json",
+      "bytes": 1909,
+      "sha256": "e41de18f2133d8cf8ec79c8568dcf95c6e9199d3138e17bff8b429e583d92eed",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/publication-review/REVIEW.md",
+      "bytes": 8374,
+      "sha256": "d8cfbbc2afc638b85240b4ac62b12120eeaff5db1a9da35b95d9d5bdef58726b",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/publication-review/VERIFICATION_AND_ROLLBACK.md",
+      "bytes": 6814,
+      "sha256": "ca13759e34c5a1631f790ca9f47a527c1d890ddf0053ae436c43f669f008076b",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/recovery-preflight-2.json",
+      "bytes": 324,
+      "sha256": "943aacb4a6330cb8b6e6feaad8738e1a7a187dcefb8b9bdb33d69b1298e4bb04",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/reduced-load-restart-verification.json",
+      "bytes": 2061,
+      "sha256": "5af28d5f5c9acf6ad4f78ff9a3d64517f044d73b502b053e9fc8290af29884f7",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/restart-cleanup-after-startup.json",
+      "bytes": 2723,
+      "sha256": "e4d65a8e33140a4cfce88121a9ce50765ca30cd9e1216bb24d5ec3c3a88dd22b",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/restart-cleanup-settled.json",
+      "bytes": 259,
+      "sha256": "17425c4ba5e87f7a1ea7e20dc637de738a4f5a2cea909af642a13acd259e99f2",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/restart-cleanup.json",
+      "bytes": 259,
+      "sha256": "ebc2610b640eeffd08ddfe45d554bf02d53819dec5e59713dfd48d4664d849c7",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/saved-schedule-cleanup.json",
+      "bytes": 2251,
+      "sha256": "3a5771a5d8ae891015189727cf6c998cc56bb6194f3eef7f1d408b19cf51cafa",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/saved-schedule-focused-1.json",
+      "bytes": 6977,
+      "sha256": "8dc881ff166e691d9a49f54c0f2a7c10878cee5733fa0aac07644b47204ee20e",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/saved-schedule-focused-2.json",
+      "bytes": 6761,
+      "sha256": "9617362556bb33082004f24d912ce4c705e27e8ea9ee86a3292892f2e35cf24f",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/saved-schedule-focused-3.json",
+      "bytes": 7408,
+      "sha256": "47d92ffdd45733b45d0792bc9e5362cc91cb868a08d109638f5a020cb9a9b558",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/saved-schedule-full-schema.json",
+      "bytes": 10644,
+      "sha256": "a33681b2272930a063a0824f839206b48a8985cee3b4c56a1323df7ff649b7ec",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/saved-schedule-gate-regression.json",
+      "bytes": 8872,
+      "sha256": "3c899f3c232c2f51f7ccf5ded2cfd720dc16481d9b54039cc847107780ce822c",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/startup-resource-check.json",
+      "bytes": 508,
+      "sha256": "9a3dc789e821c664c633afb1d48582c8ec18f19323de8b3fdae4c1a024e4e2e6",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-deno-check-supported.log",
+      "bytes": 129,
+      "sha256": "fba46b894bdc28284ff60f65afafcfd2128a9a4580c23e8a72137750319b13cd",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-deno-check-supported.stage.json",
+      "bytes": 1594,
+      "sha256": "136d4ea5753401b866976fb604afdb1dee6983b455c86fd1996e30d84d67d0ff",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-deno-check.log",
+      "bytes": 192,
+      "sha256": "ea52e679c9a658fba30d28218158ea4e51a75f11afda717896d21ae53a8ba43e",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-deno-check.stage.json",
+      "bytes": 1586,
+      "sha256": "c68e12dead67b5e2d397ad5c2b6aa1e9bef70e3837c1a5caad5c5d9d38b10e19",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-focused-1.log",
+      "bytes": 477,
+      "sha256": "9a35751209b6f0d6e236fda0743063144c6e4fc33c263c606e8a4d10397752d8",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-focused-1.stage.json",
+      "bytes": 1523,
+      "sha256": "36ee8a0eda02db39eb21d2c973dd00ddc745ebc14b0a4b97f0385d268be94e5c",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-focused-2.log",
+      "bytes": 477,
+      "sha256": "7532f861abaa09739ae4be17a78edc4c8ed95ea62b7917d3d7c7842bef924cea",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-focused-2.stage.json",
+      "bytes": 1521,
+      "sha256": "883692715798aa1129b3d4bc14e271120b8f007cc28c1a8c5e58620f6281aec2",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-focused-3.log",
+      "bytes": 477,
+      "sha256": "66c10374f2f041620e7c21f4304d4fafafd6aaf6c58ef0346d95f6fd569a351a",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-focused-3.stage.json",
+      "bytes": 1522,
+      "sha256": "8b28bd945a118ca9f81eb75fb6d6ca8b052a8b77cca31a0e2708a80fef5b5942",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-focused-4.log",
+      "bytes": 477,
+      "sha256": "27d1b915ca27f487b69217f8312360c7120689d556bbd66207889d7195b9c94f",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-focused-4.stage.json",
+      "bytes": 1520,
+      "sha256": "bcc8af621f2f0074a22c068fb92ac5b3164eec5a60d3d949d46fd184b63b2781",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-focused-5.log",
+      "bytes": 477,
+      "sha256": "054d97ae8bf454bd4d62e725d479f2d70488bee7d9852bfccd129ad335d60ead",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-focused-5.stage.json",
+      "bytes": 1522,
+      "sha256": "06c0a71f949a8c04fd46c4ef5839815c17a4c890d331a237b4b024d1f918bf12",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-focused-6.log",
+      "bytes": 477,
+      "sha256": "0f0db4c6575d58b5ec1c76270e7fd3c2b11577045f253e7885d91441735d4e5d",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-focused-6.stage.json",
+      "bytes": 1521,
+      "sha256": "9048668fdbcff00463e805c750e800a3bf881d8227397973dab398f6c2d072ff",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-full-schema-regression.log",
+      "bytes": 476,
+      "sha256": "d60119abc4a0596a629aee8961167bce3ad86a1b1238d8cf666d258db6e17111",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-full-schema-regression.stage.json",
+      "bytes": 1566,
+      "sha256": "d79acd3566da273c6d80f8fff12118dae537d7db14ef8baae36e9ff00a6dd686",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/cadence-lint.stage.json",
+      "bytes": 1468,
+      "sha256": "4b8653e568c059cee45ea10c30a86f4531193d282d4ec3be5211b8a349539f08",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/saved-schedule-deno-check.log",
+      "bytes": 288,
+      "sha256": "1dcc7e934dfe1f74f9f349cb504a231c6776b8874c9ed5844e61e2f777d510f2",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/saved-schedule-deno-check.stage.json",
+      "bytes": 1728,
+      "sha256": "0277e34e1e5898e131d6acc194fd35d97e43b11ee496ffbf2479f529f35f3196",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/saved-schedule-focused-1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/saved-schedule-focused-1.stage.json",
+      "bytes": 1557,
+      "sha256": "05539f827386b92c5a577785a80f310adf6f7e74e08934519b9a97d6518db822",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/saved-schedule-focused-2.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/saved-schedule-focused-2.stage.json",
+      "bytes": 1559,
+      "sha256": "787420466113ef3abd2819ea8bd14df0f41cbc60cf0cb9dfad8a9aaf6c8f052b",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/saved-schedule-focused-3.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/saved-schedule-focused-3.stage.json",
+      "bytes": 1560,
+      "sha256": "36e46cbe1034a7ce33ff46cbcf50688c26a60fe09fd06a8795cfc07447895ad5",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/saved-schedule-full-schema.log",
+      "bytes": 475,
+      "sha256": "2c96174133a4ae2d482621495516c605b6a565d5187f2333b57b6186e3bf8385",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/saved-schedule-full-schema.stage.json",
+      "bytes": 1591,
+      "sha256": "3cb732995cf57b108287171ced99f7ab2d3c613290e6e913cb01ed099788398f",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/saved-schedule-gate-regression.log",
+      "bytes": 476,
+      "sha256": "a62eab93f0baf6c13f55a588fc3aebec22f712c6bb4e594ef8ff951d1b09859e",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/saved-schedule-gate-regression.stage.json",
+      "bytes": 1557,
+      "sha256": "7de19b10baa6d9d2e992563fbee8945d18bff94b4a59eeaa0d754fd1f56e260d",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/saved-schedule-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "evidence/review"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/saved-schedule-lint.stage.json",
+      "bytes": 1611,
+      "sha256": "e196567ef331845acd96d26cf53f2d10007bfd69247cfed635a23ad487736a6f",
+      "category": "evidence/review"
+    }
+  ],
+  "generated_review_receipts": [
+    "docs/tracking/evidence/cold-outreach-safeguards/publication-review/MANIFEST.json",
+    "docs/tracking/evidence/cold-outreach-safeguards/publication-review/READINESS.json"
+  ],
+  "self_hash_note": "MANIFEST/READINESS are listed as generated audit wrappers, excluded from their own content hashes to avoid circular self-hashes. READINESS records the manifest SHA.",
+  "retained_local_files": [
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/diagnosis-3-api-logs.json",
+      "sha256": "9d371644ccc6b6d54fd489c601c89232a062d2c85ab51c4206f9ef58b286c082",
+      "bytes": 7835,
+      "disposition": "Preserve locally unchanged; summarized by LOCAL_DIAGNOSTIC_SUMMARY.json"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/diagnosis-3-preflight.json",
+      "sha256": "437348f5f40fcf37ff03e4eef8a7d9127d0bd18bd881bcb6924551a7639345fb",
+      "bytes": 4359,
+      "disposition": "Preserve locally unchanged; summarized by LOCAL_DIAGNOSTIC_SUMMARY.json"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/restart-engine-instability.json",
+      "sha256": "b8204172cef76fe9950fa1d4a41065caaeb705391dbeb3fbda4c9925d747b091",
+      "bytes": 32841,
+      "disposition": "Preserve locally unchanged; summarized by LOCAL_DIAGNOSTIC_SUMMARY.json"
+    }
+  ],
+  "source_file_count": 7,
+  "included_count": 92,
+  "retained_local_count": 3
+}

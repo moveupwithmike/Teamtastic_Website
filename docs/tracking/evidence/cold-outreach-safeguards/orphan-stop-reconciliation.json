@@ -1,0 +1,14 @@
+{
+  "name": "supabase_kong_teamtastic-traffic-961-fe2d1db7",
+  "exit": 0,
+  "error": "",
+  "state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "ExitCode": 137,
+    "Error": "",
+    "FinishedAt": "2026-12-22T18:02:03.799470968Z"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-22T18:38:49.259250+00:00",
+  "checks": [
+    {
+      "name": "desktop",
+      "exit": 0,
+      "stdout": "Name                Value\nStatus              running\nSessionID           73713eed-636b-4df1-ab12-412d9b609958\n",
+      "stderr": "",
+      "seconds": 2.394
+    },
+    {
+      "name": "orphans_stay_stopped",
+      "exit": 0,
+      "stdout": "false\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\n",
+      "stderr": "",
+      "seconds": 2.9
+    },
+    {
+      "name": "running_services",
+      "exit": 0,
+      "stdout": "supabase_storage_teamtastic-r1-qa-p5z9cjbi Up 35 seconds (health: starting)\nsupabase_rest_teamtastic-r1-qa-p5z9cjbi Up 35 seconds\nsupabase_realtime_teamtastic-r1-qa-p5z9cjbi Up 35 seconds (health: starting)\nsupabase_inbucket_teamtastic-r1-qa-p5z9cjbi Up 35 seconds (healthy)\nsupabase_auth_teamtastic-r1-qa-p5z9cjbi Up 31 seconds (healthy)\nsupabase_kong_teamtastic-r1-qa-p5z9cjbi Up 36 seconds (healthy)\nsupabase_db_teamtastic-r1-qa-p5z9cjbi Up 35 seconds (healthy)\nsupabase_db_Teamtastic_Game_App Up 35 seconds (health: starting)\nsupabase_storage_Teamtastic_Game_App Up 35 seconds (health: starting)\nsupabase_rest_Teamtastic_Game_App Up 35 seconds\nsupabase_realtime_Teamtastic_Game_App Up 35 seconds (health: starting)\nsupabase_inbucket_Teamtastic_Game_App Up 36 seconds (healthy)\nsupabase_auth_Teamtastic_Game_App Restarting (1) 8 seconds ago\nsupabase_kong_Teamtastic_Game_App Up 36 seconds (healthy)\nsupabase_vector_Teamtastic_Game_App Up 35 seconds (health: starting)\nsupabase_analytics_Teamtastic_Game_App Up 35 seconds (health: starting)\n",
+      "stderr": "",
+      "seconds": 8.464
+    },
+    {
+      "name": "owned_cleanup",
+      "exit": 0,
+      "stdout": "PRIOR_DIRECTORY_ALREADY_ABSENT\nOWNED_EXEC_AND_CLEANUP_OK\n",
+      "stderr": "",
+      "seconds": 5.233
+    },
+    {
+      "name": "second_owned_exec",
+      "exit": 0,
+      "stdout": "SECOND_OWNED_EXEC_OK",
+      "stderr": "",
+      "seconds": 3.7
+    }
+  ],
+  "status": "passed"
+}

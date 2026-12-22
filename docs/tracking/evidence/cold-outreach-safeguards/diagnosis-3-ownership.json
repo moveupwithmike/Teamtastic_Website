@@ -1,0 +1,79 @@
+[
+  {
+    "name": "supabase_db_teamtastic-r1-qa-p5z9cjbi",
+    "exit": 0,
+    "seconds": 0.811,
+    "error": "",
+    "Id": "fd093be39aa0ccb13a3798edc0c20c65ce43a307e50a421b4b7c65bc79e56e77",
+    "Name": "/supabase_db_teamtastic-r1-qa-p5z9cjbi",
+    "Created": "2026-12-10T21:42:40.107281044Z",
+    "labels": {
+      "com.docker.compose.project": "teamtastic-r1-qa-p5z9cjbi",
+      "com.supabase.cli.project": "teamtastic-r1-qa-p5z9cjbi",
+      "com.supabase.cli.workdir": "/private/tmp/teamtastic-r1-qa.P5Z9cJBi/app",
+      "org.opencontainers.image.ref.name": "ubuntu",
+      "org.opencontainers.image.version": "24.04"
+    },
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "OOMKilled": false
+    },
+    "restart": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "memory_limit": 0
+  },
+  {
+    "name": "supabase_db_teamtastic-traffic-961-68a9ac88",
+    "exit": 0,
+    "seconds": 0.52,
+    "error": "",
+    "Id": "3cb1db4471730fb144aea2aa5658338a1f959704f1854c6d8fa7f2ee9f31a52f",
+    "Name": "/supabase_db_teamtastic-traffic-961-68a9ac88",
+    "Created": "2026-12-18T17:15:36.18749705Z",
+    "labels": {
+      "com.docker.compose.project": "teamtastic-traffic-961-68a9ac88",
+      "com.supabase.cli.project": "teamtastic-traffic-961-68a9ac88",
+      "com.supabase.cli.workdir": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/teamtastic-961-isolated-a2qU0a"
+    },
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "OOMKilled": false
+    },
+    "restart": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "memory_limit": 0
+  },
+  {
+    "name": "supabase_db_teamtastic-traffic-961-fe2d1db7",
+    "exit": 0,
+    "seconds": 0.447,
+    "error": "",
+    "Id": "612644be8ac1690761c9cc1d3fc2a05abe93fb9383afd302194626173727310b",
+    "Name": "/supabase_db_teamtastic-traffic-961-fe2d1db7",
+    "Created": "2026-11-30T08:26:36.272912043Z",
+    "labels": {
+      "com.docker.compose.project": "teamtastic-traffic-961-fe2d1db7",
+      "com.supabase.cli.project": "teamtastic-traffic-961-fe2d1db7",
+      "com.supabase.cli.workdir": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/teamtastic-961-isolated-GTCbT4"
+    },
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "OOMKilled": false
+    },
+    "restart": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "memory_limit": 0
+  }
+]

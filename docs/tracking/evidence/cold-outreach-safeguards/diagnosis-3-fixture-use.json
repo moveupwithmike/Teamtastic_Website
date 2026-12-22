@@ -1,0 +1,15 @@
+{
+  "fixture_directories": [
+    {
+      "path": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/teamtastic-961-isolated-a2qU0a",
+      "exists": false,
+      "fixture_marker_files": []
+    },
+    {
+      "path": "/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/teamtastic-961-isolated-GTCbT4",
+      "exists": false,
+      "fixture_marker_files": []
+    }
+  ],
+  "active_command_matches": []
+}

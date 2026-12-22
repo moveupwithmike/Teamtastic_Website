@@ -1,0 +1,16 @@
+{
+  "started": "2026-12-22T18:01:47.104887+00:00",
+  "status": "partial",
+  "operations": [
+    {
+      "name": "supabase_kong_teamtastic-traffic-961-fe2d1db7",
+      "exit": 28,
+      "http_status": "000",
+      "stderr": "curl: (28) Operation timed out after 20006 milliseconds with 0 bytes received\n",
+      "seconds": 20.29
+    }
+  ],
+  "data_or_volumes_removed": false,
+  "error": "Stop not confirmed: supabase_kong_teamtastic-traffic-961-fe2d1db7",
+  "finished": "2026-12-22T18:02:07.421337+00:00"
+}

@@ -1,0 +1,35 @@
+{
+  "disposition": "Raw originals retained locally, not proposed for Git publication; no deletion or replacement",
+  "raw_evidence": [
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/diagnosis-3-preflight.json",
+      "bytes": 4359,
+      "sha256": "437348f5f40fcf37ff03e4eef8a7d9127d0bd18bd881bcb6924551a7639345fb",
+      "reason_kept_local": "Full local process/app inventory; unrelated to the code review.",
+      "original_unchanged": true
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/restart-engine-instability.json",
+      "bytes": 32841,
+      "sha256": "b8204172cef76fe9950fa1d4a41065caaeb705391dbeb3fbda4c9925d747b091",
+      "reason_kept_local": "Raw VM/backend feature logs and machine details; preserve locally.",
+      "original_unchanged": true
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/diagnosis-3-api-logs.json",
+      "bytes": 7835,
+      "sha256": "9d371644ccc6b6d54fd489c601c89232a062d2c85ab51c4206f9ef58b286c082",
+      "reason_kept_local": "Raw daemon/backend log lines; publish bounded failure facts instead.",
+      "original_unchanged": true
+    }
+  ],
+  "relevant_facts": [
+    "Local Docker ping/version responded while aggregate/container exec operations timed out.",
+    "containerd reported exec I/O drain deadline failures.",
+    "A short sample showed active host paging/compression; this did not establish a single root cause.",
+    "14 positively identified orphan Website fixture containers were stopped with volumes retained.",
+    "The owner-approved reduced-load restart recovered stable owned execution; subsequent exact cleanup and tests passed."
+  ],
+  "test_failures": "All focused/saved-date failed-run JSON and command/resource stage receipts remain in the proposed publication manifest.",
+  "security_scope": "No comprehensive secret/security certification is implied by a bounded publication scan."
+}

@@ -13935,4 +13935,161 @@
     "remaining": "Supabase verification/managed-owner lifecycle guidance and explicit future publication/hosted approval; five findings and seven deferrals OPEN",
     "report": "docs/tracking/evidence/local-metadata-commit-review/REPORT.md"
   }
+,
+  "business_day_three_email_local_review": {
+    "status": "Guarded source integration through PR #84 (effective on merge); 107 local groups PASS; hosted SQL/runtime unchanged",
+    "date": "2026-12-22",
+    "source_findings": [
+      "Follow-up finalization calculates accepted_at plus delay_minutes, not business-day spacing from confirmed delivery.",
+      "Accepted final handoff checks lack a lifetime three-cold-email gate across campaigns. These are source findings, not fresh database reproductions."
+    ],
+    "local_candidate": "devtools/cold-outreach-safeguards/review.sql",
+    "candidate_behavior": [
+      "Explicit reviewed timezone/window/holiday coverage with no enabled defaults; proposed 3/4-day gaps used only in fictional fixtures.",
+      "Confirmed-delivery-based due-time calculation, weekend/holiday/DST handling, missing-calendar holds.",
+      "Lifetime normalized-recipient cold-touch counting across campaigns, receipt deduplication, uncertain-attempt and lineage holds.",
+      "Additional checks during preparation and final recipient-locked handoff; existing stop and approval checks retained.",
+      "Local finalizer and delivery hooks now persist/reconcile business-calendar dates; stopped states stay stopped and the third cold email completes the sequence."
+    ],
+    "verification": {
+      "saved_date_integration": "36/36 PASS: delivery order, saved 3/4-day dates, late delivery/processing, stops, completion, source integrity, injected failure, rollback and real concurrency",
+      "gate_calendar_regression": "38/38 PASS after extracting the shared touch counter",
+      "full_schema_regression": "33/33 PASS including original coordinator regressions plus invoker/RLS/backend permission assertions",
+      "scoped_lint": "PASS",
+      "node_syntax": "PASS",
+      "deno_entrypoint_dependency_check": "PASS, frozen lock/no-remote/deny-import",
+      "cleanup": "PASS — all five exact roots for this task independently absent; each owned cleanup true",
+      "source_integrity": "PASS — runtime, canonical migrations, helper/driver, dependency locks and guard unchanged",
+      "total_final_passing_groups": 107,
+      "scope_limit": "Local fictional records only; no full Website build/normal-strict suite or production/provider verification"
+    },
+    "remaining": [
+      "After source-main integration, keep hosted application on hold until separately approved fresh compatibility/permission/record-impact and rollback review.",
+      "Freshly compare hosted finalizer body, schema, trigger interactions and exact server-role dependencies; repository source pin does not prove hosted compatibility.",
+      "Approve intended live calendar, timezone, holiday coverage, cadence and authoritative fresh history-review source; fixture values are not live defaults.",
+      "Prepare a bounded, explicitly approved reconciliation/rollback plan for existing enrollment dates; no historical backfill or bulk rescheduling was performed.",
+      "Keep sending/enrichment and other restricted operations off; local PASS is not activation or beta launch approval."
+    ],
+    "operational_state": "Sending/enrichment, social publishing, Reddit/ad writes off; Stripe simulated; guard/crons unchanged. No hosted/provider operations, push, merge, deployment or activation. Named contacts/tasks/Gmail and game/server/host source unchanged. Five production findings/seven deferrals OPEN.",
+    "commit": "Source published at 5ad51eb; main promotion via PR #84 becomes effective on its successful merge. Actual merge hash is in GitHub/execution receipt; no hosted SQL or runtime deployment.",
+    "report": "docs/tracking/evidence/cold-outreach-safeguards/SAVED-SCHEDULE-REPORT.md",
+    "recovery_attempt": {
+      "result": "Superseded by approved restart: recovery remains BLOCKED; see approved_restart_attempt",
+      "engine": "Docker Desktop processes and socket present; engine and container-list each timed out at 12 seconds",
+      "resources": "31% memory free, 18187 MB swap used, 28 GiB disk available; no proven root cause",
+      "cleanup": "Still unverified; no further container exec queued while engine is unresponsive",
+      "application_tests": "Not resumed; prior failure and all 36 unrun groups preserved",
+      "next_action": "Restart approval was received and used once. Diagnose continuing engine/resource instability; no further restart approval is inferred.",
+      "evidence": "docs/tracking/evidence/cold-outreach-safeguards/recovery-preflight-2.json"
+    },
+    "approved_restart_attempt": {
+      "authorization": "Owner replied yes to one Desktop restart and brief local game-container interruption",
+      "restart_command": "docker desktop restart --timeout 120",
+      "restart_exit": 0,
+      "restart_observation": "New backend/VM processes and Desktop session confirmed; CLI returned Starting, subsequently Desktop reported running.",
+      "health": "NOT STABLE: engine temporarily answered in 4.924 seconds; container list in 8.515 seconds; exact cleanup exec exceeded 12 seconds; later engine probe exceeded 12 seconds.",
+      "restarts_performed": 1,
+      "cleanup": "UNVERIFIED; token-matching exact-directory cleanup was attempted, but response timed out. Its completion/absence is not proven. No initdb/application test stage resumed.",
+      "focused_tests": "BLOCKED — 0 of 36 original planned application groups executed; no mandatory tests skipped or marked passed.",
+      "preserved": [
+        "focused-1.json",
+        "restart-cleanup.json",
+        "restart-cleanup-after-startup.json",
+        "restart-cleanup-settled.json",
+        "startup-resource-check.json",
+        "restart-engine-instability.json"
+      ],
+      "root_cause": "Not proven. About 18 GB swap used and repeated container-exec health failures observed; no demonstrated OOM/disk-full fault.",
+      "next_step": "Diagnose sustained Docker/host resource contention and propose a bounded recovery plan. Do not repeatedly restart or stop unknown/shared/game stacks without reviewing impact. Resume only after stable engine/owned exec/cleanup checks.",
+      "restrictions": "Enrichment/sending off; guard unchanged; no hosted changes, push, merge, deployment or activation. Existing application candidate unchanged."
+    },
+    "bounded_docker_diagnosis_and_orphan_cleanup": {
+      "status": "BLOCKED — resource reduction completed, QA exec still times out",
+      "date": "2026-12-22",
+      "confirmed_findings": [
+        "Unix socket/context and basic engine ping/version respond; aggregate/container execution operations stall.",
+        "containerd log includes exec I/O drain context-deadline errors.",
+        "Short host sample shows active paging/compression, not just historically allocated swap.",
+        "Two orphan Website traffic stacks retained 14 running containers after their isolated temporary workdirs were deleted; no active command referenced those workdirs."
+      ],
+      "measured_rates_mib_per_second": {
+        "Swapins": 14.2,
+        "Swapouts": 0.0,
+        "Decompressions": 586.9,
+        "Compressions": 677.4
+      },
+      "safe_change": {
+        "action": "Reversibly stopped exactly 14 ownership-verified orphan Website fixture containers",
+        "projects": [
+          "teamtastic-traffic-961-68a9ac88",
+          "teamtastic-traffic-961-fe2d1db7"
+        ],
+        "final_state": "All 14 independently confirmed exited, none paused; data mounts retained",
+        "shutdown_note": "8 exited with 137 after bounded shutdown grace; these are disposable fixtures. No real/client DB or volume was removed. Retained fixture databases may require normal crash recovery if later restarted.",
+        "game_and_qa_utility": "No stop/pause/restart was requested for game services or the QA utility database",
+        "restoration": "Original IDs/project labels/restart policies retained in orphan-fixture-stop-plan.json; no automatic restoration/activation attempted."
+      },
+      "cleanup": "Still UNVERIFIED: exact token-check/removal command times out even after all 14 orphan containers stopped; delayed completion cannot be assumed.",
+      "tests": "No application tests resumed; 0/36 original planned groups executed. No assertion/test-deadline changes.",
+      "root_cause_limit": "Load reduction was justified, but it has not proven or resolved the underlying container runtime stall. No OOM, disk-full or single root cause established.",
+      "next_step": "Review a controlled Docker restart under reduced load to clear stuck runtime state; this would again briefly interrupt local game containers and needs explicit interruption approval. Verify the orphan stacks stay stopped, then two fast owned exec/cleanup checks before focused tests. If still unstable, preserve evidence and stop rather than repeating restarts.",
+      "restrictions": "Sending/enrichment off; guard/crons unchanged; no hosted changes, push, merge, deployment or activation. No unrelated app termination, resource-setting change, cache prune, volume deletion or restart this turn.",
+      "report": "docs/tracking/evidence/cold-outreach-safeguards/DIAGNOSIS-3.md"
+    },
+    "latest_recovery_result": {
+      "status": "PASS for stable bounded local tests and cleanup",
+      "restart": "Owner-approved reduced-load Desktop restart completed; all 14 orphan fixtures remained stopped",
+      "final_service_health": "QA and game services running with all available checks healthy; no gameplay exercised",
+      "historical_failures": "Retained unchanged; earlier blocked recovery entries are historical, not current cleanup status",
+      "focused_test_fix": "Corrected SQL local-variable reference; corrected fictional timestamp/identity fixtures without relaxing protection",
+      "report": "docs/tracking/evidence/cold-outreach-safeguards/FINAL-REPORT.md"
+    },
+    "saved_followup_dates_local": {
+      "status": "PASS for approved local scope",
+      "behavior": "Provider acceptance leaves date empty; confirmed delivery/finalization refreshes the date using business days; known stops clear dates; no fourth email is scheduled.",
+      "package": "docs/tracking/evidence/cold-outreach-safeguards/SAVED-SCHEDULE-CANDIDATE.sql",
+      "rendered_sha256": "e5c144324cf3c41b639ccc43d02f0160c268dc8aca36e0da29a03e5b35b19088",
+      "security": "Invoker-only functions, backend-only ledger with RLS, originals/approvals unchanged by schedule recomputation; dates/diagnostics never authorize dispatch.",
+      "failure_handling": "Injected ordinary scheduler error preserves receipt/history and records a hold; deadlock/query-cancellation behavior remains on the existing transaction failure path.",
+      "past_local_gap": "Supersedes earlier local stored-date PARTIAL wording; live runtime remains unchanged.",
+      "report": "docs/tracking/evidence/cold-outreach-safeguards/SAVED-SCHEDULE-REPORT.md"
+    },
+    "publication_review": {
+      "status": "Prepared for owner review of inactive source-only publication; hosted application/activation NO-GO pending separate preflight/approval",
+      "report": "docs/tracking/evidence/cold-outreach-safeguards/publication-review/REVIEW.md",
+      "manifest": "docs/tracking/evidence/cold-outreach-safeguards/publication-review/MANIFEST.json",
+      "verification_rollback": "docs/tracking/evidence/cold-outreach-safeguards/publication-review/VERIFICATION_AND_ROLLBACK.md",
+      "remote_main": "d90482fe09fb2faf8d91ac8bf43882948ca6542b",
+      "main_compatibility": "Fresh remote/local main match; existing QA branch committed tree equals main and its base is an ancestor. No merge/fetch/ref changes.",
+      "required_github_checks": [
+        "check",
+        "database-regression",
+        "edge-functions-typecheck"
+      ],
+      "ci_limit": "New 107 local devtools groups are not run automatically by current CI; existing database-regression includes isolated game-RPC fixtures, not live game execution.",
+      "critical_application_boundary": "recoverMarketingHistory runs before sender off check; delivery/recovery can change dates even when sending is disabled. Future installation requires approved impact/record scope, not an off-state assumption.",
+      "remaining_dependencies": "Hosted coordination primitives, actual function body/ACL match and new restricted-executor object permissions are not proven by service-role local tests.",
+      "data_publication": "Publish test passes/failures, source and summarized recovery evidence; preserve three raw process/VM/backend captures locally with hashes.",
+      "execution": "No commit, PR, push, merge, SQL application, deployment, provider or activation action performed.",
+      "snapshot_scope": "Historical pre-publication review. Source publication occurred at 5ad51eb; source-main promotion is recorded by main_source_integration. No hosted application approval is implied."
+    },
+    "main_source_integration": {
+      "effective_on": "Successful merge of PR #84; GitHub merge metadata is authoritative for time/hash",
+      "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/84",
+      "reviewed_source_commit": "5ad51eb503fc817f56d158853902823b908ef614",
+      "scope": "Inactive source, tests, evidence and status only; no runtime/worker/dependency/workflow/guard changes",
+      "owner_merge_authorized": true,
+      "status_update_only": "This follow-up changes documentation only; tested source hashes still match the 107-group local receipt.",
+      "merge_validation": "All three required checks must pass on this updated PR head; verify Vercel no-deployment and local/remote main equality after merge.",
+      "required_checks": [
+        "check",
+        "database-regression",
+        "edge-functions-typecheck"
+      ],
+      "hosted_sql_applied": false,
+      "runtime_deployed": false,
+      "sending_enrichment_activated": false,
+      "production_scope": "Unchanged; fresh baseline/restricted-role/dependency/record-impact review remains required before any SQL application."
+    }
+  }
 }

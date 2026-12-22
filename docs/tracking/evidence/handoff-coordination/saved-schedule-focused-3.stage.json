@@ -1,0 +1,40 @@
+{
+  "stage": "saved-schedule-focused-3",
+  "command": [
+    "node",
+    "devtools/cold-outreach-safeguards/verify-saved-schedule.mjs",
+    "docs/tracking/evidence/cold-outreach-safeguards/saved-schedule-focused-3.json"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 169.204,
+  "resources_before": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 31%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 18432.00M  used = 17336.31M  free = 1095.69M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   381Gi    23Gi    95%    3.8M  245M    2%   /System/Volumes/Data\n"
+    }
+  },
+  "resources_after": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 19456.00M  used = 18722.38M  free = 733.62M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   381Gi    22Gi    95%    3.8M  233M    2%   /System/Volumes/Data\n"
+    }
+  },
+  "max_child_rss_os_units": 57196544,
+  "sanitized_env": "allowlist only; no credentials/provider configuration; no inherited evidence capture flags except exact requested output path"
+}

@@ -1,0 +1,18 @@
+{
+  "checks": [
+    {
+      "name": "context",
+      "exit": 0,
+      "stdout": "\"unix:///Users/moveupwithmike/.docker/run/docker.sock\"\n",
+      "stderr": "",
+      "seconds": 0.482
+    },
+    {
+      "name": "exact_cleanup",
+      "timeout": true,
+      "seconds": 10.096
+    }
+  ],
+  "aggregate_info_still_stalled": true,
+  "status": "blocked"
+}

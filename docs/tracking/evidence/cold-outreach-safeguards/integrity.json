@@ -1,0 +1,43 @@
+{
+  "status": "BLOCKED \u2014 database verification did not start",
+  "accepted_source_integrity": {
+    "vercel.json": {
+      "sha256": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c",
+      "matches_accepted_source": true
+    },
+    "supabase/functions/_shared/marketing-delivery.ts": {
+      "sha256": "f1fbe7b01e7ae7b6f268fec718e35e156150bf624b8e7de341371167991c6dde",
+      "matches_accepted_source": true
+    },
+    "supabase/functions/_shared/marketing-handoff.ts": {
+      "sha256": "fa9d4052b73ec7243ec4797c21dd0dd4a795a94522a038ef60ae95b3b08a8a31",
+      "matches_accepted_source": true
+    },
+    "devtools/stop-before-send/review-artifact/prepare_marketing_email_handoff.sql": {
+      "sha256": "30860ed13bec6814d121cefb2d1de1910f7b50aca8b7111592ab757dae79a923",
+      "matches_accepted_source": true
+    },
+    "supabase/migrations/20261123014159_reliable_marketing_email_history.sql": {
+      "sha256": "c4665de11e6a96452e195eabe47e0cd8d83108296a4ca33a4489900c9553351d",
+      "matches_accepted_source": true
+    },
+    "devtools/qa-owned-postgres/owned-cluster.mjs": {
+      "sha256": "b8e5e9f349cc1d43922755d0ab399659e12e0888c201f28c1061ba25c9d829c0",
+      "matches_accepted_source": true
+    },
+    "devtools/handoff-adapter-prototype/owned-driver.mjs": {
+      "sha256": "1224a488218280f4c11474b9ff902b53e2441ba480f59cab39e27b3adf35154d",
+      "matches_accepted_source": true
+    }
+  },
+  "candidate_hashes": {
+    "devtools/cold-outreach-safeguards/review.sql": "195518b41932088b456d5d25d843afc379779a507c211c3bfd036da22b169508",
+    "devtools/cold-outreach-safeguards/verify.mjs": "624107f05a57bed98263c696ab94f228f7345887dad862295b9e3b2bc41bef10"
+  },
+  "syntax_check": "node --check verify.mjs: PASS (syntax only, no application assertions)",
+  "application_groups_passed": 0,
+  "planned_groups_not_run": 36,
+  "cleanup": "UNVERIFIED: owned-directory command timed out before ownership was confirmed; exact-root inspection also timed out",
+  "hosted_activity": false,
+  "push_merge_deploy_activate": false
+}

@@ -1,0 +1,71 @@
+{
+  "at": "2026-12-22T18:50:25.409345+00:00",
+  "fixtures": [
+    {
+      "file": "focused-1.json",
+      "root": "/tmp/eddy-p2c-infra-1797957026076_14a7ae",
+      "recorded_cleanup": null
+    },
+    {
+      "file": "focused-2.json",
+      "root": "/tmp/eddy-p2c-infra-1797964781807_72176b",
+      "recorded_cleanup": true
+    },
+    {
+      "file": "focused-3.json",
+      "root": "/tmp/eddy-p2c-infra-1797964902272_1a8bab",
+      "recorded_cleanup": true
+    },
+    {
+      "file": "focused-4.json",
+      "root": "/tmp/eddy-p2c-infra-1797964966860_b9dee9",
+      "recorded_cleanup": true
+    },
+    {
+      "file": "focused-5.json",
+      "root": "/tmp/eddy-p2c-infra-1797965059343_dcff62",
+      "recorded_cleanup": true
+    },
+    {
+      "file": "focused-6.json",
+      "root": "/tmp/eddy-p2c-infra-1797965241850_ef7c54",
+      "recorded_cleanup": true
+    },
+    {
+      "file": "full-schema-regression.json",
+      "root": "/tmp/eddy-p2c-infra-1797965278201_a058fc",
+      "recorded_cleanup": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "independent_exact_root_absence",
+      "exit": 0,
+      "stdout": "ALL_EXACT_OWNED_ROOTS_ABSENT\n",
+      "stderr": "",
+      "seconds": 0.082
+    },
+    {
+      "name": "final_running_services",
+      "exit": 0,
+      "stdout": "supabase_storage_teamtastic-r1-qa-p5z9cjbi Up 12 minutes (healthy)\nsupabase_rest_teamtastic-r1-qa-p5z9cjbi Up 12 minutes\nsupabase_realtime_teamtastic-r1-qa-p5z9cjbi Up 12 minutes (healthy)\nsupabase_inbucket_teamtastic-r1-qa-p5z9cjbi Up 12 minutes (healthy)\nsupabase_auth_teamtastic-r1-qa-p5z9cjbi Up 12 minutes (healthy)\nsupabase_kong_teamtastic-r1-qa-p5z9cjbi Up 12 minutes (healthy)\nsupabase_db_teamtastic-r1-qa-p5z9cjbi Up 12 minutes (healthy)\nsupabase_db_Teamtastic_Game_App Up 12 minutes (healthy)\nsupabase_storage_Teamtastic_Game_App Up 12 minutes (healthy)\nsupabase_rest_Teamtastic_Game_App Up 12 minutes\nsupabase_realtime_Teamtastic_Game_App Up 11 minutes (healthy)\nsupabase_inbucket_Teamtastic_Game_App Up 12 minutes (healthy)\nsupabase_auth_Teamtastic_Game_App Up 10 minutes (healthy)\nsupabase_kong_Teamtastic_Game_App Up 12 minutes (healthy)\nsupabase_vector_Teamtastic_Game_App Up 12 minutes (healthy)\nsupabase_analytics_Teamtastic_Game_App Up 10 minutes (healthy)\n",
+      "stderr": "",
+      "seconds": 0.084
+    },
+    {
+      "name": "final_memory",
+      "exit": 0,
+      "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 32%\n",
+      "stderr": "",
+      "seconds": 0.004
+    },
+    {
+      "name": "final_swap",
+      "exit": 0,
+      "stdout": "vm.swapusage: total = 18432.00M  used = 17241.06M  free = 1190.94M  (encrypted)\n",
+      "stderr": "",
+      "seconds": 0.002
+    }
+  ],
+  "status": "passed"
+}

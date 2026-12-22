@@ -1,0 +1,22 @@
+{
+  "authorized_scope": "Owner-requested PR84 main promotion status update only",
+  "base_source_commit": "5ad51eb503fc817f56d158853902823b908ef614",
+  "documentation_files": [
+    {
+      "path": "docs/tracking/EDDY_MODULE_ASSESSMENT.md",
+      "sha256": "28ca30c0e7bd0d71e104e69e8d195ba07e1d17be0bbb16491a31f21fa176ec52"
+    },
+    {
+      "path": "docs/tracking/EDDY_MODULE_ASSESSMENT.json",
+      "sha256": "94f44dc0a66ea35f4e1933d96c239cae29872db488f39365e64c153461de6d8a"
+    },
+    {
+      "path": "docs/tracking/evidence/cold-outreach-safeguards/PR84-SOURCE-INTEGRATION.md",
+      "sha256": "54adb118ae8a6bd10b26db8670c8d2cf994c97cb2e29ba6160d9b01c63d68c8f"
+    }
+  ],
+  "tested_source_unchanged": true,
+  "local_passing_groups": 107,
+  "effective_status": "On successful PR84 merge; actual metadata in GitHub and execution receipt",
+  "self_hash_note": "This delta receipt is not self-hashed."
+}

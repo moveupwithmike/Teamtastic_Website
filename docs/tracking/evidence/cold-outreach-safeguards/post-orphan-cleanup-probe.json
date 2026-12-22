@@ -1,0 +1,11 @@
+{
+  "checks": [
+    {
+      "name": "exact_cleanup",
+      "timeout": true,
+      "seconds": 10.113
+    }
+  ],
+  "condition": "all 14 orphan fixtures independently confirmed stopped",
+  "status": "blocked"
+}

@@ -1,3 +1,99 @@
+## PR #84 — guarded source integration status
+
+**Effective on main when [PR #84](https://github.com/moveupwithmike/Teamtastic_Website/pull/84) merges.** GitHub merge metadata provides the actual completion time/hash; this record accompanies that authorized integration and does not predict an unverified merge result.
+
+| Area | Status on main after merge | Still off / unfinished |
+|---|---|---|
+| Scheduling and three-email-limit source | Reviewed inactive source, tests and evidence integrated through PR #84. **107 local groups PASS**; tested code hashes unchanged by this documentation update. | Hosted SQL/functions/triggers and runtime workers are **not** installed/deployed by this merge. |
+| Git verification | Three required checks must pass on this PR head; final execution verifies local/remote main equality and no Vercel deployment. | No admin override, guard removal, provider activation or SQL application. |
+| Live operation | Sending/enrichment and other restricted operations unchanged/off; Stripe simulated. | Fresh hosted body/schema/restricted-role/dependency/record-impact review and separate application approval remain required. |
+
+[Integration scope and evidence](evidence/cold-outreach-safeguards/PR84-SOURCE-INTEGRATION.md). Earlier source-unpublished/uncommitted entries below are historical preparation snapshots. Five production findings/seven deferrals remain OPEN. Guard/crons, named records/tasks/Gmail and game/server/host remain unchanged.
+
+---
+
+## Scheduling/cold-email cap — publication review prepared; nothing published
+
+The exact inactive source/test/evidence manifest and proposed draft PR are ready for owner review. Tested source hashes still match the **107 local passing groups**; no unchanged heavy stage was repeated for this documentation review. Fresh remote main matches local main, and the existing QA branch base is an ancestor with an identical committed tree. Required checks: `check`, `database-regression`, `edge-functions-typecheck`; their current workflow does not run these new manual devtools harnesses.
+
+**Source-only publication is separate from hosted installation.** The local guard remains false and cron definitions unchanged. No runtime/worker, migration-runner, dependency or workflow changes are proposed. Hosted application remains NO-GO until fresh baseline/role/prerequisite and protected-record impact review. Sending off is not a write freeze: existing history recovery runs before the sender's off check, and delivery callbacks can refresh dates.
+
+[Publication review, exact manifest and verification/rollback plan](evidence/cold-outreach-safeguards/publication-review/REVIEW.md). Raw machine-process/VM log captures remain local and unchanged; test failures and their summaries remain part of the proposed evidence. No staging, commit, PR, push, merge, hosted SQL, deployment or activation occurred. Sending/enrichment and all other restricted controls left unchanged/off; Stripe simulated; game/server/host and named records/tasks/Gmail untouched. Five production findings/seven deferrals remain OPEN.
+
+---
+
+## Saved follow-up dates — local integration PASS, not applied live
+
+| Module/check | What works now | Still required |
+|---|---|---|
+| Saved follow-up dates | Local finalization waits for confirmed delivery; delivery hooks save business-calendar dates before/after finalization without a lost wakeup. Late processing moves forward to an allowed window. | Review/apply the exact inactive package separately; live worker is unchanged. |
+| Stops and sequence ending | Reply, opt-out, booking and delivery stops clear dates; paused/completed/stopped enrollments never resume; the third cold email ends the sequence even with a fourth template. | Existing production findings remain OPEN until separately accepted/applied. |
+| Verification | **36 saved-date + 38 gate/calendar + 33 full-schema/security groups PASS (107 total)**. Lint, syntax, frozen/offline-import dependency check and independent cleanup PASS. | Fresh hosted body/schema/role compatibility and reviewed operational calendar/history coverage before any rollout. |
+| Data and operating state | All five owned test roots absent; QA/game services observed healthy. No source/approval/task mutations from schedule recomputation in tested integrity case. | No bulk backfill/rescheduling authorized or performed. |
+
+[Saved-date report and exact tested SQL](evidence/cold-outreach-safeguards/SAVED-SCHEDULE-REPORT.md). Earlier local stored-date PARTIAL entries below are historical and superseded for this tested package. No current source evidence is claimed live. Next: prepare publication/application review with a fresh compatibility preflight and bounded rollback/reconciliation scope.
+
+Sending/enrichment, social publishing, Reddit/ad writes off; Stripe simulated; guard/crons unchanged. No hosted changes, push, merge, deployment or activation. Named contacts/tasks/Gmail and gameplay/server/host source unchanged. Tested work remains local and uncommitted on the existing QA branch; main untouched. Five production findings/seven deferrals remain OPEN.
+
+---
+
+## Reduced-load recovery — 70 local checks PASS; stored scheduling still PARTIAL
+
+| Area | Current result | Remaining work |
+|---|---|---|
+| Docker and test cleanup | Stable for focused tests; all seven exact roots independently absent. All 14 orphan fixtures stayed stopped; final QA/game health checks healthy. | Monitor resources before heavy runs; no gameplay certification. |
+| Business-calendar calculator and final gate | **38/38 focused groups PASS**, including calendar boundaries, confirmed-delivery holds and overlapping last-allowance race. | Legacy finalizer still writes acceptance-plus-minute enrollment dates; integrate persistent date calculation/refresh. |
+| Three cold emails across campaigns | Local normalized-recipient/prospect count, receipt deduplication, re-entry denial and uncertain-attempt holds PASS. | Authoritative hosted history scope/permissions, reviewed operational policy and separate application approval remain required. |
+| Existing coordinator protections with new gate | **32/32 full-schema regression groups PASS**; lint, syntax and frozen/offline-import Deno check PASS. | No full Website build/regression or live sender certificate. |
+
+[Final evidence and limitations](evidence/cold-outreach-safeguards/FINAL-REPORT.md). Earlier blocked records below are historical; fresh cleanup resolves current uncertainty without rewriting their failures. One review-SQL variable-reference defect and fictional fixture issues were fixed and replayed. **The whole scheduling module is not complete or live.** Next local fix is persistent enrollment next-action dates after confirmed delivery.
+
+Sending/enrichment off; guard/crons unchanged; Stripe simulated. No hosted changes, push, merge, deployment or activation. Game/server/host source, named records/tasks and Gmail unchanged. Existing five production findings/seven deferrals remain OPEN. Tested code/status/evidence remain uncommitted on the existing QA branch; main untouched.
+
+---
+
+## Docker diagnosis — 14 orphan fixtures stopped; focused verification still BLOCKED
+
+Two old isolated Website traffic stacks were identified by exact project/workdir labels. Their temporary workdirs are gone and no active commands referenced them. **All 14 containers are now confirmed stopped; data volumes retained.** Some shutdown responses timed out, so final state was verified separately; no pause was applied. Game services and the QA utility DB were excluded from these actions.
+
+The failure is narrowed to container runtime/exec I/O stalls, alongside measured active host paging/compression. This is not proof of a single cause. Even after load reduction, exact owned QA execution still times out. Cleanup remains unverified and **0/36 original application groups have run**. No test deadline/assertion changes, repeated heavy tests or additional restart. [Diagnosis, safe changes and next recovery scope](evidence/cold-outreach-safeguards/DIAGNOSIS-3.md).
+
+Next proposed step: a controlled reduced-load Desktop restart to clear stuck runtime state, with separate approval for its brief local game interruption; then verify orphan stacks remain stopped, exact cleanup and two reliable owned exec responses before testing. Sending/enrichment off; guard unchanged. No hosted changes, push, merge, deployment or activation. Candidate unchanged/uncommitted; findings and deferrals remain OPEN.
+
+---
+
+## Approved Docker restart — unstable again; scheduling/cap tests still BLOCKED
+
+The owner-approved Desktop restart completed and new backend/VM processes were verified. Desktop reached running and the engine briefly responded, but exact owned-directory cleanup timed out and the next engine probe timed out again. No database/application tests resumed. **0/36 original planned groups executed; cleanup remains unverified.** No repeated restarts, increased test limits or assertion weakening. [Approved restart evidence](evidence/cold-outreach-safeguards/approved-restart-summary.json).
+
+The brief local game-container interruption was authorized. Containers returned to running, with mixed/unhealthy health checks; no game execution or game/host code changes. The underlying infrastructure cause remains unproven. Next: investigate sustained local resource/engine instability before retrying the owned cleanup and focused tests. Earlier approval-needed wording below is historical and superseded by this completed restart attempt.
+
+Sending/enrichment off; guard/crons byte-identical. No hosted changes, push, merge, deployment or activation. Candidate unchanged and uncommitted locally; five production findings/seven deferrals remain OPEN.
+
+---
+
+## Docker recovery preflight — restart approval needed
+
+Docker Desktop processes and its socket are present, but engine and container-list requests both time out within 12 seconds. No heavy test was retried. The exact leftover test directory remains unverified; no cleanup success or application-test PASS is claimed. Resources: 31% memory free, approximately 18 GB swap used and 28 GiB free disk. These observations do not establish a root cause.
+
+A Desktop restart would also interrupt excluded local game containers, so it was not performed under the current restrictions. Next: obtain explicit permission for that brief interruption, restore engine responsiveness, verify token-matching cleanup, and run the focused tests sequentially. [Recovery preflight](evidence/cold-outreach-safeguards/recovery-preflight-2.json). Sending/enrichment remain off; guard/crons unchanged. No hosted changes, push, merge, deployment or activation.
+
+---
+
+## Business-day spacing and three-email cap — local verification BLOCKED
+
+| Safeguard | Current result | Still required |
+|---|---|---|
+| Business-day scheduling | Local review candidate prepared; syntax only passes. Existing finalizer still uses acceptance plus minutes. | Verify confirmed-delivery calendar timing, reconcile stored enrollment dates and test the handoff gate. |
+| Three cold emails across campaigns | Local recipient-wide gate prepared; no database assertions executed. | Verify deduplication, legacy/uncertain holds, identity aliases, fourth-email denial and concurrent campaigns. |
+| Local test infrastructure | QA container running but unhealthy; owned-directory setup timed out. | Restore Docker stability and verify exact disposable-directory cleanup before replay. |
+
+**0 of 36 planned application groups ran. No application PASS or production fix is claimed.** Node syntax and accepted-source/guard hashes pass. The exact owned directory could not be inspected within its bounded deadline; cleanup is unverified. No repeated heavy runs, timeout increases, Docker restart or assertion weakening. [Failure, scope and next steps](evidence/cold-outreach-safeguards/REPORT.md).
+
+Enrichment/sending off; guard/crons unchanged; Stripe simulated. No hosted changes, push, merge, deployment or activation. Named records, tasks and Gmail unchanged. Candidate/status/evidence remain uncommitted locally; main is untouched. Five production findings and seven deferrals remain OPEN.
+
+---
+
 ## Git metadata readable — verified local commit checkpoint
 
 The existing packed-refs file is fully readable again (4,852 bytes); expected branch/base commit/tree checks pass. Original metadata and refs are backed up. No refs/history rebuilding or new branch was needed. Pending scope is verified: three local test files, preserved regression/recovery evidence and status only. Passing 34-check prototype and recorded 52-check Node/Deno source hashes still match; scoped lint/syntax pass. Runtime, SQL, dependencies, guard/crons and game/host code remain unchanged. [Local commit scope and review](evidence/local-metadata-commit-review/REPORT.md).

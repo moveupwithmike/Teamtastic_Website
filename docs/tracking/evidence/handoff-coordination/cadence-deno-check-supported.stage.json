@@ -1,0 +1,45 @@
+{
+  "stage": "cadence-deno-check-supported",
+  "command": [
+    "deno",
+    "check",
+    "--config=devtools/handoff-adapter-prototype/deno.json",
+    "--frozen",
+    "--no-remote",
+    "--deny-import",
+    "devtools/cold-outreach-safeguards/verify.mjs",
+    "devtools/handoff-adapter-prototype/verify.mjs"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 0.64,
+  "resources_before": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n"
+    },
+    "swap": {
+      "exit": 1,
+      "text": "sysctl: sysctl fmt -1 1024 1: Operation not permitted\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   380Gi    25Gi    94%    3.8M  258M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "resources_after": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n"
+    },
+    "swap": {
+      "exit": 1,
+      "text": "sysctl: sysctl fmt -1 1024 1: Operation not permitted\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   380Gi    25Gi    94%    3.8M  258M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "max_child_rss_os_units": 237158400,
+  "sanitized_env": "allowlist only; no credentials/provider configuration; no inherited evidence capture flags except exact requested output path"
+}

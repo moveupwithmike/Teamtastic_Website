@@ -1,0 +1,76 @@
+{
+  "status": "PASS for tested local scope",
+  "unchanged": {
+    "vercel.json": {
+      "sha256": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c",
+      "matches_accepted_source": true
+    },
+    "supabase/functions/_shared/marketing-delivery.ts": {
+      "sha256": "f1fbe7b01e7ae7b6f268fec718e35e156150bf624b8e7de341371167991c6dde",
+      "matches_accepted_source": true
+    },
+    "supabase/functions/_shared/marketing-handoff.ts": {
+      "sha256": "fa9d4052b73ec7243ec4797c21dd0dd4a795a94522a038ef60ae95b3b08a8a31",
+      "matches_accepted_source": true
+    },
+    "devtools/stop-before-send/review-artifact/prepare_marketing_email_handoff.sql": {
+      "sha256": "30860ed13bec6814d121cefb2d1de1910f7b50aca8b7111592ab757dae79a923",
+      "matches_accepted_source": true
+    },
+    "supabase/migrations/20261123014159_reliable_marketing_email_history.sql": {
+      "sha256": "c4665de11e6a96452e195eabe47e0cd8d83108296a4ca33a4489900c9553351d",
+      "matches_accepted_source": true
+    },
+    "devtools/qa-owned-postgres/owned-cluster.mjs": {
+      "sha256": "b8e5e9f349cc1d43922755d0ab399659e12e0888c201f28c1061ba25c9d829c0",
+      "matches_accepted_source": true
+    },
+    "devtools/handoff-adapter-prototype/owned-driver.mjs": {
+      "sha256": "1224a488218280f4c11474b9ff902b53e2441ba480f59cab39e27b3adf35154d",
+      "matches_accepted_source": true
+    },
+    "devtools/handoff-adapter-prototype/deno.lock": {
+      "sha256": "93258fc4ebe4fe992b1d08d45682cd0e6589eea61e1b6c3ada67850153baed75",
+      "matches_accepted_source": true
+    },
+    "devtools/handoff-adapter-prototype/package-lock.json": {
+      "sha256": "486c9c4a0f2747992353cd443209d16baca6c21776b1731233920d4462059953",
+      "matches_accepted_source": true
+    },
+    "package.json": {
+      "sha256": "a87e716e3d3ea6130ddc99086f37753da4f850426ed7cc24cd48ba6e101fadf6",
+      "matches_accepted_source": true
+    },
+    "package-lock.json": {
+      "sha256": "51b9781981ccda17a60d7c334eb62cb5a60e4cd5b1ac59b51a20b317d58b7e79",
+      "matches_accepted_source": true
+    }
+  },
+  "tested_source_hashes": {
+    "devtools/cold-outreach-safeguards/review.sql": "632ca1df25df23339655051a4b05eaf47d0c767b99aadda0c3fca9aa6c929111",
+    "devtools/cold-outreach-safeguards/saved-schedule.sql": "af020e1fd5aac537d49095a2d6a93367dbd3308ec6014d6dc03fa4fe457dd3a6",
+    "devtools/cold-outreach-safeguards/saved-schedule-package.mjs": "7a47e33c7a5df6495475f99f38aa4cd3f67097b0b36deb0b0a4345918d347837",
+    "devtools/cold-outreach-safeguards/verify-saved-schedule.mjs": "63b0fce66754ea6fa0345a4dbbd2d8b39716bf6601e48f79d84dc2845d743409",
+    "devtools/cold-outreach-safeguards/verify.mjs": "a87667da3636a7c9d5ee976b103055db7b3c906d2576ae355b4b5423642c5ece",
+    "devtools/handoff-adapter-prototype/verify.mjs": "828c0b5400534af680e66b92e5e1bfc108afe984a44dc04a1260ca3559e337b9"
+  },
+  "rendered_package_sha256": "e5c144324cf3c41b639ccc43d02f0160c268dc8aca36e0da29a03e5b35b19088",
+  "results": {
+    "saved-schedule-focused-3.json": {
+      "passed": 36,
+      "cleanup": true
+    },
+    "saved-schedule-gate-regression.json": {
+      "passed": 38,
+      "cleanup": true
+    },
+    "saved-schedule-full-schema.json": {
+      "passed": 33,
+      "cleanup": true
+    }
+  },
+  "total_passing_groups": 107,
+  "cleanup": "all five exact owned roots independently absent",
+  "hosted_changes": false,
+  "commit_push_merge_deploy_activate": false
+}

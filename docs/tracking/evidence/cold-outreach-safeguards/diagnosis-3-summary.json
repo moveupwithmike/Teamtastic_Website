@@ -1,0 +1,33 @@
+{
+  "status": "BLOCKED \u2014 resource reduction completed, QA exec still times out",
+  "date": "2026-12-22",
+  "confirmed_findings": [
+    "Unix socket/context and basic engine ping/version respond; aggregate/container execution operations stall.",
+    "containerd log includes exec I/O drain context-deadline errors.",
+    "Short host sample shows active paging/compression, not just historically allocated swap.",
+    "Two orphan Website traffic stacks retained 14 running containers after their isolated temporary workdirs were deleted; no active command referenced those workdirs."
+  ],
+  "measured_rates_mib_per_second": {
+    "Swapins": 14.2,
+    "Swapouts": 0.0,
+    "Decompressions": 586.9,
+    "Compressions": 677.4
+  },
+  "safe_change": {
+    "action": "Reversibly stopped exactly 14 ownership-verified orphan Website fixture containers",
+    "projects": [
+      "teamtastic-traffic-961-68a9ac88",
+      "teamtastic-traffic-961-fe2d1db7"
+    ],
+    "final_state": "All 14 independently confirmed exited, none paused; data mounts retained",
+    "shutdown_note": "8 exited with 137 after bounded shutdown grace; these are disposable fixtures. No real/client DB or volume was removed. Retained fixture databases may require normal crash recovery if later restarted.",
+    "game_and_qa_utility": "No stop/pause/restart was requested for game services or the QA utility database",
+    "restoration": "Original IDs/project labels/restart policies retained in orphan-fixture-stop-plan.json; no automatic restoration/activation attempted."
+  },
+  "cleanup": "Still UNVERIFIED: exact token-check/removal command times out even after all 14 orphan containers stopped; delayed completion cannot be assumed.",
+  "tests": "No application tests resumed; 0/36 original planned groups executed. No assertion/test-deadline changes.",
+  "root_cause_limit": "Load reduction was justified, but it has not proven or resolved the underlying container runtime stall. No OOM, disk-full or single root cause established.",
+  "next_step": "Review a controlled Docker restart under reduced load to clear stuck runtime state; this would again briefly interrupt local game containers and needs explicit interruption approval. Verify the orphan stacks stay stopped, then two fast owned exec/cleanup checks before focused tests. If still unstable, preserve evidence and stop rather than repeating restarts.",
+  "restrictions": "Sending/enrichment off; guard/crons unchanged; no hosted changes, push, merge, deployment or activation. No unrelated app termination, resource-setting change, cache prune, volume deletion or restart this turn.",
+  "report": "docs/tracking/evidence/cold-outreach-safeguards/DIAGNOSIS-3.md"
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "name": "container_state",
+    "exit": 0,
+    "stdout": "{\"Status\":\"running\",\"Running\":true,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":2343,\"ExitCode\":0,\"Error\":\"\",\"StartedAt\":\"2026-12-22T13:10:45.568222793Z\",\"FinishedAt\":\"2026-12-22T13:10:28.51422025Z\",\"Health\":{\"Status\":\"unhealthy\",\"FailingStreak\":106,\"Log\":[{\"Start\":\"2026-12-22T16:28:21.200870792Z\",\"End\":\"2026-12-22T16:28:34.977278549Z\",\"ExitCode\":-1,\"Output\":\"Health check exceeded timeout (2s): 127.0.0.1:5432 - accepting connections\\n\"},{\"Start\":\"2026-12-22T16:28:45.048324429Z\",\"End\":\"2026-12-22T16:29:14.725177553Z\",\"ExitCode\":-1,\"Output\":\"Health check exceeded timeout (2s): 127.0.0.1:5432 - accepting connections\\n\"},{\"Start\":\"2026-12-22T16:29:24.31943321Z\",\"End\":\"2026-12-22T16:29:54.801493085Z\",\"ExitCode\":-1,\"Output\":\"timed out starting health check for container fd093be39aa0ccb13a3798edc0c20c65ce43a307e50a421b4b7c65bc79e56e77\"},{\"Start\":\"2026-12-22T16:30:04.929952548Z\",\"End\":\"2026-12-22T16:30:35.161366048Z\",\"ExitCode\":-1,\"Output\":\"timed out starting health check for container fd093be39aa0ccb13a3798edc0c20c65ce43a307e50a421b4b7c65bc79e56e77\"},{\"Start\":\"2026-12-22T16:30:46.26257897Z\",\"End\":\"2026-12-22T16:31:17.124302012Z\",\"ExitCode\":-1,\"Output\":\"timed out starting health check for container fd093be39aa0ccb13a3798edc0c20c65ce43a307e50a421b4b7c65bc79e56e77\"}]}}\n",
+    "stderr": "",
+    "elapsed_seconds": 0.802
+  },
+  {
+    "name": "owned_root",
+    "status": "timeout",
+    "limit_seconds": 10,
+    "elapsed_seconds": 10.043
+  }
+]

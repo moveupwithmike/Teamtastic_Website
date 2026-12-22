@@ -1,3 +1,4 @@
+import {savedSchedulePackage} from '../cold-outreach-safeguards/saved-schedule-package.mjs';
 import {preparePostTransitionNet} from '../pg-net-permission-review/post-transition-fixture.mjs';
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -9,8 +10,10 @@ import { withCoordinatedHandoff } from '../../supabase/functions/_shared/marketi
 import { deliverMarketingEmail } from '../../supabase/functions/_shared/marketing-delivery.ts';
 import { startupStep } from './startup-diagnostics.mjs';
 const out = process.argv[2];
-const postTransition=process.argv[3]==='--post-transition';
-if(process.argv.length>4||(process.argv[3]&&!postTransition))throw Error('Unknown local test mode');
+const modes=process.argv.slice(3);
+if(new Set(modes).size!==modes.length||modes.some(x=>!['--post-transition','--cadence','--saved-schedule'].includes(x)))throw Error('Unknown local test mode');
+const postTransition=modes.includes('--post-transition'),cadence=modes.includes('--cadence'),savedSchedule=modes.includes('--saved-schedule');
+if(savedSchedule&&!cadence)throw Error('Saved schedule mode requires cadence fixture');
 let netFixture;
 if (!out) throw Error('A new local evidence path is required');
 try { await readFile(out); throw Error('Existing evidence refused'); } catch (e) { if (e.code !== 'ENOENT') throw e; }
@@ -50,6 +53,27 @@ try {
   });
   const handoff = await readFile(new URL('../stop-before-send/review-artifact/prepare_marketing_email_handoff.sql', import.meta.url), 'utf8');
   await sql.unsafe(handoff);
+  if(cadence){
+    const evidence=await readFile(new URL('../../supabase/migrations/20261122123257_restore_eddy_cancellation_and_email_evidence.sql',import.meta.url),'utf8');
+    const ddl=evidence.slice(evidence.indexOf('create table public.email_delivery_evidence'),evidence.indexOf('create function public.record_email_delivery_evidence'));
+    const candidate=await readFile(new URL('../cold-outreach-safeguards/review.sql',import.meta.url),'utf8');
+    result.cadence_source_hashes={delivery_evidence_ddl:createHash('sha256').update(ddl).digest('hex'),candidate:createHash('sha256').update(candidate).digest('hex')};
+    await sql.unsafe(ddl);await sql.unsafe('create policy fictional_delivery_backend on public.email_delivery_evidence to service_role using(true) with check(true)');
+    await sql.unsafe(candidate);
+    if(savedSchedule){
+      const pkg=await savedSchedulePackage();result.saved_schedule_package_sha256=createHash('sha256').update(pkg).digest('hex');await sql.unsafe(pkg);
+      await check('saved schedule functions remain invoker-only and backend-only with RLS',async()=>{
+        const names=['public.refresh_cold_outreach_schedule(uuid,timestamptz)','public.try_refresh_cold_outreach_schedule(uuid,timestamptz)','public.cold_outreach_touch_count(uuid,text,uuid,uuid)','public.finalize_marketing_email_attempt(uuid)'];
+        for(const signature of names){
+          assert.equal((await sql`select prosecdef from pg_proc where oid=${signature}::regprocedure`)[0].prosecdef,false);
+          for(const role of ['anon','authenticated'])assert.equal((await sql`select has_function_privilege(${role},${signature},'EXECUTE') ok`)[0].ok,false);
+          assert.equal((await sql`select has_function_privilege('service_role',${signature},'EXECUTE') ok`)[0].ok,true);
+        }
+        assert.equal((await sql`select relrowsecurity from pg_class where oid='public.cold_outreach_schedule_state'::regclass`)[0].relrowsecurity,true);
+        for(const role of ['anon','authenticated'])for(const permission of ['SELECT','INSERT','UPDATE'])assert.equal((await sql`select has_table_privilege(${role},'public.cold_outreach_schedule_state',${permission}) ok`)[0].ok,false);
+      });
+    }
+  }
   serviceDriver = await driver();
   await serviceDriver.pool`set role service_role`;
   adapterDriver = await driver();
@@ -89,6 +113,11 @@ try {
     await sql.unsafe('truncate '+captured.map(t=>'"'+t.schema+'"."'+t.relname+'"').concat('public.escalation_rules','public.marketing_email_handoff_claims').join(',')+' restart identity cascade');
     const p=randomUUID(),c=randomUUID(),draft=randomUUID(),seq=randomUUID(),enrollment=randomUUID();
     active={p,c,draft,seq,enrollment,email:'fictional-'+p+'@example.invalid',calls:0};
+    if(cadence){
+      await sql.unsafe('truncate public.cold_outreach_policy,public.cold_outreach_history_reviews,public.email_delivery_evidence');
+      await sql`insert into public.cold_outreach_policy values(true,'FICTIONAL-REGRESSION-NOT-LIVE','America/New_York','00:00','23:59:59','2025-01-01','2028-12-31','{}',3,4)`;
+      await sql`insert into public.cold_outreach_history_reviews values(${active.email},true,now()+interval '1 hour','fictional-owned-regression-history')`;
+    }
     await sql`insert into public.eddie_campaigns(id,offer,landing_path,assets,created_by,research_status,approved_at,approved_by) values(${c},'Fictional replay offer','/fictional','{}','fictional-owner','researching',now(),'fictional-owner')`;
     await sql`insert into public.system_config(id,master_enabled,prospecting_enabled,outbound_mode,outbound_auto_paused,active_sales_campaign_id,phase4_escalation_enabled,sequence_followups_enabled) values(true,true,true,'review',false,${c},false,false)`;
     await sql`insert into public.prospects(id,full_name,email) values(${p},'[EDDY QA] Fictional adapter prospect',${active.email})`;
