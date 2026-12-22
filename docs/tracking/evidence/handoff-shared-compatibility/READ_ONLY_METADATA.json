@@ -1,0 +1,727 @@
+{
+  "catalog": {
+    "triggers": [
+      {
+        "table_name": "messages",
+        "tgname": "messages_handle_inbound",
+        "tgenabled": "O",
+        "definition": "CREATE TRIGGER messages_handle_inbound AFTER INSERT ON public.messages FOR EACH ROW WHEN ((new.direction = 'inbound'::text)) EXECUTE FUNCTION automation.handle_inbound_message()",
+        "function_name": "automation.handle_inbound_message()",
+        "security_definer": false,
+        "function_hash": "fbf13532ad31232173d635885cb18c96"
+      },
+      {
+        "table_name": "messages",
+        "tgname": "messages_touch_updated_at",
+        "tgenabled": "O",
+        "definition": "CREATE TRIGGER messages_touch_updated_at BEFORE UPDATE ON public.messages FOR EACH ROW EXECUTE FUNCTION automation.touch_updated_at()",
+        "function_name": "automation.touch_updated_at()",
+        "security_definer": false,
+        "function_hash": "8d7f7f671fafd0d75ac6d622a2da802c"
+      },
+      {
+        "table_name": "outreach_drafts",
+        "tgname": "eddie_evidence_draft_guard",
+        "tgenabled": "O",
+        "definition": "CREATE TRIGGER eddie_evidence_draft_guard BEFORE INSERT OR UPDATE OF status, body_text, subject ON public.outreach_drafts FOR EACH ROW EXECUTE FUNCTION automation.guard_eddie_evidence_draft()",
+        "function_name": "automation.guard_eddie_evidence_draft()",
+        "security_definer": false,
+        "function_hash": "bf08f2e736458089d4cdbc1fa5c92a9d"
+      },
+      {
+        "table_name": "outreach_drafts",
+        "tgname": "outreach_drafts_phase4_escalation",
+        "tgenabled": "O",
+        "definition": "CREATE TRIGGER outreach_drafts_phase4_escalation AFTER INSERT OR UPDATE OF subject, body_text ON public.outreach_drafts FOR EACH ROW EXECUTE FUNCTION automation.evaluate_pipeline_draft()",
+        "function_name": "automation.evaluate_pipeline_draft()",
+        "security_definer": false,
+        "function_hash": "9688647242d98ed89c70e0cc2bc21233"
+      },
+      {
+        "table_name": "outreach_drafts",
+        "tgname": "outreach_drafts_touch_updated_at",
+        "tgenabled": "O",
+        "definition": "CREATE TRIGGER outreach_drafts_touch_updated_at BEFORE UPDATE ON public.outreach_drafts FOR EACH ROW EXECUTE FUNCTION automation.touch_updated_at()",
+        "function_name": "automation.touch_updated_at()",
+        "security_definer": false,
+        "function_hash": "8d7f7f671fafd0d75ac6d622a2da802c"
+      },
+      {
+        "table_name": "prospects",
+        "tgname": "prospects_touch_updated_at",
+        "tgenabled": "O",
+        "definition": "CREATE TRIGGER prospects_touch_updated_at BEFORE UPDATE ON public.prospects FOR EACH ROW EXECUTE FUNCTION automation.touch_updated_at()",
+        "function_name": "automation.touch_updated_at()",
+        "security_definer": false,
+        "function_hash": "8d7f7f671fafd0d75ac6d622a2da802c"
+      },
+      {
+        "table_name": "sequence_enrollments",
+        "tgname": "sequence_enrollments_touch_updated_at",
+        "tgenabled": "O",
+        "definition": "CREATE TRIGGER sequence_enrollments_touch_updated_at BEFORE UPDATE ON public.sequence_enrollments FOR EACH ROW EXECUTE FUNCTION automation.touch_updated_at()",
+        "function_name": "automation.touch_updated_at()",
+        "security_definer": false,
+        "function_hash": "8d7f7f671fafd0d75ac6d622a2da802c"
+      }
+    ],
+    "constraints": [
+      {
+        "table_name": "marketing_email_attempts",
+        "conname": "marketing_email_attempts_check",
+        "definition": "CHECK (((status <> ALL (ARRAY['accepted'::text, 'recorded'::text])) OR ((provider_message_id IS NOT NULL) AND (accepted_at IS NOT NULL))))"
+      },
+      {
+        "table_name": "marketing_email_attempts",
+        "conname": "marketing_email_attempts_idempotency_key_key",
+        "definition": "UNIQUE (idempotency_key)"
+      },
+      {
+        "table_name": "marketing_email_attempts",
+        "conname": "marketing_email_attempts_kind_check",
+        "definition": "CHECK ((kind = ANY (ARRAY['prospecting'::text, 'nurture'::text])))"
+      },
+      {
+        "table_name": "marketing_email_attempts",
+        "conname": "marketing_email_attempts_pkey",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table_name": "marketing_email_attempts",
+        "conname": "marketing_email_attempts_prospect_id_fkey",
+        "definition": "FOREIGN KEY (prospect_id) REFERENCES prospects(id)"
+      },
+      {
+        "table_name": "marketing_email_attempts",
+        "conname": "marketing_email_attempts_provider_message_id_key",
+        "definition": "UNIQUE (provider_message_id)"
+      },
+      {
+        "table_name": "marketing_email_attempts",
+        "conname": "marketing_email_attempts_status_check",
+        "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'blocked'::text, 'uncertain'::text, 'accepted'::text, 'recorded'::text])))"
+      },
+      {
+        "table_name": "messages",
+        "conname": "messages_channel_check",
+        "definition": "CHECK ((channel = 'email'::text))"
+      },
+      {
+        "table_name": "messages",
+        "conname": "messages_classification_check",
+        "definition": "CHECK (((classification IS NULL) OR (classification = ANY (ARRAY['interested'::text, 'pricing_request'::text, 'booking_request'::text, 'objection'::text, 'not_now'::text, 'not_interested'::text, 'question'::text, 'referral'::text, 'unsubscribe'::text, 'out_of_office'::text, 'complaint'::text, 'legal'::text, 'unknown'::text]))))"
+      },
+      {
+        "table_name": "messages",
+        "conname": "messages_classification_confidence_check",
+        "definition": "CHECK (((classification_confidence IS NULL) OR ((classification_confidence >= (0)::numeric) AND (classification_confidence <= (1)::numeric))))"
+      },
+      {
+        "table_name": "messages",
+        "conname": "messages_direction_check",
+        "definition": "CHECK ((direction = ANY (ARRAY['inbound'::text, 'outbound'::text])))"
+      },
+      {
+        "table_name": "messages",
+        "conname": "messages_message_type_check",
+        "definition": "CHECK ((message_type = ANY (ARRAY['inbound_reply'::text, 'inbound_confirmation'::text, 'nurture'::text, 'prospecting'::text, 'client_lifecycle'::text, 'manual'::text, 'internal_notification'::text, 'booking'::text, 'proposal'::text])))"
+      },
+      {
+        "table_name": "messages",
+        "conname": "messages_pkey",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table_name": "messages",
+        "conname": "messages_prospect_id_fkey",
+        "definition": "FOREIGN KEY (prospect_id) REFERENCES prospects(id) ON DELETE SET NULL"
+      },
+      {
+        "table_name": "messages",
+        "conname": "messages_sequence_enrollment_id_fkey",
+        "definition": "FOREIGN KEY (sequence_enrollment_id) REFERENCES sequence_enrollments(id) ON DELETE SET NULL"
+      },
+      {
+        "table_name": "messages",
+        "conname": "messages_status_check",
+        "definition": "CHECK ((status = ANY (ARRAY['draft'::text, 'approval_required'::text, 'queued'::text, 'reserved'::text, 'sent'::text, 'delivered'::text, 'received'::text, 'failed'::text, 'bounced'::text, 'complained'::text, 'suppressed'::text])))"
+      },
+      {
+        "table_name": "outreach_drafts",
+        "conname": "outreach_drafts_campaign_id_fkey",
+        "definition": "FOREIGN KEY (campaign_id) REFERENCES eddie_campaigns(id)"
+      },
+      {
+        "table_name": "outreach_drafts",
+        "conname": "outreach_drafts_check",
+        "definition": "CHECK (((status <> 'approved'::text) OR ((approved_at IS NOT NULL) AND (approved_by IS NOT NULL))))"
+      },
+      {
+        "table_name": "outreach_drafts",
+        "conname": "outreach_drafts_fingerprint_key",
+        "definition": "UNIQUE (fingerprint)"
+      },
+      {
+        "table_name": "outreach_drafts",
+        "conname": "outreach_drafts_pkey",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table_name": "outreach_drafts",
+        "conname": "outreach_drafts_prospect_id_fkey",
+        "definition": "FOREIGN KEY (prospect_id) REFERENCES prospects(id) ON DELETE CASCADE"
+      },
+      {
+        "table_name": "outreach_drafts",
+        "conname": "outreach_drafts_sent_requires_metadata",
+        "definition": "CHECK (((status <> 'sent'::text) OR ((sent_at IS NOT NULL) AND (provider_message_id IS NOT NULL))))"
+      },
+      {
+        "table_name": "outreach_drafts",
+        "conname": "outreach_drafts_sequence_enrollment_id_fkey",
+        "definition": "FOREIGN KEY (sequence_enrollment_id) REFERENCES sequence_enrollments(id) ON DELETE SET NULL"
+      },
+      {
+        "table_name": "outreach_drafts",
+        "conname": "outreach_drafts_signal_id_fkey",
+        "definition": "FOREIGN KEY (signal_id) REFERENCES signals(id) ON DELETE SET NULL"
+      },
+      {
+        "table_name": "outreach_drafts",
+        "conname": "outreach_drafts_source_run_id_fkey",
+        "definition": "FOREIGN KEY (source_run_id) REFERENCES source_runs(id) ON DELETE SET NULL"
+      },
+      {
+        "table_name": "outreach_drafts",
+        "conname": "outreach_drafts_status_check",
+        "definition": "CHECK ((status = ANY (ARRAY['draft'::text, 'review'::text, 'approved'::text, 'rejected'::text, 'retired'::text, 'sending'::text, 'sent'::text, 'failed'::text])))"
+      },
+      {
+        "table_name": "suppression_list",
+        "conname": "suppression_list_email_normalized_key",
+        "definition": "UNIQUE (email_normalized)"
+      },
+      {
+        "table_name": "suppression_list",
+        "conname": "suppression_list_pkey",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table_name": "suppression_list",
+        "conname": "suppression_list_reason_check",
+        "definition": "CHECK ((reason = ANY (ARRAY['unsubscribe'::text, 'complaint'::text, 'hard_bounce'::text, 'manual'::text, 'legal'::text, 'invalid'::text])))"
+      }
+    ],
+    "writer_functions": [
+      {
+        "nspname": "automation",
+        "proname": "handle_inbound_message",
+        "args": "",
+        "prosecdef": false,
+        "owner": "postgres",
+        "hash": "fbf13532ad31232173d635885cb18c96"
+      },
+      {
+        "nspname": "public",
+        "proname": "begin_marketing_email_attempt",
+        "args": "p_key text, p_kind text, p_source_id uuid, p_step_type text, p_message jsonb",
+        "prosecdef": false,
+        "owner": "postgres",
+        "hash": "c85ec4c3c1bef86b4b1a04bef780d82b"
+      },
+      {
+        "nspname": "public",
+        "proname": "claim_campaign_outreach",
+        "args": "",
+        "prosecdef": false,
+        "owner": "postgres",
+        "hash": "eb9c124b47d54f063619995c3c79ec55"
+      },
+      {
+        "nspname": "public",
+        "proname": "finalize_marketing_email_attempt",
+        "args": "p_attempt_id uuid",
+        "prosecdef": false,
+        "owner": "postgres",
+        "hash": "4b9d2e7647539c51d47e1e80fcc9aef6"
+      },
+      {
+        "nspname": "public",
+        "proname": "finalize_proposal_send",
+        "args": "p_proposal_id uuid, p_provider_message_id text, p_from_address text, p_subject text, p_body_text text, p_sent_at timestamp with time zone, p_actor text",
+        "prosecdef": false,
+        "owner": "postgres",
+        "hash": "db88c975ba4b53c2ec60f8453b3abe83"
+      },
+      {
+        "nspname": "public",
+        "proname": "finalize_sales_response_send",
+        "args": "p_response_id uuid, p_provider_message_id text, p_from_address text, p_subject text, p_body_text text, p_sent_at timestamp with time zone, p_actor text",
+        "prosecdef": false,
+        "owner": "postgres",
+        "hash": "dd5b955433aa41ad8feab3538f73beec"
+      },
+      {
+        "nspname": "public",
+        "proname": "settle_marketing_email_attempt",
+        "args": "p_attempt_id uuid, p_provider_message_id text, p_accepted_at timestamp with time zone, p_reserved boolean, p_error text",
+        "prosecdef": false,
+        "owner": "postgres",
+        "hash": "bce2f42f3b1961920602cacc4fea904e"
+      }
+    ],
+    "roles": [
+      {
+        "rolname": "authenticated",
+        "rolcanlogin": false,
+        "rolsuper": false,
+        "rolbypassrls": false,
+        "rolinherit": true,
+        "rolconnlimit": -1
+      },
+      {
+        "rolname": "anon",
+        "rolcanlogin": false,
+        "rolsuper": false,
+        "rolbypassrls": false,
+        "rolinherit": true,
+        "rolconnlimit": -1
+      },
+      {
+        "rolname": "service_role",
+        "rolcanlogin": false,
+        "rolsuper": false,
+        "rolbypassrls": true,
+        "rolinherit": true,
+        "rolconnlimit": -1
+      },
+      {
+        "rolname": "postgres",
+        "rolcanlogin": true,
+        "rolsuper": false,
+        "rolbypassrls": true,
+        "rolinherit": true,
+        "rolconnlimit": -1
+      },
+      {
+        "rolname": "authenticator",
+        "rolcanlogin": true,
+        "rolsuper": false,
+        "rolbypassrls": false,
+        "rolinherit": false,
+        "rolconnlimit": -1
+      }
+    ],
+    "view": " WITH lead_status AS (\n         SELECT 'lead'::text AS record_type,\n            l.id AS record_id,\n                CASE\n                    WHEN (l.context ->> 'synthetic_test'::text) = 'true'::text THEN 'test_qa'::text\n                    WHEN NULLIF(l.context ->> 'certification_id'::text, ''::text) IS NOT NULL OR NULLIF(l.context ->> 'certification_run_id'::text, ''::text) IS NOT NULL THEN 'certification'::text\n                    ELSE COALESCE(c.classification, 'production'::text)\n                END AS classification,\n                CASE\n                    WHEN (l.context ->> 'synthetic_test'::text) = 'true'::text THEN 'synthetic_marker'::text\n                    WHEN c.record_id IS NOT NULL THEN 'explicit'::text\n                    ELSE 'inbound_submission'::text\n                END AS classification_source,\n            c.classified_at\n           FROM leads l\n             LEFT JOIN latest_production_record_classifications c ON c.record_type = 'lead'::text AND c.record_id = l.id\n        ), prospect_lineage AS (\n         SELECT l.prospect_id,\n            s.classification\n           FROM leads l\n             JOIN lead_status s ON s.record_id = l.id\n          WHERE l.prospect_id IS NOT NULL\n        UNION\n         SELECT b.prospect_id,\n            s.classification\n           FROM bookings b\n             JOIN lead_status s ON s.record_id = b.lead_id\n          WHERE b.prospect_id IS NOT NULL\n        UNION\n         SELECT b.prospect_id,\n                CASE\n                    WHEN (b.context ->> 'synthetic_test'::text) = 'true'::text THEN 'test_qa'::text\n                    ELSE COALESCE(c.classification, 'production'::text)\n                END AS \"coalesce\"\n           FROM bookings b\n             LEFT JOIN latest_production_record_classifications c ON c.record_type = 'booking'::text AND c.record_id = b.id\n          WHERE b.lead_id IS NULL AND b.prospect_id IS NOT NULL AND b.source = 'book_page'::text AND b.confirmed_at IS NOT NULL AND b.google_event_id IS NOT NULL\n        ), prospect_rollup AS (\n         SELECT prospect_lineage.prospect_id,\n            count(DISTINCT prospect_lineage.classification) AS classes,\n            min(prospect_lineage.classification) AS only_class\n           FROM prospect_lineage\n          GROUP BY prospect_lineage.prospect_id\n        ), prospect_status AS (\n         SELECT 'prospect'::text AS record_type,\n            p.id AS record_id,\n                CASE\n                    WHEN (p.metadata ->> 'synthetic_test'::text) = 'true'::text THEN 'test_qa'::text\n                    WHEN c.record_id IS NOT NULL THEN c.classification\n                    WHEN r.classes = 1 THEN r.only_class\n                    WHEN r.classes > 1 THEN 'unresolved'::text\n                    WHEN p.source = ANY (ARRAY['apollo'::text, 'research'::text, 'apify'::text]) THEN 'research_seed'::text\n                    ELSE 'unresolved'::text\n                END AS classification,\n                CASE\n                    WHEN c.record_id IS NOT NULL THEN 'explicit'::text\n                    ELSE 'inquiry_lineage'::text\n                END AS classification_source,\n            c.classified_at\n           FROM prospects p\n             LEFT JOIN prospect_rollup r ON r.prospect_id = p.id\n             LEFT JOIN latest_production_record_classifications c ON c.record_type = 'prospect'::text AND c.record_id = p.id\n        ), booking_status AS (\n         SELECT 'booking'::text AS record_type,\n            b.id AS record_id,\n                CASE\n                    WHEN (b.context ->> 'synthetic_test'::text) = 'true'::text THEN 'test_qa'::text\n                    WHEN l.classification IS NOT NULL AND l.classification <> 'production'::text THEN l.classification\n                    WHEN p.classification IS NOT NULL AND p.classification <> 'production'::text THEN p.classification\n                    ELSE COALESCE(c.classification, l.classification, p.classification, 'unresolved'::text)\n                END AS classification,\n                CASE\n                    WHEN c.record_id IS NOT NULL THEN 'explicit'::text\n                    ELSE 'inquiry_lineage'::text\n                END AS classification_source,\n            c.classified_at\n           FROM bookings b\n             LEFT JOIN lead_status l ON l.record_id = b.lead_id\n             LEFT JOIN prospect_status p ON p.record_id = b.prospect_id\n             LEFT JOIN latest_production_record_classifications c ON c.record_type = 'booking'::text AND c.record_id = b.id\n        ), dependent_status AS (\n         SELECT 'deal'::text AS record_type,\n            d.id AS record_id,\n                CASE\n                    WHEN b.classification IS NOT NULL AND b.classification <> 'production'::text THEN b.classification\n                    WHEN p.classification IS NOT NULL AND p.classification <> 'production'::text THEN p.classification\n                    ELSE COALESCE(c.classification, p.classification, 'unresolved'::text)\n                END AS classification,\n                CASE\n                    WHEN c.record_id IS NOT NULL THEN 'explicit'::text\n                    ELSE 'prospect_lineage'::text\n                END AS classification_source,\n            c.classified_at\n           FROM deals d\n             LEFT JOIN prospect_status p ON p.record_id = d.prospect_id\n             LEFT JOIN booking_status b ON d.stage_source = 'booking_confirmed'::text AND b.record_id::text = d.stage_source_id\n             LEFT JOIN latest_production_record_classifications c ON c.record_type = 'deal'::text AND c.record_id = d.id\n        UNION ALL\n         SELECT 'task'::text,\n            t.id,\n                CASE\n                    WHEN p.classification IS NOT NULL AND p.classification <> 'production'::text THEN p.classification\n                    ELSE COALESCE(c.classification, p.classification,\n                    CASE\n                        WHEN t.prospect_id IS NULL THEN 'production'::text\n                        ELSE 'unresolved'::text\n                    END)\n                END AS \"coalesce\",\n                CASE\n                    WHEN c.record_id IS NOT NULL THEN 'explicit'::text\n                    ELSE 'prospect_lineage'::text\n                END AS \"case\",\n            c.classified_at\n           FROM tasks t\n             LEFT JOIN prospect_status p ON p.record_id = t.prospect_id\n             LEFT JOIN latest_production_record_classifications c ON c.record_type = 'task'::text AND c.record_id = t.id\n        UNION ALL\n         SELECT 'client'::text,\n            cl.id,\n                CASE\n                    WHEN p.classification IS NOT NULL AND p.classification <> 'production'::text THEN p.classification\n                    ELSE COALESCE(c.classification, p.classification, 'unresolved'::text)\n                END AS \"coalesce\",\n                CASE\n                    WHEN c.record_id IS NOT NULL THEN 'explicit'::text\n                    ELSE 'prospect_lineage'::text\n                END AS \"case\",\n            c.classified_at\n           FROM clients cl\n             LEFT JOIN prospect_status p ON p.record_id = cl.primary_prospect_id\n             LEFT JOIN latest_production_record_classifications c ON c.record_type = 'client'::text AND c.record_id = cl.id\n        )\n SELECT lead_status.record_type,\n    lead_status.record_id,\n    lead_status.classification,\n    lead_status.classification_source,\n    lead_status.classified_at\n   FROM lead_status\nUNION ALL\n SELECT prospect_status.record_type,\n    prospect_status.record_id,\n    prospect_status.classification,\n    prospect_status.classification_source,\n    prospect_status.classified_at\n   FROM prospect_status\nUNION ALL\n SELECT booking_status.record_type,\n    booking_status.record_id,\n    booking_status.classification,\n    booking_status.classification_source,\n    booking_status.classified_at\n   FROM booking_status\nUNION ALL\n SELECT dependent_status.record_type,\n    dependent_status.record_id,\n    dependent_status.classification,\n    dependent_status.classification_source,\n    dependent_status.classified_at\n   FROM dependent_status;"
+  },
+  "access": {
+    "permissions": [
+      {
+        "role_name": "anon",
+        "table_name": "marketing_email_attempts",
+        "sel": false,
+        "ins": false,
+        "upd": false
+      },
+      {
+        "role_name": "anon",
+        "table_name": "messages",
+        "sel": false,
+        "ins": false,
+        "upd": false
+      },
+      {
+        "role_name": "anon",
+        "table_name": "outreach_drafts",
+        "sel": false,
+        "ins": false,
+        "upd": false
+      },
+      {
+        "role_name": "anon",
+        "table_name": "production_record_classification_status",
+        "sel": false,
+        "ins": false,
+        "upd": false
+      },
+      {
+        "role_name": "anon",
+        "table_name": "prospects",
+        "sel": false,
+        "ins": false,
+        "upd": false
+      },
+      {
+        "role_name": "anon",
+        "table_name": "sequence_enrollments",
+        "sel": false,
+        "ins": false,
+        "upd": false
+      },
+      {
+        "role_name": "anon",
+        "table_name": "suppression_list",
+        "sel": false,
+        "ins": false,
+        "upd": false
+      },
+      {
+        "role_name": "anon",
+        "table_name": "system_config",
+        "sel": false,
+        "ins": false,
+        "upd": false
+      },
+      {
+        "role_name": "authenticated",
+        "table_name": "marketing_email_attempts",
+        "sel": false,
+        "ins": false,
+        "upd": false
+      },
+      {
+        "role_name": "authenticated",
+        "table_name": "messages",
+        "sel": false,
+        "ins": false,
+        "upd": false
+      },
+      {
+        "role_name": "authenticated",
+        "table_name": "outreach_drafts",
+        "sel": false,
+        "ins": false,
+        "upd": false
+      },
+      {
+        "role_name": "authenticated",
+        "table_name": "production_record_classification_status",
+        "sel": false,
+        "ins": false,
+        "upd": false
+      },
+      {
+        "role_name": "authenticated",
+        "table_name": "prospects",
+        "sel": false,
+        "ins": false,
+        "upd": false
+      },
+      {
+        "role_name": "authenticated",
+        "table_name": "sequence_enrollments",
+        "sel": false,
+        "ins": false,
+        "upd": false
+      },
+      {
+        "role_name": "authenticated",
+        "table_name": "suppression_list",
+        "sel": false,
+        "ins": false,
+        "upd": false
+      },
+      {
+        "role_name": "authenticated",
+        "table_name": "system_config",
+        "sel": false,
+        "ins": false,
+        "upd": false
+      },
+      {
+        "role_name": "service_role",
+        "table_name": "marketing_email_attempts",
+        "sel": true,
+        "ins": true,
+        "upd": true
+      },
+      {
+        "role_name": "service_role",
+        "table_name": "messages",
+        "sel": true,
+        "ins": true,
+        "upd": true
+      },
+      {
+        "role_name": "service_role",
+        "table_name": "outreach_drafts",
+        "sel": true,
+        "ins": true,
+        "upd": true
+      },
+      {
+        "role_name": "service_role",
+        "table_name": "production_record_classification_status",
+        "sel": true,
+        "ins": true,
+        "upd": true
+      },
+      {
+        "role_name": "service_role",
+        "table_name": "prospects",
+        "sel": true,
+        "ins": true,
+        "upd": true
+      },
+      {
+        "role_name": "service_role",
+        "table_name": "sequence_enrollments",
+        "sel": true,
+        "ins": true,
+        "upd": true
+      },
+      {
+        "role_name": "service_role",
+        "table_name": "suppression_list",
+        "sel": true,
+        "ins": true,
+        "upd": true
+      },
+      {
+        "role_name": "service_role",
+        "table_name": "system_config",
+        "sel": true,
+        "ins": true,
+        "upd": true
+      }
+    ],
+    "policies": [
+      {
+        "tablename": "marketing_email_attempts",
+        "policyname": "marketing_email_backend_only",
+        "roles": [
+          "service_role"
+        ],
+        "cmd": "ALL",
+        "qual": "true",
+        "with_check": "true"
+      }
+    ],
+    "functions": [
+      {
+        "nspname": "automation",
+        "proname": "handle_inbound_message",
+        "signature": "automation.handle_inbound_message()",
+        "prosecdef": false,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "anon": false,
+        "authenticated": false,
+        "service_role": false,
+        "definition": "CREATE OR REPLACE FUNCTION automation.handle_inbound_message()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\ndeclare negative boolean; permanent_suppression boolean;\nbegin\n  if new.direction<>'inbound' or new.prospect_id is null then return new; end if;\n  negative:=new.classification in ('unsubscribe','not_interested','complaint','legal');\n  -- Every reply stops cold outreach, even when classification is uncertain.\n  update public.sequence_enrollments set status='stopped_reply',stopped_reason=coalesce(new.classification,'inbound_reply'),next_action_at=null,updated_at=now()\n    where prospect_id=new.prospect_id and status in ('pending','active','paused');\n  update public.outreach_drafts set status='rejected',approval_notes='Cold outreach stopped after inbound reply '||new.id,updated_at=now()\n    where prospect_id=new.prospect_id and status in ('draft','review','approved','failed');\n  update public.tasks set status='cancelled',updated_at=now()\n    where prospect_id=new.prospect_id and status in ('open','in_progress') and fingerprint like 'holiday:followup:%';\n  if negative then\n    insert into public.suppression_list(email,reason,source,provider_event_id)\n    select address,case when new.classification='unsubscribe' then 'unsubscribe' else 'manual' end,'gmail_reply:'||new.classification,new.provider_message_id\n    from (select lower(trim(new.from_address)) address union select email_normalized from public.prospects where id=new.prospect_id) x\n    where nullif(address,'') is not null on conflict(email_normalized) do nothing;\n    update public.leads set unsubscribed=true,updated_at=now() where prospect_id=new.prospect_id;\n  end if;\n  select exists(select 1 from public.suppression_list s join public.prospects p on s.email_normalized=p.email_normalized where p.id=new.prospect_id) into permanent_suppression;\n  update public.prospects set last_inbound_at=greatest(last_inbound_at,coalesce(new.received_at,new.created_at)),\n    status=case when permanent_suppression or status='suppressed' then 'suppressed'\n      when new.classification in ('interested','pricing_request','booking_request') then 'interested' else 'replied' end,updated_at=now() where id=new.prospect_id;\n  insert into public.tasks(prospect_id,title,description,priority,due_at,assigned_to,source,fingerprint)\n  values(new.prospect_id,case when negative then 'Review contact suppression' else 'Review reply: '||coalesce(new.subject,'(no subject)') end,\n    'Classification: '||coalesce(new.classification,'unknown')||'. Cold follow-ups stopped. Read the customer message before choosing the next action.',\n    case when new.classification in ('complaint','legal') then 'urgent' else 'high' end,\n    now()+case when new.classification in ('interested','pricing_request','booking_request','unsubscribe','complaint','legal') then interval '15 minutes' else interval '2 hours' end,\n    'michael','inbound_reply','inbound-reply-review:'||new.id)\n  on conflict(fingerprint) where fingerprint is not null do nothing;\n  return new;\nend\n$function$\n"
+      },
+      {
+        "nspname": "public",
+        "proname": "begin_marketing_email_attempt",
+        "signature": "begin_marketing_email_attempt(text,text,uuid,text,jsonb)",
+        "prosecdef": false,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "anon": false,
+        "authenticated": false,
+        "service_role": true,
+        "definition": "CREATE OR REPLACE FUNCTION public.begin_marketing_email_attempt(p_key text, p_kind text, p_source_id uuid, p_step_type text, p_message jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\ndeclare a public.marketing_email_attempts%rowtype; d public.outreach_drafts%rowtype;\n  l public.leads%rowtype; p uuid;\nbegin\n  if nullif(btrim(p_message->>'from'),'') is null or nullif(btrim(p_message->>'to'),'') is null\n     or nullif(btrim(p_message->>'subject'),'') is null then raise exception 'Email snapshot required'; end if;\n  perform pg_advisory_xact_lock(hashtextextended('marketing-email:'||p_key,0));\n  select * into a from public.marketing_email_attempts where idempotency_key=p_key for update;\n  if a.id is not null and a.status<>'blocked' then\n    return jsonb_build_object('allowed',false,'attempt_id',a.id,'status',a.status);\n  end if;\n  if p_kind='prospecting' then\n    select * into d from public.outreach_drafts where id=p_source_id for update;\n    if d.id is null or d.status<>'sending' or p_key<>'approved-outreach/'||d.id\n      or d.subject is distinct from p_message->>'subject' or d.body_text is distinct from p_message->>'text'\n      or not exists(select 1 from public.prospects where id=d.prospect_id and lower(email)=lower(p_message->>'to')) then\n      raise exception 'Claimed outreach snapshot mismatch';\n    end if;\n    if d.sequence_enrollment_id is not null and not exists(select 1 from public.sequence_enrollments where id=d.sequence_enrollment_id and prospect_id=d.prospect_id and status='active' and current_step=d.sequence_step-1 and next_action_at<=now()) then\n      raise exception 'Follow-up is stopped, out of order or not due';\n    end if;\n    p:=d.prospect_id;\n    p_message:=p_message||jsonb_build_object('start_followups',(select sequence_followups_enabled from public.system_config where id=true));\n  elsif p_kind='nurture' then\n    select * into l from public.leads where id=p_source_id for update;\n    if l.id is null or p_step_type not in ('nurture_day1','nurture_day3','nurture_day7','family_nurture_day2','family_nurture_day5','family_nurture_day10')\n      or p_key<>'nurture/'||l.id||'/'||p_step_type or lower(l.email) is distinct from lower(p_message->>'to') then\n      raise exception 'Nurture snapshot mismatch';\n    end if;\n    if exists(select 1 from public.notification_deliveries where lead_id=l.id and notification_type=p_step_type and status='sent') then\n      return jsonb_build_object('allowed',false,'status','already_sent');\n    end if;\n    p:=l.prospect_id;\n  else raise exception 'Unsupported email kind'; end if;\n  if a.id is null then\n    insert into public.marketing_email_attempts(idempotency_key,kind,source_id,step_type,prospect_id,message)\n    values(p_key,p_kind,p_source_id,p_step_type,p,p_message) returning * into a;\n  else\n    if a.kind<>p_kind or a.source_id<>p_source_id or a.step_type is distinct from p_step_type then raise exception 'Attempt identity mismatch'; end if;\n    update public.marketing_email_attempts set status='pending',message=p_message,last_error=null,updated_at=now() where id=a.id;\n  end if;\n  -- A durable task exists before any network call, including a worker crash or timeout.\n  insert into public.tasks(prospect_id,title,description,priority,source,fingerprint,due_at)\n  values(p,'Check marketing email delivery','Attempt '||a.id||'. Do not resend. Check provider receipt and repair history only.','high','marketing_email_reconciliation','marketing-email:'||a.id,now()+interval '15 minutes')\n  on conflict (fingerprint) where fingerprint is not null do update set status='open',description=excluded.description,due_at=excluded.due_at,updated_at=now();\n  return jsonb_build_object('allowed',true,'attempt_id',a.id,'status','pending');\nend; $function$\n"
+      },
+      {
+        "nspname": "public",
+        "proname": "claim_campaign_outreach",
+        "signature": "claim_campaign_outreach()",
+        "prosecdef": false,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "anon": false,
+        "authenticated": false,
+        "service_role": true,
+        "definition": "CREATE OR REPLACE FUNCTION public.claim_campaign_outreach()\n RETURNS jsonb\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\ndeclare cfg public.system_config%rowtype; r record; output jsonb:='[]';\nbegin\n  perform pg_advisory_xact_lock(hashtextextended('campaign-outreach-claim',0));\n  select * into cfg from public.system_config where id=true;\n  if not cfg.master_enabled or not cfg.prospecting_enabled or cfg.outbound_mode<>'review' or cfg.outbound_auto_paused\n    or not exists(select 1 from public.eddie_campaigns where id=cfg.active_sales_campaign_id and research_status='researching' and approved_at is not null)\n    or not exists(select 1 from public.final_production_certifications where status='passed') then return output; end if;\n  for r in select d.id,to_jsonb(d)||jsonb_build_object('prospects',to_jsonb(p)) item,p.company_id,p.email_normalized\n    from public.outreach_drafts d join public.prospects p on p.id=d.prospect_id\n    join public.production_record_classification_status c on c.record_type='prospect' and c.record_id=p.id and c.classification='production'\n    where d.status='approved' and d.campaign_id=cfg.active_sales_campaign_id and d.approved_at is not null and d.approved_by is not null\n      and not exists(select 1 from public.messages where prospect_id=p.id and direction='inbound')\n      and not exists(select 1 from public.suppression_list where email_normalized=p.email_normalized)\n    order by d.approved_at for update of d skip locked limit 1\n  loop\n    if exists(select 1 from public.outreach_drafts d join public.prospects p on p.id=d.prospect_id\n      where d.status='sending' and (p.company_id=r.company_id or split_part(p.email_normalized,'@',2)=split_part(r.email_normalized,'@',2))) then continue; end if;\n    update public.outreach_drafts set status='sending',updated_at=now() where id=r.id;\n    output:=output||jsonb_build_array(r.item);\n  end loop;\n  return output;\nend\n$function$\n"
+      },
+      {
+        "nspname": "public",
+        "proname": "finalize_marketing_email_attempt",
+        "signature": "finalize_marketing_email_attempt(uuid)",
+        "prosecdef": false,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "anon": false,
+        "authenticated": false,
+        "service_role": true,
+        "definition": "CREATE OR REPLACE FUNCTION public.finalize_marketing_email_attempt(p_attempt_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\ndeclare a public.marketing_email_attempts%rowtype; d public.outreach_drafts%rowtype;\n  e public.sequence_enrollments%rowtype; seq uuid; delay integer; followups boolean;\n  enrollment uuid; stop_reason text;\nbegin\n  select * into a from public.marketing_email_attempts where id=p_attempt_id for update;\n  if a.id is null or a.status not in ('accepted','recorded') then raise exception 'Accepted receipt required'; end if;\n  if a.status='recorded' then return jsonb_build_object('finalized',true,'duplicate',true); end if;\n  perform pg_advisory_xact_lock(hashtextextended('resend-receipt:'||a.provider_message_id,0));\n  if exists(select 1 from public.messages where provider='resend' and provider_message_id=a.provider_message_id)\n    or exists(select 1 from public.proposals where provider_message_id=a.provider_message_id)\n    or exists(select 1 from public.sales_response_drafts where provider_message_id=a.provider_message_id) then\n    raise exception 'Provider receipt already belongs to another message';\n  end if;\n  if a.kind='prospecting' then\n    select * into d from public.outreach_drafts where id=a.source_id for update;\n    if d.id is null or d.subject is distinct from a.message->>'subject' or d.body_text is distinct from a.message->>'text'\n      or d.prospect_id is distinct from a.prospect_id or d.status not in ('sending','failed') then raise exception 'Outreach changed after claim'; end if;\n    enrollment:=d.sequence_enrollment_id;\n    followups:=coalesce((a.message->>'start_followups')::boolean,false);\n    if enrollment is null and followups then\n      select id into seq from public.sequences where name='cold-outreach-followups-v1';\n      if seq is not null then\n        insert into public.sequence_enrollments(sequence_id,prospect_id,status,current_step)\n        values(seq,a.prospect_id,'active',0) on conflict(sequence_id,prospect_id) do nothing;\n        select id into enrollment from public.sequence_enrollments where sequence_id=seq and prospect_id=a.prospect_id;\n      end if;\n    end if;\n    if enrollment is not null then\n      select * into e from public.sequence_enrollments where id=enrollment for update;\n      if e.prospect_id is distinct from a.prospect_id then raise exception 'Enrollment recipient mismatch'; end if;\n      if e.status='active' then\n        if exists(select 1 from public.suppression_list where email_normalized=lower(a.message->>'to')) then stop_reason:='suppressed';\n        elsif exists(select 1 from public.messages where prospect_id=a.prospect_id and direction='inbound') then stop_reason:='reply';\n        elsif exists(select 1 from public.prospects where id=a.prospect_id and status in ('converted','suppressed','not_interested','disqualified','booked','client','replied','unsubscribed','do_not_contact'))\n          or exists(select 1 from public.bookings where prospect_id=a.prospect_id and (status in ('confirmed','completed') or (status in ('hold','held') and hold_expires_at>now()))) then stop_reason:='reply'; end if;\n        if stop_reason is not null then\n          update public.sequence_enrollments set status=case when stop_reason='suppressed' then 'stopped_suppressed' else 'stopped_reply' end,stopped_reason=stop_reason,next_action_at=null where id=e.id;\n        elsif e.current_step=coalesce(d.sequence_step,1)-1 then\n          select delay_minutes into delay from public.sequence_steps where sequence_id=e.sequence_id and step_number=coalesce(d.sequence_step,1)+1 and status='approved';\n          update public.sequence_enrollments set current_step=coalesce(d.sequence_step,1),\n            status=case when delay is not null then 'active'\n              when coalesce(d.sequence_step,1)=1 or exists(select 1 from public.sequence_steps where sequence_id=e.sequence_id and step_number>coalesce(d.sequence_step,1)) then 'stopped_missing_step' else 'completed' end,\n            stopped_reason=case when delay is null and (coalesce(d.sequence_step,1)=1 or exists(select 1 from public.sequence_steps where sequence_id=e.sequence_id and step_number>coalesce(d.sequence_step,1))) then 'sequence_step_missing' else null end,\n            next_action_at=case when delay is not null then a.accepted_at+make_interval(mins=>delay) else null end where id=e.id;\n        elsif d.sequence_step is not null then raise exception 'Sequence step changed after approval'; end if;\n      end if;\n    end if;\n    if (followups and enrollment is null) or exists(select 1 from public.sequence_enrollments where id=enrollment and status='stopped_missing_step') then\n      insert into public.tasks(prospect_id,title,description,priority,source,fingerprint)\n      values(a.prospect_id,'Review missing follow-up setup','The email was accepted. Add or approve the missing sequence step before scheduling more follow-ups.','high','marketing_sequence_setup','marketing-sequence:'||a.id)\n      on conflict(fingerprint) where fingerprint is not null do nothing;\n    end if;\n    update public.outreach_drafts set status='sent',sent_at=a.accepted_at,provider_message_id=a.provider_message_id,send_error=null,sequence_enrollment_id=enrollment where id=d.id;\n    update public.prospects set last_outbound_at=greatest(last_outbound_at,a.accepted_at),status=case when status in ('new','researching','qualified') then 'contacted' else status end where id=a.prospect_id;\n  else\n    if exists(select 1 from public.notification_deliveries where lead_id=a.source_id and notification_type=a.step_type and status='sent' and provider_message_id is distinct from a.provider_message_id) then raise exception 'Nurture step already has another receipt'; end if;\n    insert into public.notification_deliveries(lead_id,notification_type,status,provider_message_id,attempts,last_error)\n    values(a.source_id,a.step_type,'sent',a.provider_message_id,1,null)\n    on conflict(lead_id,notification_type) do update set status='sent',provider_message_id=excluded.provider_message_id,attempts=public.notification_deliveries.attempts+1,last_error=null,updated_at=now();\n  end if;\n  insert into public.messages(prospect_id,sequence_enrollment_id,direction,message_type,provider,provider_message_id,from_address,to_addresses,subject,body_text,body_html,status,sent_at)\n  values(a.prospect_id,enrollment,'outbound',a.kind,'resend',a.provider_message_id,a.message->>'from',array[a.message->>'to'],a.message->>'subject',a.message->>'text',a.message->>'html','sent',a.accepted_at);\n  update public.marketing_email_attempts set status='recorded',last_error=null,updated_at=now() where id=a.id;\n  update public.tasks set status='completed',updated_at=now() where source='marketing_email_reconciliation' and fingerprint='marketing-email:'||a.id and status in ('open','in_progress');\n  insert into public.agent_log(agent_name,action,outcome,prospect_id,decision)\n  values('marketing-email','finalize_history','completed',a.prospect_id,jsonb_build_object('attempt_id',a.id,'provider_message_id',a.provider_message_id));\n  return jsonb_build_object('finalized',true);\nend; $function$\n"
+      },
+      {
+        "nspname": "public",
+        "proname": "settle_marketing_email_attempt",
+        "signature": "settle_marketing_email_attempt(uuid,text,timestamp with time zone,boolean,text)",
+        "prosecdef": false,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "anon": false,
+        "authenticated": false,
+        "service_role": true,
+        "definition": "CREATE OR REPLACE FUNCTION public.settle_marketing_email_attempt(p_attempt_id uuid, p_provider_message_id text, p_accepted_at timestamp with time zone, p_reserved boolean, p_error text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\ndeclare a public.marketing_email_attempts%rowtype; s text;\nbegin\n  select * into a from public.marketing_email_attempts where id=p_attempt_id for update;\n  if a.id is null then raise exception 'Attempt missing'; end if;\n  if a.status in ('accepted','recorded') then\n    if a.provider_message_id is distinct from p_provider_message_id then raise exception 'Receipt mismatch'; end if;\n    return jsonb_build_object('status',a.status);\n  end if;\n  if nullif(btrim(p_provider_message_id),'') is not null then\n    if p_accepted_at is null then raise exception 'Acceptance time required'; end if;\n    s:='accepted';\n  elsif not p_reserved then s:='blocked'; else s:='uncertain'; end if;\n  update public.marketing_email_attempts set status=s,provider_message_id=p_provider_message_id,accepted_at=p_accepted_at,last_error=left(p_error,2000),updated_at=now() where id=a.id;\n  if s='blocked' then\n    update public.tasks set status='completed',updated_at=now() where source='marketing_email_reconciliation' and fingerprint='marketing-email:'||a.id;\n    if a.kind='prospecting' then update public.outreach_drafts set status='approved',send_error=p_error where id=a.source_id and status='sending'; end if;\n  end if;\n  return jsonb_build_object('status',s);\nend; $function$\n"
+      }
+    ],
+    "indexes": [
+      {
+        "tablename": "marketing_email_attempts",
+        "indexname": "marketing_email_attempts_idempotency_key_key",
+        "indexdef": "CREATE UNIQUE INDEX marketing_email_attempts_idempotency_key_key ON public.marketing_email_attempts USING btree (idempotency_key)"
+      },
+      {
+        "tablename": "marketing_email_attempts",
+        "indexname": "marketing_email_attempts_pkey",
+        "indexdef": "CREATE UNIQUE INDEX marketing_email_attempts_pkey ON public.marketing_email_attempts USING btree (id)"
+      },
+      {
+        "tablename": "marketing_email_attempts",
+        "indexname": "marketing_email_attempts_provider_message_id_key",
+        "indexdef": "CREATE UNIQUE INDEX marketing_email_attempts_provider_message_id_key ON public.marketing_email_attempts USING btree (provider_message_id)"
+      },
+      {
+        "tablename": "marketing_email_attempts",
+        "indexname": "marketing_email_attempts_recovery",
+        "indexdef": "CREATE INDEX marketing_email_attempts_recovery ON public.marketing_email_attempts USING btree (kind, created_at) WHERE (status = 'accepted'::text)"
+      },
+      {
+        "tablename": "messages",
+        "indexname": "messages_header_message_id_key",
+        "indexdef": "CREATE UNIQUE INDEX messages_header_message_id_key ON public.messages USING btree (header_message_id) WHERE (header_message_id IS NOT NULL)"
+      },
+      {
+        "tablename": "messages",
+        "indexname": "messages_pkey",
+        "indexdef": "CREATE UNIQUE INDEX messages_pkey ON public.messages USING btree (id)"
+      },
+      {
+        "tablename": "messages",
+        "indexname": "messages_prospect_timeline_idx",
+        "indexdef": "CREATE INDEX messages_prospect_timeline_idx ON public.messages USING btree (prospect_id, created_at DESC)"
+      },
+      {
+        "tablename": "messages",
+        "indexname": "messages_provider_id_key",
+        "indexdef": "CREATE UNIQUE INDEX messages_provider_id_key ON public.messages USING btree (provider, provider_message_id) WHERE ((provider IS NOT NULL) AND (provider_message_id IS NOT NULL))"
+      },
+      {
+        "tablename": "messages",
+        "indexname": "messages_sequence_enrollment_id_idx",
+        "indexdef": "CREATE INDEX messages_sequence_enrollment_id_idx ON public.messages USING btree (sequence_enrollment_id)"
+      },
+      {
+        "tablename": "suppression_list",
+        "indexname": "suppression_list_email_normalized_key",
+        "indexdef": "CREATE UNIQUE INDEX suppression_list_email_normalized_key ON public.suppression_list USING btree (email_normalized)"
+      },
+      {
+        "tablename": "suppression_list",
+        "indexname": "suppression_list_pkey",
+        "indexdef": "CREATE UNIQUE INDEX suppression_list_pkey ON public.suppression_list USING btree (id)"
+      }
+    ],
+    "connections": {
+      "max_connections": "90",
+      "active_sessions": 22,
+      "idle_in_transaction": 0
+    },
+    "controls": {
+      "outbound_mode": "off",
+      "nurture_enabled": false,
+      "prospecting_enabled": false,
+      "social_master_enabled": false,
+      "linkedin_write_enabled": false,
+      "meta_ads_write_enabled": false,
+      "google_ads_write_enabled": false,
+      "phase3_enrichment_enabled": false,
+      "sequence_followups_enabled": false,
+      "manual_apollo_enrichment_enabled": false,
+      "advertising_safety_monitor_enabled": false,
+      "organic_reddit_commercial_approval_confirmed": false
+    },
+    "control_hash": "9822d50420194bbb3503cfc4fd16d2af"
+  },
+  "narrow": {
+    "required_columns": 41,
+    "missing": null,
+    "normalization_columns": [
+      {
+        "table_name": "prospects",
+        "column_name": "email",
+        "data_type": "text",
+        "is_nullable": "YES",
+        "is_generated": "NEVER",
+        "generation_expression": null
+      },
+      {
+        "table_name": "prospects",
+        "column_name": "email_normalized",
+        "data_type": "text",
+        "is_nullable": "YES",
+        "is_generated": "ALWAYS",
+        "generation_expression": "lower(TRIM(BOTH FROM email))"
+      },
+      {
+        "table_name": "suppression_list",
+        "column_name": "email",
+        "data_type": "text",
+        "is_nullable": "NO",
+        "is_generated": "NEVER",
+        "generation_expression": null
+      },
+      {
+        "table_name": "suppression_list",
+        "column_name": "email_normalized",
+        "data_type": "text",
+        "is_nullable": "YES",
+        "is_generated": "ALWAYS",
+        "generation_expression": "lower(TRIM(BOTH FROM email))"
+      }
+    ],
+    "schema_grants": {
+      "service_public": true,
+      "service_automation": true
+    },
+    "view_options": [
+      "security_invoker=true"
+    ],
+    "dependency_tables": [
+      "bookings",
+      "clients",
+      "deals",
+      "latest_production_record_classifications",
+      "leads",
+      "production_record_classification_status",
+      "prospects",
+      "tasks"
+    ],
+    "candidate_roles": null,
+    "body_hashes": {
+      "claim_campaign_outreach()": "eb9c124b47d54f063619995c3c79ec55",
+      "automation.handle_inbound_message()": "fbf13532ad31232173d635885cb18c96",
+      "automation.evaluate_pipeline_draft()": "9688647242d98ed89c70e0cc2bc21233",
+      "finalize_marketing_email_attempt(uuid)": "4b9d2e7647539c51d47e1e80fcc9aef6",
+      "automation.guard_eddie_evidence_draft()": "bf08f2e736458089d4cdbc1fa5c92a9d",
+      "begin_marketing_email_attempt(text,text,uuid,text,jsonb)": "c85ec4c3c1bef86b4b1a04bef780d82b",
+      "settle_marketing_email_attempt(uuid,text,timestamp with time zone,boolean,text)": "bce2f42f3b1961920602cacc4fea904e"
+    }
+  },
+  "final_metadata": {
+    "checked_at": "2026-12-22T01:30:11.802447+00:00",
+    "control_hash": "9822d50420194bbb3503cfc4fd16d2af",
+    "function_hashes": {
+      "claim_campaign_outreach()": "eb9c124b47d54f063619995c3c79ec55",
+      "automation.handle_inbound_message()": "fbf13532ad31232173d635885cb18c96",
+      "automation.evaluate_pipeline_draft()": "9688647242d98ed89c70e0cc2bc21233",
+      "finalize_marketing_email_attempt(uuid)": "4b9d2e7647539c51d47e1e80fcc9aef6",
+      "automation.guard_eddie_evidence_draft()": "bf08f2e736458089d4cdbc1fa5c92a9d",
+      "begin_marketing_email_attempt(text,text,uuid,text,jsonb)": "c85ec4c3c1bef86b4b1a04bef780d82b",
+      "settle_marketing_email_attempt(uuid,text,timestamp with time zone,boolean,text)": "bce2f42f3b1961920602cacc4fea904e"
+    },
+    "proposed_table_exists": false,
+    "proposed_functions": 0,
+    "target_trigger_hash": "6c651b4c7509e63320a86473f2f7aa20"
+  },
+  "metadata_unchanged": true
+}

@@ -13432,5 +13432,22 @@
     "guard_and_other_restrictions": "preserved",
     "five_findings": "OPEN",
     "seven_deferrals": "OPEN"
+  },
+  "handoff_shared_read_only_compatibility": {
+    "recommendation": "GO for owner review of local adapter/full-schema replay scope; NO-GO for hosted application/deployment/activation",
+    "required_columns_present": 41,
+    "missing_columns": 0,
+    "proposed_object_collisions": 0,
+    "live_executions": 0,
+    "live_mutations": 0,
+    "controls_unchanged": true,
+    "function_hashes_unchanged": true,
+    "target_triggers_unchanged": true,
+    "role_design": "NOT APPROVED/VERIFIED; service_role NOLOGIN and classification invoker dependencies require explicit least-privilege design",
+    "full_trigger_replay": "NOT RUN; separate local implementation approval required",
+    "runtime_connectivity": "NOT TESTED; secrets not retrieved",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "evidence": "docs/tracking/evidence/handoff-shared-compatibility/PLAN.md"
   }
 }
