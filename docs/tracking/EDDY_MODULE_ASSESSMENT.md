@@ -1,8 +1,34 @@
+## Inactive handoff source publication — PR #82
+
+The owner authorized publishing the reviewed handoff source and evidence through [PR #82](https://github.com/moveupwithmike/Teamtastic_Website/pull/82), running required checks and safely merging. The PR check results and Git merge receipt define completion. This source-only authorization supersedes the earlier no-publication instruction; it does **not** authorize a worker/Website deployment, SQL application, hosted adapter or sending/enrichment activation. Historical local-only evidence below remains preserved. Guard/crons and all other restrictions stay in place; runtime readiness remains NO-GO.
+
+---
+
+## Handoff publication review prepared — inactive source only
+
+Current-main-compatible candidate preserves the published Office access fix. Fresh 34 isolated race checks, 369 Edge regressions, affected types and scoped lint PASS; zero provider calls and cleanup verified. [Exact files, boundaries and publication/verification plan](evidence/handoff-publication-review/REVIEW.md). GO for source-only publication review; NO-GO for hosted database installation, worker deployment or activation. Hosted adapter and shared-schema compatibility remain outstanding. Guard/crons and all restrictions preserved; five production findings and seven deferrals OPEN. No publication performed.
+
+---
+
 ## Office additional-admin access — published and delivery verified, December 22 UTC
 
 **PASS for this access change.** Alan’s additional approved email is active; original admin settings remain unchanged. Existing owner access passed a fresh private-page reload. The one authorized Office sign-in email to alan.glass@gmail.com has a matching provider **email.delivered** receipt. Alan’s own sign-in has not been impersonated or confirmed. [Publication and delivery evidence](evidence/2026-12-22-office-alan-access/README.md).
 
 PR80 merged with all required checks passing. The narrow Website deployment preserves the previous live source except the Office access reader and two tests. Deployment guard/crons unchanged; unrelated main features remain inactive. Enrichment and outbound/social/Reddit/ad writes remain off, Stripe simulated, gameplay/server/host excluded. No module-wide or autonomous-beta promotion is implied.
+
+---
+
+## Coordinated handoff: local PASS; production remains OFF
+
+The previous recorded reply/opt-out/bounce window is closed in the local coordinated candidate. All 34 isolated checks and 369 Edge regressions pass. Real lock waits prove stop-first denial and sender-first in-flight ordering; uncertain connection outcomes never authorize resend. [Evidence and exact boundary](evidence/handoff-coordination/README.md).
+
+Only an owned local adapter exists; hosted connection/role/trigger compatibility and broader cancellation paths remain unverified. No publish/deploy/activation. All five original production findings and seven deferrals remain OPEN. Guard/crons unchanged; enrichment/sending and other restrictions unchanged. Earlier partial status remains historical evidence, not the current local result.
+
+---
+
+## Local stop-before-send tests: partial mitigation; sending beta NO-GO
+
+Three original post-reservation stop failures reproduced. New local gate and no-resend holds pass 25 isolated checks and 357 Edge regression tests. **A stop after final authorization can still precede one fake provider call: cancellation finding remains OPEN.** No publish/deploy/activation; enrichment/sending remain OFF, guard/crons unchanged. [Evidence and exact limitation](evidence/stop-before-send/README.md). Seven deferrals and five original findings remain OPEN.
 
 ---
 

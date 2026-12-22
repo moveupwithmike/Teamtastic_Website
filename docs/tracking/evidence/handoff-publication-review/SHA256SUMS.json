@@ -1,0 +1,17 @@
+{
+  "docs/tracking/evidence/handoff-publication-review/REVIEW.md": "fbdf198b5b3ec8594007ba523a372b973624445d8ee4b007316a1c5b75ee4082",
+  "docs/tracking/evidence/handoff-publication-review/VERIFICATION.json": "e6a95e58f062acf3f256c2864fac8b42c1870d7e08973eefc8deb719b9ed5f7f",
+  "docs/tracking/evidence/handoff-coordination/publication-review-types.stage.json": "032229278f2d84e202ef1f818c7185c9c8bb90c982133bab496e84bd4aa20b9b",
+  "docs/tracking/evidence/handoff-coordination/publication-review-edge.stage.json": "acbdddb3ddbfe460ade828db770b4de04bf13d3dfa35059befb8ce17428c7740",
+  "docs/tracking/evidence/handoff-coordination/publication-review-types-final.stage.json": "380a5bb4741ad5be0f6744513ba8a8706e3c713c28963afc83384f0cbe8e5a81",
+  "docs/tracking/evidence/handoff-coordination/publication-review-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "docs/tracking/evidence/handoff-coordination/publication-review.json": "054295941c45f70822ee8fa9906ea677e808e0f0884599f3b36c01c419512728",
+  "docs/tracking/evidence/handoff-coordination/publication-review-lint.stage.json": "87f93207c4c1cce01e1c38da8532fd2c5db6898c80b2f6e11b44cd6345ffc251",
+  "docs/tracking/evidence/handoff-coordination/publication-review-edge.log.original.gz": "e29cee0036e0cb305e2a402a4e0dc344cc6219e8f25755b0430353b2dce3cabd",
+  "docs/tracking/evidence/handoff-coordination/publication-review-edge.log": "0c9de2e9d2fc0070ffec6d6cd45b3a1b65d7c398fe96608a2433040a82718569",
+  "docs/tracking/evidence/handoff-coordination/publication-review-types.log.original.gz": "c93fd42ad78f699d43bd2d37e21bcde01151112b32c068339b33a5382e93c547",
+  "docs/tracking/evidence/handoff-coordination/publication-review-coordination.log": "9d86f42d24fe159bf145df41137f2f7a68ca90b4c463a8f760852d8363fac316",
+  "docs/tracking/evidence/handoff-coordination/publication-review-coordination.stage.json": "1dd855ce19981dd256e9cfc409dca2efdcca8796eeae1c80cf8cd4ceb7e0cb69",
+  "docs/tracking/evidence/handoff-coordination/publication-review-types-final.log": "5d616b440449b140f703b333bc74574fac4357a2dce3868134f35961a3949fa7",
+  "docs/tracking/evidence/handoff-coordination/publication-review-types.log": "c2d0b9eba46174e5814a6e0a6bba50c96558ace5445780a8418f6330f1de74d9"
+}

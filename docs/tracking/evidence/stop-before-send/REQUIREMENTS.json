@@ -1,0 +1,42 @@
+[
+  {
+    "requirement": "Stop committed before claim prevents candidate",
+    "result": "PASS",
+    "evidence": "reply/optout/bounce baseline and candidate groups 1,4,7"
+  },
+  {
+    "requirement": "Stop committed after claim but before reservation prevents fake transport",
+    "result": "PASS",
+    "evidence": "candidate groups 2,5,8"
+  },
+  {
+    "requirement": "Stop committed after reservation but before final authorization prevents fake transport",
+    "result": "PASS in local candidate; reproduced failure in original main helpers",
+    "evidence": "candidate groups 3,6,9: zero calls vs one each baseline"
+  },
+  {
+    "requirement": "Eligible approved fictional follow-up still works exactly once",
+    "result": "PASS",
+    "evidence": "candidate positive control and concurrent-worker group"
+  },
+  {
+    "requirement": "Lost/duplicate/unverified authorization cannot authorize retry",
+    "result": "PASS",
+    "evidence": "two SQL uncertainty cases plus 8 Deno contract tests"
+  },
+  {
+    "requirement": "Stop committed after final authorization but before actual provider invocation prevents transport",
+    "result": "FAIL / OPEN",
+    "evidence": "candidate remaining-window group: one fake provider invocation after reply committed"
+  },
+  {
+    "requirement": "Stop after transport began cannot restart future cold follow-ups",
+    "result": "PASS within isolated receipt recovery; no recall guarantee",
+    "evidence": "candidate in-flight opt-out group"
+  },
+  {
+    "requirement": "Hosted parity, deployment and real provider handoff validation",
+    "result": "DEFERRED / NOT AUTHORIZED",
+    "evidence": "No production/provider access; new SQL remains outside automatic migrations"
+  }
+]

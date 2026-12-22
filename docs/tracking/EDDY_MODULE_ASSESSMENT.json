@@ -493,7 +493,7 @@
       "current_findings": "Claims/history/recovery passed tests; one owned internal email was delivered. Remaining limit: That internal message did not test an actual cold prospect campaign.",
       "operating_state": "Prospecting sender OFF",
       "readiness": "Owned-inbox provider delivery and history verified; cold campaign unverified",
-      "next_action": "Complete a separately approved controlled cold-path test before activation.",
+      "next_action": "Keep OFF. Local transaction coordination passes, but hosted adapter, SQL compatibility and remaining operational safety gates need separate review; no real contact/message/credit authority.",
       "readiness_review_date": "2026-11-23",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
@@ -528,12 +528,12 @@
       "name": "Opt-outs and email delivery protection",
       "plain_english": "Stops unwanted marketing and records bounces, complaints and delivery problems.",
       "status": "Partial",
-      "current_findings": "Opt-out suppression, reply stops and delivery-evidence checks passed; legacy bypass was repaired. Remaining limit: No fresh bulk/cold delivery test was performed. Latest local repair: reproduced receipt-saved/suppression-failed duplicate acknowledgement and fixed exact-source replay/error checks/terminal status ordering.13 focused tests and1686 Website tests/types/lint/build pass locally. Not published; isolated SQL verification blocked by stopped Docker. Original bounce-recovery finding remains OPEN. Isolated verification resumed after Docker recovery:8 groups PASS, no code change, cleanup verified. This supersedes the stopped-Docker blocker only; production finding and wider recovery/dispatch limits remain OPEN. Focused follow-up: unchanged route/helper through real Next, Supabase SDK and PostgREST14.1/private PG17 passed12 groups in14.848seconds (initial10-case pass also retained); fresh GitHub main patch/dependencies match. No runtime change or production publication; broader recovery/dispatch finding remains OPEN.",
+      "current_findings": "PR79 prior bounce source is on main, not deployed. New local coordinator closes the tested committed reply/opt-out/hard-bounce gap: 34 isolated checks and 369 Edge regressions pass, cleanup verified. No hosted adapter or SQL installation; production finding remains OPEN.",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
       "readiness_class": "Working in tested scope",
       "operating_state": "Protection logic available",
-      "next_action": "Source-only G1/bounce release; no Website deployment or database application is authorized. Complete remaining nurturing safety gaps before any sending.",
+      "next_action": "Review local protocol and required dedicated adapter/shared-schema compatibility before any publication or installation. Keep enrichment/sending OFF.",
       "assessment_as_of": "2026-11-27",
       "reassessment_evidence": "docs/tracking/evidence/2026-11-27-all-modules/assessment.json"
     },
@@ -545,7 +545,7 @@
       "current_findings": "Accepted-delivery timing, recovery and reply/opt-out stops passed controlled tests. Remaining limit: No actual live follow-up/nurture sequence was sent or scheduled.",
       "operating_state": "Follow-ups/nurture OFF",
       "readiness": "Owned internal delivery passed; marketing sequence delivery unverified",
-      "next_action": "Use a separately approved owned-inbox sequence test before enabling marketing.",
+      "next_action": "Keep OFF. Only the cold-outreach recorded-stop race has new local verification; no hosted nurture/sending activation approved.",
       "readiness_review_date": "2026-11-23",
       "combined_journey_evidence": "docs/tracking/evidence/2026-11-22-combined-acquisition/verification.json",
       "combined_journey_scope": "Deployed-code simulation plus paired real-backend rollback replay; no live provider operation.",
@@ -13319,5 +13319,118 @@
     "evidence_scope": "Tests and fixed lockfile belong to PR release worktree at source commit above; this preserved QA branch is not asserted to have the patched dependency tree",
     "evidence": "docs/tracking/evidence/pr79-dependency-audit/README.md",
     "merge_authorized": true
+  },
+  "stop_before_send_isolated": {
+    "recommendation": "PARTIAL local mitigation; NO-GO for a strict stop-before-provider guarantee or the 50-prospect sending beta",
+    "base_main": "aa0cd571db003ace4565f7d233cac2ceba349ef1",
+    "baseline_confirmed_defects": 3,
+    "isolated_checks_completed": 25,
+    "edge_regression_tests_passed": 357,
+    "focused_handoff_tests_passed": 8,
+    "lint": "PASS",
+    "disposable_cleanup": "verified on all completed runs",
+    "freshly_verified_zero_business_provider_calls": true,
+    "remaining_requirement": "A committed stop after final database handoff authorization can still precede one fake transport call. Exact after-authorization race remains open. No atomicity/recall claim.",
+    "mitigation": "Recheck controls, source snapshot, identity/approval/classification, reply/suppression and sequence before a one-time guarded handoff; malformed/lost/duplicate outcomes hold and never automatically resend. Direct prospecting transport without guard denied.",
+    "scope": "Apollo cold outreach delivery path; inbound nurture behavior preserved, not certified as a new stop guarantee",
+    "not_performed": [
+      "No push/merge/PR/deployment/activation",
+      "No production database read/write or provider call",
+      "No real contacts, tasks, approvals, mailbox or controls accessed",
+      "No Website/full-build rerun: Edge-only source change; complete Edge suite plus actual local SQL used instead"
+    ],
+    "five_original_production_findings": "OPEN; cancellation race explicitly not closed",
+    "seven_phase2_deferrals": "OPEN",
+    "next": "Review the residual authorization-to-HTTP boundary and agree a cancellable/irreversible handoff contract before extending dispatch coordination. No publishing or activation approval inferred.",
+    "evidence": "docs/tracking/evidence/stop-before-send/README.md",
+    "current_disposition": "V1 partial mitigation superseded locally by coordinated handoff verification; prior failure evidence retained. Production remains unverified/off."
+  },
+  "handoff_race_coordination": {
+    "recommendation": "PASS for local recorded reply/opt-out/hard-bounce coordination; NO-GO for hosted activation",
+    "base_local_candidate": "f6bae64",
+    "base_main": "aa0cd571db003ace4565f7d233cac2ceba349ef1",
+    "isolated_checks": 34,
+    "edge_regression_tests": 369,
+    "old_committed_stop_window": "closed for all three tested stop types, zero fake provider calls",
+    "stop_wins": "real lock wait observed; commit rechecked before transport",
+    "handoff_wins": "stop cannot commit until after provider invocation; no recall claim",
+    "faults": "known pre-invocation connection loss blocks; in-flight loss aborts observed signal and holds; no automatic resend",
+    "receipt": "bounded 64KiB body consumed before releasing connection-bound signal",
+    "capability": "one-use durable token; same dedicated backend/transaction/recipient lock across invocation",
+    "default_worker": "fails visibly before claiming drafts if coordinator adapter unconfigured; no uncoordinated fallback",
+    "production_adapter": "NOT IMPLEMENTED/CONFIGURED; only owned local psql test adapter supplied",
+    "new_SQL": "one backend-only RLS claim table, four invoker functions and two stop-writer triggers; atomic review artifact outside supabase/migrations, not applied",
+    "scope_limits": [
+      "Recorded inbound messages and suppression writes only",
+      "Not instantaneous recall of an external reply before it is recorded",
+      "Other manual/global control writers are rechecked but not all serialized stop participants",
+      "Inbound nurture/transactional cancellation not newly certified",
+      "Hosted permissions/trigger compatibility and dedicated connection setup unverified"
+    ],
+    "five_original_production_findings": "OPEN; local success is not production closure",
+    "seven_phase2_deferrals": "OPEN",
+    "published": false,
+    "production_data_or_controls_accessed": false,
+    "provider_calls": 0,
+    "guard_crons": "unchanged",
+    "enrichment_sending_social_Reddit_ad_writes_scheduler_activation": "off/unchanged",
+    "Stripe": "simulated",
+    "named_records_tasks_Ashley_Gmail_gameplay_server_host": "unchanged/excluded",
+    "next": "Review local boundary and adapter/SQL scope before any publication or hosted setup. No deployment/activation approval inferred.",
+    "evidence": "docs/tracking/evidence/handoff-coordination/README.md"
+  },
+  "handoff_publication_review": {
+    "recommendation": "GO for inactive source publication review; NO-GO for hosted installation/deployment/activation",
+    "current_main": "8da7915cf6abbb13aaf3b3e46254e2959fff0fca",
+    "preserved_local_candidate": "1ff99deaf5d8b472806dde165d6b677f094f8581",
+    "stage_results": {
+      "publication-review-coordination": {
+        "exit": 0,
+        "elapsed_seconds": 72.55,
+        "max_child_rss_os_units": 95830016
+      },
+      "publication-review-edge": {
+        "exit": 0,
+        "elapsed_seconds": 7.772,
+        "max_child_rss_os_units": 166182912
+      },
+      "publication-review-lint": {
+        "exit": 0,
+        "elapsed_seconds": 2.954,
+        "max_child_rss_os_units": 293781504
+      },
+      "publication-review-types-final": {
+        "exit": 0,
+        "elapsed_seconds": 0.718,
+        "max_child_rss_os_units": 281018368
+      }
+    },
+    "isolated_checks": 34,
+    "edge_tests": 369,
+    "network_calls": 0,
+    "cleanup": true,
+    "reviewed_implementation_byte_identical": true,
+    "office_main_preserved": true,
+    "historical_manifests_preserved": true,
+    "guard_sha256": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c",
+    "production_adapter": "absent",
+    "sql_artifact": "review-only; not auto-discovered or applied",
+    "publication_performed": false,
+    "five_production_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "evidence": "docs/tracking/evidence/handoff-publication-review/REVIEW.md"
+  },
+  "handoff_source_publication": {
+    "source_pr": "https://github.com/moveupwithmike/Teamtastic_Website/pull/82",
+    "authorized_scope": "Publish inactive source/evidence, run mandatory checks and merge safely; PR/Git receipts define completion",
+    "reviewed_commit": "6aaab09",
+    "validation": "34 isolated checks,369 Edge tests,affected types and lint PASS;required GitHub checks must pass before merge",
+    "deployment_authorized": false,
+    "sql_application_authorized": false,
+    "enrichment_sending": "OFF",
+    "runtime_readiness": "NO-GO; hosted adapter and shared-system compatibility outstanding",
+    "guard_and_other_restrictions": "preserved",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN"
   }
 }

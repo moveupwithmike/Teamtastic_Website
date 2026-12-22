@@ -1,0 +1,33 @@
+{
+  "recommendation": "PASS for local recorded reply/opt-out/hard-bounce coordination; NO-GO for hosted activation",
+  "base_local_candidate": "f6bae64",
+  "base_main": "aa0cd571db003ace4565f7d233cac2ceba349ef1",
+  "isolated_checks": 34,
+  "edge_regression_tests": 369,
+  "old_committed_stop_window": "closed for all three tested stop types, zero fake provider calls",
+  "stop_wins": "real lock wait observed; commit rechecked before transport",
+  "handoff_wins": "stop cannot commit until after provider invocation; no recall claim",
+  "faults": "known pre-invocation connection loss blocks; in-flight loss aborts observed signal and holds; no automatic resend",
+  "receipt": "bounded 64KiB body consumed before releasing connection-bound signal",
+  "capability": "one-use durable token; same dedicated backend/transaction/recipient lock across invocation",
+  "default_worker": "fails visibly before claiming drafts if coordinator adapter unconfigured; no uncoordinated fallback",
+  "production_adapter": "NOT IMPLEMENTED/CONFIGURED; only owned local psql test adapter supplied",
+  "new_SQL": "one backend-only RLS claim table, four invoker functions and two stop-writer triggers; atomic review artifact outside supabase/migrations, not applied",
+  "scope_limits": [
+    "Recorded inbound messages and suppression writes only",
+    "Not instantaneous recall of an external reply before it is recorded",
+    "Other manual/global control writers are rechecked but not all serialized stop participants",
+    "Inbound nurture/transactional cancellation not newly certified",
+    "Hosted permissions/trigger compatibility and dedicated connection setup unverified"
+  ],
+  "five_original_production_findings": "OPEN; local success is not production closure",
+  "seven_phase2_deferrals": "OPEN",
+  "published": false,
+  "production_data_or_controls_accessed": false,
+  "provider_calls": 0,
+  "guard_crons": "unchanged",
+  "enrichment_sending_social_Reddit_ad_writes_scheduler_activation": "off/unchanged",
+  "Stripe": "simulated",
+  "named_records_tasks_Ashley_Gmail_gameplay_server_host": "unchanged/excluded",
+  "next": "Review local boundary and adapter/SQL scope before any publication or hosted setup. No deployment/activation approval inferred."
+}

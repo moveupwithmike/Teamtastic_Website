@@ -1,10 +1,12 @@
 import { authorizeWebhook, functionError, serviceClient } from "../_shared/runtime.ts";
 import { deliverMarketingEmail, recoverMarketingHistory } from "../_shared/marketing-delivery.ts";
 import { emailDomain, withinSendingWindow } from "../_shared/outreach.ts";
+import type { HandoffSessionFactory } from "../_shared/marketing-handoff.ts";
 
 const DOMAIN_COOLDOWN_DAYS = 14;
 
-export async function handleOutreachRequest(request: Request, dependencies = { authorize: authorizeWebhook, createClient: serviceClient }) {
+type OutreachDependencies = { authorize: typeof authorizeWebhook; createClient: typeof serviceClient; handoffSessionFactory?: HandoffSessionFactory };
+export async function handleOutreachRequest(request: Request, dependencies: OutreachDependencies = { authorize: authorizeWebhook, createClient: serviceClient }) {
   const unauthorized = await dependencies.authorize(request, "SEND_APPROVED_OUTREACH_WEBHOOK_SECRET");
   if (unauthorized) return unauthorized;
   const supabase = dependencies.createClient();
@@ -22,6 +24,9 @@ export async function handleOutreachRequest(request: Request, dependencies = { a
   if (!config.prospecting_enabled) return Response.json({ sent: 0, reason: "prospecting_disabled" });
   if (config.outbound_auto_paused) return Response.json({ sent: 0, reason: "outbound_auto_paused" });
   if (!config.prospecting_from_email) return Response.json({ sent: 0, reason: "from_address_not_configured" });
+  // This release provides only a local QA adapter. Never silently use the old
+  // RPC-then-HTTP path when a dedicated transaction adapter is unavailable.
+  if (!dependencies.handoffSessionFactory) return functionError("handoff_coordinator_not_configured");
   if (!withinSendingWindow()) return Response.json({ sent: 0, reason: "outside_sending_window" });
 
   const { data: drafts, error: draftsError } = await supabase.rpc("claim_campaign_outreach");
@@ -119,6 +124,7 @@ export async function handleOutreachRequest(request: Request, dependencies = { a
       reply_to: String(config.prospecting_from_email).match(/<([^>]+)>/)?.[1] || config.prospecting_from_email,
       subject: draft.subject,
       text: draft.body_text,
+      handoffSessionFactory: dependencies.handoffSessionFactory,
     });
     if (result.recorded) sent++;
     else if (!result.blocked) errors++;

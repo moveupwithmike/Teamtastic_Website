@@ -1,0 +1,214 @@
+{
+  "mode": "--candidate",
+  "status": "interrupted_expected_SQL_error_closed_pooled_client",
+  "source_hashes": {
+    "supabase/functions/_shared/marketing-delivery.ts": "f1fbe7b01e7ae7b6f268fec718e35e156150bf624b8e7de341371167991c6dde",
+    "supabase/functions/_shared/email.ts": "47cf5e8c6a4aa1ac2a31dfca98ff9419fe838a2f8ade538116051951016f75ae",
+    "supabase/functions/_shared/marketing-handoff.ts": "fa9d4052b73ec7243ec4797c21dd0dd4a795a94522a038ef60ae95b3b08a8a31",
+    "supabase/migrations/20261123014159_reliable_marketing_email_history.sql": "c4665de11e6a96452e195eabe47e0cd8d83108296a4ca33a4489900c9553351d",
+    "supabase/migrations/20261121194833_restore_gmail_reply_controls.sql:public.reserve_email_send": "c9bb85335edabe3c18f84084ba915a6b4ae4ce1f1f0c2d30678c488926a37480",
+    "supabase/migrations/20261121195301_cancel_replied_cold_followup_tasks.sql:automation.handle_inbound_message": "4a0167a50d10d353f541bfed9e940c6d5e1631957ff6d2933a9032778f080e06",
+    "supabase/migrations/20261121203552_corporate_campaign_launch_controls.sql:public.claim_campaign_outreach": "9086e7b1befe9deee2cd8a9c3548a9088000435d454c4493495d83fe920578ba",
+    "supabase/migrations/20260718145314_autonomous_crm_foundation.sql:public.record_email_send_result": "558f8cfc452487dd747ce25e4e892d43c502f4155239c7932c9c32c6ace466b5",
+    "handoff_candidate.sql": "ef7c9302cc83742ec3da140fa6f51f8f50f4d5aa03fc6b62d292552daf5ee2a8"
+  },
+  "checks": [
+    {
+      "name": "reply committed before claim blocks candidate",
+      "status": "passed",
+      "fake_provider_calls": 0
+    },
+    {
+      "name": "reply committed after claim before reservation blocks provider",
+      "status": "passed",
+      "fake_provider_calls": 0
+    },
+    {
+      "name": "reply committed after reservation before provider",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: inbound_reply_received"
+    },
+    {
+      "name": "optout committed before claim blocks candidate",
+      "status": "passed",
+      "fake_provider_calls": 0
+    },
+    {
+      "name": "optout committed after claim before reservation blocks provider",
+      "status": "passed",
+      "fake_provider_calls": 0
+    },
+    {
+      "name": "optout committed after reservation before provider",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: suppressed"
+    },
+    {
+      "name": "bounce committed before claim blocks candidate",
+      "status": "passed",
+      "fake_provider_calls": 0
+    },
+    {
+      "name": "bounce committed after claim before reservation blocks provider",
+      "status": "passed",
+      "fake_provider_calls": 0
+    },
+    {
+      "name": "bounce committed after reservation before provider",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: suppressed"
+    },
+    {
+      "name": "eligible fictional follow-up reaches fake provider exactly once",
+      "status": "passed",
+      "fake_provider_calls": 1
+    },
+    {
+      "name": "master off after reservation fails closed",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: outreach_controls_off"
+    },
+    {
+      "name": "prospecting off after reservation fails closed",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: outreach_controls_off"
+    },
+    {
+      "name": "mode off after reservation fails closed",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: outreach_controls_off"
+    },
+    {
+      "name": "paused after reservation fails closed",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: outreach_controls_off"
+    },
+    {
+      "name": "approval revoked after reservation fails closed",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: outreach_identity_or_approval_changed"
+    },
+    {
+      "name": "draft edited after reservation fails closed",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: outreach_identity_or_approval_changed"
+    },
+    {
+      "name": "recipient reassigned after reservation fails closed",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: outreach_identity_or_approval_changed"
+    },
+    {
+      "name": "classification removed after reservation fails closed",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: prospect_classification_changed"
+    },
+    {
+      "name": "sequence stopped after reservation fails closed",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "reason": "Error: sequence_stopped_or_not_due"
+    },
+    {
+      "name": "two concurrent workers claim/hand off at most once",
+      "status": "passed",
+      "fake_provider_calls": 1
+    },
+    {
+      "name": "duplicate handoff authorization cannot clear an earlier uncertainty hold",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "held": "uncertain"
+    },
+    {
+      "name": "lost handoff response holds and cannot automatically resend",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "held": "uncertain"
+    },
+    {
+      "name": "reply committed in the old authorization-to-HTTP gap blocks coordinated handoff",
+      "status": "passed",
+      "fake_provider_calls": 0,
+      "old_window_closed": true
+    }
+  ],
+  "network_calls": 0,
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797897846453_a3e056",
+      "port": 25251,
+      "cluster_name": "eddy-p2c-infra-1797897846453_a3e056",
+      "token": "c10e4158-30ce-44b5-80ef-e71126247952",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T00:04:06.453Z",
+        "milliseconds": 353
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T00:04:06.813Z",
+        "milliseconds": 5210
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T00:04:12.023Z",
+        "milliseconds": 429
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T00:04:12.452Z",
+        "milliseconds": 214
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T00:04:12.666Z",
+        "milliseconds": 122
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T00:04:12.788Z",
+        "milliseconds": 99
+      }
+    ],
+    "cleanup": {},
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797897846453_a3e056",
+      "directory": "/tmp/eddy-p2c-infra-1797897846453_a3e056/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "persistent_statement_framing_verified": true,
+  "service_backends": [
+    39850,
+    39872
+  ],
+  "manual_cleanup": {
+    "owner_verified": true,
+    "postmaster_identity_verified": true,
+    "stopped_directory_removed": true,
+    "owned_client_children_stopped": 3
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "stage": "baseline-pinned-replay",
+  "command": [
+    "node",
+    "devtools/stop-before-send/verify.mjs",
+    "--baseline",
+    "docs/tracking/evidence/stop-before-send/baseline-pinned-replay.json"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 11.031,
+  "resources_before": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 32%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 26624.00M  used = 25779.44M  free = 844.56M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   368Gi    29Gi    93%    3.4M  301M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "resources_after": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 38%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 26624.00M  used = 25502.31M  free = 1121.69M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   368Gi    29Gi    93%    3.4M  300M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "max_child_rss_os_units": 89702400,
+  "sanitized_env": "allowlist only; no credentials/provider configuration; no inherited evidence capture flags except exact requested output path"
+}

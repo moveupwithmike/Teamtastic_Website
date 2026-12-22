@@ -1,0 +1,10 @@
+{
+  "owned_parent": 81267,
+  "owned_client_pids_closed": [
+    82403,
+    82472,
+    82551
+  ],
+  "private_server_directory_cleanup_already_verified": true,
+  "cause": "Harness mutation without terminal semicolon was queued rather than executed; control restore exception skipped client close. Fixed framing and unconditional finally close."
+}

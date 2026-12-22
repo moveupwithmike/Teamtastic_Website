@@ -1,0 +1,42 @@
+{
+  "stage": "final-driver-lint",
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "devtools/stop-before-send/verify.mjs",
+    "devtools/stop-before-send/verify-coordination.mjs",
+    "devtools/stop-before-send/leased-psql.mjs"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 5.149,
+  "resources_before": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 27648.00M  used = 27076.31M  free = 571.69M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   370Gi    25Gi    94%    3.4M  261M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "resources_after": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 33%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 27648.00M  used = 26908.31M  free = 739.69M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   370Gi    25Gi    94%    3.4M  261M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "max_child_rss_os_units": 257343488,
+  "sanitized_env": "allowlist only; no credentials/provider configuration; no inherited evidence capture flags except exact requested output path"
+}

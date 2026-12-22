@@ -1,0 +1,6 @@
+[0m[32mCheck[0m supabase/functions/_shared/email.ts
+[0m[32mCheck[0m supabase/functions/_shared/marketing-delivery.ts
+[0m[32mCheck[0m supabase/functions/_shared/marketing-handoff.ts
+[0m[32mCheck[0m supabase/functions/send-approved-outreach/handler.ts
+[0m[32mCheck[0m supabase/tests/marketing-handoff-test.ts
+[0m[32mCheck[0m supabase/tests/marketing-coordination-test.ts

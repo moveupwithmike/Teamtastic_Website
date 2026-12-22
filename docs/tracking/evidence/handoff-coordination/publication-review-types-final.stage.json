@@ -1,0 +1,48 @@
+{
+  "stage": "publication-review-types-final",
+  "command": [
+    "deno",
+    "check",
+    "--config=supabase/tests/deno.json",
+    "--frozen",
+    "--deny-import",
+    "supabase/functions/_shared/email.ts",
+    "supabase/functions/_shared/marketing-delivery.ts",
+    "supabase/functions/_shared/marketing-handoff.ts",
+    "supabase/functions/send-approved-outreach/handler.ts",
+    "supabase/tests/marketing-handoff-test.ts",
+    "supabase/tests/marketing-coordination-test.ts"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 0.718,
+  "resources_before": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 36%\n"
+    },
+    "swap": {
+      "exit": 1,
+      "text": "sysctl: sysctl fmt -1 1024 1: Operation not permitted\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   376Gi    34Gi    92%    3.4M  361M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "resources_after": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 36%\n"
+    },
+    "swap": {
+      "exit": 1,
+      "text": "sysctl: sysctl fmt -1 1024 1: Operation not permitted\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   376Gi    34Gi    92%    3.4M  361M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "max_child_rss_os_units": 281018368,
+  "sanitized_env": "allowlist only; no credentials/provider configuration; no inherited evidence capture flags except exact requested output path"
+}

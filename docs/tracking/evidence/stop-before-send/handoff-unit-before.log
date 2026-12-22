@@ -1,0 +1,27 @@
+[0m[32mCheck[0m supabase/tests/marketing-handoff-test.ts
+[0m[38;5;245mrunning 8 tests from ./supabase/tests/marketing-handoff-test.ts[0m
+marketing final handoff: allowed ... [0m[32mok[0m [0m[38;5;245m(40ms)[0m
+marketing final handoff: reply ... [0m[32mok[0m [0m[38;5;245m(19ms)[0m
+marketing final handoff: suppressed ... [0m[32mok[0m [0m[38;5;245m(335µs)[0m
+marketing final handoff: error ... [0m[32mok[0m [0m[38;5;245m(242µs)[0m
+marketing final handoff: missing ... [0m[32mok[0m [0m[38;5;245m(206µs)[0m
+marketing final handoff: malformed ... [0m[32mok[0m [0m[38;5;245m(105µs)[0m
+marketing final handoff: already_authorized ... [0m[31mFAILED[0m [0m[38;5;245m(1ms)[0m
+direct prospecting transport without handoff guard cannot call provider ... [0m[32mok[0m [0m[38;5;245m(333µs)[0m
+
+[0m[1m[37m[41m ERRORS [0m
+
+marketing final handoff: already_authorized [0m[38;5;245m=> ./supabase/tests/marketing-handoff-test.ts:7:8[0m
+[0m[1m[31merror[0m: Error: unverified response must remain uncertain, not retryable
+function assert(value: unknown, message: string): asserts value { if (!value) throw Error(message); }
+[0m[31m                                                                                    ^[0m
+    at [0m[1m[3massert[0m ([0m[2m[38;5;245mfile:///private/tmp/eddy-stop-before-send/[0m[0m[36msupabase/tests/marketing-handoff-test.ts[0m:[0m[33m3[0m:[0m[33m85[0m)
+    at [0m[2m[38;5;245mfile:///private/tmp/eddy-stop-before-send/[0m[0m[36msupabase/tests/marketing-handoff-test.ts[0m:[0m[33m27[0m:[0m[33m5[0m
+
+[0m[1m[37m[41m FAILURES [0m
+
+marketing final handoff: already_authorized [0m[38;5;245m=> ./supabase/tests/marketing-handoff-test.ts:7:8[0m
+
+[0m[31mFAILED[0m | 7 passed | 1 failed [0m[38;5;245m(88ms)[0m
+
+[0m[1m[31merror[0m: Test failed
