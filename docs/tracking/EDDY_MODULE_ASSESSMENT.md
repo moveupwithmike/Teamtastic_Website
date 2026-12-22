@@ -1,3 +1,9 @@
+## Setup investigation and restricted-login design — review checkpoint
+
+**Diagnostic fix PASS; overall readiness remains BLOCKED.** Ten controlled diagnostic checks and a fresh instrumented 32-scenario replay passed; all four fictional fixture roots are absent. The original pre-scenario failure remains unexplained. A new runtime queue timeout is separately retained OPEN: its later passing replay does not establish a cause. Restricted-login broker/RLS design is prepared for review only; nothing implemented or hosted. [Findings and evidence](evidence/handoff-setup-investigation/REPORT.md) · [Permission design](evidence/handoff-setup-investigation/RESTRICTED_LOGIN_DESIGN.md). Guard and all restrictions unchanged; no push/merge/deploy. Five findings and seven deferrals OPEN.
+
+---
+
 ## Local reserved-driver prototype — conditional local acceptance only
 
 The new isolated adapter passes 32 scenarios under Node and Deno; fresh prior 34 race checks, 369 Edge regressions, affected checks/lint PASS. Relevant 35-table metadata/constraint/view/trigger replay is data-free; gameplay behavior excluded. Owned fixtures cleaned, zero real provider calls and hosted control hash unchanged. **CONDITIONAL PASS locally; hosted NO-GO:** restricted-role classification permissions, actual hosted TLS/connectivity/global capacity remain blocked; one early setup incident has an unconfirmed cause. [Complete report and requirement dispositions](evidence/handoff-adapter-prototype/REPORT.md). No runtime activation, hosted SQL, push, merge or deployment. Guard/restrictions preserved; five findings and seven deferrals OPEN.

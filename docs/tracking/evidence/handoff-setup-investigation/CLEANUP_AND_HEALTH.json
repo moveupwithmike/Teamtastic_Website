@@ -1,0 +1,43 @@
+{
+  "utc": "2026-12-22T02:20:25.037946+00:00",
+  "owned_fixture_absence": [
+    {
+      "root": "/tmp/eddy-p2c-infra-1797905486537_fb26fa",
+      "absent": true
+    },
+    {
+      "root": "/tmp/eddy-p2c-infra-1797905512761_b686ab",
+      "absent": true
+    },
+    {
+      "root": "/tmp/eddy-p2c-infra-1797905550608_7be464",
+      "absent": true
+    },
+    {
+      "root": "/tmp/eddy-p2c-infra-1797905898854_a3ab0c",
+      "absent": true
+    }
+  ],
+  "resources": {
+    "memory": {
+      "exit": 0,
+      "text": "System-wide memory free percentage: 32%",
+      "seconds": 0.008
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 13312.00M  used = 11831.88M  free = 1480.12M  (encrypted)",
+      "seconds": 0.01
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   379Gi    30Gi    93%    3.5M  312M    1%   /System/Volumes/Data",
+      "seconds": 0.009
+    },
+    "docker": {
+      "exit": 0,
+      "text": "29.7.2",
+      "seconds": 0.061
+    }
+  }
+}

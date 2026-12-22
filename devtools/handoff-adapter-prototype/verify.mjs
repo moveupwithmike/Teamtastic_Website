@@ -6,22 +6,31 @@ import { ownedDriver } from './owned-driver.mjs';
 import { prototypeFactory } from './adapter.mjs';
 import { withCoordinatedHandoff } from '../../supabase/functions/_shared/marketing-handoff.ts';
 import { deliverMarketingEmail } from '../../supabase/functions/_shared/marketing-delivery.ts';
+import { startupStep } from './startup-diagnostics.mjs';
 const out = process.argv[2];
 if (!out) throw Error('A new local evidence path is required');
 try { await readFile(out); throw Error('Existing evidence refused'); } catch (e) { if (e.code !== 'ENOENT') throw e; }
 globalThis.fetch = () => { throw Error('Real provider activity forbidden'); };
 const result = { status: 'running', checks: [], provider_calls: 0, fixtures: 'fictional only', started: new Date().toISOString() };
 result.source_hashes={};
-for(const name of ['verify.mjs','adapter.mjs','owned-driver.mjs','schema-replay.sql','package-lock.json'])result.source_hashes[name]=createHash('sha256').update(await readFile(new URL('./'+name,import.meta.url))).digest('hex');
+for(const name of ['verify.mjs','adapter.mjs','owned-driver.mjs','startup-diagnostics.mjs','schema-replay.sql','package-lock.json'])result.source_hashes[name]=createHash('sha256').update(await readFile(new URL('./'+name,import.meta.url))).digest('hex');
 const save = () => writeFile(out, JSON.stringify(result, null, 2)+'\n');
 let owned, adminDriver, serviceDriver, adapterDriver;
 const drivers = new Set();
 async function driver(options) { const d = await ownedDriver(owned, options); drivers.add(d); return d; }
+async function phase(name, fn) {
+  const item={name,started:new Date().toISOString(),status:'running'};
+  (result.operation_phases ||= []).push(item);await save();
+  try {const value=await fn();item.status='passed';return value;}
+  catch(e){item.status='failed';item.code=e.code;item.error=owned.cluster.scrub(e.message);throw e;}
+  finally {item.finished=new Date().toISOString();await save();}
+}
 async function check(name, fn) { try { const info = await fn(); result.checks.push({ name, status: 'passed', ...info }); } catch (e) { result.checks.push({ name, status: 'failed', error: owned.cluster.scrub(e.message) }); throw e; } finally { await save(); } }
 try {
-  owned = await openOwnedCluster({ container: 'supabase_db_teamtastic-r1-qa-p5z9cjbi', onEvidence: e => { result.lifecycle = e; } });
-  await owned.createDatabase();
-  adminDriver = await driver();
+  const startup = (phase, fn) => startupStep(result, phase, fn, { sanitize: text => owned ? owned.cluster.scrub(text) : text, persist: save });
+  owned = await startup('open_owned_cluster', () => openOwnedCluster({ container: 'supabase_db_teamtastic-r1-qa-p5z9cjbi', onEvidence: e => { result.lifecycle = e; } }));
+  await startup('create_owned_database', () => owned.createDatabase());
+  adminDriver = await startup('construct_owned_driver_and_verify_identity', () => driver());
   const sql = adminDriver.pool;
   await check('real driver connects only to the verified owned database', async () => {
     const [r] = await sql`select current_database() db,current_setting('cluster_name') cluster`;
@@ -126,7 +135,11 @@ try {
   }
   for(const kind of ['reply','optout','bounce']) {
     await check(kind+' stop transaction first: real driver waits then denies transport',async()=>{
-      await seed();const stopDriver=await driver();await stopDriver.pool`set role service_role`;const blocker=await stopDriver.pool.reserve();await blocker`begin`;
+      await phase(kind+':seed',()=>seed());
+      const stopDriver=await phase(kind+':construct_stop_driver',()=>driver());
+      await phase(kind+':set_stop_role',()=>stopDriver.pool`set role service_role`);
+      const blocker=await phase(kind+':reserve_stop_connection',()=>stopDriver.pool.reserve());
+      await phase(kind+':begin_stop_transaction',()=>blocker`begin`);
       if(kind==='bounce')await blocker`insert into public.suppression_list(email,reason) values(${active.email},'hard_bounce')`;
       else await blocker`insert into public.messages(prospect_id,direction,from_address,classification,subject) values(${active.p},'inbound',${active.email},${kind==='optout'?'unsubscribe':'question'},'Fictional stop')`;
       let senderPid,ready;const prepared=new Promise(r=>ready=r);
@@ -223,6 +236,7 @@ try {
 } catch (e) {
   result.status = 'failed'; result.failure = owned ? owned.cluster.scrub(e.message) : e.message;
   result.database_error = {code:e.code,position:e.position,where:e.where};
+  result.failure_stack=owned?owned.cluster.scrub(e.stack):String(e.stack);
   if(e.stderr)result.infrastructure_stderr=owned?owned.cluster.scrub(e.stderr):'Local infrastructure error';
   if(owned&&e.stderr)await owned.cluster.diagnostic();
   if(e.position) {const fixture=await readFile(new URL('./schema-replay.sql',import.meta.url),'utf8');result.schema_error_excerpt=fixture.slice(Math.max(0,Number(e.position)-160),Number(e.position)+160);}

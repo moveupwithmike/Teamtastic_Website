@@ -1,0 +1,65 @@
+{
+  "baseline": "795a8b5",
+  "protected_sources": [
+    {
+      "path": "vercel.json",
+      "sha256": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c",
+      "unchanged_from_795a8b5": true
+    },
+    {
+      "path": "package.json",
+      "sha256": "a87e716e3d3ea6130ddc99086f37753da4f850426ed7cc24cd48ba6e101fadf6",
+      "unchanged_from_795a8b5": true
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "51b9781981ccda17a60d7c334eb62cb5a60e4cd5b1ac59b51a20b317d58b7e79",
+      "unchanged_from_795a8b5": true
+    },
+    {
+      "path": "supabase/functions/_shared/email.ts",
+      "sha256": "47cf5e8c6a4aa1ac2a31dfca98ff9419fe838a2f8ade538116051951016f75ae",
+      "unchanged_from_795a8b5": true
+    },
+    {
+      "path": "supabase/functions/_shared/marketing-delivery.ts",
+      "sha256": "f1fbe7b01e7ae7b6f268fec718e35e156150bf624b8e7de341371167991c6dde",
+      "unchanged_from_795a8b5": true
+    },
+    {
+      "path": "supabase/functions/_shared/marketing-handoff.ts",
+      "sha256": "fa9d4052b73ec7243ec4797c21dd0dd4a795a94522a038ef60ae95b3b08a8a31",
+      "unchanged_from_795a8b5": true
+    },
+    {
+      "path": "supabase/functions/send-approved-outreach/handler.ts",
+      "sha256": "ae7dfdc6e84074c83196d94ef51c50cb19a1d2f3ac66dce21fa16cfaf64115ac",
+      "unchanged_from_795a8b5": true
+    },
+    {
+      "path": "devtools/stop-before-send/review-artifact/prepare_marketing_email_handoff.sql",
+      "sha256": "30860ed13bec6814d121cefb2d1de1910f7b50aca8b7111592ab757dae79a923",
+      "unchanged_from_795a8b5": true
+    },
+    {
+      "path": "devtools/handoff-adapter-prototype/adapter.mjs",
+      "sha256": "3191bffba72aa53a2f104bcf0daf3af61941e4d39809d2c1790be81e25df00da",
+      "unchanged_from_795a8b5": true
+    },
+    {
+      "path": "devtools/handoff-adapter-prototype/owned-driver.mjs",
+      "sha256": "fe76b713782fe87382b1c628117418ccf95386354fdc3af928cb436d13d74450",
+      "unchanged_from_795a8b5": true
+    },
+    {
+      "path": "devtools/qa-owned-postgres/owned-cluster.mjs",
+      "sha256": "b8e5e9f349cc1d43922755d0ab399659e12e0888c201f28c1061ba25c9d829c0",
+      "unchanged_from_795a8b5": true
+    }
+  ],
+  "previous_evidence_files_unchanged": 20,
+  "hosted_access_this_task": "none; no fresh hosted hashes claimed",
+  "named_records_tasks_and_controls": "not accessed or modified",
+  "guard_and_crons": "byte-identical",
+  "dependencies": "no version/lock changes"
+}

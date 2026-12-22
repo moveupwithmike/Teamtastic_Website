@@ -13472,5 +13472,34 @@
     "five_findings": "OPEN",
     "seven_deferrals": "OPEN",
     "evidence": "docs/tracking/evidence/handoff-adapter-prototype/REPORT.md"
+  },
+  "handoff_setup_investigation": {
+    "recommendation": "GO for permission-design review; BLOCKED for unconditional adapter acceptance, hosted installation or activation",
+    "diagnostic_loss_defect": "FIXED locally; exact stages and sanitized error metadata; original error rethrown",
+    "controlled_diagnostic_checks": {
+      "passed": 10
+    },
+    "first_new_regression": {
+      "passed": 8,
+      "failed": 1,
+      "cause": "QUEUE_TIMEOUT after setup; root cause unconfirmed",
+      "evidence": "docs/tracking/evidence/handoff-setup-investigation/node-regression.json"
+    },
+    "instrumented_replay": {
+      "passed": 32,
+      "does_not_close_incidents": true
+    },
+    "original_setup_incident": "OPEN; missing historical stderr prevents root-cause conclusion",
+    "runtime_queue_incident": "OPEN; later passing replay is not closure",
+    "lint": "PASS",
+    "affected_deno_check": "PASS",
+    "restricted_login_design": "PROPOSED, NOT IMPLEMENTED; new private definer boundary requires separate approval",
+    "fixture_roots_absent": 4,
+    "hosted_access": "none this task; no fresh hosted hashes claimed",
+    "runtime_adapter_driver_sql_guard": "unchanged",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "evidence": "docs/tracking/evidence/handoff-setup-investigation/REPORT.md",
+    "permission_design": "docs/tracking/evidence/handoff-setup-investigation/RESTRICTED_LOGIN_DESIGN.md"
   }
 }

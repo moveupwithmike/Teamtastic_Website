@@ -1,0 +1,348 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "fresh private setup cycle 0",
+      "status": "passed",
+      "steps": [
+        {
+          "phase": "open_owned_cluster",
+          "status": "passed",
+          "started": "2026-12-22T02:11:26.286Z",
+          "elapsed_ms": 14157
+        },
+        {
+          "phase": "create_owned_database",
+          "status": "passed",
+          "started": "2026-12-22T02:11:40.452Z",
+          "elapsed_ms": 599
+        },
+        {
+          "phase": "verify_owned_identity",
+          "status": "passed",
+          "started": "2026-12-22T02:11:41.051Z",
+          "elapsed_ms": 572
+        }
+      ]
+    },
+    {
+      "name": "duplicate_database",
+      "status": "passed",
+      "captured": {
+        "phase": "duplicate_database",
+        "status": "failed",
+        "started": "2026-12-22T02:11:41.623Z",
+        "error": {
+          "message": "subprocess: nonzero_exit",
+          "kind": "nonzero_exit",
+          "exit_code": 3,
+          "signal": null,
+          "sqlstate": "42P04",
+          "stderr": "ERROR:  42P04: database \"eddy_evidence_p2a_1797905500452_398277\" already exists\nLOCATION:  createdb, dbcommands.c:1354\n"
+        },
+        "elapsed_ms": 224
+      }
+    },
+    {
+      "name": "database_creation_permission",
+      "status": "passed",
+      "captured": {
+        "phase": "database_creation_permission",
+        "status": "failed",
+        "started": "2026-12-22T02:11:42.111Z",
+        "error": {
+          "message": "subprocess: nonzero_exit",
+          "kind": "nonzero_exit",
+          "exit_code": 3,
+          "signal": null,
+          "sqlstate": "42501",
+          "stderr": "ERROR:  42501: permission denied to create database\nLOCATION:  createdb, dbcommands.c:963\n"
+        },
+        "elapsed_ms": 247
+      }
+    },
+    {
+      "name": "authentication_failure",
+      "status": "passed",
+      "captured": {
+        "phase": "authentication_failure",
+        "status": "failed",
+        "started": "2026-12-22T02:11:42.665Z",
+        "error": {
+          "message": "subprocess: nonzero_exit",
+          "kind": "nonzero_exit",
+          "exit_code": 2,
+          "signal": null,
+          "sqlstate": null,
+          "stderr": "psql: error: connection to server at \"127.0.0.1\", port 25326 failed: FATAL:  password authentication failed for user \"eddy_p2a_installer\"\n"
+        },
+        "elapsed_ms": 196
+      }
+    },
+    {
+      "name": "docker_exec_nonzero",
+      "status": "passed",
+      "captured": {
+        "phase": "docker_exec_nonzero",
+        "status": "failed",
+        "started": "2026-12-22T02:11:42.870Z",
+        "error": {
+          "message": "subprocess: nonzero_exit",
+          "kind": "nonzero_exit",
+          "exit_code": 17,
+          "signal": null,
+          "sqlstate": null,
+          "stderr": ""
+        },
+        "elapsed_ms": 194
+      }
+    },
+    {
+      "name": "ownership_verification",
+      "status": "passed",
+      "captured": {
+        "phase": "ownership_verification",
+        "status": "failed",
+        "started": "2026-12-22T02:11:43.065Z",
+        "error": {
+          "message": "Owner token mismatch",
+          "kind": null,
+          "exit_code": null,
+          "signal": null,
+          "sqlstate": null,
+          "stderr": ""
+        },
+        "elapsed_ms": 408
+      }
+    },
+    {
+      "name": "private_server_unavailable",
+      "status": "passed",
+      "captured": {
+        "phase": "private_server_unavailable",
+        "status": "failed",
+        "started": "2026-12-22T02:11:46.080Z",
+        "error": {
+          "message": "subprocess: nonzero_exit",
+          "kind": "nonzero_exit",
+          "exit_code": 2,
+          "signal": null,
+          "sqlstate": null,
+          "stderr": "psql: error: connection to server at \"127.0.0.1\", port 25326 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n"
+        },
+        "elapsed_ms": 358
+      }
+    },
+    {
+      "name": "ownership/server recovery restores exact private identity",
+      "status": "passed"
+    },
+    {
+      "name": "fresh private setup cycle 1",
+      "status": "passed",
+      "steps": [
+        {
+          "phase": "open_owned_cluster",
+          "status": "passed",
+          "started": "2026-12-22T02:11:52.644Z",
+          "elapsed_ms": 19984
+        },
+        {
+          "phase": "create_owned_database",
+          "status": "passed",
+          "started": "2026-12-22T02:12:12.628Z",
+          "elapsed_ms": 428
+        },
+        {
+          "phase": "verify_owned_identity",
+          "status": "passed",
+          "started": "2026-12-22T02:12:13.057Z",
+          "elapsed_ms": 319
+        }
+      ]
+    },
+    {
+      "name": "credential redaction preserves original thrown error without exposing secrets",
+      "status": "passed"
+    }
+  ],
+  "clusters": [
+    {
+      "startup_steps": [
+        {
+          "phase": "open_owned_cluster",
+          "status": "passed",
+          "started": "2026-12-22T02:11:26.286Z",
+          "elapsed_ms": 14157
+        },
+        {
+          "phase": "create_owned_database",
+          "status": "passed",
+          "started": "2026-12-22T02:11:40.452Z",
+          "elapsed_ms": 599
+        },
+        {
+          "phase": "verify_owned_identity",
+          "status": "passed",
+          "started": "2026-12-22T02:11:41.051Z",
+          "elapsed_ms": 572
+        }
+      ],
+      "lifecycle": {
+        "identity": {
+          "root": "/tmp/eddy-p2c-infra-1797905486537_fb26fa",
+          "port": 25326,
+          "cluster_name": "eddy-p2c-infra-1797905486537_fb26fa",
+          "token": "cee6c736-07ee-4b5c-8ea7-7d0f37a71969",
+          "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+        },
+        "steps": [
+          {
+            "stage": "owned_directory",
+            "status": "passed",
+            "started_utc": "2026-12-22T02:11:26.543Z",
+            "milliseconds": 623
+          },
+          {
+            "stage": "initdb_scram",
+            "status": "passed",
+            "started_utc": "2026-12-22T02:11:27.166Z",
+            "milliseconds": 11618
+          },
+          {
+            "stage": "private_configuration",
+            "status": "passed",
+            "started_utc": "2026-12-22T02:11:38.784Z",
+            "milliseconds": 712
+          },
+          {
+            "stage": "postgres_start",
+            "status": "passed",
+            "started_utc": "2026-12-22T02:11:39.496Z",
+            "milliseconds": 447
+          },
+          {
+            "stage": "private_readiness",
+            "status": "passed",
+            "started_utc": "2026-12-22T02:11:39.944Z",
+            "milliseconds": 250
+          },
+          {
+            "stage": "fixture_principals",
+            "status": "passed",
+            "started_utc": "2026-12-22T02:11:40.194Z",
+            "milliseconds": 258
+          },
+          {
+            "stage": "postgres_start",
+            "status": "passed",
+            "started_utc": "2026-12-22T02:11:46.440Z",
+            "milliseconds": 636
+          },
+          {
+            "stage": "private_readiness",
+            "status": "passed",
+            "started_utc": "2026-12-22T02:11:47.077Z",
+            "milliseconds": 639
+          }
+        ],
+        "cleanup": {
+          "graceful_shutdown": true,
+          "owned_postmaster_absent": true,
+          "owned_directory_and_sockets_absent": true
+        },
+        "credentials_saved": false,
+        "postgres": {
+          "name": "eddy-p2c-infra-1797905486537_fb26fa",
+          "directory": "/tmp/eddy-p2c-infra-1797905486537_fb26fa/data",
+          "version": "170006",
+          "encoding": "UTF8"
+        }
+      },
+      "cleanup": true
+    },
+    {
+      "startup_steps": [
+        {
+          "phase": "open_owned_cluster",
+          "status": "passed",
+          "started": "2026-12-22T02:11:52.644Z",
+          "elapsed_ms": 19984
+        },
+        {
+          "phase": "create_owned_database",
+          "status": "passed",
+          "started": "2026-12-22T02:12:12.628Z",
+          "elapsed_ms": 428
+        },
+        {
+          "phase": "verify_owned_identity",
+          "status": "passed",
+          "started": "2026-12-22T02:12:13.057Z",
+          "elapsed_ms": 319
+        }
+      ],
+      "lifecycle": {
+        "identity": {
+          "root": "/tmp/eddy-p2c-infra-1797905512761_b686ab",
+          "port": 25313,
+          "cluster_name": "eddy-p2c-infra-1797905512761_b686ab",
+          "token": "1c84883b-425b-40e6-b1ec-38c116f12818",
+          "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+        },
+        "steps": [
+          {
+            "stage": "owned_directory",
+            "status": "passed",
+            "started_utc": "2026-12-22T02:11:52.762Z",
+            "milliseconds": 312
+          },
+          {
+            "stage": "initdb_scram",
+            "status": "passed",
+            "started_utc": "2026-12-22T02:11:53.074Z",
+            "milliseconds": 16970
+          },
+          {
+            "stage": "private_configuration",
+            "status": "passed",
+            "started_utc": "2026-12-22T02:12:10.044Z",
+            "milliseconds": 1570
+          },
+          {
+            "stage": "postgres_start",
+            "status": "passed",
+            "started_utc": "2026-12-22T02:12:11.615Z",
+            "milliseconds": 387
+          },
+          {
+            "stage": "private_readiness",
+            "status": "passed",
+            "started_utc": "2026-12-22T02:12:12.002Z",
+            "milliseconds": 301
+          },
+          {
+            "stage": "fixture_principals",
+            "status": "passed",
+            "started_utc": "2026-12-22T02:12:12.316Z",
+            "milliseconds": 312
+          }
+        ],
+        "cleanup": {
+          "graceful_shutdown": true,
+          "owned_postmaster_absent": true,
+          "owned_directory_and_sockets_absent": true
+        },
+        "credentials_saved": false,
+        "postgres": {
+          "name": "eddy-p2c-infra-1797905512761_b686ab",
+          "directory": "/tmp/eddy-p2c-infra-1797905512761_b686ab/data",
+          "version": "170006",
+          "encoding": "UTF8"
+        }
+      },
+      "cleanup": true
+    }
+  ],
+  "provider_calls": 0
+}
