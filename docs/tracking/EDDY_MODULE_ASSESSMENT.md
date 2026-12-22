@@ -1,3 +1,17 @@
+## PR #84 — guarded source integration status
+
+**Effective on main when [PR #84](https://github.com/moveupwithmike/Teamtastic_Website/pull/84) merges.** GitHub merge metadata provides the actual completion time/hash; this record accompanies that authorized integration and does not predict an unverified merge result.
+
+| Area | Status on main after merge | Still off / unfinished |
+|---|---|---|
+| Scheduling and three-email-limit source | Reviewed inactive source, tests and evidence integrated through PR #84. **107 local groups PASS**; tested code hashes unchanged by this documentation update. | Hosted SQL/functions/triggers and runtime workers are **not** installed/deployed by this merge. |
+| Git verification | Three required checks must pass on this PR head; final execution verifies local/remote main equality and no Vercel deployment. | No admin override, guard removal, provider activation or SQL application. |
+| Live operation | Sending/enrichment and other restricted operations unchanged/off; Stripe simulated. | Fresh hosted body/schema/restricted-role/dependency/record-impact review and separate application approval remain required. |
+
+[Integration scope and evidence](evidence/cold-outreach-safeguards/PR84-SOURCE-INTEGRATION.md). Earlier source-unpublished/uncommitted entries below are historical preparation snapshots. Five production findings/seven deferrals remain OPEN. Guard/crons, named records/tasks/Gmail and game/server/host remain unchanged.
+
+---
+
 ## Scheduling/cold-email cap — publication review prepared; nothing published
 
 The exact inactive source/test/evidence manifest and proposed draft PR are ready for owner review. Tested source hashes still match the **107 local passing groups**; no unchanged heavy stage was repeated for this documentation review. Fresh remote main matches local main, and the existing QA branch base is an ancestor with an identical committed tree. Required checks: `check`, `database-regression`, `edge-functions-typecheck`; their current workflow does not run these new manual devtools harnesses.

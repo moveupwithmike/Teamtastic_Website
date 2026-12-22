@@ -13937,7 +13937,7 @@
   }
 ,
   "business_day_three_email_local_review": {
-    "status": "LOCAL PASS — saved follow-up dates connected to confirmed delivery/business calendar; production unchanged",
+    "status": "Guarded source integration through PR #84 (effective on merge); 107 local groups PASS; hosted SQL/runtime unchanged",
     "date": "2026-12-22",
     "source_findings": [
       "Follow-up finalization calculates accepted_at plus delay_minutes, not business-day spacing from confirmed delivery.",
@@ -13964,14 +13964,14 @@
       "scope_limit": "Local fictional records only; no full Website build/normal-strict suite or production/provider verification"
     },
     "remaining": [
-      "Owner review of the prepared inactive source-only publication manifest/PR text; publication is not yet authorized.",
+      "After source-main integration, keep hosted application on hold until separately approved fresh compatibility/permission/record-impact and rollback review.",
       "Freshly compare hosted finalizer body, schema, trigger interactions and exact server-role dependencies; repository source pin does not prove hosted compatibility.",
       "Approve intended live calendar, timezone, holiday coverage, cadence and authoritative fresh history-review source; fixture values are not live defaults.",
       "Prepare a bounded, explicitly approved reconciliation/rollback plan for existing enrollment dates; no historical backfill or bulk rescheduling was performed.",
       "Keep sending/enrichment and other restricted operations off; local PASS is not activation or beta launch approval."
     ],
     "operational_state": "Sending/enrichment, social publishing, Reddit/ad writes off; Stripe simulated; guard/crons unchanged. No hosted/provider operations, push, merge, deployment or activation. Named contacts/tasks/Gmail and game/server/host source unchanged. Five production findings/seven deferrals OPEN.",
-    "commit": "No new commit; source/status/evidence remain uncommitted on the existing QA branch; main untouched.",
+    "commit": "Source published at 5ad51eb; main promotion via PR #84 becomes effective on its successful merge. Actual merge hash is in GitHub/execution receipt; no hosted SQL or runtime deployment.",
     "report": "docs/tracking/evidence/cold-outreach-safeguards/SAVED-SCHEDULE-REPORT.md",
     "recovery_attempt": {
       "result": "Superseded by approved restart: recovery remains BLOCKED; see approved_restart_attempt",
@@ -14070,7 +14070,26 @@
       "critical_application_boundary": "recoverMarketingHistory runs before sender off check; delivery/recovery can change dates even when sending is disabled. Future installation requires approved impact/record scope, not an off-state assumption.",
       "remaining_dependencies": "Hosted coordination primitives, actual function body/ACL match and new restricted-executor object permissions are not proven by service-role local tests.",
       "data_publication": "Publish test passes/failures, source and summarized recovery evidence; preserve three raw process/VM/backend captures locally with hashes.",
-      "execution": "No commit, PR, push, merge, SQL application, deployment, provider or activation action performed."
+      "execution": "No commit, PR, push, merge, SQL application, deployment, provider or activation action performed.",
+      "snapshot_scope": "Historical pre-publication review. Source publication occurred at 5ad51eb; source-main promotion is recorded by main_source_integration. No hosted application approval is implied."
+    },
+    "main_source_integration": {
+      "effective_on": "Successful merge of PR #84; GitHub merge metadata is authoritative for time/hash",
+      "pull_request": "https://github.com/moveupwithmike/Teamtastic_Website/pull/84",
+      "reviewed_source_commit": "5ad51eb503fc817f56d158853902823b908ef614",
+      "scope": "Inactive source, tests, evidence and status only; no runtime/worker/dependency/workflow/guard changes",
+      "owner_merge_authorized": true,
+      "status_update_only": "This follow-up changes documentation only; tested source hashes still match the 107-group local receipt.",
+      "merge_validation": "All three required checks must pass on this updated PR head; verify Vercel no-deployment and local/remote main equality after merge.",
+      "required_checks": [
+        "check",
+        "database-regression",
+        "edge-functions-typecheck"
+      ],
+      "hosted_sql_applied": false,
+      "runtime_deployed": false,
+      "sending_enrichment_activated": false,
+      "production_scope": "Unchanged; fresh baseline/restricted-role/dependency/record-impact review remains required before any SQL application."
     }
   }
 }
