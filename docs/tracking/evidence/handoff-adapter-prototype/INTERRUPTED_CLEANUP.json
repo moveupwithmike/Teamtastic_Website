@@ -1,0 +1,8 @@
+{
+  "cleanup": true,
+  "evidence": {
+    "graceful_shutdown": true,
+    "owned_postmaster_absent": true,
+    "owned_directory_and_sockets_absent": true
+  }
+}

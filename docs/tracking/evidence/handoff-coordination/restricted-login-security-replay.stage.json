@@ -1,0 +1,40 @@
+{
+  "stage": "restricted-login-security-replay",
+  "command": [
+    "node",
+    "devtools/handoff-restricted-login/verify.mjs",
+    "docs/tracking/evidence/handoff-restricted-login/security-replay.json"
+  ],
+  "exit": 1,
+  "elapsed_seconds": 106.006,
+  "resources_before": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 31%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 14336.00M  used = 13488.38M  free = 847.62M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   381Gi    27Gi    94%    3.6M  285M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "resources_after": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 44%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 14336.00M  used = 13105.50M  free = 1230.50M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   381Gi    27Gi    94%    3.6M  284M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "max_child_rss_os_units": 99598336,
+  "sanitized_env": "allowlist only; no credentials/provider configuration; no inherited evidence capture flags except exact requested output path"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "owned_roots": [
+    "/tmp/eddy-p2c-infra-1797939458442_7bbcfc",
+    "/tmp/eddy-p2c-infra-1797939525656_3deb32",
+    "/tmp/eddy-p2c-infra-1797939595419_253499"
+  ],
+  "independent_absence_check": "ALL_THREE_OWNED_ROOTS_ABSENT",
+  "three_helper_cleanups_passed": true,
+  "shared_resource_cleanup": false
+}

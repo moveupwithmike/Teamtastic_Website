@@ -1,0 +1,743 @@
+{
+  "project": {
+    "id": "cutcpkegxwhnafrvfbcd",
+    "ref": "cutcpkegxwhnafrvfbcd",
+    "organization_id": "qqlwuhfhxxrxpbugracg",
+    "organization_slug": "qqlwuhfhxxrxpbugracg",
+    "name": "Teamtastic Games",
+    "region": "us-west-2",
+    "status": "ACTIVE_HEALTHY",
+    "database": {
+      "host": "db.cutcpkegxwhnafrvfbcd.supabase.co",
+      "version": "17.6.1.063",
+      "postgres_engine": "17",
+      "release_channel": "ga"
+    },
+    "created_at": "2026-02-07T02:03:36.34042Z"
+  },
+  "identity": {
+    "database": "postgres",
+    "sessions": {
+      "total": 23,
+      "waiting_lock": 0,
+      "idle_in_transaction": 0
+    },
+    "installer": {
+      "oid": "16384",
+      "rolname": "postgres",
+      "rolsuper": false,
+      "rolconfig": [
+        "search_path=\"$user\", public, extensions"
+      ],
+      "rolinherit": true,
+      "rolcanlogin": true,
+      "rolcreatedb": true,
+      "rolbypassrls": true,
+      "rolconnlimit": -1,
+      "rolcreaterole": true,
+      "rolvaliduntil": null,
+      "rolreplication": true
+    },
+    "new_roles": [],
+    "new_table": false,
+    "read_only": "on",
+    "checked_at": "2026-12-22T03:09:39.362077+00:00",
+    "new_schema": false,
+    "cluster_name": "main",
+    "current_user": "postgres",
+    "new_triggers": 0,
+    "session_user": "postgres",
+    "new_functions": 0,
+    "max_connections": "90",
+    "exposure_setting": null,
+    "public_schema_acl": "{pg_database_owner=UC/pg_database_owner,=U/pg_database_owner,postgres=U/pg_database_owner,anon=U/pg_database_owner,authenticated=U/pg_database_owner,service_role=U/pg_database_owner}",
+    "server_version_num": "170006",
+    "public_definer_surface": {
+      "count": 0,
+      "public_schema_count": 0
+    }
+  },
+  "catalog": {
+    "views": [
+      {
+        "hash": "b8078351eb20e59114c6027e857f9652",
+        "name": "latest_production_record_classifications",
+        "options": [
+          "security_invoker=true"
+        ]
+      },
+      {
+        "hash": "bb3f4218e9d1dc6a6c46cc84d6a15484",
+        "name": "production_record_classification_status",
+        "options": [
+          "security_invoker=true"
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "bookings",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "04bce83ed18a975cb08794ed3e4fd7b5",
+        "constraint_hash": "e59754ffe8415dc7794e61f4c52001da"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "clients",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "e16b99a319ab26ff9740efd41dd61167",
+        "constraint_hash": "4b63ac5e4d9f5bf189c8b6cc090de57e"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "deals",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "4e4d0000c7b0a4bbd6be378fe3874b14",
+        "constraint_hash": "62d982da369a8b384a15cff248c27805"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": false,
+        "kind": "v",
+        "name": "latest_production_record_classifications",
+        "owner": "postgres",
+        "options": [
+          "security_invoker=true"
+        ],
+        "force_rls": false,
+        "column_hash": "bef6e36a5324fd610caee7e66a869f61",
+        "constraint_hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwdxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "leads",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "4ec313878aa6d627957cef4f025bf54b",
+        "constraint_hash": "139cdc10b7fcf84fe9732123f8a12290"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "marketing_email_attempts",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "2a714dad0f42a838cdb0756cfd1cc28a",
+        "constraint_hash": "0a2d30ee9c16f1842fe6716e7acd4c25"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "messages",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "24a64710506d201a6e2d68e999050011",
+        "constraint_hash": "fa839759a8cbf3dc5cdcc42ad784ca71"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "outreach_drafts",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "705ea3a1ffc4b203736458a94085c478",
+        "constraint_hash": "ae349cefc5205c4137095699510d9324"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": false,
+        "kind": "v",
+        "name": "production_record_classification_status",
+        "owner": "postgres",
+        "options": [
+          "security_invoker=true"
+        ],
+        "force_rls": false,
+        "column_hash": "98f9e4374e5560a501a6c2ab900b42ef",
+        "constraint_hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "production_record_classifications",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "febc8bac89a67cd51130eeecf95dd671",
+        "constraint_hash": "88c8f9d862db52114ec89186f0cd82d4"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "prospects",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "b5d5959d270b7fcc5a7da5d2247189ce",
+        "constraint_hash": "5b480ed525a0e608cb161c30f524c257"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "sequence_enrollments",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "ba0fe47d5f1f5ba6ac9d5bf15c38ad9d",
+        "constraint_hash": "8e711b5edccdb601a38dd5187d120f39"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "suppression_list",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "ddbd5884bd06a0d17b06f8c78f629f99",
+        "constraint_hash": "3ec35d2ef9c60c1252cef7d58fc9d740"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "system_config",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "5b1c7cc2782817236280540c45a6bd61",
+        "constraint_hash": "6f3a59884784dc9f61944ee33afcaf22"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "tasks",
+        "owner": "postgres",
+        "options": null,
+        "force_rls": false,
+        "column_hash": "09b090ce325f4e0249a3f9b82e00afd1",
+        "constraint_hash": "dd9db05e4c5682c7ebdd2af7b1e7e286"
+      }
+    ],
+    "controls": {
+      "outbound_mode": "off",
+      "nurture_enabled": false,
+      "prospecting_enabled": false,
+      "social_master_enabled": false,
+      "linkedin_write_enabled": false,
+      "meta_ads_write_enabled": false,
+      "google_ads_write_enabled": false,
+      "phase3_enrichment_enabled": false,
+      "sequence_followups_enabled": false,
+      "manual_apollo_enrichment_enabled": false,
+      "advertising_safety_monitor_enabled": false,
+      "organic_reddit_commercial_approval_confirmed": false
+    },
+    "policies": [
+      {
+        "cmd": "ALL",
+        "qual": "(private.has_backoffice_role(ARRAY['admin'::text]) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "clients",
+        "permissive": "PERMISSIVE",
+        "policyname": "Allow admin manage clients",
+        "schemaname": "public",
+        "with_check": "(private.has_backoffice_role(ARRAY['admin'::text]) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "true",
+        "roles": [
+          "service_role"
+        ],
+        "tablename": "clients",
+        "permissive": "PERMISSIVE",
+        "policyname": "Allow service_role full clients",
+        "schemaname": "public",
+        "with_check": "true"
+      },
+      {
+        "cmd": "UPDATE",
+        "qual": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.client_id = clients.id) AND (cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.portal_role = 'client_admin'::text)))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "clients",
+        "permissive": "PERMISSIVE",
+        "policyname": "Client admins can update their own client",
+        "schemaname": "public",
+        "with_check": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.client_id = clients.id) AND (cc.user_id = ( SELECT auth.uid() AS uid)) AND (cc.portal_role = 'client_admin'::text)))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))"
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "((EXISTS ( SELECT 1\n   FROM client_contacts cc\n  WHERE ((cc.client_id = clients.id) AND (cc.user_id = ( SELECT auth.uid() AS uid))))) AND ( SELECT private.website_portal_identity_allowed() AS website_portal_identity_allowed))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "clients",
+        "permissive": "PERMISSIVE",
+        "policyname": "Client contacts can read their client",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "qual": "private.has_backoffice_role(ARRAY['admin'::text])",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "leads",
+        "permissive": "PERMISSIVE",
+        "policyname": "Allow admin read/write",
+        "schemaname": "public",
+        "with_check": "private.has_backoffice_role(ARRAY['admin'::text])"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "true",
+        "roles": [
+          "service_role"
+        ],
+        "tablename": "leads",
+        "permissive": "PERMISSIVE",
+        "policyname": "Allow service_role full access",
+        "schemaname": "public",
+        "with_check": "true"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "true",
+        "roles": [
+          "service_role"
+        ],
+        "tablename": "marketing_email_attempts",
+        "permissive": "PERMISSIVE",
+        "policyname": "marketing_email_backend_only",
+        "schemaname": "public",
+        "with_check": "true"
+      }
+    ],
+    "triggers": [
+      {
+        "name": "messages_handle_inbound",
+        "table": "messages",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER messages_handle_inbound AFTER INSERT ON public.messages FOR EACH ROW WHEN ((new.direction = 'inbound'::text)) EXECUTE FUNCTION automation.handle_inbound_message()",
+        "function_hash": "fbf13532ad31232173d635885cb18c96"
+      },
+      {
+        "name": "messages_touch_updated_at",
+        "table": "messages",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER messages_touch_updated_at BEFORE UPDATE ON public.messages FOR EACH ROW EXECUTE FUNCTION automation.touch_updated_at()",
+        "function_hash": "8d7f7f671fafd0d75ac6d622a2da802c"
+      },
+      {
+        "name": "eddie_evidence_draft_guard",
+        "table": "outreach_drafts",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER eddie_evidence_draft_guard BEFORE INSERT OR UPDATE OF status, body_text, subject ON public.outreach_drafts FOR EACH ROW EXECUTE FUNCTION automation.guard_eddie_evidence_draft()",
+        "function_hash": "bf08f2e736458089d4cdbc1fa5c92a9d"
+      },
+      {
+        "name": "outreach_drafts_phase4_escalation",
+        "table": "outreach_drafts",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER outreach_drafts_phase4_escalation AFTER INSERT OR UPDATE OF subject, body_text ON public.outreach_drafts FOR EACH ROW EXECUTE FUNCTION automation.evaluate_pipeline_draft()",
+        "function_hash": "9688647242d98ed89c70e0cc2bc21233"
+      },
+      {
+        "name": "outreach_drafts_touch_updated_at",
+        "table": "outreach_drafts",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER outreach_drafts_touch_updated_at BEFORE UPDATE ON public.outreach_drafts FOR EACH ROW EXECUTE FUNCTION automation.touch_updated_at()",
+        "function_hash": "8d7f7f671fafd0d75ac6d622a2da802c"
+      },
+      {
+        "name": "prospects_touch_updated_at",
+        "table": "prospects",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER prospects_touch_updated_at BEFORE UPDATE ON public.prospects FOR EACH ROW EXECUTE FUNCTION automation.touch_updated_at()",
+        "function_hash": "8d7f7f671fafd0d75ac6d622a2da802c"
+      },
+      {
+        "name": "sequence_enrollments_touch_updated_at",
+        "table": "sequence_enrollments",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER sequence_enrollments_touch_updated_at BEFORE UPDATE ON public.sequence_enrollments FOR EACH ROW EXECUTE FUNCTION automation.touch_updated_at()",
+        "function_hash": "8d7f7f671fafd0d75ac6d622a2da802c"
+      }
+    ],
+    "functions": [
+      {
+        "acl": "{postgres=X/postgres}",
+        "hash": "9688647242d98ed89c70e0cc2bc21233",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "automation.evaluate_pipeline_draft()"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "bf08f2e736458089d4cdbc1fa5c92a9d",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "automation.guard_eddie_evidence_draft()"
+      },
+      {
+        "acl": "{postgres=X/postgres}",
+        "hash": "fbf13532ad31232173d635885cb18c96",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "automation.handle_inbound_message()"
+      },
+      {
+        "acl": "{postgres=X/postgres}",
+        "hash": "8d7f7f671fafd0d75ac6d622a2da802c",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "automation.touch_updated_at()"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "c85ec4c3c1bef86b4b1a04bef780d82b",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "begin_marketing_email_attempt(text,text,uuid,text,jsonb)"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "eb9c124b47d54f063619995c3c79ec55",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "claim_campaign_outreach()"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "4b9d2e7647539c51d47e1e80fcc9aef6",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "finalize_marketing_email_attempt(uuid)"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "c4e57652be84da28454e4d4cc7953488",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "record_email_send_result(text,boolean)"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "af1956d6366d8a763cf3bb0e608d6cc9",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "reserve_email_send(text,text)"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "bce2f42f3b1961920602cacc4fea904e",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "signature": "settle_marketing_email_attempt(uuid,text,timestamp with time zone,boolean,text)"
+      }
+    ],
+    "checked_at": "2026-12-22T03:11:11.664792+00:00",
+    "cron_flags": [
+      {
+        "name": "draft-sequence-followups",
+        "active": false,
+        "schedule": "10 13 * * 1-5"
+      },
+      {
+        "name": "phase3-apollo-enrichment",
+        "active": true,
+        "schedule": "15 12 * * 1-5"
+      },
+      {
+        "name": "quiz-abandoner-nurture",
+        "active": true,
+        "schedule": "0 * * * *"
+      },
+      {
+        "name": "send-approved-outreach",
+        "active": false,
+        "schedule": "*/30 13-21 * * 1-5"
+      },
+      {
+        "name": "website-advertising-safety",
+        "active": false,
+        "schedule": "*/5 * * * *"
+      }
+    ],
+    "control_hash": "34dc83b899e224cccc2faaf8304bf9e9",
+    "additional_controls": {
+      "master_enabled": true,
+      "outbound_auto_paused": false,
+      "phase4_email_enabled": false
+    },
+    "public_table_privileges": 15
+  },
+  "public_grants": [
+    {
+      "schema": "cron",
+      "object": "job",
+      "relkind": "r",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false,
+      "public_privileges": [
+        "SELECT"
+      ]
+    },
+    {
+      "schema": "cron",
+      "object": "job_run_details",
+      "relkind": "r",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false,
+      "public_privileges": [
+        "DELETE",
+        "SELECT"
+      ]
+    },
+    {
+      "schema": "extensions",
+      "object": "pg_stat_statements",
+      "relkind": "v",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false,
+      "public_privileges": [
+        "SELECT"
+      ]
+    },
+    {
+      "schema": "extensions",
+      "object": "pg_stat_statements_info",
+      "relkind": "v",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false,
+      "public_privileges": [
+        "SELECT"
+      ]
+    },
+    {
+      "schema": "net",
+      "object": "_http_response",
+      "relkind": "r",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false,
+      "public_privileges": [
+        "DELETE",
+        "INSERT",
+        "SELECT",
+        "TRUNCATE",
+        "UPDATE"
+      ]
+    },
+    {
+      "schema": "net",
+      "object": "http_request_queue",
+      "relkind": "r",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false,
+      "public_privileges": [
+        "DELETE",
+        "INSERT",
+        "SELECT",
+        "TRUNCATE",
+        "UPDATE"
+      ]
+    }
+  ],
+  "inherited_network": {
+    "schemas": [
+      {
+        "acl": "{supabase_admin=UC/supabase_admin,postgres=U*/supabase_admin,service_role=U/postgres}",
+        "name": "cron"
+      },
+      {
+        "acl": "{postgres=UC/postgres,anon=U/postgres,authenticated=U/postgres,service_role=U/postgres,dashboard_user=UC/postgres}",
+        "name": "extensions"
+      },
+      {
+        "acl": "{supabase_admin=UC/supabase_admin,=U/supabase_admin,supabase_functions_admin=U/supabase_admin,postgres=U/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin}",
+        "name": "net"
+      },
+      {
+        "acl": "{pg_database_owner=UC/pg_database_owner,=U/pg_database_owner,postgres=U/pg_database_owner,anon=U/pg_database_owner,authenticated=U/pg_database_owner,service_role=U/pg_database_owner}",
+        "name": "public"
+      }
+    ],
+    "network_functions": [
+      {
+        "name": "net.http_delete(text,jsonb,jsonb,integer,jsonb)",
+        "definer": false,
+        "public_execute": true
+      },
+      {
+        "name": "net.http_get(text,jsonb,jsonb,integer)",
+        "definer": false,
+        "public_execute": true
+      },
+      {
+        "name": "net.http_post(text,jsonb,jsonb,jsonb,integer)",
+        "definer": false,
+        "public_execute": true
+      }
+    ],
+    "network_sequence_public_acl": [
+      {
+        "acl": "{supabase_admin=rwU/supabase_admin,=rwU/supabase_admin}",
+        "name": "http_request_queue_id_seq"
+      }
+    ]
+  },
+  "issues": {
+    "issues": [
+      {
+        "id": "anon_security_definer_function_executable",
+        "severity": "warning",
+        "category": "security",
+        "count": 39,
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable"
+      },
+      {
+        "id": "auth_allow_anonymous_sign_ins",
+        "severity": "warning",
+        "category": "security",
+        "count": 122,
+        "docs_url": "Table `public.admin_email_allowlist` has policies enforced on roles that allow access to anonymous users. Policies include `{admin_email_allowlist_admin_all}`"
+      },
+      {
+        "id": "auth_rls_initplan",
+        "severity": "warning",
+        "category": "performance",
+        "count": 19,
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0003_auth_rls_initplan"
+      },
+      {
+        "id": "authenticated_security_definer_function_executable",
+        "severity": "warning",
+        "category": "security",
+        "count": 440,
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable"
+      },
+      {
+        "id": "extension_in_public",
+        "severity": "warning",
+        "category": "security",
+        "count": 1,
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0014_extension_in_public"
+      },
+      {
+        "id": "multiple_permissive_policies",
+        "severity": "warning",
+        "category": "performance",
+        "count": 165,
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0006_multiple_permissive_policies"
+      },
+      {
+        "id": "unsupported_reg_types",
+        "severity": "warning",
+        "category": "security",
+        "count": 13,
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=unsupported_reg_types"
+      }
+    ]
+  },
+  "worker": {
+    "id": "3ac89fbf-2c70-4f0c-8dfe-84f99061f3b4",
+    "slug": "send-approved-outreach",
+    "version": 34,
+    "status": "ACTIVE",
+    "verify_jwt": false,
+    "ezbr_sha256": "0328166970df59088857a91acc7355e29a6e6c913cc52f75b5548733bc711be0",
+    "files": [
+      {
+        "name": "send-approved-outreach/index.ts",
+        "content": "import { handleOutreachRequest } from \"./handler.ts\";\nDeno.serve((request) => handleOutreachRequest(request));\n"
+      },
+      {
+        "name": "send-approved-outreach/handler.ts",
+        "content": "import { authorizeWebhook, functionError, serviceClient } from \"../_shared/runtime.ts\";\nimport { deliverMarketingEmail, recoverMarketingHistory } from \"../_shared/marketing-delivery.ts\";\nimport { emailDomain, withinSendingWindow } from \"../_shared/outreach.ts\";\n\nconst DOMAIN_COOLDOWN_DAYS = 14;\n\nexport async function handleOutreachRequest(request: Request, dependencies = { authorize: authorizeWebhook, createClient: serviceClient }) {\n  const unauthorized = await dependencies.authorize(request, \"SEND_APPROVED_OUTREACH_WEBHOOK_SECRET\");\n  if (unauthorized) return unauthorized;\n  const supabase = dependencies.createClient();\n  const recovery = await recoverMarketingHistory(supabase, \"prospecting\");\n  if (recovery.errors) return functionError(\"marketing_history_recovery_failed\");\n\n  const { data: config, error: configError } = await supabase\n    .from(\"system_config\")\n    .select(\"master_enabled,prospecting_enabled,outbound_mode,outbound_auto_paused,prospecting_from_email,sequence_followups_enabled\")\n    .eq(\"id\", true)\n    .single();\n  if (configError) return functionError(\"config_query_failed\");\n  if (!config.master_enabled) return Response.json({ sent: 0, reason: \"master_kill_switch\" });\n  if (config.outbound_mode === \"off\") return Response.json({ sent: 0, reason: \"outbound_mode_off\" });\n  if (!config.prospecting_enabled) return Response.json({ sent: 0, reason: \"prospecting_disabled\" });\n  if (config.outbound_auto_paused) return Response.json({ sent: 0, reason: \"outbound_auto_paused\" });\n  if (!config.prospecting_from_email) return Response.json({ sent: 0, reason: \"from_address_not_configured\" });\n  if (!withinSendingWindow()) return Response.json({ sent: 0, reason: \"outside_sending_window\" });\n\n  const { data: drafts, error: draftsError } = await supabase.rpc(\"claim_campaign_outreach\");\n  if (draftsError) return functionError(\"approved_draft_query_failed\");\n  if (!drafts?.length) return Response.json({ sent: 0, reason: \"no_approved_drafts\" });\n\n  // Defense-in-depth classification gate: only drafts whose prospect is\n  // explicitly production-classified may ever reach the provider. Retired\n  // drafts can never be approved again (terminal trigger), and research_seed\n  // / test_qa / certification / unresolved prospects fail closed here even if\n  // a stale approval row exists.\n  const prospectIds = [...new Set(drafts.map((d: Record<string, unknown>) => d.prospect_id as string))];\n  const { data: classifications, error: classificationError } = await supabase\n    .from(\"production_record_classification_status\")\n    .select(\"record_id,classification\")\n    .eq(\"record_type\", \"prospect\")\n    .in(\"record_id\", prospectIds);\n  if (classificationError) {\n    await supabase.from(\"outreach_drafts\").update({ status: \"approved\" })\n      .in(\"id\", drafts.map((d: { id: string }) => d.id)).eq(\"status\", \"sending\");\n    return functionError(\"classification_query_failed\");\n  }\n  const classificationByProspect = new Map(\n    (classifications || []).map((c) => [c.record_id as string, c.classification as string]),\n  );\n\n  let sent = 0;\n  let errors = 0;\n\n  const domainCooldownSince = new Date(Date.now() - DOMAIN_COOLDOWN_DAYS * 86400_000).toISOString();\n\n  for (const draft of drafts) {\n    const prospectRaw = draft.prospects as unknown;\n    const prospect = (Array.isArray(prospectRaw) ? prospectRaw[0] : prospectRaw) as Record<string, unknown> | null;\n\n    // Fail closed on non-production prospect classification.\n    const classification = classificationByProspect.get(draft.prospect_id as string);\n    if (classification !== \"production\") {\n      await supabase.from(\"outreach_drafts\").update({ status: \"review\", approved_at: null, approved_by: null })\n        .eq(\"id\", draft.id).eq(\"status\", \"sending\");\n      await supabase.from(\"agent_log\").insert({\n        agent_name: \"send-approved-outreach\", action: \"send_outreach\", outcome: \"blocked\",\n        prospect_id: draft.prospect_id, decision: { draft_id: draft.id, reason: `prospect_classification_${classification}` },\n      });\n      continue;\n    }\n\n    if (!prospect?.email_normalized) {\n      await supabase.from(\"outreach_drafts\").update({ status: \"review\", approved_at: null, approved_by: null })\n        .eq(\"id\", draft.id).eq(\"status\", \"sending\");\n      await supabase.from(\"agent_log\").insert({\n        agent_name: \"send-approved-outreach\", action: \"send_outreach\", outcome: \"skipped\",\n        prospect_id: draft.prospect_id, decision: { draft_id: draft.id, reason: \"missing_email\" },\n      });\n      continue;\n    }\n\n    // Domain cooldown: don't land two cold emails at the same company within the window.\n    let sameDomainProspectIds: string[] = [];\n    if (prospect.company_id) {\n      const { data: siblings, error } = await supabase.from(\"prospects\").select(\"id\")\n        .eq(\"company_id\", prospect.company_id as string).neq(\"id\", prospect.id as string);\n      if (error) throw error;\n      sameDomainProspectIds = (siblings || []).map((p) => p.id);\n    } else {\n      const domain = emailDomain(prospect.email_normalized as string);\n      if (domain) {\n        const { data: siblings, error } = await supabase.from(\"prospects\").select(\"id\")\n          .is(\"company_id\", null).ilike(\"email_normalized\", `%@${domain}`).neq(\"id\", prospect.id as string);\n        if (error) throw error;\n        sameDomainProspectIds = (siblings || []).map((p) => p.id);\n      }\n    }\n    if (sameDomainProspectIds.length) {\n      const { data: recent, error } = await supabase.from(\"messages\").select(\"id\")\n        .eq(\"direction\", \"outbound\").eq(\"message_type\", \"prospecting\")\n        .in(\"prospect_id\", sameDomainProspectIds).gte(\"created_at\", domainCooldownSince).limit(1);\n      if (error) throw error;\n      if (recent?.length) {\n        await supabase.from(\"outreach_drafts\").update({ status: \"approved\" }).eq(\"id\", draft.id).eq(\"status\", \"sending\");\n        await supabase.from(\"agent_log\").insert({\n          agent_name: \"send-approved-outreach\", action: \"send_outreach\", outcome: \"skipped\",\n          prospect_id: prospect.id, decision: { draft_id: draft.id, reason: \"domain_cooldown\" },\n        });\n        continue;\n      }\n    }\n\n    const result = await deliverMarketingEmail(supabase, draft.id, null, {\n      messageType: \"prospecting\",\n      recipient: prospect.email as string,\n      idempotencyKey: `approved-outreach/${draft.id}`,\n      from: config.prospecting_from_email,\n      to: prospect.email as string,\n      reply_to: String(config.prospecting_from_email).match(/<([^>]+)>/)?.[1] || config.prospecting_from_email,\n      subject: draft.subject,\n      text: draft.body_text,\n    });\n    if (result.recorded) sent++;\n    else if (!result.blocked) errors++;\n  }\n\n  return Response.json({ processed: drafts.length, sent, recovered: recovery.recovered, errors }, { status: errors ? 500 : 200 });\n}\n"
+      },
+      {
+        "name": "_shared/runtime.ts",
+        "content": "import { createClient } from \"https://esm.sh/@supabase/supabase-js@2.106.1\";\n\nexport type ServiceClient = ReturnType<typeof createClient>;\n\ntype NamedKeys = Record<string, unknown>;\n\nexport function resolveInjectedSecretKey() {\n  const rawNamedKeys = Deno.env.get(\"SUPABASE_SECRET_KEYS\");\n  if (rawNamedKeys) {\n    try {\n      const parsed: unknown = JSON.parse(rawNamedKeys);\n      if (parsed && typeof parsed === \"object\" && !Array.isArray(parsed)) {\n        const defaultKey = (parsed as NamedKeys).default;\n        if (typeof defaultKey === \"string\" && defaultKey.trim()) return defaultKey.trim();\n        const keys = Object.values(parsed as NamedKeys)\n          .filter((value): value is string => typeof value === \"string\" && Boolean(value.trim()));\n        if (keys.length === 1) return keys[0].trim();\n      }\n    } catch {\n      // Invalid JSON must never be interpreted as a key.\n    }\n  }\n  return Deno.env.get(\"SUPABASE_SERVICE_ROLE_KEY\")?.trim() || undefined;\n}\n\nexport function serviceClient() {\n  const url = Deno.env.get(\"SUPABASE_URL\");\n  const key = resolveInjectedSecretKey();\n  if (!url || !key) throw new Error(\"Supabase service configuration is missing\");\n  return createClient(url, key);\n}\n\n// Hashing both sides first fixes the comparison at a constant 32 bytes\n// regardless of input length, so neither the byte-by-byte XOR loop below nor\n// the earlier \"do the lengths match\" step can leak timing information about\n// the secret \u2014 a plain `===`/`!==` on the raw strings would.\nasync function timingSafeEqual(a: string, b: string) {\n  const encoder = new TextEncoder();\n  const [hashA, hashB] = await Promise.all([\n    crypto.subtle.digest(\"SHA-256\", encoder.encode(a)),\n    crypto.subtle.digest(\"SHA-256\", encoder.encode(b)),\n  ]);\n  const bytesA = new Uint8Array(hashA);\n  const bytesB = new Uint8Array(hashB);\n  let diff = 0;\n  for (let i = 0; i < bytesA.length; i++) diff |= bytesA[i] ^ bytesB[i];\n  return diff === 0;\n}\n\nexport async function authorizeWebhook(request: Request, secretName: string) {\n  if (request.method !== \"POST\") return new Response(\"Method not allowed\", { status: 405 });\n  const expected = Deno.env.get(secretName);\n  const provided = request.headers.get(\"x-webhook-secret\");\n  if (!expected || !provided || !(await timingSafeEqual(provided, expected))) {\n    return new Response(\"Unauthorized\", { status: 401 });\n  }\n  return null;\n}\n\nexport async function authorizeServiceRole(request: Request) {\n  const expected = resolveInjectedSecretKey();\n  const provided = request.headers.get(\"apikey\")\n    || request.headers.get(\"authorization\")?.replace(/^Bearer\\s+/i, \"\");\n  return Boolean(expected && provided && await timingSafeEqual(provided, expected));\n}\n\nexport function errorText(error: unknown) {\n  if (error instanceof Error) return error.message;\n  if (error && typeof error === \"object\" && \"message\" in error) {\n    const code = \"code\" in error ? ` (code: ${String((error as { code: unknown }).code)})` : \"\";\n    return `${String((error as { message: unknown }).message)}${code}`;\n  }\n  try { return JSON.stringify(error); } catch { return String(error); }\n}\n\nexport function functionError(code: string, status = 500) {\n  return Response.json({ error: code }, { status });\n}\n"
+      },
+      {
+        "name": "_shared/marketing-delivery.ts",
+        "content": "import { sendViaResend, type EmailSendOptions } from \"./email.ts\";\n\n// The database claim survives crashes and outlives the provider's idempotency window.\n// Only a denied reservation (no provider call) is automatically retryable.\ntype Db = { rpc: (name: string, args: Record<string, unknown>) => PromiseLike<{ data: any; error: any }>; from: (table: string) => any };\nexport async function deliverMarketingEmail(\n  db: Db, sourceId: string, stepType: string | null, options: EmailSendOptions,\n  sendEmail: typeof sendViaResend = sendViaResend,\n) {\n  const message = { from: options.from, to: options.recipient, subject: options.subject, text: options.text, html: options.html, reply_to: options.reply_to };\n  const { data: claim, error: claimError } = await db.rpc(\"begin_marketing_email_attempt\", {\n    p_key: options.idempotencyKey, p_kind: options.messageType,\n    p_source_id: sourceId, p_step_type: stepType, p_message: message,\n  });\n  if (claimError || !claim?.allowed) return { recorded: false, blocked: false, reason: claimError?.message || claim?.status || \"claim_failed\" };\n  const attemptId = claim.attempt_id;\n  let result;\n  try { result = await sendEmail(db, options); }\n  catch (error) {\n    // An exception may happen after the provider accepted the message. Never retry it.\n    await db.rpc(\"settle_marketing_email_attempt\", { p_attempt_id: attemptId, p_provider_message_id: null, p_accepted_at: null, p_reserved: true, p_error: String(error) });\n    return { recorded: false, blocked: false, reason: \"delivery_uncertain\", attemptId };\n  }\n  const accepted = result.sent && !!result.providerMessageId;\n  const { error: receiptError } = await db.rpc(\"settle_marketing_email_attempt\", {\n    p_attempt_id: attemptId, p_provider_message_id: accepted ? result.providerMessageId : null,\n    p_accepted_at: accepted ? new Date().toISOString() : null,\n    p_reserved: result.reserved, p_error: result.reason,\n  });\n  if (receiptError) return { recorded: false, blocked: false, reason: \"receipt_save_failed\", attemptId, providerMessageId: result.providerMessageId };\n  if (!accepted) return { recorded: false, blocked: !result.reserved, reason: result.reason || \"delivery_uncertain\", attemptId };\n  const { data: final, error: finalError } = await db.rpc(\"finalize_marketing_email_attempt\", { p_attempt_id: attemptId });\n  return { recorded: !finalError && final?.finalized === true, blocked: false,\n    reason: finalError?.message || (final?.finalized ? null : \"history_repair_required\"), attemptId, providerMessageId: result.providerMessageId };\n}\n\n// History-only recovery runs even while sending is off. It never calls a provider.\nexport async function recoverMarketingHistory(db: Db, kind: \"prospecting\" | \"nurture\") {\n  const { data: attempts, error } = await db.from(\"marketing_email_attempts\").select(\"id\")\n    .eq(\"kind\", kind).eq(\"status\", \"accepted\").order(\"created_at\").limit(25);\n  if (error) return { recovered: 0, errors: 1 };\n  let recovered = 0, errors = 0;\n  for (const attempt of attempts || []) {\n    const { data, error } = await db.rpc(\"finalize_marketing_email_attempt\", { p_attempt_id: attempt.id });\n    if (error || !data?.finalized) errors++; else recovered++;\n  }\n  return { recovered, errors };\n}\n"
+      },
+      {
+        "name": "_shared/email.ts",
+        "content": "export type ResendMessage = {\n  from?: string | null;\n  to: string | string[];\n  subject: string;\n  html?: string;\n  text?: string;\n  reply_to?: string | null;\n};\n\nexport type EmailSendResult = {\n  sent: boolean;\n  reserved: boolean;\n  providerMessageId: string | null;\n  reason: string | null;\n  status: number | null;\n};\n\nexport type EmailSendOptions = ResendMessage & {\n  messageType: string;\n  recipient: string;\n  idempotencyKey: string;\n  apiKey?: string | null;\n  timeoutMs?: number;\n  fetcher?: typeof fetch;\n};\n\ntype RpcError = { message?: string } | null;\ntype RpcResponse = { data: unknown; error: RpcError };\ntype EmailRpcClient = {\n  rpc: (name: string, args: Record<string, unknown>) => PromiseLike<RpcResponse>;\n};\n\nconst RESEND_URL = \"https://api.resend.com/emails\";\n\nexport async function sendViaResend(\n  supabase: EmailRpcClient,\n  options: EmailSendOptions,\n): Promise<EmailSendResult> {\n  if (!options.idempotencyKey.trim()) {\n    return { sent: false, reserved: false, providerMessageId: null, reason: \"idempotency_key_required\", status: null };\n  }\n\n  const { data: reservationData, error: reservationError } = await supabase.rpc(\"reserve_email_send\", {\n    p_message_type: options.messageType,\n    p_recipient: options.recipient,\n  });\n  const reservation = reservationData as { allowed?: boolean; reason?: string } | null;\n  if (reservationError || reservation?.allowed !== true) {\n    return {\n      sent: false,\n      reserved: false,\n      providerMessageId: null,\n      reason: reservationError?.message || reservation?.reason || \"reservation_failed\",\n      status: null,\n    };\n  }\n\n  const apiKey = options.apiKey || Deno.env.get(\"RESEND_API_KEY\");\n  let providerMessageId: string | null = null;\n  let reason: string | null = null;\n  let status: number | null = null;\n  let sent = false;\n\n  if (!apiKey) {\n    reason = \"RESEND_API_KEY is not configured\";\n  } else if (!options.from) {\n    reason = \"Email sender is not configured\";\n  } else {\n    const message: ResendMessage = {\n      from: options.from,\n      to: options.to,\n      subject: options.subject,\n      html: options.html,\n      text: options.text,\n      reply_to: options.reply_to,\n    };\n\n    const headers: Record<string, string> = {\n      Authorization: `Bearer ${apiKey}`,\n      \"Content-Type\": \"application/json\",\n      \"Idempotency-Key\": options.idempotencyKey,\n    };\n\n    try {\n      const response = await (options.fetcher || fetch)(RESEND_URL, {\n        method: \"POST\",\n        headers,\n        body: JSON.stringify({ ...message, to: Array.isArray(message.to) ? message.to : [message.to] }),\n        signal: AbortSignal.timeout(options.timeoutMs ?? 15_000),\n      });\n      const payload = await response.json().catch(() => ({})) as Record<string, unknown>;\n      providerMessageId = typeof payload.id === \"string\" ? payload.id : null;\n      status = response.status;\n      sent = response.ok && Boolean(providerMessageId);\n      reason = sent ? null : String(payload.message || payload.error || `Resend returned ${response.status}`).slice(0, 1000);\n    } catch (error) {\n      reason = String(error).slice(0, 1000);\n    }\n  }\n\n  const { error: recordError } = await supabase.rpc(\"record_email_send_result\", {\n    p_message_type: options.messageType,\n    p_sent: sent,\n  });\n  if (recordError) reason = reason || `record_email_send_result: ${recordError.message || \"failed\"}`;\n\n  return { sent, reserved: true, providerMessageId, reason, status };\n}\n"
+      },
+      {
+        "name": "_shared/outreach.ts",
+        "content": "export function easternSendingTime(now = new Date()) {\n  const parts = Object.fromEntries(new Intl.DateTimeFormat(\"en-US\", {\n    timeZone: \"America/New_York\", weekday: \"short\", hour: \"2-digit\", hour12: false,\n  }).formatToParts(now).filter((part) => part.type !== \"literal\").map((part) => [part.type, part.value]));\n  return { weekday: parts.weekday, hour: Number(parts.hour) % 24 };\n}\n\nexport function withinSendingWindow(now = new Date()) {\n  const { weekday, hour } = easternSendingTime(now);\n  return ![\"Sat\", \"Sun\"].includes(weekday) && hour >= 9 && hour < 17;\n}\n\nexport function emailDomain(email: string) {\n  return String(email || \"\").split(\"@\")[1]?.toLowerCase() || null;\n}\n"
+      },
+      {
+        "name": "send-approved-outreach/deno.json",
+        "content": "{\n  \"imports\": {}\n}\n"
+      }
+    ],
+    "source_only_not_invoked": true
+  }
+}

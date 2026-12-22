@@ -1,0 +1,85 @@
+{
+  "status": "failed",
+  "checks": [
+    {
+      "name": "real driver connects only to the verified owned database",
+      "status": "passed"
+    },
+    {
+      "name": "captured tables, constraints, generated columns, views and existing triggers install locally",
+      "status": "failed",
+      "error": "syntax error at or near \"TRIGGER\""
+    }
+  ],
+  "provider_calls": 0,
+  "fixtures": "fictional only",
+  "started": "2026-12-22T01:45:17.542Z",
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797903917599_7bf157",
+      "port": 25614,
+      "cluster_name": "eddy-p2c-infra-1797903917599_7bf157",
+      "token": "36c4c07a-d5d0-4cd0-9c9e-986358c97048",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:45:17.599Z",
+        "milliseconds": 152
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:45:17.752Z",
+        "milliseconds": 4161
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:45:21.913Z",
+        "milliseconds": 550
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:45:22.463Z",
+        "milliseconds": 242
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:45:22.704Z",
+        "milliseconds": 162
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:45:22.867Z",
+        "milliseconds": 154
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797903917599_7bf157",
+      "directory": "/tmp/eddy-p2c-infra-1797903917599_7bf157/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "schema_sha256": "cce8b7a549091a229c3b225c7ce6106ff10261fa229362f074bfe04e7ed7d3ca",
+  "failure": "syntax error at or near \"TRIGGER\"",
+  "database_error": {
+    "code": "42601",
+    "position": "55049"
+  },
+  "schema_error_excerpt": "s_pkey\" PRIMARY KEY (id);\nalter table users add constraint \"users_pkey\" PRIMARY KEY (id);\nalter table events add constraint \"events_capture_scheduled_content\" TRIGGER DEFERRABLE INITIALLY DEFERRED;\nalter table booking_types add constraint \"booking_types_slug_key\" UNIQUE (slug);\nalter table bookings add constraint \"book",
+  "cleanup": true,
+  "finished": "2026-12-22T01:45:26.546Z"
+}

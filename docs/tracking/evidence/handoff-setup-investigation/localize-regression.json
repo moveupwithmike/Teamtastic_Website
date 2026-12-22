@@ -1,0 +1,341 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "real driver connects only to the verified owned database",
+      "status": "passed"
+    },
+    {
+      "name": "captured tables, constraints, generated columns, views and existing triggers install locally",
+      "status": "passed"
+    },
+    {
+      "name": "reserved driver transaction retains identity and releases a completed transaction",
+      "status": "passed"
+    },
+    {
+      "name": "full-schema eligible send reaches fake transport once and records exact history",
+      "status": "passed"
+    },
+    {
+      "name": "reply before reserved handoff blocks fake transport and preserves real stop effects",
+      "status": "passed"
+    },
+    {
+      "name": "optout before reserved handoff blocks fake transport and preserves real stop effects",
+      "status": "passed"
+    },
+    {
+      "name": "bounce before reserved handoff blocks fake transport and preserves real stop effects",
+      "status": "passed"
+    },
+    {
+      "name": "actual draft evidence trigger still rejects excluded-domain approval",
+      "status": "passed"
+    },
+    {
+      "name": "reply stop transaction first: real driver waits then denies transport",
+      "status": "passed",
+      "actual_lock_wait": true,
+      "transport_calls": 0
+    },
+    {
+      "name": "reply handoff first: stop cannot commit until provider invocation",
+      "status": "passed",
+      "order": [
+        "provider_invoked",
+        "stop_committed"
+      ],
+      "waiting_stop_not_claimed_committed": true
+    },
+    {
+      "name": "optout stop transaction first: real driver waits then denies transport",
+      "status": "passed",
+      "actual_lock_wait": true,
+      "transport_calls": 0
+    },
+    {
+      "name": "optout handoff first: stop cannot commit until provider invocation",
+      "status": "passed",
+      "order": [
+        "provider_invoked",
+        "stop_committed"
+      ],
+      "waiting_stop_not_claimed_committed": true
+    },
+    {
+      "name": "bounce stop transaction first: real driver waits then denies transport",
+      "status": "passed",
+      "actual_lock_wait": true,
+      "transport_calls": 0
+    },
+    {
+      "name": "bounce handoff first: stop cannot commit until provider invocation",
+      "status": "passed",
+      "order": [
+        "provider_invoked",
+        "stop_committed"
+      ],
+      "waiting_stop_not_claimed_committed": true
+    },
+    {
+      "name": "two real-driver workers retain at-most-once behavior",
+      "status": "passed"
+    },
+    {
+      "name": "last-moment identity/approval/control edit holds: master_enabled",
+      "status": "passed"
+    },
+    {
+      "name": "last-moment identity/approval/control edit holds: approved_at",
+      "status": "passed"
+    },
+    {
+      "name": "last-moment identity/approval/control edit holds: body_text",
+      "status": "passed"
+    },
+    {
+      "name": "last-moment identity/approval/control edit holds: email",
+      "status": "passed"
+    },
+    {
+      "name": "driver socket loss before invocation causes uncertainty and no resend",
+      "status": "passed"
+    },
+    {
+      "name": "driver loss during fake transport aborts and remains held",
+      "status": "passed"
+    },
+    {
+      "name": "whole-handoff deadline aborts a stalled fake receipt without resend",
+      "status": "passed"
+    },
+    {
+      "name": "oversized fake receipt holds and never retries",
+      "status": "passed"
+    },
+    {
+      "name": "reserved connection queue is bounded and recovers after release",
+      "status": "passed"
+    },
+    {
+      "name": "real database deadlock victim is surfaced and both sessions roll back",
+      "status": "passed"
+    },
+    {
+      "name": "message_update reaches the same stop check with normalized identity",
+      "status": "passed"
+    },
+    {
+      "name": "suppression_update reaches the same stop check with normalized identity",
+      "status": "passed"
+    },
+    {
+      "name": "local restricted login cannot inherit service role or read the invoker classification dependencies",
+      "status": "passed",
+      "least_privilege_gap_exposed": true,
+      "no_broad_grants_added": true
+    },
+    {
+      "name": "bad database credentials fail before authorization",
+      "status": "passed"
+    },
+    {
+      "name": "anon remains denied on protected evidence and handoff",
+      "status": "passed"
+    },
+    {
+      "name": "authenticated remains denied on protected evidence and handoff",
+      "status": "passed"
+    },
+    {
+      "name": "no gameplay dependency rows were created; final fixture controls off",
+      "status": "passed"
+    }
+  ],
+  "provider_calls": 0,
+  "fixtures": "fictional only",
+  "started": "2026-12-22T02:18:18.101Z",
+  "source_hashes": {
+    "verify.mjs": "69e4cd9bf003a2388600592207c9fc5d161c2072e5ce532d6bf925844768cf2a",
+    "adapter.mjs": "3191bffba72aa53a2f104bcf0daf3af61941e4d39809d2c1790be81e25df00da",
+    "owned-driver.mjs": "fe76b713782fe87382b1c628117418ccf95386354fdc3af928cb436d13d74450",
+    "startup-diagnostics.mjs": "9459ab38c6a4ac68b2d17cac3888fd81042403bc40e2dbccbd3fa20e123395fd",
+    "schema-replay.sql": "19ffc0aed52f5ec713f09d258fcbe82c9946d6804f8eae488ffd8842f3d38af2",
+    "package-lock.json": "486c9c4a0f2747992353cd443209d16baca6c21776b1731233920d4462059953"
+  },
+  "startup_steps": [
+    {
+      "phase": "open_owned_cluster",
+      "status": "passed",
+      "started": "2026-12-22T02:18:18.446Z",
+      "elapsed_ms": 32269
+    },
+    {
+      "phase": "create_owned_database",
+      "status": "passed",
+      "started": "2026-12-22T02:18:50.794Z",
+      "elapsed_ms": 618
+    },
+    {
+      "phase": "construct_owned_driver_and_verify_identity",
+      "status": "passed",
+      "started": "2026-12-22T02:18:51.419Z",
+      "elapsed_ms": 1193
+    }
+  ],
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797905898854_a3ab0c",
+      "port": 25179,
+      "cluster_name": "eddy-p2c-infra-1797905898854_a3ab0c",
+      "token": "59197919-4764-4ce4-9967-d8b7509ee411",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:18:18.857Z",
+        "milliseconds": 1167
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:18:20.026Z",
+        "milliseconds": 28284
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:18:48.310Z",
+        "milliseconds": 1107
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:18:49.417Z",
+        "milliseconds": 435
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:18:49.852Z",
+        "milliseconds": 349
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:18:50.201Z",
+        "milliseconds": 585
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797905898854_a3ab0c",
+      "directory": "/tmp/eddy-p2c-infra-1797905898854_a3ab0c/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "schema_sha256": "19ffc0aed52f5ec713f09d258fcbe82c9946d6804f8eae488ffd8842f3d38af2",
+  "operation_phases": [
+    {
+      "name": "reply:seed",
+      "started": "2026-12-22T02:19:02.843Z",
+      "status": "passed",
+      "finished": "2026-12-22T02:19:03.077Z"
+    },
+    {
+      "name": "reply:construct_stop_driver",
+      "started": "2026-12-22T02:19:03.079Z",
+      "status": "passed",
+      "finished": "2026-12-22T02:19:03.687Z"
+    },
+    {
+      "name": "reply:set_stop_role",
+      "started": "2026-12-22T02:19:03.690Z",
+      "status": "passed",
+      "finished": "2026-12-22T02:19:04.401Z"
+    },
+    {
+      "name": "reply:reserve_stop_connection",
+      "started": "2026-12-22T02:19:04.402Z",
+      "status": "passed",
+      "finished": "2026-12-22T02:19:04.403Z"
+    },
+    {
+      "name": "reply:begin_stop_transaction",
+      "started": "2026-12-22T02:19:04.405Z",
+      "status": "passed",
+      "finished": "2026-12-22T02:19:04.415Z"
+    },
+    {
+      "name": "optout:seed",
+      "started": "2026-12-22T02:19:06.181Z",
+      "status": "passed",
+      "finished": "2026-12-22T02:19:06.405Z"
+    },
+    {
+      "name": "optout:construct_stop_driver",
+      "started": "2026-12-22T02:19:06.410Z",
+      "status": "passed",
+      "finished": "2026-12-22T02:19:07.053Z"
+    },
+    {
+      "name": "optout:set_stop_role",
+      "started": "2026-12-22T02:19:07.061Z",
+      "status": "passed",
+      "finished": "2026-12-22T02:19:07.792Z"
+    },
+    {
+      "name": "optout:reserve_stop_connection",
+      "started": "2026-12-22T02:19:07.794Z",
+      "status": "passed",
+      "finished": "2026-12-22T02:19:07.795Z"
+    },
+    {
+      "name": "optout:begin_stop_transaction",
+      "started": "2026-12-22T02:19:07.796Z",
+      "status": "passed",
+      "finished": "2026-12-22T02:19:07.800Z"
+    },
+    {
+      "name": "bounce:seed",
+      "started": "2026-12-22T02:19:09.782Z",
+      "status": "passed",
+      "finished": "2026-12-22T02:19:10.006Z"
+    },
+    {
+      "name": "bounce:construct_stop_driver",
+      "started": "2026-12-22T02:19:10.007Z",
+      "status": "passed",
+      "finished": "2026-12-22T02:19:10.431Z"
+    },
+    {
+      "name": "bounce:set_stop_role",
+      "started": "2026-12-22T02:19:10.433Z",
+      "status": "passed",
+      "finished": "2026-12-22T02:19:11.257Z"
+    },
+    {
+      "name": "bounce:reserve_stop_connection",
+      "started": "2026-12-22T02:19:11.258Z",
+      "status": "passed",
+      "finished": "2026-12-22T02:19:11.260Z"
+    },
+    {
+      "name": "bounce:begin_stop_transaction",
+      "started": "2026-12-22T02:19:11.262Z",
+      "status": "passed",
+      "finished": "2026-12-22T02:19:11.268Z"
+    }
+  ],
+  "cleanup": true,
+  "finished": "2026-12-22T02:19:33.179Z"
+}

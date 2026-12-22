@@ -1,0 +1,40 @@
+{
+  "stage": "hosted-preflight-public-guard",
+  "command": [
+    "node",
+    "devtools/hosted-restricted-login-review/verify-network-guard.mjs",
+    "docs/tracking/evidence/hosted-restricted-login-preflight/public-guard-test.json"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 14.793,
+  "resources_before": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 32%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 15360.00M  used = 14294.38M  free = 1065.62M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   382Gi    26Gi    94%    3.6M  269M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "resources_after": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 15360.00M  used = 14382.00M  free = 978.00M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   382Gi    26Gi    94%    3.6M  269M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "max_child_rss_os_units": 55197696,
+  "sanitized_env": "allowlist only; no credentials/provider configuration; no inherited evidence capture flags except exact requested output path"
+}

@@ -1,0 +1,24 @@
+{
+  "status": "SENT_VERIFIED_IN_GMAIL",
+  "from": "accendollc@gmail.com",
+  "to": "support@supabase.com",
+  "subject": "pg_net permission guidance for restricted handoff login \u2014 cutcpkegxwhnafrvfbcd",
+  "date_header": "Tue, 22 Dec 2026 03:08:45 -0800",
+  "message_id": "1a29d707fb0e4b03",
+  "thread_id": "1a29d707fb0e4b03",
+  "display_url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a29d707fb0e4b03",
+  "labels": [
+    "SENT"
+  ],
+  "approved_draft": "docs/tracking/evidence/pg-net-dependency-review/SUPPORT_QUESTION.md",
+  "approved_content_matches_sent_body": true,
+  "attachments": [],
+  "cc": [],
+  "bcc": [],
+  "delivery_confirmation": "Not established; Gmail Sent evidence only",
+  "supabase_ticket_id": "Not yet available",
+  "authorization": "User explicitly authorized this one drafted Support question; customer sending/enrichment remain off",
+  "support_instruction": "Guidance only; no changes authorized",
+  "restrictions": "No hosted changes, push, merge or deployment; guard/all other restrictions preserved",
+  "approved_draft_sha256": "83e336778100002971c7f5d3f1cf3f55964e87b226096f59aa69f27142193c15"
+}

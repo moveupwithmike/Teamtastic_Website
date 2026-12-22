@@ -1,0 +1,284 @@
+{
+  "status": "FAIL",
+  "scope": "isolated inert pg_net ACL model; NOT extension/runtime/hosted compatibility",
+  "source_hashes": {
+    "docs/tracking/evidence/pg-net-dependency-review/BASELINE.json": "cb8cde31a368295f066e96f3be5ba8789f64bccec1dfedeff9d2205b7729c8e9",
+    "docs/tracking/evidence/pg-net-dependency-review/PROPOSED_PERMISSION_TRANSITION.json": "cfa27cacac2f01361a73cc47948a23e3ca774bbc4cf8cff42ccfde89c2ed3172",
+    "vercel.json": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c"
+  },
+  "checks": [
+    {
+      "name": "32 captured role profiles and 22 membership flags represented",
+      "status": "PASS",
+      "roles": 32,
+      "memberships": 22
+    },
+    {
+      "name": "Injected failure after grants and PUBLIC revokes rolls back all changes",
+      "status": "PASS"
+    },
+    {
+      "name": "Fail-closed preflight: role roster drift",
+      "status": "PASS"
+    },
+    {
+      "name": "Fail-closed preflight: added overload drift",
+      "status": "PASS"
+    },
+    {
+      "name": "Fail-closed preflight: ACL drift",
+      "status": "PASS"
+    },
+    {
+      "name": "Fail-closed preflight: routine body drift",
+      "status": "PASS"
+    },
+    {
+      "name": "Fail-closed preflight: membership drift",
+      "status": "PASS"
+    },
+    {
+      "name": "Fail-closed preflight: role attribute drift",
+      "status": "PASS"
+    },
+    {
+      "name": "32 × 16 object compatibility; all effective rights and grant options unchanged",
+      "status": "PASS",
+      "object_role_pairs": 512,
+      "privilege_boolean_comparisons": 2112
+    },
+    {
+      "name": "All role attributes, 22 membership entries, 1024 MEMBER/USAGE/SET reachability triples, owners, inert bodies and RLS unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "Exact ACL delta: only frozen-role preservation grants and 32 PUBLIC removals; no new grant options",
+      "status": "PASS",
+      "added_preservation_acl_entries": 987,
+      "removed_public_entries": 32
+    },
+    {
+      "name": "All 32 roles can execute an inert helper and read an empty fictional queue",
+      "status": "PASS"
+    },
+    {
+      "name": "Both handoff roles and future unapproved role have zero net object/grant-option rights and cannot SET any old role",
+      "status": "PASS",
+      "privilege_boolean_denials": 198,
+      "set_role_denials": 96
+    },
+    {
+      "name": "15 actual SQL denials: namespace, function, table, sequence and role switching; lookup permission cannot mask object checks",
+      "status": "PASS"
+    },
+    {
+      "name": "All denied transactions rolled back; original 32-role state remains intact",
+      "status": "PASS"
+    },
+    {
+      "name": "Differential rollback refuses drift without partial restoration",
+      "status": "PASS"
+    }
+  ],
+  "role_mapping": [
+    {
+      "captured": "anon",
+      "local": "qa_net_anon"
+    },
+    {
+      "captured": "authenticated",
+      "local": "qa_net_authenticated"
+    },
+    {
+      "captured": "authenticator",
+      "local": "qa_net_authenticator"
+    },
+    {
+      "captured": "cli_login_postgres",
+      "local": "qa_net_cli_login_postgres"
+    },
+    {
+      "captured": "dashboard_user",
+      "local": "qa_net_dashboard_user"
+    },
+    {
+      "captured": "pg_checkpoint",
+      "local": "pg_checkpoint"
+    },
+    {
+      "captured": "pg_create_subscription",
+      "local": "pg_create_subscription"
+    },
+    {
+      "captured": "pg_database_owner",
+      "local": "pg_database_owner"
+    },
+    {
+      "captured": "pg_execute_server_program",
+      "local": "pg_execute_server_program"
+    },
+    {
+      "captured": "pg_maintain",
+      "local": "pg_maintain"
+    },
+    {
+      "captured": "pg_monitor",
+      "local": "pg_monitor"
+    },
+    {
+      "captured": "pg_read_all_data",
+      "local": "pg_read_all_data"
+    },
+    {
+      "captured": "pg_read_all_settings",
+      "local": "pg_read_all_settings"
+    },
+    {
+      "captured": "pg_read_all_stats",
+      "local": "pg_read_all_stats"
+    },
+    {
+      "captured": "pg_read_server_files",
+      "local": "pg_read_server_files"
+    },
+    {
+      "captured": "pg_signal_backend",
+      "local": "pg_signal_backend"
+    },
+    {
+      "captured": "pg_stat_scan_tables",
+      "local": "pg_stat_scan_tables"
+    },
+    {
+      "captured": "pg_use_reserved_connections",
+      "local": "pg_use_reserved_connections"
+    },
+    {
+      "captured": "pg_write_all_data",
+      "local": "pg_write_all_data"
+    },
+    {
+      "captured": "pg_write_server_files",
+      "local": "pg_write_server_files"
+    },
+    {
+      "captured": "pgbouncer",
+      "local": "qa_net_pgbouncer"
+    },
+    {
+      "captured": "postgres",
+      "local": "qa_net_postgres"
+    },
+    {
+      "captured": "service_role",
+      "local": "qa_net_service_role"
+    },
+    {
+      "captured": "supabase_admin",
+      "local": "qa_net_supabase_admin"
+    },
+    {
+      "captured": "supabase_auth_admin",
+      "local": "qa_net_supabase_auth_admin"
+    },
+    {
+      "captured": "supabase_etl_admin",
+      "local": "qa_net_supabase_etl_admin"
+    },
+    {
+      "captured": "supabase_functions_admin",
+      "local": "qa_net_supabase_functions_admin"
+    },
+    {
+      "captured": "supabase_privileged_role",
+      "local": "qa_net_supabase_privileged_role"
+    },
+    {
+      "captured": "supabase_read_only_user",
+      "local": "qa_net_supabase_read_only_user"
+    },
+    {
+      "captured": "supabase_realtime_admin",
+      "local": "qa_net_supabase_realtime_admin"
+    },
+    {
+      "captured": "supabase_replication_admin",
+      "local": "qa_net_supabase_replication_admin"
+    },
+    {
+      "captured": "supabase_storage_admin",
+      "local": "qa_net_supabase_storage_admin"
+    }
+  ],
+  "limitations": [
+    "Native predefined role grantors are local bootstrap postgres, not managed supabase_admin. Membership flags/effective reachability are checked; grantor provenance is not a hosted replay.",
+    "Only captured login/super/bypass/inherit attributes are modeled; other hosted role attributes were not in the frozen role projection.",
+    "No pg_net extension, platform hook, worker, job, trigger, HTTP operation or hosted source body executed.",
+    "No fresh hosted baseline/control check; saved metadata only. Managed-owner feasibility, lifecycle persistence, Stage C broker replay and hosted approval remain outstanding."
+  ],
+  "provider_calls": 0,
+  "hosted_calls": 0,
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797939525656_3deb32",
+      "port": 25824,
+      "cluster_name": "eddy-p2c-infra-1797939525656_3deb32",
+      "token": "fa9e2344-eccb-4c2b-9aa8-9adb30046848",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T11:38:45.656Z",
+        "milliseconds": 74
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T11:38:45.731Z",
+        "milliseconds": 6901
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T11:38:52.632Z",
+        "milliseconds": 396
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T11:38:53.029Z",
+        "milliseconds": 212
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T11:38:53.240Z",
+        "milliseconds": 576
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T11:38:53.817Z",
+        "milliseconds": 242
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797939525656_3deb32",
+      "directory": "/tmp/eddy-p2c-infra-1797939525656_3deb32/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "failure_category": "unresolved test/harness failure",
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    database_owner: '16400',\n    functions: [\n      [\n        '16431',\n        'net._await_response(bigint)',\n        '16402',\n+       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',\n-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',\n        '5db5e23fe7c6b3028e9f641ec8327df2'\n      ],\n      [\n        '16432',\n        'net._encode_url_with_params_array(text,text[])',\n        '16402',\n+       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',\n-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',\n        '345647b0ae3b436582aee937f517d837'\n      ],\n      [\n        '16433',\n        'net._http_collect_response(bigint,boolean)',\n        '16402',\n+       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',\n-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',\n        '674b7c66c6f46d0f4c44d3129133b8d7'\n      ],\n      [\n        '16434',\n        'net._urlencode_string(character varying)',\n        '16402',\n+       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',\n-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',\n        'c09532f7b633fbf22d35fe9e57c70143'\n      ],\n      [\n        '16435',\n        'net.check_worker_is_up()',\n        '16402',\n+       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',\n-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',\n        '17a6747257653dd787287f1a7b5794ab'\n      ],\n      [\n        '16436',\n        'net.http_collect_response(bigint,boolean)',\n        '16402',\n+       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',\n-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',\n        '62f08f29869f913345fdac517663a2f7'\n      ],\n      [\n        '16437',\n        'net.http_delete(text,jsonb,jsonb,integer,jsonb)',\n        '16402',\n+       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',\n-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',\n        '695476ce07c5500de0ac264ec810b8e0'\n      ],\n      [\n        '16438',\n        'net.http_get(text,jsonb,jsonb,integer)',\n        '16402',\n+       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',\n-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',\n        '73343762ef1bea75fca56127ec1bbd8f'\n      ],\n      [\n        '16439',\n        'net.http_post(text,jsonb,jsonb,jsonb,integer)',\n        '16402',\n+       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',\n-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',\n        'e091fdf880bb41dc67eb122cf62e2712'\n      ],\n      [\n        '16440',\n        'net.wait_until_running()',\n        '16402',\n+       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',\n-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',\n        'aee6337498f836be14bc176007a11c4a'\n      ],\n      [\n        '16441',\n        'net.wake()',\n        '16402',\n+       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',\n-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',\n        '013ee0620835f53f03152c27e5ab5324'\n      ],\n      [\n        '16442',\n        'net.worker_restart()',\n        '16402',\n+       '{qa_net_supabase_admin=X/qa_net_supabase_admin,=X/qa_net_supabase_admin}',\n-       '{=X/qa_net_supabase_admin,qa_net_supabase_admin=X/qa_net_supabase_admin}',\n        '725456ca9009a8c1e3a98e1ade6c68f9'\n      ]\n    ],\n    memberships: [\n      [\n...\n        '16402',\n+       '{qa_net_supabase_admin=UC/qa_net_supabase_admin,qa_net_supabase_functions_admin=U/qa_net_supabase_admin,qa_net_postgres=U/qa_net_supabase_admin,qa_net_anon=U/qa_net_supabase_admin,qa_net_authenticated=U/qa_net_supabase_admin,qa_net_service_role=U/qa_net_supabase_admin,=U/qa_net_supabase_admin}'\n-       '{qa_net_supabase_admin=UC/qa_net_supabase_admin,=U/qa_net_supabase_admin,qa_net_supabase_functions_admin=U/qa_net_supabase_admin,qa_net_postgres=U/qa_net_supabase_admin,qa_net_anon=U/qa_net_supabase_admin,qa_net_authenticated=U/qa_net_supabase_admin,qa_net_service_role=U/qa_net_supabase_admin}'\n      ]\n    ],\n    version: '17.6'\n  }\n\n    at file:///private/tmp/eddy-stop-before-send/devtools/pg-net-permission-review/verify-compatibility.mjs:134:9\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+  "cleanup": true,
+  "finished_at": "2026-12-22T11:39:13.050Z"
+}

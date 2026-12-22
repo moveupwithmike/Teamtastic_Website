@@ -1,0 +1,20 @@
+{
+  "docs/tracking/EDDY_MODULE_ASSESSMENT.json": "ca80646ecaec36d99e3d090ccd1a33b56b310205972d9ae905647c071100679a",
+  "docs/tracking/EDDY_MODULE_ASSESSMENT.md": "63ed36b2a4dd593c6494b56773b538accae1b001597f6582b61f7cffeabbd0da",
+  "docs/tracking/evidence/handoff-coordination/post-transition-original-recovery.log": "890c44d207fe1cb258e25bcde9f0455372dc441d0f6dff4cba637280d122ff26",
+  "docs/tracking/evidence/handoff-coordination/post-transition-original-recovery.stage.json": "12752eb2c63064d29ac2cb5b6724a0ce83f7487fe85bf4eb86902b7c99fb0797",
+  "docs/tracking/evidence/handoff-coordination/post-transition-recovery-types.log": "4c6ee294a42271fc691c56d520fc7b3e280db17c125e71934a7eca722a93573b",
+  "docs/tracking/evidence/handoff-coordination/post-transition-recovery-types.stage.json": "dc31093592154e2c16cd108a47723d4808047bce9cb01ddf625db37c6165edf5",
+  "docs/tracking/evidence/local-broker-recovery/INTEGRITY.json": "2281b04d01729b719149af6ef8ce8a94b18a58aa268f8043e6157c9e5bb316b9",
+  "docs/tracking/evidence/local-broker-recovery/REPORT.md": "5c249741d5647b5f9b835a64f3f8d4a26f60584831ba8aa94abde97f2239b78e",
+  "docs/tracking/evidence/local-broker-recovery/coordinated-read.swift.snapshot": "5e85da18b0043ea58dbd199edca3ab319f4ebb662ca6e2a758c4e448b9f97e69",
+  "docs/tracking/evidence/local-broker-recovery/docker-preflight.json": "b84cf8b49bef54c560a7f50e28223365b5f6ad953496b09ac1314fc443bc1944",
+  "docs/tracking/evidence/local-broker-recovery/docker-responsiveness.json": "b0775eba0090d68e86d619b2c725b49d331c598a7a434cca663843f507ca5af8",
+  "docs/tracking/evidence/local-broker-recovery/download-attempt.json": "d57ebdeb0a6133abdb72f95af5eb966f2f82799e076661d9cdee00d11af142fa",
+  "docs/tracking/evidence/local-broker-recovery/git-initial.json": "7f8d9f5ab51ba110986d7b1ffafd8702889e88eacf86d17313b5a90c72cbb78c",
+  "docs/tracking/evidence/local-broker-recovery/git-materialization.json": "36aa5b2081de932f5a184484d670549fc38a156ee0a857dc46cafc0bc3bfcb9b",
+  "docs/tracking/evidence/local-broker-recovery/host-health.json": "81dd763fae65dcf678426e916decf7df6a48762ce3cc0411877a7550767ef72d",
+  "docs/tracking/evidence/local-broker-recovery/original-prototype.json": "43d3e11211d1d053af55c3bf7489a83ad3980f3a53731af668f3ed614848e99b",
+  "docs/tracking/evidence/local-broker-recovery/process-pressure.json": "ee8b8eaec797ba8bb56481598dba4235f81b7ab55a0f7dcf31f283c90f0a7fb3",
+  "docs/tracking/evidence/local-broker-recovery/reuse-check.json": "9878ec0fa9a13d125fc1ec3fb8474fb054b95a99faab03bda8098a5c4ffa9ae5"
+}

@@ -1,0 +1,14 @@
+{
+  "outbound_mode": "off",
+  "nurture_enabled": false,
+  "prospecting_enabled": false,
+  "social_master_enabled": false,
+  "linkedin_write_enabled": false,
+  "meta_ads_write_enabled": false,
+  "google_ads_write_enabled": false,
+  "phase3_enrichment_enabled": false,
+  "sequence_followups_enabled": false,
+  "manual_apollo_enrichment_enabled": false,
+  "advertising_safety_monitor_enabled": false,
+  "organic_reddit_commercial_approval_confirmed": false
+}

@@ -1,0 +1,17 @@
+{
+  "version": 34,
+  "status": "ACTIVE",
+  "artifact_hash": "0328166970df59088857a91acc7355e29a6e6c913cc52f75b5548733bc711be0",
+  "source_only_not_invoked": true,
+  "file_hashes": {
+    "send-approved-outreach/index.ts": "c1938d42cf2684cd6105bcd1f7de7399aed2ef5c253751b90176828881eb7635",
+    "send-approved-outreach/handler.ts": "e23210ed64984364f819e5a8452c446ca69ba6c124e566018bd055c5244fec80",
+    "_shared/runtime.ts": "2e8e4e85f99b4656f876490adf5bdfc96a6ca561a995ab602dd7630a932d5ac0",
+    "_shared/marketing-delivery.ts": "e46f8dbbcfe9aad10e72424554bb02cc92e9681e25f5899633d5cbb39a236751",
+    "_shared/email.ts": "eb55732d279b06059a41c919dedd2819b979ba2707147ee97379768936ff0f1f",
+    "_shared/outreach.ts": "573e24ec441c821fc78186a4b610c5ef357ca924eb0ac9f6b8c7661571df6cf9",
+    "send-approved-outreach/deno.json": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537"
+  },
+  "recovery_precedes_off_check": true,
+  "hosted_factory_wired": false
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "command": [
+      "docker",
+      "--context",
+      "desktop-linux",
+      "exec",
+      "-u",
+      "postgres",
+      "supabase_db_teamtastic-r1-qa-p5z9cjbi",
+      "test",
+      "!",
+      "-e",
+      "/tmp/eddy-p2c-infra-1797945102966_d7888a"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 0.633
+  },
+  {
+    "command": [
+      "docker",
+      "--context",
+      "desktop-linux",
+      "info",
+      "--format",
+      "{{.ServerVersion}}"
+    ],
+    "exit": 0,
+    "stdout": "29.7.2\n",
+    "stderr": "",
+    "seconds": 1.68
+  },
+  {
+    "command": [
+      "docker",
+      "--context",
+      "desktop-linux",
+      "ps",
+      "--filter",
+      "name=Teamtastic_Game_App",
+      "--format",
+      "{{.Names}} {{.Status}}"
+    ],
+    "exit": 0,
+    "stdout": "supabase_db_Teamtastic_Game_App Up 3 minutes (healthy)\nsupabase_storage_Teamtastic_Game_App Up 3 minutes (healthy)\nsupabase_rest_Teamtastic_Game_App Up 3 minutes\nsupabase_realtime_Teamtastic_Game_App Up 2 minutes (healthy)\nsupabase_inbucket_Teamtastic_Game_App Up 3 minutes (healthy)\nsupabase_auth_Teamtastic_Game_App Up 2 minutes (healthy)\nsupabase_kong_Teamtastic_Game_App Up 3 minutes (healthy)\nsupabase_vector_Teamtastic_Game_App Up 3 minutes (healthy)\nsupabase_analytics_Teamtastic_Game_App Up 2 minutes (healthy)\n",
+    "stderr": "",
+    "seconds": 0.27
+  }
+]

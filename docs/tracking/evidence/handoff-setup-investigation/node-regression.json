@@ -1,0 +1,139 @@
+{
+  "status": "failed",
+  "checks": [
+    {
+      "name": "real driver connects only to the verified owned database",
+      "status": "passed"
+    },
+    {
+      "name": "captured tables, constraints, generated columns, views and existing triggers install locally",
+      "status": "passed"
+    },
+    {
+      "name": "reserved driver transaction retains identity and releases a completed transaction",
+      "status": "passed"
+    },
+    {
+      "name": "full-schema eligible send reaches fake transport once and records exact history",
+      "status": "passed"
+    },
+    {
+      "name": "reply before reserved handoff blocks fake transport and preserves real stop effects",
+      "status": "passed"
+    },
+    {
+      "name": "optout before reserved handoff blocks fake transport and preserves real stop effects",
+      "status": "passed"
+    },
+    {
+      "name": "bounce before reserved handoff blocks fake transport and preserves real stop effects",
+      "status": "passed"
+    },
+    {
+      "name": "actual draft evidence trigger still rejects excluded-domain approval",
+      "status": "passed"
+    },
+    {
+      "name": "reply stop transaction first: real driver waits then denies transport",
+      "status": "failed",
+      "error": "QUEUE_TIMEOUT: Waited more than 5 seconds for a connection"
+    }
+  ],
+  "provider_calls": 0,
+  "fixtures": "fictional only",
+  "started": "2026-12-22T02:12:30.546Z",
+  "source_hashes": {
+    "verify.mjs": "9d3185b43614fafd1733410cc739a0b4e2bcca0f4de2b2ad545a7a033f2d4809",
+    "adapter.mjs": "3191bffba72aa53a2f104bcf0daf3af61941e4d39809d2c1790be81e25df00da",
+    "owned-driver.mjs": "fe76b713782fe87382b1c628117418ccf95386354fdc3af928cb436d13d74450",
+    "startup-diagnostics.mjs": "9459ab38c6a4ac68b2d17cac3888fd81042403bc40e2dbccbd3fa20e123395fd",
+    "schema-replay.sql": "19ffc0aed52f5ec713f09d258fcbe82c9946d6804f8eae488ffd8842f3d38af2",
+    "package-lock.json": "486c9c4a0f2747992353cd443209d16baca6c21776b1731233920d4462059953"
+  },
+  "startup_steps": [
+    {
+      "phase": "open_owned_cluster",
+      "status": "passed",
+      "started": "2026-12-22T02:12:30.555Z",
+      "elapsed_ms": 9891
+    },
+    {
+      "phase": "create_owned_database",
+      "status": "passed",
+      "started": "2026-12-22T02:12:40.452Z",
+      "elapsed_ms": 1538
+    },
+    {
+      "phase": "construct_owned_driver_and_verify_identity",
+      "status": "passed",
+      "started": "2026-12-22T02:12:42.010Z",
+      "elapsed_ms": 925
+    }
+  ],
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797905550608_7be464",
+      "port": 25426,
+      "cluster_name": "eddy-p2c-infra-1797905550608_7be464",
+      "token": "4462a58f-cbe9-43cc-ac25-b83421849d98",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:12:30.609Z",
+        "milliseconds": 177
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:12:30.786Z",
+        "milliseconds": 6335
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:12:37.121Z",
+        "milliseconds": 1801
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:12:38.923Z",
+        "milliseconds": 749
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:12:39.671Z",
+        "milliseconds": 410
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T02:12:40.082Z",
+        "milliseconds": 367
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797905550608_7be464",
+      "directory": "/tmp/eddy-p2c-infra-1797905550608_7be464/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "schema_sha256": "19ffc0aed52f5ec713f09d258fcbe82c9946d6804f8eae488ffd8842f3d38af2",
+  "failure": "QUEUE_TIMEOUT: Waited more than 5 seconds for a connection",
+  "database_error": {
+    "code": "QUEUE_TIMEOUT"
+  },
+  "cleanup": true,
+  "finished": "2026-12-22T02:13:32.752Z"
+}

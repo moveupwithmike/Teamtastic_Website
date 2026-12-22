@@ -1,0 +1,85 @@
+{
+  "status": "failed",
+  "checks": [
+    {
+      "name": "real driver connects only to the verified owned database",
+      "status": "passed"
+    },
+    {
+      "name": "captured tables, constraints, generated columns, views and existing triggers install locally",
+      "status": "failed",
+      "error": "schema \"private\" does not exist"
+    }
+  ],
+  "provider_calls": 0,
+  "fixtures": "fictional only",
+  "started": "2026-12-22T01:46:15.398Z",
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797903975468_5e22f5",
+      "port": 25518,
+      "cluster_name": "eddy-p2c-infra-1797903975468_5e22f5",
+      "token": "73913178-3c90-479c-b330-1bcaf69c3706",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:46:15.469Z",
+        "milliseconds": 458
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:46:15.927Z",
+        "milliseconds": 3015
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:46:18.941Z",
+        "milliseconds": 411
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:46:19.352Z",
+        "milliseconds": 363
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:46:19.715Z",
+        "milliseconds": 171
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:46:19.886Z",
+        "milliseconds": 244
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797903975468_5e22f5",
+      "directory": "/tmp/eddy-p2c-infra-1797903975468_5e22f5/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "schema_sha256": "c3858015ccd039a48ee9015d8d8cb2b07da1547e2789447621578dcea302ec5a",
+  "failure": "schema \"private\" does not exist",
+  "database_error": {
+    "code": "3F000",
+    "position": "74085"
+  },
+  "schema_error_excerpt": "_id_idx ON public.event_experience_proposals USING btree (event_id, version DESC);\nCREATE INDEX companies_normalized_name_idx ON public.companies USING btree (private.normalize_company_name(name));\nCREATE INDEX deals_company_idx ON public.deals USING btree (company_id, updated_at DESC);\nCREATE INDEX tasks_client_id_idx",
+  "cleanup": true,
+  "finished": "2026-12-22T01:46:23.033Z"
+}

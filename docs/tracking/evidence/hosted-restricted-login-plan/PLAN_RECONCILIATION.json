@@ -1,0 +1,18 @@
+{
+  "baseline": "a85707b",
+  "check": "PASS for planning/source reconciliation only; no runtime/hosted test executed",
+  "exact_inventory_counts": {
+    "roles": 2,
+    "schemas": 1,
+    "tables": 2,
+    "functions": 6,
+    "triggers": 2,
+    "policies": 19
+  },
+  "source_hashes_match": true,
+  "runtime_code_SQL_locks_guard_crons": "unchanged",
+  "earlier_evidence_files_preserved": 22,
+  "hosted_reads_writes_credentials": "none",
+  "known_missing_inputs": "fresh baseline, writer/identity/installer/capacity/retention and isolated staging; not apply-ready",
+  "restrictions": "all preserved; no push/merge/deploy/activation"
+}

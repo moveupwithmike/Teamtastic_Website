@@ -1,0 +1,96 @@
+{
+  "status": "running",
+  "checks": [
+    {
+      "name": "real driver connects only to the verified owned database",
+      "status": "passed"
+    },
+    {
+      "name": "captured tables, constraints, generated columns, views and existing triggers install locally",
+      "status": "passed"
+    },
+    {
+      "name": "reserved driver transaction retains identity and releases a completed transaction",
+      "status": "passed"
+    },
+    {
+      "name": "full-schema eligible send reaches fake transport once and records exact history",
+      "status": "passed"
+    },
+    {
+      "name": "reply before reserved handoff blocks fake transport and preserves real stop effects",
+      "status": "passed"
+    },
+    {
+      "name": "optout before reserved handoff blocks fake transport and preserves real stop effects",
+      "status": "passed"
+    },
+    {
+      "name": "bounce before reserved handoff blocks fake transport and preserves real stop effects",
+      "status": "passed"
+    },
+    {
+      "name": "actual draft evidence trigger still rejects excluded-domain approval",
+      "status": "passed"
+    }
+  ],
+  "provider_calls": 0,
+  "fixtures": "fictional only",
+  "started": "2026-12-22T01:50:18.083Z",
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797904218154_9cefb0",
+      "port": 25169,
+      "cluster_name": "eddy-p2c-infra-1797904218154_9cefb0",
+      "token": "6910a8a8-244c-4f83-be6f-c1a78ca2389f",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:50:18.154Z",
+        "milliseconds": 333
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:50:18.487Z",
+        "milliseconds": 5141
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:50:23.629Z",
+        "milliseconds": 564
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:50:24.193Z",
+        "milliseconds": 261
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:50:24.454Z",
+        "milliseconds": 199
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:50:24.653Z",
+        "milliseconds": 180
+      }
+    ],
+    "cleanup": {},
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797904218154_9cefb0",
+      "directory": "/tmp/eddy-p2c-infra-1797904218154_9cefb0/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "schema_sha256": "19ffc0aed52f5ec713f09d258fcbe82c9946d6804f8eae488ffd8842f3d38af2"
+}

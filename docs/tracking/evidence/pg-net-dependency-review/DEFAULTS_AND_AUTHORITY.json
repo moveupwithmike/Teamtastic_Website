@@ -1,0 +1,13 @@
+{
+  "default_acl": [
+    {
+      "acl": "{postgres=X/postgres}",
+      "type": "f",
+      "schema": "<global>",
+      "creator": "postgres"
+    }
+  ],
+  "handoff_roles": 0,
+  "postgres_can_assume_managed_owner": false,
+  "postgres_has_managed_owner_membership": false
+}

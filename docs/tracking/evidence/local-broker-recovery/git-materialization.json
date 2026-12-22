@@ -1,0 +1,7 @@
+{
+  "timeout": true,
+  "stdout": "",
+  "stderr": "",
+  "seconds": 25.041,
+  "scope": "coordinated read only; no Git metadata overwrite"
+}

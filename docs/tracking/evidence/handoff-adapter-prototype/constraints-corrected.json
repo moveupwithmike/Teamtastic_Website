@@ -1,0 +1,91 @@
+{
+  "status": "failed",
+  "checks": [
+    {
+      "name": "real driver connects only to the verified owned database",
+      "status": "passed"
+    },
+    {
+      "name": "captured tables, constraints, generated columns, views and existing triggers install locally",
+      "status": "passed"
+    },
+    {
+      "name": "reserved driver transaction retains identity and releases a completed transaction",
+      "status": "passed"
+    },
+    {
+      "name": "full-schema eligible send reaches fake transport once and records exact history",
+      "status": "failed",
+      "error": "{\"recorded\":false,\"blocked\":false,\"reason\":\"Email snapshot required\"}\n\nfalse !== true\n"
+    }
+  ],
+  "provider_calls": 0,
+  "fixtures": "fictional only",
+  "started": "2026-12-22T01:49:21.588Z",
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797904161646_da8e0d",
+      "port": 25691,
+      "cluster_name": "eddy-p2c-infra-1797904161646_da8e0d",
+      "token": "364f46a1-6666-4f7b-80ae-d0bb9614ec3a",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:49:21.647Z",
+        "milliseconds": 230
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:49:21.877Z",
+        "milliseconds": 4007
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:49:25.884Z",
+        "milliseconds": 462
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:49:26.346Z",
+        "milliseconds": 353
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:49:26.699Z",
+        "milliseconds": 205
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:49:26.904Z",
+        "milliseconds": 229
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797904161646_da8e0d",
+      "directory": "/tmp/eddy-p2c-infra-1797904161646_da8e0d/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "schema_sha256": "19ffc0aed52f5ec713f09d258fcbe82c9946d6804f8eae488ffd8842f3d38af2",
+  "failure": "{\"recorded\":false,\"blocked\":false,\"reason\":\"Email snapshot required\"}\n\nfalse !== true\n",
+  "database_error": {
+    "code": "ERR_ASSERTION"
+  },
+  "cleanup": true,
+  "finished": "2026-12-22T01:49:31.494Z"
+}

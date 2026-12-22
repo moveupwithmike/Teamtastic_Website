@@ -1,0 +1,42 @@
+{
+  "status": "READABLE \u2014 verified original metadata; no overwrite/rebuild",
+  "packed_refs": {
+    "bytes": 4852,
+    "sha256": "a48e1e3a3a6fcafe20839335d15b7da0e5119422a998145fcf60e036eb3ea916"
+  },
+  "previous_condition": "dataless flag, 4852 listed and zero read; prior OS materialization requests were pending",
+  "causal_limit": "Payload now readable; cannot attribute its arrival to a specific prior request or owner action",
+  "metadata_backup": "/private/tmp/eddy-git-metadata-before-local-commit-0spli91c",
+  "backup_manifest": {
+    "packed-refs": {
+      "bytes": 4852,
+      "sha256": "a48e1e3a3a6fcafe20839335d15b7da0e5119422a998145fcf60e036eb3ea916"
+    },
+    "worktrees/eddy-stop-before-send/commondir": {
+      "bytes": 6,
+      "sha256": "340ddcb67a6204f742cd1e28e5b462622dde7daaa8ee36001897196aacdc6d47"
+    },
+    "worktrees/eddy-stop-before-send/gitdir": {
+      "bytes": 40,
+      "sha256": "1c9931fedd3e0ad587864cf7acdf384720d2868be56561e70aea91f8945a1661"
+    },
+    "worktrees/eddy-stop-before-send/HEAD": {
+      "bytes": 48,
+      "sha256": "d471141a0718e27fe1c3e8aaaa3b8838b99ccc3e1d0547d6341b3d1d1981137a"
+    },
+    "worktrees/eddy-stop-before-send/index": {
+      "bytes": 489059,
+      "sha256": "e9316b4faa5b628939ad8c827fa38e06c0f26356a00d1fe0bc1ce69b89443941"
+    },
+    "refs/heads/codex/stop-before-send-20261221": {
+      "bytes": 41,
+      "sha256": "6ef4d9c57f99d15b63bfc450522045ac9488e7b648936add1edaf8db2a2d7e00"
+    },
+    "HEAD": {
+      "bytes": 39,
+      "sha256": "c72100bf168c297059e1d8b6ce722afe77eb61ccac0ea5fafd81cac55c916598"
+    }
+  },
+  "expected_base_commit": "cdcb03b95ed6a36cbae1ac89662587596c93bd7b",
+  "no_refs_history_rebuilt": true
+}

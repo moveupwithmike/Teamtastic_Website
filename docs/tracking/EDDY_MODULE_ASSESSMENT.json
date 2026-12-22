@@ -13432,5 +13432,507 @@
     "guard_and_other_restrictions": "preserved",
     "five_findings": "OPEN",
     "seven_deferrals": "OPEN"
+  },
+  "handoff_shared_read_only_compatibility": {
+    "recommendation": "GO for owner review of local adapter/full-schema replay scope; NO-GO for hosted application/deployment/activation",
+    "required_columns_present": 41,
+    "missing_columns": 0,
+    "proposed_object_collisions": 0,
+    "live_executions": 0,
+    "live_mutations": 0,
+    "controls_unchanged": true,
+    "function_hashes_unchanged": true,
+    "target_triggers_unchanged": true,
+    "role_design": "NOT APPROVED/VERIFIED; service_role NOLOGIN and classification invoker dependencies require explicit least-privilege design",
+    "full_trigger_replay": "NOT RUN; separate local implementation approval required",
+    "runtime_connectivity": "NOT TESTED; secrets not retrieved",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "evidence": "docs/tracking/evidence/handoff-shared-compatibility/PLAN.md"
+  },
+  "handoff_adapter_local_prototype": {
+    "recommendation": "CONDITIONAL PASS for local reserved-driver/relevant-schema prototype; NO-GO for hosted changes/activation",
+    "node_scenarios": 32,
+    "deno_scenarios": 32,
+    "unique_prototype_scenarios": 32,
+    "prior_race_checks": 34,
+    "edge_regressions": 369,
+    "types": "PASS",
+    "lint": "PASS",
+    "dependency_audit_vulnerabilities": 0,
+    "driver": "postgres 4.3.0",
+    "relevant_schema_tables": 35,
+    "excluded_gameplay_constraint_trigger": "events_capture_scheduled_content; dependency-only metadata, no game rows/functions exercised",
+    "restricted_role_positive_handoff": "PASS through separately approved new local private broker; original direct invoker access stays denied; hosted untested",
+    "unconfirmed_early_setup_incident": "OPEN; failed before first scenario, later complete runs pass but do not establish its cause",
+    "hosted_tls_and_global_capacity": "UNVERIFIED",
+    "hosted_application_and_activation": "NOT AUTHORIZED",
+    "provider_calls": 0,
+    "cleanup": true,
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "evidence": "docs/tracking/evidence/handoff-adapter-prototype/REPORT.md"
+  },
+  "handoff_setup_investigation": {
+    "recommendation": "GO for permission-design review; BLOCKED for unconditional adapter acceptance, hosted installation or activation",
+    "diagnostic_loss_defect": "FIXED locally; exact stages and sanitized error metadata; original error rethrown",
+    "controlled_diagnostic_checks": {
+      "passed": 10
+    },
+    "first_new_regression": {
+      "passed": 8,
+      "failed": 1,
+      "cause": "QUEUE_TIMEOUT after setup; root cause unconfirmed",
+      "evidence": "docs/tracking/evidence/handoff-setup-investigation/node-regression.json"
+    },
+    "instrumented_replay": {
+      "passed": 32,
+      "does_not_close_incidents": true
+    },
+    "original_setup_incident": "OPEN; missing historical stderr prevents root-cause conclusion",
+    "runtime_queue_incident": "OPEN; later passing replay is not closure",
+    "lint": "PASS",
+    "affected_deno_check": "PASS",
+    "restricted_login_design": "PROPOSED, NOT IMPLEMENTED; new private definer boundary requires separate approval",
+    "fixture_roots_absent": 4,
+    "hosted_access": "none this task; no fresh hosted hashes claimed",
+    "runtime_adapter_driver_sql_guard": "unchanged",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "evidence": "docs/tracking/evidence/handoff-setup-investigation/REPORT.md",
+    "permission_design": "docs/tracking/evidence/handoff-setup-investigation/RESTRICTED_LOGIN_DESIGN.md",
+    "latest_followup": "docs/tracking/evidence/handoff-connection-recovery/REPORT.md; controlled mechanisms fixed, original unlogged cause remains unknown"
+  },
+  "handoff_restricted_login_local": {
+    "recommendation": "PASS for approved local restricted-login proof; NO-GO for hosted setup/deployment/activation",
+    "implementation": "local-only private role/broker/RLS/adapter package; original invoker functions unchanged",
+    "private_binding_state": "new private attempt/backend/xid8 proof table, no message/recipient/token fields",
+    "core_sql_adapter_hashes": "permission SQL and restricted adapter/verifier unchanged; local owned-driver startup/closure fixes verified under Node and Deno",
+    "lint": "PASS",
+    "affected_deno_check": "PASS; not runtime/full Website verification",
+    "deno_runtime": "PASS 50; frozen cached dependencies, network denied",
+    "remaining": [
+      "hosted roles/grants/RLS/shared-schema/TLS/session-pool identity/capacity",
+      "private transaction-binding retention and hosted exposure/rollback",
+      "broader writer/cancellation ownership review; multi-account authority unverified"
+    ],
+    "cleanup": "all five new fixture roots independently absent; every run cleanup true",
+    "existing_setup_and_queue_incidents": "two controlled local driver mechanisms fixed; original unlogged incident and attribution of every historical timeout remain unknown/OPEN",
+    "next": "Review hosted plan; separately scope bounded read-only preflight plus local exact-package preparation. No hosted change/activation authorized.",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "hosted_access": "none",
+    "evidence": "docs/tracking/evidence/handoff-connection-recovery/REPORT.md",
+    "requirements": "docs/tracking/evidence/handoff-connection-recovery/REQUIREMENTS.json",
+    "historical_partial_run": {
+      "passed": 44,
+      "failed": 1,
+      "failure": "wrong-principal fixture grant denied to installer after ownership transfer; harness correction pending verification",
+      "evidence": "docs/tracking/evidence/handoff-restricted-login/security-replay.json"
+    },
+    "historical_interrupted_run": {
+      "passed": 0,
+      "failed": 1,
+      "failure": "QUEUE_TIMEOUT before permission installation; database replays stopped",
+      "evidence": "docs/tracking/evidence/handoff-restricted-login/final-node.json"
+    },
+    "final_node": {
+      "passed": 50,
+      "failed": 0,
+      "evidence": "docs/tracking/evidence/handoff-connection-recovery/restricted-node.json"
+    },
+    "final_deno": {
+      "passed": 50,
+      "failed": 0,
+      "evidence": "docs/tracking/evidence/handoff-connection-recovery/restricted-deno.json"
+    },
+    "unique_restricted_scenarios": 50,
+    "original_prototype_regression": {
+      "passed": 32,
+      "failed": 0,
+      "evidence": "docs/tracking/evidence/handoff-connection-recovery/original-prototype.json"
+    },
+    "controlled_diagnostic_checks": 3
+  },
+  "handoff_connection_recovery": {
+    "local_recommendation": "PASS",
+    "confirmed_causes": [
+      "ownership subprocess delay inside lazy pool queue/connect budget",
+      "asynchronous socket creation possible after driver close"
+    ],
+    "fixes": [
+      "prepare ownership-verified first private pipe before constructing pool",
+      "closed checks before/after async ownership verification; idempotent final cleanup"
+    ],
+    "unchanged_limits_seconds": {
+      "connect": 5,
+      "queue": 5,
+      "query": 8,
+      "cancel": 1
+    },
+    "handOffDeadlines": "unchanged",
+    "controlled_slow_setup_ms": 6788,
+    "controlled_query_ms": 107,
+    "node_checks": 50,
+    "deno_same_checks": 50,
+    "original_prototype_checks": 32,
+    "lint": "PASS",
+    "affected_deno_check": "PASS",
+    "historical_cause_limits": "No reconstruction of missing original stderr or blanket attribution of all older timeouts",
+    "hosted_access": "none",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "evidence": "docs/tracking/evidence/handoff-connection-recovery/REPORT.md"
+  },
+  "hosted_restricted_login_plan": {
+    "status": "read-only preflight performed; package readiness BLOCKED by inherited PUBLIC network authority",
+    "recommendation": "NO-GO for application/credentials/deployment; review separate pg_net dependency/remediation scope",
+    "baseline": "a85707b",
+    "proposed_counts": {
+      "roles": 2,
+      "private_schemas": 1,
+      "tables": 2,
+      "functions": 6,
+      "shared_table_triggers": 2,
+      "policies": 19
+    },
+    "historical_target": "cutcpkegxwhnafrvfbcd; shared project, must freshly confirm Website binding",
+    "required_gates": [
+      "fresh read-only metadata/control/deployed-source baseline",
+      "shared-writer compatibility for two BEFORE triggers",
+      "hosted installer, endpoint/session/TLS binding and isolated capacity/retention proof",
+      "local adapted package/TLS/disabled-worker tests and exact apply/rollback review",
+      "isolated hosted fake-transport proof before shared install",
+      "separate dormant SQL, credential-probe and selected-worker deployment approvals"
+    ],
+    "source_observation": "recovery before off gate can finalize existing attempts; do not invoke current worker as a read-only/no-write probe; deployed bytes not inspected this turn",
+    "runtime_changes_this_task": false,
+    "hosted_access_this_task": "none; no credential retrieved",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "evidence": "docs/tracking/evidence/hosted-restricted-login-plan/PLAN.md",
+    "inventory": "docs/tracking/evidence/hosted-restricted-login-plan/PROPOSED_INVENTORY.json",
+    "latest_preflight": "docs/tracking/evidence/hosted-restricted-login-preflight/REPORT.md"
+  },
+  "hosted_restricted_login_preflight": {
+    "status": "bounded read-only baseline complete; hosted readiness BLOCKED",
+    "project": "cutcpkegxwhnafrvfbcd",
+    "before": "2026-12-22T03:11:11Z",
+    "after": "2026-12-22T03:17:36Z",
+    "off_controls_unchanged": true,
+    "new_handoff_objects": "absent",
+    "existing_core_7_function_hashes": "unchanged",
+    "hosted_blocker": "PUBLIC net schema/function/table/sequence rights inherited by any new login; no per-role REVOKE/NOINHERIT exemption",
+    "outbound_or_queue_functions_executed": false,
+    "queue_contents_read": false,
+    "candidate": "exact dormant guarded SQL and quarantine drafts local; refuses current baseline; NOT apply-ready or full-package replayed",
+    "guard_tests": {
+      "passed": 4,
+      "scope": "inert local stand-ins, no pg_net or HTTP execution"
+    },
+    "deployed_worker": "version34, no hosted factory; recovery-before-off confirmed from retrieved source, never invoked",
+    "live_local_bundle_diff": [
+      "handler.ts",
+      "_shared/runtime.ts",
+      "_shared/marketing-delivery.ts",
+      "_shared/email.ts"
+    ],
+    "remaining": [
+      "shared pg_net dependency/permission design approval",
+      "project-specific TLS/session route identity",
+      "Data API exposed schemas",
+      "external shared writer ownership",
+      "retention/capacity",
+      "exact worker bundle and off-gate tests"
+    ],
+    "next": "Review pg_net preservation plan and supported managed-owner authority route; isolated permission modeling needs approval; no hosted changes.",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "hosted_changes": "none",
+    "evidence": "docs/tracking/evidence/hosted-restricted-login-preflight/REPORT.md"
+  },
+  "pg_net_dependency_review": {
+    "status": "READ-ONLY REVIEW COMPLETE; proposed plan requires owner/platform review; application NO-GO",
+    "extension": "pg_net0.19.5; owner supabase_admin",
+    "object_count": 16,
+    "routine_count": 12,
+    "existing_roles": 32,
+    "stored_direct_lexical_candidates": 25,
+    "indirect_lexical_edges": 7,
+    "direct_trigger_candidates": 1,
+    "jobs_total": 50,
+    "jobs_active": 44,
+    "matched_jobs": 19,
+    "matched_jobs_active": 15,
+    "job_execution_usernames": [
+      "postgres"
+    ],
+    "current_installer_can_set_managed_owner": false,
+    "current_installer_has_net_grant_options": false,
+    "managed_recreation_hook": "issue_pg_net_access on CREATE EXTENSION; grants reference PUBLIC; unchanged",
+    "proposal": "explicitly preserve frozen current-role effective rights/grant options, remove matching PUBLIC rights on 16 exact net objects atomically; exclude future handoff roles",
+    "claim_limits": "lexical/static metadata, not traffic/HTTP/job proof; existing-role cleanup out of scope",
+    "next": "Post-transition local broker/prototype verification complete; Git materialization, Supabase owner verification/managed-owner lifecycle guidance and explicit hosted review/approval remain outstanding.",
+    "support_question": "Sent once with explicit owner authorization; Gmail Sent/body verified; no ticket/delivery acknowledgement established",
+    "hosted_changes": "none",
+    "network_queue_data_or_requests": "not read/executed",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "evidence": "docs/tracking/evidence/pg-net-dependency-review/REMEDIATION_PLAN.md",
+    "inventory": "docs/tracking/evidence/pg-net-dependency-review/PROPOSED_PERMISSION_TRANSITION.json"
+  },
+  "pg_net_support_request": {
+    "status": "ACCOUNT_VERIFICATION_REQUESTED; technical guidance pending",
+    "from": "accendollc@gmail.com",
+    "to": "support@supabase.com",
+    "message_id": "1a29d707fb0e4b03",
+    "thread_id": "1a29d707fb0e4b03",
+    "url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a29d707fb0e4b03",
+    "subject": "pg_net permission guidance for restricted handoff login — cutcpkegxwhnafrvfbcd",
+    "approved_body_verified": true,
+    "ticket_id": "SU-609013",
+    "delivery": "Supabase intake acknowledged original request",
+    "action_scope": "one approved support question; guidance only, no changes authorized",
+    "customer_sending_enrichment": "remain off",
+    "hosted_changes_push_merge_deploy": "none",
+    "evidence": "docs/tracking/evidence/pg-net-support-send/SEND_RECEIPT.json",
+    "ack_message_id": "1a29d7265d78b839",
+    "ack_url": "https://mail.google.com/mail/u/?authuser=accendollc%40gmail.com#all/1a29d7265d78b839",
+    "technical_reply_found": false,
+    "checked_at_utc": "2026-12-22T12:09:25.588Z",
+    "next": "Owner signs in via verification email and links ticket; support then requests a reply to continue. No account linking or reply performed here.",
+    "latest_evidence": "docs/tracking/evidence/post-transition-broker/SUPPORT_CHECK.json",
+    "latest_message_id": "1a29d7c35afcae0f",
+    "verification_email_id": "1a29d75238c75bb4",
+    "account_verification_requested": true,
+    "account_linked_by_agent": false,
+    "support_reply_sent": false
+  },
+  "pg_net_32_role_compatibility": {
+    "status": "PASS — approved isolated ACL-model scope only; hosted changes NO-GO",
+    "verified_at_utc": "2026-12-22T11:40:56.451Z",
+    "previous_blocked_attempt": {
+      "status": "BLOCKED — local initialization timeout; no permission assertions executed",
+      "scope": "32 saved-role profiles, 22 membership entries and 16 inert net stand-ins; not hosted/extension replay",
+      "attempted_at_utc": "2026-12-22T11:21:17.371Z",
+      "permission_checks_completed": 0,
+      "permission_checks_passed": 0,
+      "failure": "initdb_scram timeout (~48 seconds); test stage 70.296 seconds; initial helper cleanup also timed out",
+      "infrastructure_observations": "30–31% system memory free, swap used 16326.19–16744.44 MB, 21–22 GiB disk available; pressure plausible, exact timeout cause unproven",
+      "cleanup": "PASS: ownership verified, no matching initdb/postgres/pg_ctl process or postmaster.pid, exact owned root removed and absent; no shared resource cleanup",
+      "local_cleanup_defect": "cleanup predicate matched its own awk command; corrected and three offline guard cases pass; original failed cleanup evidence retained",
+      "static_checks": "Node syntax and targeted ESLint PASS; no Website runtime files changed; no full application regression claimed",
+      "next": "Stabilize local Docker/resource pressure, then run prepared matrix from first assertion in a new owned cluster. No database rerun today after instability. Supabase managed-owner/lifecycle guidance, broker replay and hosted approval still pending.",
+      "hosted_changes_push_merge_deploy": "none",
+      "guard_controls": "vercel.json hash unchanged; no hosted/control/provider access; enrichment and customer sending not enabled",
+      "five_findings": "OPEN",
+      "seven_deferrals": "OPEN",
+      "evidence": "docs/tracking/evidence/pg-net-32-role-compatibility/REPORT.md"
+    },
+    "scope": "isolated inert pg_net ACL model; NOT extension/runtime/hosted compatibility",
+    "final_check_groups_passed": 18,
+    "modeled_roles": 32,
+    "modeled_membership_entries": 22,
+    "objects": 16,
+    "object_role_pairs": 512,
+    "effective_and_grant_option_comparisons": 2112,
+    "role_reachability_triples": 1024,
+    "future_role_object_denials": 198,
+    "future_set_role_denials": 96,
+    "actual_sql_denials": 15,
+    "preservation_acl_entries_added": 987,
+    "public_entries_removed": 32,
+    "drift_scenarios_passed": [
+      "role roster",
+      "added overload",
+      "ACL",
+      "routine body",
+      "membership",
+      "role attribute"
+    ],
+    "rollback": "Atomic failure and guarded differential rollback PASS; identical complete ACL entry sets, original grants/options, non-ACL catalogs, permissions and reachability. Raw ACL order changed and retained in evidence.",
+    "confirmed_local_fixes": [
+      "Fixture now models twelve explicit PUBLIC EXECUTEs, retaining all 32 expected PUBLIC entries",
+      "Final rollback comparison canonicalizes complete ACL tuples instead of comparing array serialization; raw drift guards unchanged"
+    ],
+    "environment": "Docker responsive; all three private starts/cleanups pass with original deadlines; no restart/settings change/other-container stop. Earlier timeout cause remains unproven; swap still high.",
+    "cleanup": "PASS — all three owned roots independently absent",
+    "verification": "Final run 61.242 seconds; syntax/targeted lint/integrity PASS. Earlier two harness failures retained. No application runtime change or full Website regression claimed.",
+    "limitations": [
+      "Native predefined role grantors are local bootstrap postgres, not managed supabase_admin. Membership flags/effective reachability are checked; grantor provenance is not a hosted replay.",
+      "Only captured login/super/bypass/inherit attributes are modeled; other hosted role attributes were not in the frozen role projection.",
+      "No pg_net extension, platform hook, worker, job, trigger, HTTP operation or hosted source body executed.",
+      "No fresh hosted baseline/control check; saved metadata only. Managed-owner feasibility, lifecycle persistence, Stage C broker replay and hosted approval remain outstanding."
+    ],
+    "next": "Supabase managed-owner/lifecycle guidance, post-transition broker regression and package review; explicit hosted approval and fresh preflight still required.",
+    "hosted_changes_push_merge_deploy": "none",
+    "enrichment_customer_sending": "not enabled; no hosted/control/provider access",
+    "deployment_guard_crons": "unchanged",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "evidence": "docs/tracking/evidence/pg-net-32-role-resumption/REPORT.md"
+  },
+  "post_transition_broker_regression": {
+    "status": "PASS for approved local scope; Git metadata readable; intended source/evidence/status consolidated locally; hosted/publication gates remain",
+    "restricted_node": {
+      "passed_groups": 52,
+      "seconds": 67.577,
+      "cleanup": true
+    },
+    "restricted_deno": {
+      "passed_groups": 52,
+      "seconds": 47.618,
+      "cleanup": true,
+      "network": "denied; frozen cached dependencies"
+    },
+    "original_prototype": {
+      "raw_status": "failed",
+      "assessment": "BLOCKED infrastructure",
+      "passed_groups": 20,
+      "interrupted_groups": 1,
+      "not_run_groups": 13,
+      "seconds": 19.233,
+      "cleanup": true,
+      "error": "Cannot connect to the Docker daemon during socket-loss scenario"
+    },
+    "net_model": "32 roles, 16 inert objects, 2112 unchanged effective/grant-option values; restricted role denials and unchanged net catalog/empty queues verified in both completed broker replays",
+    "source_integrity": "Original verifier assertions preserved; SQL/adapters/driver/locks unchanged versus accepted recovery hashes; guard/crons unchanged",
+    "cleanup": "All 3 helpers confirm exact owned roots/sockets absent; no independent extra Docker probe after instability",
+    "git": "Readable metadata; local commit checkpoint only, no push/merge/deploy",
+    "next": "Human review and Supabase verification/managed-owner lifecycle guidance before any separately authorized hosted/publication action.",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "hosted_changes_push_merge_deploy": "none",
+    "enrichment_sending": "not enabled; fake transports only",
+    "evidence": "docs/tracking/evidence/post-transition-broker/REPORT.md",
+    "latest_recovery": {
+      "status": "BLOCKED — dataless packed-refs persists; resumed prototype query timeout",
+      "git": {
+        "worktree_links": "readable with expected original contents",
+        "packed_refs": "macOS dataless/compressed, 4852 bytes listed, zero bytes read",
+        "safe_attempts": [
+          "exact-file Foundation download requested",
+          "read-only coordinated read timed out at 25 seconds; owned process terminated",
+          "Finder control unavailable; no UI action"
+        ],
+        "ref_history_overwrite": false,
+        "committed": false
+      },
+      "docker": {
+        "short_health_probes": "Desktop running, local socket ping, QA exec and engine version succeeded after initial info timeout",
+        "sustained_test": "169.660 seconds, seed/reset query exceeded unchanged 8-second deadline",
+        "cause": "unproven; resource/IO latency versus lock behavior unresolved",
+        "restart_or_other_container_stop": false
+      },
+      "original_prototype": {
+        "passed_groups": 19,
+        "failed_groups": 1,
+        "not_run_groups": 14,
+        "cleanup": true,
+        "evidence": "docs/tracking/evidence/local-broker-recovery/original-prototype.json"
+      },
+      "prior_restricted_replays": "52 Node and same 52 Deno checks reusable with exact current hashes; historical results not fresh",
+      "affected_deno_check": "fresh PASS; 2.568 seconds; independent of Docker",
+      "integrity": "runtime/broker/SQL/guard unchanged; previous recovery bundle verified",
+      "next": "Owner-assisted materialization of Git metadata; explicit local Docker maintenance/restart permission or owner-managed resource recovery; then unchanged replay and lock diagnostics if timeout recurs. No publication.",
+      "five_findings": "OPEN",
+      "seven_deferrals": "OPEN",
+      "restrictions": "enrichment/sending/other controls not enabled; no hosted changes, push, merge or deployment",
+      "report": "docs/tracking/evidence/local-broker-recovery/REPORT.md"
+    },
+    "completed_after_approved_restart": {
+      "status": "PASS — approved local post-transition prototype verification complete; Git/hosted work separate",
+      "verified_at": "2026-12-22T13:13:14.506Z",
+      "restart": "One explicitly approved Docker Desktop restart completed; QA healthy before replay",
+      "fresh_prototype": {
+        "passed": 34,
+        "failed": 0,
+        "seconds": 92.205,
+        "cleanup": true,
+        "independent_root_absence": true
+      },
+      "prior_restricted_replays": "Historical 52 Node and same 52 Deno PASS; exact current source/lock/helper hashes and PG17.6 match; not fresh reruns",
+      "scope": "32 accepted original prototype cases plus two inert post-transition permission checks; no real pg_net or provider traffic",
+      "integrity": "Runtime/test source, SQL, driver, locks, guard/crons unchanged this turn",
+      "local_game_containers": "Running; available health checks healthy after approved brief interruption; no gameplay/sign-in test",
+      "git": "packed-refs still dataless (4852 listed/0 readable); no commit or clean-worktree claim",
+      "hosted": "NO-GO pending support guidance, package review and approval; no hosted calls/changes",
+      "historical_timeout_attribution": "Unproven; preserved failures not erased or relabeled PASS",
+      "five_findings": "OPEN",
+      "seven_deferrals": "OPEN",
+      "next": "Human review of completed local proof; safely materialize Git metadata before local commit; review Supabase managed-owner/lifecycle guidance separately. No activation.",
+      "report": "docs/tracking/evidence/docker-restart-prototype/REPORT.md"
+    }
+  },
+  "local_docker_git_recovery": {
+    "status": "BLOCKED — dataless packed-refs persists; resumed prototype query timeout",
+    "git": {
+      "worktree_links": "readable with expected original contents",
+      "packed_refs": "macOS dataless/compressed, 4852 bytes listed, zero bytes read",
+      "safe_attempts": [
+        "exact-file Foundation download requested",
+        "read-only coordinated read timed out at 25 seconds; owned process terminated",
+        "Finder control unavailable; no UI action"
+      ],
+      "ref_history_overwrite": false,
+      "committed": false
+    },
+    "docker": {
+      "short_health_probes": "Desktop running, local socket ping, QA exec and engine version succeeded after initial info timeout",
+      "sustained_test": "169.660 seconds, seed/reset query exceeded unchanged 8-second deadline",
+      "cause": "unproven; resource/IO latency versus lock behavior unresolved",
+      "restart_or_other_container_stop": false
+    },
+    "original_prototype": {
+      "passed_groups": 19,
+      "failed_groups": 1,
+      "not_run_groups": 14,
+      "cleanup": true,
+      "evidence": "docs/tracking/evidence/local-broker-recovery/original-prototype.json"
+    },
+    "prior_restricted_replays": "52 Node and same 52 Deno checks reusable with exact current hashes; historical results not fresh",
+    "affected_deno_check": "fresh PASS; 2.568 seconds; independent of Docker",
+    "integrity": "runtime/broker/SQL/guard unchanged; previous recovery bundle verified",
+    "next": "Owner-assisted materialization of Git metadata; explicit local Docker maintenance/restart permission or owner-managed resource recovery; then unchanged replay and lock diagnostics if timeout recurs. No publication.",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "restrictions": "enrichment/sending/other controls not enabled; no hosted changes, push, merge or deployment",
+    "report": "docs/tracking/evidence/local-broker-recovery/REPORT.md",
+    "latest_outcome": "Docker restart followed full 34/34 prototype PASS; Git metadata now readable and backed up. Historical failures retained."
+  },
+  "approved_docker_restart_and_prototype_completion": {
+    "status": "PASS — approved local post-transition prototype verification complete; Git/hosted work separate",
+    "verified_at": "2026-12-22T13:13:14.506Z",
+    "restart": "One explicitly approved Docker Desktop restart completed; QA healthy before replay",
+    "fresh_prototype": {
+      "passed": 34,
+      "failed": 0,
+      "seconds": 92.205,
+      "cleanup": true,
+      "independent_root_absence": true
+    },
+    "prior_restricted_replays": "Historical 52 Node and same 52 Deno PASS; exact current source/lock/helper hashes and PG17.6 match; not fresh reruns",
+    "scope": "32 accepted original prototype cases plus two inert post-transition permission checks; no real pg_net or provider traffic",
+    "integrity": "Runtime/test source, SQL, driver, locks, guard/crons unchanged this turn",
+    "local_game_containers": "Running; available health checks healthy after approved brief interruption; no gameplay/sign-in test",
+    "git": "Metadata now readable and backed up; intended local-only commit reviewed; see local_metadata_and_commit_review. No remote publication.",
+    "hosted": "NO-GO pending support guidance, package review and approval; no hosted calls/changes",
+    "historical_timeout_attribution": "Unproven; preserved failures not erased or relabeled PASS",
+    "five_findings": "OPEN",
+    "seven_deferrals": "OPEN",
+    "next": "Human review of completed local proof; safely materialize Git metadata before local commit; review Supabase managed-owner/lifecycle guidance separately. No activation.",
+    "report": "docs/tracking/evidence/docker-restart-prototype/REPORT.md"
+  },
+  "local_metadata_and_commit_review": {
+    "status": "Local-only commit checkpoint — metadata readable and pending scope verified",
+    "branch": "codex/stop-before-send-20261221",
+    "base_commit": "cdcb03b95ed6a36cbae1ac89662587596c93bd7b",
+    "metadata": "packed-refs fully readable, 4852 bytes; original payload backed up; no refs/history rebuilt",
+    "verified_scope": "Three local devtools test files, preserved failure/pass/recovery/support-check evidence and canonical status only",
+    "test_evidence": "34/34 completed prototype, recorded same 52/52 restricted Node/Deno; current tested source hashes match; lint/syntax pass",
+    "unchanged": "Runtime, broker SQL/permissions, adapters/driver, dependencies/locks, guard/crons, gameplay/server/host",
+    "publication": "Not authorized/performed; local history only; main unchanged",
+    "remaining": "Supabase verification/managed-owner lifecycle guidance and explicit future publication/hosted approval; five findings and seven deferrals OPEN",
+    "report": "docs/tracking/evidence/local-metadata-commit-review/REPORT.md"
   }
 }

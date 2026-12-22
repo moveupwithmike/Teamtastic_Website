@@ -1,0 +1,10 @@
+{
+  "generator_syntax": "PASS",
+  "generation_reproducible": "PASS",
+  "guard_cases": 4,
+  "guard_result": "PASS",
+  "role_or_schema_creation_in_hosted": "none",
+  "complete_install_replay": "BLOCKED/not run; immutable review hold remains",
+  "quarantine_replay": "NOT RUN; review-only future state",
+  "full_50_restricted_regression": "historical PASS at a85707b; source remains unchanged, not relabelled as hosted proof"
+}

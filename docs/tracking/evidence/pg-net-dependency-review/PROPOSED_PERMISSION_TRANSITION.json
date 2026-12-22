@@ -1,0 +1,228 @@
+{
+  "status": "PROPOSED ONLY; requires managed-owner support, owner approval and isolated tests",
+  "mode": "compatibility-first carve-out; preserve current effective rights, do not tighten existing roles in same release",
+  "existing_principals_to_preserve": [
+    "anon",
+    "authenticated",
+    "authenticator",
+    "cli_login_postgres",
+    "dashboard_user",
+    "pg_checkpoint",
+    "pg_create_subscription",
+    "pg_database_owner",
+    "pg_execute_server_program",
+    "pg_maintain",
+    "pg_monitor",
+    "pg_read_all_data",
+    "pg_read_all_settings",
+    "pg_read_all_stats",
+    "pg_read_server_files",
+    "pg_signal_backend",
+    "pg_stat_scan_tables",
+    "pg_use_reserved_connections",
+    "pg_write_all_data",
+    "pg_write_server_files",
+    "pgbouncer",
+    "postgres",
+    "service_role",
+    "supabase_admin",
+    "supabase_auth_admin",
+    "supabase_etl_admin",
+    "supabase_functions_admin",
+    "supabase_privileged_role",
+    "supabase_read_only_user",
+    "supabase_realtime_admin",
+    "supabase_replication_admin",
+    "supabase_storage_admin"
+  ],
+  "explicitly_excluded_future_roles": [
+    "eddy_handoff_login",
+    "eddy_handoff_executor"
+  ],
+  "objects": [
+    {
+      "kind": "schema",
+      "name": "net",
+      "preserve_public_privileges": [
+        "USAGE"
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "net._await_response(bigint)",
+      "preserve_public_privileges": [
+        "EXECUTE"
+      ],
+      "owner": "supabase_admin",
+      "baseline_source_hash": "227f3aebd09f0563448941d0f9407644"
+    },
+    {
+      "kind": "function",
+      "name": "net._encode_url_with_params_array(text,text[])",
+      "preserve_public_privileges": [
+        "EXECUTE"
+      ],
+      "owner": "supabase_admin",
+      "baseline_source_hash": "8fa25a229d494c0c41ba25674092beb6"
+    },
+    {
+      "kind": "function",
+      "name": "net._http_collect_response(bigint,boolean)",
+      "preserve_public_privileges": [
+        "EXECUTE"
+      ],
+      "owner": "supabase_admin",
+      "baseline_source_hash": "cb06cf9e5263c94f3fa2a9b5da96627a"
+    },
+    {
+      "kind": "function",
+      "name": "net._urlencode_string(character varying)",
+      "preserve_public_privileges": [
+        "EXECUTE"
+      ],
+      "owner": "supabase_admin",
+      "baseline_source_hash": "b20670503ae9321c5a2e2e75cbd5a502"
+    },
+    {
+      "kind": "function",
+      "name": "net.check_worker_is_up()",
+      "preserve_public_privileges": [
+        "EXECUTE"
+      ],
+      "owner": "supabase_admin",
+      "baseline_source_hash": "561dc64d13116f35f836fca419976cd6"
+    },
+    {
+      "kind": "function",
+      "name": "net.http_collect_response(bigint,boolean)",
+      "preserve_public_privileges": [
+        "EXECUTE"
+      ],
+      "owner": "supabase_admin",
+      "baseline_source_hash": "7001b98890bd394f86e82556422c106b"
+    },
+    {
+      "kind": "function",
+      "name": "net.http_delete(text,jsonb,jsonb,integer,jsonb)",
+      "preserve_public_privileges": [
+        "EXECUTE"
+      ],
+      "owner": "supabase_admin",
+      "baseline_source_hash": "b7a41eaa074deb087c82cc61ce587c07"
+    },
+    {
+      "kind": "function",
+      "name": "net.http_get(text,jsonb,jsonb,integer)",
+      "preserve_public_privileges": [
+        "EXECUTE"
+      ],
+      "owner": "supabase_admin",
+      "baseline_source_hash": "ac3508c2c864d06e8872938042456d91"
+    },
+    {
+      "kind": "function",
+      "name": "net.http_post(text,jsonb,jsonb,jsonb,integer)",
+      "preserve_public_privileges": [
+        "EXECUTE"
+      ],
+      "owner": "supabase_admin",
+      "baseline_source_hash": "05103078b4b36c776bc0925f4fecf8e2"
+    },
+    {
+      "kind": "function",
+      "name": "net.wait_until_running()",
+      "preserve_public_privileges": [
+        "EXECUTE"
+      ],
+      "owner": "supabase_admin",
+      "baseline_source_hash": "dd927b2ad07759624ff571e476c1a24a"
+    },
+    {
+      "kind": "function",
+      "name": "net.wake()",
+      "preserve_public_privileges": [
+        "EXECUTE"
+      ],
+      "owner": "supabase_admin",
+      "baseline_source_hash": "de7751fef19dc7cc5b91dd7a09290c2a"
+    },
+    {
+      "kind": "function",
+      "name": "net.worker_restart()",
+      "preserve_public_privileges": [
+        "EXECUTE"
+      ],
+      "owner": "supabase_admin",
+      "baseline_source_hash": "81653cb27f74b1ab22badbf16056a7e2"
+    },
+    {
+      "kind": "table",
+      "name": "net._http_response",
+      "preserve_public_privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER",
+        "MAINTAIN"
+      ],
+      "owner": "supabase_admin",
+      "baseline_acl": "{supabase_admin=arwdDxtm/supabase_admin,=arwdDxtm/supabase_admin}"
+    },
+    {
+      "kind": "table",
+      "name": "net.http_request_queue",
+      "preserve_public_privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER",
+        "MAINTAIN"
+      ],
+      "owner": "supabase_admin",
+      "baseline_acl": "{supabase_admin=arwdDxtm/supabase_admin,=arwdDxtm/supabase_admin}"
+    },
+    {
+      "kind": "sequence",
+      "name": "net.http_request_queue_id_seq",
+      "preserve_public_privileges": [
+        "SELECT",
+        "USAGE",
+        "UPDATE"
+      ],
+      "owner": "supabase_admin",
+      "baseline_acl": "{supabase_admin=rwU/supabase_admin,=rwU/supabase_admin}"
+    }
+  ],
+  "order": [
+    "freeze/recheck exact role roster, memberships, ACL/source/default/hook/control metadata",
+    "managed owner atomically materializes existing PUBLIC rights for frozen current principals with no new grant options",
+    "managed owner removes matching PUBLIC rights on exactly these objects",
+    "compare full per-role effective/grant-option matrix against before; new excluded roles have no net privileges",
+    "retain object definitions, role memberships, schedules, queues, extension owner and grant hook unchanged"
+  ],
+  "blocked_apply": true,
+  "limitations": [
+    "no current-role access reduction claimed",
+    "no deployable mutation SQL generated",
+    "schema-only revoke is not accepted as object-level restricted role proof",
+    "unknown external clients remain; all frozen current roles proposed for preservation, future roles require explicit policy",
+    "provider upgrade/hook persistence and authority route need confirmation"
+  ],
+  "evidence": {
+    "direct_stored_candidates": 25,
+    "direct_trigger_candidates": 1,
+    "jobs_referencing_direct_or_one_hop": 19,
+    "active_matched_jobs": 15,
+    "total_jobs": 50,
+    "total_active_jobs": 44,
+    "all_job_usernames": [
+      "postgres"
+    ]
+  }
+}

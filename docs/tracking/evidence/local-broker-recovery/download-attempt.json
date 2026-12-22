@@ -1,0 +1,11 @@
+{
+  "target": "/Users/moveupwithmike/Documents/Teamtastic/Teamtastic_Website/.git/packed-refs",
+  "api": "NSFileManager.startDownloadingUbiquitousItemAtURL",
+  "observed_result": {
+    "requested": true
+  },
+  "completed_download_verified": false,
+  "coordinated_read": "Timed out after 25.041 seconds; recorded separately",
+  "finder_control": "Failed: unknown or expired node_repl continuation; no UI action confirmed",
+  "refs_rewritten": false
+}

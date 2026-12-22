@@ -1,0 +1,85 @@
+{
+  "status": "failed",
+  "checks": [
+    {
+      "name": "real driver connects only to the verified owned database",
+      "status": "passed"
+    },
+    {
+      "name": "captured tables, constraints, generated columns, views and existing triggers install locally",
+      "status": "failed",
+      "error": "function uuid_generate_v4() does not exist"
+    }
+  ],
+  "provider_calls": 0,
+  "fixtures": "fictional only",
+  "started": "2026-12-22T01:45:51.098Z",
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797903951155_4fd3eb",
+      "port": 25611,
+      "cluster_name": "eddy-p2c-infra-1797903951155_4fd3eb",
+      "token": "0b3ef30d-b6eb-4ede-ab78-431d7f027ae4",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:45:51.156Z",
+        "milliseconds": 146
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:45:51.302Z",
+        "milliseconds": 3285
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:45:54.587Z",
+        "milliseconds": 532
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:45:55.119Z",
+        "milliseconds": 265
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:45:55.385Z",
+        "milliseconds": 446
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T01:45:55.831Z",
+        "milliseconds": 167
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797903951155_4fd3eb",
+      "directory": "/tmp/eddy-p2c-infra-1797903951155_4fd3eb/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "schema_sha256": "47a5daabddb5179f8b920c59b4908245a17d3cb60df8355e558d7a810bb0fb51",
+  "failure": "function uuid_generate_v4() does not exist",
+  "database_error": {
+    "code": "42883",
+    "position": "10281"
+  },
+  "schema_error_excerpt": "mestamp with time zone default now() not null,\n\"updated_at\" timestamp with time zone default now() not null);\ncreate table \"public\".\"events\"(\"id\" uuid default uuid_generate_v4() not null,\n\"host_id\" uuid,\n\"host_code\" text not null,\n\"status\" event_status default 'lobby'::event_status,\n\"current_round_id\" uuid,\n\"created_at",
+  "cleanup": true,
+  "finished": "2026-12-22T01:45:59.270Z"
+}

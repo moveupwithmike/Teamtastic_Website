@@ -1,0 +1,11 @@
+{
+  "name": "postgres",
+  "version": "4.3.0",
+  "registry_integrity": "sha512-szNqTXEd4J7oYteLv420B2uDz1dVciUuS15aLjiJUdLma3vRpgxXJgX6cbYiAK8BfLmSwhhdnqe8xgC5Dsuy2w==",
+  "npm_lock_matches": true,
+  "deno_lock_frozen_runtime": "PASS",
+  "lifecycle_scripts": "disabled at install",
+  "npm_audit_exit": 0,
+  "npm_audit_total_vulnerabilities": 0,
+  "website_dependencies": "unchanged"
+}

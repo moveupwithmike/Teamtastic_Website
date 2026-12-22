@@ -1,0 +1,5 @@
+Error: initdb_scram: timeout
+    at IsolatedPostgres.step (/private/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/eddy-i2-helper-5mds5h/isolated-postgres.cjs:40:269)
+    at async IsolatedPostgres.initialize (/private/var/folders/kf/_9q4m3bs27g2t2h1pc2lnk8m0000gn/T/eddy-i2-helper-5mds5h/isolated-postgres.cjs:51:3)
+    at async openOwnedCluster (file:///private/tmp/eddy-stop-before-send/devtools/qa-owned-postgres/owned-cluster.mjs:30:6)
+    at async file:///private/tmp/eddy-stop-before-send/devtools/pg-net-permission-review/verify-compatibility.mjs:47:8

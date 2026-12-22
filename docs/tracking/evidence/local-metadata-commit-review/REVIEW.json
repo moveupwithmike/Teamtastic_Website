@@ -1,0 +1,21 @@
+{
+  "scope": "local test source, preserved evidence, status and Git availability report only",
+  "branch": "codex/stop-before-send-20261221",
+  "base_commit": "cdcb03b95ed6a36cbae1ac89662587596c93bd7b",
+  "verified_current_source_matches_passing_evidence": {
+    "fresh_prototype": 34,
+    "restricted_node_recorded": 52,
+    "restricted_deno_recorded": 52
+  },
+  "prior_failing_results_preserved": true,
+  "runtime_sql_drivers_locks_guard_unchanged": true,
+  "targeted_eslint_and_syntax": "PASS",
+  "limited_key_pattern_scan": "No matches in pending task files; not a general secret audit",
+  "scope_inventory_entries": 59,
+  "refs_before_backup": "/private/tmp/eddy-git-metadata-before-local-commit-0spli91c/refs-before.txt",
+  "refs_before_sha256": "a26515d355b4f60ff9304d6f8877a64639c0f662b662417295ccf24e24e43f98",
+  "no_network_git_or_hosted_actions": true,
+  "five_findings": "OPEN",
+  "seven_deferrals": "OPEN",
+  "fsmonitor_warning": "Inventory calls without the per-command override emitted stale fsmonitor IPC warnings but succeeded. Reviewed mutations use -c core.fsmonitor=false; no persistent Git configuration or daemon/socket deletion."
+}

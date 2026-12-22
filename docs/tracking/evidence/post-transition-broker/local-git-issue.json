@@ -1,0 +1,7 @@
+{
+  "status": "BLOCKED for normal Git inspection/commit",
+  "error": "fatal: failed to read .../.git/worktrees/eddy-stop-before-send/commondir: No such file or directory",
+  "observation": "Directory listing reports commondir and gitdir; reading each returned empty text. HEAD still names codex/stop-before-send-20261221. Cause unproven.",
+  "actions": "read-only inspection only; no reinitialization, repair, pruning, checkout, commit, push, merge or deployment",
+  "prior_reported_commit": "cdcb03b"
+}

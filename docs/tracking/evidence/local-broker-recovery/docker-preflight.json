@@ -1,0 +1,28 @@
+[
+  {
+    "command": [
+      "docker",
+      "context",
+      "inspect",
+      "desktop-linux",
+      "--format",
+      "{{json .Endpoints.docker.Host}}"
+    ],
+    "exit": 0,
+    "stdout": "\"unix:///Users/moveupwithmike/.docker/run/docker.sock\"\n",
+    "stderr": "",
+    "seconds": 0.442
+  },
+  {
+    "command": [
+      "docker",
+      "--context",
+      "desktop-linux",
+      "info",
+      "--format",
+      "{{.ServerVersion}} {{.NCPU}} {{.MemTotal}}"
+    ],
+    "timeout": true,
+    "seconds": 15.163
+  }
+]

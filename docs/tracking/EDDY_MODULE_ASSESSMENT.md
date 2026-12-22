@@ -1,3 +1,111 @@
+## Git metadata readable — verified local commit checkpoint
+
+The existing packed-refs file is fully readable again (4,852 bytes); expected branch/base commit/tree checks pass. Original metadata and refs are backed up. No refs/history rebuilding or new branch was needed. Pending scope is verified: three local test files, preserved regression/recovery evidence and status only. Passing 34-check prototype and recorded 52-check Node/Deno source hashes still match; scoped lint/syntax pass. Runtime, SQL, dependencies, guard/crons and game/host code remain unchanged. [Local commit scope and review](evidence/local-metadata-commit-review/REPORT.md).
+
+This consolidation is local only on the existing codex branch; main is unchanged. No hosted changes, push, merge, deployment or activation. Enrichment/sending off, Stripe simulated. Next: human review and Supabase verification/managed-owner lifecycle guidance before any future hosted/publication action. Five findings/seven deferrals OPEN; historical failures remain intact.
+
+---
+
+## Approved Docker restart — prototype complete, local regression PASS
+
+One owner-approved Desktop restart completed, including the permitted brief local game interruption. QA was healthy before the unchanged replay. **All 34 prototype checks now PASS** (32 accepted cases + two transition checks), including the previously interrupted cases, in 92.205 seconds. Owned cleanup and independent absence checks PASS. Prior restricted Node/Deno 52-check results remain valid against unchanged hashes and PG17.6; they are historical, not newly rerun. Local game containers are running with available health checks healthy; no gameplay or game/host code was exercised. [Completed proof, integrity and limits](evidence/docker-restart-prototype/REPORT.md).
+
+Git remains separately blocked by dataless packed-refs; no commit/clean-state claim. Next: review local evidence, safely materialize Git metadata before committing, and resolve Supabase verification/managed-owner guidance before any hosted proposal. No hosted changes, push, merge, deployment or activation. Enrichment/sending off, Stripe simulated, guard/crons unchanged; five findings/seven deferrals OPEN. Prior failures remain preserved and their exact causes are not retroactively claimed resolved.
+
+---
+
+## Local Docker/Git recovery — still BLOCKED, evidence preserved
+
+Git links are readable again; the current blocker is confirmed macOS **dataless packed-refs** (4,852 bytes listed, zero-byte reads). Exact-file download was requested, but a coordinated read timed out; no refs/history were rewritten. Owner-assisted materialization is still needed. Docker short probes recovered, but the one resumed prototype replay stopped on the unchanged eight-second fixture reset-query limit: **19 groups pass, one interrupted, 14 not run**. Its cause is not established; no deadline was increased. Owned cleanup passes. The independent cached Deno source check passes; previous restricted Node/Deno 52-check results still match current hashes. [Recovery attempts, resources and next actions](evidence/local-broker-recovery/REPORT.md).
+
+A Docker Desktop restart would interrupt excluded local game containers, so it was not performed. Next: materialize Git metadata and agree an explicit local maintenance/restart scope before further heavy tests; investigate lock waits if the fixture timeout recurs. No commit/clean-worktree claim, hosted changes, push, merge, deployment or activation. Enrichment/sending off; guard/crons unchanged; five findings/seven deferrals OPEN.
+
+---
+
+## Post-transition broker regression — partial PASS, complete checkpoint BLOCKED
+
+Restricted broker: **52/52 Node and the same 52/52 Deno checks pass**, including the 50 accepted scenarios plus post-transition setup/final permission checks. Existing 32-role permissions remain intact; both future handoff roles remain denied access to inert net objects. Original prototype replay: **20 groups pass, next scenario interrupted by a Docker-daemon connection error, 13 planned groups unexecuted**. Testing stopped; all three helper cleanups confirm owned roots/sockets absent. No blind rerun or acceptance weakening. [Report, preserved results and scope](evidence/post-transition-broker/REPORT.md).
+
+Supabase has replied: its AI support agent requests owner verification using the earlier account-linking email for SU-609013; no technical permission guidance yet. No account link or reply was performed. Git inspection is separately blocked by unreadable worktree linkage metadata; files/evidence are local and no commit/clean-state claim is made. Next: owner ticket verification, Docker recovery and remaining replay/checks; resolve Git separately before publication. Enrichment/sending off, guard/crons unchanged; no hosted changes, push, merge or deployment. Five findings/seven deferrals OPEN.
+
+---
+
+## Isolated 32-role permission compatibility — local PASS, hosted NO-GO
+
+Docker is responsive again; all three private test clusters started and cleaned up with unchanged deadlines. The final run passed **18 check groups**, covering all **32 roles × 16 objects**, **2,112 unchanged effective/grant-option checks**, membership/SET reachability, future-role denials, drift refusal and atomic/differential rollback. Two demonstrated test-harness mismatches were corrected: explicit versus implicit dummy function ACLs, and ACL-array ordering versus identical grant entries. Both failed runs and raw snapshots are retained. All three owned fixture roots are independently absent. [Full evidence, resources and limits](evidence/pg-net-32-role-resumption/REPORT.md).
+
+This is an inert local permission model, not real pg_net/platform compatibility or hosted approval. Supabase managed-owner/lifecycle guidance and post-transition broker/package review remain outstanding. No Docker restart, other project shutdown, hosted change, provider call, push, merge or deployment; enrichment/customer sending off, Vercel guard/crons unchanged. All five production findings and seven deferrals OPEN.
+
+---
+
+## Isolated 32-role permission compatibility — BLOCKED by local setup
+
+The authorized local rehearsal was attempted once. Private PostgreSQL initialization timed out before any permission assertion ran: **0 permission checks completed; no compatibility PASS claimed**. Memory/swap pressure was observed; the exact timeout cause is unproven. Testing stopped without a database rerun or timeout increase. A cleanup-only process-filter defect was fixed and tested offline; the exact ownership-verified disposable root is now absent. Node syntax and targeted lint pass. [Failure, cleanup, test scope and next steps](evidence/pg-net-32-role-compatibility/REPORT.md).
+
+Next: stabilize the local Docker environment and resume the prepared matrix in a new owned fixture. Supabase guidance, broker regression and explicit hosted approval still gate remediation. No hosted access/change, push, merge, deployment, provider call or activation; guard/crons unchanged, enrichment/customer sending off. All five production findings and seven deferrals OPEN.
+
+---
+
+## Supabase acknowledgement received — SU-609013, technical reply pending
+
+The current support thread and related incoming messages contain one automated acknowledgement, confirming ticket SU-609013. No technical remediation answer was found. Support quotes a 2–3 business-day Pro target with possible delays and links to concise, fact-based ticket formatting. [Acknowledgement and check scope](evidence/pg-net-support-reply-check/ACKNOWLEDGEMENT.json). No follow-up, priority-plan purchase, hosted action or implementation was performed. Permission remediation/login installation remain NO-GO; customer sending/enrichment off, guard/all restrictions preserved.
+
+---
+
+## Supabase permission question sent — guidance only
+
+The owner-authorized pg_net question was sent once from accendollc@gmail.com to support@supabase.com and verified in Gmail Sent with the approved body and no attachments. Delivery/ticket acknowledgement is not yet established. [Send receipt](evidence/pg-net-support-send/SEND_RECEIPT.json). Hosted permission remediation remains NO-GO pending review/support guidance; no change permission was granted. Enrichment/customer sending off, guard/all restrictions preserved; no hosted changes, push, merge or deployment.
+
+---
+
+## pg_net dependencies reviewed — remediation plan ready, application NO-GO
+
+Read-only scan found 25 stored-function candidates, one lead-notification trigger and 19 matching scheduled jobs (15 active), among 50 jobs. All jobs use postgres; all 32 existing roles inherit the net surface. Proposed safe direction: preserve those current roles' effective rights explicitly, then remove PUBLIC on exactly 16 net objects, excluding future handoff roles. The managed owner is supabase_admin; current postgres has no grant authority or SET path to it. [Plan, limits and validation/rollback gates](evidence/pg-net-dependency-review/REMEDIATION_PLAN.md). A support question is drafted, not sent. No live request/job/trigger, hosted change, runtime implementation, push/merge/deploy or activation. Guard/off controls preserved; five findings and seven deferrals OPEN.
+
+---
+
+## Hosted restricted-login preflight — BLOCKED by inherited network permissions
+
+Fresh read-only project/schema/ACL/control checks completed; before/after metadata and off flags unchanged. No handoff roles/objects exist. **New blocker:** the proposed login would inherit PUBLIC access to pg_net HTTP functions and its request/response tables, violating its no-outbound/direct-request-access contract. No queue contents or HTTP function were used. Guarded local install/quarantine review drafts are prepared; four inert-fixture guard checks pass. They are NOT apply-ready or full-package accepted. [Findings, package and next scope](evidence/hosted-restricted-login-preflight/REPORT.md). Next: separately scoped shared pg_net dependency/permission design; no global revoke or hosted changes. Existing five findings/seven deferrals OPEN; guard and all restrictions preserved.
+
+---
+
+## Hosted restricted-login plan prepared — review only
+
+Exact proposed scope: two roles, one private schema, two tables, six functions, two shared-table triggers and 19 policies, plus a future TLS adapter/selected worker change. Local proof remains PASS; hosted installation/deployment stays NO-GO pending fresh metadata, writer/identity/capacity checks and an exact reviewed apply/rollback package. The worker's source recovery-before-off ordering needs a locally tested off gate before any zero-write deployment probe. [Full change, verification and rollback plan](evidence/hosted-restricted-login-plan/PLAN.md) · [Hashed object/grant inventory](evidence/hosted-restricted-login-plan/PROPOSED_INVENTORY.json). Documentation only: no hosted query/change, credentials, runtime implementation, push, merge or deployment. Guard/all restrictions unchanged; five findings and seven deferrals OPEN.
+
+---
+
+## Restricted-login verification completed — local PASS, hosted NO-GO
+
+Fixed two demonstrated local driver causes: ownership setup consumed the pool wait budget, and delayed startup could create a pipe after close. Controlled tests verify both corrections with deadlines unchanged. Fresh **50 Node + the same 50 Deno checks, 32 original prototype regressions, lint and affected checks PASS**; all five new fixture roots absent. Previously blocked security cases and final catalog/control restoration now pass. [Full findings, evidence and limits](evidence/handoff-connection-recovery/REPORT.md). Old unlogged incident attribution remains unknown; no claim that every historical timeout is explained. No hosted access/change/push/merge/deploy/activation. Guard/restrictions unchanged; five findings and seven deferrals OPEN.
+
+---
+
+## Restricted-login local implementation — acceptance BLOCKED
+
+The private broker/role/RLS adapter is implemented locally. A partial run passed 44 checks, including fake delivery, stop races and denied table/escalation access; remaining security cases and final strengthened assertions are incomplete. The final run hit the recurring five-second connection timeout before permission installation, so database reruns stopped. Lint/affected source checks pass; all five disposable roots are absent. [Evidence and precise remaining checks](evidence/handoff-restricted-login/REPORT.md). No hosted changes/push/merge/deploy/activation; guard/restrictions unchanged. Five findings and seven deferrals OPEN. Next: bounded local connection-lifecycle diagnosis before another replay.
+
+---
+
+## Setup investigation and restricted-login design — review checkpoint
+
+**Diagnostic fix PASS; overall readiness remains BLOCKED.** Ten controlled diagnostic checks and a fresh instrumented 32-scenario replay passed; all four fictional fixture roots are absent. The original pre-scenario failure remains unexplained. A new runtime queue timeout is separately retained OPEN: its later passing replay does not establish a cause. Restricted-login broker/RLS design is prepared for review only; nothing implemented or hosted. [Findings and evidence](evidence/handoff-setup-investigation/REPORT.md) · [Permission design](evidence/handoff-setup-investigation/RESTRICTED_LOGIN_DESIGN.md). Guard and all restrictions unchanged; no push/merge/deploy. Five findings and seven deferrals OPEN.
+
+---
+
+## Local reserved-driver prototype — conditional local acceptance only
+
+The new isolated adapter passes 32 scenarios under Node and Deno; fresh prior 34 race checks, 369 Edge regressions, affected checks/lint PASS. Relevant 35-table metadata/constraint/view/trigger replay is data-free; gameplay behavior excluded. Owned fixtures cleaned, zero real provider calls and hosted control hash unchanged. **CONDITIONAL PASS locally; hosted NO-GO:** restricted-role classification permissions, actual hosted TLS/connectivity/global capacity remain blocked; one early setup incident has an unconfirmed cause. [Complete report and requirement dispositions](evidence/handoff-adapter-prototype/REPORT.md). No runtime activation, hosted SQL, push, merge or deployment. Guard/restrictions preserved; five findings and seven deferrals OPEN.
+
+---
+
+## Shared handoff compatibility — read-only assessment complete
+
+All 41 referenced columns and supported status constraints are present; no proposed object collision. Checked browser roles remain denied; existing server permissions and controls/function/trigger hashes unchanged. **Hosted installation remains NO-GO:** role/view dependency design, full existing-trigger replay, runtime connectivity and capacity still need approval/verification. [Findings and proposed local adapter checkpoint](evidence/handoff-shared-compatibility/PLAN.md). No implementation, SQL application, deployment or activation. Enrichment/sending and all restrictions preserved; five findings and seven deferrals OPEN.
+
+---
+
 ## Inactive handoff source publication — PR #82
 
 The owner authorized publishing the reviewed handoff source and evidence through [PR #82](https://github.com/moveupwithmike/Teamtastic_Website/pull/82), running required checks and safely merging. The PR check results and Git merge receipt define completion. This source-only authorization supersedes the earlier no-publication instruction; it does **not** authorize a worker/Website deployment, SQL application, hosted adapter or sending/enrichment activation. Historical local-only evidence below remains preserved. Guard/crons and all other restrictions stay in place; runtime readiness remains NO-GO.

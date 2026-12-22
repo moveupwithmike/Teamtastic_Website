@@ -1,0 +1,61 @@
+{
+  "baseline": "ccadad1",
+  "protected_sources": [
+    {
+      "path": "vercel.json",
+      "sha256": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c",
+      "unchanged_from_ccadad1": true
+    },
+    {
+      "path": "package.json",
+      "sha256": "a87e716e3d3ea6130ddc99086f37753da4f850426ed7cc24cd48ba6e101fadf6",
+      "unchanged_from_ccadad1": true
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "51b9781981ccda17a60d7c334eb62cb5a60e4cd5b1ac59b51a20b317d58b7e79",
+      "unchanged_from_ccadad1": true
+    },
+    {
+      "path": "devtools/hosted-restricted-login-review/blocked-install.sql.review",
+      "sha256": "38f2d15dfd8d3a86c3cbfd2307d726afb799fd7115fc5abaf4fdc968f6914aab",
+      "unchanged_from_ccadad1": true
+    },
+    {
+      "path": "devtools/hosted-restricted-login-review/public-network-guard.sql",
+      "sha256": "abc84531d54524d9f9d7e7c23d5195f5ab89b270978720b726272df2ed36b834",
+      "unchanged_from_ccadad1": true
+    },
+    {
+      "path": "devtools/hosted-restricted-login-review/quarantine.sql.review",
+      "sha256": "9062ad302d82d823149d10907d2eb3ed88bf22fb0c5f8433768bd3ed24e00072",
+      "unchanged_from_ccadad1": true
+    },
+    {
+      "path": "supabase/functions/_shared/email.ts",
+      "sha256": "47cf5e8c6a4aa1ac2a31dfca98ff9419fe838a2f8ade538116051951016f75ae",
+      "unchanged_from_ccadad1": true
+    },
+    {
+      "path": "supabase/functions/_shared/marketing-delivery.ts",
+      "sha256": "f1fbe7b01e7ae7b6f268fec718e35e156150bf624b8e7de341371167991c6dde",
+      "unchanged_from_ccadad1": true
+    },
+    {
+      "path": "supabase/functions/_shared/marketing-handoff.ts",
+      "sha256": "fa9d4052b73ec7243ec4797c21dd0dd4a795a94522a038ef60ae95b3b08a8a31",
+      "unchanged_from_ccadad1": true
+    },
+    {
+      "path": "supabase/functions/send-approved-outreach/handler.ts",
+      "sha256": "ae7dfdc6e84074c83196d94ef51c50cb19a1d2f3ac66dce21fa16cfaf64115ac",
+      "unchanged_from_ccadad1": true
+    }
+  ],
+  "prior_evidence_files_unchanged": 26,
+  "guard_crons": "byte-identical",
+  "runtime_SQL_application_controls": "no changes",
+  "named_records_tasks_gmail": "not accessed or modified",
+  "game_server_host": "metadata dependencies only, no code/data/behavior changes or execution",
+  "new_executable": "read-only catalog SQL only; no apply SQL or external communication"
+}

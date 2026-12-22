@@ -1,0 +1,34 @@
+{
+  "status": "PASS for completed-source/evidence reconciliation; full regression remains BLOCKED",
+  "verifier_original_snapshots_match_accepted_recovery": true,
+  "protected_sources_unchanged": true,
+  "guard_unchanged": true,
+  "results": {
+    "restricted-node.json": {
+      "raw_status": "passed",
+      "passed": 52,
+      "failed": 0,
+      "helper_cleanup_verified": true,
+      "owned_root": "/tmp/eddy-p2c-infra-1797941462176_4c9268"
+    },
+    "restricted-deno.json": {
+      "raw_status": "passed",
+      "passed": 52,
+      "failed": 0,
+      "helper_cleanup_verified": true,
+      "owned_root": "/tmp/eddy-p2c-infra-1797941544764_13991c"
+    },
+    "original-prototype.json": {
+      "raw_status": "failed",
+      "passed": 20,
+      "failed": 1,
+      "helper_cleanup_verified": true,
+      "owned_root": "/tmp/eddy-p2c-infra-1797941602191_fc076a"
+    }
+  },
+  "independent_docker_absence_recheck": "Not attempted after infrastructure failure; each owned helper confirms directory/socket removal",
+  "additional_checks": "Syntax and targeted ESLint passed before DB stages; Deno static check deferred after environment failure",
+  "git": "Inspection/commit blocked by unreadable worktree linkage metadata; no Git repair or mutations",
+  "five_findings": "OPEN",
+  "seven_deferrals": "OPEN"
+}

@@ -1,0 +1,137 @@
+{
+  "recommendation": "BLOCKED for local acceptance; no hosted permission implied",
+  "requirements": [
+    {
+      "id": "local_scope",
+      "status": "PASS",
+      "detail": "All execution owned fictional DB only; no hosted/runtime source changes",
+      "evidence": "INTEGRITY.json"
+    },
+    {
+      "id": "atomic_install",
+      "status": "PASS in partial run",
+      "detail": "Exact current SQL installed; two prior installer-role failures preserved",
+      "evidence": "security-replay.json"
+    },
+    {
+      "id": "restricted_positive_handoff",
+      "status": "PASS in partial run",
+      "detail": "Exact login, reserved transaction, fake transport and finalized fixture history; no owner fallback",
+      "evidence": "security-replay.json"
+    },
+    {
+      "id": "reply_optout_bounce_races",
+      "status": "PASS in partial run",
+      "detail": "Stop-first locks/denials and handoff-first ordering; at-most-once and loss/receipt bounds",
+      "evidence": "security-replay.json"
+    },
+    {
+      "id": "protected_table_denials",
+      "status": "PASS in partial run",
+      "detail": "Reads/deletes/truncation and sample approval/history writes denied; fixture hashes unchanged",
+      "evidence": "security-replay.json"
+    },
+    {
+      "id": "escalation_denials",
+      "status": "PASS in partial run",
+      "detail": "SET ROLE/session authorization/owner alteration/claim minting/settlement denied",
+      "evidence": "security-replay.json"
+    },
+    {
+      "id": "identity_capability_scope",
+      "status": "PASS in partial run",
+      "detail": "Wrong/missing token/attempt, changed body/sender, campaign/prospect/source linkage hold",
+      "evidence": "security-replay.json"
+    },
+    {
+      "id": "transaction_reuse",
+      "status": "PARTIAL",
+      "detail": "Before authorization and after commit/manual-lock reuse deny. Stronger same-transaction second-connection replay pending",
+      "evidence": "security-replay.json"
+    },
+    {
+      "id": "original_integrity",
+      "status": "PARTIAL",
+      "detail": "Original definitions/owners and old ACLs/policies checked in partial replay; stronger exact function ACL comparison pending final run",
+      "evidence": "security-replay.json"
+    },
+    {
+      "id": "executor_memberships",
+      "status": "BLOCKED",
+      "detail": "Non-super/non-BYPASSRLS/non-owner and login membership denials observed; new grantor/SET/INHERIT audit added but final run interrupted",
+      "evidence": "final-node.json"
+    },
+    {
+      "id": "wrong_principal_JWT",
+      "status": "BLOCKED",
+      "detail": "Intentional fixture grant failed because installer no longer owns function; corrected to owned-fixture admin, not replayed after startup timeout",
+      "evidence": "security-replay.json"
+    },
+    {
+      "id": "temp_shadowing",
+      "status": "BLOCKED",
+      "detail": "Test implemented but not reached",
+      "evidence": "devtools/handoff-restricted-login/verify.mjs"
+    },
+    {
+      "id": "explicit_RLS_denial",
+      "status": "BLOCKED",
+      "detail": "Positive RLS path passed; false-policy/no-fallback test not reached",
+      "evidence": "devtools/handoff-restricted-login/verify.mjs"
+    },
+    {
+      "id": "private_browser_role_denials",
+      "status": "BLOCKED",
+      "detail": "Old protected-object anon/authenticated denials passed; new private broker denials not reached",
+      "evidence": "devtools/handoff-restricted-login/verify.mjs"
+    },
+    {
+      "id": "final_catalog_restore",
+      "status": "BLOCKED",
+      "detail": "Final exact catalog comparison not reached",
+      "evidence": "devtools/handoff-restricted-login/verify.mjs"
+    },
+    {
+      "id": "complete_current_node",
+      "status": "BLOCKED",
+      "detail": "First connection QUEUE_TIMEOUT before package install; no more database reruns",
+      "evidence": "final-node.json"
+    },
+    {
+      "id": "deno_runtime",
+      "status": "BLOCKED",
+      "detail": "Not run after recurring infrastructure interruption; source check passes",
+      "evidence": "REPORT.md"
+    },
+    {
+      "id": "lint_and_affected_check",
+      "status": "PASS",
+      "detail": "Scoped ESLint and frozen Deno check pass",
+      "evidence": "../handoff-coordination/restricted-login-types.stage.json"
+    },
+    {
+      "id": "cleanup",
+      "status": "PASS",
+      "detail": "All five roots independently absent; automatic cleanup true on every run",
+      "evidence": "CLEANUP_AND_HEALTH.json"
+    },
+    {
+      "id": "hosted_tls_pool_capacity",
+      "status": "DEFERRED",
+      "detail": "No hosted authorization; future exact shared-role/config review required",
+      "evidence": "devtools/handoff-restricted-login/README.md"
+    },
+    {
+      "id": "multi_account_identity",
+      "status": "DEFERRED",
+      "detail": "Single existing Website pipeline only; no canonical account isolation inferred",
+      "evidence": "devtools/handoff-restricted-login/README.md"
+    },
+    {
+      "id": "production_findings_deferrals",
+      "status": "OPEN",
+      "detail": "All five production findings and seven Phase 2 deferrals remain open",
+      "evidence": "REPORT.md"
+    }
+  ]
+}

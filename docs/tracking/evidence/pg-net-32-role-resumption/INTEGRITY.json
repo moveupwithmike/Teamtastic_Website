@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "local_base": "daec4255018d22b455a24d44b2b52ac1f3c7c245",
+  "protected_sources": [
+    {
+      "path": "docs/tracking/evidence/pg-net-dependency-review/BASELINE.json",
+      "unchanged_from_local_base": true,
+      "sha256": "cb8cde31a368295f066e96f3be5ba8789f64bccec1dfedeff9d2205b7729c8e9"
+    },
+    {
+      "path": "docs/tracking/evidence/pg-net-dependency-review/PROPOSED_PERMISSION_TRANSITION.json",
+      "unchanged_from_local_base": true,
+      "sha256": "cfa27cacac2f01361a73cc47948a23e3ca774bbc4cf8cff42ccfde89c2ed3172"
+    },
+    {
+      "path": "devtools/qa-owned-postgres/owned-cluster.mjs",
+      "unchanged_from_local_base": true,
+      "sha256": "b8e5e9f349cc1d43922755d0ab399659e12e0888c201f28c1061ba25c9d829c0"
+    },
+    {
+      "path": "docs/tracking/evidence/g1-bounce-git-main-sync/fixture-source/isolated-postgres.cjs",
+      "unchanged_from_local_base": true,
+      "sha256": "f3132907b730502062c58608fdd6b28882a6aaa48b017d177c9c499f84938818"
+    },
+    {
+      "path": "docs/tracking/evidence/handoff-coordination/stage-runner.py",
+      "unchanged_from_local_base": true,
+      "sha256": "d8727c70163a2a3d595bb23d963a2528a2e5f0dbc19e6e2284b5a72999115bf5"
+    },
+    {
+      "path": "vercel.json",
+      "unchanged_from_local_base": true,
+      "sha256": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c"
+    }
+  ],
+  "final_result_reconciled": true,
+  "independent_matrix_comparisons": 2112,
+  "independent_reachability_triples": 1024,
+  "independent_future_permission_denials": 198,
+  "rollback_raw_order_only_differences": [
+    [
+      "schemas",
+      "16430"
+    ],
+    [
+      "functions",
+      "16431"
+    ],
+    [
+      "functions",
+      "16432"
+    ],
+    [
+      "functions",
+      "16433"
+    ],
+    [
+      "functions",
+      "16434"
+    ],
+    [
+      "functions",
+      "16435"
+    ],
+    [
+      "functions",
+      "16436"
+    ],
+    [
+      "functions",
+      "16437"
+    ],
+    [
+      "functions",
+      "16438"
+    ],
+    [
+      "functions",
+      "16439"
+    ],
+    [
+      "functions",
+      "16440"
+    ],
+    [
+      "functions",
+      "16441"
+    ],
+    [
+      "functions",
+      "16442"
+    ]
+  ],
+  "all_rollback_acl_grantor_grantee_privilege_option_entries_identical": true,
+  "three_fixture_roots_independently_absent": true,
+  "failed_runs_preserved": true,
+  "final_executed_source_snapshot_matches": true,
+  "no_hosted_refresh_or_modification": true,
+  "remaining_five_findings_and_seven_deferrals": "OPEN",
+  "offline_reconciliation_portability_failure": {
+    "original_error": "TypeError: zip() takes no keyword arguments",
+    "python": "3.9.6 (default, Dec  2 2025, 07:27:58) \n[Clang 17.0.0 (clang-1700.6.3.2)]",
+    "resolution": "Removed unsupported strict keyword; explicit equal-list-length assertion precedes zip. Evidence checks rerun, no database rerun."
+  }
+}

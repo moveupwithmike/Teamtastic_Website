@@ -1,0 +1,6 @@
+[0m[32mCheck[0m devtools/handoff-adapter-prototype/adapter.mjs
+[0m[32mCheck[0m devtools/handoff-adapter-prototype/owned-driver.mjs
+[0m[32mCheck[0m devtools/handoff-adapter-prototype/verify.mjs
+[0m[32mCheck[0m supabase/functions/_shared/marketing-handoff.ts
+[0m[32mCheck[0m supabase/functions/_shared/marketing-delivery.ts
+[0m[32mCheck[0m supabase/functions/_shared/email.ts

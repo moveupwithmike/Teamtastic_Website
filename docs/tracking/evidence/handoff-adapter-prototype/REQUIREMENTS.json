@@ -1,0 +1,110 @@
+[
+  {
+    "id": "A01",
+    "requirement": "Owned local connection and actual driver",
+    "status": "PASS",
+    "evidence": "Node/Deno check 1 and reserved transaction identity"
+  },
+  {
+    "id": "A02",
+    "requirement": "Pinned dependency integrity and no runtime provider access",
+    "status": "PASS",
+    "evidence": "npm/Deno locks; Deno --deny-net; fake sender; zero provider calls"
+  },
+  {
+    "id": "A03",
+    "requirement": "Captured relevant-schema installation",
+    "status": "PASS",
+    "evidence": "35 tables, exact constraints/columns/views and seven relevant existing triggers; scope exclusions explicit"
+  },
+  {
+    "id": "A04",
+    "requirement": "Recorded reply/opt-out/bounce stop first",
+    "status": "PASS",
+    "evidence": "Real lock waits, zero fake transport in both runtime replays"
+  },
+  {
+    "id": "A05",
+    "requirement": "Handoff first respects actual commit ordering",
+    "status": "PASS",
+    "evidence": "provider_invoked then stop_committed; no recall claim"
+  },
+  {
+    "id": "A06",
+    "requirement": "Exact history and duplicate prevention",
+    "status": "PASS",
+    "evidence": "Real accepted helper and full-schema receipt/finalization; concurrent callers"
+  },
+  {
+    "id": "A07",
+    "requirement": "Approval, payload, recipient and control edits",
+    "status": "PASS",
+    "evidence": "Four last-moment mutation checks plus actual excluded-domain guard"
+  },
+  {
+    "id": "A08",
+    "requirement": "Connection loss and conservative uncertainty",
+    "status": "PASS",
+    "evidence": "Before/during fake transport; no automatic resend"
+  },
+  {
+    "id": "A09",
+    "requirement": "Bounded response, deadline, queue and deadlock",
+    "status": "PASS",
+    "evidence": "64KiB overflow, stalled receipt, bounded reservation, PostgreSQL 40P01"
+  },
+  {
+    "id": "A10",
+    "requirement": "Ordinary client role isolation",
+    "status": "PASS",
+    "evidence": "anon/authenticated handoff/table denials in the private fixture"
+  },
+  {
+    "id": "A11",
+    "requirement": "Restricted login successful positive handoff",
+    "status": "BLOCKED",
+    "evidence": "View dependency privileges absent; denial verified, no broadening. Needs separate design approval"
+  },
+  {
+    "id": "A12",
+    "requirement": "Existing reply sequence/task side effects",
+    "status": "PASS",
+    "evidence": "Real inbound trigger, owner task, sequence stop and nested opt-out suppression"
+  },
+  {
+    "id": "A13",
+    "requirement": "Actual hosted endpoint, TLS and credential handling",
+    "status": "BLOCKED",
+    "evidence": "Not tested or configured; only private Docker pipe tested"
+  },
+  {
+    "id": "A14",
+    "requirement": "Global multi-isolate production connection cap",
+    "status": "BLOCKED",
+    "evidence": "Only local per-driver bound tested; no hosted allocation"
+  },
+  {
+    "id": "A15",
+    "requirement": "Complete unrelated game/server/client application behavior",
+    "status": "DEFERRED",
+    "evidence": "Outside approved scope; no gameplay trigger replay; no future implementation approval"
+  },
+  {
+    "id": "A16",
+    "requirement": "Cleanup and current restrictions",
+    "status": "PASS",
+    "evidence": "All completed owned fixtures removed; interrupted fixture identity-verified recovery receipt; hosted controls unchanged"
+  },
+  {
+    "id": "A17",
+    "requirement": "Prior guarantees",
+    "status": "PASS",
+    "evidence": "34 prior race checks and369 Edge tests fresh PASS; production source and guard unchanged"
+  },
+  {
+    "id": "A18",
+    "requirement": "Early isolated setup subprocess root cause",
+    "status": "BLOCKED",
+    "evidence": "One before-first-check subprocess failure lacked stderr; cause unresolved; not relabelled fixed by passing runs"
+  }
+]

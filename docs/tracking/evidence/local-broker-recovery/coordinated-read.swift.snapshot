@@ -1,0 +1,14 @@
+import Foundation
+let path = CommandLine.arguments[1]
+let url = URL(fileURLWithPath: path)
+let coordinator = NSFileCoordinator(filePresenter: nil)
+var error: NSError?
+var count = -1
+var readError = ""
+coordinator.coordinate(readingItemAt: url, options: .withoutChanges, error: &error) { coordinatedURL in
+    do { count = try Data(contentsOf: coordinatedURL).count }
+    catch { readError = String(describing: error) }
+}
+let result: [String:Any] = ["bytes": count, "coordination_error": error?.localizedDescription ?? "", "read_error": readError]
+let data = try JSONSerialization.data(withJSONObject: result, options: [.sortedKeys])
+print(String(data: data, encoding: .utf8)!)

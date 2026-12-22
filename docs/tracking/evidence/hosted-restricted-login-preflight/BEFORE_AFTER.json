@@ -1,0 +1,29 @@
+{
+  "status": "PASS for bounded read-only comparison, NOT hosted readiness",
+  "before": "2026-12-22T03:11:11.664792+00:00",
+  "after": "2026-12-22T03:17:10.151336+00:00",
+  "unchanged_scopes": [
+    "controls",
+    "additional_controls",
+    "tables",
+    "functions",
+    "triggers",
+    "policies",
+    "views",
+    "public_table_privileges",
+    "cron_flags"
+  ],
+  "control_hash_before": "34dc83b899e224cccc2faaf8304bf9e9",
+  "control_hash_after": "34dc83b899e224cccc2faaf8304bf9e9",
+  "new_objects_absent": true,
+  "network_public_permissions": "unchanged and BLOCKING",
+  "worker_invoked": false,
+  "queue_rows_or_HTTP_functions_read_executed": false,
+  "fresh_named_record_hashes": "not requested/read; no named records touched",
+  "limitations": [
+    "exposed Data API schemas not confirmed: pgrst setting null in SQL session",
+    "shared external writer ownership not confirmed",
+    "hosted TLS/direct or session routing not tested",
+    "candidate install/quarantine not applied or complete-package replayed"
+  ]
+}

@@ -1,0 +1,1483 @@
+{
+  "jobs": [
+    {
+      "id": 2,
+      "name": "retry-pending-lead-notifications",
+      "active": true,
+      "database": "postgres",
+      "schedule": "*/5 * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "747c5e09c11da88f145d64e8496ecf38",
+      "matched_caller_names": [
+        "retry_pending_lead_notifications()"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "quiz-abandoner-nurture",
+      "active": true,
+      "database": "postgres",
+      "schedule": "0 * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "3413ba433f03434da9d6250eeb2b9a75",
+      "matched_caller_names": [
+        "trigger_nurture_emails()"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "gmail-reply-ingestion",
+      "active": true,
+      "database": "postgres",
+      "schedule": "*/5 * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "8faddb152765a78af6e1c23d74a01e8f",
+      "matched_caller_names": [
+        "automation.trigger_gmail_reply_ingestion()"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "teamtastic-daily-report",
+      "active": true,
+      "database": "postgres",
+      "schedule": "30 12 * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "6fdd44479a3c0e84c49ac7d45eca1e99",
+      "matched_caller_names": [
+        "automation.trigger_daily_sales_report()"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "phase3-score-and-draft",
+      "active": true,
+      "database": "postgres",
+      "schedule": "0 13 * * 1-5",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "c358d643e9737489fd360a784fe63968",
+      "matched_caller_names": [
+        "automation.trigger_phase3_draft_pipeline()"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "phase3-signal-collector",
+      "active": true,
+      "database": "postgres",
+      "schedule": "30 12 * * 1-5",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "6c392508cb5623868d77414d0710d344",
+      "matched_caller_names": [
+        "automation.trigger_phase3_signal_collector()"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "phase3-apollo-discovery",
+      "active": true,
+      "database": "postgres",
+      "schedule": "0 12 * * 1-5",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "02420af4aa5e9e926749cba2be50a3e7",
+      "matched_caller_names": [
+        "automation.trigger_phase3_apollo_discovery()"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "phase4-lifecycle-preparation",
+      "active": false,
+      "database": "postgres",
+      "schedule": "15 13 * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "d13db663c969363751cd272b7cdb556d",
+      "matched_caller_names": []
+    },
+    {
+      "id": 10,
+      "name": "phase4-weekly-learning",
+      "active": false,
+      "database": "postgres",
+      "schedule": "30 13 * * 1",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "41df7337c982850289cb49448603f9d6",
+      "matched_caller_names": []
+    },
+    {
+      "id": 11,
+      "name": "send-booking-reminders",
+      "active": true,
+      "database": "postgres",
+      "schedule": "*/15 * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "a75c4c1043e3f039901e6abc9b2994c5",
+      "matched_caller_names": [
+        "trigger_booking_reminders()"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "office-post-call-tasks",
+      "active": true,
+      "database": "postgres",
+      "schedule": "*/15 * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "9a0fe7256d5c40497c9b3af715aca9ee",
+      "matched_caller_names": []
+    },
+    {
+      "id": 13,
+      "name": "send-approved-outreach",
+      "active": false,
+      "database": "postgres",
+      "schedule": "*/30 13-21 * * 1-5",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "332cd1e8dfb02cd549d059cce7af642e",
+      "matched_caller_names": [
+        "automation.trigger_send_approved_outreach()"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "phase3-apollo-enrichment",
+      "active": true,
+      "database": "postgres",
+      "schedule": "15 12 * * 1-5",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "03b8e48096fb45f7c775b0657525bfde",
+      "matched_caller_names": [
+        "automation.trigger_phase3_apollo_enrichment()"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "draft-sequence-followups",
+      "active": false,
+      "database": "postgres",
+      "schedule": "10 13 * * 1-5",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "1e3c613dfa830e5377d48dc8c1e557b3",
+      "matched_caller_names": [
+        "automation.trigger_draft_sequence_followups()"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "send-scheduled-event-email",
+      "active": false,
+      "database": "postgres",
+      "schedule": "*/15 * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "7bd961f7362b863d52b53115462e5947",
+      "matched_caller_names": [
+        "trigger_send_scheduled_event_email()"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "process-client-rebooking-eligibilities",
+      "active": true,
+      "database": "postgres",
+      "schedule": "17 14 * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "8424d09bf161ff961ef6c68582573cc9",
+      "matched_caller_names": []
+    },
+    {
+      "id": 18,
+      "name": "holiday-sla-maintenance",
+      "active": true,
+      "database": "postgres",
+      "schedule": "*/15 * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "b2854019ff9bd1344789c4cda5a928b6",
+      "matched_caller_names": []
+    },
+    {
+      "id": 19,
+      "name": "organic-opportunity-expiry",
+      "active": true,
+      "database": "postgres",
+      "schedule": "20 6 * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "a33f0a736b3d7efc2642d3994fab146e",
+      "matched_caller_names": []
+    },
+    {
+      "id": 20,
+      "name": "organic-opportunity-collection",
+      "active": true,
+      "database": "postgres",
+      "schedule": "17 */4 * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "a63642d2a9a6b64dfaa239094800349d",
+      "matched_caller_names": [
+        "automation.trigger_organic_opportunity_collection()"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "prepare-daily-growth-brief",
+      "active": true,
+      "database": "postgres",
+      "schedule": "20 11 * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "1dddafe60bf7dd5f69163bad3e0f4966",
+      "matched_caller_names": []
+    },
+    {
+      "id": 22,
+      "name": "purge-old-funnel-events",
+      "active": true,
+      "database": "postgres",
+      "schedule": "45 10 * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "25fb6b3afcf9766a5fbb8748fa5cf39c",
+      "matched_caller_names": []
+    },
+    {
+      "id": 23,
+      "name": "prepare-growth-experiment-queue",
+      "active": true,
+      "database": "postgres",
+      "schedule": "30 11 * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "70b09110e1ba50895f6a7f1b26ee91b8",
+      "matched_caller_names": []
+    },
+    {
+      "id": 24,
+      "name": "refresh-distribution-planner",
+      "active": true,
+      "database": "postgres",
+      "schedule": "40 11 * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "437ee25b806acd7e9945dc0bd2ea13ed",
+      "matched_caller_names": []
+    },
+    {
+      "id": 25,
+      "name": "prepare-audience-intelligence",
+      "active": true,
+      "database": "postgres",
+      "schedule": "50 11 * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "efb9bc083054b2a60f5a9d6a4e7188ec",
+      "matched_caller_names": []
+    },
+    {
+      "id": 26,
+      "name": "prepare-daily-growth-agenda",
+      "active": true,
+      "database": "postgres",
+      "schedule": "0 12 * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "b49771a0cd5b6c3e0382f6147a6543fc",
+      "matched_caller_names": []
+    },
+    {
+      "id": 27,
+      "name": "conversion-health-monitor",
+      "active": true,
+      "database": "postgres",
+      "schedule": "10 12 * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "b8a629647fd5e36c394c701a774d2724",
+      "matched_caller_names": [
+        "automation.trigger_conversion_health_monitor()"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "launch-readiness-watchlist",
+      "active": true,
+      "database": "postgres",
+      "schedule": "*/15 * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "7c5983d9b326e0991b12c75a656c7e41",
+      "matched_caller_names": []
+    },
+    {
+      "id": 29,
+      "name": "holiday-sla-escalation",
+      "active": true,
+      "database": "postgres",
+      "schedule": "*/5 * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "f8cdfae99480f727d15153b51aec5eda",
+      "matched_caller_names": []
+    },
+    {
+      "id": 30,
+      "name": "production-incident-monitor",
+      "active": true,
+      "database": "postgres",
+      "schedule": "*/5 * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "932b676cb477e719fb79456d74bd106b",
+      "matched_caller_names": []
+    },
+    {
+      "id": 31,
+      "name": "expire-event-capacity-holds",
+      "active": true,
+      "database": "postgres",
+      "schedule": "*/5 * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "af24a399b722ea6202b2d420ac6fdbe2",
+      "matched_caller_names": []
+    },
+    {
+      "id": 32,
+      "name": "refresh-event-lead-scores",
+      "active": true,
+      "database": "postgres",
+      "schedule": "15 10 * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "6de317b541f9aeb3f26430120874698f",
+      "matched_caller_names": []
+    },
+    {
+      "id": 33,
+      "name": "final-production-certification-monitor",
+      "active": true,
+      "database": "postgres",
+      "schedule": "15 * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "962fe2c9e314e7bc23aec304fcd1ea98",
+      "matched_caller_names": []
+    },
+    {
+      "id": 34,
+      "name": "warm-relationship-reactivation",
+      "active": true,
+      "database": "postgres",
+      "schedule": "17 13 * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "aa0819e8fefb106b2c2d7175abeebc08",
+      "matched_caller_names": []
+    },
+    {
+      "id": 35,
+      "name": "live-event-reliability-monitor",
+      "active": true,
+      "database": "postgres",
+      "schedule": "* * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "7381df84d79d158bb13f5fadfc5d9760",
+      "matched_caller_names": []
+    },
+    {
+      "id": 36,
+      "name": "purge-live-event-metrics",
+      "active": true,
+      "database": "postgres",
+      "schedule": "23 4 * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "629deed2a257369c112221bd1828dc54",
+      "matched_caller_names": []
+    },
+    {
+      "id": 37,
+      "name": "pod-autoplay-failover",
+      "active": true,
+      "database": "postgres",
+      "schedule": "* * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "df815f2af27ff6c35168a49997c2eda1",
+      "matched_caller_names": []
+    },
+    {
+      "id": 38,
+      "name": "host-lease-monitor",
+      "active": true,
+      "database": "postgres",
+      "schedule": "30 seconds",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "9a0b36bf90ea5e66552cc36752cb5a96",
+      "matched_caller_names": []
+    },
+    {
+      "id": 39,
+      "name": "host-login-requests-cleanup",
+      "active": true,
+      "database": "postgres",
+      "schedule": "0 * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "f659302a98dcc55439b944ead01b6451",
+      "matched_caller_names": []
+    },
+    {
+      "id": 40,
+      "name": "process-event-lifecycle-jobs",
+      "active": true,
+      "database": "postgres",
+      "schedule": "* * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "15019393f51c295ce1b58dc7a10f93ed",
+      "matched_caller_names": [
+        "trigger_event_lifecycle_worker()"
+      ]
+    },
+    {
+      "id": 41,
+      "name": "db-connection-pulse-snapshot",
+      "active": true,
+      "database": "postgres",
+      "schedule": "30 seconds",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "f843ba3270ec5a9872d8a023145e2af0",
+      "matched_caller_names": []
+    },
+    {
+      "id": 42,
+      "name": "expire-live-sync-diagnostic-captures",
+      "active": true,
+      "database": "postgres",
+      "schedule": "* * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "fc0c3ca7389e45c433099ede47c8d47e",
+      "matched_caller_names": []
+    },
+    {
+      "id": 45,
+      "name": "orchestrator-round-tick",
+      "active": true,
+      "database": "postgres",
+      "schedule": "1 second",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "c9cc5ef665fb1fb38a19ed3236f30b83",
+      "matched_caller_names": []
+    },
+    {
+      "id": 46,
+      "name": "orchestrator-round-log-retention",
+      "active": true,
+      "database": "postgres",
+      "schedule": "15 4 * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "1692db25eaa3e3fb4d16a0799e0ab50e",
+      "matched_caller_names": []
+    },
+    {
+      "id": 47,
+      "name": "trivia-private-chat-retention",
+      "active": true,
+      "database": "postgres",
+      "schedule": "35 4 * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "44b29154c42597c7a39da3e475bf6a05",
+      "matched_caller_names": []
+    },
+    {
+      "id": 48,
+      "name": "trivia-avatar-retention",
+      "active": true,
+      "database": "postgres",
+      "schedule": "*/10 * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "d1980fb293f56979c849b08fb5831556",
+      "matched_caller_names": [
+        "private.dispatch_avatar_cleanup()"
+      ]
+    },
+    {
+      "id": 50,
+      "name": "client-action-retention",
+      "active": true,
+      "database": "postgres",
+      "schedule": "17 * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "b670ce6aba5af02b6ee6ea1582dc0435",
+      "matched_caller_names": []
+    },
+    {
+      "id": 51,
+      "name": "sales-provider-readiness",
+      "active": true,
+      "database": "postgres",
+      "schedule": "35 * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "e287ebc354283b14f3f0b82baf6b9cf1",
+      "matched_caller_names": [
+        "queue_sales_provider_check()"
+      ]
+    },
+    {
+      "id": 52,
+      "name": "campaign-send-reconciliation",
+      "active": true,
+      "database": "postgres",
+      "schedule": "*/15 * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "bcb266789bf9536f563a465d5b8fcf43",
+      "matched_caller_names": []
+    },
+    {
+      "id": 54,
+      "name": "website-advertising-safety",
+      "active": false,
+      "database": "postgres",
+      "schedule": "*/5 * * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "e0e8bd8f60d1f0322f0eb1b8061c4669",
+      "matched_caller_names": [
+        "automation.trigger_website_advertising_safety()"
+      ]
+    },
+    {
+      "id": 56,
+      "name": "sync-marketing-performance",
+      "active": true,
+      "database": "postgres",
+      "schedule": "5 12 * * *",
+      "username": "postgres",
+      "direct_net": false,
+      "command_hash": "ac325a799325627515e4b09cd7f778e9",
+      "matched_caller_names": [
+        "automation.trigger_marketing_performance_sync()"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "name": "anon",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "authenticated",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "authenticator",
+      "login": true,
+      "super": false,
+      "bypass": false,
+      "inherit": false,
+      "net_usage": true
+    },
+    {
+      "name": "cli_login_postgres",
+      "login": true,
+      "super": false,
+      "bypass": false,
+      "inherit": false,
+      "net_usage": true
+    },
+    {
+      "name": "dashboard_user",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "pg_checkpoint",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "pg_create_subscription",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "pg_database_owner",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "pg_execute_server_program",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "pg_maintain",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "pg_monitor",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "pg_read_all_data",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "pg_read_all_settings",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "pg_read_all_stats",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "pg_read_server_files",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "pg_signal_backend",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "pg_stat_scan_tables",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "pg_use_reserved_connections",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "pg_write_all_data",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "pg_write_server_files",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "pgbouncer",
+      "login": true,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "postgres",
+      "login": true,
+      "super": false,
+      "bypass": true,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "service_role",
+      "login": false,
+      "super": false,
+      "bypass": true,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "supabase_admin",
+      "login": true,
+      "super": true,
+      "bypass": true,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "supabase_auth_admin",
+      "login": true,
+      "super": false,
+      "bypass": false,
+      "inherit": false,
+      "net_usage": true
+    },
+    {
+      "name": "supabase_etl_admin",
+      "login": true,
+      "super": false,
+      "bypass": true,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "supabase_functions_admin",
+      "login": true,
+      "super": false,
+      "bypass": false,
+      "inherit": false,
+      "net_usage": true
+    },
+    {
+      "name": "supabase_privileged_role",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "supabase_read_only_user",
+      "login": true,
+      "super": false,
+      "bypass": true,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "supabase_realtime_admin",
+      "login": false,
+      "super": false,
+      "bypass": false,
+      "inherit": false,
+      "net_usage": true
+    },
+    {
+      "name": "supabase_replication_admin",
+      "login": true,
+      "super": false,
+      "bypass": false,
+      "inherit": true,
+      "net_usage": true
+    },
+    {
+      "name": "supabase_storage_admin",
+      "login": true,
+      "super": false,
+      "bypass": false,
+      "inherit": false,
+      "net_usage": true
+    }
+  ],
+  "extension": {
+    "name": "pg_net",
+    "owner": "supabase_admin",
+    "schema": "public",
+    "version": "0.19.5",
+    "relocatable": false
+  },
+  "read_only": "on",
+  "checked_at": "2026-12-22T03:32:51.748876+00:00",
+  "net_schema": {
+    "acl": "{supabase_admin=UC/supabase_admin,=U/supabase_admin,supabase_functions_admin=U/supabase_admin,postgres=U/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin}",
+    "owner": "supabase_admin",
+    "installer_can_set_owner": false,
+    "installer_usage_grant_option": false
+  },
+  "memberships": [
+    {
+      "set": true,
+      "role": "anon",
+      "admin": false,
+      "member": "authenticator",
+      "grantor": "supabase_admin",
+      "inherit": false
+    },
+    {
+      "set": true,
+      "role": "anon",
+      "admin": true,
+      "member": "postgres",
+      "grantor": "supabase_admin",
+      "inherit": true
+    },
+    {
+      "set": true,
+      "role": "authenticated",
+      "admin": false,
+      "member": "authenticator",
+      "grantor": "supabase_admin",
+      "inherit": false
+    },
+    {
+      "set": true,
+      "role": "authenticated",
+      "admin": true,
+      "member": "postgres",
+      "grantor": "supabase_admin",
+      "inherit": true
+    },
+    {
+      "set": true,
+      "role": "authenticator",
+      "admin": true,
+      "member": "postgres",
+      "grantor": "supabase_admin",
+      "inherit": true
+    },
+    {
+      "set": true,
+      "role": "authenticator",
+      "admin": false,
+      "member": "supabase_storage_admin",
+      "grantor": "supabase_admin",
+      "inherit": false
+    },
+    {
+      "set": true,
+      "role": "pg_create_subscription",
+      "admin": true,
+      "member": "postgres",
+      "grantor": "supabase_admin",
+      "inherit": true
+    },
+    {
+      "set": true,
+      "role": "pg_monitor",
+      "admin": true,
+      "member": "postgres",
+      "grantor": "supabase_admin",
+      "inherit": true
+    },
+    {
+      "set": true,
+      "role": "pg_monitor",
+      "admin": false,
+      "member": "supabase_etl_admin",
+      "grantor": "supabase_admin",
+      "inherit": true
+    },
+    {
+      "set": true,
+      "role": "pg_monitor",
+      "admin": false,
+      "member": "supabase_read_only_user",
+      "grantor": "supabase_admin",
+      "inherit": true
+    },
+    {
+      "set": true,
+      "role": "pg_read_all_data",
+      "admin": true,
+      "member": "postgres",
+      "grantor": "supabase_admin",
+      "inherit": true
+    },
+    {
+      "set": true,
+      "role": "pg_read_all_data",
+      "admin": false,
+      "member": "supabase_etl_admin",
+      "grantor": "supabase_admin",
+      "inherit": true
+    },
+    {
+      "set": true,
+      "role": "pg_read_all_data",
+      "admin": false,
+      "member": "supabase_read_only_user",
+      "grantor": "supabase_admin",
+      "inherit": true
+    },
+    {
+      "set": true,
+      "role": "pg_read_all_settings",
+      "admin": false,
+      "member": "pg_monitor",
+      "grantor": "supabase_admin",
+      "inherit": true
+    },
+    {
+      "set": true,
+      "role": "pg_read_all_stats",
+      "admin": false,
+      "member": "pg_monitor",
+      "grantor": "supabase_admin",
+      "inherit": true
+    },
+    {
+      "set": true,
+      "role": "pg_signal_backend",
+      "admin": true,
+      "member": "postgres",
+      "grantor": "supabase_admin",
+      "inherit": true
+    },
+    {
+      "set": true,
+      "role": "pg_stat_scan_tables",
+      "admin": false,
+      "member": "pg_monitor",
+      "grantor": "supabase_admin",
+      "inherit": true
+    },
+    {
+      "set": true,
+      "role": "postgres",
+      "admin": false,
+      "member": "cli_login_postgres",
+      "grantor": "supabase_admin",
+      "inherit": false
+    },
+    {
+      "set": true,
+      "role": "service_role",
+      "admin": false,
+      "member": "authenticator",
+      "grantor": "supabase_admin",
+      "inherit": false
+    },
+    {
+      "set": true,
+      "role": "service_role",
+      "admin": true,
+      "member": "postgres",
+      "grantor": "supabase_admin",
+      "inherit": true
+    },
+    {
+      "set": true,
+      "role": "supabase_privileged_role",
+      "admin": false,
+      "member": "postgres",
+      "grantor": "supabase_admin",
+      "inherit": true
+    },
+    {
+      "set": true,
+      "role": "supabase_privileged_role",
+      "admin": false,
+      "member": "supabase_etl_admin",
+      "grantor": "supabase_admin",
+      "inherit": true
+    }
+  ],
+  "net_functions": [
+    {
+      "acl": "{=X/supabase_admin,supabase_admin=X/supabase_admin}",
+      "owner": "supabase_admin",
+      "config": null,
+      "definer": false,
+      "signature": "net._await_response(bigint)",
+      "source_hash": "227f3aebd09f0563448941d0f9407644",
+      "installer_execute_grant_option": false
+    },
+    {
+      "acl": "{=X/supabase_admin,supabase_admin=X/supabase_admin}",
+      "owner": "supabase_admin",
+      "config": null,
+      "definer": false,
+      "signature": "net._encode_url_with_params_array(text,text[])",
+      "source_hash": "8fa25a229d494c0c41ba25674092beb6",
+      "installer_execute_grant_option": false
+    },
+    {
+      "acl": "{=X/supabase_admin,supabase_admin=X/supabase_admin}",
+      "owner": "supabase_admin",
+      "config": null,
+      "definer": false,
+      "signature": "net._http_collect_response(bigint,boolean)",
+      "source_hash": "cb06cf9e5263c94f3fa2a9b5da96627a",
+      "installer_execute_grant_option": false
+    },
+    {
+      "acl": "{=X/supabase_admin,supabase_admin=X/supabase_admin}",
+      "owner": "supabase_admin",
+      "config": null,
+      "definer": false,
+      "signature": "net._urlencode_string(character varying)",
+      "source_hash": "b20670503ae9321c5a2e2e75cbd5a502",
+      "installer_execute_grant_option": false
+    },
+    {
+      "acl": "{=X/supabase_admin,supabase_admin=X/supabase_admin}",
+      "owner": "supabase_admin",
+      "config": null,
+      "definer": false,
+      "signature": "net.check_worker_is_up()",
+      "source_hash": "561dc64d13116f35f836fca419976cd6",
+      "installer_execute_grant_option": false
+    },
+    {
+      "acl": "{=X/supabase_admin,supabase_admin=X/supabase_admin}",
+      "owner": "supabase_admin",
+      "config": null,
+      "definer": false,
+      "signature": "net.http_collect_response(bigint,boolean)",
+      "source_hash": "7001b98890bd394f86e82556422c106b",
+      "installer_execute_grant_option": false
+    },
+    {
+      "acl": "{=X/supabase_admin,supabase_admin=X/supabase_admin}",
+      "owner": "supabase_admin",
+      "config": null,
+      "definer": false,
+      "signature": "net.http_delete(text,jsonb,jsonb,integer,jsonb)",
+      "source_hash": "b7a41eaa074deb087c82cc61ce587c07",
+      "installer_execute_grant_option": false
+    },
+    {
+      "acl": "{=X/supabase_admin,supabase_admin=X/supabase_admin}",
+      "owner": "supabase_admin",
+      "config": null,
+      "definer": false,
+      "signature": "net.http_get(text,jsonb,jsonb,integer)",
+      "source_hash": "ac3508c2c864d06e8872938042456d91",
+      "installer_execute_grant_option": false
+    },
+    {
+      "acl": "{=X/supabase_admin,supabase_admin=X/supabase_admin}",
+      "owner": "supabase_admin",
+      "config": null,
+      "definer": false,
+      "signature": "net.http_post(text,jsonb,jsonb,jsonb,integer)",
+      "source_hash": "05103078b4b36c776bc0925f4fecf8e2",
+      "installer_execute_grant_option": false
+    },
+    {
+      "acl": "{=X/supabase_admin,supabase_admin=X/supabase_admin}",
+      "owner": "supabase_admin",
+      "config": null,
+      "definer": false,
+      "signature": "net.wait_until_running()",
+      "source_hash": "dd927b2ad07759624ff571e476c1a24a",
+      "installer_execute_grant_option": false
+    },
+    {
+      "acl": "{=X/supabase_admin,supabase_admin=X/supabase_admin}",
+      "owner": "supabase_admin",
+      "config": null,
+      "definer": false,
+      "signature": "net.wake()",
+      "source_hash": "de7751fef19dc7cc5b91dd7a09290c2a",
+      "installer_execute_grant_option": false
+    },
+    {
+      "acl": "{=X/supabase_admin,supabase_admin=X/supabase_admin}",
+      "owner": "supabase_admin",
+      "config": null,
+      "definer": false,
+      "signature": "net.worker_restart()",
+      "source_hash": "81653cb27f74b1ab22badbf16056a7e2",
+      "installer_execute_grant_option": false
+    }
+  ],
+  "net_relations": [
+    {
+      "acl": "{supabase_admin=arwdDxtm/supabase_admin,=arwdDxtm/supabase_admin}",
+      "rls": false,
+      "kind": "r",
+      "name": "_http_response",
+      "owner": "supabase_admin"
+    },
+    {
+      "acl": "{supabase_admin=arwdDxtm/supabase_admin,=arwdDxtm/supabase_admin}",
+      "rls": false,
+      "kind": "r",
+      "name": "http_request_queue",
+      "owner": "supabase_admin"
+    },
+    {
+      "acl": "{supabase_admin=rwU/supabase_admin,=rwU/supabase_admin}",
+      "rls": false,
+      "kind": "S",
+      "name": "http_request_queue_id_seq",
+      "owner": "supabase_admin"
+    }
+  ],
+  "caller_triggers": [
+    {
+      "owner": "postgres",
+      "table": "leads",
+      "schema": "public",
+      "enabled": "O",
+      "trigger": "leads_notify_after_insert",
+      "function": "notify_new_lead()"
+    }
+  ],
+  "lexical_callers": [
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "owner": "postgres",
+      "schema": "automation",
+      "definer": false,
+      "signature": "automation.queue_approved_apollo_search(uuid,uuid,text)",
+      "dynamic_sql": false,
+      "source_hash": "8342e99ba7b735d62181d32b02f1ee5f"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "owner": "postgres",
+      "schema": "automation",
+      "definer": false,
+      "signature": "automation.trigger_conversion_health_monitor()",
+      "dynamic_sql": false,
+      "source_hash": "13fea2bf298d067ad908f8a3e37e3025"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "owner": "postgres",
+      "schema": "automation",
+      "definer": false,
+      "signature": "automation.trigger_daily_sales_report()",
+      "dynamic_sql": false,
+      "source_hash": "79ecbf2ad295ad370f57e8a4e4efd4a4"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "owner": "postgres",
+      "schema": "automation",
+      "definer": false,
+      "signature": "automation.trigger_draft_sequence_followups()",
+      "dynamic_sql": false,
+      "source_hash": "3fb14d3132cefdd74b840e88b914e982"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "owner": "postgres",
+      "schema": "automation",
+      "definer": false,
+      "signature": "automation.trigger_gmail_reply_ingestion()",
+      "dynamic_sql": false,
+      "source_hash": "f8cf83bed082911b29e3891475eb2adb"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "owner": "postgres",
+      "schema": "automation",
+      "definer": false,
+      "signature": "automation.trigger_marketing_performance_sync()",
+      "dynamic_sql": false,
+      "source_hash": "d668e38043adaeb17904804d4f0631cb"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "owner": "postgres",
+      "schema": "automation",
+      "definer": false,
+      "signature": "automation.trigger_organic_opportunity_collection()",
+      "dynamic_sql": false,
+      "source_hash": "b3b2eec75d5e9f8dff0d7a3cb3555d08"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "owner": "postgres",
+      "schema": "automation",
+      "definer": false,
+      "signature": "automation.trigger_phase3_apollo_discovery()",
+      "dynamic_sql": false,
+      "source_hash": "91ad1c27d71f2f9ea80be9a69c48cc57"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "owner": "postgres",
+      "schema": "automation",
+      "definer": false,
+      "signature": "automation.trigger_phase3_apollo_enrichment()",
+      "dynamic_sql": false,
+      "source_hash": "d11d10ddaada92d5358a2597aab47f23"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "owner": "postgres",
+      "schema": "automation",
+      "definer": false,
+      "signature": "automation.trigger_phase3_draft_pipeline()",
+      "dynamic_sql": false,
+      "source_hash": "c11c0bc61128394e605c4c0dd20b0d7b"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "owner": "postgres",
+      "schema": "automation",
+      "definer": false,
+      "signature": "automation.trigger_phase3_signal_collector()",
+      "dynamic_sql": false,
+      "source_hash": "7f910f9d60566914959bd5eba0ac6e36"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "owner": "postgres",
+      "schema": "automation",
+      "definer": false,
+      "signature": "automation.trigger_send_approved_outreach()",
+      "dynamic_sql": false,
+      "source_hash": "081a042db8d5fb4cfa0e13a97be73eb2"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "owner": "postgres",
+      "schema": "automation",
+      "definer": false,
+      "signature": "automation.trigger_website_advertising_safety()",
+      "dynamic_sql": false,
+      "source_hash": "59a97c988f1b2a2321c8f5ffdb53db0e"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "owner": "postgres",
+      "schema": "public",
+      "definer": true,
+      "signature": "dispatch_lead_email(uuid,integer)",
+      "dynamic_sql": false,
+      "source_hash": "09ac51977cdf88783f16f71806e9a4bf"
+    },
+    {
+      "acl": "{=X/supabase_admin,supabase_admin=X*/supabase_admin,dashboard_user=X/supabase_admin}",
+      "owner": "supabase_admin",
+      "schema": "extensions",
+      "definer": false,
+      "signature": "grant_pg_net_access()",
+      "dynamic_sql": true,
+      "source_hash": "1bf9cb3da720a20b502dbaffcdf11d7b"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "owner": "postgres",
+      "schema": "public",
+      "definer": true,
+      "signature": "notify_new_lead()",
+      "dynamic_sql": false,
+      "source_hash": "c8587396f3e223b4f56cf9c639377507"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "owner": "postgres",
+      "schema": "private",
+      "definer": true,
+      "signature": "private.dispatch_avatar_cleanup()",
+      "dynamic_sql": false,
+      "source_hash": "da6b699ce90a472d8302fd2ac58748a7"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "owner": "postgres",
+      "schema": "public",
+      "definer": false,
+      "signature": "queue_manual_apollo_enrichment(uuid,timestamp with time zone,uuid,text)",
+      "dynamic_sql": false,
+      "source_hash": "0b18659e028d0027b04e3641ee3709e0"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "owner": "postgres",
+      "schema": "public",
+      "definer": false,
+      "signature": "queue_sales_provider_check()",
+      "dynamic_sql": false,
+      "source_hash": "549735758d4b00a85a4409ef8b723672"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "owner": "postgres",
+      "schema": "public",
+      "definer": true,
+      "signature": "retry_pending_lead_notifications()",
+      "dynamic_sql": false,
+      "source_hash": "e3154c09bc6a65c27f4bae5ecd1445df"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "owner": "postgres",
+      "schema": "public",
+      "definer": true,
+      "signature": "trigger_booking_reminders()",
+      "dynamic_sql": false,
+      "source_hash": "ae73ec3c01c96f694b62d99e6dce051c"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "owner": "postgres",
+      "schema": "public",
+      "definer": true,
+      "signature": "trigger_event_lifecycle_worker()",
+      "dynamic_sql": false,
+      "source_hash": "aad71da52a949af2add6aa3fb82c1221"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "owner": "postgres",
+      "schema": "public",
+      "definer": true,
+      "signature": "trigger_nurture_emails()",
+      "dynamic_sql": false,
+      "source_hash": "6ea3c51090ae4f9605dac1932098ab3a"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "owner": "postgres",
+      "schema": "public",
+      "definer": true,
+      "signature": "trigger_send_scheduled_event_email()",
+      "dynamic_sql": false,
+      "source_hash": "6927c252c6226e91fb58ec941d2426af"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "owner": "postgres",
+      "schema": "public",
+      "definer": true,
+      "signature": "website_advertising_safety_readiness()",
+      "dynamic_sql": false,
+      "source_hash": "d77129f1669de18ed5fe662ab359a255"
+    }
+  ],
+  "new_handoff_roles": 0,
+  "catalog_dependencies": [
+    {
+      "type": "i",
+      "dependent": "type net.http_request_queue",
+      "referenced": "table net.http_request_queue",
+      "dependent_class": "pg_type",
+      "referenced_class": "pg_class"
+    },
+    {
+      "type": "i",
+      "dependent": "type net._http_response",
+      "referenced": "table net._http_response",
+      "dependent_class": "pg_type",
+      "referenced_class": "pg_class"
+    },
+    {
+      "type": "a",
+      "dependent": "sequence net.http_request_queue_id_seq",
+      "referenced": "column id of table net.http_request_queue",
+      "dependent_class": "pg_class",
+      "referenced_class": "pg_class"
+    },
+    {
+      "type": "i",
+      "dependent": "toast table pg_toast.pg_toast_28103",
+      "referenced": "table net.http_request_queue",
+      "dependent_class": "pg_class",
+      "referenced_class": "pg_class"
+    },
+    {
+      "type": "i",
+      "dependent": "toast table pg_toast.pg_toast_28110",
+      "referenced": "table net._http_response",
+      "dependent_class": "pg_class",
+      "referenced_class": "pg_class"
+    },
+    {
+      "type": "a",
+      "dependent": "index net._http_response_created_idx",
+      "referenced": "column created of table net._http_response",
+      "dependent_class": "pg_class",
+      "referenced_class": "pg_class"
+    },
+    {
+      "type": "n",
+      "dependent": "default value for column id of table net.http_request_queue",
+      "referenced": "sequence net.http_request_queue_id_seq",
+      "dependent_class": "pg_attrdef",
+      "referenced_class": "pg_class"
+    },
+    {
+      "type": "a",
+      "dependent": "default value for column id of table net.http_request_queue",
+      "referenced": "column id of table net.http_request_queue",
+      "dependent_class": "pg_attrdef",
+      "referenced_class": "pg_class"
+    },
+    {
+      "type": "a",
+      "dependent": "default value for column created of table net._http_response",
+      "referenced": "column created of table net._http_response",
+      "dependent_class": "pg_attrdef",
+      "referenced_class": "pg_class"
+    }
+  ],
+  "worker_role_settings": {
+    "database": "postgres",
+    "username": "postgres"
+  }
+}

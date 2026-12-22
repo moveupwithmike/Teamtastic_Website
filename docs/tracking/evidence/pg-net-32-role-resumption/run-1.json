@@ -1,0 +1,256 @@
+{
+  "status": "FAIL",
+  "scope": "isolated inert pg_net ACL model; NOT extension/runtime/hosted compatibility",
+  "source_hashes": {
+    "docs/tracking/evidence/pg-net-dependency-review/BASELINE.json": "cb8cde31a368295f066e96f3be5ba8789f64bccec1dfedeff9d2205b7729c8e9",
+    "docs/tracking/evidence/pg-net-dependency-review/PROPOSED_PERMISSION_TRANSITION.json": "cfa27cacac2f01361a73cc47948a23e3ca774bbc4cf8cff42ccfde89c2ed3172",
+    "vercel.json": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c"
+  },
+  "checks": [
+    {
+      "name": "32 captured role profiles and 22 membership flags represented",
+      "status": "PASS",
+      "roles": 32,
+      "memberships": 22
+    },
+    {
+      "name": "Injected failure after grants and PUBLIC revokes rolls back all changes",
+      "status": "PASS"
+    },
+    {
+      "name": "Fail-closed preflight: role roster drift",
+      "status": "PASS"
+    },
+    {
+      "name": "Fail-closed preflight: added overload drift",
+      "status": "PASS"
+    },
+    {
+      "name": "Fail-closed preflight: ACL drift",
+      "status": "PASS"
+    },
+    {
+      "name": "Fail-closed preflight: routine body drift",
+      "status": "PASS"
+    },
+    {
+      "name": "Fail-closed preflight: membership drift",
+      "status": "PASS"
+    },
+    {
+      "name": "Fail-closed preflight: role attribute drift",
+      "status": "PASS"
+    },
+    {
+      "name": "32 × 16 object compatibility; all effective rights and grant options unchanged",
+      "status": "PASS",
+      "object_role_pairs": 512,
+      "privilege_boolean_comparisons": 2112
+    },
+    {
+      "name": "All role attributes, 22 membership entries, 1024 MEMBER/USAGE/SET reachability triples, owners, inert bodies and RLS unchanged",
+      "status": "PASS"
+    }
+  ],
+  "role_mapping": [
+    {
+      "captured": "anon",
+      "local": "qa_net_anon"
+    },
+    {
+      "captured": "authenticated",
+      "local": "qa_net_authenticated"
+    },
+    {
+      "captured": "authenticator",
+      "local": "qa_net_authenticator"
+    },
+    {
+      "captured": "cli_login_postgres",
+      "local": "qa_net_cli_login_postgres"
+    },
+    {
+      "captured": "dashboard_user",
+      "local": "qa_net_dashboard_user"
+    },
+    {
+      "captured": "pg_checkpoint",
+      "local": "pg_checkpoint"
+    },
+    {
+      "captured": "pg_create_subscription",
+      "local": "pg_create_subscription"
+    },
+    {
+      "captured": "pg_database_owner",
+      "local": "pg_database_owner"
+    },
+    {
+      "captured": "pg_execute_server_program",
+      "local": "pg_execute_server_program"
+    },
+    {
+      "captured": "pg_maintain",
+      "local": "pg_maintain"
+    },
+    {
+      "captured": "pg_monitor",
+      "local": "pg_monitor"
+    },
+    {
+      "captured": "pg_read_all_data",
+      "local": "pg_read_all_data"
+    },
+    {
+      "captured": "pg_read_all_settings",
+      "local": "pg_read_all_settings"
+    },
+    {
+      "captured": "pg_read_all_stats",
+      "local": "pg_read_all_stats"
+    },
+    {
+      "captured": "pg_read_server_files",
+      "local": "pg_read_server_files"
+    },
+    {
+      "captured": "pg_signal_backend",
+      "local": "pg_signal_backend"
+    },
+    {
+      "captured": "pg_stat_scan_tables",
+      "local": "pg_stat_scan_tables"
+    },
+    {
+      "captured": "pg_use_reserved_connections",
+      "local": "pg_use_reserved_connections"
+    },
+    {
+      "captured": "pg_write_all_data",
+      "local": "pg_write_all_data"
+    },
+    {
+      "captured": "pg_write_server_files",
+      "local": "pg_write_server_files"
+    },
+    {
+      "captured": "pgbouncer",
+      "local": "qa_net_pgbouncer"
+    },
+    {
+      "captured": "postgres",
+      "local": "qa_net_postgres"
+    },
+    {
+      "captured": "service_role",
+      "local": "qa_net_service_role"
+    },
+    {
+      "captured": "supabase_admin",
+      "local": "qa_net_supabase_admin"
+    },
+    {
+      "captured": "supabase_auth_admin",
+      "local": "qa_net_supabase_auth_admin"
+    },
+    {
+      "captured": "supabase_etl_admin",
+      "local": "qa_net_supabase_etl_admin"
+    },
+    {
+      "captured": "supabase_functions_admin",
+      "local": "qa_net_supabase_functions_admin"
+    },
+    {
+      "captured": "supabase_privileged_role",
+      "local": "qa_net_supabase_privileged_role"
+    },
+    {
+      "captured": "supabase_read_only_user",
+      "local": "qa_net_supabase_read_only_user"
+    },
+    {
+      "captured": "supabase_realtime_admin",
+      "local": "qa_net_supabase_realtime_admin"
+    },
+    {
+      "captured": "supabase_replication_admin",
+      "local": "qa_net_supabase_replication_admin"
+    },
+    {
+      "captured": "supabase_storage_admin",
+      "local": "qa_net_supabase_storage_admin"
+    }
+  ],
+  "limitations": [
+    "Native predefined role grantors are local bootstrap postgres, not managed supabase_admin. Membership flags/effective reachability are checked; grantor provenance is not a hosted replay.",
+    "Only captured login/super/bypass/inherit attributes are modeled; other hosted role attributes were not in the frozen role projection.",
+    "No pg_net extension, platform hook, worker, job, trigger, HTTP operation or hosted source body executed.",
+    "No fresh hosted baseline/control check; saved metadata only. Managed-owner feasibility, lifecycle persistence, Stage C broker replay and hosted approval remain outstanding."
+  ],
+  "provider_calls": 0,
+  "hosted_calls": 0,
+  "lifecycle": {
+    "identity": {
+      "root": "/tmp/eddy-p2c-infra-1797939458442_7bbcfc",
+      "port": 25532,
+      "cluster_name": "eddy-p2c-infra-1797939458442_7bbcfc",
+      "token": "88c8232b-6875-4505-a82a-12dde32bb25f",
+      "container": "supabase_db_teamtastic-r1-qa-p5z9cjbi"
+    },
+    "steps": [
+      {
+        "stage": "owned_directory",
+        "status": "passed",
+        "started_utc": "2026-12-22T11:37:38.442Z",
+        "milliseconds": 107
+      },
+      {
+        "stage": "initdb_scram",
+        "status": "passed",
+        "started_utc": "2026-12-22T11:37:38.555Z",
+        "milliseconds": 5634
+      },
+      {
+        "stage": "private_configuration",
+        "status": "passed",
+        "started_utc": "2026-12-22T11:37:44.189Z",
+        "milliseconds": 435
+      },
+      {
+        "stage": "postgres_start",
+        "status": "passed",
+        "started_utc": "2026-12-22T11:37:44.624Z",
+        "milliseconds": 285
+      },
+      {
+        "stage": "private_readiness",
+        "status": "passed",
+        "started_utc": "2026-12-22T11:37:44.909Z",
+        "milliseconds": 266
+      },
+      {
+        "stage": "fixture_principals",
+        "status": "passed",
+        "started_utc": "2026-12-22T11:37:45.176Z",
+        "milliseconds": 788
+      }
+    ],
+    "cleanup": {
+      "graceful_shutdown": true,
+      "owned_postmaster_absent": true,
+      "owned_directory_and_sockets_absent": true
+    },
+    "credentials_saved": false,
+    "postgres": {
+      "name": "eddy-p2c-infra-1797939458442_7bbcfc",
+      "directory": "/tmp/eddy-p2c-infra-1797939458442_7bbcfc/data",
+      "version": "170006",
+      "encoding": "UTF8"
+    }
+  },
+  "failure_category": "unresolved test/harness failure",
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n20 !== 32\n\n    at file:///private/tmp/eddy-stop-before-send/devtools/pg-net-permission-review/verify-compatibility.mjs:99:9\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+  "cleanup": true,
+  "finished_at": "2026-12-22T11:38:02.939Z"
+}

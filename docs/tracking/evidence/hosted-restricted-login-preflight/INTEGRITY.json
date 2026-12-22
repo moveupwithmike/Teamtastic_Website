@@ -1,0 +1,75 @@
+{
+  "baseline": "a5eb88e",
+  "protected_sources": [
+    {
+      "path": "vercel.json",
+      "sha256": "d0503596a77987f2d5b0f0a2221f42ab2770f6a0126893ee05def78166f2484c",
+      "unchanged_from_a5eb88e": true
+    },
+    {
+      "path": "devtools/handoff-restricted-login/permissions.sql",
+      "sha256": "3f3ce5382232892def75754bd7258eea683afee46ef325dc199d55b81e7d403c",
+      "unchanged_from_a5eb88e": true
+    },
+    {
+      "path": "devtools/handoff-restricted-login/adapter.mjs",
+      "sha256": "f0b22c691af4a025b4cd71720b967294430ed7e0c11706d87a2da72efa7550b2",
+      "unchanged_from_a5eb88e": true
+    },
+    {
+      "path": "devtools/handoff-restricted-login/verify.mjs",
+      "sha256": "1394090c76433fcfee1090684ab427a3c7f2231e5755351af8024a478769038b",
+      "unchanged_from_a5eb88e": true
+    },
+    {
+      "path": "devtools/handoff-adapter-prototype/owned-driver.mjs",
+      "sha256": "1224a488218280f4c11474b9ff902b53e2441ba480f59cab39e27b3adf35154d",
+      "unchanged_from_a5eb88e": true
+    },
+    {
+      "path": "devtools/stop-before-send/review-artifact/prepare_marketing_email_handoff.sql",
+      "sha256": "30860ed13bec6814d121cefb2d1de1910f7b50aca8b7111592ab757dae79a923",
+      "unchanged_from_a5eb88e": true
+    },
+    {
+      "path": "supabase/functions/send-approved-outreach/index.ts",
+      "sha256": "c1938d42cf2684cd6105bcd1f7de7399aed2ef5c253751b90176828881eb7635",
+      "unchanged_from_a5eb88e": true
+    },
+    {
+      "path": "supabase/functions/send-approved-outreach/handler.ts",
+      "sha256": "ae7dfdc6e84074c83196d94ef51c50cb19a1d2f3ac66dce21fa16cfaf64115ac",
+      "unchanged_from_a5eb88e": true
+    },
+    {
+      "path": "supabase/functions/_shared/marketing-delivery.ts",
+      "sha256": "f1fbe7b01e7ae7b6f268fec718e35e156150bf624b8e7de341371167991c6dde",
+      "unchanged_from_a5eb88e": true
+    },
+    {
+      "path": "supabase/functions/_shared/email.ts",
+      "sha256": "47cf5e8c6a4aa1ac2a31dfca98ff9419fe838a2f8ade538116051951016f75ae",
+      "unchanged_from_a5eb88e": true
+    },
+    {
+      "path": "supabase/functions/_shared/runtime.ts",
+      "sha256": "2e20649bf3b1e0d33be9ed707ecbeb5a425e9c993144ec288030a2b64ca8939e",
+      "unchanged_from_a5eb88e": true
+    },
+    {
+      "path": "package.json",
+      "sha256": "a87e716e3d3ea6130ddc99086f37753da4f850426ed7cc24cd48ba6e101fadf6",
+      "unchanged_from_a5eb88e": true
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "51b9781981ccda17a60d7c334eb62cb5a60e4cd5b1ac59b51a20b317d58b7e79",
+      "unchanged_from_a5eb88e": true
+    }
+  ],
+  "old_evidence_unchanged": 16,
+  "new_files": "review/local verification/evidence only, outside automatic migrations",
+  "hosted_before_after": "stable metadata/controls; no named-record reads or writes claimed",
+  "runtime_changes": "none",
+  "push_merge_deployment": "none"
+}

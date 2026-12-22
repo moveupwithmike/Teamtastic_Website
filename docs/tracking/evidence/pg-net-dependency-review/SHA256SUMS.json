@@ -1,0 +1,18 @@
+{
+  "devtools/pg-net-permission-review/read-additional.sql": "24e1bcc933e07908789fef638b94e88f5d9d7c672fbbb2744e7f2f109fa2cdee",
+  "devtools/pg-net-permission-review/read-compatibility.sql": "4ad9520a9290dcbe4fcf349fd2a586903f64cd6962bffde76d591ff731a3c4d2",
+  "devtools/pg-net-permission-review/read-dependencies.sql": "0c4beb41c8695b9142ef4810803cb7f955d9dfbb64f9feb4fc317611f316f7ca",
+  "docs/tracking/EDDY_MODULE_ASSESSMENT.json": "0ad4bd74702825f53c71baf821f1e42323ff415987efc525ad5fd49e2a3ad540",
+  "docs/tracking/EDDY_MODULE_ASSESSMENT.md": "c2c659f49ded28f6681d2ef7486d0f8dd48c5135ed7a1c10ff6890cfffe4d03d",
+  "docs/tracking/evidence/pg-net-dependency-review/ADDITIONAL_METADATA.json": "3bafa9742567498b328fc18983023447763d87504c3d61c809ecd205dd708103",
+  "docs/tracking/evidence/pg-net-dependency-review/BASELINE.json": "cb8cde31a368295f066e96f3be5ba8789f64bccec1dfedeff9d2205b7729c8e9",
+  "docs/tracking/evidence/pg-net-dependency-review/CALLER_COMPATIBILITY.json": "859efdf20f9d8f3150ab879b69dfc3e06356570da7583bdf9503e3df4b8579d0",
+  "docs/tracking/evidence/pg-net-dependency-review/DEFAULTS_AND_AUTHORITY.json": "d87a5dd7a6ac310a404586971852bc2d25f215f8285d64cc61983b5c206051b3",
+  "docs/tracking/evidence/pg-net-dependency-review/FINAL_BASELINE.json": "fe727cf3e79eff8a2e6c2657240220b26ea5e02d1e80b7587520a282a6361c1e",
+  "docs/tracking/evidence/pg-net-dependency-review/FINAL_CONTROLS.json": "19c0c074d01f8790afb55f80f5584390f2beb44b44296f8223212e746be8492b",
+  "docs/tracking/evidence/pg-net-dependency-review/INTEGRITY.json": "eaa650ad04db7f5a64a71ad0ef8d02cd02f04cbfac8d312070ba385540d37f3a",
+  "docs/tracking/evidence/pg-net-dependency-review/PROPOSED_PERMISSION_TRANSITION.json": "cfa27cacac2f01361a73cc47948a23e3ca774bbc4cf8cff42ccfde89c2ed3172",
+  "docs/tracking/evidence/pg-net-dependency-review/RECONCILIATION.json": "a17b88d8e5539933b2107cab3a8f12af3dc94ef7a60d85b418dab3ff27be2b8c",
+  "docs/tracking/evidence/pg-net-dependency-review/REMEDIATION_PLAN.md": "0e63fc9856aca28eb1d0e9e8d1780aa95565f64aface02ca0b5617dfec4884ee",
+  "docs/tracking/evidence/pg-net-dependency-review/SUPPORT_QUESTION.md": "83e336778100002971c7f5d3f1cf3f55964e87b226096f59aa69f27142193c15"
+}

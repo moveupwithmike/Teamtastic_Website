@@ -1,0 +1,40 @@
+{
+  "stage": "pg-net-32-role-resume-3",
+  "command": [
+    "node",
+    "devtools/pg-net-permission-review/verify-compatibility.mjs",
+    "docs/tracking/evidence/pg-net-32-role-resumption/run-3.json"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 61.242,
+  "resources_before": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 31%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 14336.00M  used = 13170.94M  free = 1165.06M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   383Gi    25Gi    94%    3.6M  264M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "resources_after": {
+    "memory": {
+      "exit": 0,
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 31%\n"
+    },
+    "swap": {
+      "exit": 0,
+      "text": "vm.swapusage: total = 14336.00M  used = 13481.38M  free = 854.62M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "text": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   383Gi    25Gi    94%    3.6M  263M    1%   /System/Volumes/Data\n"
+    }
+  },
+  "max_child_rss_os_units": 73891840,
+  "sanitized_env": "allowlist only; no credentials/provider configuration; no inherited evidence capture flags except exact requested output path"
+}
