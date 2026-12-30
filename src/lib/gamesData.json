@@ -1497,7 +1497,7 @@
   },
   {
     "id": "where_in_the_world",
-    "slug": "zoom-in",
+    "slug": "where-in-the-world",
     "title": "Where in the World",
     "tagline": "Study a photo or street-level scene and identify the real-world location.",
     "category": "creative",

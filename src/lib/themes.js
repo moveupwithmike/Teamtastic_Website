@@ -318,7 +318,7 @@ export const THEMES = [
     name: "Holiday Team Building",
     eyebrow: "Winter · November–January",
     title: "Holiday Team Building Activities for Remote & Hybrid Teams",
-    metaTitle: "Holiday Team Building Activities for Remote Teams | Teamtastic",
+    metaTitle: "Live-Hosted Holiday Team Building Games | Teamtastic",
     metaDescription:
       "Inclusive holiday team building with live hosts: year-in-review awards, holiday trivia, music rounds, and survey games for remote and hybrid teams.",
     intro:
