@@ -12,11 +12,19 @@ The owner can refresh search data in Office → SEO & Organic Growth. The authen
 
 ## Operations
 
-Apply the two migrations for private drafts and the keyword quota. Deploy the Supabase function and configure its verification key before enabling the website feature. The existing Supabase runtime supplies named secret keys for the private quota operations. Google credentials stay in Supabase for this integration. Do not copy the Ads refresh token into the website.
+Check the migration ledger first. Keep the original draft and keyword quota migrations unchanged. Before releasing this revision of the website, apply the forward migration `20261230153509_eddy_search_writer_guards.sql` separately through the reviewed database release process. It narrows draft grants and adds the required write counter. The site refuses to call the writer if the database cannot return a verified reservation. Deploy the Supabase function and configure its verification key before enabling the website feature. The existing Supabase runtime supplies named secret keys for the private quota operations. Google credentials stay in Supabase for this integration. Do not copy the Ads refresh token into the website.
 
 Set `EDDY_KEYWORD_VERIFY_KEY` in Supabase to the base64 SPKI public key and store the matching base64 PKCS8 `EDDY_KEYWORD_SIGNING_KEY` as a sensitive production-only Vercel variable. Rotate these as a pair. Set `EDDY_KEYWORD_PLANNER_ENABLED=true` in production to enable the connector. Turn the flag off and redeploy to stop website requests. Removing the verification key disables function access immediately after the setting propagates.
 
 The website uses `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Set `EDDY_SEO_OWNER_EMAIL` to the designated Office owner and `EDDY_SEO_WEEKLY_DRAFTS=true` to enable private weekly drafting. Existing Office authentication, master switch and reporting controls still apply.
+
+## Writer limits and permissions
+
+The owner must also have Office access. Omitting `EDDY_SEO_OWNER_EMAIL` disables editorial actions and scheduled writing. The writer requires both the master switch and marketing reporting. It accepts up to three writing reservations per UTC day across manual and weekly work. Each scheduled slot has at most three attempts in total. A failed or interrupted run consumes an attempt. These are request limits, not a dollar budget. Each request allows up to 5,500 generated tokens. Pre-migration drafts start with one recorded attempt because historic retries cannot be reconstructed.
+
+The database serializes writing claims and brief decisions. After writing starts, review the copy instead of modifying its source brief. Approved and rejected revisions are locked. Neither the cron nor the review action writes public content.
+
+These invoker triggers operate only on the search tables and read the existing reporting switches. They require no database extension, network grants, new role, default-privilege changes or elevated function execution. Keep the separate pg_net permissions and handoff work independent.
 
 ## Google project approval
 
@@ -35,4 +43,4 @@ deno test --config=supabase/tests/deno.json --frozen supabase/tests/seo-keyword-
 npx vitest run src/lib/server/office/search-growth.test.js
 ```
 
-Run `supabase/tests/eddy_keyword_limit.sql` only in a clean, isolated database with the migration applied and reporting enabled. It rolls back its test reservations. Check that the live dashboard shows a recent import. Use the private daily attempt count to verify cache reuse without logging provider data.
+Run `supabase/tests/eddy_keyword_limit.sql` only in a clean, isolated database with the migration applied and reporting enabled. Run `supabase/tests/eddy_search_writer_guards.sql` in that same isolated environment. Both tests roll back their reservations. Check that the live dashboard shows a recent import. Use the private daily attempt count to verify cache reuse without logging provider data.

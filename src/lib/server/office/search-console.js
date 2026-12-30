@@ -53,7 +53,7 @@ export async function fetchSearchConsole({ env = process.env, fetchImpl = fetch,
     throw new Error("search_property_mismatch");
   }
   const tokenResponse = await fetchImpl("https://oauth2.googleapis.com/token", {
-    method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    method: "POST", redirect:"error", headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ client_id: clientId, client_secret: clientSecret, refresh_token: refreshToken, grant_type: "refresh_token" }),
     signal: AbortSignal.timeout(15000),
   });
@@ -63,7 +63,7 @@ export async function fetchSearchConsole({ env = process.env, fetchImpl = fetch,
     throw new Error("google_marketing_token_" + known);
   }
   const headers = { Authorization: "Bearer " + token.access_token, "Content-Type": "application/json" };
-  const sitesResponse = await fetchImpl(API + "/sites", { headers, signal: AbortSignal.timeout(15000) });
+  const sitesResponse = await fetchImpl(API + "/sites", { headers, redirect:"error", signal: AbortSignal.timeout(15000) });
   const sites = await sitesResponse.json();
   if (!sitesResponse.ok) throw new Error("search_console_sites_" + sitesResponse.status);
   const property = sites.siteEntry?.find((item) => item.siteUrl === site && item.permissionLevel !== "siteUnverifiedUser");
@@ -79,7 +79,7 @@ export async function fetchSearchConsole({ env = process.env, fetchImpl = fetch,
     const rows = [];
     for (let startRow = 0; startRow < 100000; startRow += PAGE_SIZE) {
       const response = await fetchImpl(API + "/sites/" + encodeURIComponent(site) + "/searchAnalytics/query", {
-        method: "POST", headers,
+        method: "POST", redirect:"error", headers,
         body: JSON.stringify({ ...window, dimensions, type: "web", dataState: "final", rowLimit: PAGE_SIZE, startRow }),
         signal: AbortSignal.timeout(20000),
       });
@@ -181,7 +181,9 @@ export async function syncSearchConsole(db, { env = process.env, fetchImpl = fet
     }
     return { ok: true, inspected: metrics.seo?.inspected ?? 0, pages: metrics.pages.length, queries: metrics.top_queries.length, suggestions: suggestions.length };
   } catch (error) {
-    const reason = error.message || "search_sync_failed";
+    const message = error instanceof Error ? error.message : "";
+    const reason = /^(?:google_marketing_credentials_missing|google_marketing_token_(?:invalid_client|invalid_grant|unauthorized_client|\d{3})|search_(?:property_(?:mismatch|access_missing)|console_(?:sites|query)_\d{3}|(?:snapshot|suggestions)_save_failed))$/.test(message)
+      ? message : "search_sync_failed";
     // Keep the last successful snapshot, including a success from earlier today.
     await db.from("agent_log").insert({ agent_name: "search-console", action: "sync", outcome: "failed", decision: { snapshot_date: snapshotDate }, error: reason });
     return { ok: false, reason };

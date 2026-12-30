@@ -11,6 +11,9 @@ import { Draft, Keywords, SiteHealth } from "./search-panels";
 
 export const maxDuration = 120;
 const messages = {
+  daily_limit:"Eddy has reached three writing attempts for today. Try again after midnight UTC.",
+  weekly_limit:"This week’s blog has used its three attempts. Review the source or choose a new brief.",
+  storage_unavailable:"The draft reservation could not be verified. Check the writer migration before retrying.",
   owner:"Only the designated SEO owner can request or decide on copy.",
   invalid_copy:"Check length and links. Use internal paths only and remove HTML or placeholders.",
   duplicate:"A brief for this page already exists. Review it below.",
@@ -38,10 +41,14 @@ export default async function SearchPage({ searchParams }) {
     db.from("search_content_suggestions").select("*").order("created_at", { ascending: false }).limit(100),
     db.rpc("get_search_page_outcomes", { p_days: 28 }),
     db.from("agent_log").select("error,created_at").eq("agent_name", "search-console").eq("outcome", "failed").order("created_at", { ascending: false }).limit(1).maybeSingle(),
-    owner ? db.from(draftTable).select("*").order("updated_at", {ascending:false}).limit(100) : {data:[],error:null},
+    owner ? db.from(draftTable).select("*,suggestion:search_content_suggestions(*)").order("updated_at", {ascending:false}).limit(100) : {data:[],error:null},
   ]);
   const draftMap = new Map((drafts.data || []).map(d => [d.suggestion_id,d]));
   const queue = [...(suggestions.data || [])];
+  // A fresh draft can belong to a brief outside the newest 100 suggestions.
+  for (const {suggestion} of drafts.data || []) {
+    if (suggestion && !queue.some(item=>item.id===suggestion.id)) queue.push(suggestion);
+  }
   const priority = item => {
     const draft = draftMap.get(item.id);
     if (draft) return ["review","failed","writing"].includes(draft.status) ? 0 : 4;
@@ -100,7 +107,7 @@ export default async function SearchPage({ searchParams }) {
       <Card title="Briefs & private drafts" id="briefs">
         <p className="mb-5 text-sm text-slate-400">Review the evidence saved when each brief was proposed. Approve a brief to prioritize it. Review finished copy separately before any website release.</p>
         {owner && process.env.EDDY_SEO_WEEKLY_DRAFTS === "true" && <form action={prepareWeeklyBlog} className="mb-5 space-y-3">
-          <p className="text-sm text-purple-200">Every Monday, Eddy drafts one private blog. Approved briefs come first, then search opportunities or product topics. Missed weeks retry during the same week. Only you can approve the copy.</p>
+          <p className="text-sm text-purple-200">Every Monday, Eddy drafts one private blog. Writing is limited to three attempts per UTC day across all briefs and three attempts per weekly slot. Approved briefs come first, then search opportunities or product topics. Missed weeks retry during the same week. Only you can approve the copy.</p>
           <button className={buttonClass}>Prepare this week’s blog</button>
         </form>}
         {!queue.length && <p className="text-slate-400">Suggestions appear after an import finds buying questions or relevant searches with at least 10 impressions.</p>}

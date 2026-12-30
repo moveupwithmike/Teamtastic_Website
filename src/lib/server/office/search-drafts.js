@@ -8,13 +8,13 @@ import { buildVoiceContext } from "./social-voice";
 export const draftTable = "search_blog_drafts";
 
 function ownerEmail(env) {
-  return (env.EDDY_SEO_OWNER_EMAIL || env.OFFICE_ALLOWED_EMAIL ||
-    env.OFFICE_ALLOWED_EMAILS || env.INTERNAL_NOTIFICATION_EMAIL || "").trim().toLowerCase();
+  // An Office allowlist grants login, never editorial ownership.
+  return (env.EDDY_SEO_OWNER_EMAIL || "").trim().toLowerCase();
 }
 
 export function searchOwner(user, env = process.env) {
   const owner = ownerEmail(env);
-  return Boolean(owner && !owner.includes(",") && user?.email?.trim().toLowerCase() === owner);
+  return Boolean(/^[^\s,@]+@[^\s,@]+$/.test(owner) && user?.email?.trim().toLowerCase() === owner);
 }
 
 export function writingInProgress(draft, now = Date.now()) {
@@ -90,9 +90,9 @@ export async function generateSearchDraft(db, id, actor, {credential, fetchImpl 
   const [suggestion, prior, config] = await Promise.all([
     db.from("search_content_suggestions").select("query,title,brief,kind,target_path,status,decided_by,evidence").eq("id",id).maybeSingle(),
     db.from(draftTable).select("status,revision,updated_at,scheduled_week").eq("suggestion_id",id).maybeSingle(),
-    db.from("system_config").select("master_enabled").eq("id",true).single(),
+    db.from("system_config").select("master_enabled,marketing_reporting_sync_enabled").eq("id",true).single(),
   ]);
-  if (config.error || !config.data?.master_enabled) return "paused";
+  if (config.error || !config.data?.master_enabled || !config.data.marketing_reporting_sync_enabled) return "paused";
   const brief = suggestion.data;
   if (suggestion.error || prior.error || !brief) return "brief_unavailable";
   const previous = prior.data;
@@ -106,8 +106,15 @@ export async function generateSearchDraft(db, id, actor, {credential, fetchImpl 
   const reserved = await (previous
     ? db.from(draftTable).update(claim).eq("suggestion_id",id).eq("revision",previous.revision).eq("status",previous.status)
     : db.from(draftTable).insert({...claim,suggestion_id:id,scheduled_week:week})
-  ).select("revision").maybeSingle();
-  if (reserved.error || !reserved.data) return "conflict";
+  ).select("revision,write_attempts").maybeSingle();
+  // A missing migration, failed quota write or lost claim must not spend credits.
+  if (reserved.error?.code === "PSE01") return "daily_limit";
+  if (reserved.error?.code === "PSE04") return "weekly_limit";
+  if (reserved.error?.code === "PSE03") return "paused";
+  if (["23505","PSE02"].includes(reserved.error?.code)) return "conflict";
+  if (reserved.error) return "storage_unavailable";
+  if (!reserved.data) return "conflict";
+  if (reserved.data.revision !== revision || !(reserved.data.write_attempts > 0)) return "storage_unavailable";
 
   const finish = values => db.from(draftTable).update({...values,updated_at:new Date().toISOString(),revision:randomUUID()})
     .eq("suggestion_id",id).eq("revision",revision).eq("status","writing").select("revision").maybeSingle();

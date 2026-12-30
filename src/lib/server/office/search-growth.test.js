@@ -18,7 +18,7 @@ const actor = "owner@example.com";
 const good = {title:"Team activities",description:"Plan a meeting",body:"One two three four five six seven. ".repeat(65)+"[Game Show](/game-show)"};
 const brief = {status:"approved",kind:"article",target_path:"/blog/test",query:"team games",decided_by:actor};
 const reply = () => json({content:[{type:"tool_use",name:"draft_copy",input:good}]});
-const env = {GOOGLE_MARKETING_CLIENT_ID:"id",GOOGLE_MARKETING_CLIENT_SECRET:"secret", GOOGLE_MARKETING_REFRESH_TOKEN:"token", GOOGLE_SEARCH_CONSOLE_SITE_URL:site};
+const env = {NODE_ENV:/** @type {const} */ ("test"),GOOGLE_MARKETING_CLIENT_ID:"id",GOOGLE_MARKETING_CLIENT_SECRET:"secret", GOOGLE_MARKETING_REFRESH_TOKEN:"token", GOOGLE_SEARCH_CONSOLE_SITE_URL:site};
 const ok = data => ({data,error:null});
 
 describe("Public website monitoring", () => {
@@ -77,6 +77,13 @@ describe("Public website monitoring", () => {
 });
 
 describe("Search opportunities",()=>{
+  it("keeps upstream exceptions out of the report and audit log",async()=>{
+    const db=createSupabaseAdminMock({tables:{system_config:ok({master_enabled:true,marketing_reporting_sync_enabled:true})}});
+    const fetchImpl=async()=>{throw Error("sensitive diagnostic");};
+    const result=await syncSearchConsole(db,{env,now,fetchImpl});
+    expect(result.reason).toBe("search_sync_failed");
+    expect(db.from.mock.results.at(-1).value.insert).toHaveBeenCalledWith(expect.objectContaining({error:"search_sync_failed"}));
+  });
   it("ranks small buying signals above high traffic, groups related queries and excludes brand variants",()=>{
     const rows = [
       {query:"quick virtual ice breakers",impressions:500,page:url,position:18,clicks:1},
@@ -116,9 +123,10 @@ describe("Search opportunities",()=>{
 describe("Private writing and approval",()=>{
   const makeDb = (previous=null, suggestion=brief) => createSupabaseAdminMock({tables:{
     system_config:ok({master_enabled:true,marketing_reporting_sync_enabled:true}),search_content_suggestions:ok(suggestion),social_voice_entries:ok([]),
-    search_blog_drafts:({calls})=>ok(calls[0].method==="select" ? previous : {revision:"saved"}),
+    search_blog_drafts:({calls})=>ok(calls[0].method==="select" ? previous : {revision:calls[0].args[0].revision,write_attempts:1}),
   }});
   it("fails closed on ambiguous ownership",()=>{
+    expect(searchOwner({email:actor},{NODE_ENV:"test", OFFICE_ALLOWED_EMAIL:actor})).toBe(false);
     expect(searchOwner({email:actor},{NODE_ENV:"test", OFFICE_ALLOWED_EMAILS:actor+",other@example.com"})).toBe(false);
     expect(searchOwner({email:actor},{NODE_ENV:"test", EDDY_SEO_OWNER_EMAIL:actor})).toBe(true);
   });
@@ -166,6 +174,27 @@ describe("Private writing and approval",()=>{
       expect(await generateSearchDraft(copy,"id",actor,{...options,week:status==="rejected"?options.week:null})).toBe("brief_unavailable");
     }
     expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+  it.each([["PSE01","daily_limit"],["PSE04","weekly_limit"],["PSE03","paused"],["42703","storage_unavailable"],["23505","conflict"]])("refuses spending when the claim returns %s",async(code,reason)=>{
+    const db=makeDb();
+    const claim=db.from("search_blog_drafts");
+    claim.maybeSingle=vi.fn(async()=>({data:null,error:{code}}));
+    const chain=["search_content_suggestions","search_blog_drafts","system_config"].map(table=>db.from(table));
+    for (const result of chain) db.from.mockReturnValueOnce(result);
+    db.from.mockReturnValueOnce(claim);
+    const fetchImpl=vi.fn();
+    expect(await generateSearchDraft(db,"id",actor,{credential:"test",fetchImpl})).toBe(reason);
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+  it("disables manual spending when reporting is paused",async()=>{
+    const db=makeDb();
+    const config=db.from("system_config");
+    config.single=vi.fn(async()=>ok({master_enabled:true,marketing_reporting_sync_enabled:false}));
+    const suggestion=db.from("search_content_suggestions"),prior=db.from("search_blog_drafts");
+    db.from.mockReturnValueOnce(suggestion).mockReturnValueOnce(prior).mockReturnValueOnce(config);
+    const fetchImpl=vi.fn();
+    expect(await generateSearchDraft(db,"id",actor,{credential:"test",fetchImpl})).toBe("paused");
+    expect(fetchImpl).not.toHaveBeenCalled();
   });
   it("blocks duplicate writing, missing approval and non-owner requests",async()=>{
     const fetchImpl=vi.fn();

@@ -53,6 +53,20 @@ describe("SEO & Organic Growth",()=>{
     expect(html).toContain("no verified search volume");
     expect(html).not.toContain("Estimated monthly searches");
   });
+  it("keeps a current draft reviewable after its brief ages out of the suggestions window",async()=>{
+    const db=screen(owner);
+    const normal=db.from.getMockImplementation();
+    db.from.mockImplementation(table=>{
+      if(table!=="search_blog_drafts") return normal(table);
+      return createSupabaseAdminMock({tables:{search_blog_drafts:{error:null,data:[{
+        suggestion_id:"old",revision:"current",status:"review",body:"Older topic draft",title:"Older",description:"Description",
+        suggestion:{id:"old",target_path:"/blog/older",kind:"article",title:"Older",brief:"Brief",status:"approved",evidence:{source:"owner_topic"}},
+      }]}}}).from(table);
+    });
+    const html=renderToStaticMarkup(await SearchPage({searchParams:{}}));
+    expect(html).toContain("Older topic draft");
+    expect(html).toContain("#work-old");
+  });
   it("does not load drafts or offer decisions to other Office users",async()=>{
     const db=screen("staff@example.com");
     const html=renderToStaticMarkup(await SearchPage({searchParams:{}}));
