@@ -1,6 +1,8 @@
 // @vitest-environment node
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createSupabaseAdminMock } from "@/test/supabase-admin-mock";
+vi.mock("server-only", () => ({}));
+afterEach(() => vi.unstubAllEnvs());
 const user = { id: "owner", email: "owner@example.com" };
 const requireOfficeUser = vi.fn();
 const getSupabaseAdmin = vi.fn();
@@ -23,6 +25,7 @@ const form = () => {
 };
 beforeEach(() => {
   vi.clearAllMocks();
+  vi.stubEnv("EDDY_SEO_OWNER_EMAIL",user.email);
   requireOfficeUser.mockResolvedValue(user);
 });
 

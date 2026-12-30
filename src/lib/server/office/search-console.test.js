@@ -1,5 +1,8 @@
+// @vitest-environment node
 import { describe, expect, it, vi } from "vitest";
 import { fetchSearchConsole, searchSuggestions, searchWindow, searchPagePath, searchSnapshotIsStale } from "./search-console";
+
+vi.mock("server-only", () => ({}));
 
 const env = {
   NODE_ENV: /** @type {const} */ ("test"),
