@@ -94,3 +94,9 @@ entrypoint = "./functions/check-sales-readiness/index.ts"
 enabled = true
 verify_jwt = false
 entrypoint = "./functions/enrich-approved-apollo-contact/index.ts"
+
+[functions.seo-keyword-ideas]
+enabled = true
+# This function requires a short-lived Ed25519 signature from Eddy's production server.
+verify_jwt = false
+entrypoint = "./functions/seo-keyword-ideas/index.ts"

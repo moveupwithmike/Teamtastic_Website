@@ -6,10 +6,12 @@ import { requireOfficeUser } from "@/lib/server/office-auth";
 import { getSupabaseAdmin } from "@/lib/server/supabase-admin";
 import { syncSearchConsole } from "@/lib/server/office/search-console";
 import { searchKnownPaths } from "@/lib/server/office/search-pages";
+import { searchOwner } from "@/lib/server/office/search-drafts";
 import { audit, clean } from "@/lib/server/office/shared";
 
 export async function refreshSearchReport() {
   const user = await requireOfficeUser();
+  if (!searchOwner(user)) redirect("/office/search?error=owner");
   const result = await syncSearchConsole(getSupabaseAdmin(), { knownPaths: searchKnownPaths });
   await audit("refresh_search_report", user, result, null, result.ok ? "completed" : "failed", result.reason);
   revalidatePath("/office/search");
@@ -18,6 +20,7 @@ export async function refreshSearchReport() {
 
 export async function reviewSearchSuggestion(form) {
   const user = await requireOfficeUser();
+  if (!searchOwner(user)) redirect("/office/search?error=owner");
   const id = clean(form.get("id"), 36);
   const status = clean(form.get("decision"), 20);
   const title = clean(form.get("title"), 250);

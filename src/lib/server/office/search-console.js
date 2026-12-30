@@ -1,5 +1,8 @@
 import { createHash } from "node:crypto";
 
+import { monitorSearch } from "./search-monitor";
+import { rankKeywords, discoverKeywords } from "./search-keywords";
+
 const API = "https://www.googleapis.com/webmasters/v3";
 const SITE_HOSTS = new Set(["teamtastic.events", "www.teamtastic.events"]);
 const PAGE_SIZE = 25000;
@@ -40,7 +43,7 @@ function combineCanonicalRows(rows) {
   return [...combined.values()];
 }
 
-export async function fetchSearchConsole({ env = process.env, fetchImpl = fetch, now = new Date() } = {}) {
+export async function fetchSearchConsole({ env = process.env, fetchImpl = fetch, now = new Date(), monitor = false, previous = [], started = Date.now() } = {}) {
   const site = env.GOOGLE_SEARCH_CONSOLE_SITE_URL?.trim();
   const clientId = env.GOOGLE_MARKETING_CLIENT_ID?.trim();
   const clientSecret = env.GOOGLE_MARKETING_CLIENT_SECRET?.trim();
@@ -50,7 +53,7 @@ export async function fetchSearchConsole({ env = process.env, fetchImpl = fetch,
     throw new Error("search_property_mismatch");
   }
   const tokenResponse = await fetchImpl("https://oauth2.googleapis.com/token", {
-    method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    method: "POST", redirect:"error", headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ client_id: clientId, client_secret: clientSecret, refresh_token: refreshToken, grant_type: "refresh_token" }),
     signal: AbortSignal.timeout(15000),
   });
@@ -60,17 +63,23 @@ export async function fetchSearchConsole({ env = process.env, fetchImpl = fetch,
     throw new Error("google_marketing_token_" + known);
   }
   const headers = { Authorization: "Bearer " + token.access_token, "Content-Type": "application/json" };
-  const sitesResponse = await fetchImpl(API + "/sites", { headers, signal: AbortSignal.timeout(15000) });
+  const sitesResponse = await fetchImpl(API + "/sites", { headers, redirect:"error", signal: AbortSignal.timeout(15000) });
   const sites = await sitesResponse.json();
   if (!sitesResponse.ok) throw new Error("search_console_sites_" + sitesResponse.status);
   const property = sites.siteEntry?.find((item) => item.siteUrl === site && item.permissionLevel !== "siteUnverifiedUser");
   if (!property) throw new Error("search_property_access_missing");
   const window = searchWindow(now);
+  // Keep authenticated provider requests separate from anonymous HTML reads.
+  const checks = monitor ? Promise.all([
+    monitorSearch({site, headers, fetchImpl, now, previous, budget: Math.max(1, 80000 - (Date.now() - started))})
+      .catch(() => null),
+    discoverKeywords(env, fetchImpl),
+  ]) : null;
   async function query(dimensions) {
     const rows = [];
     for (let startRow = 0; startRow < 100000; startRow += PAGE_SIZE) {
       const response = await fetchImpl(API + "/sites/" + encodeURIComponent(site) + "/searchAnalytics/query", {
-        method: "POST", headers,
+        method: "POST", redirect:"error", headers,
         body: JSON.stringify({ ...window, dimensions, type: "web", dataState: "final", rowLimit: PAGE_SIZE, startRow }),
         signal: AbortSignal.timeout(20000),
       });
@@ -87,7 +96,9 @@ export async function fetchSearchConsole({ env = process.env, fetchImpl = fetch,
     query: row.keys[0], page: searchPagePath(row.keys[1]), clicks: row.clicks,
     impressions: row.impressions, ctr: row.ctr, position: row.position,
   })).filter((row) => row.page);
+  const [seo, planner] = checks ? await checks : [null, null];
   return {
+    ...(monitor ? {seo, planner} : {}),
     property: site, permission: property.permissionLevel, ...window, lookback_days: 28,
     top_queries: combineCanonicalRows(topQueries),
     pages: combineCanonicalRows(pages.rows.map((row) => ({
@@ -110,14 +121,16 @@ function words(value) {
 
 export function searchSuggestions(metrics, knownPaths = []) {
   const paths = new Set(knownPaths);
-  const ranked = [...(metrics.top_queries || [])]
-    .filter((row) => row.impressions >= 10 && !/\bteamtastic\b/i.test(row.query) && row.query.length <= 250 && searchPagePath(row.page)
-      && /team|work|office|corporate|holiday|trivia|game|party|icebreaker|remote|virtual|family|birthday|reunion/i.test(row.query))
-    .sort((a, b) => b.impressions - a.impressions);
+  const ranked = rankKeywords(metrics.top_queries || []).filter(row => searchPagePath(row.page) &&
+    (row.page === "/" || !paths.size || paths.has(row.page)) && !["/privacy","/terms","/cancellation-policy"].includes(row.page));
   const suggestions = new Map();
   for (const row of ranked) {
     const queryWords = words(row.query);
-    const matchingPath = knownPaths.find((path) => queryWords.length > 0 &&
+    const preferred = /ice\s*breaker/i.test(row.query) ? "/blog/virtual-icebreaker-games"
+      : row.page.startsWith("/blog/") ? row.page
+      : /game show/i.test(row.query) && row.intent === "Buying" ? "/game-show"
+      : row.page === "/pricing" ? "/pricing" : null;
+    const matchingPath = paths.has(preferred) ? preferred : knownPaths.find((path) => queryWords.length > 0 &&
       queryWords.filter((word) => words(path.replaceAll("-", " ")).includes(word)).length / queryWords.length >= 0.75);
     const kind = row.position > 15 && !matchingPath ? "article" : "update";
     const slug = row.query.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 100).replace(/-$/,"");
@@ -140,7 +153,7 @@ export function searchSuggestions(metrics, knownPaths = []) {
       fingerprint: createHash("sha256").update("search-console-v1:" + key).digest("hex"),
       kind, title, target_path: targetPath, query: row.query, brief,
       evidence: { source: "google_search_console", property: metrics.property, start_date: metrics.startDate, end_date: metrics.endDate,
-        query: row.query, ranking_page: row.page, clicks: row.clicks, impressions: row.impressions, ctr: row.ctr, position: row.position },
+        intent: row.intent, query: row.query, ranking_page: row.page, clicks: row.clicks, impressions: row.impressions, ctr: row.ctr, position: row.position },
     });
     if (suggestions.size >= 12) break;
   }
@@ -153,7 +166,10 @@ export async function syncSearchConsole(db, { env = process.env, fetchImpl = fet
   if (!config.master_enabled || !config.marketing_reporting_sync_enabled) return { ok: true, skipped: true };
   const snapshotDate = now.toISOString().slice(0, 10);
   try {
-    const metrics = await fetchSearchConsole({ env, fetchImpl, now });
+    const started = Date.now();
+    const { data: last } = await db.from("marketing_performance_snapshots").select("metrics->seo")
+      .eq("platform", "google_search_console").is("error", null).order("fetched_at", {ascending:false}).limit(1).maybeSingle();
+    const metrics = await fetchSearchConsole({ env, fetchImpl, now, started, monitor:true, previous:last?.seo?.rows || [] });
     const { error } = await db.from("marketing_performance_snapshots").upsert({
       platform: "google_search_console", snapshot_date: snapshotDate, metrics, fetched_at: now.toISOString(), error: null,
     }, { onConflict: "platform,snapshot_date" });
@@ -163,9 +179,11 @@ export async function syncSearchConsole(db, { env = process.env, fetchImpl = fet
       const { error: suggestionError } = await db.from("search_content_suggestions").upsert(suggestions, { onConflict: "fingerprint", ignoreDuplicates: true });
       if (suggestionError) throw new Error("search_suggestions_save_failed");
     }
-    return { ok: true, pages: metrics.pages.length, queries: metrics.top_queries.length, suggestions: suggestions.length };
+    return { ok: true, inspected: metrics.seo?.inspected ?? 0, pages: metrics.pages.length, queries: metrics.top_queries.length, suggestions: suggestions.length };
   } catch (error) {
-    const reason = error.message || "search_sync_failed";
+    const message = error instanceof Error ? error.message : "";
+    const reason = /^(?:google_marketing_credentials_missing|google_marketing_token_(?:invalid_client|invalid_grant|unauthorized_client|\d{3})|search_(?:property_(?:mismatch|access_missing)|console_(?:sites|query)_\d{3}|(?:snapshot|suggestions)_save_failed))$/.test(message)
+      ? message : "search_sync_failed";
     // Keep the last successful snapshot, including a success from earlier today.
     await db.from("agent_log").insert({ agent_name: "search-console", action: "sync", outcome: "failed", decision: { snapshot_date: snapshotDate }, error: reason });
     return { ok: false, reason };
