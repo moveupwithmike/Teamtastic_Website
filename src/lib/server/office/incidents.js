@@ -23,14 +23,18 @@ export async function updateProductionIncident(formData) {
   const status = clean(formData.get("status"), 30);
   const note = clean(formData.get("note"), 4000);
   const owner = clean(formData.get("owner"), 120) || "michael";
-  if (!["acknowledged", "monitoring", "resolved"].includes(status) || !note) redirect("/office/incidents?error=update_incomplete");
-  const { data: incident } = await db.from("production_incidents").select("id,status,prospect_id").eq("id", id).single();
-  if (!incident) redirect("/office/incidents?error=incident_missing");
-  const update = { status, owner, updated_at: new Date().toISOString(), acknowledged_at: status === "acknowledged" ? new Date().toISOString() : undefined, resolved_at: status === "resolved" ? new Date().toISOString() : undefined, resolution: status === "resolved" ? note : undefined };
-  const { error } = await db.from("production_incidents").update(update).eq("id", id);
-  if (!error) await db.from("production_incident_updates").insert({ incident_id: id, update_type: status === "resolved" ? "resolved" : status === "monitoring" ? "monitoring" : incident.status === "open" ? "acknowledged" : "recovery_attempt", note, actor: user.email });
-  await audit("update_production_incident", user, { incident_id: id, status, owner, note }, incident.prospect_id, error ? "failed" : "completed", error?.message);
+  const expected = clean(formData.get("expected_updated_at"), 60);
+  if (!id || !expected || !["acknowledged", "monitoring", "resolved"].includes(status) || !note) {
+    redirect("/office/incidents?error=update_incomplete");
+  }
+  const { data, error } = await db.rpc("eddy_record_incident_review", {
+    p_id: id, p_expected: expected, p_status: status, p_owner: owner, p_note: note, p_actor: user.email,
+  });
+  const failed = !!error || !data?.updated;
+  await audit("update_production_incident", user, { incident_id: id, status, owner },
+    data?.prospect_id ?? null, failed ? "failed" : "completed", failed ? "Incident review failed" : null);
+  revalidatePath("/office");
   revalidatePath("/office/incidents");
   revalidatePath("/office/launch");
-  redirect(error ? "/office/incidents?error=update_failed" : "/office/incidents?success=updated");
+  redirect(failed ? "/office/incidents?error=update_failed" : "/office/incidents?success=updated");
 }

@@ -80,9 +80,22 @@ describe("approveAndSendProposal", () => {
     expect(updates).toContainEqual({ status: "draft", last_error: "daily_cap" });
   });
 
+  it("rejects an archived or stale call without submitting an outcome", async () => {
+    const db = createSupabaseAdminMock({ tables: { eddy_pending_call_outcomes: () => ({ data: null, error: null }) } });
+    getSupabaseAdmin.mockReturnValue(db);
+    const { recordCallOutcome } = await import("./proposals");
+    await expect(recordCallOutcome(formData({ booking_id: "old", outcome: "qualified" })))
+      .rejects.toThrow("REDIRECT:/office?error=call_outcome_failed");
+    expect(db.rpc).not.toHaveBeenCalled();
+    expect(sendViaResend).not.toHaveBeenCalled();
+  });
+
   it("records a successful post-call outcome", async () => {
     const db = createSupabaseAdminMock({
-      tables: { agent_log: () => ({ data: null, error: null }) },
+      tables: {
+        agent_log: () => ({ data: null, error: null }),
+        eddy_pending_call_outcomes: () => ({ data: { id: "book_1" }, error: null }),
+      },
       rpc: { apply_post_call_outcome: () => ({ data: { updated: true }, error: null }) },
     });
     getSupabaseAdmin.mockReturnValue(db);

@@ -29,7 +29,7 @@ export default async function OfficeDashboard({ searchParams }) {
     Promise.resolve(db.from("eddy_sales_deals").select("id,prospect_id,title,stage,expected_value,currency,next_action,next_action_due_at,created_at").eq("outcome", "open").lt("next_action_due_at", now).order("next_action_due_at").limit(30)).catch(() => ({ data: null, error: true })),
     Promise.resolve(db.from("eddy_sales_bookings").select("id,prospect_id,name,email,company,starts_at,ends_at,zoom_join_url,status,created_at").eq("status", "confirmed").gte("starts_at", todayStart).lt("starts_at", todayEnd).order("starts_at")).catch(() => ({ data: null, error: true })),
     Promise.resolve(db.from("agent_log").select("id,agent_name,action,outcome,error,decision,created_at,prospect_id").in("outcome", ["failed", "blocked", "escalated"]).gte("created_at", sevenDaysAgo).order("created_at", { ascending: false }).limit(30)).catch(() => ({ data: null, error: true })),
-    Promise.resolve(db.from("eddy_sales_bookings").select("id,prospect_id,name,email,company,starts_at,ends_at,status,created_at").eq("status", "confirmed").lte("ends_at", now).order("ends_at", { ascending: false }).limit(20)).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("eddy_pending_call_outcomes").select("id,prospect_id,name,email,company,starts_at,ends_at,status,created_at").eq("status", "confirmed").lte("ends_at", now).order("ends_at", { ascending: false }).limit(20)).catch(() => ({ data: null, error: true })),
     Promise.resolve(db.from("eddy_sales_outreach_drafts").select("id,prospect_id,subject,body_text,status,personalization_evidence,sequence_step,created_at").in("status", ["draft", "review"]).order("created_at").limit(50)).catch(() => ({ data: null, error: true })),
     Promise.resolve(db.from("eddy_sales_deals").select("id,prospect_id,title,stage,expected_value,currency,package_name,budget_amount,created_at").eq("outcome", "open").in("stage", ["proposal_needed", "call_completed"]).order("updated_at", { ascending: false }).limit(30)).catch(() => ({ data: null, error: true })),
     Promise.resolve(db.from("eddy_sales_proposals").select("id,deal_id,prospect_id,recipient_email,package_name,price,currency,expires_on,subject,body_text,status,last_error,created_at").in("status", ["draft", "approved", "failed", "send_failed", "reconcile_required"]).order("created_at", { ascending: false }).limit(30)).catch(() => ({ data: null, error: true })),
@@ -157,12 +157,12 @@ export default async function OfficeDashboard({ searchParams }) {
       </div>
 
       <Card title="Post-call outcomes" count={postCalls.length} tone="gold">
-        {!postCalls.length ? <Empty>No completed calls are waiting for an outcome.</Empty> : <div className="grid gap-4 lg:grid-cols-2">{postCalls.map((booking) => <form action={recordCallOutcome} key={booking.id} className="rounded-xl bg-white/[0.03] p-4">
+        {!postCalls.length ? <Empty>No past calls are awaiting review.</Empty> : <div className="grid gap-4 lg:grid-cols-2">{postCalls.map((booking) => <form action={recordCallOutcome} key={booking.id} className="rounded-xl bg-white/[0.03] p-4">
           <input type="hidden" name="booking_id" value={booking.id} />
           <ProspectLink id={booking.prospect_id} name={booking.name} email={booking.email} />
           <p className="mb-3 text-xs text-slate-500">Ended {formatDate(booking.ends_at)}</p>
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="text-sm">Outcome<select name="outcome" required className={inputClass}><option value="qualified">Qualified</option><option value="follow_up">Follow up</option><option value="unqualified">Not qualified</option><option value="no_show">No-show</option></select></label>
+            <label className="text-sm">Outcome<select name="outcome" required className={inputClass}><option value="">Choose an outcome</option><option value="qualified">Qualified</option><option value="follow_up">Follow up</option><option value="unqualified">Not qualified</option><option value="no_show">No-show</option></select></label>
             <label className="text-sm">Package<input name="package_name" className={inputClass} placeholder="Game Show Experience" /></label>
             <label className="text-sm">Budget / value<input name="budget" type="number" min="0" step="0.01" className={inputClass} /></label>
             <label className="text-sm">Next step<input name="next_step" className={inputClass} placeholder="Send proposal Friday" /></label>

@@ -31,6 +31,7 @@ it('carries one inquiry through appointment, approved proposal, simulated checko
  const table=(read,onInsert,onUpdate)=>({calls})=>{const insert=calls.find(c=>c.method==='insert'),update=calls.find(c=>c.method==='update');return insert?onInsert?.(insert.args[0])||{data:{id:'qa'},error:null}:update?onUpdate?.(update.args[0])||{data:{id:'qa'},error:null}:{data:read(),error:null};};
  mocks.db=createSupabaseAdminMock({tables:{
   leads:table(()=>lead,row=>{lead={...row,id:ids.lead,prospect_id:ids.prospect};return {data:null,error:null};}),
+  eddy_pending_call_outcomes:table(()=>booking?.status==='confirmed'?{id:booking.id}:null),
   bookings:table(()=>booking,null,patch=>{booking={...booking,...patch};return {data:booking,error:null};}),
   booking_types:{data:{name:'QA sales appointment',zoom_enabled:true,duration_minutes:15},error:null},booking_settings:{data:{owner_timezone:'America/New_York',google_calendar_id:'qa-calendar'},error:null},
   deals:{data:deal,error:null},event_capacity_holds:{data:{id:'qa-hold'},error:null},

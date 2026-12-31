@@ -156,37 +156,32 @@ describe("remaining Office action success paths", () => {
     ]));
   });
 
-  it("resolves a production incident and records its resolution update", async () => {
-    const writes = [];
-    getSupabaseAdmin.mockReturnValue(createSupabaseAdminMock({ tables: {
-      production_incidents: ({ calls }) => {
-        const write = calls.find((call) => call.method === "update");
-        if (write) writes.push({ table: "incident", value: write.args[0] });
-        return calls.some((call) => call.method === "select") ? { data: { id: "incident_1", status: "open", prospect_id: "prospect_1" }, error: null } : { data: null, error: null };
-      },
-      production_incident_updates: ({ calls }) => { writes.push({ table: "updates", value: calls.find((call) => call.method === "insert")?.args[0] }); return { data: null, error: null }; },
-    } }));
+  it("saves an incident and its note together and rejects a stale review", async () => {
+    const db = createSupabaseAdminMock({ rpc: {
+      eddy_record_incident_review: () => ({ data: { updated: true, prospect_id: null }, error: null }),
+    } });
+    getSupabaseAdmin.mockReturnValue(db);
     const { updateProductionIncident } = await import("./incidents");
-    await expectRedirect(updateProductionIncident(form({ incident_id: "incident_1", status: "resolved", note: "Queue recovered", owner: "michael" })), "/office/incidents?success=updated");
-    expect(writes).toEqual(expect.arrayContaining([
-      expect.objectContaining({ table: "incident", value: expect.objectContaining({ status: "resolved", resolution: "Queue recovered" }) }),
-      expect.objectContaining({ table: "updates", value: expect.objectContaining({ update_type: "resolved", actor: "owner@example.com" }) }),
-    ]));
+    const review = { incident_id: "incident_1", expected_updated_at: "2026-12-30T08:00:00Z",
+      status: "resolved", note: "Queue recovered", owner: "michael" };
+    await expectRedirect(updateProductionIncident(form(review)), "/office/incidents?success=updated");
+    expect(db.rpc).toHaveBeenCalledWith("eddy_record_incident_review", {
+      p_id: review.incident_id, p_expected: review.expected_updated_at, p_status: review.status,
+      p_owner: review.owner, p_note: review.note, p_actor: "owner@example.com",
+    });
+    db.rpc.mockResolvedValueOnce({ data: null, error: { message: "Changed" } });
+    await expectRedirect(updateProductionIncident(form(review)), "/office/incidents?error=update_failed");
   });
 
-  it("completes an open holiday SLA escalation", async () => {
-    let update;
-    getSupabaseAdmin.mockReturnValue(createSupabaseAdminMock({ tables: {
-      tasks: ({ calls }) => {
-        const write = calls.find((call) => call.method === "update");
-        if (write) update = write.args[0];
-        return calls.some((call) => call.method === "select")
-          ? { data: { id: "task_1", prospect_id: "prospect_1", source: "holiday_sla_escalation", status: "open" }, error: null }
-          : { data: null, error: null };
-      },
-    } }));
+  it("only completes a current sales escalation", async () => {
+    const db = createSupabaseAdminMock({ rpc: {
+      eddy_complete_sla_task: () => ({ data: { updated: true, prospect_id: "prospect_1" }, error: null }),
+    } });
+    getSupabaseAdmin.mockReturnValue(db);
     const { resolveHolidayEscalation } = await import("./sla");
     await expectRedirect(resolveHolidayEscalation(form({ task_id: "task_1" })), "/office/sla?success=escalation_resolved");
-    expect(update).toMatchObject({ status: "completed" });
+    expect(db.rpc).toHaveBeenCalledWith("eddy_complete_sla_task", { p_id: "task_1" });
+    db.rpc.mockResolvedValueOnce({ data: { updated: false }, error: null });
+    await expectRedirect(resolveHolidayEscalation(form({ task_id: "archived" })), "/office/sla?error=escalation_missing");
   });
 });

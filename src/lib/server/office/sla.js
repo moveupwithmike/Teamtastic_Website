@@ -20,10 +20,11 @@ export async function resolveHolidayEscalation(formData) {
   const user = await requireOfficeUser();
   const db = getSupabaseAdmin();
   const id = clean(formData.get("task_id"), 50);
-  const { data: task } = await db.from("tasks").select("id,prospect_id,source,status").eq("id", id).single();
-  if (!task || task.source !== "holiday_sla_escalation" || !["open", "in_progress"].includes(task.status)) redirect("/office/sla?error=escalation_missing");
-  const { error } = await db.from("tasks").update({ status: "completed", updated_at: new Date().toISOString() }).eq("id", id).eq("source", "holiday_sla_escalation");
-  await audit("resolve_holiday_sla_escalation", user, { task_id: id, manual_resolution: true }, task.prospect_id, error ? "failed" : "completed", error?.message);
+  if (!id) redirect("/office/sla?error=escalation_missing");
+  const { data, error } = await db.rpc("eddy_complete_sla_task", { p_id: id });
+  if (!error && !data?.updated) redirect("/office/sla?error=escalation_missing");
+  await audit("resolve_holiday_sla_escalation", user, { task_id: id, manual_resolution: true }, data?.prospect_id ?? null, error ? "failed" : "completed", error?.message);
   revalidatePath("/office/sla");
+  revalidatePath("/office");
   redirect(error ? "/office/sla?error=resolve_failed" : "/office/sla?success=escalation_resolved");
 }
