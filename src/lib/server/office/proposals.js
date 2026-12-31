@@ -16,6 +16,8 @@ export async function recordCallOutcome(formData) {
   const outcome = clean(formData.get("outcome"), 30);
   const budget = clean(formData.get("budget"), 30);
   const db = getSupabaseAdmin();
+  const pending = await db.from("eddy_pending_call_outcomes").select("id").eq("id", bookingId).maybeSingle();
+  if (!bookingId || pending.error || pending.data?.id !== bookingId) redirect("/office?error=call_outcome_failed");
   const { data, error } = await db.rpc("apply_post_call_outcome", {
     p_booking_id: bookingId,
     p_outcome: outcome,
