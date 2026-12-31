@@ -24,23 +24,31 @@ function formatDuration(seconds) {
 export default async function ProspectDetail({ params }) {
   const { id } = await params;
   const db = (await getOfficeDb()).db;
-  const { data: prospect } = await db.from("prospects").select("*").eq("id", id).maybeSingle();
-  if (!prospect) notFound();
+  const sales = await db.from("eddy_sales_prospects").select("*").eq("id", id).maybeSingle();
+  if (sales.error) return <p role="alert">Contact details are unavailable.</p>;
+  const research = sales.data ? null : await db.from("eddy_review_directory").select("*")
+    .eq("id", id).eq("review_classification", "research_seed").maybeSingle();
+  if (research?.error) return <p role="alert">Contact details are unavailable.</p>;
+  const prospect = sales.data || research?.data;
+  if (!prospect || prospect.status === "previous_inquiry") notFound();
   const [companyResult, leadsResult, messagesResult, bookingsResult, tasksResult, dealsResult, logsResult, draftsResult, proposalsResult] = await Promise.all([
     prospect.company_id ? db.from("companies").select("id,name,domain,industry,employee_count").eq("id", prospect.company_id).maybeSingle() : Promise.resolve({ data: null, error: null }),
-    db.from("leads").select("id,name,email,company,phone,lead_source,status,team_size,vibe,occasion,recommendation_key,preferred_event_date,alternate_event_date,event_timezone,preferred_time,budget_range,package_interest,decision_timeline,utm_source,utm_campaign,context,created_at").eq("prospect_id", id).order("created_at", { ascending: false }),
-    db.from("messages").select("id,direction,message_type,from_address,to_addresses,subject,body_text,status,classification,sent_at,received_at,created_at").eq("prospect_id", id).order("created_at", { ascending: false }),
-    db.from("bookings").select("id,name,email,company,starts_at,ends_at,status,zoom_join_url,source,created_at").eq("prospect_id", id).order("created_at", { ascending: false }),
-    db.from("tasks").select("id,title,description,status,priority,due_at,source,created_at").eq("prospect_id", id).order("created_at", { ascending: false }),
-    db.from("deals").select("id,event_id,title,stage,outcome,expected_value,currency,next_action,next_action_due_at,decision_date,lost_reason,package_name,budget_amount,call_outcome,call_notes,cancelled_at,cancellation_reason,no_show,refund_status,amount_refunded,net_revenue,refund_eligible_percent,refund_eligible_amount,created_at,updated_at").eq("prospect_id", id).order("created_at", { ascending: false }),
+    db.from("eddy_sales_leads").select("id,name,email,company,phone,lead_source,status,team_size,vibe,occasion,recommendation_key,preferred_event_date,alternate_event_date,event_timezone,preferred_time,budget_range,package_interest,decision_timeline,utm_source,utm_campaign,context,created_at").eq("prospect_id", id).order("created_at", { ascending: false }),
+    db.from("eddy_sales_messages").select("id,direction,message_type,from_address,to_addresses,subject,body_text,status,classification,sent_at,received_at,created_at").eq("prospect_id", id).order("created_at", { ascending: false }),
+    db.from("eddy_sales_bookings").select("id,name,email,company,starts_at,ends_at,status,zoom_join_url,source,created_at").eq("prospect_id", id).order("created_at", { ascending: false }),
+    (research ? db.from("tasks").select("id,title,description,status,priority,due_at,source,created_at").eq("source", "manual_apollo_enrichment") : db.from("eddy_sales_tasks").select("id,title,description,status,priority,due_at,source,created_at")).eq("prospect_id", id).order("created_at", { ascending: false }),
+    db.from("eddy_sales_deals").select("id,event_id,title,stage,outcome,expected_value,currency,next_action,next_action_due_at,decision_date,lost_reason,package_name,budget_amount,call_outcome,call_notes,cancelled_at,cancellation_reason,no_show,refund_status,amount_refunded,net_revenue,refund_eligible_percent,refund_eligible_amount,created_at,updated_at").eq("prospect_id", id).order("created_at", { ascending: false }),
     db.from("agent_log").select("id,agent_name,action,outcome,decision,error,created_at").eq("prospect_id", id).order("created_at", { ascending: false }).limit(100),
-    db.from("outreach_drafts").select("id,subject,body_text,status,approval_notes,created_at,updated_at").eq("prospect_id", id).order("created_at", { ascending: false }),
-    db.from("proposals").select("id,package_name,price,currency,expires_on,subject,status,sent_at,last_error,metadata,created_at").eq("prospect_id", id).order("created_at", { ascending: false }),
+    db.from("eddy_sales_outreach_drafts").select("id,subject,body_text,status,approval_notes,created_at,updated_at").eq("prospect_id", id).order("created_at", { ascending: false }),
+    db.from("eddy_sales_proposals").select("id,package_name,price,currency,expires_on,subject,status,sent_at,last_error,metadata,created_at").eq("prospect_id", id).order("created_at", { ascending: false }),
   ]);
+  if ([leadsResult, messagesResult, bookingsResult, tasksResult, dealsResult, draftsResult, proposalsResult].some(result => result.error)) {
+    return <p role="alert">Contact history is unavailable.</p>;
+  }
   const deals = dealsResult.data || [];
   const dealIds = deals.map((d) => d.id);
   const [paymentsResult, stageHistoryResult] = dealIds.length ? await Promise.all([
-    db.from("deal_payments").select("id,deal_id,amount,currency,payment_kind,paid_at").in("deal_id", dealIds),
+    db.from("eddy_sales_payments").select("id,deal_id,amount,currency,payment_kind,paid_at").in("deal_id", dealIds),
     db.from("deal_stage_history").select("id,deal_id,from_stage,to_stage,entered_at,exited_at,duration_seconds,source").in("deal_id", dealIds).order("entered_at", { ascending: false }),
   ]) : [{ data: [] }, { data: [] }];
   const payments = paymentsResult.data || [];
@@ -74,7 +82,7 @@ export default async function ProspectDetail({ params }) {
     <Link href="/office/prospects" className="text-sm text-purple-300">← Back to prospects</Link>
     <div className="flex flex-wrap items-start justify-between gap-4"><div><h2 className="text-3xl font-bold">{prospect.full_name || prospect.email}</h2><p className="mt-1 text-slate-400">{prospect.email}{prospect.job_title ? ` · ${prospect.job_title}` : ""}</p></div><span className="rounded-full bg-purple-500/10 px-4 py-2 text-sm text-purple-300">{prospect.status.replaceAll("_", " ")} · score {prospect.score ?? "—"}</span></div>
     <Card title="Ask Eddie about this person">
-      <AskEddieActions label={prospect.full_name || prospect.email} prospectId={prospect.id} openDeals={deals.filter((deal) => deal.outcome === "open").map(({ id: dealId, title }) => ({ id: dealId, title }))} />
+      {!research && <AskEddieActions label={prospect.full_name || prospect.email} prospectId={prospect.id} openDeals={deals.filter((deal) => deal.outcome === "open").map(({ id: dealId, title }) => ({ id: dealId, title }))} />}
       <p className="mt-3 text-xs text-slate-500">Opens the Eddie panel with the question already asked. Anything that changes data still needs your confirmation there.</p>
     </Card>
     <div className="grid gap-5 lg:grid-cols-3">

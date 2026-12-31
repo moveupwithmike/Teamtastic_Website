@@ -10,7 +10,7 @@ import Roi from "./roi/page";
 const getOfficeDb=vi.fn();const registry={ready:true,isLiveRecord:()=>true,isLiveId:()=>true,isAfterBaseline:()=>true,isProductionId:()=>true};
 vi.mock("server-only",()=>({}));
 vi.mock("@/lib/server/office-auth",()=>({getOfficeDb:()=>getOfficeDb()}));
-vi.mock("@/lib/server/office/live-records",()=>({loadLiveRecordFilter:async()=>registry,createLiveRecordFilter:()=>({...registry,ready:false})}));
+vi.mock("@/lib/server/office/live-records",async importOriginal=>({...await importOriginal(),loadLiveRecordFilter:async()=>registry,createLiveRecordFilter:()=>({...registry,ready:false})}));
 vi.mock("../actions",()=>({completeResearchReview:()=>{},saveCampaignAdSpend:()=>{},refreshMarketingRecommendations:()=>{},reviewMarketingRecommendation:()=>{},approveAndSendProposal:()=>{},createProposal:()=>{},reconcileProposalSend:()=>{},recordCallOutcome:()=>{},reviewOutreachDraft:()=>{}}));
 vi.mock("./morning-brief/eddie-chat",()=>({default:()=>null}));
 vi.mock("./command-center/command-center-controls",()=>({default:()=>null}));
@@ -20,10 +20,10 @@ vi.mock("../office-ui",()=>({Card:({title,children})=><section><h3>{title}</h3>{
 function database(failedTable=null,queueError=null){const tables=new Proxy({}, {get:(_,name)=>name===failedTable?{data:null,error:{message:"Private database failure"}}:{data:name==="system_config"?{}:name==="daily_reports"?null:[],error:null}});getOfficeDb.mockResolvedValue({db:officeDb({tables,rpc:{get_lead_source_roi:{data:emptyRoi,error:null},get_daily_action_queue:{data:queueError?null:[],error:queueError},get_live_sales_totals:{data:{},error:null}}})});}
 const params={searchParams:Promise.resolve({})};
 beforeEach(()=>{registry.ready=true;database();});
-it.each(["leads","messages","bookings","deal_payments","tasks"])("does not show dashboard zero totals when %s fails",async table=>{database(table);const html=renderToStaticMarkup(await Dashboard(params));expect(html).toContain("Business dashboard data unavailable");expect(html).not.toContain("The business at a glance");expect(html).not.toContain("Private database failure");});
+it.each(["eddy_sales_leads","eddy_sales_messages","eddy_sales_bookings","eddy_sales_tasks"])("does not show dashboard zero totals when %s fails",async table=>{database(table);const html=renderToStaticMarkup(await Dashboard(params));expect(html).toContain("Business dashboard data unavailable");expect(html).not.toContain("The business at a glance");expect(html).not.toContain("Private database failure");});
 it("does not show an empty activity timeline after a failed query",async()=>{database("agent_log");const html=renderToStaticMarkup(await Activity());expect(html).toContain("Activity could not be loaded");expect(html).not.toContain("No activity");expect(html).not.toContain("Private database failure");});
 it("keeps a genuine empty activity feed available",async()=>{const html=renderToStaticMarkup(await Activity());expect(html).toContain("Overnight activity");expect(html).not.toContain('role="alert"');});
-it("does not hide pending proposal approvals when the work query fails",async()=>{database("proposals");const html=renderToStaticMarkup(await WorkPage(params));expect(html).toContain("Daily work data unavailable");expect(html).not.toContain("What needs your attention");});
+it("does not hide pending proposal approvals when the work query fails",async()=>{database("eddy_sales_proposals");const html=renderToStaticMarkup(await WorkPage(params));expect(html).toContain("Daily work data unavailable");expect(html).not.toContain("What needs your attention");});
 it("does not show an empty daily queue after an RPC failure",async()=>{database(null,{message:"Private database failure"});const html=renderToStaticMarkup(await WorkPage(params));expect(html).toContain("Daily work data unavailable");expect(html).not.toContain("Private database failure");});
 it("does not report business totals when live record classification fails",async()=>{registry.ready=false;expect(renderToStaticMarkup(await Dashboard(params))).toContain("Business dashboard data unavailable");expect(renderToStaticMarkup(await WorkPage(params))).toContain("Daily work data unavailable");});
 it("keeps the real empty owner dashboard usable",async()=>{const html=renderToStaticMarkup(await Dashboard(params));expect(html).toContain("The business at a glance");expect(html).not.toContain("Business dashboard data unavailable");});
@@ -74,7 +74,7 @@ it("keeps an actual empty cost history distinct from a failed load",async()=>{
  const html=renderToStaticMarkup(await Roi(params));expect(html).toContain("No advertising costs recorded yet");expect(html).not.toContain("Cost history could not be loaded");
 });
 it("does not show a customer queue when its secondary prospect lookup fails",async()=>{
- const db=officeDb({tables:{messages:{data:[{prospect_id:"live_1",received_at:"2026-11-22T12:00:00Z"}],error:null},prospects:{data:null,error:{message:"Private lookup failure"}}},rpc:{get_daily_action_queue:{data:[],error:null}}});getOfficeDb.mockResolvedValue({db});
+ const db=officeDb({tables:{eddy_sales_messages:{data:[{prospect_id:"live_1",received_at:"2026-11-22T12:00:00Z"}],error:null},eddy_sales_prospects:{data:null,error:{message:"Private lookup failure"}}},rpc:{get_daily_action_queue:{data:[],error:null}}});getOfficeDb.mockResolvedValue({db});
  const html=renderToStaticMarkup(await WorkPage(params));expect(html).toContain("Customer details cannot be verified");expect(html).not.toContain("Private lookup failure");
 });
 
@@ -188,4 +188,16 @@ it('labels read-time tracking matching only when the report confirms the policy 
   expect(html.includes('Historical tracking tags are ignored')).toBe(policy?.version==='tracking_only_v1');
   if(policy?.version==='tracking_only_v1'){expect(html).toContain('Original records and recorded cost keys are unchanged');expect(html).toContain('other query parameters remain separate');}
  }
+});
+
+it("reports the classified total independently of the rendered task sample",async()=>{
+ const db=officeDb({tables:{eddy_sales_tasks:{data:[{id:"one",title:"Review one",source:"inbound_reply"}],count:41,error:null}},
+   rpc:{get_live_sales_totals:{data:{people_30d:2,leads_30d:3,deposits_30d:1,revenue_30d:25},error:null}}});
+ getOfficeDb.mockResolvedValue({db});
+ const html=renderToStaticMarkup(await Dashboard(params));
+ const text=html.replace(/<[^>]+>/g," ").replace(/\s+/g," ");
+ expect(text).toContain("Open tasks 41");
+ expect(text).toContain("People · 30d 2");
+ expect(text).toContain("Forms · 30d 3");
+ expect(text).toContain("Revenue · 30d 25");
 });

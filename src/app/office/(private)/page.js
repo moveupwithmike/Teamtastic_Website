@@ -25,14 +25,14 @@ export default async function OfficeDashboard({ searchParams }) {
   const [todayStart, todayEnd] = zonedDayRangeUtc(easternDate, "America/New_York").map((date) => date.toISOString());
 
   const [repliesResult, overdueResult, callsResult, failuresResult, postCallsResult, draftsResult, proposalDealsResult, proposalsResult, proposalConfigResult, proposalCounterResult, liveRecords] = await Promise.all([
-    Promise.resolve(db.from("messages").select("id,prospect_id,subject,body_text,received_at,from_address,classification,classification_confidence").eq("direction", "inbound").in("classification", HOT_INTENTS).gte("classification_confidence", HOT_MIN_CONFIDENCE).gte("received_at", sevenDaysAgo).order("received_at", { ascending: false }).limit(20)).catch(() => ({ data: null, error: true })),
-    Promise.resolve(db.from("deals").select("id,prospect_id,title,stage,expected_value,currency,next_action,next_action_due_at,created_at").eq("outcome", "open").lt("next_action_due_at", now).order("next_action_due_at").limit(30)).catch(() => ({ data: null, error: true })),
-    Promise.resolve(db.from("bookings").select("id,prospect_id,name,email,company,starts_at,ends_at,zoom_join_url,status,created_at").eq("status", "confirmed").gte("starts_at", todayStart).lt("starts_at", todayEnd).order("starts_at")).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("eddy_sales_messages").select("id,prospect_id,subject,body_text,received_at,from_address,classification,classification_confidence").eq("direction", "inbound").in("classification", HOT_INTENTS).gte("classification_confidence", HOT_MIN_CONFIDENCE).gte("received_at", sevenDaysAgo).order("received_at", { ascending: false }).limit(20)).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("eddy_sales_deals").select("id,prospect_id,title,stage,expected_value,currency,next_action,next_action_due_at,created_at").eq("outcome", "open").lt("next_action_due_at", now).order("next_action_due_at").limit(30)).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("eddy_sales_bookings").select("id,prospect_id,name,email,company,starts_at,ends_at,zoom_join_url,status,created_at").eq("status", "confirmed").gte("starts_at", todayStart).lt("starts_at", todayEnd).order("starts_at")).catch(() => ({ data: null, error: true })),
     Promise.resolve(db.from("agent_log").select("id,agent_name,action,outcome,error,decision,created_at,prospect_id").in("outcome", ["failed", "blocked", "escalated"]).gte("created_at", sevenDaysAgo).order("created_at", { ascending: false }).limit(30)).catch(() => ({ data: null, error: true })),
-    Promise.resolve(db.from("bookings").select("id,prospect_id,name,email,company,starts_at,ends_at,status,created_at").eq("status", "confirmed").lte("ends_at", now).order("ends_at", { ascending: false }).limit(20)).catch(() => ({ data: null, error: true })),
-    Promise.resolve(db.from("outreach_drafts").select("id,prospect_id,subject,body_text,status,personalization_evidence,sequence_step,created_at").in("status", ["draft", "review"]).order("created_at").limit(50)).catch(() => ({ data: null, error: true })),
-    Promise.resolve(db.from("deals").select("id,prospect_id,title,stage,expected_value,currency,package_name,budget_amount,created_at").eq("outcome", "open").in("stage", ["proposal_needed", "call_completed"]).order("updated_at", { ascending: false }).limit(30)).catch(() => ({ data: null, error: true })),
-    Promise.resolve(db.from("proposals").select("id,deal_id,prospect_id,recipient_email,package_name,price,currency,expires_on,subject,body_text,status,last_error,created_at").in("status", ["draft", "approved", "failed", "send_failed", "reconcile_required"]).order("created_at", { ascending: false }).limit(30)).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("eddy_sales_bookings").select("id,prospect_id,name,email,company,starts_at,ends_at,status,created_at").eq("status", "confirmed").lte("ends_at", now).order("ends_at", { ascending: false }).limit(20)).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("eddy_sales_outreach_drafts").select("id,prospect_id,subject,body_text,status,personalization_evidence,sequence_step,created_at").in("status", ["draft", "review"]).order("created_at").limit(50)).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("eddy_sales_deals").select("id,prospect_id,title,stage,expected_value,currency,package_name,budget_amount,created_at").eq("outcome", "open").in("stage", ["proposal_needed", "call_completed"]).order("updated_at", { ascending: false }).limit(30)).catch(() => ({ data: null, error: true })),
+    Promise.resolve(db.from("eddy_sales_proposals").select("id,deal_id,prospect_id,recipient_email,package_name,price,currency,expires_on,subject,body_text,status,last_error,created_at").in("status", ["draft", "approved", "failed", "send_failed", "reconcile_required"]).order("created_at", { ascending: false }).limit(30)).catch(() => ({ data: null, error: true })),
     Promise.resolve(db.from("system_config").select("proposal_email_enabled,daily_proposal_cap").eq("id", true).single()).catch(() => ({ data: null, error: true })),
     Promise.resolve(db.from("email_send_counters").select("reserved_count,sent_count,failed_count").eq("send_date", now.slice(0, 10)).eq("message_type", "proposal").maybeSingle()).catch(() => ({ data: null, error: true })),
     loadLiveRecordFilter(db, ["prospect", "deal", "booking"]).catch(() => createLiveRecordFilter({ ready: false })),
@@ -47,10 +47,10 @@ export default async function OfficeDashboard({ searchParams }) {
     ...(postCallsResult.data || []), ...(draftsResult.data || []), ...(proposalDealsResult.data || []), ...(proposalsResult.data || []),
   ].map((row) => row.prospect_id).filter(Boolean))];
   const { data: prospects = [], error: prospectsError } = prospectIds.length
-    ? await Promise.resolve(db.from("prospects").select("id,full_name,email,status,source").in("id", prospectIds)).catch(() => ({data:null,error:true}))
+    ? await Promise.resolve(db.from("eddy_sales_prospects").select("id,full_name,email,status,source").in("id", prospectIds)).catch(() => ({data:null,error:true}))
     : { data: [] };
   const { data: linkedLeads = [], error: linkedLeadsError } = prospectIds.length
-    ? await Promise.resolve(db.from("leads").select("prospect_id,context").in("prospect_id", prospectIds)).catch(() => ({data:null,error:true}))
+    ? await Promise.resolve(db.from("eddy_sales_leads").select("prospect_id,context").in("prospect_id", prospectIds)).catch(() => ({data:null,error:true}))
     : { data: [] };
   if (prospectsError || linkedLeadsError) return <div role="alert"><h2 className="text-3xl font-bold">Daily work data unavailable</h2><p className="mt-2 text-slate-400">Refresh this page to try again. Customer details cannot be verified right now.</p></div>;
   const people = new Map(prospects.map((p) => [p.id, p]));
@@ -97,7 +97,8 @@ export default async function OfficeDashboard({ searchParams }) {
         <div className="mt-2 flex items-start justify-between gap-4"><div><h3 className="text-xl font-bold text-white">{focus.title}</h3><p className="mt-1 text-sm text-slate-300">{focus.detail}</p></div><span aria-hidden="true" className="text-xl">→</span></div>
       </Link>
 
-      <Card title="Daily action queue" count={actionQueue.items.length}>
+      <Card title="Daily action queue" count={actionQueue.items[0]?.total_count ?? actionQueue.items.length}>
+        {actionQueue.items[0]?.total_count > actionQueue.items.length && <p>Showing the first {actionQueue.items.length} actions.</p>}
         <p className="mb-4 text-sm text-slate-400">{mailboxResult.error || !mailboxResult.data?.length ? "Gmail connection status is unavailable." : mailboxResult.data.map(mailbox => `${mailbox.mailbox}: ${mailbox.status}${mailbox.last_synced_at ? ` · last synced ${formatDate(mailbox.last_synced_at)}` : " · initial sync pending"}`).join("; ")}</p>
         {!actionQueue.ready ? <p role="alert" className="text-amber-300">The action queue is unavailable. Check the connection before treating this as an empty queue.</p>
           : !actionQueue.items.length ? <Empty>No open customer actions.</Empty>

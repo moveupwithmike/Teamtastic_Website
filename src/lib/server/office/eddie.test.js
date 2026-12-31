@@ -18,7 +18,7 @@ const USER = { id: "owner_1", email: "michael@teamtastic.com" };
 const originalEnv = { ...process.env };
 
 function baseTables(overrides = {}) {
-  return {
+  const tables = {
     daily_reports: { data: { report_date: "2026-09-05", summary: { leads: 2 }, transcript: "Two leads need attention." }, error: null },
     prospects: { data: [{ id: "p1", full_name: "Jordan Rivera", email: "jordan@example.com", status: "new", score: 88 }], error: null },
     leads: { data: [{ id: "l1", prospect_id: "p1", name: "Jordan Rivera", email: "jordan@example.com", lead_score: 88 }], error: null },
@@ -50,6 +50,8 @@ function baseTables(overrides = {}) {
     agent_log: { data: null, error: null },
     ...overrides,
   };
+  return { ...tables, ...Object.fromEntries(["prospects", "leads", "tasks", "deals", "bookings", "messages", "response_drafts"]
+    .map(name => ["eddy_sales_" + name, tables[name === "response_drafts" ? "sales_response_drafts" : name]])) };
 }
 
 function modelResponse(input) {
@@ -602,4 +604,22 @@ describe("Eddie conversation", () => {
     expect(nextEasternMidnight(new Date("2026-09-06T14:00:00Z"))).toBe("2026-09-07T04:00:00.000Z");
     expect(nextEasternMidnight(new Date("2026-12-06T14:00:00Z"))).toBe("2026-12-07T05:00:00.000Z");
   });
+});
+
+it("keeps task totals independent of samples and blocks conflicting response drafts", async () => {
+  const {collectEddieContext}=await import("./eddie");
+  const db=createSupabaseAdminMock({tables:baseTables({
+    tasks:{data:[{id:"current"}],count:42,error:null},
+    sales_response_drafts:{data:[{lead_id:"l1",prospect_id:"hidden"}],error:null},
+    production_record_classification_status:{data:[
+      {record_type:"lead",record_id:"l1",classification:"production"},
+      {record_type:"task",record_id:"current",classification:"production"},
+      {record_type:"prospect",record_id:"hidden",classification:"test_qa"},
+    ],error:null},
+  })});
+  const context=await collectEddieContext(db);
+  expect(context.open_task_count).toBe(42);
+  expect(context.open_tasks).toEqual([{id:"current"}]);
+  expect(context.response_drafts).toEqual([]);
+  expect(db.from).toHaveBeenCalledWith("eddy_sales_tasks");
 });

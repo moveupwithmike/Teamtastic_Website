@@ -3,7 +3,6 @@ import { getOfficeDb } from "@/lib/server/office-auth";
 import { signOutOffice } from "../actions";
 import EddieWidget from "./eddie-widget";
 import OfficeNavigation from "./office-navigation";
-import { loadLiveRecordFilter } from "@/lib/server/office/live-records";
 
 export const dynamic = "force-dynamic";
 
@@ -24,14 +23,14 @@ function NotificationPill({ href, count, label, tone = "red" }) {
 export default async function PrivateOfficeLayout({ children }) {
   const { db, user } = await getOfficeDb();
   const now = new Date().toISOString();
-  const [overdueResult, newLeadsResult, liveRecords] = await Promise.all([
-    db.from("deals").select("id,created_at").eq("outcome", "open").lt("next_action_due_at", now).limit(1000),
-    db.from("prospects").select("id,created_at").eq("status", "new").limit(1000),
-    loadLiveRecordFilter(db, ["deal", "prospect"]),
+  const [overdueResult, newLeadsResult] = await Promise.all([
+    db.from("eddy_sales_deals").select("id", { count: "exact", head: true }).eq("outcome", "open").lt("next_action_due_at", now),
+    db.from("eddy_sales_prospects").select("id", { count: "exact", head: true }).eq("status", "new"),
   ]);
-  const countsAvailable = liveRecords.ready && !overdueResult.error && !newLeadsResult.error;
-  const overdueCount = countsAvailable ? (overdueResult.data || []).filter((row) => liveRecords.isLiveRecord("deal", row)).length : 0;
-  const newLeadsCount = countsAvailable ? (newLeadsResult.data || []).filter((row) => liveRecords.isLiveRecord("prospect", row)).length : 0;
+  const countsAvailable = !overdueResult.error && !newLeadsResult.error
+    && Number.isInteger(overdueResult.count) && Number.isInteger(newLeadsResult.count);
+  const overdueCount = countsAvailable ? overdueResult.count : 0;
+  const newLeadsCount = countsAvailable ? newLeadsResult.count : 0;
   return (
     <main className="mx-auto w-full max-w-[90rem] px-4 py-6 sm:px-6 sm:py-8">
       <header className="sticky top-3 z-40 mb-8 rounded-2xl border border-white/10 bg-slate-950/90 p-4 shadow-2xl shadow-black/20 backdrop-blur-xl sm:p-5">
