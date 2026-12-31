@@ -77,3 +77,20 @@ it("does not fall back to research when sales classification fails",async()=>{
   expect(await render()).toContain("Contact details are unavailable");
   expect(state.db.from).toHaveBeenCalledTimes(1);
 });
+
+it.each([[110.30,30.20,80.10],[50,75,0],[null,5,0],[125,125,0]])(
+  "shows the timeline without a generated revenue column for expected %s and refunded %s", async (expected, refunded, net) => {
+    state.db = createSupabaseAdminMock({ tables: {
+      eddy_sales_prospects: {data:{id:"saved-contact",full_name:"Sales example",status:"new",score:0},error:null},
+      eddy_sales_deals: ({calls}) => {
+        const fields = calls.find(call => call.method === "select").args[0].split(",");
+        if (fields.includes("net_revenue")) return {data:null,error:{code:"42703"}};
+        return {data:[{id:"deal",title:"Test timeline",stage:"cancelled",outcome:"lost",
+          expected_value:expected,amount_refunded:refunded,refund_status:"partial",currency:"usd",updated_at:"2026-12-30T00:00:00Z"}],error:null};
+      }
+    }});
+    const html = await render();
+    expect(html).toContain("Test timeline");
+    expect(html).toContain("net revenue " + net);
+  }
+);

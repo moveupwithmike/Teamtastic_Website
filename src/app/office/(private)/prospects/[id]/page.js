@@ -12,6 +12,13 @@ function TimelineItem({ date, label, title, detail, tone = "purple" }) {
   return <li className="relative pl-7"><span className={`absolute left-0 top-2 h-3 w-3 rounded-full ${colors[tone]}`} /><p className="text-xs uppercase tracking-wide text-slate-500">{label} · {formatDate(date)}</p><p className="mt-1 font-semibold">{title}</p>{detail && <p className="mt-1 whitespace-pre-wrap text-sm text-slate-400">{detail}</p>}</li>;
 }
 
+// Match the generated deal value even where the legacy column is absent.
+function netDealValue(deal) {
+  const expected = Math.round(Number(deal.expected_value ?? 0) * 100);
+  const refunded = Math.round(Number(deal.amount_refunded ?? 0) * 100);
+  return Math.max(0, expected - refunded) / 100;
+}
+
 function formatDuration(seconds) {
   const total = Math.max(0, Number(seconds || 0));
   const days = Math.floor(total / 86400);
@@ -37,7 +44,7 @@ export default async function ProspectDetail({ params }) {
     db.from("eddy_sales_messages").select("id,direction,message_type,from_address,to_addresses,subject,body_text,status,classification,sent_at,received_at,created_at").eq("prospect_id", id).order("created_at", { ascending: false }),
     db.from("eddy_sales_bookings").select("id,name,email,company,starts_at,ends_at,status,zoom_join_url,source,created_at").eq("prospect_id", id).order("created_at", { ascending: false }),
     (research ? db.from("tasks").select("id,title,description,status,priority,due_at,source,created_at").eq("source", "manual_apollo_enrichment") : db.from("eddy_sales_tasks").select("id,title,description,status,priority,due_at,source,created_at")).eq("prospect_id", id).order("created_at", { ascending: false }),
-    db.from("eddy_sales_deals").select("id,event_id,title,stage,outcome,expected_value,currency,next_action,next_action_due_at,decision_date,lost_reason,package_name,budget_amount,call_outcome,call_notes,cancelled_at,cancellation_reason,no_show,refund_status,amount_refunded,net_revenue,refund_eligible_percent,refund_eligible_amount,created_at,updated_at").eq("prospect_id", id).order("created_at", { ascending: false }),
+    db.from("eddy_sales_deals").select("id,event_id,title,stage,outcome,expected_value,currency,next_action,next_action_due_at,decision_date,lost_reason,package_name,budget_amount,call_outcome,call_notes,cancelled_at,cancellation_reason,no_show,refund_status,amount_refunded,refund_eligible_percent,refund_eligible_amount,created_at,updated_at").eq("prospect_id", id).order("created_at", { ascending: false }),
     db.from("agent_log").select("id,agent_name,action,outcome,decision,error,created_at").eq("prospect_id", id).order("created_at", { ascending: false }).limit(100),
     db.from("eddy_sales_outreach_drafts").select("id,subject,body_text,status,approval_notes,created_at,updated_at").eq("prospect_id", id).order("created_at", { ascending: false }),
     db.from("eddy_sales_proposals").select("id,package_name,price,currency,expires_on,subject,status,sent_at,last_error,metadata,created_at").eq("prospect_id", id).order("created_at", { ascending: false }),
@@ -71,7 +78,7 @@ export default async function ProspectDetail({ params }) {
     ...(messagesResult.data || []).map((x) => ({ date: x.received_at || x.sent_at || x.created_at, label: x.direction === "inbound" ? `Inbound email${x.classification ? ` — ${x.classification}` : ""}` : `Outbound email — ${x.status}`, title: x.subject || "No subject", detail: x.body_text, tone: x.direction === "inbound" ? "green" : "purple" })),
     ...(bookingsResult.data || []).map((x) => ({ date: x.starts_at, label: `Booking — ${x.status}`, title: `${formatDate(x.starts_at)} call`, detail: x.company, tone: "gold" })),
     ...(tasksResult.data || []).map((x) => ({ date: x.due_at || x.created_at, label: `Task — ${x.status}`, title: x.title, detail: x.description, tone: x.priority === "urgent" ? "red" : "gold" })),
-    ...deals.map((x) => ({ date: x.updated_at, label: `Deal — ${x.stage.replaceAll("_", " ")}`, title: `${x.title} · ${formatMoney(x.expected_value, x.currency)}`, detail: [x.next_action, x.call_outcome && `Call: ${x.call_outcome}`, x.call_notes, x.refund_status !== "none" && `Refunded ${formatMoney(x.amount_refunded, x.currency)} (${x.refund_status}) · net revenue ${formatMoney(x.net_revenue, x.currency)}`, x.cancelled_at && `Cancelled: ${x.cancellation_reason || "no reason given"}${x.no_show ? " (no-show)" : ""}`].filter(Boolean).join("\n"), tone: x.outcome === "lost" || x.stage === "cancelled" ? "red" : "purple" })),
+    ...deals.map((x) => ({ date: x.updated_at, label: `Deal — ${x.stage.replaceAll("_", " ")}`, title: `${x.title} · ${formatMoney(x.expected_value, x.currency)}`, detail: [x.next_action, x.call_outcome && `Call: ${x.call_outcome}`, x.call_notes, x.refund_status !== "none" && `Refunded ${formatMoney(x.amount_refunded, x.currency)} (${x.refund_status}) · net revenue ${formatMoney(netDealValue(x), x.currency)}`, x.cancelled_at && `Cancelled: ${x.cancellation_reason || "no reason given"}${x.no_show ? " (no-show)" : ""}`].filter(Boolean).join("\n"), tone: x.outcome === "lost" || x.stage === "cancelled" ? "red" : "purple" })),
     ...payments.map((x) => ({ date: x.paid_at, label: "Payment", title: `${formatMoney(x.amount, x.currency)} ${x.payment_kind}`, detail: "Stripe payment matched to this deal", tone: "green" })),
     ...(draftsResult.data || []).map((x) => ({ date: x.updated_at, label: `Outreach draft — ${x.status}`, title: x.subject, detail: x.approval_notes, tone: "blue" })),
     ...(proposalsResult.data || []).map((x) => ({ date: x.sent_at || x.created_at, label: `Proposal — ${x.status}`, title: `${x.package_name} · ${formatMoney(x.price, x.currency)}`, detail: [x.subject, x.metadata?.template_version && `Template: ${x.metadata.template_version}`].filter(Boolean).join("\n"), tone: "gold" })),
