@@ -17,13 +17,22 @@ docker stats --no-stream --format 'Before SQL: {{.MemUsage}} / {{.CPUPerc}}' "$c
 {
  cat supabase/tests/roi-tracking-pages-fixture.sql
  printf '\nBEGIN;\n'
- cat supabase/migrations/20261217224340_normalize_website_roi_tracking_pages.sql
+ cat <<'SQL'
+create temp table qa_restore as
+  select pg_get_functiondef('public.get_lead_source_roi(integer)'::regprocedure) as original_definition;
+SQL
+ cat supabase/migrations/20261217230344_normalize_website_roi_tracking_pages.sql
  cat supabase/tests/roi-tracking-pages.sql
  # Replay CREATE OR REPLACE before the second validation; no data rewrite.
- cat supabase/migrations/20261217224340_normalize_website_roi_tracking_pages.sql
+ cat supabase/migrations/20261217230344_normalize_website_roi_tracking_pages.sql
  cat supabase/tests/roi-tracking-pages.sql
- cat docs/tracking/evidence/2026-12-17-historical-query-matching/ROLLBACK.sql
  cat <<'SQL'
+-- Restore the exact pre-migration routine in this disposable database.
+do $restore$begin execute (select original_definition from qa_restore); end$restore$;
+drop function public.website_roi_page_key(text);
+select public.qa_assert('Manual rollback preserves grants',
+  (select proacl::text from pg_proc where oid='public.get_lead_source_roi(integer)'::regprocedure)
+    is not distinct from (select function_acl from qa_baseline));
 select public.qa_assert('Manual rollback restores report definition',md5(pg_get_functiondef('public.get_lead_source_roi(integer)'::regprocedure))=(select function_hash from qa_baseline));
 select public.qa_assert('Manual rollback removes helper',to_regprocedure('public.website_roi_page_key(text)') is null);
 select public.qa_assert('Manual rollback preserves source rows',public.qa_original_rows_hash()=(select rows_hash from qa_baseline));
