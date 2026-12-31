@@ -1,6 +1,9 @@
 import {roiReportAvailable} from "@/lib/server/office/roi-report";
 import {googleAdsReportConnection, reportingConnection} from "@/lib/server/office/google-ads-reporting";
 import Link from "next/link";
+import { Suspense } from "react";
+import { hostedOwner } from "@/lib/server/office/hosted-review";
+import InquirySummary from "../previous-inquiries/summary";
 import { getOfficeDb } from "@/lib/server/office-auth";
 import { Card, Empty, ProspectLink, buttonClass, formatDate, formatMoney, inputClass } from "../../office-ui";
 import { refreshMarketingRecommendations, reviewMarketingRecommendation } from "../../actions";
@@ -60,7 +63,7 @@ function Recommendation({ item, compact = false }) {
 export default async function CommandCenterPage({ searchParams }) {
   const params = await searchParams;
   const televisionMode = params?.view === "tv";
-  const db = (await getOfficeDb()).db;
+  const { db, user } = await getOfficeDb();
   const now = new Date();
   const sevenDaysAgo = new Date(now.getTime() - 7 * 86400000).toISOString();
   const thirtyDaysAgo = new Date(now.getTime() - 30 * 86400000).toISOString();
@@ -168,6 +171,12 @@ export default async function CommandCenterPage({ searchParams }) {
       <Card title="Actions awaiting confirmation" count={approvalCount} tone="purple">{approvalCount ? <div className="space-y-2">{proposedRecommendations.slice(0, 4).map((item) => <Recommendation key={item.id} item={item} compact/>)}{messages.slice(0, 3).map((message) => <div key={message.id} className="rounded-lg bg-white/5 p-3 text-sm"><p className="font-medium">{message.subject || "Customer message"}</p><p className="mt-1 text-xs text-slate-500">{message.classification?.replaceAll("_", " ")} · {formatDate(message.received_at)}</p></div>)}</div> : <Empty/>}</Card>
       </div>
     </QuerySection>
+
+    {!televisionMode && hostedOwner(user) && (
+      <Suspense fallback={<p role="status">Loading Previous Inquiries…</p>}>
+        <InquirySummary db={db} />
+      </Suspense>
+    )}
 
     <QuerySection title="Sales funnel" results={[roiResult]}><div className="mb-4"><p className="text-xs font-bold uppercase tracking-[0.2em] text-sky-300">Sales</p><h3 className="text-2xl font-bold">Leads, bookings and revenue</h3></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5"><Metric label="Corporate leads · 7d" value={salesTotals?.corporate_leads_7d ?? "—"}/><Metric label="Private-party leads · 7d" value={salesTotals?.private_leads_7d ?? "—"} tone="text-purple-300"/><Metric label="Bookings · 30d" value={salesTotals?.bookings_30d ?? "—"}/><Metric label="Deposits · 30d" value={deposits.length} tone="text-amber-300"/><Metric label="Revenue · 30d" value={formatMoney(revenue)} tone="text-emerald-300"/></div><div className="mt-5 grid gap-5 lg:grid-cols-2"><Card title="Hottest prospects" count={prospects.length}>{prospects.length ? <div className="space-y-2">{prospects.map((prospect) => <div key={prospect.id} className="flex items-center justify-between gap-3 rounded-lg bg-white/5 p-3"><ProspectLink id={prospect.id} name={prospect.full_name} email={prospect.email}/><span className="font-bold text-purple-300">{Math.round(Number(prospect.score || 0))}</span></div>)}</div> : <Empty/>}</Card><Card title="Sales funnel · 30 days"><div className="grid grid-cols-2 gap-3 sm:grid-cols-4"><Metric label="Visitors" value={roiSummary.visitors || 0}/><Metric label="Leads" value={salesTotals?.leads_30d ?? "—"}/><Metric label="Qualified" value={roiSummary.qualified_leads || 0}/><Metric label="Proposals" value={roiSummary.proposals_sent || 0}/></div></Card></div></QuerySection>
 
