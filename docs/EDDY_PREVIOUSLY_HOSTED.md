@@ -6,7 +6,7 @@ The private Office page at `/office/warm-prospects` reviews contacts from events
 
 The server first verifies the Office session and checks the user's email against a single explicit server setting, `EDDY_WARM_PROSPECTS_OWNER_EMAIL`. The Office allowlist alone is insufficient. Missing or ambiguous configuration fails closed.
 
-The migration `20261231024500_eddy_previously_hosted_review.sql` works with the existing private staging table. It also creates that table on fresh databases without changing the sales queue. The security-invoker view exposes a limited projection to the backend service role. It receives column SELECT grants without schema usage, email access or write privileges. Keep the private schema unexposed and the service key on the server. The page does not put search terms in URLs.
+The migration `20261231023958_eddy_previously_hosted_review.sql` works with the existing private staging table. It also creates that table on fresh databases without changing the sales queue. The security-invoker view exposes a limited projection to the backend service role. It receives column SELECT grants without schema usage, email access or write privileges. Keep the private schema unexposed and the service key on the server. The page does not put search terms in URLs.
 
 ## Release dependencies
 
