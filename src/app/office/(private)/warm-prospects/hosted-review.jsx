@@ -4,10 +4,10 @@ import { useState } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight, LockKeyhole, Search } from "lucide-react";
 
 const tiers = [
-  { n: 1, title: "Booking contacts", detail: "Named on a booking", color: "text-rose-300", dot: "bg-rose-400" },
-  { n: 2, title: "Repeat organizers", detail: "Multiple event dates", color: "text-orange-300", dot: "bg-orange-400" },
-  { n: 3, title: "Event coordinators", detail: "Event or logistics role", color: "text-yellow-200", dot: "bg-yellow-300" },
-  { n: 4, title: "Needs research", detail: "Verify role or identity", color: "text-sky-300", dot: "bg-sky-400" },
+  { n: 1, title: "Named on provider bookings", detail: "Another provider listed them as a booking contact for an event you hosted.", color: "text-rose-300", dot: "bg-rose-400" },
+  { n: 2, title: "Multiple events", detail: "Listed as a contact for events you hosted on different dates.", color: "text-orange-300", dot: "bg-orange-400" },
+  { n: 3, title: "Event contacts and support", detail: "Named as an event contact or involved in logistics, invoicing or payment.", color: "text-yellow-200", dot: "bg-yellow-300" },
+  { n: 4, title: "Needs review", detail: "Verify their identity or event role. Keep existing holds in place.", color: "text-sky-300", dot: "bg-sky-400" },
 ];
 const matchLabels = { email: "Email matched", name: "Name matched", unavailable: "Source unavailable", unmatched: "No direct match" };
 const dateFormat = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
@@ -26,11 +26,15 @@ function Contact({ row }) {
         </div>
         <div>
           <p className="text-sm font-medium text-slate-100">{row.activity}</p>
-          <p className="text-xs leading-5 text-slate-400">{dateLabel(row.date)} · {row.partner}</p>
+          <p className="text-xs leading-5 text-slate-400">{dateLabel(row.date)} · You hosted for {row.partner}</p>
         </div>
         <div>
           <p className={`text-xs font-semibold ${tier.color}`}>Tier {tier.n} · {tier.title}{row.held && " · On hold"}</p>
-          <p className="mt-1 text-sm leading-5 text-slate-300">{row.reason}</p>
+          <p className="mt-1 text-sm leading-5 text-slate-300">
+            {row.tier === 1 && row.relatedDate
+              ? `Listed as the booking contact for another event you hosted on ${dateLabel(row.relatedDate)}.`
+              : row.reason}
+          </p>
         </div>
         <span className="flex items-center gap-1 text-xs text-slate-400">
           <span className="lg:hidden">Source details</span>
@@ -41,7 +45,7 @@ function Contact({ row }) {
         <span>Contacts sheet · Row {row.id}</span>
         <span>{matchLabels[row.match] || "Unverified"}</span>
         {row.group && <span>Company group {row.group}</span>}
-        {row.relatedDate && <span>{row.tier === 1 ? "Booking role recorded" : "Other event"} · {dateLabel(row.relatedDate)}</span>}
+        {row.tier === 2 && row.relatedDate && <span>Other event you hosted · {dateLabel(row.relatedDate)}</span>}
         <span className="text-slate-400">Contact permission has not been established.</span>
       </div>
     </details>
@@ -74,19 +78,23 @@ export default function HostedReview({ rows }) {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.17em] text-purple-300">Eddy · Private review</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">Warm Prospects — Previously Hosted</h2>
-          <p className="mt-2 text-sm text-slate-300">{rows.length} historical contacts · {new Set(rows.map(r => r.group).filter(Boolean)).size} company labels · {rows.filter(r => r.held).length} on hold</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">Warm Prospects</h2>
+          <p className="mt-2 text-base font-medium text-slate-100">Events you hosted for other providers</p>
+          <p className="mt-1 text-sm text-slate-300">{rows.length} potential warm prospects · {new Set(rows.map(r => r.group).filter(Boolean)).size} company labels · {rows.filter(r => r.held).length} on hold</p>
         </div>
         <span className="inline-flex items-center gap-2 rounded-full border border-teal-300/25 bg-teal-300/10 px-4 py-2 text-sm font-semibold text-teal-200">
           <LockKeyhole size={15} aria-hidden="true" /> Outreach disabled
         </span>
       </div>
-      <p className="max-w-4xl text-sm leading-6 text-slate-300">These events were hosted through other providers. Tiers reflect evidence of a past role. They establish neither purchasing authority nor current interest. Contacts stay outside deals, forecasts and campaigns.</p>
+      <p className="max-w-4xl text-sm leading-6 text-slate-300">
+        These contacts are here for future review. Eddy keeps them separate from Teamtastic customers, bookings, active deals, forecasts and campaigns.
+        Tiers describe each person’s role in those events. Buying authority and current interest remain unconfirmed.
+      </p>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" role="group" aria-label="Filter by tier">
         {tiers.map(t => (
           <button key={t.n} type="button" aria-pressed={tier === t.n}
             onClick={() => { setTier(tier === t.n ? 0 : t.n); setPage(0); }}
-            className={`rounded-2xl border p-4 text-left transition focus-visible:outline-2 focus-visible:outline-purple-300 sm:p-5 ${tier === t.n ? "border-purple-400 bg-purple-400/15 ring-1 ring-purple-400" : "border-white/10 bg-slate-900/80 hover:border-white/30"}`}>
+            className={`flex flex-col items-start rounded-2xl border p-4 text-left transition focus-visible:outline-2 focus-visible:outline-purple-300 sm:p-5 ${tier === t.n ? "border-purple-400 bg-purple-400/15 ring-1 ring-purple-400" : "border-white/10 bg-slate-900/80 hover:border-white/30"}`}>
             <span className={`flex items-center gap-2 text-xs font-bold uppercase tracking-wider ${t.color}`}><span className={`size-2 rounded-full ${t.dot}`} />Tier {t.n}</span>
             <strong className="my-2 block text-3xl tabular-nums text-white">{filtered.filter(row => row.tier === t.n).length}</strong>
             <span className="block text-sm font-semibold text-white">{t.title}</span>
