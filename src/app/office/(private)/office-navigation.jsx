@@ -14,7 +14,7 @@ const PRIMARY_LINKS = [
 const GROUPS = [
   {
     label: "Sales",
-    links: [["Today’s agenda", "/office/roadmap"], ["Respond", "/office/respond"], ["Lead scoring", "/office/scoring"], ["Warm Prospects — Previously Hosted", "/office/warm-prospects"], ["Warm signals", "/office/warm-signals"]],
+    links: [["Today’s agenda", "/office/roadmap"], ["Respond", "/office/respond"], ["Lead scoring", "/office/scoring"], ["Warm Prospects", "/office/warm-prospects"], ["Warm signals", "/office/warm-signals"]],
   },
   {
     label: "Marketing",

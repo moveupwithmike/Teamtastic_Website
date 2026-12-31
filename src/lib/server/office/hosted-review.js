@@ -4,9 +4,9 @@ import "server-only";
 // The private projection includes the role evidence and no email addresses.
 // Never infer a purchase from a booking role, a payment handoff, or a company match.
 const signals = {
-  booking: [1, "A calendar record explicitly names this person as booking contact."],
-  repeat: [2, "Named event contact on two different dates."],
-  contact: [3, "Named as the event contact in the calendar booking."],
+  booking: [1, "The other provider named this person as the booking contact."],
+  repeat: [2, "Listed as a contact for two events you hosted on different dates."],
+  contact: [3, "The other provider listed this person as the event contact."],
   organizer: [3, "The event correspondence identifies an organizer."],
   prizes: [3, "Coordinated event logistics and prizes."],
   link: [3, "Confirmed or shared the meeting link for the group."],

@@ -1,4 +1,6 @@
-# Warm Prospects — Previously Hosted
+# Warm Prospects — Events You Hosted for Other Providers
+
+Michael hosted these events on behalf of other providers. The contacts are potential warm prospects for a future Teamtastic launch. Keep this review separate from Teamtastic customers, bookings, active deals, forecasts and campaigns. A tier describes a role in a provider’s event. It grants no outreach permission.
 
 The private Office page at `/office/warm-prospects` reviews contacts from events hosted for other providers. The page has no draft, send, approval, campaign enrollment, export or promotion action. A tier never grants permission to contact anyone. The module does not modify website forms, sales reporting, booking workflows or sales automations.
 
@@ -19,9 +21,9 @@ The migration `20261231023958_eddy_previously_hosted_review.sql` works with the 
 
 A contact receives the highest supported role on their reviewed row. A company name alone never transfers a role to another person. A hold or exclusion, incomplete identity or missing email match takes priority over role evidence.
 
-- Tier 1 requires an explicit booking contact designation. An earlier booking can establish this role. The other date appears in source details.
-- Tier 2 requires repeat event involvement for the same person on different dates.
-- Tier 3 covers named event contacts and documented coordination, including invoice handling. These signals alone do not prove buying authority.
-- Tier 4 covers ambiguous roles, inaccessible sources, incomplete identities and holds. A reminder or feedback alone cannot establish a planning role.
+- Tier 1 — Named on provider bookings. A provider explicitly named this person as a booking contact. If a different event establishes that role, the row shows its date beside the evidence.
+- Tier 2 — Multiple events. The provider named the same person as an event contact on different dates. This alone cannot establish an organizing or buying role.
+- Tier 3 — Event contacts and support. This includes named contacts and people involved in logistics, invoicing or payment. Purchasing authority remains unconfirmed.
+- Tier 4 — Needs review. Verify the identity or role when evidence is limited, unavailable or incomplete. Holds and exclusions stay in place.
 
 The cohort is a reviewed snapshot. Its source excludes January and February 2026. There is no background refresh or outbound work. Updating the cohort requires a new evidence review, cohort validation and tests.
