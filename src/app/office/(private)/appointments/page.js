@@ -49,7 +49,7 @@ export default async function AppointmentsPage({ searchParams }) {
   const easternDate = dateInTimeZone(nowDate, "America/New_York");
   const [todayStart, todayEnd] = zonedDayRangeUtc(easternDate, "America/New_York").map((date) => date.toISOString());
 
-  let query = db.from("bookings").select("id,prospect_id,booking_type_id,name,email,company,starts_at,ends_at,status,zoom_join_url,source,created_at").limit(200);
+  let query = db.from("eddy_sales_bookings").select("id,prospect_id,booking_type_id,name,email,company,starts_at,ends_at,status,zoom_join_url,source,created_at").limit(200);
   if (timeframe === "upcoming") query = query.gte("starts_at", now);
   else if (timeframe === "today") query = query.gte("starts_at", todayStart).lt("starts_at", todayEnd);
   else if (timeframe === "past") query = query.lt("starts_at", now);
@@ -65,7 +65,8 @@ export default async function AppointmentsPage({ searchParams }) {
     query,
     loadLiveRecordFilter(db, ["booking"]),
   ]);
-  const bookings = liveRecords.ready ? rawBookings.filter((booking) => liveRecords.isLiveRecord("booking", booking)) : [];
+  if (error || !liveRecords.ready || !Array.isArray(rawBookings)) return <p role="alert">The live appointment list could not be verified.</p>;
+  const bookings = rawBookings.filter((booking) => liveRecords.isLiveRecord("booking", booking));
   const typeIds = [...new Set(bookings.map((b) => b.booking_type_id).filter(Boolean))];
   const { data: bookingTypes = [] } = typeIds.length ? await db.from("booking_types").select("id,name").in("id", typeIds) : { data: [] };
   const typeNames = new Map(bookingTypes.map((t) => [t.id, t.name]));
@@ -94,7 +95,7 @@ export default async function AppointmentsPage({ searchParams }) {
       </form>
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-400">
-        <p>{error || !liveRecords.ready ? "The live appointment list could not be verified." : `${bookings.length} appointment${bookings.length === 1 ? "" : "s"}`}{rawBookings.length === 200 ? " · showing the first 200 matches" : ""}</p>
+        <p>{`${bookings.length} appointment${bookings.length === 1 ? "" : "s"}`}{rawBookings.length === 200 ? " · showing the first 200 matches" : ""}</p>
         <p className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs text-emerald-300">Clean-start view · test records hidden</p>
       </div>
 

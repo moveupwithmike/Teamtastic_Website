@@ -40,16 +40,17 @@ export async function overrideLeadScore(formData) {
   const user=await requireOfficeUser(),leadId=clean(formData.get("lead_id"),50),mode=clean(formData.get("mode"),20),db=getSupabaseAdmin();
   const reason=clean(formData.get("reason"),1000),score=Number(formData.get("score"));
   if(!leadId||!['set','clear'].includes(mode)||mode==='set'&&(!Number.isInteger(score)||score<0||score>100||!reason))redirect("/office/scoring?error=invalid_override");
-  const update=mode==='clear'?{lead_score_override:null,lead_score_override_reason:null,lead_score_overridden_by:null,lead_score_overridden_at:null}:{lead_score_override:score,lead_score_override_reason:reason,lead_score_overridden_by:user.email,lead_score_overridden_at:new Date().toISOString()};
-  const {data:lead,error}=await db.from("leads").update(update).eq("id",leadId).select("prospect_id").single();
-  const {data:result,error:scoreError}=error?{data:null,error}:await db.rpc("score_event_lead",{p_lead_id:leadId});
-  await audit(mode==='clear'?"clear_lead_score_override":"set_lead_score_override",user,{lead_id:leadId,score:mode==='set'?score:null,reason:reason||null,result},lead?.prospect_id,error||scoreError?"failed":"completed",error?.message||scoreError?.message);
-  if(error||scoreError)redirect("/office/scoring?error=override_failed");
+  const {data:lead,error}=await db.rpc("override_eddy_sales_score",{
+    p_id:leadId,p_score:mode==="set"?score:null,p_reason:mode==="set"?reason:null,p_actor:user.email,
+  });
+  const result=lead?.result;
+  await audit(mode==='clear'?"clear_lead_score_override":"set_lead_score_override",user,{lead_id:leadId,score:mode==='set'?score:null,reason:reason||null,result},lead?.prospect_id,error?"failed":"completed",error?.message);
+  if(error)redirect("/office/scoring?error=override_failed");
   revalidatePath("/office/scoring");revalidatePath("/office");redirect(`/office/scoring?success=${mode==='clear'?"override_cleared":"override_saved"}`);
 }
 
 export async function refreshLeadScores() {
-  const user=await requireOfficeUser(),db=getSupabaseAdmin();const {data,error}=await db.rpc("refresh_event_lead_scores",{p_days:730});
+  const user=await requireOfficeUser(),db=getSupabaseAdmin();const {data,error}=await db.rpc("refresh_eddy_sales_scores",{p_days:730});
   await audit("refresh_event_lead_scores",user,{result:data},null,error?"failed":"completed",error?.message);
   if(error)redirect("/office/scoring?error=refresh_failed");revalidatePath("/office/scoring");redirect("/office/scoring?success=scores_refreshed");
 }

@@ -14,7 +14,7 @@ vi.mock("../../../office-ui", () => ({ Card: ({ title, children }) => <section><
 const company = { id: "saved-company", name: "CloudFit Software", domain: "cloudfitsoftware.com", industry: "information technology & services", employee_count: 280 };
 function database({ companyData = company, companyError = null, companyId = "saved-company" } = {}) {
   state.db = createSupabaseAdminMock({ tables: {
-    prospects: { data: { id: "saved-contact", full_name: "Ashley Kelly", email: "qa@example.invalid", status: "qualified", score: 60, company_id: companyId }, error: null },
+    eddy_review_directory: { data: { id: "saved-contact", full_name: "Ashley Kelly", email: "qa@example.invalid", status: "qualified", score: 60, company_id: companyId }, error: null },
     // Match the installed schema, so selecting a nonexistent column fails as it does live.
     companies: ({ calls }) => {
       const fields = String(calls.find(call => call.method === "select")?.args[0] || "").split(",");
@@ -65,4 +65,15 @@ it.each([null, 0])("does not invent an employee count when the stored value is %
   expect(html).toContain("CloudFit Software");
   expect(html).toMatch(/<dt[^>]*>Size<\/dt><dd>—<\/dd>/);
   expect(html).not.toContain("0 employees");
+});
+
+it("does not fall back to an unscoped contact for an archived or unknown ID",async()=>{
+  state.db=createSupabaseAdminMock({tables:{prospects:{data:{id:"saved-contact",status:"previous_inquiry"},error:null}}});
+  await expect(render()).rejects.toThrow(/404|NOT_FOUND/);
+  expect(state.db.from.mock.calls.map(([name])=>name)).toEqual(["eddy_sales_prospects","eddy_review_directory"]);
+});
+it("does not fall back to research when sales classification fails",async()=>{
+  state.db=createSupabaseAdminMock({tables:{eddy_sales_prospects:{data:null,error:{message:"internal"}}}});
+  expect(await render()).toContain("Contact details are unavailable");
+  expect(state.db.from).toHaveBeenCalledTimes(1);
 });
