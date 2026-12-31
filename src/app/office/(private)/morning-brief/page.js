@@ -1,3 +1,5 @@
+import { canSeeSalesBrief, loadSalesBrief } from "@/lib/server/office/morning-sales-brief";
+import MorningSalesBrief from "../morning-sales-brief";
 import { getOfficeDb } from "@/lib/server/office-auth";
 import { Card, Empty } from "../../office-ui";
 import EddieChat from "./eddie-chat";
@@ -5,8 +7,19 @@ import EddieChat from "./eddie-chat";
 const AUDIO_BUCKET = "daily-report-audio";
 const SIGNED_URL_TTL_SECONDS = 60 * 60;
 
-export default async function MorningBriefPage() {
-  const db = (await getOfficeDb()).db;
+export default async function MorningBriefPage({ searchParams } = { searchParams: undefined }) {
+  const office = await getOfficeDb();
+  const { db } = office;
+  const pilot = canSeeSalesBrief(office.user);
+  if (pilot && (await searchParams)?.view !== "archive") {
+    const brief = await loadSalesBrief(office);
+    return <div className="space-y-5">
+      <MorningSalesBrief brief={brief} />
+      <a className="inline-block text-sm text-purple-200 underline" href="/office/morning-brief?view=archive">
+        Open saved reports and chat →
+      </a>
+    </div>;
+  }
   const { data: reports, error } = await Promise.resolve(db
     .from("daily_reports")
     .select("report_date,status,subject,summary,transcript,audio_url,voice_brief_status")
@@ -28,6 +41,7 @@ export default async function MorningBriefPage() {
           Listen to your daily briefing, then ask follow-up questions or give Eddie a task.
         </p>
       </div>
+      {pilot && <a className="text-purple-200 underline" href="/office/morning-brief">Return to today’s sales brief</a>}
       <EddieChat
         realtimeConfigured={Boolean(process.env.OPENAI_API_KEY)}
         elevenLabsConfigured={Boolean(process.env.ELEVENLABS_API_KEY)}

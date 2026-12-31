@@ -3,6 +3,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it, vi } from "vitest";
 import { createSupabaseAdminMock } from "@/test/supabase-admin-mock";
+vi.mock("server-only", () => ({}));
 const getOfficeDb = vi.fn();
 vi.mock("@/lib/server/office-auth", () => ({ getOfficeDb: () => getOfficeDb() }));
 vi.mock("../../office-ui", () => ({ Card: ({title,children}) => <section><h3>{title}</h3>{children}</section>, Empty: ({children}) => <p>{children}</p>, formatDate: value => value, buttonClass: "button", inputClass: "input" }));
@@ -45,4 +46,20 @@ it("plays ready audio using a private signed link", async () => {
 it("distinguishes provider acceptance from confirmed inbox arrival", async()=>{
  const html=await render({data:[{report_date:"2026-11-29",status:"sent"}],error:null});
  expect(html).toContain("Email provider accepted the report");expect(html).toContain("A sent status alone does not confirm inbox arrival");
+});
+
+it("keeps pilot sales review apart from chat, archive reads and provider calls",async()=>{
+  vi.stubEnv("EDDY_SALES_BRIEF_ENABLED","true");
+  vi.stubEnv("EDDY_SALES_BRIEF_OWNER_ID","pilot");
+  try {
+    const db={rpc:vi.fn().mockResolvedValue({data:{version:1,asOf:"2026-12-31T15:00:00Z",
+      mailboxCurrent:false,sections:{}}})};
+    getOfficeDb.mockResolvedValue({db,user:{id:"pilot"}});
+    const html=renderToStaticMarkup(await Page());
+    expect(html).toContain("Eddy’s Morning Sales Brief");
+    expect(html).toContain("Read only");
+    expect(html).toContain("?view=archive");
+    expect(html).not.toMatch(/<form|<audio|Recent briefs/);
+    expect(db.rpc).toHaveBeenCalledExactlyOnceWith("get_eddy_morning_sales_brief");
+  } finally { vi.unstubAllEnvs(); }
 });

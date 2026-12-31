@@ -201,3 +201,19 @@ it("reports the classified total independently of the rendered task sample",asyn
  expect(text).toContain("Forms · 30d 3");
  expect(text).toContain("Revenue · 30d 25");
 });
+
+it("uses the owner's sales snapshot instead of an all-clear based on only three queues", async () => {
+  vi.stubEnv("EDDY_SALES_BRIEF_ENABLED","true");
+  vi.stubEnv("EDDY_SALES_BRIEF_OWNER_ID","pilot");
+  try {
+    const tables=new Proxy({}, {get:(_,name)=>({data:name==="system_config"?{}:[],error:null})});
+    const db=officeDb({tables,rpc:{get_daily_action_queue:{data:[],error:null},
+      get_eddy_morning_sales_brief:{data:{version:1,asOf:"2026-12-31T15:00:00Z",mailboxCurrent:true,
+        sections:{research:{total:1,cards:[{name:"Synthetic prospect",reason:"research",communication:"hold"}]}}},error:null}}});
+    getOfficeDb.mockResolvedValue({db,user:{id:"pilot"}});
+    const html=renderToStaticMarkup(await WorkPage(params));
+    expect(html).toContain("Synthetic prospect");
+    expect(html).toContain("Daily action queue");
+    expect(html).not.toContain("You are caught up");
+  } finally { vi.unstubAllEnvs(); }
+});

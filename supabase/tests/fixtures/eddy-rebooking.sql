@@ -10,6 +10,17 @@ alter table public.deals add event_id uuid, add no_show bool default false, add 
   add amount_refunded numeric default 0, add cancelled_at timestamptz, add lost_at timestamptz,
   add lost_reason text, add metadata jsonb;
 alter table public.bookings add email_normalized text, add starts_at timestamptz, add confirmed_at timestamptz;
+-- Sales brief columns must exist before the Phase 0B views expand SELECT *.
+alter table public.prospects add full_name text, add company_id uuid;
+alter table public.leads add company text, add occasion text, add package_interest text,
+  add preferred_event_date date, add alternate_event_date date;
+alter table public.deals add package_name text, add decision_date date, add updated_at timestamptz;
+alter table public.messages add direction text, add sent_at timestamptz, add received_at timestamptz,
+  add classification_confidence numeric, add message_type text;
+alter table public.tasks add event_id uuid, add fingerprint text;
+alter table public.bookings add ends_at timestamptz, add cancelled_at timestamptz, add rescheduled_to_id uuid;
+alter table public.proposals add recipient_email text, add provider_message_id text, add sent_at timestamptz, add expires_on date;
+alter table public.sales_response_drafts add updated_at timestamptz, add recipient_email text;
 alter table public.system_config add outbound_mode text default 'off',
   add sequence_followups_enabled boolean default false, add warm_relationship_signals_enabled boolean default false;
 insert into public.system_config(id,sales_reporting_since) values (true,now()-interval '2 years');
