@@ -1,3 +1,5 @@
+import { loadSalesBrief } from "@/lib/server/office/morning-sales-brief";
+import MorningSalesBrief from "./morning-sales-brief";
 import Link from "next/link";
 import OutreachEvidence from "./campaigns/outreach-evidence";
 import { loadDailyActionQueue } from "@/lib/server/office/action-queue";
@@ -12,10 +14,12 @@ import { createLiveRecordFilter, loadLiveRecordFilter } from "@/lib/server/offic
 
 export default async function OfficeDashboard({ searchParams }) {
   const params = await searchParams;
-  const db = (await getOfficeDb()).db;
-  const [actionQueue, mailboxResult, researchReviews] = await Promise.all([
+  const office = await getOfficeDb();
+  const { db } = office;
+  const [actionQueue, mailboxResult, researchReviews, brief] = await Promise.all([
     loadDailyActionQueue(db).catch(() => ({ready:false,items:[]})), Promise.resolve(db.from("mailbox_sync_state").select("mailbox,status,last_synced_at")).catch(() => ({data:null,error:true})),
     loadResearchReviews(db, params?.research_page),
+    loadSalesBrief(office),
   ]);
   const nowDate = new Date();
   const now = nowDate.toISOString();
@@ -39,7 +43,7 @@ export default async function OfficeDashboard({ searchParams }) {
   ]);
 
   if (!actionQueue.ready || !liveRecords.ready || mailboxResult.error || [repliesResult, overdueResult, callsResult, failuresResult, postCallsResult, draftsResult, proposalDealsResult, proposalsResult, proposalConfigResult, proposalCounterResult].some(result => result.error)) {
-    return <div role="alert"><h2 className="text-3xl font-bold">Daily work data unavailable</h2><p className="mt-2 text-slate-400">Refresh this page to try again. Pending replies, calls and approvals cannot be verified right now.</p></div>;
+    return <><MorningSalesBrief brief={brief} /><div role="alert"><h2 className="text-3xl font-bold">Daily work data unavailable</h2><p className="mt-2 text-slate-400">Refresh this page to try again. Pending replies, calls and approvals cannot be verified right now.</p></div></>;
   }
 
   const prospectIds = [...new Set([
@@ -52,7 +56,7 @@ export default async function OfficeDashboard({ searchParams }) {
   const { data: linkedLeads = [], error: linkedLeadsError } = prospectIds.length
     ? await Promise.resolve(db.from("eddy_sales_leads").select("prospect_id,context").in("prospect_id", prospectIds)).catch(() => ({data:null,error:true}))
     : { data: [] };
-  if (prospectsError || linkedLeadsError) return <div role="alert"><h2 className="text-3xl font-bold">Daily work data unavailable</h2><p className="mt-2 text-slate-400">Refresh this page to try again. Customer details cannot be verified right now.</p></div>;
+  if (prospectsError || linkedLeadsError) return <><MorningSalesBrief brief={brief} /><div role="alert"><h2 className="text-3xl font-bold">Daily work data unavailable</h2><p className="mt-2 text-slate-400">Refresh this page to try again. Customer details cannot be verified right now.</p></div></>;
   const people = new Map(prospects.map((p) => [p.id, p]));
   const syntheticProspectIds = new Set(linkedLeads.filter((lead) => lead.context?.synthetic_test === true).map((lead) => lead.prospect_id));
   const isLiveProspectActivity = (prospectId, createdAt) => !syntheticProspectIds.has(prospectId) && liveRecords.isLiveId("prospect", prospectId, createdAt);
@@ -89,13 +93,13 @@ export default async function OfficeDashboard({ searchParams }) {
           <h2 className="mt-1 text-3xl font-bold sm:text-4xl">What needs your attention</h2>
           <p className="mt-2 text-slate-400">Customer work uses live records after the clean-start boundary. Research reviews appear separately below.</p>
         </div>
-        <Link href="/office/morning-brief" className="rounded-xl border border-purple-400/30 bg-purple-500/10 px-4 py-3 text-sm font-semibold text-purple-100 transition hover:bg-purple-500/20">Talk it through with Eddie →</Link>
+        <Link href="/office/morning-brief" className="rounded-xl border border-purple-400/30 bg-purple-500/10 px-4 py-3 text-sm font-semibold text-purple-100 transition hover:bg-purple-500/20">{brief ? "Open the morning brief →" : "Talk it through with Eddie →"}</Link>
       </div>
 
-      <Link href={focus.href} className={`block rounded-2xl border p-5 transition hover:-translate-y-0.5 hover:brightness-110 ${focus.tone}`}>
+      {brief ? <MorningSalesBrief brief={brief} /> : <Link href={focus.href} className={`block rounded-2xl border p-5 transition hover:-translate-y-0.5 hover:brightness-110 ${focus.tone}`}>
         <p className="text-[10px] font-bold uppercase tracking-[0.2em]">{focus.eyebrow}</p>
         <div className="mt-2 flex items-start justify-between gap-4"><div><h3 className="text-xl font-bold text-white">{focus.title}</h3><p className="mt-1 text-sm text-slate-300">{focus.detail}</p></div><span aria-hidden="true" className="text-xl">→</span></div>
-      </Link>
+      </Link>}
 
       <Card title="Daily action queue" count={actionQueue.items[0]?.total_count ?? actionQueue.items.length}>
         {actionQueue.items[0]?.total_count > actionQueue.items.length && <p>Showing the first {actionQueue.items.length} actions.</p>}
