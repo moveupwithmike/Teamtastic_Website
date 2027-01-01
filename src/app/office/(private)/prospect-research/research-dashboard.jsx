@@ -26,6 +26,56 @@ function Evidence({ evidence }) {
   ));
 }
 
+const sections = [
+  ["dated", "Review dated activity", "Check who organizes the event and whether planning is still open."],
+  ["timing", "Verify timing", "Look for a recent event announcement on the company’s own website."],
+  ["role", "Verify role", "Confirm whether this person currently organizes employee events."],
+  ["identity", "Verify identity", "Confirm the employer, company domain and current title."],
+  ["hold", "On hold", "Resolve the conflicting or missing evidence before ranking."],
+  ["noMatch", "No match", "The last lookup found no match. No retry is scheduled here."],
+  ["completed", "Completed reviews", "The review is complete. No further research is queued here."],
+];
+
+function Priorities({ groups }) {
+  return (
+    <section className={styles.priorities} aria-labelledby="priority-title">
+      <h3 id="priority-title">Research priorities</h3>
+      <p>Each person appears once. Upcoming events come first, then missing facts to check.
+        A job title or announcement alone cannot confirm buying interest.</p>
+      {sections.map(([key, title, next]) => {
+        const rows = groups[key];
+        if (!rows.length) return key === "dated"
+          ? <p className={styles.empty} key={key}>No open reviews have both a relevant role and verified upcoming activity.</p>
+          : null;
+        return (
+          <details key={key} className={styles.queue} open={key === "dated" || key === "timing"}>
+            <summary><strong>{title}</strong><span>{rows.length}</span></summary>
+            <p>{next}</p>
+            <ol>
+              {rows.map(({ company, first, role, fit, review: status, searchDate, event, reason }, i) => (
+                <li key={i}>
+                  <div>
+                    <strong>{company} · {first}</strong>
+                    <p>{role || "Title unavailable"} · {roles[fit]}</p>
+                    <small>{status ? review[status] : "Unverified identity"} · Search {day(searchDate)}</small>
+                  </div>
+                  {event && <div className={styles.signal}>
+                    <strong>Event · {day(event.event)}</strong>
+                    <p>{event.title}</p>
+                    <p>Published {day(event.published)} · Recheck by {day(event.expires)}</p>
+                    <span>{event.url}</span>
+                  </div>}
+                  {reason && <p>{reason === "current" ? "Company activity found. Role fit is unclear." : reasons[reason]}</p>}
+                </li>
+              ))}
+            </ol>
+          </details>
+        );
+      })}
+    </section>
+  );
+}
+
 function Company({ group }) {
   const { company, match, people, evidence } = group;
   return (
@@ -85,7 +135,9 @@ export default function ResearchDashboard({ snapshot }) {
           <p>These candidates stay outside the sales pipeline. Similar company names are grouped for review. Each person keeps their own verification status.</p>
           {totals.held > 0 && <p>Restricted or conflicting records are counted without showing personal details.</p>}
         </div>
+        {snapshot.priorities && <Priorities groups={snapshot.priorities} />}
         <div className={styles.groups}>
+          {snapshot.priorities && <h3>Saved companies</h3>}
           {companies.map(group => <Company key={group.company} group={group} />)}
           {!companies.length && <p>No company groups available for review.</p>}
         </div>

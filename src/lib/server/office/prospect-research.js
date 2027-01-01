@@ -1,4 +1,5 @@
 import "server-only";
+import { researchPriorities } from "./prospect-priorities";
 import { eventSignal } from "../../../../supabase/functions/_shared/event-signals";
 
 const uuid = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i;
@@ -63,7 +64,7 @@ function roleFit(title) {
 
 // Only reviewed, dated first-party announcements can support a timing clue.
 // Collection time, article_seen_at, legacy strength and CRM score are not proof.
-export function assessResearchSignals(rows, company, host, now) {
+export function assessResearchSignals(rows, company, host, now, forPriorities = false) {
   if (!rows.length) return { state: "none" };
   const matches = [];
   const reasons = new Set();
@@ -74,9 +75,9 @@ export function assessResearchSignals(rows, company, host, now) {
     const expires = instant(row.expires_at);
     const title = label(row.headline, 320);
     const url = sourceUrl(row.url, host);
-    if (expires <= now || published < now - 30 * day) { reasons.add("stale"); continue; }
+    if (expires <= now || published + 30 * day <= now) { reasons.add("stale"); continue; }
     if (title && negative.test(title.replace(/[-–—]/g, " "))) return { state: "negative" };
-    if (!title || !url || !row.reviewed || !(published <= observed && observed <= reviewed &&
+    if (!title || !url || row.reviewed !== true || !(published <= observed && observed <= reviewed &&
         reviewed <= now && now < expires) || !civil(row.event_date)) {
       reasons.add("unverified");
       continue;
@@ -87,8 +88,10 @@ export function assessResearchSignals(rows, company, host, now) {
     matches.push({ title, url, published: row.published, event: row.event_date,
       expires: new Date(Math.min(expires, published + 30 * day)).toISOString(), topic: event.event_type });
   }
-  if (!matches.length) return { state: ["unverified","ambiguous","stale"].find(x => reasons.has(x)) };
-  matches.sort((a,b) => Date.parse(b.published) - Date.parse(a.published));
+  if (!matches.length || (forPriorities && (reasons.has("unverified") || reasons.has("ambiguous")))) {
+    return { state: ["unverified","ambiguous","stale"].find(x => reasons.has(x)) };
+  }
+  matches.sort((a,b) => Date.parse(b.published) - Date.parse(a.published) || a.url.localeCompare(b.url));
   const seen = new Map();
   const sources = new Map();
   const unique = [];
@@ -105,6 +108,7 @@ export function assessResearchSignals(rows, company, host, now) {
 }
 
 function readResearch(data, ids) {
+  const prioritize = process.env.EDDY_PROSPECT_PRIORITIES_ENABLED === "true";
   const now = instant(data?.asOf);
   check(data?.version === 1 && Math.abs(Date.now() - now) <= 60000);
   check(Array.isArray(data.searches) && data.searches.length === ids.length &&
@@ -120,6 +124,8 @@ function readResearch(data, ids) {
   const groups = new Map();
   const totals = { discovery: 0, enriched: 0, no_match: 0, held: 0 };
   const companyKeys = new Set();
+  const identities = new Map();
+  const domains = new Map();
   for (const row of data.people) {
     const search = searches.get(row.search);
     check(search && --search.remaining >= 0 && typeof row.id === "string" && uuid.test(row.id) && !seen.has(row.id));
@@ -135,6 +141,14 @@ function readResearch(data, ids) {
       check(uuid.test(row.companyKey) && domain(row.domain) && Number.isSafeInteger(row.size) && row.size > 0 &&
         ["open","in_progress","completed"].includes(row.review));
       companyKeys.add(row.companyKey);
+      if (prioritize) {
+        const identity = identities.get(row.companyKey);
+        check(!identity || (identity.key === key && identity.domain === row.domain));
+        identities.set(row.companyKey, { key, domain: row.domain });
+        const host = row.domain.replace(/^www\./, "");
+        if (!domains.has(host)) domains.set(host, new Set());
+        domains.get(host).add(row.companyKey);
+      }
       const previous = group.verified.get(row.companyKey);
       check(!previous || (previous.domain === row.domain && previous.size === row.size));
       group.verified.set(row.companyKey, { domain: row.domain, size: row.size });
@@ -148,12 +162,15 @@ function readResearch(data, ids) {
   check(data.signals.every(signal => companyKeys.has(signal.company_id)));
   const companies = Array.from(groups.values(), ({ company, people, verified }) => {
     const [key] = verified.keys();
-    const match = verified.size === 1 ? verified.get(key) : null;
-    const evidence = match ? assessResearchSignals(data.signals.filter(s => s.company_id === key), company, match.domain, now)
-      : { state: verified.size > 1 ? "ambiguous" : "identity" };
+    const single = verified.size === 1 ? verified.get(key) : null;
+    const conflict = prioritize && single && domains.get(single.domain.replace(/^www\./, "")).size > 1;
+    const match = conflict ? null : single;
+    const evidence = match ? assessResearchSignals(data.signals.filter(s => s.company_id === key), company, match.domain, now, prioritize)
+      : { state: verified.size ? "ambiguous" : "identity" };
     return { company, people, match, evidence };
   }).sort((a,b) => a.company.localeCompare(b.company));
   return { ready: true, asOf: data.asOf, totals, count: seen.size, companies,
+    priorities: prioritize ? researchPriorities(companies) : undefined,
     searches: Array.from(searches.values(), ({ date, count }) => ({ date, count })) };
 }
 

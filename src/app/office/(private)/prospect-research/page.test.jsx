@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { assessResearchSignals, loadProspectResearch } from "@/lib/server/office/prospect-research";
 import OfficeNavigation from "../office-navigation";
 import Page from "./page";
@@ -35,6 +35,7 @@ function sample() {
 beforeEach(() => {
   vi.spyOn(Date, "now").mockReturnValue(Date.parse(now));
   vi.stubEnv("EDDY_PROSPECT_RESEARCH_ENABLED", "true");
+  vi.stubEnv("EDDY_PROSPECT_PRIORITIES_ENABLED", undefined);
   vi.stubEnv("EDDY_PROSPECT_RESEARCH_OWNER_ID", user.id);
   vi.stubEnv("EDDY_PROSPECT_RESEARCH_SEARCH_IDS", id(51) + "," + id(52));
   vi.stubGlobal("fetch", vi.fn(() => { throw Error("Provider request forbidden"); }));
@@ -50,6 +51,8 @@ afterEach(() => {
 
 it("reconciles both saved searches and all people without copying identifiers or contact details", async () => {
   const result = await loadProspectResearch(context);
+  if (!("companies" in result)) throw Error("Missing research");
+  expect(result.priorities).toBeUndefined();
   expect(result).toMatchObject({ ready: true, count: 21, totals: { discovery: 17, enriched: 3, no_match: 1, held: 0 } });
   expect(rpc.mock.calls).toEqual([["get_eddy_prospect_research", { search_ids: [id(51),id(52)] }, { get: true }]]);
   expect(result.companies).toHaveLength(19);
@@ -57,6 +60,7 @@ it("reconciles both saved searches and all people without copying identifiers or
   expect(result.companies.every(c => c.evidence.state !== "current")).toBe(true);
   expect(JSON.stringify(result)).not.toMatch(/11111111-|@|private|group4.com/);
   const html = renderToStaticMarkup(await Page());
+  expect(html).not.toContain("Research priorities");
   expect(html).toContain("21");
   expect(html).toContain("Event-related role");
   expect(html).toContain("No verified match returned");
@@ -109,6 +113,7 @@ it("keeps conflicting domains under one display name from borrowing an announcem
   data.people[1].company = data.people[0].company;
   rpc.mockResolvedValueOnce({ data: { ...data, signals: [story] } });
   const result = await loadProspectResearch(context);
+  if (!("companies" in result)) throw Error("Missing research");
   expect(result.companies.find(c => c.company === "Juniper Works")).toMatchObject({ match: null, evidence: { state: "ambiguous" } });
 });
 
@@ -144,4 +149,113 @@ it.each([
 it("holds conflicting dates and adverse headlines even when a positive signal is also present", () => {
   expect(assess([story, { ...story, event_date: "2027-02-05" }])).toEqual({ state: "ambiguous" });
   expect(assess([story, { ...story, headline: "Juniper Works announces layoffs" }])).toEqual({ state: "negative" });
+});
+
+describe("read-only research priorities", () => {
+  beforeEach(() => vi.stubEnv("EDDY_PROSPECT_PRIORITIES_ENABLED", "true"));
+  async function priorities(data = sample(), signals = []) {
+    rpc.mockResolvedValueOnce({ data: { ...data, signals } });
+    const result = await loadProspectResearch(context);
+    if (!result || !("priorities" in result) || !result.priorities) throw Error("Missing priorities");
+    return result.priorities;
+  }
+
+  it("reconciles all 21 once with no assumed demand or duplicate CRM actions", async () => {
+    const groups = await priorities();
+    expect(Object.values(groups).flat()).toHaveLength(21);
+    expect(new Set(Object.values(groups).flat().map(p => p.first)).size).toBe(21);
+    expect(groups.dated).toHaveLength(0);
+    expect(groups.timing).toHaveLength(3);
+    expect(groups.identity).toHaveLength(17);
+    expect(groups.noMatch).toHaveLength(1);
+    expect(rpc.mock.calls).toEqual([["get_eddy_prospect_research", { search_ids: [id(51), id(52)] }, { get: true }]]);
+    expect(JSON.stringify(groups)).not.toMatch(/11111111-|@|private|companyKey|domain|email|prospect_id/);
+  });
+  it("keeps the priorities switch subordinate to owner authentication and the saved search gate", async () => {
+    for (const identity of [null, { id: "other" }, { ...user, is_anonymous: true }]) {
+      expect(await loadProspectResearch({ ...context, user: identity })).toBeNull();
+    }
+    vi.stubEnv("EDDY_PROSPECT_RESEARCH_ENABLED", "false");
+    await expect(Page()).rejects.toThrow("404");
+    vi.stubEnv("EDDY_PROSPECT_RESEARCH_ENABLED", "true");
+    vi.stubEnv("EDDY_PROSPECT_RESEARCH_SEARCH_IDS", "");
+    await expect(Page()).rejects.toThrow("404");
+    expect(rpc).not.toHaveBeenCalled();
+  });
+  it("keeps coworkers, completed reviews and withheld people out of dated priorities", async () => {
+    const data = sample();
+    for (const i of [1, 3, 4]) {
+      Object.assign(data.people[i], { company: "Juniper Works", domain: "juniperworks.com", companyKey: id(88) });
+    }
+    data.people[1].review = "completed";
+    data.people[2].stage = "held";
+    const groups = await priorities(data, [story, story]);
+    expect(groups.dated.map(p => p.first)).toEqual(["Candidate 0"]);
+    expect(groups.completed.map(p => p.first)).toEqual(["Candidate 1"]);
+    expect(groups.identity).toContainEqual(expect.objectContaining({ first: "Candidate 4" }));
+    expect(Object.values(groups).flat()).toHaveLength(20);
+    expect(JSON.stringify(groups)).not.toContain('"Candidate 2"');
+    expect(JSON.stringify([groups.noMatch, groups.identity, groups.completed])).not.toContain("juniperworks.com");
+  });
+  it("requires a relevant role and holds conflicting matches by name or domain", async () => {
+    const data = sample();
+    data.people[0].role = "Former Events Manager";
+    expect((await priorities(data, [story])).role).toHaveLength(1);
+    for (const conflict of [{ company: "Juniper Works" }, { domain: "www.juniperworks.com" }]) {
+      const mixed = sample();
+      Object.assign(mixed.people[1], conflict);
+      const groups = await priorities(mixed, [story]);
+      expect(groups.hold).toHaveLength(2);
+      expect(groups.dated).toHaveLength(0);
+    }
+    data.people[1].companyKey = id(88);
+    rpc.mockResolvedValueOnce({ data });
+    expect(await loadProspectResearch(context)).toEqual({ ready: false });
+  });
+  it.each([
+    { headline: "Juniper Works cancels the team retreat" }, { reviewed: false }, { reviewed: "false" },
+    { event_date: "2027-02-20" }, { event_date: "invalid" }, { headline: "Unrelated event" },
+    { url: "https://elsewhere.com/news" },
+  ])("holds mixed or conflicting evidence %# even with a valid story", async change => {
+    const groups = await priorities(sample(), [story, { ...story, ...change }]);
+    expect(groups.hold).toHaveLength(1);
+    expect(groups.dated).toHaveLength(0);
+  });
+  it("expires at exactly 30 days and ignores past events and legacy scores", async () => {
+    const data = sample();
+    Object.assign(data.people[0], { score: 100, status: "qualified" });
+    const groups = await priorities(data, [{ ...story, published: "2026-12-02T18:00:00Z" },
+      { ...story, event_date: "2026-12-31" }, { ...story, expires_at: now }]);
+    expect(groups.dated).toHaveLength(0);
+    expect(groups.timing).toHaveLength(3);
+    expect(JSON.stringify(groups)).not.toMatch(/score|qualified/);
+  });
+  it("ranks by nearest event then freshest publication regardless of input order", async () => {
+    const data = sample();
+    data.people[2].review = "in_progress";
+    const stories = [story, ...[1, 2].map(i => ({
+      ...story, company_id: id(88 + i), headline: "Company " + i + " plans holiday party",
+      published: i === 1 ? story.published : "2026-12-28T00:00:00Z",
+      url: "https://group" + i + ".com/events", event_date: "2027-01-01",
+    })), { ...story, headline: "Juniper Works plans holiday party", url: story.url + "/two", event_date: "2027-03-01" }];
+    const groups = await priorities(data, stories);
+    expect(groups.dated.map(p => p.first)).toEqual(["Candidate 2", "Candidate 1", "Candidate 0"]);
+    expect(groups.dated[2].event.event).toBe(story.event_date);
+    data.people.reverse();
+    expect(await priorities(data, stories.reverse())).toEqual(groups);
+  });
+  it("renders an honest empty state, source, guidance and no outreach controls", async () => {
+    const empty = renderToStaticMarkup(await Page());
+    expect(empty).toContain("No open reviews");
+    expect(empty).toContain("Verify timing");
+    expect(empty).toContain("Verify identity");
+    rpc.mockResolvedValueOnce({ data: { ...sample(), signals: [story] } });
+    const html = renderToStaticMarkup(await Page());
+    const list = html.slice(html.indexOf("Research priorities"), html.indexOf("Saved companies"));
+    expect(list).toContain(story.url);
+    expect(list).toContain("Review dated activity");
+    expect(list).toContain("Check who organizes");
+    expect(list).toContain("Feb 2, 2027");
+    expect(html).not.toMatch(/<form|<a |<button|<script|<input|mailto:|11111111-|@/);
+  });
 });

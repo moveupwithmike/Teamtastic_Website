@@ -30,7 +30,22 @@
 .timing { background:#0b1323; padding:1rem; border-radius:.7rem; }
 .timing h4,.signal span { color:#a4eedf; font-size:.86rem; }
 .page [role="alert"] { color:#fdd099; }
+.priorities { display:grid; gap:.7rem; }
+.page .priorities h3,.groups>h3 { font-size:1.25rem; font-weight:700; }
+.priorities .empty { padding:.8rem 1rem; border-radius:.65rem; background:#0b1423; color:#c9d7fc; }
+.queue { background:#101a2c; border:1px solid #29374d; border-radius:.85rem; }
+.queue summary { cursor:pointer; padding:1rem; color:#e4eaff; }
+.queue summary:focus-visible { outline:2px solid #a4eedf; border-radius:.85rem; }
+.queue summary::marker { color:#a4eedf; }
+.queue summary span { float:right; border-radius:1rem; padding:0 .65rem; background:#1b393e; color:#a4eedf; font-weight:650; }
+.queue>p { padding:0 1rem 1rem; color:#c9d7fc; }
+.queue ol { list-style:none; padding:0 1rem; }
+.queue li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem; border-top:1px solid #29374d; padding:1rem 0; font-size:.94rem; }
+.queue li>div:only-child { grid-column:1/-1; }
+.queue li p { margin:.2rem 0; }
+.queue .signal strong { color:#a4eedf; }
 @media (max-width:760px) {
+  .queue li { grid-template-columns:minmax(0,1fr); gap:.5rem; }
   .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .person { grid-template-columns:1fr; gap:.65rem; }
   .group summary { display:grid; grid-template-columns:minmax(0,1fr) auto; }
