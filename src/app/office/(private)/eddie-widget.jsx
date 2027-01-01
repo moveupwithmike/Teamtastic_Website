@@ -67,6 +67,7 @@ export default function EddieWidget() {
   }, [messages, pendingAction, open]);
 
   useEffect(() => {
+    if (segment === "retention") return;
     function onAsk(event) {
       const question = String(event.detail?.question || "").trim();
       if (!question) return;
@@ -78,10 +79,10 @@ export default function EddieWidget() {
     window.addEventListener("office:ask-eddie", onAsk);
     return () => window.removeEventListener("office:ask-eddie", onAsk);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [segment]);
 
-  // Hide on the full Eddie experience page — the immersive chat there already covers this.
-  if (segment === "morning-brief") return null;
+  // Keep the review screen read-only and avoid a second chat on the morning page.
+  if (segment === "morning-brief" || segment === "retention") return null;
 
   function welcomeMessage() {
     return {

@@ -64,3 +64,14 @@ describe("manual warm suppression result",()=>{
   expect(m.audit).toHaveBeenCalledWith("record_warm_relationship_signal",expect.anything(),expect.objectContaining({automatic_sending:false}),fields.prospect_id,"blocked","suppressed_or_ineligible_prospect");
  });
 });
+
+it("refuses manual reactivation without verified deal evidence", async () => {
+  const db = createSupabaseAdminMock({});
+  m.admin.mockReturnValue(db);
+  const data = new FormData();
+  data.set("signal_type", "closed_lost_reactivation");
+  data.set("prospect_id", "person");
+  data.set("evidence", "No linked deal");
+  await expect(recordWarmRelationshipSignal(data)).rejects.toThrow("invalid_signal");
+  expect(db.rpc).not.toHaveBeenCalled();
+});
