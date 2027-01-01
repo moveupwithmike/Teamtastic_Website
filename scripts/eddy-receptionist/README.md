@@ -1,0 +1,29 @@
+# Eddy · Phase 6A receptionist practice
+
+This local tool rehearses text conversations with fictional details. It runs outside the Office app. There is no website route, database, session token, customer lookup, microphone, recording, provider, phone number, scheduler, calendar or email client.
+
+## Try it
+
+Open the generated HTML file locally. Select **Corrected size** and click **Run scenario**. The recap should change from 40 guests to 28. Continue the conversation by typing a date and time, or choose **New call** to practice another path.
+
+For free practice, reply **Yes** as its own turn. Try “A team trivia event for 35”, “June 14, 2027”, “3 PM Eastern”, “Actually, it’s 30” and “Read it back”. Check the owner panel, then type “Forget those details”. The transcript, recap and example reply should disappear.
+
+The simulator requires clear permission before collecting details. It limits practice to 24 turns, ignores duplicate and late inputs, and clears the conversation on end, withdrawal or page exit. A prior-provider relationship never authenticates a caller. The example follow-up stays on screen only. Use invented data even though the browser blocks network connections and the page has no persistent storage.
+
+## Reproduce locally
+
+From the repository root with the project dependencies already installed, run these commands. The builder only writes a new file. Choose a fresh output path outside the website when rebuilding.
+
+```sh
+node --test scripts/eddy-receptionist/rehearsal.test.mjs
+node_modules/.bin/eslint scripts/eddy-receptionist
+node scripts/eddy-receptionist/build.mjs ../Eddy-Practice.html
+```
+
+The build packages the public corporate FAQ snapshot, the offline conversation logic and 31 scenarios into one HTML file. The security policy permits only the bundled script by hash. The test suite exercises the same built artifact with jsdom. Browser privacy tools and the input filters do not guarantee redaction of arbitrary personal details.
+
+## Limits
+
+This is a deterministic English-language simulation. It supports explicit ISO or spelled-out dates, AM/PM times and the US Eastern, Central, Mountain and Pacific zones or UTC. It will miss some phrasings. The FAQ mapping follows the current order in the corporate FAQ file. Review any FAQ changes before rebuilding.
+
+Scheduling conflicts, event source errors and unavailable staff are scripted inputs. The runner checks the expected final state, with separate tests for key facts and safety boundaries. It does not test speech, actual callers, provider authentication, open-ended AI responses, live calendars, real transfers or compliance. It cannot grant outreach permission or confirm reservations.

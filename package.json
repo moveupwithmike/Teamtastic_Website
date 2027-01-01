@@ -11,11 +11,12 @@
     "typecheck:strict": "next typegen && tsc --project tsconfig.strict.json --noEmit",
     "typecheck:edge": "deno check --no-lock --node-modules-dir=none supabase/functions/*/index.ts",
     "test": "vitest run",
+    "test:receptionist": "node --test scripts/eddy-receptionist/rehearsal.test.mjs",
     "test:edge": "deno test --config=supabase/tests/deno.json --frozen --allow-env --allow-read=supabase/functions supabase/tests/*-test.ts",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "audit": "npm audit --audit-level=high",
-    "check": "npm run lint && npm run typecheck && npm test && npm run audit"
+    "check": "npm run lint && npm run typecheck && npm test && npm run test:receptionist && npm run audit"
   },
   "dependencies": {
     "@stripe/stripe-js": "^9.6.0",
