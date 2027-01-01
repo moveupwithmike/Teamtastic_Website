@@ -1,0 +1,53 @@
+-- Manual opt-in only. No migration invokes this template. Use a dedicated
+-- transaction and an approved SET LOCAL eddy.collector_action (unset by default).
+-- "add" creates an unnamed job to avoid pg_cron's named upsert behavior.
+-- "remove:<id>" must match the exact job recorded during the approved change.
+do $control$
+declare
+  action text := current_setting('eddy.collector_action',true);
+  stmt constant text := 'select automation.eddy_collect_completions();';
+  ident bigint;
+  target record;
+begin
+  if session_user <> 'postgres' or current_user <> 'postgres'
+    or (action='add' or action ~ '^remove:[1-9][0-9]*$') is not true then
+    raise exception 'explicit_owner_action_required';
+  end if;
+  if not pg_try_advisory_xact_lock(hashtextextended('automation.eddy_collect_completions',0)) then
+    raise exception 'collector_change_in_progress';
+  end if;
+  if action='add' then
+    if exists(select 1 from cron.job where command ilike '%eddy_collect_completions%') then
+      raise exception 'review_existing_collector';
+    end if;
+    if (select count(*) from pg_proc p
+          where p.oid in ('automation.eddy_evidence_trusted()'::regprocedure,
+                          'automation.eddy_collect_completions()'::regprocedure)
+            and p.proowner='postgres'::regrole and not p.prosecdef
+            and p.proconfig=array['search_path=""']
+            and not exists(select 1 from unnest(array['anon','authenticated','service_role']) a
+                           where has_function_privilege(a,p.oid,'EXECUTE'))) <> 2
+      or automation.eddy_evidence_trusted() is not true then
+      raise exception 'collector_not_ready';
+    end if;
+    ident := cron.schedule('30 seconds',stmt);
+  else
+    -- Removal must still work after an ACL regression or missing collector.
+    ident := split_part(action,':',2)::bigint;
+  end if;
+  select * into strict target from cron.job where jobid=ident;
+  if (target.jobname is null and target.username='postgres' and target.database=current_database()
+      and target.command=stmt and target.schedule='30 seconds') is not true then
+    raise exception 'unexpected_collector_identity';
+  end if;
+  if action='add' then
+    if target.active is not true or
+      (select count(*) from cron.job where command ilike '%eddy_collect_completions%')<>1 then
+      raise exception 'collector_collision';
+    end if;
+    raise notice 'record collector job ID %',ident;
+  else
+    if cron.unschedule(ident) is not true then raise exception 'collector_removal_failed'; end if;
+  end if;
+end
+$control$;
