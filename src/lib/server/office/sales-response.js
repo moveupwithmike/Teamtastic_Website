@@ -12,7 +12,8 @@ function recommendedPackage(lead) {
 export async function createSalesResponseDraft(user, formData) {
   const leadId = clean(formData.get("lead_id"), 50);
   const type = clean(formData.get("response_type"), 30);
-  if (!leadId || !["availability", "discovery_call", "proposal", "deposit_request"].includes(type)) {
+  if (type === "deposit_request") return { ok:false, errorCode:"payment_review_required" };
+  if (!leadId || !["availability", "discovery_call", "proposal"].includes(type)) {
     return { ok: false, errorCode: "invalid_draft" };
   }
 
@@ -24,23 +25,17 @@ export async function createSalesResponseDraft(user, formData) {
     db.from("deals").select("id,title,package_name,expected_value").eq("prospect_id", lead.prospect_id).eq("outcome", "open").order("created_at", { ascending: false }).limit(1).maybeSingle(),
     db.from("event_capacity_holds").select("id,status,starts_at,ends_at,expires_at").eq("lead_id", lead.id).in("status", ["tentative", "confirmed"]).or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`).limit(1).maybeSingle(),
   ]);
-  const { data: proposal } = deal
-    ? await db.from("proposals").select("deposit_url,package_name,price").eq("deal_id", deal.id).order("created_at", { ascending: false }).limit(1).maybeSingle()
-    : { data: null };
 
   const pkg = deal?.package_name || recommendedPackage(lead);
   const first = lead.name?.split(" ")[0] || "there";
   const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.teamtastic.events").replace(/\/$/, "");
   const schedule = [lead.preferred_event_date, lead.preferred_time, lead.event_timezone].filter(Boolean).join(" · ");
-  const capacity = hold
-    ? `We have placed a ${hold.status} hold for ${schedule || "your requested time"}.`
-    : `Your requested timing is ${schedule || "not fully confirmed yet"}; I will confirm production capacity before promising the date.`;
+  const capacity = `Your requested timing is ${schedule || "not fully confirmed yet"}. I will verify availability before confirming the date.`;
 
   const extras = {
     availability: ["Your Teamtastic holiday event request", `${capacity}\n\nBased on your ${lead.team_size || "team"} group and preferences, I recommend the ${pkg}.`],
     discovery_call: ["Choose a time for your Teamtastic planning call", `The quickest next step is a 15-minute planning call. Choose a time here: ${site}/book\n\n${capacity}`],
     proposal: [`Next steps for your ${pkg}`, `${capacity}\n\nThe ${pkg} is the strongest fit for your team. I can prepare exact scope and pricing once we confirm the final attendee count and customization.`],
-    deposit_request: ["Reserve your Teamtastic event date", proposal?.deposit_url ? `${capacity}\n\nYou can secure the event using this private payment link: ${proposal.deposit_url}` : `${capacity}\n\nReply that you are ready to reserve the date and I will send the secure deposit link after the availability hold is confirmed.`],
   };
   const [subject, core] = extras[type];
   const body = `Hi ${first},\n\n${core}\n\nMichael\nTeamtastic`;
@@ -70,6 +65,11 @@ export async function approveAndSendSalesResponse(user, formData) {
   const db = getSupabaseAdmin();
   const { data: draft, error: readError } = await db.from("sales_response_drafts").select("*").eq("id", id).in("status", ["draft", "send_failed"]).single();
   if (readError || !draft) return { ok: false, errorCode: "response_unavailable" };
+  // Previously generated deposit drafts and pasted checkout links cannot bypass quote review.
+  if (draft.response_type === "deposit_request" ||
+      /proposal-checkout|(?:checkout|buy)\.stripe\.com/i.test([subject, body, draft.body_text].join("\n"))) {
+    return { ok:false, errorCode:"payment_review_required" };
+  }
 
   const approvedAt = new Date().toISOString();
   const { data: claimed, error: claimError } = await db.from("sales_response_drafts").update({

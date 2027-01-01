@@ -16,7 +16,7 @@ export async function GET(request) {
   const tokenHash = hashKey(token);
   const db = getSupabaseAdmin();
   const { data: paymentRequest, error: requestError } = await db.from("payment_requests")
-    .select("*,proposals(id,recipient_email,package_name,status)")
+    .select("*,proposals(id,recipient_email,package_name,status,metadata,deal_id,prospect_id,subject,body_text,price,currency,deposit_url,expires_on,updated_at,approved_by,provider_message_id)")
     .eq("public_token_hash", tokenHash)
     .maybeSingle();
   if (requestError) return new Response("Payment lookup unavailable", { status: 503 });
@@ -35,7 +35,14 @@ export async function GET(request) {
   if (!proposal || !["approved", "sent"].includes(proposal.status)) {
     return new Response("Proposal is no longer payable", { status: 410 });
   }
-  if (paymentRequest.deal_id) {
+  const guarded=process.env.EDDY_CLOSING_GUARDS_ENABLED==="true" ||
+    Boolean(proposal.metadata?.closing_guarded || proposal.metadata?.closing_approval);
+  if (guarded) {
+    const { checkoutEvidence }=await import("@/lib/server/office/closing-guard");
+    if (!await checkoutEvidence(db,proposal,paymentRequest)) {
+      return new Response("This quote needs a fresh review before payment. Please contact Teamtastic.",{status:409});
+    }
+  } else if (paymentRequest.deal_id) {
     const { data: deal, error: dealError } = await db.from("deals").select("prospect_id").eq("id", paymentRequest.deal_id).maybeSingle();
     if (dealError || !deal) return new Response("Deal verification unavailable", { status: 503 });
     if (deal?.prospect_id) {
@@ -54,6 +61,13 @@ export async function GET(request) {
     });
     if (paymentRequest.stripe_checkout_session_id) {
       const existing = await stripe.checkout.sessions.retrieve(paymentRequest.stripe_checkout_session_id, { expand: ["payment_intent.latest_charge"] });
+      if (guarded && (existing.id!==paymentRequest.stripe_checkout_session_id ||
+          existing.metadata?.payment_request_id!==paymentRequest.id || existing.metadata?.proposal_id!==proposal.id ||
+          existing.metadata?.deal_id!==paymentRequest.deal_id || existing.metadata?.payment_kind!==paymentRequest.payment_kind ||
+          existing.amount_total!==paymentRequest.amount_due_now_cents || existing.currency!==paymentRequest.currency ||
+          existing.customer_email!==proposal.recipient_email)) {
+        return new Response("Payment details require review.",{status:409});
+      }
       if (["paid", "pending", "action_required", "refunded", "partially_refunded"].includes(checkoutPaymentState(existing).status)) return Response.redirect(`${origin}${paymentReturnPath(existing.id)}`, 303);
       if (existing.status !== "open" || !safeCheckoutUrl(existing.url)) return new Response("This checkout is no longer available. Please request a refreshed payment link.", { status: 410 });
       return Response.redirect(existing.url, 303);
@@ -69,7 +83,9 @@ export async function GET(request) {
         price_data: {
           currency: paymentRequest.currency,
           unit_amount: paymentRequest.amount_due_now_cents,
-          product_data: { name: proposal.package_name },
+          product_data: { name: guarded
+            ? proposal.package_name + (paymentRequest.payment_kind==="deposit" ? " — Deposit" : " — Full payment")
+            : proposal.package_name },
         },
       }],
       metadata: {
@@ -85,11 +101,14 @@ export async function GET(request) {
     });
 
     if (!session.id || !safeCheckoutUrl(session.url)) return new Response("Checkout provider response unavailable. Please retry this link.", { status: 503 });
-    const { data: linked, error: linkError } = await db.from("payment_requests").update({
+    const linkage = db.from("payment_requests").update({
       stripe_checkout_session_id: session.id,
       status: "checkout_created",
       updated_at: new Date().toISOString(),
-    }).eq("id", paymentRequest.id).in("status", ["active", "checkout_created"]).select("id").single();
+    }).eq("id", paymentRequest.id).in("status", ["active", "checkout_created"]);
+    if (guarded) linkage.eq("updated_at",paymentRequest.updated_at).eq("status","active")
+      .is("stripe_checkout_session_id",null).gt("expires_at",new Date().toISOString());
+    const { data: linked, error: linkError } = await linkage.select("id").single();
     if (linkError || !linked) return new Response("Checkout linkage failed. Please retry this link.", { status: 503 });
     return Response.redirect(session.url, 303);
   } catch { return new Response("Checkout provider is temporarily unavailable. Please retry this link.", { status: 503 }); }
