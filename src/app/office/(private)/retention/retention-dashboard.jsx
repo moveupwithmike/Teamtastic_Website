@@ -41,7 +41,7 @@ function Opportunity({ card, days }) {
         <div><dt>Internal review</dt><dd>{paid ? "Check organizer feedback and the latest conversation before considering another event." :
           "Check the original decision and any agreed follow-up date. Respect prior declines."}</dd></div>
       </dl>
-      <p>Contact permission has not been established. No message is prepared.</p>
+      <p>Contact permission has not been established by this review. Check the Opportunity Calendar for timing.</p>
     </details>
   );
 }

@@ -308,3 +308,30 @@ it("preserves unrelated priorities but hides the legacy list on inconsistent cal
     expect(document.body).not.toHaveTextContent(/private|Legacy only/);
   }
 });
+
+it("offers the same private check only for due reviews, never for future or archive entries", async () => {
+  vi.stubEnv("EDDY_RETENTION_PREVIEW_ENABLED", "true");
+  vi.stubEnv("EDDY_RETENTION_PREVIEW_KEY", "ab".repeat(32));
+  vi.stubEnv("EDDY_WARM_PROSPECTS_OWNER_EMAIL", user.email);
+  const clock = vi.spyOn(Date, "now").mockReturnValue(Date.parse(asOf));
+  try {
+    const ctx = briefFixture([general, lost(2, asOf), { ...customer, id: id(3) }], [clue]);
+    ctx.sales.mailboxCurrent = true;
+    vi.mocked(loadPreviousInquiries).mockResolvedValue([{ id: clue.id, confidence: "high" }]);
+    const calendar = await loadOpportunityCalendar(ctx, 1);
+    const brief = await loadSalesBrief(ctx);
+    expect(calendar.entries.filter(entry => entry.preview)).toHaveLength(2);
+    expect(calendar.archive.entries[0]).not.toHaveProperty("preview");
+    expect(previous(brief).cards[0].preview).toEqual(expect.any(String));
+    expect(brief.calendar.losses[0].preview).toEqual(expect.any(String));
+    expect(brief.calendar.next[0]).not.toHaveProperty("preview");
+    expect(JSON.stringify({ brief, calendar })).not.toMatch(/11111111-|private-id|prospect|@|Hi Organizer/);
+    for (const view of [<OpportunityCalendar key="calendar" calendar={calendar} />, <MorningSalesBrief key="brief" brief={brief} />]) {
+      const { container } = render(view);
+      expect(screen.getAllByText("Preview draft")).toHaveLength(2);
+      expect(container.querySelector("form,textarea,input,[contenteditable],a[href^='mailto:']")).toBeNull();
+    }
+  } finally {
+    clock.mockRestore();
+  }
+});

@@ -1,4 +1,5 @@
 import { CalendarDays, LockKeyhole, Archive } from "lucide-react";
+import Preview from "./preview";
 import styles from "./opportunity-calendar.module.css";
 
 import { bands, rules } from "../calendar-labels";
@@ -86,6 +87,7 @@ function Entry({ entry, today }) {
         {!archive && <p>{entry.state === "waiting" ? "Wait for eligibility to be verified."
           : lost ? "Review the original decision and any agreed follow-up date."
           : "Check the last event’s feedback and the organizer’s preferences."}</p>}
+        {!archive && entry.band === 0 && entry.preview && <Preview key={entry.preview} token={entry.preview} />}
       </div>
     </details>
   );

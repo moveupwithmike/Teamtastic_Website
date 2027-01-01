@@ -1,0 +1,22 @@
+.preview {
+  margin: .9rem 0 .25rem;
+  color: #c0d0e3;
+  font-size: .86rem;
+  overflow-wrap: anywhere;
+}
+.preview button {
+  padding: .5rem .85rem;
+  margin: 0 .8rem .4rem 0;
+  font-weight: 650;
+  color: #99f6e4;
+  background: #103039;
+  border: 1px solid #317c7c;
+  border-radius: .6rem;
+  cursor: pointer;
+}
+.preview button:hover { background: #17454c; }
+.preview button:focus-visible { outline: 2px solid #99f6e4; outline-offset: 3px; }
+.preview article { padding: 1rem; background: #0b1322; border-radius: .8rem; margin-top: .55rem; }
+.preview small { font-size: .82rem; color: #99f6e4; }
+.preview h5 { padding-top: .85rem; margin: .85rem 0; border-top: 1px solid #30405b; font-size: 1rem; font-weight: 650; color: white; }
+.copy { white-space: pre-line; line-height: 1.55; color: #d9e5f4; max-width: 62ch; }

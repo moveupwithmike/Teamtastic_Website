@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { BellRing, CalendarClock, ChevronDown, Eye, FileText, History, Inbox, Search, Sunrise } from "lucide-react";
 import { bands, rules } from "./calendar-labels";
+import Preview from "./retention/preview";
 import styles from "./morning-sales-brief.module.css";
 
 const groups = {
@@ -104,6 +105,7 @@ function CalendarReview({ card, first = false }) {
           : lost ? "Check the recorded decision and any agreed follow-up date."
           : "Review event feedback and organizer preferences."} No outreach is authorized.</dd>
       </dl>
+      {!card.upcoming && !card.waiting && card.preview && <Preview key={card.preview} token={card.preview} />}
     </details>
   );
 }
@@ -141,8 +143,8 @@ function CalendarOutlook({ calendar }) {
   );
 }
 
-// Selection and expansion only affect this view. There are no action handlers,
-// provider clients or browser-side data requests.
+// Selection and expansion stay local. Only the optional private preview
+// requests a fresh read after an explicit click.
 export default function MorningSalesBrief({ brief }) {
   const [selection, select] = useState(null);
   if (!brief) return null;
