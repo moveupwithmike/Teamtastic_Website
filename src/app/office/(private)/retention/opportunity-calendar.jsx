@@ -1,11 +1,8 @@
 import { CalendarDays, LockKeyhole, Archive } from "lucide-react";
 import styles from "./opportunity-calendar.module.css";
 
-const bands = ["Due or overdue", "Next 30 days", "31–60 days", "61–90 days", "Beyond 90 days"];
-const rules = {
-  holiday: "Corporate holiday", largeHoliday: "Large holiday event", retreat: "Retreat or offsite",
-  appreciation: "Employee appreciation", reunion: "Family reunion", annual: "Annual event", quarterly: "Quarterly event",
-};
+import { bands, rules } from "../calendar-labels";
+
 const reasons = {
   contact: "Contact restrictions", payment: "Payment or event status", activity: "Other activity",
   concern: "Unresolved issue", loss: "Prior decision", evidence: "Evidence changed", processor: "Verification pending",

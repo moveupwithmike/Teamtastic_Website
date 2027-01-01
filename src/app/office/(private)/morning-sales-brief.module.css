@@ -50,3 +50,39 @@
   .row dl { grid-template-columns: 1fr; gap: .12rem; }
   .row dd { margin-bottom: .5rem; }
 }
+.outlook {
+  margin-top: 1.25rem;
+  padding: clamp(.85rem, 2vw, 1.2rem);
+  background: #071b28;
+  border: 1px solid #70d8ca40;
+  border-radius: 1rem;
+}
+.outlook header, .outlook h3 { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.outlook header { justify-content: space-between; margin-bottom: .5rem; }
+.outlook h3 { font-size: 1rem; font-weight: 700; }
+.outlook h3 svg, .window, .outlook a { color: #99f6e4; }
+.outlook a, .window { font-size: .82rem; }
+.outlook a { text-underline-offset: .25rem; text-decoration: underline; }
+.outlook a:focus-visible { outline: 2px solid #99f6e4; outline-offset: .3rem; }
+.outlook h4 { color: #c8f6ee; margin: 1.1rem 0 .2rem; font-weight: 650; }
+.outlook .row { margin-top: .4rem; }
+.outlook .row summary { padding: .65rem .1rem; }
+.periods {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .45rem;
+  margin-top: .85rem;
+  font-variant-numeric: tabular-nums;
+}
+.periods div { padding: .7rem .85rem; background: #102c38; border-radius: .65rem; }
+.periods div:first-child { background: #30263a; }
+.periods dt { font-size: .8rem; color: #cad6e4; }
+.periods dd { color: #99f6e4; font-weight: 680; font-size: 1.3rem; }
+.periods div:first-child dd { color: #efd2ff; }
+.outlook .clues { color: #d5c1fa; margin-top: .9rem; }
+@media (max-width: 700px) {
+  .periods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .periods div:first-child { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; }
+  .row summary { flex-wrap: wrap; }
+  .window { order: 3; flex-basis: 100%; }
+}

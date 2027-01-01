@@ -5,6 +5,8 @@ import { fireEvent, within } from "@testing-library/dom";
 import { renderToStaticMarkup } from "react-dom/server";
 import { loadPreviousInquiries } from "@/lib/server/office/previous-inquiries";
 import { loadOpportunityCalendar } from "@/lib/server/office/opportunity-calendar";
+import { loadSalesBrief } from "@/lib/server/office/morning-sales-brief";
+import MorningSalesBrief from "../morning-sales-brief";
 import OpportunityCalendar from "./opportunity-calendar";
 
 vi.mock("server-only", () => ({}));
@@ -181,4 +183,128 @@ it("reads all windows beyond the legacy card limit with bounded batches", async 
   expect(calendar).toMatchObject({ counts: [81,0,0,0,0] });
   expect(ctx.reads).toHaveLength(9);
   expect(ctx.reads.every(read => read.ids.length <= 40)).toBe(true);
+});
+
+const general = { ...customer, events: [{ ...customer.events[0], category: "general" }] };
+const previous = brief => brief.sections.find(section => section.key === "previous");
+
+function briefFixture(rows, archive = []) {
+  vi.stubEnv("EDDY_SALES_BRIEF_ENABLED", "true");
+  vi.stubEnv("EDDY_SALES_BRIEF_OWNER_ID", user.id);
+  const ctx = fixture(rows, archive);
+  const sales = { version: 1, asOf, mailboxCurrent: false, sections: {
+    previous: { total: 1, cards: [{ name: "Legacy only", communication: "hold", reason: "cooldown" }] },
+    research: { total: 1, cards: [{ name: "Independent task", communication: "hold", reason: "research" }] },
+  } };
+  const messages = { data: [], count: 0 };
+  const query = {
+    select: vi.fn().mockReturnThis(), in: vi.fn().mockReturnThis(),
+    eq: vi.fn().mockReturnThis(), lte: vi.fn().mockReturnThis(),
+    order: vi.fn(field => field === "id" ? messages : query),
+  };
+  const db = {
+    rpc: vi.fn((name, args, options) => name === "get_eddy_morning_sales_brief"
+      ? { data: sales } : ctx.db.rpc(name, args, options)),
+    from: vi.fn(table => table === "eddy_sales_messages" ? query : ctx.db.from(table)),
+  };
+  return { ...ctx, sales, messages, query, db };
+}
+
+it("requires both pilots for calendar reads and preserves the single-pilot brief", async () => {
+  const ctx = briefFixture([general]);
+  vi.stubEnv("EDDY_SALES_BRIEF_ENABLED", "false");
+  expect(await loadSalesBrief(ctx)).toBeNull();
+  expect(ctx.db.rpc).not.toHaveBeenCalled();
+  vi.stubEnv("EDDY_SALES_BRIEF_ENABLED", "true");
+  vi.stubEnv("EDDY_RETENTION_OWNER_ID", "someone-else");
+  const brief = await loadSalesBrief(ctx);
+  expect(brief.calendar).toBeUndefined();
+  expect(previous(brief).cards[0].name).toBe("Legacy only");
+  expect(ctx.db.rpc).toHaveBeenCalledExactlyOnceWith("get_eddy_morning_sales_brief");
+  expect(ctx.db.from).not.toHaveBeenCalled();
+});
+
+it("uses only open customer windows in today's priorities and separates losses and later dates", async () => {
+  const ctx = briefFixture([general, lost(2, asOf), lost(3, "2027-03-14T06:00:00Z"),
+    { ...customer, id: id(4) }, { ...customer, id: id(5), hold: "concern" }]);
+  const brief = await loadSalesBrief(ctx);
+  expect(previous(brief)).toMatchObject({ total: 1, cards: [{ company: "Example 0", prior: "2026-12-13" }] });
+  expect(brief.calendar).toMatchObject({ ready: true, lostTotal: 1, losses: [{ company: "Example 1" }],
+    upcoming: [1, 0, 0, 1], next: [{ company: "Example 2", waiting: true },
+      { company: "Example 3", rule: "holiday", day: "2027-08-15" }] });
+  expect(ctx.db.rpc.mock.calls).toEqual([["get_eddy_morning_sales_brief"], ["get_eddy_retention_timing", {}, { get: true }]]);
+  expect(JSON.stringify(brief)).not.toMatch(/11111111-|private|Legacy only|Example 4|@|prospect_id/);
+  const { container } = render(<MorningSalesBrief brief={brief} />);
+  expect(screen.getByText("Example 0").closest("details")).toHaveTextContent("No outreach is authorized");
+  expect(screen.getByText("Example 2").closest("details")).toHaveTextContent("Earliest review");
+  expect(screen.getByText("Example 3").closest("details")).toHaveTextContent("Aug 15, 2027 – Sep 14, 2027");
+  expect(screen.getByText("Example 3").closest("details")).toHaveTextContent("Wait for the planning window");
+  expect(screen.getByText(/Gmail sync is incomplete/)).toBeInTheDocument();
+  expect(screen.getByRole("link")).toHaveAttribute("href", "/office/retention#calendar-title");
+  expect(screen.getAllByRole("button")).toHaveLength(6);
+  expect(container.querySelector("form,input,textarea,[contenteditable]")).toBeNull();
+  expect(container).not.toHaveTextContent("Previous Inquiries");
+});
+
+it("keeps the latest inbound hold without reading message bodies or held names", async () => {
+  const ctx = briefFixture([general, lost(2, asOf)]);
+  const reply = (i, classification) => ({ prospect_id: id(1000 + i), classification });
+  ctx.messages.data = [reply(0, "out_of_office"), reply(1, "interested"), reply(1, "out_of_office")];
+  ctx.messages.count = 3;
+  const brief = await loadSalesBrief(ctx);
+  expect(previous(brief)).toMatchObject({ total: 0, cards: [] });
+  expect(brief.calendar.lostTotal).toBe(1);
+  expect(ctx.query.select).toHaveBeenCalledWith("prospect_id,classification", { count: "exact" });
+  expect(ctx.query.eq).toHaveBeenCalledWith("direction", "inbound");
+  expect(ctx.query.lte).toHaveBeenCalledWith("received_at", asOf);
+  expect(ctx.query.order.mock.calls).toEqual([["received_at", { ascending: false }], ["id"]]);
+  expect(ctx.reads.find(read => read.table === "eddy_sales_prospects").ids).toEqual([id(1001)]);
+});
+
+it("limits previews without reducing totals", async () => {
+  const ctx = briefFixture([...Array.from({ length: 13 }, (_, i) => ({ ...general, id: id(i + 1) })),
+    ...Array.from({ length: 4 }, (_, i) => lost(i + 50, asOf)),
+    ...Array.from({ length: 4 }, (_, i) => lost(i + 60, "2027-04-01T00:00:00Z"))]);
+  const brief = await loadSalesBrief(ctx);
+  expect(previous(brief).total).toBe(13);
+  expect(previous(brief).cards).toHaveLength(12);
+  expect(brief.calendar.lostTotal).toBe(4);
+  expect(brief.calendar.losses).toHaveLength(3);
+  expect(brief.calendar.upcoming).toEqual([4,0,0,0]);
+  expect(brief.calendar.next).toHaveLength(3);
+});
+
+it("uses owner-only inquiry counts as context without exposing archived contacts", async () => {
+  vi.stubEnv("EDDY_WARM_PROSPECTS_OWNER_EMAIL", user.email);
+  const archive = [clue, { ...clue, id: id(22), hold: "declined" }];
+  vi.mocked(loadPreviousInquiries).mockResolvedValueOnce(archive.map(row => ({ id: row.id, confidence: "high" })));
+  const ctx = briefFixture([], archive);
+  const brief = await loadSalesBrief(ctx);
+  expect(brief.calendar).toMatchObject({ clues: 1, lostTotal: 0, upcoming: [0,0,0,0] });
+  expect(previous(brief).total).toBe(0);
+  expect(ctx.db.from).not.toHaveBeenCalled();
+  render(<MorningSalesBrief brief={brief} />);
+  expect(screen.getByText(/1 seasonal clue/)).toHaveTextContent("Context only");
+  expect(JSON.stringify(brief)).not.toMatch(/11111111-|Former inquiry/);
+  vi.mocked(loadPreviousInquiries).mockResolvedValueOnce([]);
+  expect((await loadSalesBrief(ctx)).calendar).toMatchObject({ ready: true, clues: null });
+});
+
+it("preserves unrelated priorities but hides the legacy list on inconsistent calendar reads", async () => {
+  for (const invalidate of [
+    ctx => { ctx.messages.count = 1; },
+    ctx => { ctx.tables.companies = []; },
+    ctx => { ctx.sales.asOf = "2027-03-14T04:59:59Z"; },
+    ctx => { ctx.db.from.mockImplementation(() => { throw Error("private"); }); },
+  ]) {
+    const ctx = briefFixture([general]);
+    invalidate(ctx);
+    const brief = await loadSalesBrief(ctx);
+    expect(brief).toMatchObject({ ready: true, calendar: { ready: false } });
+    expect(previous(brief)).toEqual({ key: "previous", total: null, cards: [] });
+    render(<MorningSalesBrief brief={brief} />);
+    expect(screen.getByRole("alert")).toHaveTextContent("Calendar unavailable");
+    expect(screen.getByText("Independent task")).toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent(/private|Legacy only/);
+  }
 });

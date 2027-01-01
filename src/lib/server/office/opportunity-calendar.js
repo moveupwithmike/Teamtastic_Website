@@ -30,9 +30,34 @@ function label(value) {
   return value?.trim().slice(0, 100) || null;
 }
 
+// The sales brief also excludes a latest out-of-office reply. Retain that
+// check when calendar reviews replace its older cooldown list. Fetch only
+// classification and matching keys, never subjects or message bodies.
+async function briefHolds(db, people, asOf) {
+  const held = new Set();
+  const seen = new Set();
+  for (let i = 0; i < people.length; i += 40) {
+    const batch = people.slice(i, i + 40);
+    const { data, count, error } = await db.from("eddy_sales_messages")
+      .select("prospect_id,classification", { count: "exact" }).in("prospect_id", batch)
+      .eq("direction", "inbound").lte("received_at", asOf)
+      .order("received_at", { ascending: false }).order("id");
+    verify(!error && Array.isArray(data) && data.length === count);
+    for (const message of data) {
+      verify(batch.includes(message.prospect_id) && (message.classification === null || typeof message.classification === "string"));
+      if (seen.has(message.prospect_id)) continue;
+      seen.add(message.prospect_id);
+      if (["out_of_office", "not_now", "not_interested", "unsubscribe", "complaint", "legal"].includes(message.classification)) {
+        held.add(message.prospect_id);
+      }
+    }
+  }
+  return held;
+}
+
 // Resolve the exact eligibility or closed-loss ID. The older dashboard's first
 // 50 cards cannot reliably identify a window by date or company.
-async function salesLabels(db, rows) {
+async function salesLabels(db, rows, briefAsOf) {
   const customers = rows.filter(row => row.kind === "customer");
   const bookings = await byId(db, "rebooking_eligibilities",
     "id,completed_deal_id,status,eligible_at,eddy_review_ready_at", customers.map(row => row.id));
@@ -52,10 +77,12 @@ async function salesLabels(db, rows) {
     return deal.prospect_id;
   });
   verify(new Set(people).size === people.length);
-  const prospects = await byId(db, "eddy_sales_prospects", "id,full_name,company_id", people);
+  const held = briefAsOf ? await briefHolds(db, people, briefAsOf) : new Set();
+  const prospects = await byId(db, "eddy_sales_prospects", "id,full_name,company_id", people.filter(id => !held.has(id)));
   const companies = await byId(db, "companies", "id,name",
     [...prospects.values()].map(person => person.company_id).filter(Boolean));
   return rows.map((row, i) => {
+    if (held.has(people[i])) return null;
     const person = prospects.get(people[i]);
     return {
       person: label(person.full_name), company: label(companies.get(person.company_id)?.name),
@@ -103,25 +130,33 @@ function horizon(day, today, waiting) {
   return delta <= 30 ? 1 : delta <= 60 ? 2 : delta <= 90 ? 3 : 4;
 }
 
-export async function loadOpportunityCalendar(officeContext, archiveCount) {
+export async function loadOpportunityCalendar(officeContext, archiveCount, { forBrief = false } = {}) {
   const timing = await loadRetentionTiming(officeContext);
   if (!timing) return null;
   if (!timing.ready) return { ready: false };
   try {
     const today = dateInTimeZone(new Date(timing.asOf), office);
     const rows = timing.rows.filter(row => row.state === "review" || row.state === "waiting");
-    const labels = await salesLabels(officeContext.db, rows);
+    const labels = await salesLabels(officeContext.db, rows, forBrief ? timing.asOf : null);
     const counts = [0, 0, 0, 0, 0];
-    const entries = rows.map((row, index) => {
+    const entries = rows.flatMap((row, index) => {
+      if (!labels[index]) return [];
       // One entry per opportunity. Keep the generic review and anniversary as
       // details when a more specific planning window is available.
       const day = row.planning?.from ?? dateInTimeZone(new Date(row.reviewAt), office);
       const band = horizon(day, today, row.state === "waiting");
       counts[band]++;
-      return { ...labels[index], day, band, kind: row.kind, state: row.state, reviewAt: row.reviewAt,
+      return [{ ...labels[index], day, band, kind: row.kind, state: row.state, reviewAt: row.reviewAt,
         date: row.date, anniversary: row.anniversary, leadDays: row.leadDays, planning: row.planning,
-        confidence: row.confidence, explanation: row.explanation };
+        confidence: row.confidence, explanation: row.explanation }];
     });
+    // The owner-only archive was validated by loadRetentionTiming. A brief
+    // needs just a count and must never resolve an archived person's name.
+    if (forBrief) {
+      const clues = timing.archive === undefined ? undefined :
+        timing.archive === null ? null : timing.archive.filter(row => row.state === "context").length;
+      return { ready: true, today, entries: ordered(entries), counts, clues };
+    }
     const archive = await archiveCalendar(officeContext.db, timing.archive, archiveCount);
     return { ready: true, today, entries: ordered(entries), counts, excluded: omissions(timing.rows), archive };
   } catch {
