@@ -32,7 +32,7 @@ p,.info,dt{color:var(--slate)}
 .controls{margin:0 0 20px;flex-wrap:wrap}
 .controls select{flex:1 1 270px;font-size:15px}.controls label{font-weight:600;font-size:14px}
 .primary{background:var(--teal);color:#fff;border-color:var(--teal)}
-#log{height:clamp(300px,41vh,525px);overflow:auto;padding:23px 22px;background:#fbfcfd;overscroll-behavior:contain}
+#log{min-height:145px;overflow:auto;padding:23px 22px;background:#fbfcfd;overscroll-behavior:contain}
 .msg{max-width:85%;width:fit-content;overflow-wrap:anywhere;margin:0 0 20px}
 .msg b{font-size:12px;color:var(--slate);display:block;padding:0 4px 4px}
 .msg div{background:#e8eff5;border-radius:3px 16px 16px 16px;padding:13px 16px;font-size:15px}
@@ -55,7 +55,7 @@ dd{font-weight:600;text-align:right;overflow-wrap:anywhere}dd.empty{color:#687c9
 [hidden]{display:none!important}
 @media(max-width:790px){.layout{grid-template-columns:1fr}.brand span{display:none}header{margin:22px 0 18px}
 .controls label{width:100%}.controls select{flex-basis:55%;max-width:100%}.controls button{flex:auto}
-#log{height:325px;padding:15px}.msg{max-width:93%}footer,.panel,.top{padding:15px}
+#log{padding:15px}.msg{max-width:93%}footer,.panel,.top{padding:15px}
 .compose button{padding-inline:10px}.compose input{padding-inline:10px;font-size:16px}
 .row{flex-wrap:wrap}.offline{font-size:10px}.actions button{font-size:12px}}
 </style>
@@ -65,18 +65,18 @@ dd{font-weight:600;text-align:right;overflow-wrap:anywhere}dd.empty{color:#687c9
 <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="#122a43" stroke-width="2.6" stroke-linecap="round"><path d="M7 14v4m4.5-9v14M16 6v20m4.5-15v10M25 14v4"/></svg>
 Eddy <span>Teamtastic</span></div><div class="offline">● &nbsp; Offline practice</div></div></nav>
 <main class="wrap">
-<header><span class="eyebrow">Phase 6A &nbsp; / &nbsp; Receptionist</span><h1>Practice a customer call</h1>
+<header><span class="eyebrow">Phase 6 &nbsp; / &nbsp; Receptionist</span><h1>Practice a customer call</h1>
 <p>Type as the caller or run a scenario. Use fictional details only. No microphone, real calls, bookings or outreach.</p></header>
 <div class="controls"><label for="scenario">Practice scenario</label><select id="scenario"></select>
 <button id="run">Run scenario</button><button id="clear">New call</button></div>
 <div class="layout">
 <section class="card" aria-labelledby="call-title">
-<div class="top row"><h2 id="call-title">Conversation</h2><div id="result" role="status"></div><button type="button" id="end">End &amp; clear</button></div>
+<div class="top row"><h2 id="call-title">Latest reply</h2><div id="result" role="status"></div><button type="button" id="end">End &amp; clear</button></div>
 <div id="log" role="log" aria-label="Practice conversation" tabindex="0"></div>
 <footer>
 <div id="choices" class="actions"></div>
 <form class="compose" autocomplete="off"><input id="input" type="text" maxlength="320" placeholder="Type a caller reply…" aria-label="Caller reply" autocomplete="off" spellcheck="false"><button class="primary" id="reply">Reply</button></form>
-<p class="info" id="prompt">Practice replies stay in this window. End the call to clear them.</p>
+<p class="info" id="prompt">Use fictional details only. Ending the call clears them.</p>
 </footer></section>
 <aside class="card"><div class="top"><h2>Owner review</h2></div>
 <div class="panel"><div id="state" class="tag"></div><p id="guidance"></p>
