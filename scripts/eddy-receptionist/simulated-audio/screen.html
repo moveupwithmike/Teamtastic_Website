@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; media-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eddy · Audio rehearsal</title>
+<style>
+:root{--navy:#10283f;--ink:#142e43;--slate:#526578;--line:#d7e1e7;--teal:#006d64;--green:#a3f3d6}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f7;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+h1,h2,p,dd,dl{margin:0}
+h1{font-size:clamp(27px,4vw,38px);letter-spacing:-.045em;line-height:1.16;margin:5px 0 9px}
+h2{font-size:18px;letter-spacing:-.025em} p,dt{color:var(--slate)}
+.wrap{width:min(1110px,93%);margin:auto}
+nav{background:var(--navy);color:white}
+.row,.controls,.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row{justify-content:space-between}nav .wrap{min-height:62px}
+.brand{font-weight:730;font-size:20px;letter-spacing:-.04em}
+.brand svg{background:var(--green);border-radius:10px}
+.brand span{font-size:14px;font-weight:400;color:#d2e5f5;letter-spacing:0;border-left:1px solid #748498;padding-left:12px}
+.micro{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.11em;color:var(--teal)}
+nav .micro,.player .micro{color:var(--green)}
+header{margin:26px 0 22px}
+#total{background:#dcf3e8;padding:9px 15px;color:#096151;border-radius:26px;font-size:14px;font-weight:650}
+#total.fail{background:#ffe9d7;color:#8b3d0e}
+button,select{font:inherit;border:1px solid var(--line);padding:11px 15px;cursor:pointer;background:white;color:var(--ink);border-radius:11px;min-width:0}
+button{font-size:14px;font-weight:620}
+button:hover:enabled,select:hover{border-color:#37ab96}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #23ad99;outline-offset:3px}
+#case{flex:1 1 220px;width:100%;font-weight:600}
+#stop{background:#ffefeb;color:#a63121;border-color:#f6cfc8}
+.controls{margin-bottom:18px}.controls label{font-size:14px;font-weight:630}
+.grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);align-items:start;gap:18px}
+.panel{border:1px solid var(--line);background:white;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px #183c4b06}
+.player{background:var(--navy);color:white;padding:23px}
+.player p{color:#e1edf8}
+#goal{margin:6px 0 18px;font-size:16px;min-height:48px}
+#clock{font:500 14px ui-monospace,monospace;color:#d6e7f8}
+#timeline{display:flex;gap:4px;height:48px;align-items:center}
+#timeline i{flex:1;height:14px;background:#415a73;border-radius:4px}
+#timeline .start,#timeline .final{height:38px}
+#timeline .tick{height:24px}
+#timeline .past{background:#5eb7ab}
+#timeline .active{height:48px;background:#f8c980}
+#position{width:100%;accent-color:#9de9cf;margin:10px 0 3px;cursor:pointer}
+.step{font-size:13px;color:#bdd4e4}
+.player .controls{margin:18px 0 0}
+.player button{background:transparent;color:white;border-color:#557088;padding:9px 14px}
+.player #run{color:#102c3c;background:var(--green);border-color:var(--green);min-width:96px}
+.body{padding:20px 22px}
+#caption{color:#455976;font-size:14px;margin:7px 0 15px;overflow-wrap:anywhere}
+#reply{font-size:17px;font-weight:520;color:var(--ink);margin-top:6px;min-height:52px;overflow-wrap:anywhere}
+.badge{font-size:12px;font-weight:670;letter-spacing:.02em;padding:5px 10px;background:#eaf2fa;border-radius:12px}
+#facts{display:grid;gap:10px;margin:14px 0}
+#facts div{display:flex;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid #e2e9ee;font-size:14px}
+dd{text-align:right;font-weight:640;overflow-wrap:anywhere}
+#outcome{border-radius:12px;background:#e5f5ef;color:#165c51;padding:14px;font-size:14px;font-weight:550}
+#counters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:18px}
+#counters div{background:#f0f4f7;padding:10px;border-radius:10px;color:var(--slate);font-size:12px;text-align:center}
+#counters strong{display:block;font-size:20px;color:var(--navy)}
+.foot{text-align:center;font-size:13px;margin:20px 0 36px}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}.brand span{display:none}.player,.body{padding:16px}
+header{margin:19px 0}.controls label{width:100%}#case{flex-basis:100%}.controls button{flex:auto}.player button{padding:9px}
+#goal{min-height:0}.player #run{min-width:70px}.micro{font-size:10px}.player .controls{gap:6px}#timeline{gap:2px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap row"><div class="brand"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#10283f" stroke-width="2.5" stroke-linecap="round"><path d="M7 14v4m4.5-9v14M16 6v20m4.5-15v10M25 14v4"/></svg>Eddy <span>Teamtastic</span></div><div class="micro">Offline · Simulated audio</div></div></nav>
+<main class="wrap">
+<header class="row"><div><span class="micro">Phase 6B.1 · Receptionist</span>
+<h1>Voice rehearsal</h1><p>Step through a fictional call. The timeline is silent and uses a simulated clock.</p></div>
+<div id="total"></div></header>
+<div class="controls"><label for="case">Scenario</label><select id="case"></select><button id="reset">Restart</button><button id="stop">Stop &amp; clear</button></div>
+<div class="grid">
+<section class="panel">
+<div class="player">
+<div class="row"><span class="micro" id="event"></span><span id="clock"></span></div>
+<p id="goal"></p>
+<div id="timeline" aria-hidden="true"></div><input type="range" id="position" aria-label="Simulated event" min="0" step="1" value="0">
+<div class="row step"><span id="step"></span><span id="phase"></span></div>
+<div class="controls"><button id="run">Run</button><button id="next">Next event</button><button id="finish">See result</button></div>
+</div>
+<div class="body"><span class="micro">Fictional caller</span><p id="caption"></p><div class="row"><h2>Eddy’s reply</h2><span class="badge" id="action"></span></div><p id="reply" aria-live="polite"></p></div>
+</section>
+<aside class="panel body"><div class="row"><h2>Owner review</h2><span id="permission" class="badge"></span></div>
+<dl id="facts"></dl>
+<p id="outcome"></p>
+<div id="counters"></div></aside>
+</div>
+<p class="foot">No microphone, speech service or phone connection. No records, bookings or messages are created.</p>
+</main>
+<script>__CODE__</script>
+</body>
+</html>
