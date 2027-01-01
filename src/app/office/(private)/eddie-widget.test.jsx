@@ -43,7 +43,7 @@ describe("EddieWidget", () => {
   });
 });
 
-it.each(["prospect-research", "connected-marketing"])("keeps %s free of chat and automatic question handling", async segment => {
+it.each(["prospect-research", "connected-marketing", "closing"])("keeps %s free of chat and automatic question handling", async segment => {
   const navigation = await import("next/navigation");
   const path = vi.spyOn(navigation, "usePathname").mockReturnValue("/office/" + segment);
   const request = vi.fn();

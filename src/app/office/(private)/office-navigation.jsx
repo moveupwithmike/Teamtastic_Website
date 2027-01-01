@@ -64,7 +64,7 @@ function GroupMenu({ group }) {
   );
 }
 
-export default function OfficeNavigation({ showRetention = false, showResearch = false, showMarketing = false } = {}) {
+export default function OfficeNavigation({ showRetention = false, showResearch = false, showMarketing = false, showClosing = false } = {}) {
   const groups = GROUPS.map(group => {
     if (group.label === "Marketing" && showMarketing) {
       return { ...group, links: [["Connected marketing", "/office/connected-marketing"], ...group.links] };
@@ -73,6 +73,7 @@ export default function OfficeNavigation({ showRetention = false, showResearch =
     ? { ...group, links: [...group.links,
       ...(showRetention ? [["Retention & Reactivation", "/office/retention"]] : []),
       ...(showResearch ? [["Prospect research", "/office/prospect-research"]] : []),
+      ...(showClosing ? [["Proposals & closing", "/office/closing"]] : []),
     ] }
     : group;
   });
