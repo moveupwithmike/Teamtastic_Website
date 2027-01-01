@@ -1,4 +1,4 @@
-# Eddy prospect research · Phases 3A and 3B
+# Eddy prospect research · Phases 3A through 3C.2
 
 Local, read-only candidate. No live database, website or configuration change is part of this work. The module has no dependency on the proposed Phase 2D migration.
 
@@ -24,7 +24,17 @@ Restrictions, identity conflicts, sales overlaps and historical matches withhold
 
 Role fit describes a title. It is never evidence of buying interest. The reader accepts only reviewed HTTPS announcements on the matched company's exact domain or www host, with an explicit publication timestamp, observation time, review timestamp, future or current event date and unexpired record. Dates are UTC. The maximum publication age is 30 days. Query strings, credentials, unrelated news, ambiguous dates, conflicting duplicates and adverse headlines cannot establish timing. The display uses plain source text. It never loads an article or calls a model. Same-title syndication and duplicate URLs count once.
 
-For this initial release raw_data.published_at must be an ISO timestamp with a time zone and raw_data.event_date a calendar date. The existing collector records article_seen_at, which cannot prove publication. A future separately reviewed evidence process must supply missing fields and the review record. No automatic collector changes, external source verification, ranking, scoring writes, approval or messaging are included.
+For this initial release raw_data.published_at must be an ISO timestamp with a time zone and raw_data.event_date a calendar date. The existing collector records article_seen_at, which cannot prove publication. A future separately reviewed evidence process must supply missing fields and the review record. No automatic collector changes, external source verification, scoring writes, approval or messaging are included.
+
+## Phase 3C.1 and 3C.2 · Research priorities
+
+The optional list requires EDDY_PROSPECT_PRIORITIES_ENABLED to be exactly true on the server in addition to all three existing access checks. Leave it unset until separately authorized. Removing it restores the company view alone. This change uses the same saved-search snapshot and needs no additional migration. The original 3A/3B database reader is still a prerequisite for live use.
+
+Every visible person appears once in the priority list. Restricted people remain count-only. Only an enriched individual with an open or in-progress review, a relevant role, a unique company match and current reviewed evidence can appear under dated activity. The earliest event per person wins. Ties use the newest publication, then company and name. Publication evidence expires at the earlier of its stated expiry or exactly 30 days. Negative, conflicting and unverified current reports block promotion even alongside positive evidence. A company name alone cannot transfer activity to another person.
+
+Undated work is grouped by the next missing fact. No-match and completed reviews remain outside the ranking. Title fit indicates possible relevance only. The list adds no sales counts, Morning Sales Brief changes, tasks, new lookups, drafts or delivery actions. No score or review status is persisted.
+
+Use the fictional fixtures in page.test.jsx to verify the default-off view, owner gate, 21-person reconciliation, shared names and domains, expiry, ordering and holds. The browser receives no candidate or company IDs. The route renders server-side without a new endpoint.
 
 ## Testing and release boundaries
 
