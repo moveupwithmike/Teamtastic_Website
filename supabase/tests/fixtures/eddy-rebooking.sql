@@ -13,7 +13,7 @@ alter table public.bookings add email_normalized text, add hold_expires_at times
 -- Sales brief columns must exist before the Phase 0B views expand SELECT *.
 alter table public.prospects add full_name text, add company_id uuid, add updated_at timestamptz, add job_title text;
 alter table public.leads add company text, add occasion text, add package_interest text,
-  add preferred_event_date date, add alternate_event_date date;
+  add lead_source text, add team_size text, add event_timezone text, add preferred_event_date date, add alternate_event_date date;
 alter table public.deals add package_name text, add decision_date date, add updated_at timestamptz;
 alter table public.messages add direction text, add sent_at timestamptz, add received_at timestamptz,
   add classification_confidence numeric, add message_type text;
@@ -31,6 +31,7 @@ insert into public.system_config(id,sales_reporting_since) values (true,now()-in
 create table public.clients(id uuid primary key,primary_prospect_id uuid,status text default 'active',metadata jsonb);
 create table public.client_contacts(id uuid primary key,client_id uuid,email text,portal_role text,created_at timestamptz default now());
 create table public.events(id uuid primary key,status text,client_id uuid,scheduled_start_time timestamptz,
+  started_at timestamptz,event_timezone text,
   created_at timestamptz default now(),completed_at timestamptz,contact_email text,cancelled_at timestamptz,
   no_show_at timestamptz,title text,lifecycle_metadata jsonb,settings jsonb,archived_at timestamptz);
 create table public.rebooking_eligibilities(id uuid primary key default gen_random_uuid(),client_id uuid,client_contact_id uuid,
