@@ -30,5 +30,25 @@ begin
 end $$;
 rollback;
 SQL
+  cat supabase/tests/eddy-conversion-review.sql
+  sed -n '/^with latest as (/,/^from anchor a$/p' supabase/migrations/20270101151000_eddy_conversion_review.sql
+  cat <<'SQL'
+;
+do $$
+declare
+  doc jsonb;
+  stats jsonb;
+begin
+  select report into strict doc from comparison;
+  assert doc->>'prior'='true' and jsonb_array_length(doc->'rows')=2;
+  select v into strict stats from jsonb_array_elements(doc->'rows') v where v->>'first_day'=doc->>'first';
+  assert stats @> '{"visits":2,"actions":1,"attempts":2,"completions":1,"inquiries":2,"booked":1,"paid":1}',stats::text;
+  delete from marketing_performance_snapshots where fetched_at<now();
+  assert (select report->>'prior' from comparison)='false';
+  update marketing_performance_snapshots set metrics=metrics||'{"truncated":true}'::jsonb;
+  assert not exists(select from comparison);
+end $$;
+rollback;
+SQL
 } | docker exec -i "$container" psql -Xq -U postgres -v ON_ERROR_STOP=1
-echo "PASS connected marketing SELECT"
+echo "PASS inventory and conversion SELECTs"
