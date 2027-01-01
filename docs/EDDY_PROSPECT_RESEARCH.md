@@ -1,4 +1,4 @@
-# Eddy prospect research · Phases 3A through 3C.2
+# Eddy prospect research · Phases 3A through 3C.3
 
 Local, read-only candidate. No live database, website or configuration change is part of this work. The module has no dependency on the proposed Phase 2D migration.
 
@@ -35,6 +35,14 @@ Every visible person appears once in the priority list. Restricted people remain
 Undated work is grouped by the next missing fact. No-match and completed reviews remain outside the ranking. Title fit indicates possible relevance only. The list adds no sales counts, Morning Sales Brief changes, tasks, new lookups, drafts or delivery actions. No score or review status is persisted.
 
 Use the fictional fixtures in page.test.jsx to verify the default-off view, owner gate, 21-person reconciliation, shared names and domains, expiry, ordering and holds. The browser receives no candidate or company IDs. The route renders server-side without a new endpoint.
+
+## Phase 3C.3 · Morning Sales Brief
+
+The optional summary on both Office surfaces also requires EDDY_PROSPECT_BRIEF_ENABLED to be exactly true, with the same verified user authorized for both the sales brief and research. Leave this flag unset until separately approved. Neither the brief nor retention pilot enables research. Removing only this flag hides the summary and skips its extra snapshot read.
+
+The six queues and the Opportunity Calendar keep their existing data. There is no reliable prospect key shared by the two display contracts. The summary shows separate counts from saved searches without adding them to tasks or matching on names. It supplies the next event date when verified. Full evidence stays on the owner-only research page. Completed, unmatched and withheld records do not create work. An incomplete or stale research snapshot, a timestamp difference over one minute or a UTC day change makes the summary unavailable while preserving the rest of the brief.
+
+Test both morning-sales-brief suites with the prospect-research fixtures. Verify disabled access, overlapping groups, missing evidence, no raw research fields in the client response and unchanged calendar and task totals. No additional migration, job or sending path is required.
 
 ## Testing and release boundaries
 

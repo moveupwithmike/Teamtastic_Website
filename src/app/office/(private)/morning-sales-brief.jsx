@@ -110,6 +110,35 @@ function CalendarReview({ card, first = false }) {
   );
 }
 
+function ResearchOutlook({ research }) {
+  const { ready, dated, timing, role, hold, identity, nextDate } = research;
+  return (
+    <section className={styles.outlook} aria-labelledby="brief-research-title">
+      <header>
+        <h3 id="brief-research-title"><Search size={18} aria-hidden />Prospect research</h3>
+        <a href="/office/prospect-research">Open research priorities →</a>
+      </header>
+      {!ready ? <p role="alert">Research priorities unavailable. The saved searches could not be verified for this brief.</p> : <>
+        <p>Saved searches can overlap with open reviews above. These counts stay separate from today’s totals.</p>
+        <dl className={styles.periods}>
+          <div><dt>Dated activity</dt><dd>{dated}</dd></div>
+          <div><dt>Verify timing</dt><dd>{timing}</dd></div>
+          <div><dt>Verify role</dt><dd>{role}</dd></div>
+          <div><dt>Verify identity</dt><dd>{identity}</dd></div>
+          <div><dt>On hold</dt><dd>{hold}</dd></div>
+        </dl>
+        <p className={styles.clues}>{nextDate
+          ? <>Next event · <time dateTime={nextDate}>{day.format(new Date(nextDate))}</time>. Check who organizes it and whether planning is still open.</>
+          : timing ? "Check company announcements for upcoming events."
+          : role ? "Confirm who organizes employee events."
+          : identity ? "Verify the employer, domain and current role."
+          : hold ? "Resolve the evidence on hold before prioritizing anyone."
+          : "No research steps are due in these searches."} Research only · no outreach.</p>
+      </>}
+    </section>
+  );
+}
+
 function CalendarOutlook({ calendar }) {
   const upcoming = calendar.ready && calendar.upcoming.reduce((sum, n) => sum + n, 0);
   return (
@@ -194,6 +223,7 @@ export default function MorningSalesBrief({ brief }) {
         </div>
       </div>
       {brief.calendar && <CalendarOutlook calendar={brief.calendar} />}
+      {brief.research && <ResearchOutlook research={brief.research} />}
       <footer className={styles.note}>
         {!brief.mailboxCurrent && <strong>Gmail sync is incomplete or out of date. </strong>}
         Replies sent directly in Gmail may be missing. Check the thread before following up.
