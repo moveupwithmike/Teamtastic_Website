@@ -122,3 +122,45 @@ it("never produces copy from changed evidence or unsafe history", async () => {
   rpc.mockRejectedValueOnce(Error("private"));
   expect(await (await check(token)).json()).toEqual({ hold: "unavailable" });
 });
+
+it.each(["EDDY_RETENTION_OWNER_ID", "EDDY_SALES_BRIEF_OWNER_ID"])(
+  "keeps preview unavailable when %s belongs to a different pilot owner", async key => {
+    const token = handle();
+    vi.stubEnv(key, "other");
+    expect(handle()).toBeNull();
+    const response = await check(token);
+    expect(response.status).toBe(404);
+    expect(response.headers.get("cache-control")).toContain("no-store");
+    expect(getSupabaseAdmin).not.toHaveBeenCalled();
+    expect(rpc).not.toHaveBeenCalled();
+  }
+);
+
+it("enforces the body limit even when no Content-Length is supplied", async () => {
+  const body = JSON.stringify(handle()).padEnd(513);
+  const request = new Request(origin + "/api/office/retention-preview", {
+    method: "POST", headers: { "Content-Type": "application/json", Origin: origin }, body,
+  });
+  expect(request.headers.has("content-length")).toBe(false);
+  const response = await POST(request);
+  expect(response.status).toBe(413);
+  expect(response.headers.get("cache-control")).toContain("no-store");
+  expect(getSupabaseAdmin).not.toHaveBeenCalled();
+  expect(rpc).not.toHaveBeenCalled();
+});
+
+it.each([[512, 200], [513, 413]])("counts all %i bytes across request chunks", async (length, status) => {
+  const text = JSON.stringify(handle()).padEnd(length);
+  const body = new ReadableStream({
+    start(controller) {
+      for (const part of [text.slice(0, 64), text.slice(64, 512), text.slice(512)]) {
+        if (part) controller.enqueue(new TextEncoder().encode(part));
+      }
+      controller.close();
+    },
+  });
+  const init = { method: "POST", headers: { Origin: origin, "Content-Type": "application/json" }, body, duplex: "half" };
+  const response = await POST(new Request(origin + "/api/office/retention-preview", init));
+  expect(response.status).toBe(status);
+  expect(rpc).toHaveBeenCalledTimes(status === 200 ? 1 : 0);
+});

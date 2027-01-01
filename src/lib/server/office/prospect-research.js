@@ -130,7 +130,7 @@ function readResearch(data, ids) {
     const search = searches.get(row.search);
     check(search && --search.remaining >= 0 && typeof row.id === "string" && uuid.test(row.id) && !seen.has(row.id));
     seen.add(row.id);
-    check(Object.hasOwn(totals, row.stage));
+    check(typeof row.stage === "string" && Object.hasOwn(totals, row.stage));
     const company = label(row.company);
     const first = label(row.first, 60);
     if (row.stage === "held" || !company || !first) { totals.held++; continue; }
