@@ -167,9 +167,61 @@ it("does not recreate a missing session for a checkout already started",async()=
   expect((await GET(new Request(link))).status).toBe(409);
   expect(mocks.create).not.toHaveBeenCalled();
 });
+function providerReceipt(p,r) {
+  return {
+    id:"cs_fixture",url:"https://checkout.stripe.com/fixture",status:"open",payment_status:"unpaid",
+    mode:"payment",amount_total:r.amount_due_now_cents,currency:r.currency,customer_email:p.recipient_email,
+    metadata:{payment_request_id:r.id,proposal_id:p.id,deal_id:r.deal_id,payment_kind:r.payment_kind,
+      product_key:"hosted_event_deposit",pricing_version:r.pricing_version},
+  };
+}
+it.each([
+  ["recipient",s=>s.customer_email="someone-else@example.invalid"],
+  ["amount",s=>s.amount_total++],
+  ["currency",s=>s.currency="cad"],
+  ["proposal",s=>s.metadata.proposal_id="different"],
+  ["request",s=>s.metadata.payment_request_id="different"],
+  ["deal",s=>s.metadata.deal_id="different"],
+  ["payment type",s=>s.metadata.payment_kind="full_payment"],
+  ["product",s=>s.metadata.product_key="different"],
+  ["pricing version",s=>s.metadata.pricing_version="old"],
+  ["mode",s=>s.mode="subscription"],
+  ["missing metadata",s=>delete s.metadata],
+])("withholds mismatched %s for both returned and retrieved receipts",async(_,mutate)=>{
+  const {p,r,bind,writes}=setup();await bind();
+  vi.stubEnv("EDDY_CLOSING_GUARDS_ENABLED","false");
+  const receipt=providerReceipt(p,r);mutate(receipt);
+  mocks.create.mockResolvedValueOnce(receipt);
+  const res=await GET(new Request(link));
+  expect(res.status).toBe(409);
+  expect(res.headers.has("location")).toBe(false);
+  expect(writes).toEqual([]);
+  r.stripe_checkout_session_id=receipt.id;r.status="checkout_created";
+  mocks.retrieve.mockResolvedValueOnce(receipt);
+  expect((await GET(new Request(link))).status).toBe(409);
+  expect(mocks.create).toHaveBeenCalledTimes(1);
+  expect(writes).toEqual([]);
+});
+it.each([{status:"expired"},{status:"complete"},{payment_status:"paid"}])("rejects an unexpected initial checkout state %o",async state=>{
+  const {p,r,bind,writes}=setup();await bind();
+  mocks.create.mockResolvedValueOnce({...providerReceipt(p,r),...state});
+  expect((await GET(new Request(link))).status).toBe(409);
+  expect(writes).toEqual([]);
+});
+it("reuses an exact open checkout without issuing another one",async()=>{
+  const {p,r,bind,writes}=setup();await bind();
+  const receipt=providerReceipt(p,r);
+  r.stripe_checkout_session_id=receipt.id;r.status="checkout_created";
+  mocks.retrieve.mockResolvedValueOnce(receipt);
+  const response=await GET(new Request(link));
+  expect(response.status).toBe(303);
+  expect(response.headers.get("location")).toBe(receipt.url);
+  expect(mocks.create).not.toHaveBeenCalled();
+  expect(writes).toEqual([]);
+});
 it("labels a verified partial amount on the mocked checkout",async()=>{
-  const {bind}=setup();await bind();
-  mocks.create.mockResolvedValueOnce({id:"cs_fixture",url:"https://checkout.stripe.com/fixture"});
+  const {p,r,bind}=setup();await bind();
+  mocks.create.mockResolvedValueOnce(providerReceipt(p,r));
   expect((await GET(new Request(link))).status).toBe(303);
   expect(mocks.create.mock.calls[0][0].line_items[0].price_data).toMatchObject({
     unit_amount:30000,product_data:{name:"Sample team game — Deposit"}});
@@ -179,5 +231,20 @@ it("retires the legacy deposit path including pre-existing drafts",async()=>{
   expect((await createSalesResponseDraft(user,form({lead_id:id(1),response_type:"deposit_request"}))).ok).toBe(false);
   expect((await approveAndSendSalesResponse(user,form({id:"old",subject:"Test",body_text:"Test"}))).ok).toBe(false);
   expect(writes).toEqual([]);
+  expect(mocks.send).not.toHaveBeenCalled();
+});
+it.each([
+  ["subject","https://buy%2Estripe.com/fixture"],
+  ["body_text","https://[bad] and https://checkout。stripe.com/fixture"],
+  ["body_text","https://example.invalid/api/stripe/proposal%2Dcheckout?token=fixture"],
+])("requires payment review before claiming an encoded link in %s",async(field,url)=>{
+  const draft={id:"test",response_type:"availability",body_text:"Original"};
+  const table=vi.fn().mockReturnValue({data:draft,error:null});
+  mocks.db=createSupabaseAdminMock({tables:{sales_response_drafts:table}});
+  const input=form({id:draft.id,subject:"Test",body_text:"Planning",[field]:url});
+  const result=await approveAndSendSalesResponse(user,input);
+  expect(result.errorCode).toBe("payment_review_required");
+  expect(table).toHaveBeenCalledTimes(1);
+  expect(table.mock.calls[0][0].calls.map(c=>c.method)).toEqual(["select","eq","in"]);
   expect(mocks.send).not.toHaveBeenCalled();
 });

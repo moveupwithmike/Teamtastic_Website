@@ -6,6 +6,22 @@ import { hashKey } from "@/lib/server/rate-limit";
 
 export const runtime = "nodejs";
 
+// A create response can also be an idempotent replay. Match either receipt to
+// the reviewed quote before persisting a session ID or disclosing a URL.
+function matchesGuardedSession(session, request, proposal) {
+  const metadata = session.metadata;
+  return session.mode === "payment" &&
+    metadata?.product_key === PRODUCT_KEYS.DEPOSIT &&
+    metadata.payment_request_id === request.id &&
+    metadata.proposal_id === proposal.id &&
+    metadata.deal_id === request.deal_id &&
+    metadata.payment_kind === request.payment_kind &&
+    metadata.pricing_version === request.pricing_version &&
+    session.amount_total === request.amount_due_now_cents &&
+    session.currency === request.currency &&
+    session.customer_email === proposal.recipient_email;
+}
+
 export async function GET(request) {
   if (!process.env.STRIPE_SECRET_KEY) {
     return new Response("Checkout is not configured", { status: 503 });
@@ -61,11 +77,8 @@ export async function GET(request) {
     });
     if (paymentRequest.stripe_checkout_session_id) {
       const existing = await stripe.checkout.sessions.retrieve(paymentRequest.stripe_checkout_session_id, { expand: ["payment_intent.latest_charge"] });
-      if (guarded && (existing.id!==paymentRequest.stripe_checkout_session_id ||
-          existing.metadata?.payment_request_id!==paymentRequest.id || existing.metadata?.proposal_id!==proposal.id ||
-          existing.metadata?.deal_id!==paymentRequest.deal_id || existing.metadata?.payment_kind!==paymentRequest.payment_kind ||
-          existing.amount_total!==paymentRequest.amount_due_now_cents || existing.currency!==paymentRequest.currency ||
-          existing.customer_email!==proposal.recipient_email)) {
+      if (guarded && (existing.id !== paymentRequest.stripe_checkout_session_id ||
+          !matchesGuardedSession(existing, paymentRequest, proposal))) {
         return new Response("Payment details require review.",{status:409});
       }
       if (["paid", "pending", "action_required", "refunded", "partially_refunded"].includes(checkoutPaymentState(existing).status)) return Response.redirect(`${origin}${paymentReturnPath(existing.id)}`, 303);
@@ -101,6 +114,10 @@ export async function GET(request) {
     });
 
     if (!session.id || !safeCheckoutUrl(session.url)) return new Response("Checkout provider response unavailable. Please retry this link.", { status: 503 });
+    if (guarded && (session.status !== "open" || session.payment_status !== "unpaid" ||
+        !matchesGuardedSession(session, paymentRequest, proposal))) {
+      return new Response("Payment details require review.", { status: 409 });
+    }
     const linkage = db.from("payment_requests").update({
       stripe_checkout_session_id: session.id,
       status: "checkout_created",
