@@ -156,3 +156,19 @@ test("A rejected call time cannot redirect the replacement to the event",()=>{
   assert.deepEqual(fixed.facts,expectedEvent);
   assert.deepEqual(fixed.consultation,expectedCall);
 });
+
+test("attending a game or asking a question previously never authorizes a draft",()=>{
+  for(const claim of ["I attended the game you hosted for another company","This concerns a previous inquiry.","You worked for another provider."]) {
+    assert.equal(hear("Yes",claim).state,"unverified");
+    assert.equal(hear("Yes",claim,"Team game for 30",event,"Read it back").draft,"");
+  }
+});
+test("explicit refusal overrides new facts and future attempts to opt in",()=>{
+  for(const refusal of ["A team game for 30 guests, don't use AI","I won't consent","I don't want to speak to a bot"]) {
+    const v=hear(...both,refusal,"Yes");
+    assert.equal(v.ended,true);
+    assert.equal(v.summary,"");
+    assert.equal(v.draft,"");
+    assert.equal(v.permission,false);
+  }
+});

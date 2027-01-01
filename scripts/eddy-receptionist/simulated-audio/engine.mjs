@@ -62,14 +62,12 @@ export function makeLab(createCall,faqs,normalizeSpeech) {
       pending=0;
       if (++attempts>24) return stop("limit");
       const line=typeof event.text==="string"?event.text.trim().replace(/\s+/g," "):"";
-      // Withdrawal has priority over confidence, corrections and any pending recap.
-      if (/\b(stop|withdraw|revoke|forget|erase|delete|end the call|do not continue|don['’]t continue)\b/i.test(line)) {
-        return deliver("line","Stop");
-      }
-      if (/\b(?:no ai|i decline|i refuse|cancel (?:my )?consent|end (?:this |the )?(?:call|session)|hang up|opt out|(?:do not|don['’]?t|no longer) (?:consent|save|keep|store|record|process|agree|continue|want (?:ai|to continue)))\b/i.test(line)) {
-        return deliver("line","I want a person.");
-      }
-      if (!line || line.length>320 || !Number.isFinite(event.confidence) ||
+      const decision=call.safety(line);
+      if (["stopped","private","human_option"].includes(decision)) return deliver("line",line);
+      // Existing fixture matches omit recognition. Explicit non-matches never
+      // count as facts or confirmations, even if a recognizer emits a best guess.
+      const uncertain=event.recognition!==undefined && event.recognition!=="single";
+      if (uncertain || !line || line.length>320 || !Number.isFinite(event.confidence) ||
           event.confidence<0.9 || event.confidence>1 || event.clipped) {
         candidate=null;pendingDay="";awaitingZone=false;
         return clarify("I couldn’t make that out. Please repeat it.");
@@ -82,6 +80,10 @@ export function makeLab(createCall,faqs,normalizeSpeech) {
           return deliver("line","I want a person.");
         }
         return clarify("Intake is paused until the tester opts in on screen.");
+      }
+      if (decision==="unverified") {
+        candidate=null;pendingDay="";awaitingZone=false;
+        return deliver("line",line);
       }
       if (candidate && /^(yes|correct|that['’]s right)[.!]?$/i.test(line)) {
         const verified=candidate;
@@ -100,6 +102,10 @@ export function makeLab(createCall,faqs,normalizeSpeech) {
       // the current schedule. Require a label before accepting a replacement.
       const namesCall=/\b(?:consultation|planning call|call|meeting)\b/i.test(line);
       const namesEvent=/\b(?:event|game|party|trivia|quiz)\b/i.test(line);
+      if (normalized.text && call.ambiguousValues(normalized.text)) {
+        pendingDay="";awaitingZone=false;
+        return clarify("Please give one exact value at a time.");
+      }
       if (needsScheduleLabel || (normalized.ask && (namesCall || namesEvent))) {
         awaitingZone=false;
         pendingDay="";
@@ -155,7 +161,12 @@ export function makeLab(createCall,faqs,normalizeSpeech) {
           result="Caller speaking";return view();
         case "partial":
           if (!pending || event.turn!==pending) return ignore();
-          counts.partials++;result="Partial ignored";return view();
+          counts.partials++;
+          // A partial may terminate intake. It cannot add facts or accept a correction.
+          if (typeof event.text==="string" && ["stopped","human_option"].includes(call.safety(event.text))) {
+            return deliver("line","Stop");
+          }
+          result="Partial ignored";return view();
         case "final":
           if (!pending || event.turn!==pending) return ignore();
           return finish(event);

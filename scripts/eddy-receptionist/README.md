@@ -31,3 +31,9 @@ The build packages the public corporate FAQ snapshot, the offline conversation l
 This is a deterministic English-language simulation. It supports explicit ISO or spelled-out dates, AM/PM times and the US Eastern, Central, Mountain and Pacific zones or UTC. It will miss some phrasings. The FAQ mapping follows the current order in the corporate FAQ file. Review any FAQ changes before rebuilding.
 
 Scheduling conflicts, event source errors and unavailable staff are scripted inputs. The runner checks the expected final state, with separate tests for key facts and safety boundaries. It does not test speech, actual callers, provider authentication, open-ended AI responses, live calendars, real transfers or compliance. It cannot grant outreach permission or confirm reservations.
+
+## Additional offline checks
+
+Run `npm run test:receptionist` from the project root. Fictional recognition fixtures may now flag a result as ambiguous, unknown, overlapping or clipped. A refusal can still close the session. A flagged guess cannot set a count or confirm a correction. Practice with “Between 15 and 50 guests”, “I attended the game you hosted for another company” and “Do not use AI”. Expect clarification, an unverified prior relationship and then a cleared session.
+
+The handoff and calendar tests exercise a single fictional 15-minute consultation with five-minute buffers in one process. Permissions, clocks, availability and provider outcomes are test inputs. This checks a proposed safety policy only. The simulator has no actual transfer, calendar or identity verification service. Listening quality, audible response time, real-world speech recognition and recovery across restarts still need separate verification.
