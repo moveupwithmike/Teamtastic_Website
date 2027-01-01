@@ -5,7 +5,9 @@ export function normalizeSpeech(value, pendingDay="") {
   const ord="zeroth first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth".split(" ");
   const months="january february march april may june july august september october november december".split(" ");
   let text=value.trim().toLowerCase().replaceAll("’","'").replace(/\s+/g," ")
-    .replace(/([a-z])-([a-z])/g,"$1 $2").replace(/\b([ap])\.?\s+m\.?(?=\W|$)/g,"$1m")
+    .replace(/\bnon[ -]competitive\b/g,"noncompetitive")
+    .replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)-(?=[a-z])/g,"$1 ")
+    .replace(/\b([ap])\.?\s+m\.?(?=\W|$)/g,"$1m")
     .replace(/\b([ap])\.m\./g,"$1m");
   const numbers=new Map();
   for (let n=0;n<100;n++) {

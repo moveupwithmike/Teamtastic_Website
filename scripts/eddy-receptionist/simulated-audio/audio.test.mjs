@@ -138,6 +138,14 @@ test("explicit interruption before queued playback and failed synthesis both dis
   assert.equal(failed.state,"fallback");
   assert.equal(failed.playback,"idle");
 });
+test("the simulated speech path preserves all public FAQ answers, including spaced words",()=>{
+  const {speak,emit}=setup();
+  emit("opt-in");
+  for (const {q,a} of corporateFaqs) assert.equal(speak(q).reply,a,q);
+  for (const phrase of ["non-competitive","non competitive","noncompetitive"]) {
+    assert.equal(speak("Can this be "+phrase+"?").reply,corporateFaqs[2].a);
+  }
+});
 test("normalizes dates, spoken numbers, minutes and AM or PM",()=>{
   const {speak,emit}=setup();
   emit("opt-in");
