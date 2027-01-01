@@ -58,6 +58,9 @@ SQL
 grep -q BLOCKED_PUBLIC_NETWORK_AUTHORITY <<<"$result" || { echo "$result" >&2; exit 1; }
 echo 'PASS restricted login blocked'
 
+sql -f eddy-prospect-research.sql </dev/null
+echo "PASS eddy-prospect-research"
+
 # These standalone regression files own their transactions. Install the base
 # fixture in this disposable container, then run them before and after pause.
 sql -f fixtures/eddy-reporting.sql
