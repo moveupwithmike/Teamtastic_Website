@@ -16,7 +16,7 @@ docker exec "$container" mkdir -p /work/supabase /work/devtools/hosted-restricte
 for dir in tests migrations review; do docker cp "supabase/$dir" "$container:/work/supabase/"; done
 docker cp devtools/hosted-restricted-login-review/public-network-guard.sql "$container:/work/devtools/hosted-restricted-login-review/"
 sql() { docker exec -i -w /work/supabase/tests "$container" psql -Xq -U postgres -v ON_ERROR_STOP=1 "$@"; }
-for suite in eddy-verified-sales-reporting eddy-phase-0c eddy-phase-0d-portal eddy-phase-0d eddy-morning-sales-brief eddy-retention; do
+for suite in eddy-verified-sales-reporting eddy-phase-0c eddy-phase-0d-portal eddy-phase-0d eddy-morning-sales-brief eddy-retention eddy-retention-timing; do
   sql -f "$suite.sql" </dev/null
   echo "PASS $suite"
 done
