@@ -1,3 +1,4 @@
+import { guardedReadiness } from "./release-guard";
 import { loadRecordClassifications, loadOpenSalesTasks } from "./live-records";
 import {googleAdsReportConnection, reportingConnection} from "./google-ads-reporting";
 import "server-only";
@@ -263,7 +264,7 @@ export async function collectEddieContext(db) {
     },
     reporting_baseline: reportingSince,
     latest_report: latestReport,
-    launch_readiness: launchReadinessResult.data || null,
+    launch_readiness: (await guardedReadiness(db,launchReadinessResult))?.data || null,
     prospects: liveProspects,
     leads: liveLeads.map(({ context: _context, ...lead }) => lead),
     open_task_count: tasksResult.count ?? liveTasks.length,

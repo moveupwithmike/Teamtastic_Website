@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createSupabaseAdminMock } from "@/test/supabase-admin-mock";
+vi.mock("server-only", () => ({}));
 
 const getSupabaseAdmin = vi.fn();
 const audit = vi.fn();
