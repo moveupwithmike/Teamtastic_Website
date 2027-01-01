@@ -1,6 +1,10 @@
 import "server-only";
+import { cache } from "react";
 import { hostedOwner } from "./hosted-review";
 import { loadPreviousInquiries } from "./previous-inquiries";
+
+// Share the validated archive index only within this server render.
+export const loadRetentionArchive = cache(loadPreviousInquiries);
 
 // The caller must first pass Office authentication. Keep the archive's separate
 // owner restriction even if the two pilots have different designated owners.
@@ -64,12 +68,12 @@ export async function loadRetention({ user, db }) {
     const snapshot = readSnapshot(data);
     let archive;
     if (hostedOwner(user)) {
-      const records = await loadPreviousInquiries(db);
+      const records = await loadRetentionArchive(db);
       archive = records ? records.length : null;
     }
-    return { ready: true, ...snapshot, archive };
+    return /** @type {const} */ ({ ready: true, ...snapshot, archive });
   } catch {
     // Neither an exception nor a truncated response is evidence of zero reviews.
-    return { ready: false };
+    return /** @type {const} */ ({ ready: false });
   }
 }

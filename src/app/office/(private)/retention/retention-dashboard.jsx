@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CalendarClock, CirclePause, History, RefreshCcw, ShieldCheck } from "lucide-react";
+import OpportunityCalendar from "./opportunity-calendar";
 import styles from "./retention.module.css";
 
 const date = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "America/New_York" });
@@ -45,7 +46,7 @@ function Opportunity({ card, days }) {
   );
 }
 
-export default function RetentionDashboard({ review }) {
+export default function RetentionDashboard({ review, calendar }) {
   return (
     <section className={styles.page} aria-labelledby="retention-title">
       <header className={styles.header}>
@@ -62,6 +63,7 @@ export default function RetentionDashboard({ review }) {
             <div key={key}><Icon size={19} aria-hidden /><strong>{review.totals[key]}</strong><span>{label}</span></div>
           ))}
         </div>
+        <OpportunityCalendar calendar={calendar} />
         <div className={styles.columns}>
           <div className={styles.panel}>
             <h3>Ready for internal review</h3>

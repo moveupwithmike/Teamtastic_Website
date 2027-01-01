@@ -1,0 +1,67 @@
+.surface {
+  --ink: #99f6e4;
+  --wash: #102f35;
+  display: grid;
+  min-width: 0;
+  gap: .75rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: #10192b;
+  border: 1px solid #293950;
+  border-radius: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+.surface header, .entry summary, .excluded { display: flex; align-items: center; gap: .8rem; }
+.surface header { flex-wrap: wrap; justify-content: space-between; gap: .4rem; }
+.surface h3, .archive h4, .excluded span { display: flex; align-items: center; gap: .55rem; }
+.surface h3 { font-weight: 700; font-size: 1.25rem; letter-spacing: -.02em; }
+.surface svg { color: var(--ink); flex: none; }
+.surface header span, .entry small, .detail dt, .excluded { color: #afbed4; font-size: .82rem; }
+.surface a:focus-visible, .entry summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.surface [role="alert"] { color: #fdcd89; }
+.bands { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: .4rem; margin: .4rem 0; list-style: none; padding: 0; }
+.bands li > * { border-radius: .7rem; padding: .8rem; background: #0b1322; height: 100%; display: grid; gap: .25rem; align-content: start; color: #aebcd1; font-size: .82rem; }
+.bands strong { font-size: 1.4rem; line-height: 1.25; }
+.bands a { background: var(--wash); color: var(--ink); }
+.bands li:first-child a { color: #ffd39b; background: #38271f; }
+.bands a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.surface .empty { padding: .6rem 0; }
+.spread { display: grid; grid-template-columns: 14rem minmax(0,1fr); gap: 1.4rem; align-items: start; padding-top: 1.1rem; border-top: 1px solid #293950; }
+.month { padding: .85rem; background: #0a1221; border-radius: .9rem; }
+.month h5 { font-size: .95rem; font-weight: 650; margin-bottom: .55rem; }
+.grid { display: grid; grid-template-columns: repeat(7,1fr); color: #afbcd3; text-align: center; font-size: .78rem; }
+.grid small { color: #96a9c3; margin-bottom: .35rem; }
+.grid span { line-height: 1.7rem; border-radius: .5rem; }
+.grid [aria-current] { outline: 1px solid #acbbd3; outline-offset: -1px; }
+.grid a { display: block; font-weight: 750; background: var(--ink); color: #0a1221; border-radius: .5rem; }
+.grid a:hover { background: white; }
+.entry { scroll-margin-top: 13rem; border: 1px solid #293950; border-radius: .9rem; }
+.entry + .entry { margin-top: .6rem; }
+.entry:target { border-color: var(--ink); }
+.entry summary { padding: 1rem; cursor: pointer; list-style: none; }
+.entry summary::-webkit-details-marker { display: none; }
+.entry summary:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.entry summary::after { content: "+"; font-size: 1.25rem; color: #becae0; }
+.entry[open] summary::after { content: "−"; }
+.entry summary strong { display: block; font-size: 1rem; margin: .18rem 0; }
+.dates { display: block; color: var(--ink); font-size: .84rem; font-weight: 600; }
+.status { margin-left: auto; font-size: .76rem; background: var(--wash); color: var(--ink); padding: .27rem .65rem; border-radius: 2rem; white-space: nowrap; }
+.detail { background: #0a1221; padding: 1rem; border-radius: 0 0 .9rem .9rem; }
+.detail dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .8rem; margin: .9rem 0; font-size: .9rem; }
+.archive { --ink: #d8c8ff; --wash: #2a2148; display: grid; gap: .7rem; margin-top: .5rem; padding-top: 1.1rem; border-top: 1px solid #3c3d5e; }
+.archive h4 { color: var(--ink); font-weight: 650; }
+.excluded { flex-wrap: wrap; gap: .4rem 1rem; }
+.excluded span:first-child { color: var(--ink); }
+@media (max-width: 760px) {
+  .bands { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .bands li:first-child { grid-column: span 2; }
+  .spread { grid-template-columns: minmax(0,1fr); gap: .8rem; }
+  .month { max-width: 23rem; width: 100%; justify-self: center; }
+  .grid span { line-height: 2rem; }
+  .entry { scroll-margin-top: 17rem; }
+}
+@media (max-width: 500px) {
+  .entry summary { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .5rem; padding: .85rem; }
+  .entry summary::after { grid-row: 1; grid-column: 2; }
+  .status { margin: 0; justify-self: start; }
+  .bands li > * { padding: .65rem; font-size: .77rem; }
+}
