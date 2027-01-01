@@ -259,3 +259,25 @@ describe("read-only research priorities", () => {
     expect(html).not.toMatch(/<form|<a |<button|<script|<input|mailto:|11111111-|@/);
   });
 });
+
+it("rejects malformed held stages before revealing any names", async () => {
+  const data = sample();
+  Object.assign(data.people[3], { stage: ["held"], first: "Withheld" });
+  rpc.mockResolvedValueOnce({ data });
+  const result = await loadProspectResearch(context);
+  expect(JSON.stringify(result)).not.toContain("Withheld");
+  expect(result).toEqual({ ready: false });
+});
+
+it("does not use the two existing pilot owners as a fallback for research", async () => {
+  for (const feature of ["EDDY_SALES_BRIEF", "EDDY_RETENTION"]) {
+    vi.stubEnv(feature + "_ENABLED", "true");
+    vi.stubEnv(feature + "_OWNER_ID", user.id);
+  }
+  vi.stubEnv("EDDY_PROSPECT_RESEARCH_OWNER_ID", "another-admin");
+  vi.stubEnv("EDDY_PROSPECT_PRIORITIES_ENABLED", "true");
+  vi.stubEnv("EDDY_PROSPECT_BRIEF_ENABLED", "true");
+  await expect(Page()).rejects.toThrow("404");
+  expect(await loadProspectResearch(context)).toBeNull();
+  expect(rpc).not.toHaveBeenCalled();
+});
