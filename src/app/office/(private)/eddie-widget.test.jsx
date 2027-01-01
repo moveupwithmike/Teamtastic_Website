@@ -43,9 +43,9 @@ describe("EddieWidget", () => {
   });
 });
 
-it("keeps the research dashboard free of chat and automatic question handling", async () => {
+it.each(["prospect-research", "connected-marketing"])("keeps %s free of chat and automatic question handling", async segment => {
   const navigation = await import("next/navigation");
-  const path = vi.spyOn(navigation, "usePathname").mockReturnValue("/office/prospect-research");
+  const path = vi.spyOn(navigation, "usePathname").mockReturnValue("/office/" + segment);
   const request = vi.fn();
   vi.stubGlobal("fetch", request);
   try {

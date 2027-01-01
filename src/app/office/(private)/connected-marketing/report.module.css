@@ -1,0 +1,38 @@
+.report { display:grid; gap:1.15rem; color:#f5f5ff; overflow-wrap:anywhere; }
+.report h2 { font-size:clamp(1.6rem,4vw,2.45rem); font-weight:730; letter-spacing:-.035em; }
+.report small,.report code,.report h3 svg { color:#99eadd; }
+.report header small,.group summary small { text-transform:uppercase; font-weight:650; letter-spacing:.09em; font-size:.72rem; }
+.report p,.line span,.stats dt { color:#b8c5db; font-size:.87rem; line-height:1.55; }
+.report h3,.line,.badge,.group summary { display:flex; gap:.55rem; align-items:center; }
+.report h3 { font-size:1.16rem; font-weight:700; }
+.line,.group summary { justify-content:space-between; }
+.line { flex-wrap:wrap; }
+.line .badge { padding:.45rem .9rem; background:#082e30; border-radius:2rem; color:#a5f3e2; }
+.stats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.6rem; }
+.stats div,.group,.panel { border:1px solid #293852; background:#101b2e; border-radius:.9rem; }
+.stats div { padding:clamp(.65rem,1.6vw,1.1rem); }
+.stats dd { font-variant-numeric:tabular-nums; font-size:1.7rem; font-weight:700; }
+.stats>div:last-child { border-color:#866329; color:#ffdb93; }
+.panel .stats>div,.variant .stats>div { padding:.6rem; background:#0b1728; color:#9ef4dc; border-color:#274354; }
+.panel .stats dd,.variant .stats dd { font-size:1.06rem; }
+.panel,.list { display:grid; gap:.65rem; }
+.panel { padding:clamp(.9rem,2vw,1.35rem); background:#0c202c; }
+.panel .notice { padding:.75rem; border-left:3px solid #98c5ff; background:#102b40; color:#dceaff; }
+.group summary { list-style:none; padding:1rem; cursor:pointer; }
+.group summary::-webkit-details-marker { display:none; }
+.group summary:focus-visible { outline:2px solid #99eadd; border-radius:.9rem; }
+.group summary strong { display:block; }
+.group summary span:last-child { margin-left:auto; color:#d4c5ff; white-space:nowrap; font-size:.85rem; }
+.group summary::after { content:"+"; color:#99eadd; font-size:1.3rem; }
+.group[open] summary::after { content:"−"; }
+.copy,.variant { padding:1rem; }
+.copy { background:#0a1323; }
+.copy p { color:#e1e7fb; margin-top:.35rem; }
+.variant { border-top:1px solid #2a3951; font-size:.9rem; }
+.variant p,.variant .stats { margin-top:.35rem; }
+.report .warning,.report [role=alert] { color:#ffda93; }
+@media(max-width:820px) {
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .report>.stats div:last-child { grid-column:span 2; }
+  .group summary { padding:.8rem; }
+}
