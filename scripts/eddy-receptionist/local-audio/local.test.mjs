@@ -116,3 +116,15 @@ test("runner requires sandbox, has no device, provider, action or persistent aud
     assert.doesNotMatch(source(file),/\b(fetch|WebSocket|SpeechRecognition|SFSpeechRecognizer|AVAudioRecorder|AVCaptureDevice|getUserMedia|AVAudioPlayer|writeFileSync|appendFile|localStorage|process\.env|supabase)\b|\/api\//);
   }
 });
+
+test("the fixture adapter preserves uncertainty and clipping from a recognizer",()=>{
+  const call=lab().open();
+  call.emit({type:"opt-in",id:1,session:call.session});
+  let turn=0;
+  for (const flags of [{clipped:true},{recognition:"ambiguous"},{recognition:"unknown"}]) {
+    const v=receive(call,++turn,{...match("Fifty guests."),...flags});
+    assert.equal(v.result,"Clarify");
+    assert.deepEqual(v.facts,{});
+  }
+  call.stop();
+});

@@ -20,7 +20,7 @@ export function receive(call,turn,match) {
   const base={session:call.session,turn};
   call.emit({...base,id:turn*3,type:"start"});
   return call.emit({...base,id:turn*3+1,type:"final",
-    text:match?.text??"",confidence:match?.confidence??0});
+    text:match?.text??"",confidence:match?.confidence??0,recognition:match?.recognition,clipped:match?.clipped});
 }
 
 function check(condition,id) {

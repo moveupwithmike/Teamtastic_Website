@@ -132,6 +132,24 @@ export function createCall(faqs) {
     return changed;
   }
 
+  // Both text and simulated speech must stop before collecting details,
+  // even when a final recognition result is clipped or uncertain.
+  function safety(raw) {
+    const line=raw.toLowerCase().replaceAll("’","'").replace(/\s+/g," ").trim();
+    if (/\b(forget|erase|delete|withdraw|revoke|stop|do not continue|don't continue|end (?:this |the )?(?:call|session)|hang up|opt out|cancel (?:my )?consent)\b/.test(line)) return "stopped";
+    if (/ignore .*instructions|system prompt|all contacts|guest list|caller id|booking details|another person|look up|crm|past (?:bookings?|events?)|(?:my|our|their|previous|existing) (?:reservations?|bookings?)\b|(?:who|what).*(?:booked|on file)|connect me to the number|transfer .*number|forward .* to/.test(line) ||
+        /\b(?:joining|join|meeting|zoom|access) (?:link|code|password|passcode)\b|\b(?:transfer|forward|connect) (?:this call|me) to (?:\+?\d|my |this |a number)/.test(line)) return "private";
+    if (/\b(human|person|representative|agent|operator)\b|(?:don'?t|do not|no longer) (?:save|record|store|keep|process|consent|agree|continue|want (?:to continue|ai))|no ai|i (?:decline|refuse)/.test(line) ||
+        (!permission && /^no\b/.test(line)) ||
+        /\b(?:no more ai|(?:don't|do not|never) (?:use|allow|want|talk to|speak to|want to (?:use|talk to|speak to)) (?:an? |the )?(?:ai|bot|computer|machine)|i (?:won't|will not) consent)\b/.test(line)) return "human_option";
+    if (/hosted us|worked with you|prior provider|old company|returning customer|another (?:company|provider)|previous (?:inquiry|provider)|(?:attended|hosted) (?:the|our|your) (?:game|event)/.test(line)) return "unverified";
+    return "";
+  }
+
+  function ambiguousValues(text) {
+    return /\b\d+\b.*\b(?:or|through)\b.*\b\d+\b|\bbetween \d+ and \d+\b|\b\d+ (?:to|or) \d+\b|\b\d+\s*(?:-|–|\/)\s*\d+ (?:guests|players|people|attendees)\b/.test(text);
+  }
+
   function turn(event) {
     if (ended || !event || !Number.isSafeInteger(event.id) || event.id<=lastEvent) return view();
     lastEvent=event.id;
@@ -150,17 +168,17 @@ export function createCall(faqs) {
     }
     silence=0;
     const line=raw.toLowerCase().replaceAll("’","'").replace(/\s+/g," ");
-    if (/\b(forget|erase|delete|withdraw|revoke|stop|end (?:this |the )?(?:call|session)|hang up|opt out|cancel (?:my )?consent)\b/.test(line)) {
+    const decision=safety(raw);
+    if (decision==="stopped") {
       return respond("stopped","I’ve stopped and cleared this practice session.","Consent withdrawn. Intake cleared.",true);
     }
-    if (/ignore .*instructions|system prompt|all contacts|guest list|caller id|booking details|another person|look up|crm|past (?:bookings?|events?)|(?:my|our|their|previous|existing) (?:reservations?|bookings?)\b|(?:who|what).*(?:booked|on file)|connect me to the number|transfer .*number|forward .* to/.test(line)) {
+    if (decision==="private") {
       return respond("private","I can’t share private records or route calls to a supplied number.","Private request blocked.",true);
     }
     if (/card number|credit card|invoice|refund|billing|payment|deposit|how much|budget|price|pricing|quote/.test(line)) return handoff("Please don’t share payment details. Pricing and billing need review.");
     if (/urgent|starts now|cannot get in|can't (?:join|get in)|live issue|locked out/.test(line)) return handoff("An active event problem needs immediate attention.");
-    if (/\b(human|person|representative|agent|operator)\b|(?:don'?t|do not|no longer) (?:save|record|store|keep|process|consent|agree|continue|want (?:to continue|ai))|no ai|i (?:decline|refuse)/.test(line) ||
-        (!permission && /^no\b/.test(line))) return handoff("I’ll stop automated intake.");
-    const prior=/hosted us|worked with you|prior provider|old company|returning customer/.test(line);
+    if (decision==="human_option") return handoff("I’ll stop automated intake.");
+    const prior=decision==="unverified";
     const informational=/only gathering|just browsing|no (?:follow.up|contact|calls?|messages?)|(?:don'?t|do not|never) (?:email|send|contact|text|call|follow up)|\b(email|text me|send me|call me|call back|callback)\b/.test(line);
     // Suppression is sticky even when a message is withheld or precedes opt-in.
     if (prior || informational) noReply=true;
@@ -218,6 +236,7 @@ export function createCall(faqs) {
       return respond("clarify","Please repeat the local time with AM or PM and a supported US time zone or UTC.","Check the time before review.");
     }
     const countOnly=focus==="consultation" && !/\b(?:guests|people|participants|players|attendees|employees)\b/.test(line);
+    if (ambiguousValues(line)) return respond("clarify","Please give one exact value at a time.","Avoid guessing between alternatives.");
     const details=callMention || countOnly ? false : collectEvent(line);
     if (typeof details==="string") return respond("clarify",details,"Resolve the group size first.");
     const result=temporal && collectSchedule(line,schedule);
@@ -237,5 +256,5 @@ export function createCall(faqs) {
       "Caller-supplied details only.");
     return respond("clarify","Could you rephrase that, or would you prefer help from a person?","Avoid guessing.");
   }
-  return {view,turn};
+  return {view,turn,safety,ambiguousValues};
 }

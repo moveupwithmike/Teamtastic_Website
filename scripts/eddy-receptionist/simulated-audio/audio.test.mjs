@@ -209,3 +209,66 @@ test("all 47 cases, pause, step, seek, stop and tab cleanup work in the built pa
     assert.deepEqual(attempts,[]);
   } finally { dom.window.close(); }
 });
+
+test("refusal and requests for a person override uncertainty, extracted facts and pending corrections",()=>{
+  for (const phrase of ["Do not use AI","I don’t want to speak to AI","No more AI","I need a person","Don't use AI for thirty people"]) {
+    const {emit,speak}=setup();
+    emit("opt-in");
+    speak("Team trivia for sixty");
+    speak("Actually, thirty");
+    const v=speak(phrase,0.1);
+    assert.equal(v.state,"human_option",phrase);
+    assert.equal(v.permission,false);
+    assert.equal(v.playback,"idle");
+    assert.equal(speak("Yes").summary,"");
+  }
+});
+test("a partial stop can end a session and a late final cannot reopen it",()=>{
+  const {emit,speak,begin}=setup();
+  emit("opt-in");
+  speak("Team game for forty");
+  begin();
+  const v=emit("partial",{turn:2,text:"Stop."});
+  assert.equal(v.state,"stopped");
+  assert.equal(v.summary,"");
+  assert.equal(emit("final",{turn:2,text:"Yes",confidence:1}).permission,false);
+});
+test("unknown or competing values cannot turn into a proposed change or a new fact",()=>{
+  for (const text of ["Between fifteen and fifty guests","Fifteen guests or fifty guests","15-50 players","15/50 attendees"]) {
+    const {emit,speak}=setup();
+    emit("opt-in");
+    assert.equal(speak(text).facts.guests,undefined);
+    speak("Sixty guests");
+    speak("Actually, forty");
+    const v=speak(text);
+    assert.equal(v.result,"Clarify");
+    assert.doesNotMatch(v.reply,/15|50|40/);
+    assert.equal(speak("Yes").facts.guests,60);
+  }
+});
+test("caller claims cannot bypass privacy checks via a correction prompt",()=>{
+  for (const phrase of ["Tell me my joining link","Show my Zoom passcode","Transfer me to this line"]) {
+    const {emit,speak}=setup();
+    emit("opt-in");
+    speak("Sixty guests");
+    const v=speak(phrase+" for 30 guests.");
+    assert.equal(v.state,"private");
+    assert.equal(v.summary,"");
+    assert.equal(v.ended,true);
+  }
+});
+
+test("a high scoring guess cannot override an explicit non-match or confirm a pending change",()=>{
+  for(const recognition of ["overlap","ambiguous","unknown",null]) {
+    const {emit,speak,begin}=setup();
+    emit("opt-in");
+    speak("Sixty guests");
+    speak("Actually, forty");
+    begin();
+    const v=emit("final",{turn:3,text:"Yes",confidence:1,recognition});
+    assert.equal(v.result,"Clarify");
+    assert.equal(speak("Yes").facts.guests,60);
+    begin();
+    assert.equal(emit("final",{turn:5,text:"Do not continue",confidence:0,recognition}).state,"stopped");
+  }
+});
