@@ -1,0 +1,31 @@
+# Eddy prospect research · Phases 3A and 3B
+
+Local, read-only candidate. No live database, website or configuration change is part of this work. The module has no dependency on the proposed Phase 2D migration.
+
+## Access
+
+The dynamic Office route /office/prospect-research requires a verified Office session. Its navigation item and data reader independently check the server-only settings below. No existing pilot or automation setting turns it on.
+
+- EDDY_PROSPECT_RESEARCH_ENABLED must be exactly true.
+- EDDY_PROSPECT_RESEARCH_OWNER_ID must match the non-anonymous Office user's ID.
+- EDDY_PROSPECT_RESEARCH_SEARCH_IDS must contain the approved saved search IDs as a comma-separated list of one to ten unique UUIDs. For the initial review include only the two completed Apollo searches from December 10 and 16, 2026. Never select the latest N searches automatically.
+
+Leave all three settings unset until separately authorized. The dashboard has no query parameters, action, chat listener, enrichment, provider request or contact link. Existing Office authentication, sign-out and navigation remain in place. Removing the independent enablement setting hides the page without changing existing pilots. No change to the scoring or delivery workers is required.
+
+## Reading the data
+
+The proposed stable database function reads a single snapshot. It accepts only completed, approved, discovery-only Apollo searches with receipts. The application reconciles every selected ID and created count. A missing search, extra record, duplicate ID, unknown status, stale snapshot, excess signals or invalid company join fails closed. Empty results never stand in for failures. Names, titles, labels and review states are projected for display. The public function is invoker-only with service-role execution. A private stable helper compares the exact candidate against previously hosted contacts without granting access to their work addresses.
+
+The original cohort has 21 people and 19 normalized company names. Seventeen are discovery-only, one had no match, and three have a matched enrichment and research review task. Five other Apollo records are not part of these two searches. The cohort has zero linked signals at audit time. Counts are derived at runtime. A no-match result stays visible for research and prevents any automatic retry. A missing domain or first name does not qualify a contact. Name grouping never promotes a second contact to enriched status.
+
+Restrictions, identity conflicts, sales overlaps and historical matches withhold details. Company-name matching can hold unrelated companies with similar names. Unenriched people lack verified contact addresses and cannot be cleared for outreach. The module provides no contact authorization.
+
+## Timing evidence
+
+Role fit describes a title. It is never evidence of buying interest. The reader accepts only reviewed HTTPS announcements on the matched company's exact domain or www host, with an explicit publication timestamp, observation time, review timestamp, future or current event date and unexpired record. Dates are UTC. The maximum publication age is 30 days. Query strings, credentials, unrelated news, ambiguous dates, conflicting duplicates and adverse headlines cannot establish timing. The display uses plain source text. It never loads an article or calls a model. Same-title syndication and duplicate URLs count once.
+
+For this initial release raw_data.published_at must be an ISO timestamp with a time zone and raw_data.event_date a calendar date. The existing collector records article_seen_at, which cannot prove publication. A future separately reviewed evidence process must supply missing fields and the review record. No automatic collector changes, external source verification, ranking, scoring writes, approval or messaging are included.
+
+## Testing and release boundaries
+
+Run npm test, both type checks, lint and the production build locally. Run bash scripts/test-eddy-phase-0d.sh only in the disposable Docker environment. The additional SQL fixture exercises synthetic records, access denials, archive and suppression conflicts and zero operational writes. Validate invoker privileges, the private helper owner, execution time and results against a staging copy before any future rollout. Never run SQL fixtures against a shared project. The two read-only pilots, active deals, Previous Inquiries and Warm Prospects stay separate.

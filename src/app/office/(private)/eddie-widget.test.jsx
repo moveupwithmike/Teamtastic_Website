@@ -42,3 +42,20 @@ describe("EddieWidget", () => {
     expect(requests[0].messages.at(-1).content).toContain("Explain this page");
   });
 });
+
+it("keeps the research dashboard free of chat and automatic question handling", async () => {
+  const navigation = await import("next/navigation");
+  const path = vi.spyOn(navigation, "usePathname").mockReturnValue("/office/prospect-research");
+  const request = vi.fn();
+  vi.stubGlobal("fetch", request);
+  try {
+    await act(async () => root.render(<EddieWidget />));
+    expect(container.childElementCount).toBe(0);
+    await act(async () => {
+      window.dispatchEvent(new CustomEvent("office:ask-eddie", { detail: { question: "Research" } }));
+    });
+    expect(request).not.toHaveBeenCalled();
+  } finally {
+    path.mockRestore();
+  }
+});

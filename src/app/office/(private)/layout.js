@@ -3,6 +3,7 @@ import { getOfficeDb } from "@/lib/server/office-auth";
 import { signOutOffice } from "../actions";
 import EddieWidget from "./eddie-widget";
 import { canSeeRetention } from "@/lib/server/office/retention";
+import { canSeeProspectResearch } from "@/lib/server/office/prospect-research";
 import OfficeNavigation from "./office-navigation";
 
 export const dynamic = "force-dynamic";
@@ -48,7 +49,7 @@ export default async function PrivateOfficeLayout({ children }) {
             <form action={signOutOffice}><button className="rounded-xl border border-white/10 px-3 py-2 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white">Sign out</button></form>
           </div>
         </div>
-        <div className="mt-4"><OfficeNavigation showRetention={canSeeRetention(user)} /></div>
+        <div className="mt-4"><OfficeNavigation showResearch={canSeeProspectResearch(user)} showRetention={canSeeRetention(user)} /></div>
       </header>
       {children}
       <EddieWidget />
