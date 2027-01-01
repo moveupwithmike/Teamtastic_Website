@@ -25,6 +25,21 @@ const day = value => new Date(value).toLocaleDateString("en-US",{dateStyle:"medi
 const decisions = ["expires_today","decision_today","awaiting_decision"];
 const payments = ["paid","deposit_received"];
 
+function ConfirmationReview({item}) {
+  return <details className={styles.checklist}>
+    <summary>Agreement &amp; event confirmation review</summary>
+    <dl>
+      <dt>Agreement</dt><dd>{item.agreement}</dd>
+      <dt>Scope</dt><dd>{item.scope || "Verify package"} · {item.window?.guests ? item.window.guests+" guests" : "Check headcount"}</dd>
+      <dt>Schedule</dt><dd>{item.window ? item.window.when+" · "+item.window.minutes+" minutes" : "Verify date, time zone and duration"}</dd>
+      <dt>Host</dt><dd>{item.window?.status==="confirmed" ? "Host hold confirmed. Reconfirm staffing." : "Verify the assigned host and a confirmed hold."}</dd>
+      <dt>Payment</dt><dd>{item.remaining ? item.remaining+" USD remaining on the quoted total" : "Check receipts, refunds and terms before quoting a balance."}</dd>
+      <dt>Logistics</dt><dd>Verify the organizer, platform, access, custom content and day-of contact.</dd>
+    </dl>
+    <p>Owner review required. No agreement has been accepted or event confirmed here.</p>
+  </details>;
+}
+
 function Card({ item, first }) {
   const [reason, next] = reasons[item.queue];
   return <details className={styles.card} open={first}>
@@ -43,9 +58,11 @@ function Card({ item, first }) {
         {item.total && <><dt>Quoted total</dt><dd>{item.total} USD</dd></>}
         {item.due && <><dt>{item.kind==="deposit" ? "Deposit terms" : "Full payment terms"}</dt><dd>{item.due} USD</dd></>}
         {item.paid && <><dt>Verified receipts</dt><dd>{item.paid} USD</dd></>}
+        {item.remaining && <><dt>Quoted balance</dt><dd>{item.remaining} USD</dd></>}
         {item.window && <><dt>Proposed event</dt><dd>{item.window.when} · {item.window.minutes} minutes</dd>
           <dt>Capacity hold</dt><dd>{item.window.status}{item.window.until && " through " + item.window.until}</dd></>}
       </dl>
+      {item.agreement && <ConfirmationReview item={item}/>}
       {item.history.length>0 && <details className={styles.history}>
         <summary>Previous quotes · {item.history.length} of {item.versions-1}</summary>
         {item.history.map((h,i)=><p key={i}>{day(h.at)} · {h.state.replaceAll("_"," ")}</p>)}

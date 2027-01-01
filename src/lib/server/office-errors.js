@@ -44,6 +44,8 @@ const OFFICE_ERROR_MESSAGES = {
   lead_missing: "That lead could not be found or has no email on file.",
   draft_failed: "The response draft could not be created.",
   response_incomplete: "A subject and email body are required.",
+  payment_review_required: "Verify the exact proposal, event and payment terms in closing review. No payment request was sent.",
+  proposal_review_required: "The quote or event could not be verified. Review its recipient, version, hold and payment terms.",
   response_unavailable: "This response is no longer available to send.",
   response_claim_failed: "This response is already being sent.",
   email_not_configured: "Email sending is not configured.",

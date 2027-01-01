@@ -47,6 +47,12 @@ export async function createProposal(formData) {
   const { data: deal } = await db.from("deals").select("id,prospect_id,prospects(email,full_name)").eq("id", dealId).single();
   const prospect = Array.isArray(deal?.prospects) ? deal.prospects[0] : deal?.prospects;
   if (!prospect?.email) redirect("/office?error=proposal_missing_recipient");
+  let scope = null;
+  if (process.env.EDDY_CLOSING_GUARDS_ENABLED==="true") {
+    const { draftScope } = await import("./closing-guard");
+    scope = await draftScope(db,user,deal,Number(formData.get("duration_minutes")));
+    if (!scope || formData.get("body_text") || formData.get("subject")) redirect("/office?error=proposal_review_required");
+  }
   const [{ data: holidayLead, error: leadError }, { data: capacityHold, error: holdError }] = await Promise.all([
     db.from("leads").select("id,preferred_event_date").eq("prospect_id", deal.prospect_id).not("preferred_event_date", "is", null).order("created_at", { ascending: false }).limit(1).maybeSingle(),
     db.from("event_capacity_holds").select("id").eq("deal_id", dealId).in("status", ["tentative", "confirmed"]).or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`).limit(1).maybeSingle(),
@@ -57,6 +63,10 @@ export async function createProposal(formData) {
   const packageName = clean(formData.get("package_name"), 200);
   const price = money(formData.get("price"));
   const expiresOn = clean(formData.get("expires_on"), 20);
+  if (scope && (price===null || !Number.isSafeInteger(Math.round(price*100)) ||
+      Math.round(price*100)/100!==price || /[\r\n]|https?:|\bdeposit\b/i.test(packageName))) {
+    redirect("/office?error=proposal_review_required");
+  }
   const expiresAt = /^\d{4}-\d{2}-\d{2}$/.test(expiresOn) ? new Date(`${expiresOn}T23:59:59.999Z`) : null;
   if (!packageName || price === null || price <= 0 || !expiresAt || !Number.isFinite(expiresAt.getTime()) || expiresAt.toISOString().slice(0,10) !== expiresOn || expiresAt.getTime() <= Date.now()) redirect("/office?error=proposal_incomplete");
   const paymentToken = randomBytes(32).toString("base64url");
@@ -67,7 +77,9 @@ export async function createProposal(formData) {
   const name = prospect.full_name?.split(" ")[0] || "there";
   const subject = clean(formData.get("subject"), 300) || `Your Teamtastic ${packageName} proposal`;
   const suppliedBody = clean(formData.get("body_text"), 10000);
-  const bodyText = suppliedBody || [
+  const bodyText = scope ? (await import("./closing-guard")).quoteText(packageName,scope.when,
+    scope.inputs.duration_minutes,Math.round(price*100),Math.round(price*100),"full_payment",expiresOn,paymentUrl)
+    : suppliedBody || [
     `Hi ${name},`,
     "",
     `I’d love to bring ${packageName} to your team. The investment is $${price.toLocaleString("en-US", { minimumFractionDigits: 2 })}.`,
@@ -92,6 +104,7 @@ export async function createProposal(formData) {
     body_text: bodyText,
     metadata: {
       generator: "office",
+      ...(scope ? {closing_guarded:true} : {}),
       template_version: suppliedBody ? "office-custom-v1" : "office-default-v1",
       pricing_version: "office-proposal-v1",
       payment_kind: "full_payment",
@@ -108,7 +121,8 @@ export async function createProposal(formData) {
       amount_due_now_cents: amountCents,
       currency: "usd",
       pricing_version: "office-proposal-v1",
-      pricing_inputs: { package_name: packageName },
+      ...(scope ? {lead_id:scope.lead} : {}),
+      pricing_inputs: { package_name: packageName, ...scope?.inputs },
       public_token_hash: paymentTokenHash,
       fingerprint: createHash("sha256").update(`proposal:${proposal.id}:${amountCents}`).digest("hex"),
       status: "active",
@@ -134,11 +148,20 @@ export async function approveAndSendProposal(formData) {
   if (readError || !proposal || !["draft", "failed", "send_failed"].includes(proposal.status)) redirect("/office?error=proposal_not_available");
 
   const subject = clean(formData.get("subject"), 300);
-  const bodyText = clean(formData.get("body_text"), 10000);
+  const bodyText = clean(formData.get("body_text"), 10000).replace(/\r\n/g,"\n");
   if (!subject || !bodyText) redirect("/office?error=proposal_content_required");
 
+  const guarded = process.env.EDDY_CLOSING_GUARDS_ENABLED === "true" ||
+    Boolean(proposal.metadata?.closing_guarded || proposal.metadata?.closing_approval);
+  let approval = null;
+  if (guarded) {
+    const { approvalEvidence } = await import("./closing-guard");
+    approval = await approvalEvidence(db,user,proposal,formData.get("revision"),subject,bodyText);
+    if (!approval) redirect("/office?error=proposal_review_required");
+  }
   const approvedAt = new Date().toISOString();
-  const { data: claimedProposal, error: approvalError } = await db.from("proposals").update({
+  const claim = db.from("proposals").update({
+    ...(approval ? {metadata:{...proposal.metadata,closing_approval:approval}} : {}),
     subject,
     body_text: bodyText,
     status: "sending",
@@ -146,7 +169,9 @@ export async function approveAndSendProposal(formData) {
     approved_by: user.email,
     send_attempted_at: approvedAt,
     last_error: null,
-  }).eq("id", id).in("status", ["draft", "failed", "send_failed"]).select("id").maybeSingle();
+  }).eq("id", id).in("status", ["draft", "failed", "send_failed"]);
+  if (guarded) claim.eq("updated_at",proposal.updated_at).eq("status","draft").is("provider_message_id",null);
+  const { data: claimedProposal, error: approvalError } = await claim.select("id").maybeSingle();
   if (approvalError) {
     await audit("send_proposal", user, { proposal_id: id }, proposal.prospect_id, "failed", approvalError.message);
     redirect("/office?error=proposal_claim_failed");
@@ -174,7 +199,8 @@ export async function approveAndSendProposal(formData) {
   });
   if (!delivery.reserved) {
     const reason = delivery.reason || "send_not_reserved";
-    await db.from("proposals").update({ status: "draft", last_error: reason }).eq("id", id);
+    await db.from("proposals").update({ status: "draft", last_error: reason,
+      ...(guarded ? {send_attempted_at:null,approved_at:null,approved_by:null,metadata:proposal.metadata} : {}) }).eq("id", id);
     await audit("send_proposal", user, { proposal_id: id, reason }, proposal.prospect_id, "blocked");
     redirect("/office?error=proposal_send_blocked");
   }

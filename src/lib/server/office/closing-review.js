@@ -1,4 +1,5 @@
 import "server-only";
+import { attachAgreementReview } from "./closing-agreement";
 
 const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
 const states = new Set(["draft","approved","sent","sending","reconcile_required","expired","rejected","failed","send_failed"]);
@@ -32,7 +33,7 @@ function instant(value) {
 }
 function positive(n) { return Number.isSafeInteger(n) && n > 0; }
 
-function reconcile(payments) {
+function reconcile(payments,offer) {
   const seen = new Map();
   let sum = 0;
   for (const p of payments) {
@@ -45,10 +46,22 @@ function reconcile(payments) {
       sum += p.amountCents;
     }
   }
-  return Number.isSafeInteger(sum) ? sum : null;
+  if (!Number.isSafeInteger(sum) || !sum) return sum===0 ? 0 : null;
+  const records = [...seen.values()];
+  if (records.length===1 && records[0].kind==="full_payment") {
+    return offer?.kind==="full_payment" && sum===offer.totalCents && sum===offer.dueCents ? sum : null;
+  }
+  const deposit=records.find(p=>p.kind==="deposit");
+  if (!deposit || deposit.amountCents>=offer?.totalCents || records.length>2) return null;
+  if (records.length===1) return sum;
+  const balance=records.find(p=>p.kind==="balance");
+  if (!balance || sum!==offer?.totalCents ||
+      !(offer.kind==="deposit" && deposit.amountCents===offer.dueCents ||
+        offer.kind==="balance" && balance.amountCents===offer.dueCents)) return null;
+  return sum;
 }
 
-function capacity(row, now) {
+export function capacity(row, now) {
   const {event,hold} = row;
   if (!uuid.test(row.lead) || !uuid.test(event?.id) || hold?.event !== event.id ||
       !(instant(event.start)>now) || instant(event.start)!==instant(hold.start) ||
@@ -90,7 +103,7 @@ function assess(row, snapshot, user, previews) {
   const hold = queue => ({...base,queue,preview:null});
   if (row.identityConflict || (q && q.deal !== row.deal)) return { ...hold("identity_conflict"),
     first:null,company:null,scope:null,history:[] };
-  const paid = reconcile(row.payments);
+  const paid = reconcile(row.payments,q);
   if (row.paymentConflict || paid === null || (row.status==="won" && !paid)) return hold("reconcile_payment");
   if (row.deliveryUncertain || ["sending","failed","reconcile_required","send_failed"].includes(q?.state)) {
     return hold("reconcile_delivery");
@@ -102,7 +115,8 @@ function assess(row, snapshot, user, previews) {
         (paid<q.totalCents && (q.kind!=="deposit" || paid!==q.dueCents || row.payments.some(p=>p.kind!=="deposit")))) {
       return hold("reconcile_payment");
     }
-    return { ...hold(paid===q.totalCents ? "paid" : "deposit_received"), paid:money(paid), total:money(q.totalCents) };
+    return { ...hold(paid===q.totalCents ? "paid" : "deposit_received"), paid:money(paid),
+      total:money(q.totalCents),remaining:money(q.totalCents-paid),window:capacity(row,Date.now()) };
   }
   if (row.openReply) return hold("review_reply");
   if (!snapshot.mailboxCurrent) return hold("verify_inbox");
@@ -116,7 +130,7 @@ function assess(row, snapshot, user, previews) {
       !(q.kind==="deposit" && q.dueCents<q.totalCents || q.kind==="full_payment" && q.dueCents===q.totalCents)) {
     return hold("verify_amount");
   }
-  const window = capacity(row,instant(snapshot.asOf));
+  const window = capacity(row,Math.max(Date.now(),instant(snapshot.asOf)));
   if (!window) return hold("verify_capacity");
   const queue = q.state==="approved" ? "approved" : q.expires===today ? "expires_today" :
     q.decision===today ? "decision_today" : "awaiting_decision";
@@ -124,7 +138,7 @@ function assess(row, snapshot, user, previews) {
     preview:previews ? formatPreview(first,company,scope,q,window) : null };
 }
 
-function read(snapshot,user,previews) {
+function read(snapshot,user,previews,targets) {
   const now = instant(snapshot?.asOf);
   check(snapshot?.version===1 && Math.abs(Date.now()-now)<=60000 && typeof snapshot.mailboxCurrent==="boolean");
   check(Array.isArray(snapshot.items) && snapshot.expected===snapshot.items.length && snapshot.expected<=200);
@@ -149,7 +163,11 @@ function read(snapshot,user,previews) {
         civil(q.expires) && (q.decision===null || civil(q.decision)));
       offers.add(q.id);
     }
-    cards.push(assess(row,snapshot,user,previews));
+    const card=assess(row,snapshot,user,previews);
+    cards.push(card);
+    if (targets && q && !["identity_conflict","refresh_revision"].includes(card.queue)) {
+      targets.push({card,offer:q});
+    }
   }
   cards.sort((a,b)=>priority.indexOf(a.queue)-priority.indexOf(b.queue) ||
     (a.deadline || "9999").localeCompare(b.deadline || "9999"));
@@ -163,7 +181,10 @@ export async function loadClosingReview({db,user}) {
     check(!error);
     const previews=process.env.EDDY_CLOSING_PREVIEWS_ENABLED==="true" &&
       process.env.EDDY_CLOSING_PREVIEW_TEMPLATE==="teamtastic-review-v1";
-    return read(data,user,previews);
+    const targets=process.env.EDDY_CLOSING_AGREEMENTS_ENABLED==="true" ? [] : null;
+    const result=read(data,user,previews,targets);
+    if (targets) await attachAgreementReview(db,user,targets);
+    return result;
   } catch {
     return {ready:false};
   }

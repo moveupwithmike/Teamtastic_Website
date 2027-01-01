@@ -29,6 +29,10 @@
 .body .guidance { color:#e6ebff; }
 .body dl { display:grid; grid-template-columns:minmax(8rem,22%) minmax(0,1fr); gap:.5rem; font-size:.91rem; }
 .history { font-size:.85rem; color:#cdc9ff; }
+.checklist { border:1px solid #394c69; border-radius:.75rem; padding:1rem; }
+.checklist summary { line-height:1.45; color:#cebfff; font-weight:650; }
+.checklist dl { margin:1rem 0; }
+.checklist p { color:#ffda9f; }
 .preview { padding:1rem; border-radius:.8rem; background:#081524; }
 .preview p { margin:.4rem 0 .8rem; }
 .preview div { border-top:1px solid #304058; padding-top:1rem; max-width:72ch; white-space:pre-wrap; font-size:.96rem; line-height:1.55; }

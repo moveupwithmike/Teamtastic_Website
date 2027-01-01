@@ -28,7 +28,7 @@ const MAX_MESSAGE_LENGTH = 2000;
 // "converted" and "suppressed" require broader lifecycle/suppression workflows;
 // Eddie must not simulate those workflows with a single status update.
 const EDDIE_STATUS_ACTIONS = ["new", "researching", "qualified", "nurturing", "contacted", "replied", "interested", "not_interested", "disqualified"];
-const RESPONSE_TYPES = ["availability", "discovery_call", "proposal", "deposit_request"];
+const RESPONSE_TYPES = ["availability", "discovery_call", "proposal"];
 const PRIORITIES = ["low", "normal", "high", "urgent"];
 const ACTION_TYPES = [
   "none", "create_task", "update_prospect_status", "create_response_draft", "send_response_draft",

@@ -73,7 +73,7 @@ it.each([
   ["deposit wording with full amount",{"offer":{"dueCents":120000}},"verify_amount","hold"],
   ["full quote",{"offer":{"kind":"full_payment","dueCents":120000}},"awaiting_decision","full_quote"],
   ["paid deposit repeated",{"payments":[{"receipt":"11111111-2222-4444-8888-000000000501","amountCents":30000,"state":"paid","kind":"deposit","currency":"usd"},{"receipt":"11111111-2222-4444-8888-000000000501","amountCents":30000,"state":"paid","kind":"deposit","currency":"usd"}]},"deposit_received","hold"],
-  ["full payment",{"payments":[{"receipt":"11111111-2222-4444-8888-000000000502","amountCents":120000,"state":"paid","kind":"full_payment","currency":"usd"}]},"paid","none"],
+  ["full payment",{"offer":{"kind":"full_payment","dueCents":120000},"payments":[{"receipt":"11111111-2222-4444-8888-000000000502","amountCents":120000,"state":"paid","kind":"full_payment","currency":"usd"}]},"paid","none"],
   ["refund under review",{"payments":[{"receipt":"11111111-2222-4444-8888-000000000503","amountCents":30000,"state":"refund_pending","kind":"deposit","currency":"usd"}]},"reconcile_payment","hold"],
   ["conflicting receipts",{"payments":[{"receipt":"11111111-2222-4444-8888-000000000504","amountCents":30000,"state":"paid","kind":"deposit","currency":"usd"},{"receipt":"11111111-2222-4444-8888-000000000504","amountCents":50000,"state":"paid","kind":"deposit","currency":"usd"}]},"reconcile_payment","hold"],
   ["cancelled",{"status":"cancelled"},"excluded","none"],
@@ -165,4 +165,53 @@ it("exposes only display fields and no action controls",async()=>{
   expect(html).toContain("Previous quotes");
   expect(html).not.toMatch(/secret|example.invalid|11111111-|<(button|form|a|input|textarea)\b/);
   expect(JSON.stringify(await read(snapshot(row)))).not.toMatch(/secret|example.invalid|11111111-/);
+});
+
+const receipt=(index,kind,amountCents)=>({receipt:id(700+index),kind,amountCents,state:"paid",currency:"usd"});
+const deposit=receipt(1,"deposit",30000),balance=receipt(2,"balance",90000);
+it.each([
+  [[deposit,deposit],"deposit_received","$900.00"],
+  [[deposit,balance,deposit],"paid","$0.00"],
+  [[balance],"reconcile_payment",undefined],
+  [[deposit,receipt(2,"deposit",90000)],"reconcile_payment",undefined],
+  [[receipt(3,"full_payment",120000)],"reconcile_payment",undefined],
+  [[deposit,receipt(2,"balance",90001)],"reconcile_payment",undefined],
+])("reconciles repeated receipts and flags contradictions %j",async(payments,queue,remaining)=>{
+  const result=await read(snapshot(fixture({payments})));
+  expect(result.cards[0].queue).toBe(queue);
+  expect(result.cards[0].remaining).toBe(remaining);
+  expect(result.cards[0].preview).toBeNull();
+});
+
+const template={approvedBy:user.id,approvedAt:"2027-01-01T00:00:00.000Z",version:"demo-v1",clauses:["secret A","secret B"]};
+it.each([
+  [template.clauses,"demo-v1",revision,"All sections match"],
+  [["secret A","different"],"demo-v1",revision,"Changed sections · 2"],
+  [["secret A"],"demo-v1",revision,"Missing sections · 2"],
+  [[...template.clauses,"extra"],"demo-v1",revision,"Additional sections · 1"],
+  [template.clauses,"other",revision,"Template version differs"],
+  [template.clauses,"demo-v1",asOf,"Agreement evidence unavailable"],
+])("checks only an approved agreement for this revision %j",async(clauses,version,updated_at,expected)=>{
+  vi.stubEnv("EDDY_CLOSING_AGREEMENTS_ENABLED","true");
+  vi.stubEnv("EDDY_AGREEMENT_TEMPLATE_JSON",JSON.stringify(template));
+  const row=fixture({payments:[deposit]});
+  const query={select:vi.fn(()=>query),in:vi.fn(async()=>({data:[
+    {id:row.offer.id,deal_id:row.deal,updated_at,agreement:{version,clauses}},
+  ]}))};
+  auth.mockResolvedValueOnce({db:{rpc,from:vi.fn(()=>query)},user});
+  rpc.mockResolvedValueOnce({data:snapshot(row)});
+  const html=renderToStaticMarkup(await Page());
+  expect(html).toContain(expected);
+  expect(html).toContain("$900.00 USD remaining");
+  expect(html).toContain("Owner review required");
+  expect(html).not.toMatch(/secret A|secret B|11111111-|<(button|form|a|input)\b/);
+});
+it("performs no agreement read without a valid owner template",async()=>{
+  vi.stubEnv("EDDY_CLOSING_AGREEMENTS_ENABLED","true");
+  vi.stubEnv("EDDY_AGREEMENT_TEMPLATE_JSON",JSON.stringify({...template,approvedBy:"another"}));
+  const from=vi.fn();
+  auth.mockResolvedValueOnce({db:{rpc,from},user});
+  rpc.mockResolvedValueOnce({data:snapshot(fixture())});
+  expect(renderToStaticMarkup(await Page())).toContain("No owner-approved template");
+  expect(from).not.toHaveBeenCalled();
 });

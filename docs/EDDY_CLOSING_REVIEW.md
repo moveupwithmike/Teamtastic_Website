@@ -25,3 +25,23 @@ Run `npm test -- closing eddie-widget`, `bash scripts/test-eddy-closing.sh` with
 Before any future rollout, verify the migration in a separately authorized environment, including denial for public, anonymous and authenticated roles, service-only execution, performance and independent access gates. Verify an empty report separately from unavailability and test positive cases on controlled data. Never create a live quote or payment to test previews.
 
 To pause previews, unset the preview gate. To hide the whole section, unset the closing gate and verify both navigation and direct access. No source-data correction or database rollback is needed to hide the page.
+
+## Phase 5C · Payment and approval safeguards
+
+This local extension depends on the Phase 5A reader. It adds no migration. The review surface remains read-only. It never invokes the Office builder, email, Stripe or a webhook.
+
+- Retire deposit requests inside the general sales response workflow. Previously generated deposit drafts are held. Accepted receipts can still be reconciled. Other sales replies cannot reuse proposal checkout links.
+- The existing Office proposal flow has a separate, default-off `EDDY_CLOSING_GUARDS_ENABLED` setting. When enabled, the builder requires the designated owner, an explicit duration, an exact lead, an active assigned host and one matching hold for the deal and event. It continues to support full-price Office quotes only. No deposit percentage or new collection policy is implied.
+- Guarded drafts carry a marker. Their quote and checkout checks remain in force even if the flag is later turned off. Unmarked older proposals retain their previous checkout rules when the switch is off. With enforcement on, incomplete old records require review. Keep the switch off until the reader, scope data and rollout are separately verified.
+- Require a fresh read at approval and checkout. Check version, recipient, quote body, package, USD cents, payment type, request token, UTC expiry, lead, deal, event, duration, host hold, open replies, delivery and receipt history. Verify the owner before the conditional claim and save a digest of approved fields alongside the existing claim. A digest detects changes and does not grant permission to send. Reusing a session requires matching amount, currency, recipient and linked records.
+- A timeout or uncertain send needs reconciliation before retry. Count duplicate receipts once and hold conflicting receipts, lone balances, refunds and excess amounts. Remaining amounts are arithmetic on verified evidence only. No collection is scheduled.
+
+Review the access gates with synthetic records before any future deployment. Existing quota, suppression, provider and outbound controls remain mandatory. A database snapshot cannot lock the external payment provider. A session URL already issued directly by a provider can outlive a hold. Verify session expiration, revocation and race recovery separately before any customer release. Do not retry an ambiguous delivery or reset a marked quote to bypass review.
+
+## Phase 5D · Agreement and confirmation review
+
+The separate default-off `EDDY_CLOSING_AGREEMENTS_ENABLED` switch adds an internal checklist for package, headcount, start, zone, duration, host, remaining balance and logistics. No event is confirmed. Verify the organizer, access details, signatures and staffing manually.
+
+No approved agreement ships with this code. The private `EDDY_AGREEMENT_TEMPLATE_JSON` configuration expects an owner-reviewed baseline with version, approvedBy (the configured owner ID), approvedAt (UTC ISO timestamp with milliseconds), and an ordered clauses array. The candidate is a separate version and clauses object in the current proposal's metadata.closing_agreement. The reader only checks the exact deal, quote and revision. These settings and fields must come from trusted administration. Never accept a caller-supplied baseline.
+
+Changed, extra and missing sections are reported by position or count. A missing baseline, invalid candidate, stale quote or failed lookup gives no indication of agreement. Only comparison results reach the UI. This is text comparison only. Legal judgment, signature verification, contract acceptance and external confirmation remain outside the feature. No template, agreement data or production settings have been installed.
