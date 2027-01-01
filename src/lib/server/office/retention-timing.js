@@ -1,8 +1,7 @@
 import "server-only";
 import { dateInTimeZone, validBookingDate, validTimeZone } from "../booking-time";
 import { hostedOwner } from "./hosted-review";
-import { loadPreviousInquiries } from "./previous-inquiries";
-import { canSeeRetention } from "./retention";
+import { canSeeRetention, loadRetentionArchive } from "./retention";
 
 // All windows are for internal review. Calendar arithmetic uses civil dates,
 // while the eligibility floor and processor stamp remain absolute instants.
@@ -157,7 +156,7 @@ function inquiryTiming(row, today) {
 
 async function archiveTiming(db) {
   try {
-    const records = await loadPreviousInquiries(db);
+    const records = await loadRetentionArchive(db);
     check(records);
     const { data, error } = await db.rpc("get_eddy_inquiry_timing", {}, { get: true });
     check(!error);
@@ -173,7 +172,7 @@ async function archiveTiming(db) {
   }
 }
 
-// For a future Office caller after authentication. No route, queue or writer.
+// The private retention page authenticates the Office user before calling this loader.
 export async function loadRetentionTiming({ user, db }) {
   if (!canSeeRetention(user)) return null;
   try {
