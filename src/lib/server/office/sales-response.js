@@ -56,6 +56,22 @@ export async function createSalesResponseDraft(user, formData) {
   return { ok: !error, errorCode: error ? "draft_failed" : undefined };
 }
 
+// Check the browser's canonical host as well as the literal text. Encoded
+// characters and international dot separators can resolve to the same site.
+function includesCheckoutLink(text) {
+  if (/proposal-checkout|(?:checkout|buy)\.stripe\.com/i.test(text)) return true;
+  for (const raw of text.match(/https?:\/\/[^\s<>"']+/gi) || []) {
+    try {
+      const url = new URL(raw);
+      if (/^(?:checkout|buy)\.stripe\.com\.?$/.test(url.hostname) ||
+          /proposal-checkout/i.test(decodeURIComponent(url.pathname))) return true;
+    } catch {
+      // An invalid URL must not prevent checks of other links in the reply.
+    }
+  }
+  return false;
+}
+
 export async function approveAndSendSalesResponse(user, formData) {
   const id = clean(formData.get("id"), 50);
   const subject = clean(formData.get("subject"), 300);
@@ -67,7 +83,7 @@ export async function approveAndSendSalesResponse(user, formData) {
   if (readError || !draft) return { ok: false, errorCode: "response_unavailable" };
   // Previously generated deposit drafts and pasted checkout links cannot bypass quote review.
   if (draft.response_type === "deposit_request" ||
-      /proposal-checkout|(?:checkout|buy)\.stripe\.com/i.test([subject, body, draft.body_text].join("\n"))) {
+      includesCheckoutLink([subject, body, draft.body_text].join("\n"))) {
     return { ok:false, errorCode:"payment_review_required" };
   }
 
