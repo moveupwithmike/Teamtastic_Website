@@ -1,0 +1,40 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f5f6f2; color: #133734; font: 1rem/1.5 system-ui, sans-serif }
+main { max-width: 980px; margin: auto; padding: 0 clamp(1rem, 4vw, 3rem) 4rem }
+header, .intro { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
+header { border-bottom: 1px solid #cbd6cd; padding: 1.25rem 0 }
+header strong { font-size: 1.3rem; letter-spacing: -.04em }
+header span { color: #516b66; font-weight: 400 }
+header b, .badge { font-size: .8rem; color: #156256; background: #deeee5; padding: .35rem .75rem; border-radius: 2rem }
+.intro { padding: 2.5rem 0 1.5rem; align-items: flex-end }
+small, h2 { font-size: .74rem; color: #33645a; letter-spacing: .09em; text-transform: uppercase; font-weight: 700 }
+h1 { font: 500 clamp(2.6rem, 6vw, 4rem)/1.1 Georgia, serif; letter-spacing: -.05em; margin: .3rem 0 .6rem }
+p { margin: .25rem 0; max-width: 56ch }
+aside { flex: 0 0 15rem; padding: 1rem 1.2rem; border-radius: .8rem; color: #fff; background: #123f3c }
+aside p { color: #d8e7df; font-size: .9rem }
+.boundary { background: #fcf1d9; color: #614814; font-size: .92rem; border-left: 4px solid #d7a13b; max-width: none; padding: .85rem 1rem; margin: 0 0 1.5rem }
+details { background: #fff; border: 1px solid #d5dfd9; margin-bottom: .7rem; border-radius: .8rem }
+details[open] { border-color: #51837b; box-shadow: 0 .25rem 1rem #173d390a }
+summary { display: grid; grid-template-columns: auto 1fr auto auto; gap: 1rem; padding: 1rem 1.35rem; align-items: center; cursor: pointer; border-radius: .8rem }
+summary::-webkit-details-marker { display: none }
+summary:focus-visible { outline: 3px solid #145cba }
+summary:hover { background: #f1f8f3 }
+summary::after { content: "+"; font: 1.45rem/1 system-ui; color: #176459 }
+details[open] summary::after { content: "−" }
+.index { font: .85rem monospace; color: #546b68 }
+details:nth-of-type(2) .badge { background: #fae1d8; color: #95370c }
+.grid { border-top: 1px solid #d5dfd9; display: grid; grid-template-columns: 1fr 1fr; padding: 1.25rem; gap: 1.25rem }
+h2 { margin: 1.25rem 0 .5rem }
+h2:first-child { margin-top: 0 }
+blockquote { font: 1.2rem/1.45 Georgia, serif; margin: 0 0 .45rem }
+.next { padding: 1rem; background: #edf5ee; border-radius: .5rem; grid-column: 1 / -1 }
+footer { font-size: .85rem; margin-top: 1.5rem; color: #516b66 }
+@media (max-width: 640px) {
+  header span { display: none }
+  .intro { display: block; padding: 1.5rem 0 1rem }
+  aside { margin-top: 1rem }
+  .grid { grid-template-columns: 1fr; padding: 1rem }
+  summary { grid-template-columns: auto 1fr auto; gap: .4rem .7rem; padding: 1rem }
+  .badge { grid-column: 2; justify-self: start }
+  summary::after { grid-column: 3; grid-row: 1 }
+}

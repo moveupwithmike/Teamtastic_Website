@@ -7,12 +7,13 @@ export function makeLab(createCall,faqs,normalizeSpeech) {
     const call=createCall(faqs);
     let now=0, lastId=0, utterance=0, pending=0, sequence=0, attempts=0;
     let playback=null, ticket=0, pendingDay="", candidate=null, awaitingZone=false;
+    let needsScheduleLabel=false;
     let info=call.view().dialogue[0].text, result="Ready", ended=false;
     const counts={finals:0,ignored:0,partials:0,interrupts:0,played:0,clarifications:0};
     function view() {
       const base=call.view();
       return {session,now,ended,state:base.state,permission:base.permission,
-        facts:base.facts,turns:base.turns,summary:base.summary,reply:info,result,
+        facts:base.facts,consultation:base.consultation,turns:base.turns,summary:base.summary,reply:info,result,
         pending,playback:playback?.phase || "idle",ticket:playback?.ticket || 0,counts:{...counts}};
     }
     function ignore() {counts.ignored++;result="Ignored";return view();}
@@ -22,6 +23,7 @@ export function makeLab(createCall,faqs,normalizeSpeech) {
       pending=0;
     }
     function stop(type="hangup") {
+      needsScheduleLabel=false;
       cancel();candidate=null;pendingDay="";awaitingZone=false;
       const base=call.view().ended ? call.view() : call.turn({id:++sequence,type});
       ended=true;
@@ -64,9 +66,12 @@ export function makeLab(createCall,faqs,normalizeSpeech) {
       if (/\b(stop|withdraw|revoke|forget|erase|delete|end the call|do not continue|don['’]t continue)\b/i.test(line)) {
         return deliver("line","Stop");
       }
+      if (/\b(?:no ai|i decline|i refuse|cancel (?:my )?consent|end (?:this |the )?(?:call|session)|hang up|opt out|(?:do not|don['’]?t|no longer) (?:consent|save|keep|store|record|process|agree|continue|want (?:ai|to continue)))\b/i.test(line)) {
+        return deliver("line","I want a person.");
+      }
       if (!line || line.length>320 || !Number.isFinite(event.confidence) ||
           event.confidence<0.9 || event.confidence>1 || event.clipped) {
-        candidate=null;
+        candidate=null;pendingDay="";awaitingZone=false;
         return clarify("I couldn’t make that out. Please repeat it.");
       }
       counts.finals++;
@@ -91,11 +96,24 @@ export function makeLab(createCall,faqs,normalizeSpeech) {
       }
       const normalized=normalizeSpeech(line,pendingDay);
       pendingDay=normalized.day || "";
+      // A rejected turn never reaches the conversation, so it cannot change
+      // the current schedule. Require a label before accepting a replacement.
+      const namesCall=/\b(?:consultation|planning call|call|meeting)\b/i.test(line);
+      const namesEvent=/\b(?:event|game|party|trivia|quiz)\b/i.test(line);
+      if (needsScheduleLabel || (normalized.ask && (namesCall || namesEvent))) {
+        awaitingZone=false;
+        pendingDay="";
+        needsScheduleLabel=namesCall===namesEvent || Boolean(normalized.ask);
+        if (needsScheduleLabel) return clarify("Please name the event or planning call and repeat the time with AM or PM and a supported US time zone or UTC.");
+      }
       if (normalized.ask) {
         awaitingZone=normalized.ask.includes("UTC");
         return clarify(normalized.ask);
       }
       const text=normalized.text;
+      // Never promote a fragment of a withheld number to a correction prompt.
+      const withoutDates=text.replace(/\b20\d\d-\d\d-\d\d\b/g,"");
+      if (/(?:\d[\s().+-]*){7,}/.test(withoutDates)) return deliver("line",text);
       const guests=text.match(/\b(?:make it|team of|group of|it will be|actually,? it's|for) (\d{1,3})\b(?![:/-]|\s*(?:am|pm)\b)/)
         || text.match(/\b(\d{1,3}) (?:guests|people|players|attendees)\b/);
       if (guests && base.facts.guests && +guests[1]!==base.facts.guests &&
@@ -104,6 +122,11 @@ export function makeLab(createCall,faqs,normalizeSpeech) {
         if (text.includes("not "+base.facts.guests)) return deliver("line",text);
         candidate=guests[1]+" guests";
         return clarify("Did you mean "+guests[1]+" guests? Please confirm.");
+      }
+      // Retain the intended schedule when the replacement explicitly names it.
+      if (awaitingZone && /\b(?:event|planning call|consultation|meeting)\b/.test(text)) {
+        awaitingZone=false;
+        return deliver("line",text);
       }
       if (awaitingZone) {
         const clock=text.match(/\b(1[0-2]|[1-9])(?::[0-5]\d)?\s*(?:am|pm)\s+(?:utc|eastern|central|mountain|pacific)\b/i);
@@ -136,7 +159,7 @@ export function makeLab(createCall,faqs,normalizeSpeech) {
         case "final":
           if (!pending || event.turn!==pending) return ignore();
           return finish(event);
-        case "interrupt": cancel();result="Interrupted";return view();
+        case "interrupt": cancel();candidate=null;pendingDay="";awaitingZone=false;result="Interrupted";return view();
         case "playback-end":
           if (!playback || event.ticket!==playback.ticket || playback.phase!=="speaking") return ignore();
           playback=null;result="Playback complete";return view();

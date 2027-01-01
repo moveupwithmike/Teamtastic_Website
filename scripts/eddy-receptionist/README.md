@@ -6,16 +6,20 @@ This local tool rehearses text conversations with fictional details. It runs out
 
 Open the generated HTML file locally. Select **Corrected size** and click **Run scenario**. The recap should change from 40 guests to 28. Continue the conversation by typing a date and time, or choose **New call** to practice another path.
 
-For free practice, reply **Yes** as its own turn. Try “A team trivia event for 35”, “June 14, 2027”, “3 PM Eastern”, “Actually, it’s 30” and “Read it back”. Check the owner panel, then type “Forget those details”. The transcript, recap and example reply should disappear.
+For free practice, reply **Yes** as its own turn. Try “A team trivia event for 35”, “June 14, 2027”, “3 PM Eastern”, “Actually, it’s 30” and “Read it back”. Check the owner panel, then type “Forget those details”. The structured recap and example reply should disappear. The screen keeps the latest controlled response and never displays the raw typed transcript.
 
-The simulator requires clear permission before collecting details. It limits practice to 24 turns, ignores duplicate and late inputs, and clears the conversation on end, withdrawal or page exit. A prior-provider relationship never authenticates a caller. The example follow-up stays on screen only. Use invented data even though the browser blocks network connections and the page has no persistent storage.
+The simulator requires clear permission before collecting details. It limits practice to 24 turns, ignores duplicate and late inputs, and clears the conversation on end, withdrawal, tab hiding, three minutes of inactivity after opt-in or page exit. A prior-provider relationship never authenticates a caller. The example follow-up stays on screen only. Use invented data even though the browser blocks network connections and the page has no persistent storage.
+
+### Two separate dates
+
+Enter “Yes”, “2027-02-11 at 1 PM Eastern”, “Planning call”, “2027-01-11 at 11 AM Pacific” and “Read it back”. Expect the February event and January call in separate time zones. Name the schedule to change, for example “Move the planning call to 10 AM Pacific”. The rehearsal asks before applying an ambiguous correction. A planning call preference has no booking or outreach capability.
 
 ## Reproduce locally
 
 From the repository root with the project dependencies already installed, run these commands. The builder only writes a new file. Choose a fresh output path outside the website when rebuilding.
 
 ```sh
-node --test scripts/eddy-receptionist/rehearsal.test.mjs
+node --test --test-concurrency=1 scripts/eddy-receptionist/*.test.mjs scripts/eddy-receptionist/{simulated-audio,owner-review}/*.test.mjs
 node_modules/.bin/eslint scripts/eddy-receptionist
 node scripts/eddy-receptionist/build.mjs ../Eddy-Practice.html
 ```
