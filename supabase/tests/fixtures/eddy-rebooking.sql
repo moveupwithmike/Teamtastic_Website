@@ -9,9 +9,9 @@ alter table public.leads add email_normalized text, add unsubscribed boolean;
 alter table public.deals add event_id uuid, add no_show bool default false, add refund_status text default 'none',
   add amount_refunded numeric default 0, add cancelled_at timestamptz, add lost_at timestamptz,
   add lost_reason text, add metadata jsonb;
-alter table public.bookings add email_normalized text, add starts_at timestamptz, add confirmed_at timestamptz;
+alter table public.bookings add email_normalized text, add hold_expires_at timestamptz, add starts_at timestamptz, add confirmed_at timestamptz;
 -- Sales brief columns must exist before the Phase 0B views expand SELECT *.
-alter table public.prospects add full_name text, add company_id uuid;
+alter table public.prospects add full_name text, add company_id uuid, add updated_at timestamptz, add job_title text;
 alter table public.leads add company text, add occasion text, add package_interest text,
   add preferred_event_date date, add alternate_event_date date;
 alter table public.deals add package_name text, add decision_date date, add updated_at timestamptz;

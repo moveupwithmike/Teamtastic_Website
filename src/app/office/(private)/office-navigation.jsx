@@ -64,13 +64,16 @@ function GroupMenu({ group }) {
   );
 }
 
-export default function OfficeNavigation() {
+export default function OfficeNavigation({ showRetention = false } = {}) {
+  const groups = showRetention ? GROUPS.map(group => group.label === "Sales"
+    ? { ...group, links: [...group.links, ["Retention & Reactivation", "/office/retention"]] }
+    : group) : GROUPS;
   return (
     <nav aria-label="Office navigation" className="border-t border-white/10 pt-3">
       <div className="hidden flex-wrap items-center gap-1 lg:flex">
         {PRIMARY_LINKS.map(([label, href]) => <NavLink key={href} href={href} label={label} />)}
         <span className="mx-1 h-6 w-px bg-white/10" aria-hidden="true" />
-        {GROUPS.map((group) => <GroupMenu key={group.label} group={group} />)}
+        {groups.map((group) => <GroupMenu key={group.label} group={group} />)}
       </div>
 
       <details className="group lg:hidden">
@@ -80,7 +83,7 @@ export default function OfficeNavigation() {
         <div className="mt-2 max-h-[65vh] overflow-y-auto rounded-xl border border-white/10 bg-slate-950/95 p-2">
           <p className="px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">Main</p>
           {PRIMARY_LINKS.map(([label, href]) => <NavLink key={href} href={href} label={label} compact />)}
-          {GROUPS.map((group) => (
+          {groups.map((group) => (
             <div key={group.label} className="mt-2 border-t border-white/10 pt-2">
               <p className="px-3 pb-1 pt-1 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">{group.label}</p>
               {group.links.map(([label, href]) => <NavLink key={href} href={href} label={label} compact />)}

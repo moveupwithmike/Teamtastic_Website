@@ -48,9 +48,10 @@ export async function retryWarmRelationshipQueue(){
 
 export async function recordWarmRelationshipSignal(formData){
   const user=await requireOfficeUser(),db=getSupabaseAdmin(),prospectId=clean(formData.get("prospect_id"),50),type=clean(formData.get("signal_type"),50),evidence=clean(formData.get("evidence"),2000),sourceUrl=clean(formData.get("source_url"),2000),observed=clean(formData.get("observed_at"),40);
-  const allowed=["job_change","new_people_ops_hire","promotion","closed_lost_reactivation","past_champion"];
+  // A manual signal has no verified deal linkage or loss date.
+  const allowed=["job_change","new_people_ops_hire","promotion","past_champion"];
   if(!prospectId||!allowed.includes(type)||evidence.length<5)redirect("/office/warm-signals?error=invalid_signal");
-  const {data,error}=await db.rpc("record_warm_relationship_signal",{p_prospect_id:prospectId,p_signal_type:type,p_evidence:evidence,p_source:"office_manual",p_observed_at:observed?new Date(observed).toISOString():new Date().toISOString(),p_source_url:sourceUrl||null,p_strength:type==="closed_lost_reactivation"?0.7:0.85,p_metadata:{recorded_by:user.email}});
+  const {data,error}=await db.rpc("record_warm_relationship_signal",{p_prospect_id:prospectId,p_signal_type:type,p_evidence:evidence,p_source:"office_manual",p_observed_at:observed?new Date(observed).toISOString():new Date().toISOString(),p_source_url:sourceUrl||null,p_strength:0.85,p_metadata:{recorded_by:user.email}});
   await audit("record_warm_relationship_signal",user,{signal_type:type,result:data,automatic_sending:false},prospectId,error?"failed":data?.recorded?"completed":"blocked",error?.message||data?.reason);
   revalidatePath("/office/warm-signals");revalidatePath(`/office/prospects/${prospectId}`);redirect(error||!data?.recorded?`/office/warm-signals?error=${encodeURIComponent(error?.message||data?.reason||"signal_failed")}`:"/office/warm-signals?success=signal_recorded");
 }
