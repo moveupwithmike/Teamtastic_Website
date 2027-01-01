@@ -25,6 +25,8 @@ const states = new Map([
   ["missing","Schedule missing"], ["disabled","Schedule disabled"],
   ["changed","Configuration changed"], ["uncertain","Incomplete run evidence"],
   ["stale","Run overdue"], ["awaiting","Awaiting next run"],
+  ["duplicate","Multiple starts in one slot"], ["late","Started outside the allowed window"],
+  ["unverified","Worker completion unverified"],
 ]);
 
 function check(value) {

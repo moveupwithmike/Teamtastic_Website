@@ -118,6 +118,8 @@ const OFFICE_ERROR_MESSAGES = {
   autopilot_switch_failed: "The autopilot switch could not be saved.",
 
   // System settings
+  controlled_activation_required: "Settings cannot resume or enable sending. Review Deliverability and Controlled activation.",
+  launch_owner_required: "The designated launch owner must review this change.",
   settings_save_failed: "The settings could not be saved. Please try again.",
 
   // Call outcomes / proposals / event capacity (deal workflow)
