@@ -1,4 +1,5 @@
 import "server-only";
+import { previewHandle } from "./retention-preview";
 import { dateInTimeZone } from "../booking-time";
 import { loadRetentionTiming } from "./retention-timing";
 
@@ -85,7 +86,7 @@ async function salesLabels(db, rows, briefAsOf) {
     if (held.has(people[i])) return null;
     const person = prospects.get(people[i]);
     return {
-      person: label(person.full_name), company: label(companies.get(person.company_id)?.name),
+      prospect: person.id, person: label(person.full_name), company: label(companies.get(person.company_id)?.name),
       interest: label(deals.get(dealIds[i]).package_name),
     };
   });
@@ -146,7 +147,9 @@ export async function loadOpportunityCalendar(officeContext, archiveCount, { for
       const day = row.planning?.from ?? dateInTimeZone(new Date(row.reviewAt), office);
       const band = horizon(day, today, row.state === "waiting");
       counts[band]++;
-      return [{ ...labels[index], day, band, kind: row.kind, state: row.state, reviewAt: row.reviewAt,
+      const { person, company, interest } = labels[index];
+      const preview = band === 0 && previewHandle(officeContext.user, row, labels[index], timing.asOf);
+      return [{ person, company, interest, ...(preview ? { preview } : {}), day, band, kind: row.kind, state: row.state, reviewAt: row.reviewAt,
         date: row.date, anniversary: row.anniversary, leadDays: row.leadDays, planning: row.planning,
         confidence: row.confidence, explanation: row.explanation }];
     });

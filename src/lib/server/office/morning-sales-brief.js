@@ -3,13 +3,8 @@ import { dateInTimeZone } from "../booking-time";
 import { canSeeRetention } from "./retention";
 import { loadOpportunityCalendar } from "./opportunity-calendar";
 
-// The caller must supply the authenticated context returned by getOfficeDb().
-// An additional office admin does not automatically participate in the pilot.
-export function canSeeSalesBrief(user) {
-  const owner = process.env.EDDY_SALES_BRIEF_OWNER_ID;
-  return process.env.EDDY_SALES_BRIEF_ENABLED === "true" &&
-    Boolean(owner?.trim()) && user?.id === owner && user.is_anonymous !== true;
-}
+import { canSeeSalesBrief } from "./sales-brief-access";
+export { canSeeSalesBrief };
 
 const rules = {
   customers: ["payment", "service"],
@@ -51,6 +46,7 @@ function readCard(row, section) {
 // IDs, hidden rows or the full retention response across the client boundary.
 function calendarCard(entry) {
   return {
+    ...(entry.preview ? { preview: entry.preview } : {}),
     name: entry.person, company: entry.company, interest: entry.interest, kind: entry.kind,
     day: entry.day, through: entry.planning?.through, rule: entry.planning?.rule,
     expected: entry.planning?.expected, prior: entry.date, reviewAt: entry.reviewAt,
