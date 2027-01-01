@@ -180,7 +180,7 @@ export async function handleGmailRequest(request: Request, dependencies: Depende
     .single();
   if (configError) return functionError("config_query_failed");
   if (!config.master_enabled || !config.gmail_ingestion_enabled) {
-    return Response.json({ processed: 0, inserted: 0, skipped: true, reason: "gmail_ingestion_disabled" });
+    return Response.json({ processed: 0, inserted: 0, sync_completed: false, skipped: true, reason: "gmail_ingestion_disabled" });
   }
   const llmClassificationEnabled = Boolean(config.gmail_llm_classification_enabled);
 
@@ -210,8 +210,18 @@ export async function handleGmailRequest(request: Request, dependencies: Depende
     const scanQuery=previousMeta.next_page_token && previousMeta.scan_query ? previousMeta.scan_query : `after:${Math.floor(since/1000)} -in:spam -in:trash -from:${MAILBOX}`;
     const page=previousMeta.next_page_token ? `&pageToken=${encodeURIComponent(previousMeta.next_page_token)}` : "";
     checked(await supabase.from("mailbox_sync_state").upsert({mailbox:MAILBOX,provider:"gmail",status:"syncing",last_error:null},{onConflict:"mailbox"}));
-    const listing = await gmailFetch(`messages?maxResults=50&q=${encodeURIComponent(scanQuery)}${page}`,accessToken,dependencies);
+    const pageSize = 50;
+    const listing = await gmailFetch(`messages?maxResults=${pageSize}&q=${encodeURIComponent(scanQuery)}${page}`,accessToken,dependencies);
+    // A full final page is valid. Only the continuation token indicates more work.
+    if (!listing || typeof listing !== "object" || Array.isArray(listing) ||
+        ("messages" in listing && !Array.isArray(listing.messages)) ||
+        ("nextPageToken" in listing && (typeof listing.nextPageToken !== "string" || !listing.nextPageToken.trim()))) {
+      throw new Error("Invalid Gmail page");
+    }
     const summaries: Array<{ id: string }> = listing.messages || [];
+    if (summaries.length > pageSize || summaries.some(item => typeof item?.id !== "string" || !item.id)) {
+      throw new Error("Invalid Gmail message list");
+    }
     const fullMessages: GmailMessage[] = [];
     for (const summary of summaries) {
       const { data: existing, error: existingError } = await supabase
@@ -321,20 +331,33 @@ export async function handleGmailRequest(request: Request, dependencies: Depende
       newestInternalDate = Math.max(newestInternalDate, Number(message.internalDate || 0));
     }
 
-    checked(await supabase.from("mailbox_sync_state").update({
-      status: listing.nextPageToken ? "syncing" : "healthy",
-      last_synced_at: listing.nextPageToken ? previous?.last_synced_at || null : new Date().toISOString(),
+    const nextToken = listing.nextPageToken ?? null;
+    const checkpoint = {
+      status: nextToken ? "syncing" : "healthy",
+      last_synced_at: nextToken ? previous?.last_synced_at || null : new Date().toISOString(),
       last_message_internal_date: newestInternalDate || null,
       last_error: null,
-      metadata: { scanned: summaries.length, inserted, skipped_automated: skippedAutomated, skipped_unmatched: skippedUnmatched, next_page_token: listing.nextPageToken || null, scan_query: listing.nextPageToken ? scanQuery : null, scan_max_internal_date: newestInternalDate },
-    }).eq("mailbox", MAILBOX));
+      metadata: { scanned: summaries.length, inserted, skipped_automated: skippedAutomated, skipped_unmatched: skippedUnmatched, next_page_token: nextToken, scan_query: nextToken ? scanQuery : null, scan_max_internal_date: newestInternalDate },
+    };
+    const {data:saved,error:saveError} = await supabase.from("mailbox_sync_state").update(checkpoint)
+      .eq("mailbox", MAILBOX).eq("status","syncing")
+      .select("mailbox,provider,status,last_synced_at,last_message_internal_date,metadata").single();
+    if (saveError || !saved || saved.mailbox !== MAILBOX || saved.provider !== "gmail" ||
+        saved.status !== checkpoint.status || saved.metadata?.next_page_token !== nextToken ||
+        saved.metadata?.scan_query !== checkpoint.metadata.scan_query ||
+        saved.metadata?.scan_max_internal_date !== newestInternalDate ||
+        saved.last_message_internal_date !== checkpoint.last_message_internal_date ||
+        (checkpoint.last_synced_at === null ? saved.last_synced_at !== null :
+          Date.parse(saved.last_synced_at) !== Date.parse(checkpoint.last_synced_at))) {
+      throw new Error("Gmail checkpoint not confirmed");
+    }
     await supabase.from("agent_log").insert({
       agent_name: "gmail-reply-ingestion",
       action: "poll_inbox",
       outcome: "completed",
       decision: { mailbox: MAILBOX, scanned: summaries.length, inserted, skipped_automated: skippedAutomated, skipped_unmatched: skippedUnmatched },
     });
-    return Response.json({ processed: summaries.length, inserted, skipped_automated: skippedAutomated, skipped_unmatched: skippedUnmatched });
+    return Response.json({ processed: summaries.length, inserted, skipped_automated: skippedAutomated, skipped_unmatched: skippedUnmatched, sync_completed: nextToken === null });
   } catch (error) {
     const message = errorText(error).slice(0, 1000);
     // Before Google confirms identity there is no mailbox checkpoint to update.
