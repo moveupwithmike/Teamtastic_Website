@@ -62,3 +62,22 @@ describe("Morning sales brief", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 });
+
+it("opens verified calendar details locally without changing any other priority", () => {
+  const brief = snapshot(sample);
+  const previous = brief.sections.find(section => section.key === "previous");
+  previous.total = 1;
+  previous.cards = [{ kind: "customer", company: "Sample studio", name: "Organizer", day: "2026-11-28",
+    prior: "2026-08-30", reviewAt: "2026-11-28T14:00:00Z", confidence: "moderate",
+    explanation: "A verified completed event supports a 90-day review only." }];
+  brief.calendar = { ready: true, upcoming: [0,0,0,0], lostTotal: 0, next: [], losses: [] };
+  const { container } = render(<MorningSalesBrief brief={brief} />);
+  flushSync(() => fireEvent.click(screen.getByRole("button", { name: /Previous customers/ })));
+  expect(screen.getByText("Sample studio")).toBeVisible();
+  expect(screen.getByText(/Aug 30, 2026/)).toBeVisible();
+  expect(screen.getByText(/No outreach is authorized/)).toBeVisible();
+  flushSync(() => fireEvent.click(screen.getByRole("button", { name: /qualified inquiries/ })));
+  expect(screen.getByText("Example team")).toBeVisible();
+  expect(screen.getByText("Opportunity Calendar")).toBeVisible();
+  expect(container.querySelector("form, input, textarea, [contenteditable], a[href^='mailto:']")).toBeNull();
+});

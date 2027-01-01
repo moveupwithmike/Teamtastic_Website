@@ -63,3 +63,19 @@ it("keeps pilot sales review apart from chat, archive reads and provider calls",
     expect(db.rpc).toHaveBeenCalledExactlyOnceWith("get_eddy_morning_sales_brief");
   } finally { vi.unstubAllEnvs(); }
 });
+
+it("keeps the saved report archive independent of both pilot reads", async () => {
+  for (const pilot of ["SALES_BRIEF", "RETENTION"]) {
+    vi.stubEnv("EDDY_" + pilot + "_ENABLED", "true");
+    vi.stubEnv("EDDY_" + pilot + "_OWNER_ID", "pilot");
+  }
+  try {
+    const db = createSupabaseAdminMock({ tables: { daily_reports: { data: [], error: null } } });
+    const rpc = vi.fn();
+    getOfficeDb.mockResolvedValue({ db: { ...db, rpc }, user: { id: "pilot" } });
+    const html = renderToStaticMarkup(await Page({ searchParams: Promise.resolve({ view: "archive" }) }));
+    expect(html).toContain("No daily reports on file yet");
+    expect(html).not.toContain("Opportunity Calendar");
+    expect(rpc).not.toHaveBeenCalled();
+  } finally { vi.unstubAllEnvs(); }
+});

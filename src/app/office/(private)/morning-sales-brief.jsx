@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { BellRing, CalendarClock, ChevronDown, Eye, FileText, History, Inbox, Search, Sunrise } from "lucide-react";
+import { bands, rules } from "./calendar-labels";
 import styles from "./morning-sales-brief.module.css";
 
 const groups = {
@@ -40,6 +41,9 @@ const communication = {
 const stamp = new Intl.DateTimeFormat("en-US", {
   month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York",
 });
+const reviewTime = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "medium", timeStyle: "short", timeZone: "America/New_York",
+});
 const day = new Intl.DateTimeFormat("en-US", {
   month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
 });
@@ -71,6 +75,72 @@ function Opportunity({ card, asOf, first }) {
   );
 }
 
+function CalendarReview({ card, first = false }) {
+  const lost = card.kind === "lost";
+  const type = lost ? "Closed-lost" : card.rule ? rules[card.rule] : "Customer review";
+  return (
+    <details className={styles.row} open={first}>
+      <summary>
+        <span>
+          <strong>{card.company || card.name || "Identity needs review"}</strong>
+          <small>{[card.company && card.name, type, card.confidence + " confidence"].filter(Boolean).join(" · ")}</small>
+        </span>
+        <span className={styles.window}>
+          <time dateTime={card.day}>{day.format(new Date(card.day))}</time>
+          {card.through && <> – <time dateTime={card.through}>{day.format(new Date(card.through))}</time></>}
+        </span>
+        <ChevronDown size={17} aria-hidden />
+      </summary>
+      <dl>
+        <dt>Why this date</dt><dd>{card.explanation}</dd>
+        {card.prior && <><dt>Prior event</dt><dd>{day.format(new Date(card.prior))}</dd></>}
+        {card.interest && <><dt>Package</dt><dd>{card.interest}</dd></>}
+        {card.expected && <><dt>Estimated event</dt><dd>{day.format(new Date(card.expected))}</dd></>}
+        <dt>{card.waiting ? "Earliest review" : lost ? "Available since" : "Eligibility verified"}</dt>
+        <dd>{reviewTime.format(new Date(card.reviewAt))} ET</dd>
+        <dt>Next step</dt>
+        <dd>{card.waiting ? "Wait for the eligibility check before review."
+          : card.upcoming ? "Wait for the planning window to open."
+          : lost ? "Check the recorded decision and any agreed follow-up date."
+          : "Review event feedback and organizer preferences."} No outreach is authorized.</dd>
+      </dl>
+    </details>
+  );
+}
+
+function CalendarOutlook({ calendar }) {
+  const upcoming = calendar.ready && calendar.upcoming.reduce((sum, n) => sum + n, 0);
+  return (
+    <section className={styles.outlook} aria-labelledby="brief-calendar-title">
+      <header>
+        <h3 id="brief-calendar-title"><CalendarClock size={18} aria-hidden />Opportunity Calendar</h3>
+        <a href="/office/retention#calendar-title">Open full calendar →</a>
+      </header>
+      {!calendar.ready ? <p role="alert">Calendar unavailable. Previous customer and closed-lost reviews could not be verified.</p> : <>
+        <p>Customer reviews due now appear in today’s priorities. Future windows and closed-lost reviews stay separate.</p>
+        <dl className={styles.periods}>
+          <div><dt>Closed-lost due</dt><dd>{calendar.lostTotal}</dd></div>
+          {calendar.upcoming.map((count, i) => <div key={bands[i + 1]}><dt>{bands[i + 1]}</dt><dd>{count}</dd></div>)}
+        </dl>
+        {calendar.lostTotal > 0 && <>
+          <h4>Closed-lost reviews due · {calendar.lostTotal}</h4>
+          {calendar.losses.map((card, i) => <CalendarReview card={card} key={i} />)}
+          {calendar.lostTotal > calendar.losses.length && <p>Showing the first {calendar.losses.length} of {calendar.lostTotal}.</p>}
+        </>}
+        {upcoming > 0 && <>
+          <h4>Upcoming windows · {upcoming}</h4>
+          {calendar.next.map((card, i) => <CalendarReview card={card} key={i} />)}
+          {upcoming > calendar.next.length && <p>Showing the first {calendar.next.length} of {upcoming}.</p>}
+        </>}
+        {calendar.clues !== undefined && <p className={styles.clues}>
+          {calendar.clues === null ? "Previous Inquiry timing unavailable." :
+            <>Previous Inquiries · {calendar.clues} seasonal {calendar.clues === 1 ? "clue" : "clues"} · Context only. Excluded from review totals.</>}
+        </p>}
+      </>}
+    </section>
+  );
+}
+
 // Selection and expansion only affect this view. There are no action handlers,
 // provider clients or browser-side data requests.
 export default function MorningSalesBrief({ brief }) {
@@ -85,6 +155,7 @@ export default function MorningSalesBrief({ brief }) {
   const active = brief.sections.find(section => section.key === selection)
     || brief.sections.find(section => section.total) || brief.sections[0];
   const [,title,description] = groups[active.key];
+  const calendarReviews = active.key === "previous" && brief.calendar;
   return (
     <section className={styles.panel} aria-labelledby="sales-brief-heading">
       <header className={styles.header}>
@@ -103,19 +174,24 @@ export default function MorningSalesBrief({ brief }) {
               <button type="button" key={section.key} aria-pressed={active.key === section.key}
                 onClick={() => select(section.key)} aria-controls="sales-brief-details">
                 <Icon size={18} color={color} aria-hidden="true" />
-                <span>{label}</span><strong style={{color}}>{section.total}</strong>
+                <span>{label}</span><strong style={{color}}>{section.total ?? "Unavailable"}</strong>
               </button>
             );
           })}
         </div>
         <div className={styles.content} id="sales-brief-details" key={active.key}>
-          <h3 aria-live="polite">{title} · {active.total}</h3>
-          <p>{description}</p>
-          {active.total > active.cards.length && <p>Showing the first {active.cards.length} of {active.total}.</p>}
-          {!active.total && <p className={styles.empty}>No matching records in this category.</p>}
-          {active.cards.map((card, index) => <Opportunity key={index} card={card} asOf={brief.asOf} first={index===0} />)}
+          <h3 aria-live="polite">{title} · {active.total ?? "Unavailable"}</h3>
+          {active.total === null ? <p>Customer review dates could not be verified.</p> : <>
+            <p>{calendarReviews ? "Verified Teamtastic customers with a review window open now." : description}</p>
+            {active.total > active.cards.length && <p>Showing the first {active.cards.length} of {active.total}.</p>}
+            {!active.total && <p className={styles.empty}>No matching records in this category.</p>}
+            {active.cards.map((card, index) => calendarReviews
+              ? <CalendarReview key={index} card={card} first={index === 0} />
+              : <Opportunity key={index} card={card} asOf={brief.asOf} first={index === 0} />)}
+          </>}
         </div>
       </div>
+      {brief.calendar && <CalendarOutlook calendar={brief.calendar} />}
       <footer className={styles.note}>
         {!brief.mailboxCurrent && <strong>Gmail sync is incomplete or out of date. </strong>}
         Replies sent directly in Gmail may be missing. Check the thread before following up.
