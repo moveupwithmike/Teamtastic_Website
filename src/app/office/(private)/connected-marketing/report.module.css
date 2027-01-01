@@ -31,6 +31,13 @@
 .variant { border-top:1px solid #2a3951; font-size:.9rem; }
 .variant p,.variant .stats { margin-top:.35rem; }
 .report .warning,.report [role=alert] { color:#ffda93; }
+.editor { display:block; width:100%; min-height:9rem; margin:.6rem 0; resize:vertical; color:#edf5ff; background:#081324; border:1px solid #37556a; border-radius:.65rem; padding:.85rem; font:inherit; line-height:1.55; }
+.reset { color:#a5f3e2; font-size:.84rem; cursor:pointer; padding:.45rem; text-decoration:underline; }
+.reset:focus-visible,.editor:focus-visible { outline:2px solid #9ef4dc; outline-offset:2px; }
+.comparison { width:100%; table-layout:fixed; font-size:.85rem; margin-top:.75rem; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.comparison caption { color:#9ef4dc; text-align:left; padding:.5rem 0; }
+.comparison th,.comparison td { width:30%; padding:.58rem .18rem; text-align:right; border-top:1px solid #324458; }
+.comparison th:first-child { width:40%; text-align:left; color:#c3d2e6; font-weight:500; }
 @media(max-width:820px) {
   .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .report>.stats div:last-child { grid-column:span 2; }

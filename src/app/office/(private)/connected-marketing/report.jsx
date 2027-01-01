@@ -42,7 +42,7 @@ function Variant({ item }) {
   </div>;
 }
 
-export default function MarketingReport({ report }) {
+export default function MarketingReport({ report, children = null }) {
   return <section className={styles.report + " ph-no-capture ph-mask"} aria-labelledby="marketing-heading">
     <header className={styles.line}>
       <div><small>Eddy · Marketing</small><h2 id="marketing-heading">Connected marketing</h2></div>
@@ -62,6 +62,7 @@ export default function MarketingReport({ report }) {
         <p>Of {report.verified} verified inquiries across all sources, <strong>{report.unattributed}</strong> had no matching post.</p>
         {report.collisions > 0 && <p className={styles.warning}>{report.collisions} items share tracking keys and are excluded.</p>}
       </section>
+      {children}
       <section className={styles.list}>
         <h3><Layers3 size={20} aria-hidden /> Message inventory</h3>
         <p>Grouped by channel, destination and copy. Review repeated messages first. Proposed keys are previews only.</p>

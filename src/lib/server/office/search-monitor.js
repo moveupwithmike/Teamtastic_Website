@@ -6,7 +6,7 @@ const inspectEndpoint = "https://searchconsole.googleapis.com/v1/urlInspection/i
 const publicPaths = new Set(searchKnownPaths);
 const urlFor = path => EVENTS_ORIGIN + path;
 
-async function readPublicPage(path, fetchImpl, deadline) {
+export async function readPublicPage(path, fetchImpl, deadline) {
   if (!publicPaths.has(path) && !["/sitemap.xml", "/robots.txt"].includes(path)) throw new Error("invalid_path");
   const response = await fetchImpl(urlFor(path), {
     cache: "no-store", redirect: "manual", signal: AbortSignal.any([deadline, AbortSignal.timeout(6500)]),
