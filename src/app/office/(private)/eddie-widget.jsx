@@ -67,7 +67,7 @@ export default function EddieWidget() {
   }, [messages, pendingAction, open]);
 
   useEffect(() => {
-    if (segment === "retention" || segment === "prospect-research") return;
+    if (segment === "retention" || segment === "prospect-research" || segment === "connected-marketing") return;
     function onAsk(event) {
       const question = String(event.detail?.question || "").trim();
       if (!question) return;
@@ -82,7 +82,7 @@ export default function EddieWidget() {
   }, [segment]);
 
   // Keep the review screen read-only and avoid a second chat on the morning page.
-  if (segment === "morning-brief" || segment === "retention" || segment === "prospect-research") return null;
+  if (segment === "morning-brief" || segment === "retention" || segment === "prospect-research" || segment === "connected-marketing") return null;
 
   function welcomeMessage() {
     return {

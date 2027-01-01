@@ -64,13 +64,18 @@ function GroupMenu({ group }) {
   );
 }
 
-export default function OfficeNavigation({ showRetention = false, showResearch = false } = {}) {
-  const groups = showRetention || showResearch ? GROUPS.map(group => group.label === "Sales"
+export default function OfficeNavigation({ showRetention = false, showResearch = false, showMarketing = false } = {}) {
+  const groups = GROUPS.map(group => {
+    if (group.label === "Marketing" && showMarketing) {
+      return { ...group, links: [["Connected marketing", "/office/connected-marketing"], ...group.links] };
+    }
+    return group.label === "Sales"
     ? { ...group, links: [...group.links,
       ...(showRetention ? [["Retention & Reactivation", "/office/retention"]] : []),
       ...(showResearch ? [["Prospect research", "/office/prospect-research"]] : []),
     ] }
-    : group) : GROUPS;
+    : group;
+  });
   return (
     <nav aria-label="Office navigation" className="border-t border-white/10 pt-3">
       <div className="hidden flex-wrap items-center gap-1 lg:flex">
