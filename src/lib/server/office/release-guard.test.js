@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { it, expect, vi } from "vitest";
+import { afterEach as restoreEnv, beforeEach as ownerEnv } from "vitest";
 import { createSupabaseAdminMock } from "@/test/supabase-admin-mock";
 import { guardedReadiness, loadReleaseGuard, releaseDecision } from "./release-guard";
 import { transitionB2bLaunch } from "./launch";
@@ -8,7 +9,7 @@ import { signOffFinalCertification } from "./certification";
 const {admin}=vi.hoisted(()=>({admin:vi.fn()}));
 vi.mock("server-only",()=>({}));
 vi.mock("@/lib/server/supabase-admin",()=>({getSupabaseAdmin:admin}));
-vi.mock("@/lib/server/office-auth",()=>({requireOfficeUser:async()=>({email:"owner@example.invalid"})}));
+vi.mock("@/lib/server/office-auth",()=>({requireOfficeUser:async()=>({id:"owner",email:"owner@example.invalid"})}));
 vi.mock("./shared",()=>({audit:vi.fn(),clean:v=>String(v??"")}));
 vi.mock("next/navigation",()=>({redirect:url=>{throw Error(url);}}));
 vi.mock("next/cache",()=>({revalidatePath:vi.fn()}));
@@ -22,7 +23,11 @@ function setup(data,receipt={passed:true,certification_id:"current"}) {
   const db=createSupabaseAdminMock({rpc:{
     get_eddy_release_guard:{data,error:null},
     sign_off_final_production_certification:{data:receipt,error:null},
-    transition_b2b_launch:{data:{changed:true},error:null}
+    transition_b2b_launch:{data:{changed:true},error:null},
+    recover_eddy_b2b_launch:({p_action})=>({data:{version:1,changed:true,
+      phase:p_action==="pause"?"paused":"rolled_back",config:{master_enabled:false,
+      prospecting_enabled:false,proposal_email_enabled:false,sequence_followups_enabled:false,
+      outbound_auto_paused:true}},error:null})
   }});
   admin.mockReturnValue(db);
   return db;
@@ -63,7 +68,7 @@ it.each(["begin_pilot","enable_proposals","enable_outbound"])("blocks %s on an u
 it.each(["pause","rollback"])("emergency %s remains available when the monitor is unavailable",async action=>{
   const db=setup(null);
   await expect(transitionB2bLaunch({get:()=>action})).rejects.toThrow("success="+action);
-  expect(db.rpc.mock.calls.map(x=>x[0])).toEqual(["transition_b2b_launch"]);
+  expect(db.rpc.mock.calls.map(x=>x[0])).toEqual(["recover_eddy_b2b_launch"]);
 });
 
 it("checks current certification identity and requires a matching positive receipt",async()=>{
@@ -76,3 +81,6 @@ it("checks current certification identity and requires a matching positive recei
   setup(ready,{passed:true,certification_id:"old"});
   await expect(signOffFinalCertification({get:()=>"current"})).rejects.toThrow("signoff_blocked");
 });
+
+ownerEnv(()=>{ vi.stubEnv("EDDY_SALES_BRIEF_OWNER_ID","owner"); vi.stubEnv("EDDY_RETENTION_OWNER_ID","owner"); });
+restoreEnv(()=>vi.unstubAllEnvs());

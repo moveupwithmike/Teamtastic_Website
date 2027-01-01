@@ -1,14 +1,16 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach as restoreEnv, beforeEach as ownerEnv } from "vitest";
 import { createSupabaseAdminMock } from "@/test/supabase-admin-mock";
 
+vi.mock("server-only",()=>({}));
 const getSupabaseAdmin = vi.fn();
 const redirect = vi.fn((path) => { throw new Error(`REDIRECT:${path}`); });
 const audit = vi.fn();
 const revalidatePath = vi.fn();
 
 vi.mock("@/lib/server/supabase-admin", () => ({ getSupabaseAdmin: () => getSupabaseAdmin() }));
-vi.mock("@/lib/server/office-auth", () => ({ requireOfficeUser: () => Promise.resolve({ email: "owner@example.com" }) }));
+vi.mock("@/lib/server/office-auth", () => ({ requireOfficeUser: () => Promise.resolve({ id:"owner", email: "owner@example.com" }) }));
 vi.mock("next/navigation", () => ({ redirect: (path) => redirect(path) }));
 vi.mock("next/cache", () => ({ revalidatePath: (...args) => revalidatePath(...args) }));
 vi.mock("./shared", () => ({
@@ -91,15 +93,16 @@ describe("remaining Office action success paths", () => {
     ]));
   });
 
-  it("resumes outbound sending after a healthy deliverability review", async () => {
-    let update;
-    getSupabaseAdmin.mockReturnValue(createSupabaseAdminMock({
-      rpc: { check_outbound_deliverability: () => ({ data: { paused: false, bounce_rate: 0.01 }, error: null }) },
-      tables: { system_config: ({ calls }) => { update = calls.find((call) => call.method === "update")?.args[0]; return { data: null, error: null }; } },
-    }));
+  it("uses a reviewed pause clearance without writing switches directly", async () => {
+    const db = createSupabaseAdminMock({
+      rpc: { eddy_reviewed_resume: { data: { version:1,changed:true,outbound_auto_paused:false }, error:null } },
+    });
+    getSupabaseAdmin.mockReturnValue(db);
     const { resumeOutboundAfterDeliverabilityReview } = await import("./deliverability");
-    await expectRedirect(resumeOutboundAfterDeliverabilityReview(form({ domains_confirmed: "on", failures_reviewed: "on", suppressions_reviewed: "on" })), "/office/deliverability?success=resumed");
-    expect(update).toMatchObject({ outbound_auto_paused: false, updated_by: "owner@example.com" });
+    await expectRedirect(resumeOutboundAfterDeliverabilityReview(form({ domains_confirmed:"on", failures_reviewed:"on", suppressions_reviewed:"on" })), "/office/deliverability?success=resumed");
+    expect(db.rpc).toHaveBeenCalledWith("eddy_reviewed_resume",{p_actor:"owner@example.com",
+      p_review:{domains_confirmed:true,failures_reviewed:true,suppressions_reviewed:true}});
+    expect(db.from).not.toHaveBeenCalled();
   });
 
   it("approves an outreach draft with reviewed content", async () => {
@@ -185,3 +188,6 @@ describe("remaining Office action success paths", () => {
     await expectRedirect(resolveHolidayEscalation(form({ task_id: "archived" })), "/office/sla?error=escalation_missing");
   });
 });
+
+ownerEnv(()=>{ vi.stubEnv("EDDY_SALES_BRIEF_OWNER_ID","owner"); vi.stubEnv("EDDY_RETENTION_OWNER_ID","owner"); });
+restoreEnv(()=>vi.unstubAllEnvs());

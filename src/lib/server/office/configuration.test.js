@@ -1,12 +1,14 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach as restoreEnv, beforeEach as ownerEnv } from "vitest";
 import { createSupabaseAdminMock } from "@/test/supabase-admin-mock";
 
+vi.mock("server-only",()=>({}));
 const getSupabaseAdmin = vi.fn();
 const audit = vi.fn();
 const redirect = vi.fn((path) => { throw new Error(`REDIRECT:${path}`); });
 vi.mock("@/lib/server/supabase-admin", () => ({ getSupabaseAdmin: () => getSupabaseAdmin() }));
-vi.mock("@/lib/server/office-auth", () => ({ requireOfficeUser: () => Promise.resolve({ email: "owner@example.com" }) }));
+vi.mock("@/lib/server/office-auth", () => ({ requireOfficeUser: () => Promise.resolve({ id:"owner", email: "owner@example.com" }) }));
 vi.mock("./shared", () => ({ audit: (...args) => audit(...args), clean: (value, limit) => String(value ?? "").trim().slice(0, limit) }));
 vi.mock("next/navigation", () => ({ redirect: (path) => redirect(path) }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
@@ -19,7 +21,7 @@ describe("configuration success paths", () => {
     vi.clearAllMocks();
   });
 
-  it("persists the system-wide prospecting switches and explicitly resumes sending", async () => {
+  it("cannot resume or enable sending in Settings", async () => {
     const updates = [];
     const db = createSupabaseAdminMock({
       tables: {
@@ -39,17 +41,9 @@ describe("configuration success paths", () => {
       sequence_followups_enabled: "on",
       daily_prospecting_cap: "999",
       resume_sending: "on",
-    }))).rejects.toThrow("/office/settings?success=1");
-
-    expect(updates[0]).toEqual({
-      prospecting_from_email: "sales@example.com",
-      prospecting_enabled: true,
-      daily_prospecting_cap: 500,
-      sequence_followups_enabled: true,
-      updated_by: "owner@example.com",
-      outbound_auto_paused: false,
-    });
-    expect(audit).toHaveBeenCalledWith("update_system_config", expect.anything(), updates[0], null, "completed", undefined);
+    }))).rejects.toThrow("/office/settings?error=controlled_activation_required");
+    expect(updates).toEqual([]);
+    expect(db.from).not.toHaveBeenCalled();
   });
 
   it("keeps Reddit research disabled until commercial approval is confirmed", async () => {
@@ -77,3 +71,6 @@ describe("configuration success paths", () => {
     expect(sourceUpdates[0]).toMatchObject({ enabled: false });
   });
 });
+
+ownerEnv(()=>{ vi.stubEnv("EDDY_SALES_BRIEF_OWNER_ID","owner"); vi.stubEnv("EDDY_RETENTION_OWNER_ID","owner"); });
+restoreEnv(()=>vi.unstubAllEnvs());

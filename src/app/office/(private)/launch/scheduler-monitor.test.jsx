@@ -38,7 +38,7 @@ describe("scheduler evidence",()=>{
     expect(html).toContain("Check delivery records");
     expect(html).not.toMatch(/<button|<form/);
   });
-  it.each(["missing","disabled","stale","changed","uncertain","awaiting"])("blocks %s jobs",async state=>{
+  it.each(["missing","disabled","stale","changed","uncertain","awaiting","late","duplicate","unverified"])("blocks %s jobs",async state=>{
     const data=fixture();
     data.blocked=true;
     data.rows[6].state=state;
@@ -49,6 +49,23 @@ describe("scheduler evidence",()=>{
     const monitor=await read(data);
     expect(monitor.status).toBe("blocker");
     expect(monitor.rows[0]).toMatchObject({blocked:true,label:"Daily growth agenda"});
+  });
+  it("keeps the revised reader restricted, preserves the inventory and hides operation details",async()=>{
+    const source=readFileSync(path+"20270101194000_eddy_scheduler_evidence.sql","utf8");
+    expect([...source.matchAll(/^  \('([a-z-]+)', '/gm)].map(match=>match[1])).toEqual(names);
+    expect(source).toContain("stable security invoker set search_path=''");
+    expect(source).toContain("from public,anon,authenticated,service_role;");
+    expect(source).toContain("grant execute on function public.get_eddy_scheduler_monitor() to service_role;");
+    expect(source).toContain("automation.eddy_verified_scheduler_receipts()");
+    expect(source).not.toMatch(/\b(insert|update|delete|truncate|unschedule|execute\s+format)\b/i);
+    const data=fixture();
+    data.blocked=true;
+    Object.assign(data.rows[8],{state:"unverified",operation:"private operation",run_id:1782001});
+    const html=renderToStaticMarkup(<SchedulerMonitor monitor={await read(data)}/>);
+    expect(html).toContain("Worker completion unverified");
+    expect(html).not.toMatch(/private operation|1782001|<button|<form/);
+    data.blocked=false;
+    expect((await read(data)).status).toBe("blocker");
   });
   it("distinguishes failure types and requires a later success for recovery",async()=>{
     const data=fixture();

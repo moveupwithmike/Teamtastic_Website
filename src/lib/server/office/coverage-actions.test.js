@@ -68,7 +68,7 @@ describe("previously uncovered office actions", () => {
   it("updates configuration and guards deliverability resumption", async () => {
     const configuration = await import("./configuration");
     const deliverability = await import("./deliverability");
-    await expectRedirect(configuration.updateSystemConfig(form({ settings_scope: "proposal", daily_proposal_cap: "12", proposal_email_enabled: "on" })), "/office/settings?success=1");
+    await expectRedirect(configuration.updateSystemConfig(form({ settings_scope: "proposal", daily_proposal_cap: "12", proposal_email_enabled: "on" })), "/office/settings?error=controlled_activation_required");
     await expectRedirect(deliverability.resumeOutboundAfterDeliverabilityReview(form()), "/office/deliverability?error=resume_checklist_required");
   });
 

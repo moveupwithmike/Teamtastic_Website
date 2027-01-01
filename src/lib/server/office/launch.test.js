@@ -1,12 +1,13 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach as restoreEnv, beforeEach as ownerEnv } from "vitest";
 import { createSupabaseAdminMock } from "@/test/supabase-admin-mock";
 vi.mock("server-only", () => ({}));
 
 const getSupabaseAdmin = vi.fn();
 const redirect = vi.fn((path) => { throw new Error(`REDIRECT:${path}`); });
 vi.mock("@/lib/server/supabase-admin", () => ({ getSupabaseAdmin: () => getSupabaseAdmin() }));
-vi.mock("@/lib/server/office-auth", () => ({ requireOfficeUser: () => Promise.resolve({ email: "owner@example.com" }) }));
+vi.mock("@/lib/server/office-auth", () => ({ requireOfficeUser: () => Promise.resolve({ id:"owner", email: "owner@example.com" }) }));
 vi.mock("next/navigation", () => ({ redirect: (path) => redirect(path) }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 
@@ -40,3 +41,6 @@ describe("transitionB2bLaunch", () => {
     expect(db.rpc).toHaveBeenCalledWith("transition_b2b_launch", expect.objectContaining({ p_daily_cap: 5 }));
   });
 });
+
+ownerEnv(()=>{ vi.stubEnv("EDDY_SALES_BRIEF_OWNER_ID","owner"); vi.stubEnv("EDDY_RETENTION_OWNER_ID","owner"); });
+restoreEnv(()=>vi.unstubAllEnvs());
