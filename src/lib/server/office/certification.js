@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getSupabaseAdmin } from "@/lib/server/supabase-admin";
 import { requireOfficeUser } from "@/lib/server/office-auth";
+import { loadReleaseGuard } from "./release-guard";
 import { audit, clean } from "./shared";
 
 
@@ -66,6 +67,16 @@ export async function verifyB2bCertification(formData) {
 
 export async function refreshFinalCertification(formData){const user=await requireOfficeUser(),db=getSupabaseAdmin(),id=clean(formData.get("id"),50);const {data,error}=await db.rpc("observe_final_production_certifications");await audit("refresh_final_certification",user,{certification_id:id,result:data},null,error?"failed":"completed",error?.message);revalidatePath("/office/final-certification");redirect(error?"/office/final-certification?error=refresh_failed":"/office/final-certification?success=refreshed");}
 
-export async function signOffFinalCertification(formData){const user=await requireOfficeUser(),db=getSupabaseAdmin(),id=clean(formData.get("id"),50);const {data,error}=await db.rpc("sign_off_final_production_certification",{p_certification_id:id,p_actor:user.email});await audit("sign_off_final_certification",user,{certification_id:id,result:data},null,error?"failed":"completed",error?.message);revalidatePath("/office/final-certification");redirect(error?"/office/final-certification?error=signoff_blocked":"/office/final-certification?success=signed_off");}
+export async function signOffFinalCertification(formData) {
+  const user=await requireOfficeUser(), db=getSupabaseAdmin(), id=clean(formData.get("id"),50);
+  const guard=await loadReleaseGuard(db);
+  if (!guard.canSign || guard.run!==id) redirect("/office/final-certification?error=signoff_blocked");
+  const {data,error}=await db.rpc("sign_off_final_production_certification",{p_certification_id:id,p_actor:user.email});
+  const passed=!error && data?.passed===true && data.certification_id===id;
+  await audit("sign_off_final_certification",user,{certification_id:id,passed},null,passed?"completed":"failed",error?.message);
+  revalidatePath("/office/final-certification");
+  revalidatePath("/office/launch");
+  redirect(passed?"/office/final-certification?success=signed_off":"/office/final-certification?error=signoff_blocked");
+}
 
 export async function recordFinalCertificationAttestation(formData){const user=await requireOfficeUser(),db=getSupabaseAdmin(),id=clean(formData.get("id"),50),key=clean(formData.get("evidence_key"),80),notes=clean(formData.get("notes"),2000),passed=formData.get("passed")==="on";const {data,error}=await db.rpc("record_final_certification_attestation",{p_certification_id:id,p_evidence_key:key,p_passed:passed,p_notes:notes,p_actor:user.email});await audit("record_final_certification_attestation",user,{certification_id:id,evidence_key:key,passed,result:data},null,error?"failed":"completed",error?.message);revalidatePath("/office/final-certification");redirect(error?"/office/final-certification?error=attestation_failed":"/office/final-certification?success=attestation_recorded");}

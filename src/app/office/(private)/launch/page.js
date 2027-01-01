@@ -1,3 +1,6 @@
+import { loadReleaseGuard } from "@/lib/server/office/release-guard";
+import { loadSchedulerMonitor } from "@/lib/server/office/scheduler-monitor";
+import SchedulerMonitor from "./scheduler-monitor";
 import Link from "next/link";
 import { getOfficeDb } from "@/lib/server/office-auth";
 import {Card,formatDate} from "../../office-ui";
@@ -12,13 +15,13 @@ export default async function LaunchPage(){
   // Server-rendered, force-dynamic page: this timestamp intentionally represents each live preflight run.
   // eslint-disable-next-line react-hooks/purity
   const db=(await getOfficeDb()).db,now=Date.now(),recent=new Date(now-30*86400000).toISOString(),stale=new Date(now-10*60000).toISOString();
-  const [configResult,healthResult,failedResult,pendingResult,leadsResult,dealsResult,agendaResult,mailboxResult,reportResult,distributionResult,audienceResult,briefResult,watchlistResult,incidentsResult,certResult,milestonesResult,launchStateResult]=await Promise.all([
+  const [configResult,healthResult,failedResult,pendingResult,leadsResult,dealsResult,agendaResult,mailboxResult,reportResult,distributionResult,audienceResult,briefResult,watchlistResult,incidentsResult,certResult,milestonesResult,launchStateResult,guard,monitor]=await Promise.all([
     db.from("system_config").select("master_enabled,prospecting_enabled,outbound_auto_paused,daily_prospecting_cap,sequence_followups_enabled,proposal_email_enabled,gmail_ingestion_enabled,daily_report_enabled,outbound_mode,organic_research_enabled,organic_reddit_commercial_approval_confirmed").eq("id",true).maybeSingle(),
     db.from("conversion_health_runs").select("status,checks_passed,checks_failed,started_at").order("started_at",{ascending:false}).limit(1).maybeSingle(),
     db.from("notification_deliveries").select("id",{count:"exact",head:true}).eq("status","failed").gte("created_at",recent),
     db.from("notification_deliveries").select("id",{count:"exact",head:true}).eq("status","pending").lt("created_at",stale).gte("created_at",recent),
-    db.from("leads").select("id,preferred_event_date,event_timezone,created_at").in("lead_source",holidaySources).gte("created_at",recent),
-    db.from("deals").select("id,title,next_action,next_action_due_at").eq("outcome","open"),
+    db.from("eddy_sales_leads").select("id,preferred_event_date,event_timezone,created_at").in("lead_source",holidaySources).gte("created_at",recent),
+    db.from("eddy_sales_deals").select("id,title,next_action,next_action_due_at").eq("outcome","open"),
     db.from("daily_growth_agendas").select("agenda_date,generated_at,summary").order("agenda_date",{ascending:false}).limit(1).maybeSingle(),
     db.from("mailbox_sync_state").select("mailbox,status,last_synced_at,last_error").order("updated_at",{ascending:false}).limit(1).maybeSingle(),
     db.from("daily_reports").select("report_date,status,sent_at,last_error").order("report_date",{ascending:false}).limit(1).maybeSingle(),
@@ -27,15 +30,25 @@ export default async function LaunchPage(){
     db.from("growth_briefs").select("brief_date,generated_at").order("brief_date",{ascending:false}).limit(1).maybeSingle(),
     db.from("launch_readiness_snapshots").select("status,blocker_count,warning_count,created_at").order("created_at",{ascending:false}).limit(1).maybeSingle(),
     db.from("production_incidents").select("id,severity",{count:"exact"}).neq("status","resolved").in("severity",["critical","high"]),
-    db.from("final_production_certifications").select("id,status,policy_version").order("started_at",{ascending:false}).limit(1).maybeSingle(),
+    db.from("final_production_certifications").select("id,status").order("started_at",{ascending:false}).limit(1).maybeSingle(),
     db.from("launch_phase_milestone_state").select("*").order("sort_order"),
-    db.from("b2b_launch_state").select("phase,launched_by,paused_reason").eq("id",true).maybeSingle()
+    db.from("b2b_launch_state").select("phase").eq("id",true).maybeSingle(),
+    loadReleaseGuard(db),loadSchedulerMonitor(db)
   ]);
   const config=configResult.data,health=healthResult.data,leads=leadsResult.data||[],deals=dealsResult.data||[],agenda=agendaResult.data,mailbox=mailboxResult.data,report=reportResult.data,cert=certResult.data,milestones=milestonesResult.data||[],launchState=launchStateResult.data;
   const missingQualification=leads.filter(x=>!x.preferred_event_date||!x.event_timezone).length;
   const missingNextAction=deals.filter(x=>!x.next_action?.trim()||!x.next_action_due_at).length;
-  const queryFailure=[configResult,healthResult,failedResult,pendingResult,leadsResult,dealsResult].some(x=>x.error);
+  const queryFailure=[configResult,healthResult,failedResult,pendingResult,leadsResult,dealsResult,watchlistResult,mailboxResult,
+    incidentsResult,certResult,launchStateResult].some(x=>x.error) ||
+    !config || !launchState || !watchlistResult.data || !guard.available ||
+    [failedResult,pendingResult,incidentsResult].some(x=>!Number.isSafeInteger(x.count));
+  const signed=guard.canActivate && guard.run===cert?.id && cert?.status==="passed" &&
+    ["ready","warning"].includes(watchlistResult.data?.status) && watchlistResult.data?.blocker_count===0;
   const gates=[
+    {title:"Final certification and release checks",status:signed?"pass":"blocker",
+      detail:signed?"Named sign-off and release checks verified.":guard.issues.join(" ")||"Evidence changed. Refresh before continuing.",
+      href:"/office/final-certification",action:"Review certification"},
+    {title:"Scheduled jobs",status:monitor.status,detail:monitor.detail},
     {title:"Readiness data",status:queryFailure?"blocker":"pass",detail:queryFailure?"One or more required readiness checks could not be read. Resolve the data connection before launch.":"The launch dashboard can read every required operational signal."},
     {title:"Holiday conversion pages",status:health?.status==="healthy"?"pass":"blocker",detail:health?`${health.checks_passed||0} checks passed and ${health.checks_failed||0} failed. Last audit ${formatDate(health.started_at)}.`:"No conversion-page audit is available yet.",href:"/office/health",action:"Open conversion health"},
     {title:"Lead notification delivery",status:(failedResult.count||0)+(pendingResult.count||0)===0?"pass":"blocker",detail:`Last 30 days: ${failedResult.count||0} failed and ${pendingResult.count||0} pending longer than 10 minutes.`},
@@ -44,15 +57,10 @@ export default async function LaunchPage(){
     {title:"Daily priority agenda",status:agenda?"pass":"warning",detail:agenda?`Latest agenda: ${agenda.agenda_date}, with ${agenda.summary?.total||0} prioritized items.`:"No daily agenda has been generated.",href:"/office/roadmap",action:"Open today’s agenda"},
     {title:"Inbox and reply detection",status:mailbox?.status==="error"?"blocker":mailbox?.status==="healthy"?"pass":"warning",detail:mailbox?`${mailbox.mailbox}: ${mailbox.status}${mailbox.last_synced_at?` · synced ${formatDate(mailbox.last_synced_at)}`:""}.`:"Mailbox sync is not configured."},
     {title:"Daily reporting",status:!config?.daily_report_enabled?"warning":report?.status==="failed"?"warning":"pass",detail:!config?.daily_report_enabled?"Daily reporting is disabled.":report?`Latest report (${report.report_date}): ${report.status}.`:"Reporting is enabled; the first report has not been created yet."},
-    {title:"Production incidents",status:(incidentsResult.data||[]).some(x=>x.severity==="critical")?"blocker":incidentsResult.count?"warning":"pass",detail:`${incidentsResult.count||0} unresolved critical or high-severity incidents.`,href:"/office/incidents",action:"Open Incident Center"},
+    {title:"Production incidents",status:incidentsResult.count===0&&!incidentsResult.error?"pass":"blocker",detail:incidentsResult.count==null?"Incident count unavailable.":`${incidentsResult.count} unresolved critical or high-severity incidents.`,href:"/office/incidents",action:"Open Incident Center"},
   ];
   const blockers=gates.filter(x=>x.status==="blocker").length,warnings=gates.filter(x=>x.status==="warning").length;
-  const certBlocking=!cert||cert.status!=="passed";
-  const preLaunchBlockers=[
-    ...gates.filter(x=>x.status==="blocker").map(x=>x.title),
-    ...(certBlocking?[`Final pre-launch certification ${cert?`is ${cert.status.replaceAll("_"," ")}`:"has not been started"}`]:[]),
-    ...((watchlistResult.data?.status==="blocked")?["Automatic watchlist reports blocked readiness"]:[])
-  ];
+  const preLaunchBlockers=gates.filter(x=>x.status==="blocker").map(x=>x.title);
   const outboundState=[
     ["Launch phase",launchState?.phase?.replaceAll("_"," ")||"unknown"],
     ["Master automation",config?.master_enabled],
@@ -73,7 +81,8 @@ export default async function LaunchPage(){
   return <div className="space-y-8">
     <div className="flex flex-wrap items-end justify-between gap-4"><div><h2 className="text-3xl font-bold">B2B launch control</h2><p className="mt-2 text-slate-400">A live, read-only preflight check. This page never sends email, posts content, or changes a switch.</p></div><p className="text-sm text-slate-500">Checked {formatDate(new Date().toISOString())}</p></div>
     <section className={`rounded-2xl border p-6 ${overall.classes}`}><p className="text-sm font-bold uppercase tracking-[0.2em]">Launch decision</p><h3 className="mt-2 text-3xl font-bold text-white">{overall.title}</h3><p className="mt-2">{overall.copy}</p></section>
-    {watchlistResult.data&&<p className="rounded-xl bg-white/5 p-4 text-sm text-slate-300">Automatic watchlist: <strong className="text-white">{watchlistResult.data.status}</strong> · {watchlistResult.data.blocker_count} blockers · {watchlistResult.data.warning_count} warnings · checked {formatDate(watchlistResult.data.created_at)}</p>}
+    {watchlistResult.data&&<p className="rounded-xl bg-white/5 p-4 text-sm text-slate-300">Operational snapshot only · <strong className="text-white">{watchlistResult.data.status}</strong> · {watchlistResult.data.blocker_count} blockers · {watchlistResult.data.warning_count} warnings · checked {formatDate(watchlistResult.data.created_at)}</p>}
+    <SchedulerMonitor monitor={monitor}/>
     <Card title="Core launch gates" count={blockers} tone={blockers?"red":"green"}><div className="grid gap-3 lg:grid-cols-2">{gates.map(g=><Gate key={g.title} gate={g}/>)}</div></Card>
     <div className="grid gap-6 lg:grid-cols-3">
       <Card title={`Pre-launch blockers (${preLaunchBlockers.length})`} tone={preLaunchBlockers.length?"red":"green"}>{preLaunchBlockers.length?<ul className="list-disc space-y-2 pl-5 text-sm text-red-200">{preLaunchBlockers.map((b,i)=><li key={i}>{b}</li>)}</ul>:<p className="text-sm text-emerald-200">No pre-launch blockers. Genuine safety and operational gates are clear.</p>}</Card>

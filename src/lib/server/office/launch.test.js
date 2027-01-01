@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createSupabaseAdminMock } from "@/test/supabase-admin-mock";
+vi.mock("server-only", () => ({}));
 
 const getSupabaseAdmin = vi.fn();
 const redirect = vi.fn((path) => { throw new Error(`REDIRECT:${path}`); });
@@ -25,7 +26,13 @@ describe("transitionB2bLaunch", () => {
   it("caps the outbound daily limit before calling the transition RPC", async () => {
     const db = createSupabaseAdminMock({
       tables: { agent_log: () => ({ data: null, error: null }) },
-      rpc: { transition_b2b_launch: () => ({ data: { changed: true }, error: null }) },
+      rpc: {
+        get_eddy_release_guard: () => ({ data: {
+          version:1,asOf:new Date().toISOString(),run:"r1",state:"passed",signed:true,
+          watchClear:true,incidents:0,deals:0,overdue:0,problems:[]
+        },error:null }),
+        transition_b2b_launch: () => ({ data: { changed: true }, error: null })
+      },
     });
     getSupabaseAdmin.mockReturnValue(db);
     const { transitionB2bLaunch } = await import("./launch");

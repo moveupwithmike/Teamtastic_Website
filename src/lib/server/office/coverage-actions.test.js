@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createSupabaseAdminMock } from "@/test/supabase-admin-mock";
+vi.mock("server-only", () => ({}));
 
 const getSupabaseAdmin = vi.fn(), redirect = vi.fn((path) => { throw new Error(`REDIRECT:${path}`); });
 const audit = vi.fn(), revalidatePath = vi.fn();
@@ -83,7 +84,7 @@ describe("previously uncovered office actions", () => {
     const certification = await import("./certification");
     const organic = await import("./organic");
     await expectRedirect(certification.refreshFinalCertification(form({ id: "cert_1" })), "/office/final-certification?success=refreshed");
-    await expectRedirect(certification.signOffFinalCertification(form({ id: "cert_1" })), "/office/final-certification?success=signed_off");
+    await expectRedirect(certification.signOffFinalCertification(form({ id: "cert_1" })), "/office/final-certification?error=signoff_blocked");
     await expectRedirect(certification.recordFinalCertificationAttestation(form({ id: "cert_1", evidence_key: "payments", passed: "on" })), "/office/final-certification?success=attestation_recorded");
     await expectRedirect(organic.createOrganicOpportunity(form()), "/office/organic?error=incomplete");
   });
