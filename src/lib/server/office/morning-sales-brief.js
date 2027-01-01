@@ -2,6 +2,7 @@ import "server-only";
 import { dateInTimeZone } from "../booking-time";
 import { canSeeRetention } from "./retention";
 import { loadOpportunityCalendar } from "./opportunity-calendar";
+import { canSeeProspectResearch, loadProspectResearch } from "./prospect-research";
 
 import { canSeeSalesBrief } from "./sales-brief-access";
 export { canSeeSalesBrief };
@@ -83,6 +84,29 @@ async function withCalendar(office, brief) {
   }
 }
 
+// The brief has no prospect join keys. Keep its six queues intact and pass
+// only aggregate research context to the client, never a second list of people.
+async function researchOutlook(office, asOf) {
+  if (process.env.EDDY_PROSPECT_BRIEF_ENABLED !== "true" ||
+      process.env.EDDY_PROSPECT_PRIORITIES_ENABLED !== "true" ||
+      !canSeeProspectResearch(office.user)) return null;
+  try {
+    const snapshot = await loadProspectResearch(office);
+    if (!snapshot?.ready || !("priorities" in snapshot) || !snapshot.priorities ||
+        Math.abs(Date.parse(snapshot.asOf) - Date.parse(asOf)) > 60000 ||
+        new Date(snapshot.asOf).toISOString().slice(0, 10) !== new Date(asOf).toISOString().slice(0, 10)) {
+      return { ready: false };
+    }
+    const { dated, timing, role, hold, identity } = snapshot.priorities;
+    return {
+      ready: true, dated: dated.length, timing: timing.length, role: role.length,
+      hold: hold.length, identity: identity.length, nextDate: dated[0]?.event.event ?? null,
+    };
+  } catch {
+    return { ready: false };
+  }
+}
+
 export async function loadSalesBrief({ db, user }) {
   if (!canSeeSalesBrief(user)) return null;
   try {
@@ -99,7 +123,12 @@ export async function loadSalesBrief({ db, user }) {
       return { key, total, cards: cards.map(row => readCard(row, key)) };
     });
     const brief = { ready: true, asOf: data.asOf, mailboxCurrent: data.mailboxCurrent, sections };
-    return canSeeRetention(user) ? withCalendar({ db, user }, brief) : brief;
+    const office = { db, user };
+    const [result, research] = await Promise.all([
+      canSeeRetention(user) ? withCalendar(office, brief) : brief,
+      researchOutlook(office, brief.asOf),
+    ]);
+    return research ? { ...result, research } : result;
   } catch {
     return { ready: false };
   }

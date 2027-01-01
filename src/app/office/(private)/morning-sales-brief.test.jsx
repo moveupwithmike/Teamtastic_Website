@@ -28,6 +28,27 @@ function snapshot(data) {
     .map(key=>({key,total:0,cards:[],...data.sections[key]})) };
 }
 afterEach(() => { root?.unmount(); root = null; document.body.replaceChildren(); });
+it("keeps research separate from the six categories and calendar with only a read-only link", () => {
+  const brief = { ...snapshot(sample), research: { ready: true, dated: 1, timing: 2, role: 0,
+    hold: 0, identity: 17, nextDate: "2027-02-02" },
+    calendar: { ready: true, upcoming: [0,0,0,0], lostTotal: 0, next: [], losses: [] } };
+  const { container } = render(<MorningSalesBrief brief={brief} />);
+  expect(screen.getAllByRole("button")).toHaveLength(6);
+  expect(screen.getByText("Opportunity Calendar")).toBeVisible();
+  const panel = within(screen.getByRole("region", { name: "Prospect research" }));
+  expect(panel.getByText("Feb 2, 2027")).toBeVisible();
+  expect(panel.getByText(/Research only · no outreach/)).toBeVisible();
+  expect(panel.getByRole("link")).toHaveAttribute("href", "/office/prospect-research");
+  expect(panel.queryByRole("button")).toBeNull();
+  expect(container.querySelector("form,input,textarea")).toBeNull();
+});
+
+it("distinguishes unavailable research from an empty list without hiding sales", () => {
+  render(<MorningSalesBrief brief={{ ...snapshot(sample), research: { ready: false } }} />);
+  expect(screen.getByRole("alert")).toHaveTextContent("Research priorities unavailable");
+  expect(screen.queryByText("Dated activity")).toBeNull();
+  expect(screen.getByText("Example team")).toBeVisible();
+});
 describe("Morning sales brief", () => {
   it("switches sections entirely in the browser", () => {
     const brief = snapshot(sample);
