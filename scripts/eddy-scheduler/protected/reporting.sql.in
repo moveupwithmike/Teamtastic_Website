@@ -175,6 +175,7 @@ revoke all on function eddy_reporting.refresh() from public, anon, authenticated
 create view eddy_reporting.fresh with (security_barrier=true) as
 select report from eddy_reporting.snapshot
 where current_user='service_role' and singleton and report is not null
+  and report->>'asOf' = (to_jsonb(observed_at at time zone 'UTC') #>> '{}') || '+00:00'
   and approved_at <= trusted_since and clock_timestamp() < approved_until
   and observed_at-trusted_since >= interval '24 hours 10 minutes'
   and observed_at <= clock_timestamp() and clock_timestamp() < observed_at+interval '60 seconds'

@@ -30,6 +30,22 @@ node --test scripts/eddy-scheduler/guard.test.mjs scripts/eddy-scheduler/isolati
 npm test -- 'office/(private)/launch'
 ```
 
-The SQL test runs in memory with fictional roles, schedules and receipts. Each transaction rolls back and checks that the private table is absent. No migration file executes. One scenario uses the existing permission query unchanged. The success scenarios model a different future permission check **only in the test**. They replace the requirement for direct service-role reads with denials for all three application roles while preserving the existing checks on evidence writes, raw transport, owner capabilities and timezone.
+The SQL test runs in memory with fictional roles, schedules and receipts. Each transaction rolls back and checks that the private table is absent. No migration file executes. The recovery test extracts only the pause and rollback body for temporary fictional tables. One scenario uses the existing permission query unchanged. The success scenarios model a different future permission check **only in the test**. They replace the requirement for direct service-role reads with denials for all three application roles while preserving the existing checks on evidence writes, raw transport, owner capabilities and timezone.
 
 The time window in the database scenarios is simulated. A separate model advances observation by observation. These exercises do not establish real elapsed coverage, hosted role isolation, pooled session behavior or worker delivery. The Office reader checks freshness when loading the page. An already open page is a timestamped snapshot and must be refreshed to check again.
+
+## Candidate for certification and activation
+
+`release-guard.sql.in` is a local alternative definition for the read function in `20270101171100_eddy_certification_safeguards.sql`. The existing migration remains untouched. Do not concatenate, apply or schedule these templates. The original proposal still refers to the unprotected scheduler function. Replacing only the dashboard reader leaves that dependency unresolved.
+
+The candidate requires the same service-role reader for Office, sign-off and activation. A legacy policy file declares owner execution for sign-off. Rehearse the actual invoker configuration and verify the effective caller before release. With any other role, including the database owner, the public summary is unavailable and the candidate refuses to certify. It adds no privileged fallback.
+
+Both decisions require the exact publication timestamp, 16 unique expected jobs with current successes, zero failures and all existing independent launch checks. The candidate rejects contradictory core checks and missing observation counters. All 12 distinct B2B checks must pass with no external messages. A stored seven-check success cannot substitute for the complete test. The normal named sign-off procedure and independent emergency pause remain necessary.
+
+### Verification and rollback before any future activation
+
+1. Verify the actual function owners and effective roles for Office, sign-off, activation and resume in an independently authorized hosted rehearsal. Verify all trigger bindings and compare the full reviewed definitions. Under an unexpected owner, stop and review. Never widen the reader grants as a shortcut.
+2. Exercise the full calling chain, permission drift, missing and stale evidence, loss of a receipt, rollback and a stopped publisher. Require positive transitions to fail closed. Emergency pause and safe rollback must remain available even if every read fails.
+3. On regression, keep activation and outreach off. Stop any publisher, quarantine the protected row and verify both decision paths block. Preserve signed history. Do not restore legacy reader access or replay business work. Rehearse restoration of the last safe reporting configuration separately before restarting observation.
+
+The tests exercise the actual candidate read function and filtered summary with synthetic tables under both database roles. They check trigger and recovery wiring in source only. The recovery fixture exercises pause and rollback only. These tests do not run real sign-off or activation, or prove provider behavior, hosted permissions or a real 24-hour observation.

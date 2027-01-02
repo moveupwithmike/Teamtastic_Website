@@ -69,3 +69,25 @@ test('reader returns only the time-bounded summary and has no fallback', () => {
   assert.match(view, /observed_at <= clock_timestamp\(\) and clock_timestamp\(\) < observed_at\+interval '60 seconds'/);
   assert.doesNotMatch(view, /join |automation\.|public\./i);
 });
+
+test("the candidate preserves invoker permissions and excludes raw scheduler paths",()=>{
+  const gate=readFileSync(new URL("./release-guard.sql.in",import.meta.url),"utf8");
+  assert.match(gate,/stable security invoker set search_path=''/i);
+  assert.doesNotMatch(gate,/security definer|get_eddy_scheduler_monitor|\b(?:cron|net|automation)\.|\b(?:insert|update|delete|truncate|alter|drop)\b/i);
+  assert.match(gate,/public\.get_eddy_protected_scheduler_monitor\(\) as monitor/);
+  assert.doesNotMatch(gate,/eddy_reporting\.|'postgres'/);
+  assert.match(gate,/revoke all on function public\.get_eddy_release_guard\(\) from public,anon,authenticated,service_role;/);
+  assert.deepEqual(gate.match(/grant [^;]+;/gi),["grant execute on function public.get_eddy_release_guard() to service_role;"]);
+});
+
+test("sign-off and positive transitions recheck the same guard while emergency stops remain independent",()=>{
+  const source=name=>readFileSync(new URL("../../../supabase/migrations/"+name+".sql",import.meta.url),"utf8");
+  const binding=source("20270101171100_eddy_certification_safeguards");
+  assert.match(binding,/evidence:=public\.get_eddy_release_guard\(\);/);
+  assert.match(binding,/evidence->'problems'='\[\]'::jsonb/);
+  assert.match(binding,/when \(new\.status='passed'\)\s*execute function automation\.eddy_guard_release_change\(\)/);
+  assert.match(binding,/when \(new\.phase in \('inbound_pilot','proposal_pilot','live','controlled_scale'\)\)\s*execute function automation\.eddy_guard_release_change\(\)/);
+  const stop=source("20270101195000_eddy_safe_recovery").split("$recovery$")[1];
+  assert.match(stop,/p_action not in \('pause','rollback'\)/);
+  assert.doesNotMatch(stop,/get_eddy_release_guard|scheduler_monitor|readiness/);
+});

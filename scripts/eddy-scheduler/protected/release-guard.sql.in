@@ -1,0 +1,120 @@
+-- Uninstalled candidate for review in a synthetic fixture only. No migration.
+-- Supersedes only the read function body in the proposed certification design.
+-- Preserve prior signed evidence, trigger bindings, and independent emergency stop.
+create function public.get_eddy_release_guard() returns jsonb
+language sql stable security invoker set search_path='' set timezone='UTC' as $guard$
+with latest as (
+  select c.*, coalesce(c.signed_off_at,now()) as cutoff
+  from public.final_production_certifications c
+  order by c.started_at desc,c.created_at desc,c.id desc limit 1
+), observations as (
+  select o.*,lag(o.observed_at) over(order by o.observed_at) as previous
+  from public.final_certification_observations o join latest c on c.id=o.certification_id
+  where o.observed_at between c.cutoff-interval '24 hours' and c.cutoff
+), coverage as (
+  select count(*) as samples,min(observed_at) as first_at,max(observed_at) as last_at,
+    max(observed_at-previous) as longest_gap,
+    bool_and((critical_incidents=0 and failed_core_jobs=0 and failed_notifications=0
+      and stripe_reconciliation_issues=0 and health_status is not distinct from 'healthy'
+      and mailbox_status is not distinct from 'healthy') is true) as clean
+  from observations
+), watch as (
+  select status,blocker_count,created_at,checks from public.launch_readiness_snapshots
+  order by created_at desc,id desc limit 1
+), evidence as materialized (
+  select c.id,c.status,c.signed_off_at,c.signed_off_by,
+    w.status in ('ready','warning') and w.blocker_count=0 as watch_clear,
+    -- A future expanded watchlist can itself require final sign-off. Allow
+    -- that single circular dependency during signing, never during launch.
+    w.status='blocked' and w.blocker_count=1 and
+      w.checks @> '[{"key":"final_certification","blocking":true}]'::jsonb as only_signature,
+    w.created_at between now()-interval '35 minutes' and now() as watch_current,
+    c.observation_ends_at >= c.started_at+interval '24 hours'
+      and c.observation_ends_at<=c.cutoff and c.cutoff<=now()
+      and v.samples>=17 and v.longest_gap<=interval '90 minutes'
+      and v.first_at<=c.cutoff-interval '22 hours 30 minutes'
+      and v.last_at>=c.cutoff-interval '90 minutes' and v.clean as observed,
+    c.preflight_evidence @> '{"stripe_verified":true}'::jsonb as stripe,
+    c.preflight_evidence @> '{"automated_tests_passed":true,"production_build_passed":true,
+      "cross_browser_forms_verified":true,"office_access_verified":true,
+      "email_auth_inbox_verified":true,"scheduled_automations_verified":true,
+      "security_advisors_reviewed":true,"controlled_load_passed":true,
+      "hosted_delivery_reviewed":true}'::jsonb as preflight,
+    c.latest_checks @> '[{"key":"core_jobs","passed":true}]'::jsonb and
+      (select count(*)=1 from jsonb_array_elements(case when jsonb_typeof(c.latest_checks)='array'
+        then c.latest_checks end) x where x->>'key'='core_jobs') as core_ok,
+    (select count(*) from public.production_incidents
+      where status<>'resolved' and severity in ('critical','high')) incidents,
+    (select count(*) from public.eddy_sales_tasks
+      where status in ('open','in_progress') and priority in ('urgent','high')
+        and source is distinct from 'launch_watchlist' and due_at<now()) overdue,
+    (select count(*) from public.eddy_sales_deals
+      where outcome='open' and (nullif(btrim(next_action),'') is null
+        or next_action_due_at is null or next_action_due_at<now())) deals,
+    (select b.status='passed' and b.failed_count=0 and b.passed_count=12
+        and b.completed_at between b.started_at and now() and b.external_messages_sent=0
+        and (select count(*)=12 and count(distinct x->>'key')=12 and bool_and((
+          x->'passed'='true'::jsonb and x->>'key' in (
+            'three_capture_pages','qualification_fields','crm_sync','deal_creation',
+            'notifications','response_tasks','followups','december_risk','deposit_attribution',
+            'portal_handoff','duplicate_safety','zero_external_messages')) is true)
+          from jsonb_array_elements(case when jsonb_typeof(b.checkpoints)='array'
+            then b.checkpoints end) x)
+      from public.b2b_certification_runs b order by b.started_at desc,b.id desc limit 1) b2b,
+    (select m.status='healthy' and m.last_synced_at between now()-interval '20 minutes' and now()
+      from public.mailbox_sync_state m order by m.updated_at desc limit 1) mailbox,
+    -- Require the invoker context used by the server. No privileged fallback.
+    public.get_eddy_protected_scheduler_monitor() as monitor
+  from coverage v left join latest c on true left join watch w on true
+), decision as (
+  select e.*,array_remove(array[
+    case when id is null then 'missing_run' end,
+    case when not coalesce(observed,false) then 'observation' end,
+    case when not coalesce(core_ok,false) then 'core_jobs' end,
+    case when not coalesce(stripe,false) then 'stripe' end,
+    case when not coalesce(preflight,false) then 'preflight' end,
+    case when not coalesce(b2b,false) then 'b2b' end,
+    case when not coalesce(watch_current,false) then 'stale_snapshot' end,
+    case when not coalesce(watch_clear or only_signature,false) then 'watchlist' end,
+    case when not coalesce(mailbox,false) then 'mailbox' end,
+    case when incidents>0 then 'incidents' end,
+    case when overdue>0 then 'tasks' end,
+    case when deals>0 then 'deals' end,
+    case when not coalesce(
+      case when jsonb_typeof(monitor->'asOf')='string'
+          and monitor->>'asOf' ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?[+]00:00$'
+          and pg_input_is_valid(monitor->>'asOf','timestamptz')
+        then (monitor->>'asOf')::timestamptz <= clock_timestamp()
+          and clock_timestamp() < (monitor->>'asOf')::timestamptz+interval '60 seconds'
+        else false end
+      and (monitor - 'rows' - 'asOf') = '{"version":1,"blocked":false,"failed24h":0,"complete24h":true}'
+      and (select count(*)=16 and count(distinct j->>'name')=16
+        and bool_and((j->>'name' in (
+          'holiday-sla-escalation','production-incident-monitor','holiday-sla-maintenance',
+          'conversion-health-monitor','prepare-daily-growth-brief','prepare-growth-experiment-queue',
+          'prepare-daily-growth-agenda','gmail-reply-ingestion','teamtastic-daily-report',
+          'client-action-retention','warm-relationship-reactivation','final-production-certification-monitor',
+          'launch-readiness-watchlist','process-event-lifecycle-jobs','retry-pending-lead-notifications',
+          'sync-marketing-performance')
+          and j - 'name' - 'succeededAt' =
+            '{"state":"current","startup":0,"execution":0,"unknown":0,"failedAt":null}'::jsonb
+          and case when jsonb_typeof(j->'succeededAt')='string'
+              and j->>'succeededAt' ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?[+]00:00$'
+              and pg_input_is_valid(j->>'succeededAt','timestamptz')
+            then (j->>'succeededAt')::timestamptz between
+              (monitor->>'asOf')::timestamptz-interval '24 hours 10 minutes'
+              and (monitor->>'asOf')::timestamptz else false end) is true)
+        from jsonb_array_elements(case when jsonb_typeof(monitor->'rows')='array'
+          then monitor->'rows' end) j),false)
+      then 'scheduler' end
+  ],null) as problems
+  from evidence e
+)
+select jsonb_build_object('version',1,'asOf',now(),'run',id,'state',status,
+  'incidents',incidents,'overdue',overdue,'deals',deals,'problems',problems,
+  'watchClear',coalesce(watch_clear,false),
+  'signed',coalesce(status='passed' and signed_off_at<=now() and nullif(btrim(signed_off_by),'') is not null,false))
+from decision
+$guard$;
+revoke all on function public.get_eddy_release_guard() from public,anon,authenticated,service_role;
+grant execute on function public.get_eddy_release_guard() to service_role;
