@@ -169,3 +169,134 @@ scenario("inherited and direct permission drift quarantine the owner report",asy
     await run("rollback to safe; release safe");
   }
 });
+
+// Reuse the real protected publisher and reader. All other inputs are fictional.
+// Only the candidate read function runs. No trigger or production routine runs.
+const gate=read("release-guard.sql.in");
+const releaseFixture=`
+  create table public.final_production_certifications(
+    id integer, status text, created_at timestamptz, started_at timestamptz,
+    observation_ends_at timestamptz, signed_off_at timestamptz, signed_off_by text,
+    latest_checks jsonb, preflight_evidence jsonb);
+  insert into public.final_production_certifications values (
+    1,'ready_for_signoff',now()-interval '25 hours',now()-interval '25 hours',now()-interval '1 hour',
+    null,null,'[{"key":"core_jobs","passed":true}]',
+    '{"stripe_verified":true,"automated_tests_passed":true,"production_build_passed":true,
+      "cross_browser_forms_verified":true,"office_access_verified":true,
+      "email_auth_inbox_verified":true,"scheduled_automations_verified":true,
+      "security_advisors_reviewed":true,"controlled_load_passed":true,
+      "hosted_delivery_reviewed":true}');
+  create table public.final_certification_observations as
+    select 1 as certification_id,now()-i*interval '1 hour' observed_at,0 critical_incidents,
+      0 failed_core_jobs,0 failed_notifications,0 stripe_reconciliation_issues,
+      'healthy'::text health_status,'healthy'::text mailbox_status from generate_series(0,23) i;
+  create table public.launch_readiness_snapshots as select 1 id,'ready'::text status,
+    0 blocker_count,now() created_at,'[]'::jsonb checks;
+  create table public.production_incidents(status text,severity text);
+  create table public.eddy_sales_tasks(status text,priority text,source text,due_at timestamptz);
+  create table public.eddy_sales_deals(outcome text,next_action text,next_action_due_at timestamptz);
+  create table public.b2b_certification_runs as
+    select 1 id, 'passed'::text status,12 passed_count,0 failed_count,0 external_messages_sent,
+      now()-interval '26 hours' started_at, now()-interval '25 hours' completed_at,
+      jsonb_agg(jsonb_build_object('key',k,'passed',true)) checkpoints
+    from unnest(array['three_capture_pages','qualification_fields','crm_sync','deal_creation',
+      'notifications','response_tasks','followups','december_risk','deposit_attribution',
+      'portal_handoff','duplicate_safety','zero_external_messages']) k;
+  create table public.mailbox_sync_state as select 'healthy'::text status,now() last_synced_at,now() updated_at;
+  grant select on public.final_production_certifications,public.final_certification_observations,
+    public.launch_readiness_snapshots,public.production_incidents,public.eddy_sales_tasks,
+    public.eddy_sales_deals,public.b2b_certification_runs,public.mailbox_sync_state to service_role;
+`;
+const decision=async()=>{
+  const sql="public.get_eddy_release_guard()";
+  assert.ok((await scalar(sql)).problems.includes("scheduler"),"owner cannot impersonate the service reader");
+  await run("set local role service_role");
+  const office=await scalar(sql);
+  await run("reset role");
+  return office;
+};
+async function ready(){
+  await run(releaseFixture+gate+approval+";"+warmed);
+  assert.equal(await refresh(),"published");
+}
+async function block(change,expected){
+  await run("savepoint prior;"+change);
+  assert.deepEqual((await decision()).problems,[expected],change);
+  await run("rollback to prior;release prior");
+}
+scenario("server sign-off and service activation use the same fresh protected evidence",async()=>{
+  await ready();
+  assert.equal(await scalar(rpc),null,"public RPC stays service-only");
+  const unsigned=await decision();
+  assert.deepEqual(unsigned.problems,[]);
+  assert.equal(unsigned.signed,false);
+  assert.equal(unsigned.state,"ready_for_signoff");
+  // Model an independently signed run. The guard itself never grants sign-off.
+  await run("update public.final_production_certifications set status='passed',signed_off_by='Fictional reviewer',signed_off_at=now()");
+  const signed=await decision();
+  assert.equal(signed.signed,true);
+  assert.equal(signed.watchClear,true);
+  assert.deepEqual(signed.problems,[]);
+  for(const role of ["anon","authenticated"]){
+    await run("savepoint restricted; set local role "+role);
+    await assert.rejects(()=>scalar("public.get_eddy_release_guard()"),{code:"42501"});
+    await run("rollback to restricted;release restricted");
+  }
+  await block("update eddy_reporting.snapshot set report=null","scheduler");
+  await block("grant usage on schema cron to service_role","scheduler");
+  await block("grant usage on schema net to authenticated","scheduler");
+  assert.deepEqual((await decision()).problems,[]);
+});
+
+scenario("missing, interrupted and stale observations cannot inherit a green decision",async()=>{
+  await run(releaseFixture+gate+approval);
+  assert.deepEqual((await decision()).problems,["scheduler"]);
+  await run(warmed+";update eddy_reporting.snapshot set observed_at=now()-interval '61 seconds'");
+  assert.equal(await refresh(),"warming");
+  assert.deepEqual((await decision()).problems,["scheduler"]);
+  await run(warmed);
+  assert.equal(await refresh(),"published");
+  assert.deepEqual((await decision()).problems,[]);
+  await block(`update eddy_reporting.snapshot set trusted_since=now()-interval '25 hours',
+    observed_at=now()-interval '60 seconds',report=jsonb_set(report,'{asOf}',to_jsonb(now()-interval '60 seconds'))`,"scheduler");
+  await block("update eddy_reporting.snapshot set report=jsonb_set(report,'{asOf}',to_jsonb(now()+interval '1 second'))","scheduler");
+  assert.equal(await refresh(),"blocked");
+  assert.deepEqual((await decision()).problems,["scheduler"]);
+});
+
+scenario("a healthy dashboard flag cannot override contradictory worker evidence",async()=>{
+  await ready();
+  for(const value of [
+    "report #- '{rows,0}'", "jsonb_set(report,'{rows,1}',report#>'{rows,0}')",
+    `jsonb_set(report,'{rows,0,state}','"unverified"')`,
+    `jsonb_set(report,'{rows,1,name}','"unexpected"')`,
+    "jsonb_set(report,'{rows,0,startup}','1')", "jsonb_set(report,'{failed24h}','1')",
+    "jsonb_set(report,'{rows,0,succeededAt}','null')",
+    `jsonb_set(report,'{rows,0,succeededAt}','"2027-02-31T00:00:00+00:00"')`,
+    "jsonb_set(report,'{rows,0,succeededAt}',to_jsonb(now()+interval '10 seconds'))",
+    "jsonb_set(report,'{rows}','{}')", "report || '{\"hidden\": true}'"
+  ]) await block("update eddy_reporting.snapshot set report="+value,"scheduler");
+});
+
+scenario("all twelve checks and zero external messages are mandatory even with fresh reports",async()=>{
+  await ready();
+  for(const change of [
+    "passed_count=7,checkpoints=checkpoints - 11 - 10 - 9 - 8 - 7",
+    "checkpoints=jsonb_set(checkpoints,'{1}',checkpoints->0)",
+    "checkpoints=jsonb_set(checkpoints,'{0,passed}','false')",
+    "checkpoints=checkpoints #- '{0,passed}'",
+    "checkpoints=jsonb_set(checkpoints,'{0,key}','\"unknown\"')",
+    "external_messages_sent=1","completed_at=null","status='failed'"
+  ]) await block("update public.b2b_certification_runs set "+change,"b2b");
+  for(const [change,reason] of [
+    ["update public.final_production_certifications set preflight_evidence=preflight_evidence-'stripe_verified'","stripe"],
+    [`update public.final_production_certifications set latest_checks=latest_checks || '[{"key":"core_jobs","passed":false}]'`,"core_jobs"],
+    ["update public.final_certification_observations set failed_core_jobs=null where observed_at=now()","observation"],
+    ["update public.final_certification_observations set failed_core_jobs=1 where observed_at=now()","observation"],
+    ["insert into public.production_incidents values ('open','high')","incidents"],
+    ["update public.mailbox_sync_state set status='stale'","mailbox"],
+    ["insert into public.eddy_sales_tasks values ('open','high','inbound',now()-interval '1 second')","tasks"],
+    ["insert into public.eddy_sales_deals values ('open',null,null)","deals"],
+    ["update public.launch_readiness_snapshots set created_at=now()-interval '36 minutes'","stale_snapshot"]
+  ]) await block(change,reason);
+});
