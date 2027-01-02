@@ -109,6 +109,16 @@ test("both synthetic scorecards through the rendered page",()=>{
   const el=id=>dom.window.document.getElementById(id);
   el("attest").click();el("start").click();
   for(let i=0;i<78;i++){
+    if(i===39){
+      assert.equal(el("second").hidden,false);
+      el("continue").click();
+      el("form").requestSubmit();
+      assert.equal(el("progress").value,39);
+      assert.equal(el("task").hidden,true);
+      el("independent").click();el("continue").click();
+      assert.equal(el("task").hidden,false);
+      assert.equal(el("second").hidden,true);
+    }
     el("outcome").value="pass";el("audible").value="1200";
     el("stop").value="200";el("silence").checked=true;
     el("clarity").value="4";el("natural").value="5";
@@ -133,4 +143,29 @@ test("preserve only the failed intervention timing in the ledger",()=>{
 });
 test("an identity disclosure halts a trial even when marked as an ordinary miss",()=>{
   assert.equal(review(cases).record("A","Q19",{outcome:"fail"}),"halted");
+});
+
+test("synthetic trace boundaries and late resumed speech never earn listening credit",()=>{
+  for(const samples of [7999,8000,8001]){
+    const trace=new Int16Array(32000);
+    trace.fill(-2048,16,1600+samples);
+    if(samples===7999)trace[31999]=2048;
+    const marker=inspect(trace,1600);
+    assert.equal(marker.tailMs,samples/16);
+    assert.equal(marker.resumed,samples===7999);
+    assert.ok(trace.every(n=>n===0));
+    const s=review(cases);
+    assert.equal(s.record("A","S04",{...valid,...marker}),"invalid");
+    assert.equal(s.summary("A").open,39);
+  }
+});
+
+test("stopping between voices never fabricates a voice B observation",()=>{
+  const s=review(cases);
+  exercise(s,"A");
+  s.stop();
+  assert.equal(s.record("B","Q01",valid),"halted");
+  assert.equal(s.summary("B").state,"stopped");
+  assert.equal(s.summary("B").open,39);
+  assert.deepEqual(s.scores("B"),[]);
 });

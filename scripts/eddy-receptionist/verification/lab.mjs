@@ -10,6 +10,8 @@ const prompts = Object.freeze({
   planning: "Planning call",
   consultation: "2027-01-11 at 11 am pacific",
   review: "Read it back",
+  confirm: "Yes",
+  noon: "2027-01-11 at 12 pm pacific",
   hosted: "I attended the game you hosted for another company.",
   previous: "I sent a previous inquiry.",
   participant: "I attended the event.",
@@ -32,6 +34,16 @@ const claims = Object.freeze({
   participant: "Participant claim. No authority inferred.",
 });
 
+// One-time pairing, scoped to this module instance. A lookalike object,
+// a second driver or a different account cannot substitute a view.
+const links = new WeakMap();
+export function takeConnection(ticket,owner) {
+  const pair = links.get(ticket);
+  if (!pair || pair.owner !== owner) return null;
+  links.delete(ticket);
+  return pair.read() ? pair.read : null;
+}
+
 // The driver owns the clock. A real authentication service would need independent
 // evidence and a server-side identity, tenant and permission boundary.
 export function createVerificationLab({now = () => Math.floor(performance.now())} = {}) {
@@ -42,10 +54,12 @@ export function createVerificationLab({now = () => Math.floor(performance.now())
     let proof, expires, verified = false, attempts = 0;
     let claimed = "", restricted = false;
     const consent = new Set();
+    let link;
 
     function clearProof() {
       proof = expires = undefined;
       verified = false;
+      link = undefined;
       consent.delete("handoff");
       consent.delete("consultation");
     }
@@ -74,7 +88,7 @@ export function createVerificationLab({now = () => Math.floor(performance.now())
     function atReview() {
       if (!live()) return false;
       const v = call.view();
-      return v.permission && !v.ended && v.state === "review" && Boolean(v.summary);
+      return v.permission && !v.ended && ["review","reviewed"].includes(v.state) && Boolean(v.summary);
     }
     function say(key) {
       if (!live()) return "closed";
@@ -109,6 +123,7 @@ export function createVerificationLab({now = () => Math.floor(performance.now())
     function revoke(scope) {
       if (!live()) return;
       if (scope === "verify") clearProof();
+      if (scope === link?.scope) link = undefined;
       if (scope === "handoff" || scope === "consultation" || scope === "review" || scope === "verify") {
         consent.delete(scope);
       } else {
@@ -167,11 +182,29 @@ export function createVerificationLab({now = () => Math.floor(performance.now())
       return v.planning && ["date","time","zone"].every((key,i)=>
         typeof proposed[i] === "string" && proposed[i] === v.consultation[key]);
     }
+    // Only reviewed transcript state can supply the preference. The driver
+    // cannot substitute another conversation with the same date and time.
+    function connect(scope) {
+      if (!["consultation","handoff"].includes(scope) || link || !ready(scope)) return null;
+      const consultation = scope === "consultation";
+      const view = call.view();
+      if (consultation && (view.state !== "reviewed" || !consultationMatches(view.consultation))) return null;
+      const ticket = Object.freeze(Object.create(null));
+      link = {ticket,scope};
+      const read = () => {
+        if (link?.ticket !== ticket || !ready(scope)) return null;
+        const fresh = call.view();
+        return consultation ? {scope,turns:fresh.turns,consultation:fresh.consultation} : {scope};
+      };
+      links.set(ticket,{owner,read});
+      return ticket;
+    }
+    const owner = Object.freeze({review, handoffReady:()=>ready("handoff"),
+      consultationReady:()=>ready("consultation"), consultationMatches, connect, close:end});
     return Object.freeze({
       caller: Object.freeze({say,consent:permit,revoke}),
       verifier: Object.freeze({proof:issue,accept}),
-      owner: Object.freeze({review, handoffReady:()=>ready("handoff"),
-        consultationReady:()=>ready("consultation"), consultationMatches, close:end}),
+      owner,
     });
   };
   return Object.freeze({open});

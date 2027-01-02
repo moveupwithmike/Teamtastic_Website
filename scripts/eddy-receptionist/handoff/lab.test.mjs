@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createVerificationLab } from '../verification/lab.mjs';
 import { createCall } from '../conversation.mjs';
 import { createHandoffLab, consultationInstant } from './lab.mjs';
 
@@ -16,21 +17,28 @@ function call(...lines) {
 function reviewed(line=consult) {
   return call('Yes',line,'Read it back','Yes');
 }
-function owner() {
-  return {
-    consultationReady:()=>true,
-    consultationMatches:()=>true,
-    handoffReady:()=>true,
-  };
+function verified(keys=['planning','consultation','review','confirm'],scope='consultation') {
+  const ports=createVerificationLab({now:()=>0}).open('customer');
+  const {caller,owner,verifier}=ports;
+  for(const key of ['optIn','request',...keys]) caller.say(key);
+  caller.consent('verify');
+  verifier.accept(verifier.proof());
+  caller.consent(scope);
+  const link=owner.connect(scope);
+  return {...ports,link};
+}
+function session(lab,keys) {
+  const {owner,link}=verified(keys);
+  return lab.open(link,owner);
 }
 function ready(outcome='ok') {
   const lab=createHandoffLab();
-  const permissions=owner();
-  const fixture=reviewed();
-  const s=lab.open(fixture,permissions);
+  const {owner,link,caller}=verified();
+  const s=lab.open(link,owner);
   lab.calendar([],outcome);
   const ticket=lab.approve(s);
-  return {lab,s,ticket,fixture,permissions};
+  assert.ok(ticket);
+  return {lab,s,ticket,owner,caller};
 }
 
 test('ambiguous, missing and impossible wall times have no instant',()=>{
@@ -43,8 +51,7 @@ test('ambiguous, missing and impossible wall times have no instant',()=>{
 
 test('defaults off, no owner or implicit consent, no appointment from event recap',()=>{
   const lab=createHandoffLab();
-  const p=owner();
-  const c=reviewed();
+  const {owner:p,link:c}=verified();
   const s=lab.open(c,p);
   assert.equal(lab.open(c),null);
   assert.equal(lab.open(reviewed(),p),null);
@@ -52,7 +59,7 @@ test('defaults off, no owner or implicit consent, no appointment from event reca
   lab.calendar([],'ok');
   for (const fixture of [reviewed('Event 2027-01-11 at 11 am Pacific'),call('Yes',consult,'Read it back'),
     reviewed('Planning call 2027-01-11 at 10 am Pacific')]) {
-    assert.equal(lab.approve(lab.open(fixture,owner())),null);
+    assert.equal(lab.approve(lab.open(fixture,p)),null);
   }
   assert.equal(lab.approve(lab.open(reviewed())),null);
   assert.equal(lab.claim(s,{}),'blocked');
@@ -61,13 +68,12 @@ test('defaults off, no owner or implicit consent, no appointment from event reca
 
 test('permission loss, stop and schedule corrections invalidate tickets before dispatch',()=>{
   const changes=[
-    x=>{x.permissions.consultationReady=()=>false;},
-    x=>{x.permissions.consultationReady=()=>{throw Error('offline');};},
-    x=>{x.permissions.consultationReady=()=>'true';},
-    x=>{x.permissions.consultationMatches=()=>false;},
-    x=>{delete x.permissions.consultationMatches;},
-    x=>x.fixture.say('Stop'),
-    x=>{x.fixture.say('Move the planning call to 12 PM Pacific'); x.fixture.say('Read it back'); x.fixture.say('Yes');},
+    x=>x.owner.close(),
+    x=>x.caller.revoke('verify'),
+    x=>x.caller.revoke('consultation'),
+    x=>{ x.caller.revoke('consultation'); x.caller.consent('consultation'); },
+    x=>x.caller.say('withdraw'),
+    x=>{ x.caller.say('noon'); x.caller.say('review'); x.caller.say('confirm'); },
     x=>x.lab.stop(x.s),
     x=>x.lab.advance(minute),
   ];
@@ -98,7 +104,7 @@ test('recheck malformed or stale availability and buffer-only conflicts before c
 
 test('competing sessions recheck one slot, independent slots remain available',async()=>{
   const {lab,s,ticket}=ready();
-  const b=lab.open(reviewed(),owner());
+  const b=session(lab);
   const bTicket=lab.approve(b);
   assert.equal(lab.claim(b,ticket),'blocked');
   const claims=[[s,ticket],[b,bTicket]].map(async ([session,key])=>{
@@ -109,7 +115,7 @@ test('competing sessions recheck one slot, independent slots remain available',a
   assert.equal(lab.claim(s,ticket),'mock_held');
   assert.equal(lab.approve(s),null);
   assert.equal(lab.attempts,1);
-  const other=lab.open(reviewed('Planning call 2027-01-11 at 12 PM Pacific'),owner());
+  const other=session(lab,['planning','noon','review','confirm']);
   assert.equal(lab.claim(other,lab.approve(other)),'mock_held');
 });
 
@@ -125,7 +131,7 @@ for(const outcome of ['lost_request','lost_reply']) test(outcome+' reconciles fr
   assert.equal(next.reconcile({}),'ignored');
   assert.equal(next.reconcile(ticket),'reconcile');
   next.calendar([],'ok');
-  const b=next.open(reviewed(),owner());
+  const b=session(next);
   assert.equal(next.availability(b),'conflict');
   assert.equal(next.reconcile(ticket),outcome==='lost_reply'?'mock_held':'released');
   assert.equal(next.availability(b),outcome==='lost_reply'?'conflict':'available');
@@ -146,11 +152,11 @@ test('refusal consumes approval, one explicit retry at most and no automatic rep
 
 function offered(reason='person') {
   const lab=createHandoffLab();
-  const permissions=owner();
+  const {owner,link,caller}=verified(['review'],'handoff');
   lab.staffing({desk:true,support:true});
-  const s=lab.open(call('Yes','Team game for 45','I need a person'),permissions);
+  const s=reason==='customer' ? lab.open(link,owner) : lab.open(call('Yes','Team game for 45','I need a person'));
   const result=lab.transfer(s,reason,true);
-  return {lab,s,permissions,...result};
+  return {lab,s,caller,...result};
 }
 
 test('explicit separate consent, approved fictional routes only, anonymous help after AI refusal',()=>{
@@ -198,7 +204,8 @@ test('fresh permission, time window, route staffing and server generation checke
     x=>x.lab.stop(x.s),
     x=>x.lab.staffing({}),
     x=>{ x.lab.staffing({}); x.lab.staffing({desk:true}); },
-    x=>{ x.permissions.handoffReady=()=>false; },
+    x=>x.caller.revoke('handoff'),
+    x=>{x.caller.revoke('handoff');x.caller.consent('handoff');},
     x=>x.lab.restart(),
   ]) {
     const x=offered('customer');
@@ -206,4 +213,96 @@ test('fresh permission, time window, route staffing and server generation checke
     alter(x);
     assert.notEqual(x.lab.signal(x.s,x.ticket,'accepted'),'mock_answered');
   }
+});
+
+test('identical preferences never let a second account or a copied owner impersonate the first',()=>{
+  const lab=createHandoffLab();
+  const a=verified(), b=verified();
+  assert.ok(a.link && b.link);
+  for(const forged of [b.owner,{...a.owner},{consultationReady:()=>true,consultationMatches:()=>true}]) {
+    assert.equal(lab.open(a.link,forged),null);
+    assert.equal(lab.open(reviewed(),forged),null);
+  }
+  assert.equal(lab.open({...a.link},a.owner),null);
+  const s=lab.open(a.link,a.owner);
+  assert.ok(s);
+  assert.equal(lab.open(a.link,a.owner),null);
+  assert.equal(createHandoffLab().open(a.link,a.owner),null);
+  assert.equal(a.owner.connect('consultation'),null);
+  assert.equal(lab.transfer(s,'customer',true).status,'blocked');
+  assert.equal(lab.attempts,0);
+});
+
+test('unconfirmed, incomplete and revoked preferences cannot produce a connection',()=>{
+  for(const keys of [['review','confirm'],['event','review','confirm'],
+    ['planning','consultation','review'],['planning','review','confirm']]) {
+    assert.equal(verified(keys).link,null);
+  }
+  const a=verified();
+  a.caller.revoke('consultation');
+  a.caller.consent('consultation');
+  const lab=createHandoffLab();
+  assert.equal(lab.open(a.link,a.owner),null);
+  assert.ok(lab.open(a.owner.connect('consultation'),a.owner));
+});
+
+test('availability expires independently of an approval',()=>{
+  const {lab,s,ticket}=ready();
+  lab.advance(30_000);
+  assert.equal(lab.claim(s,ticket),'unverified');
+  assert.equal(lab.attempts,0);
+  lab.calendar([],'ok');
+  assert.equal(lab.claim(s,ticket),'mock_held');
+});
+
+for(const outcome of ['lost_request','lost_reply']) {
+  test(outcome+' survives loss of volatile tickets, prevents replay, and requires a definitive lookup',()=>{
+    const {lab,s,ticket}=ready(outcome);
+    const second=session(lab);
+    const other=lab.approve(second);
+    assert.equal(lab.claim(s,ticket),'reconcile');
+    const next=lab.crash();
+    assert.equal(lab.claim(second,other),'blocked');
+    assert.equal(next.claim(second,other),'blocked');
+    assert.equal(next.reconcile(ticket),'ignored');
+    assert.equal(next.recover().reconcile,1);
+    next.calendar([],'lost_request');
+    assert.equal(next.recover().reconcile,1);
+    const waiting=session(next);
+    assert.equal(next.availability(waiting),'conflict');
+    next.calendar([],'ok');
+    next.advance(30_000);
+    assert.equal(next.recover().reconcile,1);
+    next.calendar([],'ok');
+    const expected=outcome==='lost_reply'?'mock_held':'released';
+    assert.equal(next.recover()[expected],1);
+    assert.equal(next.recover()[expected],1);
+    assert.equal(next.availability(waiting),outcome==='lost_reply'?'conflict':'available');
+    assert.equal(next.attempts,1);
+    assert.equal(next.crash().recover()[expected],1);
+  });
+}
+
+for(const reason of ['person','customer','urgent']) {
+  test(reason+' unanswered transfer falls back without requiring a provider callback',()=>{
+    const {lab,s,ticket}=offered(reason);
+    assert.equal(lab.poll(s,{}),'ignored');
+    lab.advance(29_999);
+    assert.equal(lab.poll(s,ticket),'mock_pending');
+    lab.advance(1);
+    assert.equal(lab.poll(s,ticket),reason==='urgent'?'urgent_fallback':'fallback');
+    assert.equal(lab.signal(s,ticket,'accepted'),'ignored');
+    assert.equal(lab.poll(s,ticket),'ignored');
+  });
+}
+
+test('revocation or crash cannot leave an answerable ticket',()=>{
+  const a=offered('customer');
+  a.caller.revoke('handoff');
+  assert.equal(a.lab.poll(a.s,a.ticket),'ended');
+  assert.equal(a.lab.signal(a.s,a.ticket,'accepted'),'ignored');
+  const b=offered('urgent');
+  const replacement=b.lab.crash();
+  assert.equal(b.lab.signal(b.s,b.ticket,'accepted'),'ignored');
+  assert.equal(replacement.signal(b.s,b.ticket,'accepted'),'ignored');
 });

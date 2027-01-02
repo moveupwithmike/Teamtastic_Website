@@ -20,7 +20,7 @@ A new utterance invalidates outstanding permission and proof. Refusal, ambiguity
 ```js
 import {createVerificationLab} from "./lab.mjs";
 const {caller, owner, verifier} = createVerificationLab().open("customer");
-for (const key of ["optIn","request","event","planning","consultation","review"]) caller.say(key);
+for (const key of ["optIn","request","event","planning","consultation","review","confirm"]) caller.say(key);
 caller.consent("verify");
 verifier.accept(verifier.proof());
 caller.consent("review");
@@ -29,8 +29,12 @@ caller.consent("consultation");
 const matched = owner.consultationMatches({
   date:"2027-01-11", time:"11:00", zone:"America/Los_Angeles"
 });
+const ticket = owner.connect("consultation");
+// Pass ticket and owner to a fictional handoff lab before closing this session.
 owner.close();
 ```
+
+One owner connection can be issued for a consented scope. Each ticket is an opaque identity held in memory. The handoff lab consumes the exact ticket and matching owner once. A customer handoff uses the separate `handoff` scope. Consultation requires an explicitly confirmed recap before verification. Revocation invalidates existing tickets even if the caller later gives fresh permission. A change to the conversation requires a new review and verification.
 
 Recheck the exact preference immediately before a fictional claim. The eligibility predicates never authorize a booking, a transfer, an invitation or a message. Their values cannot replace separate scheduling and human approval checks.
 
