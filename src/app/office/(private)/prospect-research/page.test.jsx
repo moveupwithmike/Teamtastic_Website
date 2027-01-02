@@ -281,3 +281,20 @@ it("does not use the two existing pilot owners as a fallback for research", asyn
   expect(await loadProspectResearch(context)).toBeNull();
   expect(rpc).not.toHaveBeenCalled();
 });
+
+it("refuses a duplicate candidate represented twice using different UUID casing",async()=>{
+  vi.stubEnv("EDDY_PROSPECT_PRIORITIES_ENABLED","true");
+  const data=sample();
+  data.people[0].id="abcdefab-1111-4444-8888-111111111111";
+  data.people[6].id=data.people[0].id.toUpperCase();
+  rpc.mockResolvedValueOnce({ data });
+  expect(await loadProspectResearch(context)).toEqual({ready:false});
+});
+
+it("rechecks event eligibility at the time of display when a snapshot crosses midnight",async()=>{
+  vi.stubEnv("EDDY_PROSPECT_PRIORITIES_ENABLED","true");
+  const data={...sample(),asOf:"2027-01-01T23:59:59Z",signals:[{...story,event_date:"2027-01-01"}]};
+  vi.mocked(Date.now).mockReturnValue(Date.parse("2027-01-02T00:00:00Z"));
+  rpc.mockResolvedValueOnce({data});
+  expect(await loadProspectResearch(context)).toMatchObject({ready:true,priorities:{dated:[],timing:expect.any(Array)}});
+});

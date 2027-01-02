@@ -31,6 +31,10 @@ function instant(value) {
       !/T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(value.slice(10))) return NaN;
   return Date.parse(value);
 }
+export function freshClosingSnapshot(value, now = Date.now()) {
+  const stamp = instant(value);
+  return stamp <= now && now - stamp < 60000;
+}
 function positive(n) { return Number.isSafeInteger(n) && n > 0; }
 
 function reconcile(payments,offer) {
@@ -121,7 +125,7 @@ function assess(row, snapshot, user, previews) {
   if (row.openReply) return hold("review_reply");
   if (!snapshot.mailboxCurrent) return hold("verify_inbox");
   if (!q || q.state==="rejected") return hold("prepare_quote");
-  const today = new Date(snapshot.asOf).toISOString().slice(0,10);
+  const today = new Date(Date.now()).toISOString().slice(0,10);
   if (q.state==="expired" || q.expires<today) return hold("expired");
   if (q.state==="sent" && q.decision && q.decision<today) return hold("decision_overdue");
   if (!["approved","sent"].includes(q.state) || !first || !scope || q.priceApproved !== true ||
@@ -140,7 +144,7 @@ function assess(row, snapshot, user, previews) {
 
 function read(snapshot,user,previews,targets) {
   const now = instant(snapshot?.asOf);
-  check(snapshot?.version===1 && Math.abs(Date.now()-now)<=60000 && typeof snapshot.mailboxCurrent==="boolean");
+  check(snapshot?.version===1 && freshClosingSnapshot(snapshot.asOf) && typeof snapshot.mailboxCurrent==="boolean");
   check(Array.isArray(snapshot.items) && snapshot.expected===snapshot.items.length && snapshot.expected<=200);
   const seen = new Set(), offers = new Set(), receipts = new Map(), cards = [];
   for (const row of snapshot.items) {
@@ -166,7 +170,7 @@ function read(snapshot,user,previews,targets) {
     const card=assess(row,snapshot,user,previews);
     cards.push(card);
     if (targets && q && !["identity_conflict","refresh_revision"].includes(card.queue)) {
-      targets.push({card,offer:q});
+      targets.push({card,offer:q,row});
     }
   }
   cards.sort((a,b)=>priority.indexOf(a.queue)-priority.indexOf(b.queue) ||
@@ -183,7 +187,17 @@ export async function loadClosingReview({db,user}) {
       process.env.EDDY_CLOSING_PREVIEW_TEMPLATE==="teamtastic-review-v1";
     const targets=process.env.EDDY_CLOSING_AGREEMENTS_ENABLED==="true" ? [] : null;
     const result=read(data,user,previews,targets);
-    if (targets) await attachAgreementReview(db,user,targets);
+    if (targets) {
+      await attachAgreementReview(db,user,targets);
+      // The optional agreement read may outlast the snapshot, quote or hold.
+      const checkedAt=Date.now();
+      check(freshClosingSnapshot(data.asOf,checkedAt));
+      const today=new Date(checkedAt).toISOString().slice(0,10);
+      for (const {card,offer,row} of targets) {
+        if (card.window) check(capacity(row,checkedAt));
+        if (card.preview) check(offer.expires>=today);
+      }
+    }
     return result;
   } catch {
     return {ready:false};

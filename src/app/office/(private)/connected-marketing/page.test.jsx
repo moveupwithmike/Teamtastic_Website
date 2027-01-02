@@ -139,3 +139,34 @@ it("rejects incomplete counts, pre-publication credit and negative totals",async
     expect(await loadMarketing(context)).toEqual({ready:false});
   }
 });
+
+it.each([
+  {verified:0,scored:0,appointments:1,paidDeals:0,deposits:0,cents:0},
+  {verified:0,scored:0,appointments:0,paidDeals:1,deposits:1,cents:20000},
+  {verified:1,scored:1,appointments:0,paidDeals:0,deposits:1,cents:0},
+  {verified:1,scored:0,appointments:0,paidDeals:0,deposits:0,cents:20000},
+])("rejects attributed outcomes without the supporting inquiry or deal %#",async outcomes=>{
+  const data=sample();
+  data.unattributed=data.verified-outcomes.verified;
+  Object.assign(data.items[0],{status:"published",published:"2026-12-08T14:00:00Z",
+    linked:true,metrics:{...metrics,...outcomes}});
+  rpc.mockResolvedValueOnce({data});
+  expect(await loadMarketing(context)).toEqual({ready:false});
+});
+
+it("allows several appointments and paid deals for a single verified inquiry",async()=>{
+  const data=sample();
+  data.unattributed=0;
+  Object.assign(data.items[0],{status:"published",published:"2026-12-08T14:00:00Z",
+    linked:true,metrics:{...metrics,appointments:3,paidDeals:2}});
+  rpc.mockResolvedValueOnce({data});
+  expect(await loadMarketing(context)).toMatchObject({ready:true,totals:{appointments:3,paidDeals:2}});
+});
+
+it("keeps a disabled dashboard hidden even if article and conversion review are set",async()=>{
+  vi.stubEnv("EDDY_MARKETING_ENABLED","false");
+  vi.stubEnv("EDDY_MARKETING_ARTICLES_ENABLED","true");
+  vi.stubEnv("EDDY_MARKETING_CONVERSION_ENABLED","true");
+  await expect(Page()).rejects.toThrow("404");
+  expect(rpc).not.toHaveBeenCalled();
+});

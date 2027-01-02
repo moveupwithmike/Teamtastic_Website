@@ -164,3 +164,28 @@ it.each([[512, 200], [513, 413]])("counts all %i bytes across request chunks", a
   expect(response.status).toBe(status);
   expect(rpc).toHaveBeenCalledTimes(status === 200 ? 1 : 0);
 });
+
+it("rechecks a held person's permission on every request, even with the same handle",async()=>{
+  const token=handle();
+  for (const decision of ["verified","permission","history","identity"]) {
+    evidence({ decision });
+    const result=await (await check(token)).json();
+    if (decision==="verified") expect(result.body).toContain("Hi Avery");
+    else expect(result).toEqual({hold:decision});
+  }
+  expect(rpc).toHaveBeenCalledTimes(4);
+});
+it("suppresses preview evidence from the future or exactly one minute old",()=>{
+  for(const offset of [1000,-60000]) {
+    expect(handle(customer,new Date(Date.parse(asOf)+offset).toISOString())).toBeNull();
+  }
+});
+it("closes a planning window at Eastern midnight while the owner is reading",async()=>{
+  const last="2027-09-17T03:59:59Z";
+  vi.setSystemTime(new Date(last));
+  const token=handle(customer,last);
+  expect(token).toBeTruthy();
+  evidence({timing:snapshot(customer,last)});
+  vi.setSystemTime(new Date(Date.parse(last)+1000));
+  expect(await (await check(token)).json()).toEqual({hold:"changed"});
+});
