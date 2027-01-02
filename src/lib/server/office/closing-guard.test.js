@@ -248,3 +248,22 @@ it.each([
   expect(table.mock.calls[0][0].calls.map(c=>c.method)).toEqual(["select","eq","in"]);
   expect(mocks.send).not.toHaveBeenCalled();
 });
+
+it("rejects a hold whose expiry changed between the summary and the scoped read",async()=>{
+  const {row,db,h,writes}=setup();
+  row.offer=null;
+  h.expires_at="2027-01-13T15:00:00Z";
+  expect(await draftScope(db,user,{id:row.deal,prospect_id:row.prospect},60)).toBeNull();
+  expect(writes).toEqual([]);
+});
+it("rejects future or expired reports during approval and checkout",async()=>{
+  for (const offset of [1000,-60000]) {
+    const {report,approve,bind,p,r,db}=setup();
+    report.asOf=new Date(Date.parse(asOf)+offset).toISOString();
+    expect(await approve()).toBeNull();
+    report.asOf=asOf;
+    await bind();
+    report.asOf=new Date(Date.parse(asOf)+offset).toISOString();
+    expect(await checkoutEvidence(db,p,r)).toBe(false);
+  }
+});

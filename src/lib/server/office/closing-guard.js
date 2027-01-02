@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { capacity } from "./closing-review";
+import { capacity, freshClosingSnapshot } from "./closing-review";
 
 const hash=value=>createHash("sha256").update(value).digest("hex");
 const uuid=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
@@ -25,17 +25,20 @@ export async function draftScope(db,user,deal,duration) {
     const matches=data?.items?.filter(x=>x.deal===deal.id);
     if (error || data?.version!==1 || matches?.length!==1 || data.mailboxCurrent!==true ||
         data.items.length!==data.expected || data.expected>200 ||
-        !(Math.abs(Date.now()-Date.parse(data.asOf))<=60000)) return null;
+        !freshClosingSnapshot(data.asOf)) return null;
     const [row]=matches;
     if (row.status!=="open" || row.classification!=="production" || row.prospect!==deal.prospect_id ||
         row.offer!==null || row.payments.length ||
         [row.identityConflict,row.paymentConflict,row.ambiguous,row.openReply,row.deliveryUncertain].some(x=>x!==false)) return null;
-    const window=capacity({...row,event:{...row.event,duration}},Date.now());
+    const scoped={...row,event:{...row.event,duration}};
+    const window=capacity(scoped,Date.now());
     if (!window) return null;
-    const {data:h,error:holdError}=await db.from("event_capacity_holds").select("id,host_id,starts_at,ends_at")
+    const {data:h,error:holdError}=await db.from("event_capacity_holds").select("id,host_id,starts_at,ends_at,status,expires_at")
       .eq("lead_id",row.lead).eq("deal_id",deal.id).eq("prospect_id",row.prospect).eq("event_id",row.event.id)
       .eq("status",window.status).or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).maybeSingle();
-    if (holdError || !uuid.test(h?.id) || !uuid.test(h.host_id) || !sameTime(h.starts_at,row.event.start) ||
+    if (holdError || !freshClosingSnapshot(data.asOf) || !capacity(scoped,Date.now()) ||
+        h?.status!==row.hold.status || !(h.expires_at===null && row.hold.until===null || sameTime(h.expires_at,row.hold.until)) ||
+        !uuid.test(h?.id) || !uuid.test(h.host_id) || !sameTime(h.starts_at,row.event.start) ||
         Date.parse(h.ends_at)-Date.parse(h.starts_at)!==duration*60000) return null;
     return {lead:row.lead,when:window.when,inputs:{event_id:row.event.id,hold_id:h.id,host_id:h.host_id,
       starts_at:row.event.start,duration_minutes:duration,event_timezone:row.event.zone}};
@@ -72,7 +75,7 @@ async function scope(db, p, r) {
   const data=report.data, h=hold.data, now=Date.now();
   if (hold.error || report.error || !h || h.host_id!==input.host_id ||
       data?.version!==1 || data.mailboxCurrent!==true || !Array.isArray(data.items) ||
-      !(Math.abs(now-Date.parse(data.asOf))<=60000) || data.items.length!==data.expected || data.expected>200 ||
+      !freshClosingSnapshot(data.asOf,now) || data.items.length!==data.expected || data.expected>200 ||
       !(Date.parse(r.expires_at)>now)) return null;
   const candidates=data.items.filter(item=>item.deal===p.deal_id);
   if (candidates.length!==1) return null;

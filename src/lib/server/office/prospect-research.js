@@ -64,7 +64,7 @@ function roleFit(title) {
 
 // Only reviewed, dated first-party announcements can support a timing clue.
 // Collection time, article_seen_at, legacy strength and CRM score are not proof.
-export function assessResearchSignals(rows, company, host, now, forPriorities = false) {
+export function assessResearchSignals(rows, company, host, now, forPriorities = false, stamp = now) {
   if (!rows.length) return { state: "none" };
   const matches = [];
   const reasons = new Set();
@@ -78,7 +78,7 @@ export function assessResearchSignals(rows, company, host, now, forPriorities = 
     if (expires <= now || published + 30 * day <= now) { reasons.add("stale"); continue; }
     if (title && negative.test(title.replace(/[-–—]/g, " "))) return { state: "negative" };
     if (!title || !url || row.reviewed !== true || !(published <= observed && observed <= reviewed &&
-        reviewed <= now && now < expires) || !civil(row.event_date)) {
+        reviewed <= stamp && now < expires) || !civil(row.event_date)) {
       reasons.add("unverified");
       continue;
     }
@@ -109,14 +109,14 @@ export function assessResearchSignals(rows, company, host, now, forPriorities = 
 
 function readResearch(data, ids) {
   const prioritize = process.env.EDDY_PROSPECT_PRIORITIES_ENABLED === "true";
-  const now = instant(data?.asOf);
-  check(data?.version === 1 && Math.abs(Date.now() - now) <= 60000);
+  const stamp = instant(data?.asOf), now = Date.now();
+  check(data?.version === 1 && stamp <= now && now - stamp < 60000);
   check(Array.isArray(data.searches) && data.searches.length === ids.length &&
     Array.isArray(data.people) && data.people.length <= 250 &&
     Array.isArray(data.signals) && data.signals.length <= 500);
   const searches = new Map();
   for (const item of data.searches) {
-    check(ids.includes(item.id) && !searches.has(item.id) && instant(item.date) <= now &&
+    check(ids.includes(item.id) && !searches.has(item.id) && instant(item.date) <= stamp &&
       Number.isInteger(item.expected) && item.expected >= 0 && item.expected <= 25);
     searches.set(item.id, { date: item.date, count: item.expected, remaining: item.expected });
   }
@@ -128,8 +128,8 @@ function readResearch(data, ids) {
   const domains = new Map();
   for (const row of data.people) {
     const search = searches.get(row.search);
-    check(search && --search.remaining >= 0 && typeof row.id === "string" && uuid.test(row.id) && !seen.has(row.id));
-    seen.add(row.id);
+    check(search && --search.remaining >= 0 && typeof row.id === "string" && uuid.test(row.id) && !seen.has(row.id.toLowerCase()));
+    seen.add(row.id.toLowerCase());
     check(typeof row.stage === "string" && Object.hasOwn(totals, row.stage));
     const company = label(row.company);
     const first = label(row.first, 60);
@@ -165,7 +165,7 @@ function readResearch(data, ids) {
     const single = verified.size === 1 ? verified.get(key) : null;
     const conflict = prioritize && single && domains.get(single.domain.replace(/^www\./, "")).size > 1;
     const match = conflict ? null : single;
-    const evidence = match ? assessResearchSignals(data.signals.filter(s => s.company_id === key), company, match.domain, now, prioritize)
+    const evidence = match ? assessResearchSignals(data.signals.filter(s => s.company_id === key), company, match.domain, now, prioritize, stamp)
       : { state: verified.size ? "ambiguous" : "identity" };
     return { company, people, match, evidence };
   }).sort((a,b) => a.company.localeCompare(b.company));

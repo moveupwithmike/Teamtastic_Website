@@ -23,9 +23,10 @@ function revision(row, { prospect, person, company, interest }) {
 }
 
 function due(row, asOf) {
-  const now = Date.parse(asOf);
-  if (Math.abs(now - Date.now()) > 60_000 || row.state !== "review" ||
-      !(Date.parse(row.reviewAt) <= now)) return false;
+  const stamp = Date.parse(asOf), now = Date.now();
+  if (!(stamp <= now && now - stamp < 60_000) || row.state !== "review" ||
+      !(Date.parse(row.reviewAt) <= stamp)) return false;
+  // A recently fetched planning window may already have closed at midnight.
   const day = dateInTimeZone(new Date(now), "America/New_York");
   return !row.planning || (row.planning.from <= day && day <= row.planning.through);
 }

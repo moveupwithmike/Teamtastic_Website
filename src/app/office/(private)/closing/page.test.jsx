@@ -215,3 +215,38 @@ it("performs no agreement read without a valid owner template",async()=>{
   expect(renderToStaticMarkup(await Page())).toContain("No owner-approved template");
   expect(from).not.toHaveBeenCalled();
 });
+
+it("will not preview a quote across its UTC expiration boundary",async()=>{
+  const data={...snapshot(fixture({offer:{expires:"2027-01-12"}})),asOf:"2027-01-12T23:59:59Z"};
+  vi.mocked(Date.now).mockReturnValue(Date.parse("2027-01-13T00:00:00Z"));
+  expect((await read(data)).cards[0]).toMatchObject({queue:"expired",preview:null});
+});
+
+it("withholds a previously valid deposit after a refund conflict",async()=>{
+  const row=fixture({payments:[{receipt:id(500),amountCents:30000,state:"paid",kind:"deposit",currency:"usd"}]});
+  expect((await read(snapshot(row))).cards[0].queue).toBe("deposit_received");
+  const card=(await read(snapshot({...row,paymentConflict:true}))).cards[0];
+  expect(card).toMatchObject({queue:"reconcile_payment",preview:null});
+  expect(card.remaining).toBeUndefined();
+});
+
+it.each([1000,60000])("checks freshness after a %i ms agreement query",async delay=>{
+  vi.stubEnv("EDDY_CLOSING_AGREEMENTS_ENABLED","true");
+  vi.stubEnv("EDDY_AGREEMENT_TEMPLATE_JSON",JSON.stringify(template));
+  const query={select:()=>query,in:async()=>{
+    vi.mocked(Date.now).mockReturnValue(Date.parse(asOf)+delay);
+    return {data:[]};
+  }};
+  const row=fixture(delay===1000 ? {hold:{until:"2027-01-12T15:00:01Z"}} : {});
+  rpc.mockResolvedValueOnce({data:snapshot(row)});
+  const db={rpc,from:()=>query};
+  expect(await loadClosingReview({db,user})).toEqual({ready:false});
+});
+
+it("keeps previews, agreements and checkout policy from enabling a disabled reader",async()=>{
+  vi.stubEnv("EDDY_CLOSING_ENABLED","false");
+  vi.stubEnv("EDDY_CLOSING_AGREEMENTS_ENABLED","true");
+  vi.stubEnv("EDDY_CLOSING_GUARDS_ENABLED","true");
+  expect(await loadClosingReview({db:{rpc},user})).toBeNull();
+  expect(rpc).not.toHaveBeenCalled();
+});

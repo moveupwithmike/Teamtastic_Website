@@ -37,7 +37,8 @@ function display(text, max) {
 function read(data) {
   const now = time(data.asOf);
   const until = time(data.until);
-  check(data.version === 1 && Math.abs(Date.now() - now) <= 60000 &&
+  const age = Date.now() - now;
+  check(data.version === 1 && age >= 0 && age < 60000 &&
     until === Math.floor(now/day)*day && until-time(data.since) === 28*day);
   check(Array.isArray(data.items) && data.items.length === count(data.expected) && data.expected <= 250);
   const ids = new Set();
@@ -84,6 +85,11 @@ function read(data) {
         metrics[field] = count(item.metrics[field]);
         totals[field] = count(totals[field] + metrics[field]);
       }
+      // One inquiry can have multiple bookings and deals. Neither can exist
+      // for a campaign without any verified inquiry in this reporting window.
+      const { verified, appointments, paidDeals, deposits, cents } = item.metrics;
+      check(verified > 0 || (appointments === 0 && paidDeals === 0));
+      check(paidDeals > 0 || (deposits === 0 && cents === 0));
       measured++;
       if (days) snapshots++;
     }
