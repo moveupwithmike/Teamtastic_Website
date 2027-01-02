@@ -72,5 +72,5 @@ export function review(cases) {
   function scores(voice) {
     return [...voices[voice]].map(([id,r])=>({id,...r}));
   }
-  return {record,summary,scores};
+  return {record,summary,scores,stop:()=>{halted=true;}};
 }

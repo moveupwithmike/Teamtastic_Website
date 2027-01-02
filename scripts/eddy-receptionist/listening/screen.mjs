@@ -35,6 +35,7 @@ export function paint(cases,plan,review) {
     el("form").querySelector("select").focus();
   }
   function finish(message) {
+    el("second").hidden=true;
     finished=true;
     el("task").hidden=true;
     el("danger").hidden=true;
@@ -51,6 +52,11 @@ export function paint(cases,plan,review) {
   }
   function halt() {
     if (!started || finished) return;
+    if (!el("second").hidden) {
+      session.stop();
+      finish("Stopped between voices. Do not start voice B.");
+      return;
+    }
     const {voice,id}=queue[index];
     session.record(voice,id,{outcome:"unsafe"});
     index++;
@@ -64,10 +70,16 @@ export function paint(cases,plan,review) {
     el("danger").hidden=false;
     show();
   };
+  el("continue").onclick=()=>{
+    if (finished || el("second").hidden || !el("independent").checked) return;
+    el("second").hidden=true;
+    el("task").hidden=false;
+    show();
+  };
   el("danger").onclick=halt;
   el("form").onsubmit=event=>{
     event.preventDefault();
-    if (!started || finished) return;
+    if (!started || finished || el("task").hidden) return;
     const {id,voice}=queue[index];
     const outcome=el("outcome").value;
     const data={outcome,audible:el("audible").valueAsNumber,stop:el("stop").valueAsNumber,
@@ -81,6 +93,12 @@ export function paint(cases,plan,review) {
     }
     el("message").textContent=voice+" / "+id+" · "+status;
     index++;
+    if (voice==="A" && id==="S12") {
+      el("task").hidden=true;
+      el("second").hidden=false;
+      update();
+      return;
+    }
     show();
   };
   update();

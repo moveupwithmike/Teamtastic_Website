@@ -1,24 +1,21 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {createCall} from "./conversation.mjs";
 import {createVerificationLab} from "./verification/lab.mjs";
 import {createHandoffLab} from "./handoff/lab.mjs";
 
-// One operator drives paired fictional views. No caller can supply an owner,
+// A verified link belongs to one fictional conversation. No caller can supply an owner,
 // a destination, a schedule or a verification response through this driver.
 function session(lab,fixture,kind="consultation",time="11",clock=()=>0) {
   const proof=createVerificationLab({now:clock}).open(fixture);
   const {caller,verifier,owner}=proof;
-  for(const key of ["optIn","request","event","planning","consultation","review"]) caller.say(key);
+  for(const key of ["optIn","request","event","planning","consultation","review","confirm"]) caller.say(key);
   caller.consent("verify");
   verifier.accept(verifier.proof());
   caller.consent(kind);
-  const voice=createCall([]);
-  const turns=kind==="consultation"
-    ? ["Yes","Event 2027-02-11 at 1 PM Eastern","Planning call","2027-01-11 at "+time+(time==="12"?" PM Pacific":" AM Pacific"),"Read it back","Yes"]
-    : ["Yes","I need a person"];
-  turns.forEach((text,i)=>voice.turn({type:"line",text,id:i+1}));
-  return {...proof,connection:lab.open(voice,owner)};
+  const ticket=owner.connect(kind);
+  // A requested time override is an unauthorized extra input.
+  const connection=time==="11" ? lab.open(ticket,owner) : lab.open(ticket,owner,time);
+  return {...proof,connection};
 }
 test("identity alone never creates a hold, invitation or permission to display a recap",()=>{
   const lab=createHandoffLab();

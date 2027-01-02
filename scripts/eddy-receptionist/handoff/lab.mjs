@@ -1,4 +1,5 @@
 // Fictional fixtures only. No destinations, caller fields, provider clients or callbacks.
+import { takeConnection } from "../verification/lab.mjs";
 import { validBookingDate, overlaps, dateInTimeZone, wallTimeInZone } from '../../../src/lib/server/booking-time.js';
 
 const minute = 60_000;
@@ -24,11 +25,6 @@ function staffed(now) {
   return local.getUTCDay()>=1 && local.getUTCDay()<=5 && local.getUTCHours()>=14 && local.getUTCHours()<22;
 }
 
-function eligible(owner,kind,...args) {
-  try { return owner?.[kind]?.(...args) === true; }
-  catch { return false; }
-}
-
 function validBusy(busy) {
   return Array.isArray(busy) && busy.length<=100 && Array.from(busy).every(pair =>
     Array.isArray(pair) && pair.length===2 && pair.every(Number.isSafeInteger) && pair[1]>pair[0]);
@@ -37,13 +33,13 @@ function validBusy(busy) {
 export function createHandoffLab() {
   // Shared stores model the calendar provider and a private journal across
   // coordinator restarts. Nothing survives process exit.
-  const journal = new Map();
+  let journal = new Map();
   const provider = new Set();
   const bound = new WeakSet();
   let now = Date.UTC(2027,0,8,15);
   let generation = 0;
   let attempts = 0;
-  let busy = null;
+  let busy = null, calendarUntil = 0;
   let response = null;
   let desk = false;
   let support = false;
@@ -55,29 +51,28 @@ export function createHandoffLab() {
     const sessions = new WeakMap();
 
     function open(call,owner) {
-      if (!current() || typeof call?.view!=='function' || bound.has(call) ||
-          (owner!==undefined && (!owner || typeof owner!=='object' || bound.has(owner)))) return null;
+      if (arguments.length>2 || !current() || !call || bound.has(call)) return null;
+      // Anonymous help cannot acquire customer or calendar permissions.
+      const read = owner === undefined ? null : takeConnection(call,owner);
+      if (!read && (owner !== undefined || typeof call.view !== 'function')) return null;
       bound.add(call);
-      if (owner) bound.add(owner);
       const session = token();
-      sessions.set(session,{call,owner,expires:now+5*minute,stopped:false});
+      sessions.set(session,{call:read ? null : call,read,expires:now+5*minute,stopped:false});
       return session;
     }
 
     function planning(session) {
       const s = sessions.get(session);
-      if (!current() || !s || s.stopped || now>=s.expires || s.transfer ||
-          !eligible(s.owner,'consultationReady')) return null;
-      const v = s.call.view();
-      if (v.ended!==false || v.permission!==true || v.planning!==true || v.state!=='reviewed') return null;
+      if (!current() || !s || s.stopped || now>=s.expires || s.transfer) return null;
+      const v = s.read?.();
+      if (v?.scope!=='consultation') return null;
       const slot = consultationInstant(v.consultation);
-      if (!openings.includes(slot) || slot<=now ||
-          !eligible(s.owner,'consultationMatches',v.consultation)) return null;
+      if (!openings.includes(slot) || slot<=now) return null;
       return {slot,turns:v.turns};
     }
 
     function checkSlot(slot) {
-      if (busy===null) return 'unverified';
+      if (busy===null || now>=calendarUntil) return 'unverified';
       const start = slot - 5*minute;
       const end = slot + 20*minute;
       if (busy.some(([a,b])=>overlaps(start,end,a,b))) return 'conflict';
@@ -118,10 +113,9 @@ export function createHandoffLab() {
       // on an ambiguous response, even if the coordinator restarts.
       const available = checkSlot(plan.slot);
       if (available!=='available') return available;
-      const row = {slot:plan.slot,tries:++a.tries,state:'reconcile'};
+      const row = {id:++attempts,slot:plan.slot,tries:++a.tries,state:'reconcile'};
       journal.set(ticket,row);
-      attempts++;
-      if (response==='ok' || response==='lost_reply') provider.add(ticket);
+      if (response==='ok' || response==='lost_reply') provider.add(row.id);
       if (response==='ok') row.state='mock_held';
       if (response==='rejected') row.state='released';
       return row.state;
@@ -130,9 +124,9 @@ export function createHandoffLab() {
     function reconcile(ticket) {
       const row = journal.get(ticket);
       if (!current() || !row) return 'ignored';
-      if (row.state==='reconcile' && busy!==null) {
+      if (row.state==='reconcile' && busy!==null && now<calendarUntil && response==='ok') {
         // Fixture lookups are definitive. No inferred absence from a timeout.
-        row.state = provider.has(ticket) ? 'mock_held' : 'released';
+        row.state = provider.has(row.id) ? 'mock_held' : 'released';
       }
       return row.state;
     }
@@ -140,11 +134,12 @@ export function createHandoffLab() {
     function transfer(session,reason,consent) {
       const s = sessions.get(session);
       if (!current() || !s || s.stopped || now>=s.expires || s.transfer ||
-          s.call.view().state!=='human_option' || arguments.length!==3 ||
+          arguments.length!==3 ||
           !['urgent','person','customer','declined_ai','complaint','uncertain'].includes(reason))
         return {status:'blocked'};
+      if (reason==='customer' ? s.read?.()?.scope!=='handoff' : s.call?.view().state!=='human_option')
+        return {status:'blocked'};
       if (consent!==true) return {status:'offer_only'};
-      if (reason==='customer' && !eligible(s.owner,'handoffReady')) return {status:'blocked'};
       // Reason is a fixture operator decision. The only targets are these
       // two fictional queues. Neither receives a summary or contact details.
       const urgent = reason==='urgent';
@@ -165,7 +160,7 @@ export function createHandoffLab() {
       const urgent = t.reason==='urgent';
       s.stopped=true;
       if (['stop','disconnect','interrupt','disabled'].includes(event) ||
-          (t.reason==='customer' && !eligible(s.owner,'handoffReady'))) return 'ended';
+          (t.reason==='customer' && s.read?.()?.scope!=='handoff')) return 'ended';
       if (event==='accepted' && now<t.expires && now<s.expires && t.revision===interruption[t.route] &&
           staffed(now) && (urgent ? support : desk)) return 'mock_answered';
       return urgent ? 'urgent_fallback' : 'fallback';
@@ -173,6 +168,18 @@ export function createHandoffLab() {
 
     return Object.freeze({
       open,availability,approve,claim,reconcile,transfer,signal,
+      poll(session,ticket) {
+        const s=sessions.get(session);
+        const t=s?.transfer;
+        if (!current() || !t || ticket!==t.ticket || s.stopped) return 'ignored';
+        if (t.reason==='customer' && s.read?.()?.scope!=='handoff') {
+          s.stopped=true;
+          return 'ended';
+        }
+        if (now>=t.expires || now>=s.expires || t.revision!==interruption[t.route] || !staffed(now))
+          return signal(session,ticket,'timeout');
+        return 'mock_pending';
+      },
       stop(session) {
         const s=sessions.get(session);
         if (current() && s) s.stopped=true;
@@ -192,8 +199,25 @@ export function createHandoffLab() {
       calendar(intervals,outcome) {
         if (!current()) return;
         const valid=validBusy(intervals) && ['ok','rejected','lost_reply','lost_request'].includes(outcome);
+        calendarUntil=valid ? now+30_000 : 0;
         busy=valid ? intervals.map(([a,b])=>[a,b]) : null;
         response=valid ? outcome : null;
+      },
+      // Model loss of every coordinator object. The external fixture's
+      // accepted IDs and a serialized copy of minimal journal rows survive.
+      crash() {
+        if (!current()) return null;
+        const rows=JSON.parse(JSON.stringify([...journal.values()]));
+        journal=new Map(rows.map(row=>[token(),row]));
+        busy=null;
+        desk=support=false;
+        return coordinator();
+      },
+      recover() {
+        if (!current()) return null;
+        const counts={reconcile:0,released:0,mock_held:0};
+        for (const key of journal.keys()) counts[reconcile(key)]++;
+        return counts;
       },
       restart() {
         if (!current()) return null;
