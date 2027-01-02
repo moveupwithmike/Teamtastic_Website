@@ -1,0 +1,198 @@
+-- Offline design only. No changes to existing objects or grants.
+-- Review inside a single isolated transaction. Never use as an upgrade script.
+-- The input guard intentionally remains mandatory even where it blocks all reports.
+do $owner$
+begin
+  if session_user <> 'postgres' or current_user <> 'postgres' then
+    raise exception 'owner_required';
+  end if;
+end
+$owner$;
+
+create schema eddy_reporting authorization postgres;
+revoke all on schema eddy_reporting from public, anon, authenticated, service_role;
+create table eddy_reporting.snapshot (
+  singleton boolean primary key default true check (singleton),
+  approved_at timestamptz,
+  approved_until timestamptz,
+  trusted_since timestamptz,
+  observed_at timestamptz,
+  report jsonb,
+  check ((approved_at is null) = (approved_until is null)),
+  check (isfinite(approved_at) and isfinite(approved_until) and approved_at < approved_until),
+  check ((trusted_since is null) = (observed_at is null)),
+  check (trusted_since is null or (approved_at is not null and approved_at <= trusted_since
+    and trusted_since <= observed_at and observed_at < approved_until)),
+  check (report is null or (observed_at is not null and jsonb_typeof(report) = 'object'))
+);
+alter table eddy_reporting.snapshot enable row level security;
+revoke all on eddy_reporting.snapshot from public, anon, authenticated, service_role;
+insert into eddy_reporting.snapshot (singleton) values (true);
+
+-- Rebuild the fixed contract. Extra fields, unexpected types, unknown names,
+-- duplicates, untrusted timestamps and contradictory totals all invalidate the row.
+create function eddy_reporting.project(raw jsonb, stamp timestamptz, floor_time timestamptz)
+returns jsonb language plpgsql stable security invoker
+set search_path='' set timezone='UTC' as $project$
+declare
+  names text[] := array[
+    'holiday-sla-escalation','production-incident-monitor','holiday-sla-maintenance',
+    'conversion-health-monitor','prepare-daily-growth-brief','prepare-growth-experiment-queue',
+    'prepare-daily-growth-agenda','gmail-reply-ingestion','teamtastic-daily-report',
+    'client-action-retention','warm-relationship-reactivation','final-production-certification-monitor',
+    'launch-readiness-watchlist','process-event-lifecycle-jobs','retry-pending-lead-notifications',
+    'sync-marketing-performance'
+  ];
+  item jsonb;
+  job text;
+  state text;
+  startup int;
+  execution_count int;
+  unknown_count int;
+  failed int;
+  failures int := 0;
+  failed_at timestamptz;
+  succeeded_at timestamptz;
+  blocked boolean := false;
+  projected jsonb := '[]'::jsonb;
+  result jsonb;
+begin
+  if raw is null or floor_time is null or stamp is null or not isfinite(stamp)
+    or not isfinite(floor_time) or floor_time > stamp
+    or pg_column_size(raw) > 32768
+    or raw->'complete24h' is distinct from 'true'::jsonb
+    or jsonb_array_length(raw->'rows') is distinct from cardinality(names) then
+    return null;
+  end if;
+  for item in select value from jsonb_array_elements(raw->'rows') loop
+    job := item->>'name';
+    state := item->>'state';
+    if job is null or not (job = any(names)) or state is null or state not in
+       ('current','recovered','missing','disabled','changed','uncertain',
+        'stale','awaiting','duplicate','late','unverified') then return null; end if;
+    names := array_remove(names,job);
+    startup := (item->>'startup')::int;
+    execution_count := (item->>'execution')::int;
+    unknown_count := (item->>'unknown')::int;
+    if startup is null or execution_count is null or unknown_count is null
+      or least(startup,execution_count,unknown_count)<0
+      or greatest(startup,execution_count,unknown_count)>150000 then return null; end if;
+    failed := startup+execution_count+unknown_count;
+    failures := failures+failed;
+    failed_at := (item->>'failedAt')::timestamptz;
+    succeeded_at := (item->>'succeededAt')::timestamptz;
+    if failures>150000 or (failed>0)<>(failed_at is not null)
+       or failed_at < greatest(floor_time, stamp-interval '24 hours') or failed_at > stamp
+       or succeeded_at < floor_time or succeeded_at > stamp
+       or (state='current' and (failed>0 or succeeded_at is null))
+       or (state='recovered' and (failed=0 or succeeded_at is null or succeeded_at<=failed_at))
+       or (state='awaiting' and failed=0) then return null; end if;
+    blocked := blocked or state not in ('current','recovered');
+    projected := projected || jsonb_build_array(jsonb_build_object(
+      'name',job,'state',state,'startup',startup,'execution',execution_count,
+      'unknown',unknown_count,'failedAt',failed_at,'succeededAt',succeeded_at));
+  end loop;
+  result := jsonb_build_object('version',1,'asOf',stamp,'blocked',blocked,
+    'complete24h',true,'failed24h',failures,'rows',projected);
+  if cardinality(names)<>0 or result is distinct from raw then return null; end if;
+  return result;
+exception when others then return null;
+end
+$project$;
+revoke all on function eddy_reporting.project(jsonb,timestamptz,timestamptz)
+  from public, anon, authenticated, service_role;
+
+-- Heartbeat and publication share a locked singleton. No caller-provided
+-- report, time, identity, approval or privilege flags. Missing prerequisites
+-- quarantine the previous row. No scheduler creation or business actions.
+create function eddy_reporting.refresh()
+returns text language plpgsql volatile security invoker
+set search_path='' set timezone='UTC' as $refresh$
+declare
+  prior eddy_reporting.snapshot%rowtype;
+  stamp timestamptz := transaction_timestamp();
+  clean jsonb;
+  started timestamptz;
+begin
+  if session_user <> 'postgres' or current_user <> 'postgres' then
+    raise exception 'owner_required';
+  end if;
+  select * into strict prior from eddy_reporting.snapshot where singleton for update;
+  begin
+    if prior.approved_at is null or stamp < prior.approved_at or stamp >= prior.approved_until
+       or stamp <= prior.observed_at
+       or automation.eddy_evidence_trusted() is not true
+       or exists (
+         select from unnest(array['anon','authenticated','service_role']) as r
+         where has_schema_privilege(r,'cron','USAGE') or has_schema_privilege(r,'net','USAGE')
+            or has_schema_privilege(r,'eddy_reporting','CREATE')
+            or has_schema_privilege(r,'eddy_reporting','USAGE') <> (r='service_role')
+            or has_function_privilege(r,'public.get_eddy_scheduler_monitor()','EXECUTE')
+            or has_function_privilege(r,'eddy_reporting.project(jsonb,timestamptz,timestamptz)','EXECUTE')
+            or has_any_column_privilege(r,'eddy_reporting.fresh','INSERT,UPDATE')
+            or has_table_privilege(r,'eddy_reporting.fresh','DELETE,TRIGGER')
+            or has_any_column_privilege(r,'eddy_reporting.snapshot','SELECT,INSERT,UPDATE')
+            or has_table_privilege(r,'eddy_reporting.snapshot','DELETE,TRUNCATE,TRIGGER')
+            or has_any_column_privilege(r,'automation.eddy_scheduler_completion','SELECT,INSERT,UPDATE')
+            or has_table_privilege(r,'automation.eddy_scheduler_completion','DELETE,TRUNCATE,TRIGGER')
+            or has_function_privilege(r,'automation.eddy_verified_scheduler_receipts()','EXECUTE')
+            or has_function_privilege(r,'automation.eddy_evidence_trusted()','EXECUTE')
+            or has_function_privilege(r,'eddy_reporting.refresh()','EXECUTE')
+            or has_any_column_privilege(r,'eddy_reporting.fresh','SELECT') <> (r='service_role')
+            or has_table_privilege(r,'eddy_reporting.fresh','SELECT') <> (r='service_role')
+            or has_function_privilege(r,'public.get_eddy_protected_scheduler_monitor()','EXECUTE')
+               <> (r='service_role')
+       ) then raise exception 'review_required'; end if;
+    if prior.observed_at is null or stamp-prior.observed_at > interval '60 seconds' then
+      started := stamp;
+    else
+      started := prior.trusted_since;
+    end if;
+    -- The oldest matured slot can precede the 24-hour window by the job's
+    -- grace interval. Wait out the full maximum before allowing any result.
+    if stamp-started >= interval '24 hours 10 minutes' then
+      clean := eddy_reporting.project(public.get_eddy_scheduler_monitor(),stamp,started);
+      if clean is null then raise exception 'invalid_report'; end if;
+    end if;
+    if clock_timestamp() < stamp or clock_timestamp() >= least(
+         stamp+interval '60 seconds',prior.approved_until) then
+      raise exception 'expired_observation';
+    end if;
+    update eddy_reporting.snapshot
+      set trusted_since=started,observed_at=stamp,report=clean where singleton;
+    return case when clean is null then 'warming' else 'published' end;
+  exception when others then
+    update eddy_reporting.snapshot set trusted_since=null,observed_at=null,report=null where singleton;
+    return 'blocked';
+  end;
+end
+$refresh$;
+revoke all on function eddy_reporting.refresh() from public, anon, authenticated, service_role;
+
+-- The non-exposed owner view is intentional. The application can read the
+-- filtered projection but has no underlying table privileges. Use wall time
+-- so an open transaction cannot freeze expiry. No raw evidence is referenced.
+create view eddy_reporting.fresh with (security_barrier=true) as
+select report from eddy_reporting.snapshot
+where current_user='service_role' and singleton and report is not null
+  and approved_at <= trusted_since and clock_timestamp() < approved_until
+  and observed_at-trusted_since >= interval '24 hours 10 minutes'
+  and observed_at <= clock_timestamp() and clock_timestamp() < observed_at+interval '60 seconds'
+  and not exists (
+    select from unnest(array['anon','authenticated','service_role']) as r
+    where has_schema_privilege(r,'cron','USAGE') or has_schema_privilege(r,'net','USAGE')
+       or has_any_column_privilege(r,'eddy_reporting.snapshot','SELECT,INSERT,UPDATE')
+       or has_table_privilege(r,'eddy_reporting.snapshot','DELETE,TRUNCATE,TRIGGER')
+       or has_function_privilege(r,'eddy_reporting.refresh()','EXECUTE')
+  );
+revoke all on eddy_reporting.fresh from public, anon, authenticated, service_role;
+grant usage on schema eddy_reporting to service_role;
+grant select on eddy_reporting.fresh to service_role;
+
+create function public.get_eddy_protected_scheduler_monitor()
+returns jsonb language sql stable security invoker set search_path='' as $reader$
+  select report from eddy_reporting.fresh where current_user='service_role'
+$reader$;
+revoke all on function public.get_eddy_protected_scheduler_monitor()
+  from public, anon, authenticated, service_role;
+grant execute on function public.get_eddy_protected_scheduler_monitor() to service_role;

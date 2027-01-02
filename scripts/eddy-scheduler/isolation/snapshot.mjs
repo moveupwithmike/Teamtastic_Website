@@ -34,7 +34,7 @@ function validate(raw,jobs,now,since){
     return ms;
   };
   if(!keys(raw,["version","asOf","rows","blocked","complete24h","failed24h"]) ||
-     raw.version!==1 || time(raw.asOf)!==now || typeof raw.complete24h!=="boolean" ||
+     raw.version!==1 || time(raw.asOf)!==now || raw.complete24h!==true ||
      !Array.isArray(raw.rows) || raw.rows.length!==16) throw Error("Invalid snapshot");
   const missing=new Set(jobs);
   let total=0,blocked=!raw.complete24h;
@@ -77,7 +77,7 @@ export function createSnapshotLab(jobs,clock){
     if(!permitsIsolation(policy)) return quarantine();
     if(last===null || now-last>minute){quarantine();since=now;}
     last=now;
-    return now-since>=day;
+    return now-since>=day+10*minute;
   }
   function publish(policy,raw){
     if(!observe(policy)) return false;
@@ -94,7 +94,7 @@ export function createSnapshotLab(jobs,clock){
       highWater=now;
       if(saved && now-saved.at>=minute) saved=null;
     }
-    if(method!=="get_eddy_scheduler_monitor" || !keys(args,[]) || !keys(options,["get"]) ||
+    if(method!=="get_eddy_protected_scheduler_monitor" || !keys(args,[]) || !keys(options,["get"]) ||
        options.get!==true || !saved)
       return {data:null,error:{code:"evidence_unavailable"}};
     return {data:structuredClone(saved.data),error:null};
