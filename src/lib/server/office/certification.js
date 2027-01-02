@@ -1,5 +1,6 @@
 "use server";
 
+import { evaluateBatch, paths, syntheticBatch } from "./certification-evidence";
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -14,10 +15,10 @@ export async function startB2bCertification() {
   const db = getSupabaseAdmin();
   const {data:run,error:runError}=await db.from("b2b_certification_runs").insert({started_by:user.email}).select("id").single();
   if(runError||!run) redirect("/office/certification?error=start_failed");
-  const year=new Date().getUTCFullYear();
+  const future=new Date(Date.now()+8*86400000);
+  const year=future.getUTCFullYear()+Number(future.getUTCMonth()===11 && future.getUTCDate()>10);
   const eventDate=`${year}-12-10`;
-  const sources=["holiday_party_money_page","year_end_celebration_page","large_holiday_event_page"];
-  const rows=sources.map((source,index)=>{const submissionId=randomUUID();return {submission_id:submissionId,name:`Certification Buyer ${index+1}`,email:`cert+${run.id.slice(0,8)}-${index+1}@example.com`,email_normalized:`cert+${run.id.slice(0,8)}-${index+1}@example.com`,company:`Teamtastic Certification ${run.id.slice(0,8)}`,phone:"+1 555 010 0000",team_size:index===2?"150-300":"25-74",vibe:"high-energy",occasion:"Synthetic holiday certification",lead_source:source,status:"new",landing_page:index===0?"/virtual-holiday-party":index===1?"/virtual-year-end-team-celebration":"/virtual-holiday-party-for-large-groups",preferred_event_date:eventDate,alternate_event_date:`${year}-12-11`,event_timezone:"America/New_York",preferred_time:"2:00 PM",budget_range:index===2?"$5,000+":"$2,000-$5,000",package_interest:"Hosted 60-minute experience",decision_timeline:"this-week",context:{synthetic_test:true,certification_run_id:run.id,external_send:false,preferredEventDate:eventDate}};});
+  const rows=paths.map((source,index)=>{const submissionId=randomUUID();return {submission_id:submissionId,name:`Certification Buyer ${index+1}`,email:`cert+${run.id.slice(0,8)}-${index+1}@example.com`,email_normalized:`cert+${run.id.slice(0,8)}-${index+1}@example.com`,company:`Teamtastic Certification ${run.id.slice(0,8)}`,phone:"+1 555 010 0000",team_size:index===2?"150-300":"25-74",vibe:"high-energy",occasion:"Synthetic holiday certification",lead_source:source,status:"new",landing_page:index===0?"/virtual-holiday-party":index===1?"/virtual-year-end-team-celebration":"/virtual-holiday-party-for-large-groups",preferred_event_date:eventDate,alternate_event_date:`${year}-12-11`,event_timezone:"America/New_York",preferred_time:"2:00 PM",budget_range:index===2?"$5,000+":"$2,000-$5,000",package_interest:"Hosted 60-minute experience",decision_timeline:"this-week",context:{synthetic_test:true,certification_run_id:run.id,external_send:false,preferredEventDate:eventDate}};});
   const {data:leads,error}=await db.from("leads").insert(rows).select("id");
   if(error||leads?.length!==3){await db.from("b2b_certification_runs").update({status:"failed",failed_count:1,checkpoints:[{key:"lead_creation",passed:false,detail:error?.message||"Expected three leads"}],completed_at:new Date().toISOString()}).eq("id",run.id);redirect(`/office/certification?run=${run.id}&error=lead_creation_failed`);}
   await db.from("b2b_certification_runs").update({lead_ids:leads.map(x=>x.id)}).eq("id",run.id);
@@ -28,39 +29,67 @@ export async function startB2bCertification() {
 
 export async function verifyB2bCertification(formData) {
   const user=await requireOfficeUser(),runId=clean(formData.get("run_id"),50),db=getSupabaseAdmin();
-  const {data:run}=await db.from("b2b_certification_runs").select("*").eq("id",runId).single();
-  if(!run) redirect("/office/certification?error=run_missing");
-  const {data:leads=[]}=await db.from("leads").select("*").in("id",run.lead_ids||[]);
-  if(leads.length!==3||leads.some(x=>!x.prospect_id)) redirect(`/office/certification?run=${runId}&error=crm_sync_pending`);
-  let stripeEventId=run.stripe_event_id;
-  if(!stripeEventId){const lead=leads[0],token=runId.replaceAll("-","");const {data:payment,error}=await db.from("stripe_events").insert({stripe_event_id:`evt_cert_${token}`,stripe_session_id:`cs_test_cert_${token}`,lead_id:lead.id,submission_id:lead.submission_id,customer_email:lead.email,amount_total:20000,currency:"usd",payment_status:"paid",checkout_mode:"payment",product_key:"hosted_event_deposit",paid_at:new Date().toISOString(),matched:true,alert_status:"sent"}).select("id").single();if(error||!payment)redirect(`/office/certification?run=${runId}&error=deposit_failed`);stripeEventId=payment.id;await db.from("b2b_certification_runs").update({stripe_event_id:stripeEventId}).eq("id",runId);const {error:conversionError}=await db.rpc("process_synthetic_paid_conversion",{p_stripe_event_id:stripeEventId});if(conversionError)redirect(`/office/certification?run=${runId}&error=conversion_failed`);}
-  const prospectIds=leads.map(x=>x.prospect_id),leadIds=leads.map(x=>x.id);
-  const [notifications,tasks,deals,payments,conversions,messages]=await Promise.all([
-    db.from("notification_deliveries").select("id,status").in("lead_id",leadIds),
-    db.from("tasks").select("id,source,fingerprint,title").in("prospect_id",prospectIds),
-    db.from("deals").select("id,prospect_id,next_action,next_action_due_at,stage,outcome,client_id,event_id").in("prospect_id",prospectIds),
-    db.from("deal_payments").select("id").eq("stripe_event_id",stripeEventId),
-    db.from("client_conversions").select("id,status,client_id,event_id").eq("stripe_event_id",stripeEventId),
+  const stop=code=>redirect(`/office/certification?error=${code}`);
+  const {data:run,error:runError}=await db.from("b2b_certification_runs").select("*").eq("id",runId).single();
+  if(runError || !run || run.id!==runId || run.status!=="running") stop("run_missing");
+  const {data:leads,error:leadError}=await db.from("leads").select("*").in("id",run.lead_ids||[]);
+  if(leadError || !syntheticBatch(run,leads)) stop("crm_sync_pending");
+  const first=leads.find(l=>l.id===run.lead_ids[0]);
+  const token=runId.replaceAll("-","");
+  const prospectIds=leads.map(x=>x.prospect_id);
+  const intake=()=>Promise.all([
+    db.from("notification_deliveries").select("lead_id,notification_type,status,provider_message_id").in("lead_id",run.lead_ids),
+    db.from("tasks").select("prospect_id,source,fingerprint,due_at").in("prospect_id",prospectIds),
+    db.from("deals").select("id,prospect_id,next_action,next_action_due_at,stage,client_id,event_id").in("prospect_id",prospectIds),
     db.from("messages").select("id").in("prospect_id",prospectIds).not("provider_message_id","is",null)
   ]);
-  const taskRows=tasks.data||[],dealRows=deals.data||[],conversion=conversions.data?.[0];
-  const checkpoints=[
-    {key:"three_capture_pages",label:"All three holiday capture paths",passed:leads.length===3,detail:`${leads.length}/3 synthetic leads persisted`},
-    {key:"qualification_fields",label:"Qualification fields",passed:leads.every(x=>x.preferred_event_date&&x.event_timezone&&x.preferred_time&&x.budget_range&&x.decision_timeline),detail:"Date, time zone, time, budget, and decision timing retained"},
-    {key:"crm_sync",label:"CRM prospect synchronization",passed:leads.every(x=>x.prospect_id),detail:`${prospectIds.length}/3 prospects linked`},
-    {key:"deal_creation",label:"Deal creation and next actions",passed:dealRows.length===3&&dealRows.every(x=>x.next_action&&x.next_action_due_at),detail:`${dealRows.length}/3 deals with next actions`},
-    {key:"notifications",label:"Notification workflow without external sends",passed:(notifications.data||[]).length===6&&(notifications.data||[]).every(x=>x.status==="test_suppressed"),detail:`${(notifications.data||[]).length}/6 notification records safely suppressed`},
-    {key:"response_tasks",label:"15-minute response tasks",passed:taskRows.filter(x=>x.fingerprint?.startsWith("holiday:speed-to-lead:")).length===3,detail:"One speed-to-lead task per capture path"},
-    {key:"followups",label:"Day 1, 3, and 7 follow-ups",passed:taskRows.filter(x=>x.fingerprint?.startsWith("holiday:followup:")).length===9,detail:`${taskRows.filter(x=>x.fingerprint?.startsWith("holiday:followup:")).length}/9 follow-ups created`},
-    {key:"december_risk",label:"December capacity warnings",passed:taskRows.filter(x=>x.fingerprint?.startsWith("holiday:december-risk:")).length===3,detail:"All December requests flagged"},
-    {key:"deposit_attribution",label:"Deposit attribution and deal progression",passed:(payments.data||[]).length===1&&dealRows.some(x=>["deposit_paid","event_scheduled"].includes(x.stage)),detail:"Synthetic $200 deposit linked idempotently"},
-    {key:"portal_handoff",label:"Client portal handoff",passed:Boolean(conversion?.client_id&&conversion?.event_id),detail:conversion?`Conversion status: ${conversion.status}`:"No client conversion found"},
-    {key:"duplicate_safety",label:"Duplicate protection",passed:new Set(leads.map(x=>x.submission_id)).size===3&&(payments.data||[]).length===1,detail:"Unique submissions and one payment attribution"},
-    {key:"zero_external_messages",label:"Zero external messages",passed:(messages.data||[]).length===0,detail:`${(messages.data||[]).length} provider messages created`},
-  ];
+  let stripeEventId=run.stripe_event_id;
+  if(!stripeEventId){
+    // The sales-only SLA view excludes synthetic intake. Never manufacture
+    // tasks or make a deposit fixture to get past a missing intake check.
+    const preliminary=await intake();
+    if(preliminary.some(r=>r.error || !Array.isArray(r.data))) stop("evidence_unavailable");
+    const [notifications,tasks,deals,messages]=preliminary.map(r=>r.data);
+    const checks=evaluateBatch(run,leads,{notifications,tasks,deals,messages,payments:[],conversions:[]});
+    const paymentChecks=new Set(["deposit_attribution","portal_handoff","duplicate_safety"]);
+    if(checks.some(c=>!paymentChecks.has(c.key) && !c.passed)) stop("intake_unverified");
+    const {data:payment,error}=await db.from("stripe_events").insert({
+      stripe_event_id:`evt_cert_${token}`,stripe_session_id:`cs_test_cert_${token}`,
+      lead_id:first.id,submission_id:first.submission_id,customer_email:first.email,
+      amount_total:20000,currency:"usd",payment_status:"paid",checkout_mode:"payment",
+      product_key:"hosted_event_deposit",paid_at:new Date().toISOString(),matched:true,alert_status:"sent"
+    }).select("id").single();
+    if(error || !payment?.id) stop("deposit_failed");
+    stripeEventId=payment.id;
+    const linked=await db.from("b2b_certification_runs").update({stripe_event_id:stripeEventId})
+      .eq("id",runId).eq("status","running").is("stripe_event_id",null).select("id").single();
+    if(linked.error || linked.data?.id!==runId) stop("deposit_failed");
+    const conversion=await db.rpc("process_synthetic_paid_conversion",{p_stripe_event_id:stripeEventId});
+    if(conversion.error || conversion.data?.synthetic_test!==true || conversion.data?.external_send!==false)
+      stop("conversion_failed");
+  }
+  const [intakeResults,financialResults]=await Promise.all([intake(),Promise.all([
+    db.from("deal_payments").select("deal_id,payment_kind,amount,currency").eq("stripe_event_id",stripeEventId),
+    db.from("client_conversions").select("lead_id,prospect_id,deal_id,status,client_id,event_id").eq("stripe_event_id",stripeEventId),
+    db.from("stripe_events").select("id").eq("id",stripeEventId).eq("lead_id",first.id)
+      .eq("stripe_event_id",`evt_cert_${token}`).eq("stripe_session_id",`cs_test_cert_${token}`)
+      .eq("submission_id",first.submission_id).eq("amount_total",20000).eq("currency","usd").eq("payment_status","paid")
+  ])]);
+  if([...intakeResults,...financialResults].some(result=>result.error || !Array.isArray(result.data)))
+    stop("evidence_unavailable");
+  const [{data:notifications},{data:tasks},{data:deals},{data:messages}]=intakeResults;
+  const [{data:payments},{data:conversions},{data:events}]=financialResults;
+  if(events.length!==1 || events[0].id!==stripeEventId) stop("deposit_failed");
+  const checkpoints=evaluateBatch(run,leads,{notifications,tasks,deals,payments,conversions,messages});
   const failed=checkpoints.filter(x=>!x.passed).length,passed=checkpoints.length-failed;
-  await db.from("b2b_certification_runs").update({status:failed?"failed":"passed",checkpoints,passed_count:passed,failed_count:failed,external_messages_sent:0,completed_at:new Date().toISOString()}).eq("id",runId);
-  await audit("verify_b2b_certification",user,{run_id:runId,passed,failed,external_send:false});
+  // The historical table only accepts zero in external_messages_sent. On an
+  // unexpected send, preserve the failed checkpoint and never assert zero.
+  const saved=await db.from("b2b_certification_runs").update({
+    status:failed?"failed":"passed",checkpoints,passed_count:passed,failed_count:failed,
+    completed_at:new Date().toISOString()
+  }).eq("id",runId).eq("status","running").eq("stripe_event_id",stripeEventId).select("id").single();
+  if(saved.error || saved.data?.id!==runId) stop("result_unconfirmed");
+  await audit("verify_b2b_certification",user,{run_id:runId,passed,failed,provider_messages:messages.length,external_send:false});
   revalidatePath("/office/certification");revalidatePath("/office/launch");
   redirect(`/office/certification?run=${runId}&${failed?"error=checks_failed":"success=passed"}`);
 }
