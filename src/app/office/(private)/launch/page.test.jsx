@@ -44,6 +44,7 @@ it("blocks all three surfaces despite a green snapshot and a signable legacy sta
   const launch=renderToStaticMarkup(await LaunchPage());
   expect(launch).toContain("Not ready to launch");
   expect(launch).toContain("Scheduler evidence");
+  expect(launch).toContain("Protected scheduler report unavailable");
   expect(launch).toContain("Stripe verification evidence");
   const activation=renderToStaticMarkup(await ActivationPage({searchParams:Promise.resolve({})}));
   expect(activation).toContain("Activation on hold");
@@ -53,9 +54,9 @@ it("blocks all three surfaces despite a green snapshot and a signable legacy sta
   expect(final).not.toContain("Sign off launch readiness");
   expect(final).toContain("984");
   expect(db.rpc).toHaveBeenCalledTimes(4);
-  expect(db.rpc).toHaveBeenCalledWith("get_eddy_scheduler_monitor",{},{get:true});
+  expect(db.rpc).toHaveBeenCalledWith("get_eddy_protected_scheduler_monitor",{},{get:true});
   expect(db.rpc).toHaveBeenCalledWith("get_eddy_release_guard",{},{get:true});
-  expect(db.rpc.mock.calls.every(([name])=>["get_eddy_release_guard","get_eddy_scheduler_monitor"].includes(name))).toBe(true);
+  expect(db.rpc.mock.calls.every(([name])=>["get_eddy_release_guard","get_eddy_protected_scheduler_monitor"].includes(name))).toBe(true);
 });
 
 it("withholds activation on read failures and counts only the selected run",async()=>{

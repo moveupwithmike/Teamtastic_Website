@@ -45,7 +45,7 @@ test("only the bounded read endpoint returns an independent summary",async()=>{
   r.warm();
   assert.equal(r.owner.publish(r.policy,healthy),true);
   assert.deepEqual(Object.keys(r.office),["rpc"]);
-  for(const request of [["cron.job",{}, {get:true}],["get_eddy_scheduler_monitor",{role:"postgres"},{get:true}],["get_eddy_scheduler_monitor",{},{}]]){
+  for(const request of [["get_eddy_scheduler_monitor",{},{get:true}],["cron.job",{}, {get:true}],["get_eddy_protected_scheduler_monitor",{role:"postgres"},{get:true}],["get_eddy_protected_scheduler_monitor",{},{}]]){
     assert.equal((await r.office.rpc(...request)).data,null);
   }
   const {data}=await r.read();

@@ -22,5 +22,5 @@ it("reads only the owner summary, then blocks on loss of trust without trying cr
   r.policy.roles.service_role.cronUsage=true;
   expect(r.owner.observe(r.policy)).toBe(false);
   expect((await loadSchedulerMonitor(client)).status).toBe("blocker");
-  expect(client.rpc.mock.calls).toEqual(Array(3).fill(["get_eddy_scheduler_monitor",{},{get:true}]));
+  expect(client.rpc.mock.calls).toEqual(Array(3).fill(["get_eddy_protected_scheduler_monitor",{},{get:true}]));
 });

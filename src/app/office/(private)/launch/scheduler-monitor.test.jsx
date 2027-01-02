@@ -28,12 +28,10 @@ describe("scheduler evidence",()=>{
     expect(sql).not.toMatch(/\b(insert|update|delete|truncate|command|schedule\s*\(|unschedule)\b/i);
     expect(names).toHaveLength(16);
     const data=fixture();
-    Object.assign(data.rows[0],{command:"hidden",return_message:"sensitive"});
     const db={rpc:vi.fn().mockResolvedValue({data})};
     const monitor=await loadSchedulerMonitor(db);
-    expect(db.rpc).toHaveBeenCalledExactlyOnceWith("get_eddy_scheduler_monitor",{},{get:true});
+    expect(db.rpc).toHaveBeenCalledExactlyOnceWith("get_eddy_protected_scheduler_monitor",{},{get:true});
     expect(monitor.status).toBe("pass");
-    expect(JSON.stringify(monitor)).not.toMatch(/hidden|sensitive/);
     const html=renderToStaticMarkup(<SchedulerMonitor monitor={monitor}/>);
     expect(html).toContain("Check delivery records");
     expect(html).not.toMatch(/<button|<form/);
@@ -60,12 +58,45 @@ describe("scheduler evidence",()=>{
     expect(source).not.toMatch(/\b(insert|update|delete|truncate|unschedule|execute\s+format)\b/i);
     const data=fixture();
     data.blocked=true;
-    Object.assign(data.rows[8],{state:"unverified",operation:"private operation",run_id:1782001});
+    data.rows[8].state="unverified";
     const html=renderToStaticMarkup(<SchedulerMonitor monitor={await read(data)}/>);
     expect(html).toContain("Worker completion unverified");
     expect(html).not.toMatch(/private operation|1782001|<button|<form/);
     data.blocked=false;
     expect((await read(data)).status).toBe("blocker");
+  });
+  it("blocks unexpected fields, partial reports and invalid UTC dates without rendering raw data",async()=>{
+    for(const corrupt of [
+      d=>{d.command="hidden";},
+      d=>Object.assign(d.rows[8],{operation:"private operation",run_id:1782001,return_message:"sensitive"}),
+      d=>{d.rows[2].succeededAt="2026-02-30T10:00:00Z";},
+      d=>{d.rows[3].succeededAt="2026-02-01T10:00:00+01:00";},
+      d=>{d.complete24h=false;d.blocked=true;},
+    ]){
+      const data=fixture();
+      corrupt(data);
+      const monitor=await read(data);
+      expect(monitor).toMatchObject({status:"blocker",rows:[],asOf:null});
+      expect(renderToStaticMarkup(<SchedulerMonitor monitor={monitor}/>)).not.toMatch(/hidden|sensitive|private operation|1782001/);
+    }
+  });
+  it("expires at exactly one minute, rejects future reports and never falls back to the old reader",async()=>{
+    const data=fixture(), at=Date.parse(data.asOf);
+    const now=vi.spyOn(Date,"now");
+    try {
+      now.mockReturnValue(at+59999);
+      expect((await read(data)).status).toBe("pass");
+      for(const ms of [at+60000,at-1]){
+        now.mockReturnValue(ms);
+        expect((await read(data)).status).toBe("blocker");
+      }
+      now.mockReturnValue(at);
+      for(const response of [{data:null},{data,error:{message:"private"}}]){
+        const rpc=vi.fn().mockResolvedValue(response);
+        expect(await loadSchedulerMonitor({rpc})).toMatchObject({status:"blocker",rows:[]});
+        expect(rpc).toHaveBeenCalledExactlyOnceWith("get_eddy_protected_scheduler_monitor",{},{get:true});
+      }
+    } finally {now.mockRestore();}
   });
   it("distinguishes failure types and requires a later success for recovery",async()=>{
     const data=fixture();

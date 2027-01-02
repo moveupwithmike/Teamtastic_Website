@@ -56,6 +56,10 @@ const query=monitor.replace("inventory as (",fixtures)
   .replaceAll("now()","$3::timestamptz");
 if (/\b(cron|net|automation)\./.test(query.replace(/'[^']*'/g,""))) throw Error("Unexpected relation");
 
+// Same synthetic query for the in-memory owner fixture, using its transaction clock.
+export const ownerFixtureQuery=query.replaceAll("$3::timestamptz","now()")
+  .replaceAll("$1","'conversion-health-monitor'").replaceAll("$2","'normal'");
+
 export async function createEvidenceLab() {
   const db=new PGlite();
   await db.waitReady;
